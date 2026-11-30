@@ -2,12 +2,18 @@
 // each found 2026-09-19 by re-deriving worked examples: NEC 220.55 / 220.54
 // past their bundled counts, three-phase line current, NOI without interest,
 // a paid-off mortgage, the 2025 Pub 15-T schedule, and OSHA's 4:1 rule.
+// The tax rows at the end were added 2026-11-30, after changing each number in
+// the accounting tables showed most of them could move with every test green.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { computeRangeDemand22055, computeDryerDemand22054, computeCommercialLightingLoad } from "../../calc-service.js";
 import { computeRentalWorksheet, computeRentVsBuy, rentVsBuyExample } from "../../calc-realestate.js";
-import { computePayrollWithholding } from "../../calc-accounting.js";
+import {
+  computePayrollWithholding, computeSETax, computeSection179, computeEffectiveAnnualRate,
+  INVENTORY_BENCHMARKS, SECTION_179_LIMITS, SE_TAX_PARAMETERS, STANDARD_MILEAGE_RATES,
+} from "../../calc-accounting.js";
 import { computeLadderAngle } from "../../calc-cross.js";
 
 test("NEC Table 220.55 Column C continues past 16 ranges", () => {
@@ -143,4 +149,138 @@ test("asme-head-thickness: Appendix 1-4 K and M factors for non-standard heads; 
   assert.ok(h({ ...b, head_type: "torispherical", knuckle_ratio: 0.1 }).t_required_in < fd);
   assert.ok(h({ ...b, head_type: "torispherical", knuckle_ratio: 0.03 }).error);
   assert.ok(h({ ...b, head_type: "ellipsoidal", ellipse_ratio: 3.5 }).error);
+});
+
+// IRS Pub 15-T, "STANDARD Withholding Rate Schedules", Single or Married Filing
+// Separately, as printed: [A at least, C tentative amount, D percent]. Read
+// 2026-11-30 from the 2026 page and the 2024 and 2025 PDFs. Column A is before
+// the line 1g $8,600, which the tile folds into its bracket starts.
+const PUB_15T_SINGLE = {
+  2024: [[0, 0, 0], [6000, 0, 10], [17600, 1160, 12], [53150, 5426, 22], [106525, 17168.5, 24], [197950, 39110.5, 32], [249725, 55678.5, 35], [615350, 183647.25, 37]],
+  2025: [[0, 0, 0], [6400, 0, 10], [18325, 1192.5, 12], [54875, 5578.5, 22], [109750, 17651, 24], [203700, 40199, 32], [256925, 57231, 35], [632750, 188769.75, 37]],
+  2026: [[0, 0, 0], [7500, 0, 10], [19900, 1240, 12], [57900, 5800, 22], [113200, 17966, 24], [209275, 41024, 32], [263725, 58448, 35], [648100, 192979.25, 37]],
+};
+const accountingShard = async (name) =>
+  JSON.parse(await readFile(new URL("../../data/accounting/" + name + ".json", import.meta.url), "utf8"));
+
+test("Pub 15-T: every row of the 2024, 2025 and 2026 single schedules, just inside both ends", () => {
+  for (const [year, rows] of Object.entries(PUB_15T_SINGLE)) {
+    rows.forEach(([from, tentative, pct], i) => {
+      const to = rows[i + 1] ? rows[i + 1][0] : from + 100000;
+      for (const adjusted of [from + 12, to - 12]) {
+        const r = computePayrollWithholding({ gross_per_period: (adjusted + 8600) / 12, pay_frequency: "monthly", tax_year: Number(year) });
+        const want = tentative + (adjusted - from) * pct / 100;
+        assert.ok(Math.abs(r.fed_income_tax_annual - want) < 1e-6, year + " at $" + adjusted + ": " + r.fed_income_tax_annual + ", Pub 15-T gives " + want);
+      }
+    });
+  }
+});
+
+test("Pub 15-T: the bundled 2025 shard carries the same printed schedule", async () => {
+  const rows = (await accountingShard("pub-15-t-tables")).annualized_brackets_single;
+  const printed = PUB_15T_SINGLE[2025];
+  assert.equal(rows.length, printed.length);
+  rows.forEach((row, i) => {
+    assert.equal(row.base, printed[i][1]);
+    assert.ok(Math.abs(row.rate * 100 - printed[i][2]) < 1e-9);
+    if (printed[i + 1]) assert.equal(row.up_to, printed[i + 1][0] + 8600);
+  });
+});
+
+test("payroll: each pay frequency annualizes on its own number of periods", () => {
+  for (const [pay_frequency, periods] of [["weekly", 52], ["biweekly", 26], ["semimonthly", 24], ["monthly", 12]]) {
+    assert.equal(computePayrollWithholding({ gross_per_period: 1000, pay_frequency }).annual_gross, 1000 * periods);
+  }
+});
+
+// Pub 15 (2026): an employer withholds 0.9% on wages past $200,000 in the
+// calendar year. $190,000 + $20,000 leaves $10,000 over it.
+test("payroll: Additional Medicare starts at $200,000 in every bundled year, and the lines add up", () => {
+  for (const tax_year of [2024, 2025, 2026]) {
+    const r = computePayrollWithholding({ gross_per_period: 20000, tax_year, ytd_ss_wages: 190000 });
+    assert.ok(Math.abs(r.addl_medicare_period - 90) < 1e-9, tax_year + ": " + r.addl_medicare_period);
+    const lines = r.fed_income_tax_period + r.ss_tax_period + r.medicare_period + r.addl_medicare_period;
+    assert.ok(Math.abs(lines - r.total_employee_period) < 1e-9);
+  }
+});
+
+// SSA's contribution and benefit base, and IRC 3101(b)(2): $250,000 joint,
+// $125,000 married filing separately, $200,000 otherwise. The thresholds are
+// statutory and not indexed, so every year carries the same four.
+test("SE tax: the wage base by year and the Additional Medicare threshold by filing status", () => {
+  const wageBase = { 2023: 160200, 2024: 168600, 2025: 176100, 2026: 184500, 2027: 192300 };
+  const threshold = { single: 200000, mfj: 250000, mfs: 125000, hoh: 200000 };
+  assert.deepEqual(Object.keys(SE_TAX_PARAMETERS), Object.keys(wageBase));
+  for (const [year, base] of Object.entries(wageBase)) {
+    for (const [filing_status, limit] of Object.entries(threshold)) {
+      const r = computeSETax({ net_se_earnings: 1000000, tax_year: Number(year), filing_status });
+      assert.equal(r.ss_taxable, base, year + " wage base");
+      assert.equal(r.addl_medicare_threshold_left, limit, year + " " + filing_status);
+    }
+  }
+});
+
+// Rev. Proc. 2022-38 (2023) and Rev. Proc. 2023-34 (2024).
+test("Section 179: the 2023 and 2024 phase-outs start at $2,890,000 and $3,050,000", () => {
+  for (const [tax_year, start] of [[2023, 2890000], [2024, 3050000]]) {
+    const r = computeSection179({ cost: start + 10000, business_use_pct: 100, taxable_income: 9000000, tax_year });
+    assert.equal(r.phaseout_overage, 10000, String(tax_year));
+  }
+});
+
+test("the accounting tables agree with the data shards that ship beside them", async () => {
+  const se = (await accountingShard("se-tax-parameters")).by_year;
+  assert.deepEqual(Object.keys(SE_TAX_PARAMETERS), Object.keys(se));
+  for (const [year, row] of Object.entries(SE_TAX_PARAMETERS)) {
+    assert.equal(row.ss_wage_base, se[year].ss_wage_base_usd, year);
+    assert.deepEqual(row.addl_medicare_threshold, se[year].addl_medicare_threshold, year);
+  }
+  const s179 = (await accountingShard("section-179-limits")).by_year;
+  assert.deepEqual(Object.keys(SECTION_179_LIMITS), Object.keys(s179));
+  for (const [year, row] of Object.entries(SECTION_179_LIMITS)) {
+    assert.deepEqual([row.cap, row.phaseout_start, row.bonus_pct], [s179[year].cap_usd, s179[year].phaseout_start_usd, s179[year].bonus_pct], year);
+  }
+  const mileage = (await accountingShard("standard-mileage-rates")).rates_per_mile_usd;
+  for (const [year, row] of Object.entries(STANDARD_MILEAGE_RATES)) assert.deepEqual(row.periods, mileage[year].periods, year);
+  const benchmarks = (await accountingShard("inventory-benchmarks")).benchmarks;
+  for (const [key, row] of Object.entries(INVENTORY_BENCHMARKS)) assert.equal(row.year, benchmarks[key].year, key);
+});
+
+// The tile's own note prints the 12% APR figures, so they are held to the
+// same compounding counts the compute uses.
+test("effective annual rate: each compounding count, and the 12% APR figures the note prints", () => {
+  for (const [compounding, m] of [["annual", 1], ["semiannual", 2], ["quarterly", 4], ["monthly", 12], ["daily", 365]]) {
+    assert.equal(computeEffectiveAnnualRate({ apr_pct: 12, compounding }).periods_per_year, m);
+  }
+  const at12 = (compounding) => computeEffectiveAnnualRate({ apr_pct: 12, compounding });
+  for (const [compounding, words] of [["semiannual", "semiannually"], ["monthly", "monthly"], ["daily", "daily"]]) {
+    const r = at12(compounding);
+    assert.ok(r.note.includes(r.ear_pct.toFixed(2) + "% " + (compounding === "semiannual" ? "compounded " : "") + words), compounding + ": " + r.ear_pct);
+  }
+});
+
+// The total has always included Additional Medicare, but the page did not print
+// it until 2026-11-30, so past $200,000 its lines did not add up.
+test("payroll page: the printed lines add up to the printed total past $200,000", async () => {
+  const fake = await import("../fixtures/fake-dom.js");
+  fake.installTimers();
+  fake.installFetch();
+  const doc = fake.installDocument();
+  const { ACCOUNTING_RENDERERS } = await import("../../calc-accounting.js");
+  const inputs = doc.createElement("div"), outputs = doc.createElement("div"), cite = doc.createElement("p");
+  doc.body.append(inputs, outputs, cite);
+  await ACCOUNTING_RENDERERS["payroll-withholding"](inputs, outputs, cite);
+  fake.flushTimers();
+  const set = (id, v) => {
+    const el = inputs.querySelector("#" + id);
+    el.value = v;
+    el.dispatchEvent({ type: "input", target: el });
+  };
+  set("pw-g", "20000");
+  set("pw-ytd", "250000");
+  fake.flushTimers();
+  const dollars = (id) => Number(outputs.querySelector("#" + id).textContent.replace(/[$,]/g, ""));
+  assert.equal(dollars("pw-out-am"), 180);
+  const lines = ["pw-out-f", "pw-out-ss", "pw-out-m", "pw-out-am"].reduce((sum, id) => sum + dollars(id), 0);
+  assert.ok(Math.abs(lines - dollars("pw-out-t")) < 0.02, lines + " vs " + dollars("pw-out-t"));
 });

@@ -420,7 +420,7 @@ export const BESPOKE_OUTPUT_UNITS = {
   "panel-rebalance": {"totals_A_amps":{"prefix":"","suffix":" A","digits":1},"totals_B_amps":{"prefix":"","suffix":" A","digits":1},"totals_C_amps":{"prefix":"","suffix":" A","digits":1}},
   "paraboloid-volume": {"radius_at_level":{"prefix":"","suffix":" ft","digits":3}},
   "particle-settling-velocity": {"settling_velocity_mm_s":{"prefix":"","suffix":" mm/s","digits":3},"settling_velocity_ft_min":{"prefix":"","suffix":" ft/min","digits":3}},
-  "payroll-withholding": {"fed_income_tax_period":{"prefix":"$","suffix":"","digits":2},"ss_tax_period":{"prefix":"$","suffix":"","digits":2},"medicare_period":{"prefix":"$","suffix":"","digits":2},"total_employee_period":{"prefix":"$","suffix":"","digits":2}},
+  "payroll-withholding": {"fed_income_tax_period":{"prefix":"$","suffix":"","digits":2},"ss_tax_period":{"prefix":"$","suffix":"","digits":2},"medicare_period":{"prefix":"$","suffix":"","digits":2},"addl_medicare_period":{"prefix":"$","suffix":"","digits":2},"total_employee_period":{"prefix":"$","suffix":"","digits":2}},
   "pdp": {"pdp_psi":{"prefix":"","suffix":" psi","digits":1},"elevation_psi":{"prefix":"","suffix":" psi","digits":1}},
   "per-diem-interest": {"days_to_eom":{"prefix":"","suffix":" days"},"prepaid_interest":{"prefix":"$","suffix":"","digits":2}},
   "pex-homerun-takeoff": {"tubing_lf":{"prefix":"","suffix":" LF","digits":0}},

@@ -7571,8 +7571,8 @@ export const CITATIONS = {
     ],
   },
   "payroll-withholding": {
-    formula: "Annualize gross. Apply Pub 15-T percentage-method bracket: fed_annual = base + (annual_gross - prev) * rate. Divide by pay periods. FICA: SS = min(gross, wage_base - ytd) * 0.062. Medicare = gross * 0.0145. Additional Medicare = 0.9% above the threshold.",
-    edition: "IRS Publication 15-T, 2024, 2025 and 2026 Worksheet 1A standard schedules bundled (selected by tax year; other years read 2025). Single-filer only.",
+    formula: "Annualize gross. Apply Pub 15-T percentage-method bracket: fed_annual = base + (annual_gross - prev) * rate. Divide by pay periods. FICA: SS = min(gross, wage_base - ytd) * 0.062. Medicare = gross * 0.0145. Additional Medicare = 0.9% of wages past $200,000 for the calendar year; the employer uses $200,000 whatever the filing status (Pub 15).",
+    edition: "IRS Publication 15-T, 2024, 2025 and 2026 Worksheet 1A standard schedules bundled (selected by tax year; any other year is refused, not estimated). Single-filer only.",
     freeAccess: "Free at irs.gov/publications/p15t.",
     governance: GOVERNANCE.tax,
     editionNote: "Single-filer brackets bundled; MFJ / HoH and the 2020+ W-4 step-2 path are out of scope for the v5 starter (illustrative). The edition names the year the shard carries (data/accounting/pub-15-t-tables.json declares \"2025\") rather than saying \"current year\", which it said until 2026-09-02 -- a bundled bracket table cannot promise it is this year's.",

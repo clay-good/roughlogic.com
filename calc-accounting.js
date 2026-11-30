@@ -1025,16 +1025,20 @@ function renderPayroll(inputRegion, outputRegion, citationEl) {
   const fedOut = makeOutputLine(outputRegion, "Federal income tax this period", "pw-out-f");
   const ssOut = makeOutputLine(outputRegion, "Social Security this period", "pw-out-ss");
   const medOut = makeOutputLine(outputRegion, "Medicare this period", "pw-out-m");
+  // In the total since the tile shipped, but not printed until 2026-11-30, so
+  // past $200,000 the lines above did not add up to the total.
+  const addlOut = makeOutputLine(outputRegion, "Additional Medicare this period", "pw-out-am");
   const totOut = makeOutputLine(outputRegion, "Total employee deduction", "pw-out-t");
   const update = debounce(() => {
     const r = computePayrollWithholding({
       gross_per_period: Number(gross.input.value), pay_frequency: freq.select.value,
       filing_status: fs.select.value, ytd_ss_wages: Number(ytdSs.input.value), tax_year: Number(yr.select.value),
     }); stepsFor(outputRegion, inputRegion, ["gross_per_period", "pay_frequency", "filing_status", "ytd_ss_wages", "tax_year"], r);
-    if (r.error) { fedOut.textContent = r.error; ssOut.textContent = medOut.textContent = totOut.textContent = ""; return; }
+    if (r.error) { fedOut.textContent = r.error; ssOut.textContent = medOut.textContent = addlOut.textContent = totOut.textContent = ""; return; }
     fedOut.textContent = "$" + fmt(r.fed_income_tax_period, 2);
     ssOut.textContent = "$" + fmt(r.ss_tax_period, 2);
     medOut.textContent = "$" + fmt(r.medicare_period, 2);
+    addlOut.textContent = "$" + fmt(r.addl_medicare_period, 2);
     totOut.textContent = "$" + fmt(r.total_employee_period, 2);
   }, DEBOUNCE_MS);
   for (const el of [gross.input, freq.select, fs.select, yr.select, ytdSs.input]) el.addEventListener("input", update);
