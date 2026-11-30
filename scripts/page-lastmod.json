@@ -2,12 +2,12 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "73217d5577e5c06a",
-      "date": "2026-11-26"
+      "sha": "81c58e9c0c8e664b",
+      "date": "2026-11-30"
     },
     "/tools/": {
-      "sha": "2abc0fb7ee1fd812",
-      "date": "2026-11-24"
+      "sha": "a20855d7fd43946c",
+      "date": "2026-11-30"
     },
     "/errata/": {
       "sha": "283ed27e415b7c2f",
@@ -26,8 +26,8 @@
       "date": "2026-11-24"
     },
     "/groups/construction/": {
-      "sha": "36c2983882204b81",
-      "date": "2026-11-24"
+      "sha": "d62904f4f4681e42",
+      "date": "2026-11-30"
     },
     "/groups/cross-trade/": {
       "sha": "5396616b07f22887",
@@ -182,8 +182,8 @@
       "date": "2026-10-17"
     },
     "/tools/advance-warning-sign-spacing/": {
-      "sha": "5c3948e2be36d663",
-      "date": "2026-10-17"
+      "sha": "6c2fec5c15ffa2b5",
+      "date": "2026-11-30"
     },
     "/tools/aeration-oxygen-demand/": {
       "sha": "b824bf7eeb07cb6b",
@@ -8350,8 +8350,8 @@
       "date": "2026-10-17"
     },
     "/tools/traffic-taper-length/": {
-      "sha": "3134ba2694fad1b0",
-      "date": "2026-10-20"
+      "sha": "dccb3f326f059a3c",
+      "date": "2026-11-30"
     },
     "/tools/trailer-tongue-weight/": {
       "sha": "b1786dcb4aa846ba",
@@ -9210,8 +9210,8 @@
       "date": "2026-10-17"
     },
     "/tools/work-zone-buffer-space/": {
-      "sha": "c094951cf7a9df04",
-      "date": "2026-10-20"
+      "sha": "6a491a1883d0946e",
+      "date": "2026-11-30"
     },
     "/tools/workers-comp-emr-premium/": {
       "sha": "c00c2900aef614e7",

@@ -11844,7 +11844,9 @@ CONSTRUCTION_RENDERERS["snow-guard-layout"] = _simpleRenderer({
   compute: computeSnowGuardLayout,
 });
 
-// --- spec-v1102 E: MUTCD advance warning sign spacing (Table 6C-1) ---
+// --- spec-v1102 E: MUTCD advance warning sign spacing (Table 6B-1) ---
+// 11th Edition, Revision 1, read 2026-11-30. The 2009 Edition printed the same
+// distances as Table 6C-1, the number this tile cited until that date.
 // Verbatim from the FHWA MUTCD, a US-government public-domain work, so the table may be
 // reproduced. A = transition/point of restriction to the FIRST sign; B = first to second;
 // C = second to third. The third sign is the FIRST one a driver encounters, which is the part
@@ -11862,7 +11864,7 @@ export function computeAdvanceWarningSignSpacing({ road_type = "rural", sign_cou
   const n = Number(sign_count) || 0;
   const v = Number(speed_mph) || 0;
   if (!row) return { error: "Road type must be urban-low, urban-high, rural, or expressway." };
-  if (!(n >= 1 && n <= 3) || !Number.isInteger(n)) return { error: "Sign count must be 1, 2, or 3 (Table 6C-1 dimensions cover a three-sign series)." };
+  if (!(n >= 1 && n <= 3) || !Number.isInteger(n)) return { error: "Sign count must be 1, 2, or 3 (Table 6B-1 dimensions cover a three-sign series)." };
   if (v < 0) return { error: "Speed cannot be negative (mph); enter 0 to skip the rural placement cross-check." };
   const vol = Number(approach_volume_vph) || 0;
   const cyc = Number(flagger_cycle_min) || 0;
@@ -11877,8 +11879,10 @@ export function computeAdvanceWarningSignSpacing({ road_type = "rural", sign_cou
   const first_sign_ft = positions_ft[positions_ft.length - 1];
   const total_ft = first_sign_ft;
   const open_highway_ok = total_ft >= 1500 - 1e-9 * Math.abs(1500);
-  // The 8-to-12-times-speed placement and the 1,500 ft open-highway extent are RURAL /
-  // open-highway guidance; on an urban street Table 6C-1's own distances govern.
+  // Section 6B.04: on rural highways (para. 06) the FIRST sign sits 8 to 12 times the speed
+  // limit out, and the area runs 1,500 ft or more on open highway. On urban streets (para. 04)
+  // the sign NEAREST the zone sits 4 to 8 times the speed limit out; until 2026-11-30 the tile
+  // applied no speed rule there, so 100 ft at 30 mph (120 ft wanted) went unflagged.
   const rural_placement = road_type === "rural" || road_type === "expressway";
   let speed_rule_min_ft = null, speed_rule_max_ft = null, speed_rule_ok = null;
   if (v > 0 && rural_placement) {
@@ -11886,6 +11890,10 @@ export function computeAdvanceWarningSignSpacing({ road_type = "rural", sign_cou
     speed_rule_min_ft = +(8 * v).toPrecision(12);
     speed_rule_max_ft = +(12 * v).toPrecision(12);
     speed_rule_ok = first_sign_ft >= speed_rule_min_ft;
+  } else if (v > 0) {
+    speed_rule_min_ft = +(4 * v).toPrecision(12);
+    speed_rule_max_ft = +(8 * v).toPrecision(12);
+    speed_rule_ok = a_ft >= speed_rule_min_ft;
   }
   // spec-v1609 was cut here rather than built: its sign spacing and its
   // 8-to-12-times-speed check were already this calculation. What it had that
@@ -11910,30 +11918,30 @@ export function computeAdvanceWarningSignSpacing({ road_type = "rural", sign_cou
     speed_rule_min_ft, speed_rule_max_ft, speed_rule_ok,
     approach_volume_vph: vol, flagger_cycle_min: cyc, vehicle_spacing_ft: spacing,
     queued_vehicles, queue_length_ft, queue_passes_first_sign, queue_verdict,
-    note: "Read the series BACKWARD from how it is signed: the A dimension runs from the transition or point of restriction to the sign CLOSEST to the work, and the third sign - the farthest upstream - is the FIRST one a driver actually sees. The distances here are measured upstream from the transition, so the last number is where the advance warning area begins: " + total_ft + " ft ahead of the taper. " + (rural_placement ? "Rural and open-highway placement carries a separate guidance: the first warning sign should sit 8 to 12 times the speed limit in mph" : "On an urban street the Table 6C-1 distances above govern; the 8-to-12-times-speed placement and the 1,500 ft advance warning area are rural and open-highway guidance, so they are not applied here")
-      + (speed_rule_min_ft !== null ? " (" + speed_rule_min_ft + " to " + speed_rule_max_ft + " ft at the speed entered, and this layout puts it at " + first_sign_ft + " ft)" : "")
-      + (rural_placement ? ", and for open highway conditions the advance warning area should extend 1,500 ft or more" : "")
+    note: "Read the series BACKWARD from how it is signed: the A dimension runs from the transition or point of restriction to the sign CLOSEST to the work, and the third sign - the farthest upstream - is the FIRST one a driver actually sees. The distances here are measured upstream from the transition, so the last number is where the advance warning area begins: " + total_ft + " ft ahead of the taper. " + (rural_placement ? "Rural and open-highway placement carries a separate guidance: the first warning sign should sit 8 to 12 times the speed limit in mph" : "On an urban street the sign NEAREST the zone should sit 4 to 8 times the speed limit in mph, toward the high end as speeds rise")
+      + (speed_rule_min_ft !== null ? " (" + speed_rule_min_ft + " to " + speed_rule_max_ft + " ft at the speed entered, and this layout puts it at " + (rural_placement ? first_sign_ft : a_ft) + " ft)" : "")
+      + (rural_placement ? ", and for open highway conditions the advance warning area should extend 1,500 ft or more" : "; a single sign on a low-speed street may be as close as 100 ft. The 8-to-12-times-speed placement and the 1,500 ft advance warning area are rural and open-highway guidance, so they are not applied here")
       + (rural_placement && !open_highway_ok ? " - which this layout does NOT reach, so it suits a lower-speed setting" : "")
-      + ". These are SUGGESTED distances: the urban speed category is set by the highway agency, and site distance, sight lines, and intersections routinely force adjustment. The taper itself is the separate traffic-taper-length tile. The MUTCD as adopted by your state and the agency's traffic control plan govern.",
+      + ". The table's distances are recommended minimums, which Section 6B.04 calls approximate and for guidance, to be adjusted with engineering judgment: the urban speed category is set by the highway agency, and site distance, sight lines, and intersections routinely force adjustment. The taper itself is the separate traffic-taper-length tile. The MUTCD as adopted by your state and the agency's traffic control plan govern.",
   };
 }
 export const advanceWarningSignSpacingExample = { inputs: { road_type: "rural", sign_count: 3, speed_mph: 55 } };
 CONSTRUCTION_RENDERERS["advance-warning-sign-spacing"] = _simpleRenderer({
-  citation: "Citation: MUTCD Table 6C-1, Suggested Advance Warning Sign Spacing, reproduced from the FHWA Manual on Uniform Traffic Control Devices - a US-government public-domain work. Urban (low speed) 100/100/100 ft; Urban (high speed) 350/350/350 ft; Rural 500/500/500 ft; Expressway/Freeway 1,000/1,500/2,640 ft. The A dimension is the distance from the transition or point of restriction to the first sign, B is between the first and second signs, and C is between the second and third, where the third sign is the first one encountered by a driver approaching the zone. MUTCD 6C.04 adds that on rural highways the first warning sign should be placed 8 to 12 times the speed limit in mph, and that the advance warning area should extend 1,500 ft or more for open highway conditions. The urban speed category is determined by the highway agency. Suggested distances; the MUTCD as adopted by your state and the agency's traffic control plan govern.",
+  citation: "Citation: MUTCD 11th Edition, Revision 1, Table 6B-1, Recommended Advance Warning Sign Minimum Spacing (Table 6C-1 in the 2009 Edition, same distances), reproduced from the FHWA Manual on Uniform Traffic Control Devices - a US-government public-domain work. Urban (low speed) 100/100/100 ft; Urban (high speed) 350/350/350 ft; Rural 500/500/500 ft; Expressway/Freeway 1,000/1,500/2,640 ft. The A dimension is the distance from the transition or point of restriction to the first sign, B is between the first and second signs, and C is between the second and third, where the third sign is the first one encountered by a driver approaching the zone. MUTCD 6B.04 adds that on urban streets the sign nearest the zone should be 4 to 8 times the speed limit in mph away, that on rural highways the first warning sign should be placed 8 to 12 times the speed limit in mph, and that the advance warning area should extend 1,500 ft or more for open highway conditions. The urban speed category is determined by the highway agency. Suggested distances; the MUTCD as adopted by your state and the agency's traffic control plan govern.",
   example: advanceWarningSignSpacingExample.inputs,
   fields: [
     { key: "road_type", label: "Road type", kind: "select", options: [{ value: "rural", label: "Rural (500/500/500)", selected: true }, { value: "urban-low", label: "Urban low speed (100/100/100)" }, { value: "urban-high", label: "Urban high speed (350/350/350)" }, { value: "expressway", label: "Expressway / Freeway (1000/1500/2640)" }] },
     { key: "sign_count", label: "Signs in the series (1-3)", kind: "number", default: 3 },
-    { key: "speed_mph", label: "Speed limit (mph, 0 = skip the 8-12x check)", kind: "number", default: 0 },
+    { key: "speed_mph", label: "Speed limit (mph, 0 = skip the placement check)", kind: "number", default: 0 },
     { key: "approach_volume_vph", label: "Approach volume (vehicles/hour, 0 = skip the flagger queue)", kind: "number", default: 0 },
     { key: "flagger_cycle_min", label: "Flagger cycle time (min, 0 = skip the queue)", kind: "number", default: 0 },
     { key: "vehicle_spacing_ft", label: "Stopped vehicle spacing (ft)", kind: "number", default: 25 },
   ],
   outputs: [
-    { key: "abc", id: "aws-out-abc", label: "Table 6C-1 sign spacings", value: (r) => r.road_label + " -- " + aFig(fmt(r.a_ft, 0), true) + " ft, B " + fmt(r.b_ft, 0) + " ft, then " + fmt(r.c_ft, 0) + " ft" },
+    { key: "abc", id: "aws-out-abc", label: "Table 6B-1 sign spacings", value: (r) => r.road_label + " -- " + aFig(fmt(r.a_ft, 0), true) + " ft, B " + fmt(r.b_ft, 0) + " ft, then " + fmt(r.c_ft, 0) + " ft" },
     { key: "pos", id: "aws-out-pos", label: "Sign positions upstream of the transition", value: (r) => r.positions_ft.map((p) => fmt(p, 0) + " ft").join(", ") },
     { key: "tot", id: "aws-out-tot", label: "Advance warning area begins", value: (r) => fmt(r.total_ft, 0) + " ft ahead of the taper" + (r.open_highway_ok ? " (meets the 1,500 ft open-highway guidance)" : "") },
-    { key: "sp", id: "aws-out-sp", label: "Rural 8-12x speed check", value: (r) => (r.speed_rule_min_ft === null ? "not checked (enter a speed)" : fmt(r.speed_rule_min_ft, 0) + "-" + fmt(r.speed_rule_max_ft, 0) + " ft suggested - " + (r.speed_rule_ok ? "layout meets it" : "layout is SHORTER than the guidance")) },
+    { key: "sp", id: "aws-out-sp", label: "Speed-limit placement check", value: (r) => (r.speed_rule_min_ft === null ? "not checked (enter a speed)" : fmt(r.speed_rule_min_ft, 0) + "-" + fmt(r.speed_rule_max_ft, 0) + " ft suggested - " + (r.speed_rule_ok ? "layout meets it" : "layout is SHORTER than the guidance")) },
     { key: "q", id: "aws-out-q", label: "Flagger queue", value: (r) => r.queue_verdict === null ? "(enter an approach volume and a flagger cycle to estimate it)" : r.queue_verdict },
     { key: "n", id: "aws-out-n", label: "Note", value: (r) => r.note },
   ],

@@ -33082,8 +33082,8 @@ test("bounds: spec-v1101 computeExtensionLadderOverlap pins both worked examples
 
 import { computeAdvanceWarningSignSpacing as _v1102 } from "../../calc-construction.js";
 
-test("bounds: spec-v1102 computeAdvanceWarningSignSpacing pins all four MUTCD Table 6C-1 rows verbatim, the cumulative positions, truncation, the 8-12x check, the open-highway flag, and error seams", () => {
-  // All four table rows, verbatim from MUTCD Table 6C-1.
+test("bounds: spec-v1102 computeAdvanceWarningSignSpacing pins all four MUTCD Table 6B-1 rows verbatim, the cumulative positions, truncation, the 8-12x check, the open-highway flag, and error seams", () => {
+  // All four table rows, verbatim from MUTCD Table 6B-1 (11th Edition, Revision 1).
   const rows = {
     "urban-low": [100, 100, 100],
     "urban-high": [350, 350, 350],
@@ -33118,9 +33118,16 @@ test("bounds: spec-v1102 computeAdvanceWarningSignSpacing pins all four MUTCD Ta
   assert.ok(one.open_highway_ok === false && two.open_highway_ok === false);
   // Speed check omitted when no speed is entered.
   assert.ok(r.speed_rule_ok === true && _v1102({ road_type: "rural", sign_count: 3 }).speed_rule_ok === null);
-  // The 8-12x placement is rural / open-highway guidance, so it is not applied to an urban series.
-  const urban = _v1102({ road_type: "urban-low", sign_count: 3, speed_mph: 65 });
-  assert.ok(urban.total_ft === 300 && urban.speed_rule_ok === null && urban.speed_rule_min_ft === null);
+  // Section 6B.04 para. 04: on an urban street the sign NEAREST the zone sits 4 to 8 times the
+  // speed limit out. Measured from A, not from the farthest sign: at 30 mph the 100 ft row is
+  // short of 120 ft although its third sign is at 300 ft. 25 mph is exactly on the limit.
+  const urban = (road_type, speed_mph) => _v1102({ road_type, sign_count: 3, speed_mph });
+  const u30 = urban("urban-low", 30);
+  assert.deepStrictEqual([u30.speed_rule_min_ft, u30.speed_rule_max_ft, u30.speed_rule_ok], [120, 240, false]);
+  assert.match(u30.note, /120 to 240 ft at the speed entered, and this layout puts it at 100 ft/);
+  assert.equal(urban("urban-low", 25).speed_rule_ok, true);
+  assert.equal(urban("urban-high", 45).speed_rule_ok, true);
+  assert.equal(urban("urban-high", 0).speed_rule_ok, null);
   // On an expressway it applies and can fire: 3 x 1000 ft of series against 8 x 65 = 520 ft minimum.
   const xw = _v1102({ road_type: "expressway", sign_count: 1, speed_mph: 65 });
   assert.ok(xw.speed_rule_min_ft === 520 && xw.speed_rule_ok === true);

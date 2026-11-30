@@ -1015,7 +1015,7 @@ CIVIL_RENDERERS["horizontal-sightline-offset"] = renderHorizontalSightlineOffset
 //     grade term and worked example are the same 55 mph / 0.35 / level = 490 ft
 //     the spec computes. It gained an available-distance comparison.
 //   spec-v1609 flagger-advance-warning -> `advance-warning-sign-spacing`,
-//     which already reads MUTCD Table 6C-1 and the 8-to-12-times-speed rule.
+//     which already reads MUTCD Table 6B-1 and the 8-to-12-times-speed rule.
 //     It gained the queue estimate, which was the genuinely new half.
 //   spec-v1616 chip-seal-rate -> `chip-seal-mcleod`, which carries the SAME
 //     McLeod method -- and carries it correctly, where the spec's binder
