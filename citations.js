@@ -2440,7 +2440,7 @@ export const CITATIONS = {
 
   "disinfection-ct": {
     formula: "CT_achieved (mg-min/L) = chlorine_mg_l * t10_minutes. CT_required for 3-log Giardia is interpolated linearly in chlorine residual (<=0.4 to 3.0 mg/L), temperature (0.5-25 C) and pH (6.0-9.0) over the SWTR free-chlorine table. CT for 4-log virus is interpolated in temperature from the free-chlorine virus table (pH 6-9).",
-    edition: "USEPA Disinfection Profiling and Benchmarking Technical Guidance Manual EPA 815-R-20-003 (2020), Tables B-1 and B-2, reproducing the SWTR Guidance Manual CT tables (public domain).",
+    edition: "USEPA Disinfection Profiling and Benchmarking Technical Guidance Manual EPA 815-R-20-003 (2020), Tables B-1 and B-2, reproducing the SWTR Guidance Manual CT tables (public domain). The 3-log Giardia values are also federal regulation: 40 CFR 141.74(b)(3), Tables 1.1 to 1.6, all 588 compared on 2026-11-30.",
     freeAccess: "epa.gov/dwreginfo/surface-water-treatment-rules.",
     governance: GOVERNANCE.water,
     editionNote: "State primacy agency governs CT compliance; this tile is a planning check, not a compliance report.",

@@ -1,0 +1,114 @@
+# Table number screen
+
+Which numbers in the calculators' tables might have no test holding them. Screen run
+on 2026-11-30 at commit `29c54a93d`.
+
+**These are candidates, not bugs.** A listed number was changed and the fast tests for
+its module still passed. A slower test may catch it, and the shipped value may be right.
+
+## How it worked
+
+1. Every number in every named constant table in `calc-*.js` was changed, one at a time,
+   in a copy of the repository: 6,997 changes.
+2. The tests that import the module were run. Tests that took over 2.5 seconds were left
+   out, and 4,905 changes got past the rest.
+3. A second round ran `bounds-fuzzer.test.js`, the most important of the tests left out.
+   **It was stopped after 1,076 of those changes**, catching 85. Tables
+   marked `*` finished that round. The others never faced it, so expect more false alarms.
+
+Only the full unit suite settles a candidate. Apply all of one table's changes together:
+if the suite passes, none of them is held; if it fails, at least one is.
+
+## What is done
+
+| Table | Result |
+|---|---|
+| All of `calc-accounting.js` | Fixed. The screen now catches all 210. On the old code, the full suite missed the changes it was given in the 2024 and 2026 Pub 15-T brackets, the self-employment tax table and the two Section 179 phase-outs. |
+| `SWTR_GIARDIA_3LOG_FREECL` in `calc-water.js` | All 588 values match 40 CFR 141.74(b)(3) and are tested at every grid point. |
+| `MUTCD_SIGN_SPACING_FT` in `calc-construction.js` | False alarm: `bounds-fuzzer.test.js` already holds all 12 distances. Reading its source did find a missing urban speed check, now fixed. |
+
+## What to do next
+
+1. Start with tables where a wrong value could hurt someone and a free primary source
+   exists. **Compare the values with the publisher.** A test that copies the code's own
+   numbers verifies nothing.
+2. Run the table through the second round, then the full suite, before calling it a gap.
+3. After adding tests, change each number again. That is how the chlorine test was found
+   to miss its lowest residual step: values at or below it all read the first row.
+
+Two tables still need a source:
+
+- **`NIOSH_FM_TABLE`** (`calc-cross.js`): the CDC links tried had no readable text or
+  returned a 404. OSHA's Technical Manual prints it as Table VII:1-1, but the site
+  refused a scripted request (403), so a person should read it.
+- **`_R507_6_CANTILEVER`** (`calc-construction.js`, IRC Table R507.6): the ICC site
+  refuses automated requests, so a person should read it.
+
+## Candidates by module
+
+4,147 changes in 310 tables, each shown as `candidates/numbers in table`.
+Some tables are not trade data (unit conversions, for example), so check what each one
+feeds. `*` means the table finished the second round.
+
+
+- **calc-plumbing.js** (590): `BACKFLOW_CURVES` 178/190, `SANITARY_BRANCH_STACK_MAX_DFU` 45/52, `PUMP_CURVES` 36/42, `SANITARY_BUILDING_DRAIN_MAX_DFU` 35/36, `WATER_DENSITY_F` 26/32, `PIPE_SIZING_RESIDENTIAL_PRESETS` 24/24, `WSFU_FLUSH_VALVE` 20/30, `WATER_DENSITY_C` 20/26, `RECIRC_LOSS_U` 19/20, `GLYCOL_FREEZE_CURVES` 17/28, `THERMAL_EXPANSION_COEFFICIENTS` 14/21, `SCH40_DIMS_IN` 14/16, `FRICTION_ID_BY_MATERIAL` 14/18, `_V26_PIPE_ID_IN` 12/24, `RECIRC_PUMP_LADDER_HP` 12/12, `GLYCOL_CP_DROP_PCT` 12/16, `WSFU_FLUSH_TANK` 9/32, `WATER_DENSITY_LB_FT3` 9/24, `FIXTURE_UNITS` 9/18, `_NOMINAL_IN` 7/8, `_COPPER_L_WALL_IN` 7/8, `_V26_VELOCITY_CEILING` 6/8, `_SCH80_WALL_IN` 6/8, `TANKLESS_INLET_F_BY_ZONE` 6/7, `SANITARY_DFU_VALUES` 5/15, `RUNOFF_COEFFICIENTS` 4/10, `HAZEN_C` 4/6, `FLUID_PROPERTIES` 4/6, `EXPANSION_TANK_SIZES_GAL` 4/5, `PIPE_ELASTIC_PROPERTIES` 3/6, `PDI_WH_ARRESTOR_SIZES` 3/6, `WHA_SYSTEM_PRESSURE_PRESETS` 2/3, `TRAP_PRIMER_DRAINS_PER_UNIT` 2/4, `WATER_HEATER_EFFICIENCY` 1/3, `TRAP_ARM_MAX_FT` 1/5
+- **calc-drainage.js** (354): `ROOF_HORIZ_2027` 118/135, `TR55_QU_COEFFS` 92/100, `ROOF_HORIZ_TABLE` 37/45*, `_BOX_CULVERT_INLET` 25/30, `_CULVERT_INLET` 20/30, `ROOF_LEADER_2027` 20/20, `ROOF_LEADER_TABLE` 10/20*, `TR55_STORAGE_COEFFS` 8/16, `TR55_FP_TABLE` 7/10, `_CULVERT_OUTLET_KE` 4/7, `_BOX_OUTLET_KE` 4/6, `MANNING_ROUGHNESS` 4/6, `ROOF_SLOPE_COL` 3/4, `_IPC_712_4_2_MIN_GPM` 2/3
+- **calc-construction.js** (342): `_R507_6_CANTILEVER` 74/80*, `APA_SPAN_RATINGS` 48/51*, `SFM_TABLE` 38/42*, `_V15C_LEDGER_BY_LOAD` 25/28*, `ACI_211_W_C` 18/23*, `BLAST_NOZZLE` 13/18*, `_R507_LEDGER_MAX_OC` 9/14*, `WIND_GUST_EXPOSURE` 7/15*, `REBAR_BAR_DIAMETERS_IN` 7/9*, `_SINGLE_EXIT_MAX` 6/7*, `_REBAR_DB_IN` 6/9*, `REBAR_UNIT_WEIGHTS` 6/9*, `_V430_REBAR_UNIT_WT` 5/11*, `_V15C_LEDGER_SPANS` 5/7*, `LUMBER_SPECIES_GRADES` 5/10*, `ASSEMBLY_DEFAULTS` 5/12*, `ACI_C_C` 5/6*, `_R507_6_BACKSPANS` 4/8*, `WELD_DEPOSITION_RATE_LB_PER_MIN` 4/4*, `LUMBER_NOMINAL_TO_ACTUAL` 4/10*, `LUMBER_FC_PERP_PSI` 4/4*, `ACI_C_W` 4/4*, `_WCM_EXPOSURE_CAPS` 3/4*, `_V15C_CF_BENDING` 3/5*, `_R507_LEDGER_SPANS` 3/7*, `WELD_ETA_BY_PROCESS` 3/5*, `TOOL_DEFAULT_FLUTES` 3/3*, `SCREW_SHANK_DIA_IN` 3/4*, `REBAR_BEND_ALLOWANCE_DIAMETERS` 3/5*, `LUMBER_FC_PSI` 3/4*, `_V27_FEXX` 2/3*, `WELD_GAS_FLOW_CFH` 2/4*, `SHEET_AREAS_FT2` 2/3*, `LUMBER_EMIN_PSI` 2/4*, `_WZB_SSD` 1/24*, `_SECOND_STORY_SINGLE_EXIT_MAX` 1/2*, `WOOD_SPECIFIC_GRAVITY` 1/5*, `WIND_PRESSURE_CP` 1/3*, `WELD_DEPOSITION_EFFICIENCY` 1/4*, `PAINT_COVERAGE_FT2_PER_GAL` 1/3*, `NAIL_SHANK_DIA_IN` 1/4*, `BOLT_PROOF_LOADS_PSI` 1/6*
+- **calc-electrical.js** (291): `_AMBIENT_FACTORS` 61/78, `_STD_OCPD_240_6` 31/37, `_STD_SIZE_CMILS` 25/28, `MOTOR_FLA_TABLE` 20/27, `GENERATOR_KW_STEPS` 18/19, `CONDUIT_AREAS_IN2` 16/18, `_GEC_250_66` 12/12, `NEC_314_16A_BOX_IN3` 12/14, `CABLE_BEND_RADIUS_TABLE` 12/16, `_PPE_BANDS` 11/11, `TRANSFORMER_KVA_STEPS_1PH` 9/11, `EGC_TABLE_AWG` 8/11, `_WORKING_SPACE_DEPTH` 7/9, `_THHN_AREAS_IN2` 7/12, `STD_SERVICE_AMPACITIES` 6/8, `POE_CLASSES` 6/8, `NEMA_HP_DERATE_TABLE` 6/10, `TRANSFORMER_KVA_STEPS` 5/11, `LV_DC_TOLERANCE_TABLE` 5/5, `CONDUCTOR_AREAS_IN2` 5/5, `STANDARD_SERVICE_AMPACITIES` 3/10, `_MOTOR_OCPD_MULT` 2/4, `POE_CABLE_OHMS_PER_100M` 2/3, `BOX_FILL_PER_CONDUCTOR_IN3` 2/7
+- **calc-cross.js** (224): `NIOSH_FM_TABLE` 107/119*, `UNITS` 64/79*, `STATE_TAX_RATES` 40/51*, `_VBELT_HP_PER_BELT` 7/7*, `_J429_GRADES` 4/9*, `PULLEY_RIGS` 1/14*, `GSA_STANDARD_LODGING` 1/3*
+- **calc-edu.js** (213): `PERIODIC_EXT` 200/204, `GPA_LETTER_POINTS` 8/13, `Z_CRITICAL` 2/5, `SBG_LETTER_BANDS` 2/5, `BELLCURVE_BANDS` 1/5
+- **calc-usar.js** (205): `_APPC` 188/196, `_APPC_WIDTHS_FT` 5/5, `_PICKET_LB` 4/12, `_FLOOR_PSF` 4/4, `_CRIB_RATIO` 2/4, `_SPECIES_FACTOR` 1/3, `_CRIB_PRACTICAL_FT` 1/2
+- **calc-agriculture.js** (162): `SCRIBNER_DECIMAL_C` 135/150*, `SCRIBNER_TABLE_16FT` 6/25*, `ROOT_GROWTH_AFFECTED_PCC` 6/7*, `THI_THRESHOLDS` 4/20*, `FL_OZ_PER` 3/4*, `TEST_WEIGHT_LB_PER_BU` 2/3*, `SCRIBNER_DECIMAL_C_LENGTHS_FT` 2/6*, `IRRIGATION_EFFICIENCY_PCT` 2/3*, `STD_MOISTURE_PCT` 1/3*, `DRY_OZ_PER` 1/2*
+- **calc-hvac.js** (153): `FITTING_EQUIVALENT_LENGTH_FT` 46/48, `NEMA_HP_SIZES` 24/25, `VAPOR_PRESSURE_F_PSI` 23/32, `_HILPERT` 14/14, `HOOD_DUTY_MULTIPLIERS_CFM_PER_FT` 14/23, `DUCT_FITTINGS_C_O` 10/11, `U_FACTORS` 8/12, `OA_OCCUPANCY_PRESETS` 7/8, `GEO_LOOP_BTU_PER_FT` 4/6, `BASEBOARD_OUTPUT` 3/62
+- **calc-fab.js** (100): `_V26_CROSS_SEQ` 32/40, `_MSG_STEEL_IN` 27/28, `_GSG_GALV_IN` 23/23, `_V26_UNC_TENSILE_AREA` 11/14, `_V26_8UN_TENSILE_AREA` 7/9
+- **calc-service.js** (100): `SUPPORT_SPACING_TABLE` 29/30, `_COL_A_PCT` 23/25, `_COL_B_PCT` 20/25, `_SC_AL_75` 10/10, `_SC_CU_75` 9/12, `_DRYER_DEMAND_FACTOR` 8/11, `GAS_HEATING_VALUE` 1/2
+- **calc-kitchen.js** (94): `SOUS_VIDE_HOLD_TABLE_F` 25/40, `PAN_CAPACITIES_QT` 20/21, `COOLING_BASE_MIN` 11/12, `INGREDIENT_DENSITIES_G_PER_CUP` 10/11, `SANITIZER_BANDS` 6/6, `BEER_LINE_RESISTANCE` 5/7, `SOUS_VIDE_DIFFUSIVITY` 4/5, `PLANK_SHAPE_CONSTANTS` 4/12, `KEG_SIZES_GAL` 4/5, `DRINK_METHOD_DILUTION` 3/4, `TPHC_WINDOWS` 2/3
+- **calc-hvacairside.js** (92): `_ADPI_TABLE` 85/91, `_ADPI_PERFORATED` 5/5, `_ADPI_LOADS` 2/4
+- **calc-machining.js** (90): `_B17_1_KEY_BANDS` 33/42, `BEARING_XY_TABLE` 25/36, `_STD_PD` 18/18, `MARIN_SURFACE` 6/8, `MARIN_RELIABILITY` 3/5, `SCREW_THREAD_HALF_ANGLE` 2/3, `COLUMN_END_K` 2/4, `MARIN_KC` 1/3
+- **calc-feeder.js** (65): `_V26_STD_OCPD` 35/37, `_CLO_STD_240_6` 30/37
+- **calc-reliefwater.js** (64): `_RTCR_TABLE` 57/65, `_J1` 4/12, `_BAFFLING` 3/5
+- **calc-electricalfield.js** (63): `_STD_OCPD_240_6` 37/37, `_V941_STD_OCPD` 26/37
+- **calc-refrigerant.js** (63): `REFRIGERANTS` 35/90, `CHARGE_OZ_PER_FT` 28/30
+- **calc-hvacsystems.js** (60): `_PG_VISCOSITY_CP` 12/12, `FILTER_DP_TABLE` 8/10, `BOILER_PIPE_TABLE` 8/25, `ACH_TARGET_BANDS` 8/10, `_PG_SPECIFIC_HEAT` 7/12, `_PG_DENSITY_LB_FT3` 7/12, `COMPRESSOR_CYCLE_LIMITS` 6/8, `_PG_FREEZE_F` 4/4
+- **calc-pipefit.js** (54): `_B16_5_GROUP_1_1` 38/42, `_MSS_SP58_ROD_LB` 7/10, `_PIPE_ALPHA` 6/7, `_B16_5_TEMPS_F` 3/7
+- **calc-trucking.js** (52): `NMFC_DENSITY_BRACKETS` 23/36, `TRAILER_DIMENSIONS_IN` 18/24, `DIM_DIVISORS` 5/8, `REEFER_BURN_GPH` 3/4, `HOS_PROFILES` 3/20
+- **calc-mechanic.js** (51): `_AWG_CIRCULAR_MILS` 14/14, `SPRING_MATERIALS` 10/15, `FUEL_PROPERTIES` 9/12, `HYD_LINE_BANDS` 4/6, `GEAR_TOOTH_SYSTEMS` 4/6, `FASTENER_MODULUS_PSI` 4/5, `SHAFT_MATERIALS` 2/6, `PAD_WEAR_RATE` 2/3, `_BMEP_FACTOR` 1/2, `_ANODE_CAPACITY_AH_PER_LB` 1/3
+- **calc-riggingfield.js** (50): `WIRE_ROPE_CLIP_ROWS` 50/58
+- **calc-motor.js** (49): `_OCPD_STANDARD_SIZES` 32/37, `_NEC_430_7B_KVA_PER_HP` 17/19
+- **calc-solar.js** (48): `_PV_STD_OCPD_A` 19/22, `_EV_BREAKER_SIZES` 16/18, `_NEC_310_16_CU_75C` 13/13
+- **calc-floodfight.js** (47): `_MH_TABLE` 47/50
+- **calc-rigging.js** (45): `DD_CURVE` 19/22, `_WIRE_ROPE_STD_DIA` 12/14, `EYEBOLT_DERATE` 8/10, `SHACKLE_DERATE` 6/6
+- **calc-lowvoltage.js** (43): `_TIA_G2_SCREENED` 9/9, `_BATTERY_STANDARD_AH` 9/11, `_TIA_G2_TEMPS` 8/9, `_FIBER_DEFAULT_ATT` 8/8, `_TIA_G2_UTP` 6/9, `_COAX_DEFAULT_LOSS` 3/3
+- **calc-airquality.js** (37): `_PG_SIGMA` 37/48*
+- **calc-hvacservice.js** (36): `_STD_OCPD_A` 23/30, `_V594_FUELS` 4/12, `_BEF_MIN` 3/4, `DUCT_LEAKAGE_LIMITS_2024` 3/12, `DUCT_LEAKAGE_LIMITS_2021` 2/4, `_V609_AFR` 1/3
+- **calc-electricalreferences.js** (33): `_BURIAL_COVER` 33/35
+- **calc-stage.js** (33): `TRUSS_CAPACITY_CURVES` 25/36, `SPL_OCTAVE_BANDS_HZ` 5/7, `RIGGING_HARDWARE` 3/5
+- **calc-rescue.js** (23): `_V27_DD_EFFICIENCY` 17/20, `ROPE_RIGS` 6/14
+- **calc-process.js** (20): `_RFD_ALLOY` 13/15, `_RFD_SAND` 3/4, `_RFD_SUPERHEAT_C` 2/12, `_RFD_COOLING` 2/3
+- **calc-lab.js** (15): `_VDW_CONSTANTS` 15/18
+- **calc-fire.js** (14): `SPRINKLER_HAZARD_MIN_DENSITY` 4/5, `SPRINKLER_HAZARD_MIN_AREA_FT2` 4/5, `HOSE_FRICTION_COEFFICIENTS` 3/6, `MASTER_STREAM_TYPES` 2/6, `NFPA1142_TANKER_SIZES_GAL` 1/4
+- **calc-relief.js** (12): `_SAFE_ROOM` 7/10, `_POD_TYPES` 3/15, `_USABLE_REDUCTION` 2/3
+- **calc-concrete.js** (11): `_DEFL_COEFF` 7/17*, `_RC_HMIN_DENOMS` 4/8*
+- **calc-treatment.js** (11): `_WATER_VISCOSITY_PAS` 9/18, `_POOL_CL_PRODUCTS` 2/4
+- **calc-field.js** (10): `TERRAIN_FACTORS` 4/5, `WATER_LITERS_BASELINE` 3/4, `EXERTION_KCAL_FACTOR` 3/4
+- **calc-solarfield.js** (10): `_PV_EGC_TABLE_CU` 10/11
+- **calc-gas.js** (9): `_FUEL_DEFAULTS` 6/6, `_IFGC_CR` 2/2, `GAS_PROPERTIES` 1/4
+- **calc-arborist.js** (8): `GREEN_DENSITY` 6/12*, `_V608_TOLERANCE` 2/3*
+- **calc-masonry.js** (8): `_PRISM_FM_TABLE` 8/18
+- **calc-powerquality.js** (8): `_MG1_DERATE` 4/12, `_K_RATINGS` 4/7
+- **calc-restoration.js** (8): `WATER_CLASS_LOAD_GAL_FT2` 3/4, `IICRC_LGR_FT3_PER_PINT_BY_CLASS` 3/4, `HEPA_LOADING` 2/4
+- **calc-stageproduction.js** (8): `MIRED_CORRECTIONS` 8/9
+- **calc-debris.js** (7): `_VCM` 2/4*, `_V_MULT` 1/3*, `_FIXED_RANGE_CY` 1/8*, `_CY_PER_TON` 1/3*, `_CATEGORY_CY` 1/5*, `_B_MULT` 1/3*
+- **calc-references.js** (7): `SALES_TAX_NEXUS` 7/64
+- **calc-shop.js** (7): `DUST_DUCT_SIZES_IN` 7/10
+- **calc-water.js** (7): `COAGULANT_PRODUCTS` 5/8, `POOL_CHLORINE_TYPES` 2/3
+- **calc-elecdesign.js** (6): `IEEE80_KF` 6/7
+- **calc-finish.js** (6): `_GUTTER_PITCH` 4/5, `_THINSET_COVERAGE` 1/3, `_FLOORING_WASTE` 1/3
+- **calc-oilgas.js** (6): `_DAK` 5/12, `_OG_CLASS_DESIGN_FACTOR` 1/4
+- **calc-metalair.js** (5): `_FEXX` 5/6
+- **calc-wind.js** (5): `_LANCZOS` 5/9
+- **calc-lineworker.js** (4): `_NESC_DISTRICTS` 4/12
+- **calc-winterops.js** (4): `_NACL_FREEZE_F` 4/14
+- **calc-labmolecular.js** (2): `NUCLEIC_ACID_FACTORS` 2/4
+- **calc-specialtytrades.js** (2): `GLASS_TYPE_FACTOR` 2/3
+- **calc-realestate.js** (1): `SECTION_121_CAP` 1/4

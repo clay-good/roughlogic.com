@@ -284,3 +284,30 @@ test("payroll page: the printed lines add up to the printed total past $200,000"
   const lines = ["pw-out-f", "pw-out-ss", "pw-out-m", "pw-out-am"].reduce((sum, id) => sum + dollars(id), 0);
   assert.ok(Math.abs(lines - dollars("pw-out-t")) < 0.02, lines + " vs " + dollars("pw-out-t"));
 });
+
+// 40 CFR 141.74(b)(3) Tables 1.1 to 1.6. The fixture was built from the eCFR
+// text on 2026-11-30, with each table's captioned temperature and pH headings
+// checked, and without reading calc-water.js. A CT that reads low lets a water
+// system claim Giardia protection it does not have.
+test("disinfection CT: all 588 cells of the federal 3-log Giardia tables", async () => {
+  const { computeDisinfectionCT } = await import("../../calc-water.js");
+  const cfr = JSON.parse(await readFile(new URL("../fixtures/cfr-141-74-giardia-ct.json", import.meta.url), "utf8"));
+  let cells = 0;
+  for (const [temp, { table, ct }] of Object.entries(cfr.by_temperature_c)) {
+    cfr.residual_mg_l.forEach((chlorine_mg_l, i) => cfr.ph.forEach((pH, j) => {
+      const r = computeDisinfectionCT({ chlorine_mg_l, t10_minutes: 1, temperature_C: Number(temp), pH });
+      const where = "Table " + table + ", " + chlorine_mg_l + " mg/L, pH " + pH;
+      assert.ok(Math.abs(r.CT_required_3log_Giardia - ct[i][j]) < 1e-9, where + ": " + r.CT_required_3log_Giardia + ", 40 CFR gives " + ct[i][j]);
+      cells += 1;
+    }));
+  }
+  assert.equal(cells, 588);
+  // A residual at or below the first step reads the first row, so the grid
+  // points alone cannot hold that step at 0.4. Halfway to the 0.6 step can.
+  const [first, second] = cfr.by_temperature_c["5"].ct;
+  cfr.ph.forEach((pH, j) => {
+    const between = computeDisinfectionCT({ chlorine_mg_l: 0.5, t10_minutes: 1, temperature_C: 5, pH });
+    assert.ok(Math.abs(between.CT_required_3log_Giardia - (first[j] + second[j]) / 2) < 1e-9, "0.5 mg/L, pH " + pH);
+    assert.equal(computeDisinfectionCT({ chlorine_mg_l: 0.3, t10_minutes: 1, temperature_C: 5, pH }).CT_required_3log_Giardia, first[j]);
+  });
+});

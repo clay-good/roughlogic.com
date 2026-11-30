@@ -1,5 +1,5 @@
 {
- "_comment": "Every N CFR section or part cited in citations.js, tools-data.js or calc-*.js, with its heading as read from the eCFR API (ecfr.gov/api/versioner) on 2026-10-17. test/unit/cfr-citations-verified.test.js fails on a citation that is not listed here, so a new CFR pointer has to be read before it lands. Refresh a heading by re-reading it; do not edit it from memory.",
+ "_comment": "Every N CFR section or part cited in citations.js, tools-data.js or calc-*.js, with its heading as read from the eCFR API (ecfr.gov/api/versioner) on 2026-10-17 (40 CFR 141.74 on 2026-11-30). test/unit/cfr-citations-verified.test.js fails on a citation that is not listed here, so a new CFR pointer has to be read before it lands. Refresh a heading by re-reading it; do not edit it from memory.",
  "verified_on": "2026-10-17",
  "headings": {
   "16 CFR 1201": "PART 1201—SAFETY STANDARD FOR ARCHITECTURAL GLAZING MATERIALS",
@@ -76,6 +76,7 @@
   "40 CFR 112": "PART 112—OIL POLLUTION PREVENTION",
   "40 CFR 141": "PART 141—NATIONAL PRIMARY DRINKING WATER REGULATIONS",
   "40 CFR 141.72": "§ 141.72 Disinfection.",
+  "40 CFR 141.74": "§ 141.74 Analytical and monitoring requirements.",
   "40 CFR 141.854": "§ 141.854 Routine monitoring requirements for non-community water systems servin",
   "40 CFR 141.855": "§ 141.855 Routine monitoring requirements for community water systems serving 1,000 or fewer people using only ground water.",
   "40 CFR 141.856": "§ 141.856 Routine monitoring requirements for subpart H public water systems serving 1,000 or fewer people.",
