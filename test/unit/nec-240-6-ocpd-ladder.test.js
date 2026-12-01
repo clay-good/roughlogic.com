@@ -1,6 +1,6 @@
 // NEC 240.6(A) standard overcurrent-device ratings: full-ladder completeness.
 //
-// Seven internal tables across six modules each carry a private copy of the
+// Nine internal tables across eight modules each carry a private copy of the
 // NEC 240.6(A) standard ampere ratings and use it to size an overcurrent
 // device. The existing bounds tests pin one or two rungs of each; a mutation
 // screen (docs/table-mutation-screen.md) showed that 20-37 of the 37 rungs in
@@ -28,6 +28,8 @@ import { computeMultiMotorFeeder } from "../../calc-motor.js";
 import { computeContinuousLoadOcpd } from "../../calc-feeder.js";
 import { computeWelderArcCircuitConductor, computeBatteryInverterDcConductor } from "../../calc-electricalfield.js";
 import { computePvStringFusing } from "../../calc-solar.js";
+import { computeTransformerConductorProtection } from "../../calc-feeder.js";
+import { computeHvacEquipmentCircuit } from "../../calc-hvacservice.js";
 
 // --- Canonical ratings, authored from NEC 240.6(A) (see header) ---
 const NEC_240_6_BREAKER = [
@@ -40,6 +42,10 @@ const NEC_240_6_FUSE = [...NEC_240_6_BREAKER, ...NEC_240_6_FUSE_EXTRA].sort((a, 
 // Solar PV series fusing (690.9) carries the fuse extras 1/3/6/10 but, as a
 // module-level design aid, truncates the breaker ladder at 200 A.
 const NEC_690_9_PV = [...NEC_240_6_FUSE.filter((s) => s <= 200)];
+// The HVAC equipment-circuit tile (NEC 440.22) rounds the MOCP DOWN to a
+// standard breaker size and, as a packaged-unit aid, truncates the ladder at
+// 1200 A (the largest practical hermetic-compressor branch device).
+const NEC_440_22_HVAC = [...NEC_240_6_BREAKER.filter((s) => s <= 1200)];
 
 // Expected rung for a required current, computed from the canonical list.
 const roundUp = (list, required) => list.find((s) => s >= required - 1e-9 * Math.abs(required));
@@ -130,5 +136,36 @@ test("NEC 690.9: computePvStringFusing pins its truncated ladder", () => {
     // req_A = 1.5625 * Isc -> Isc = req_A / 1.5625.
     const r = computePvStringFusing({ Isc_A: mid / 1.5625, max_fuse_A: 100000, n_strings: 1 });
     assert.equal(r.fuse_A, rung, `PV fuse rung ${rung} A`);
+  });
+});
+
+// --- calc-feeder _V26_STD_OCPD via computeTransformerConductorProtection (round up) ---
+test("NEC 240.6(A): computeTransformerConductorProtection pins every breaker rung", () => {
+  NEC_240_6_BREAKER.forEach((rung, i) => {
+    const prev = i > 0 ? NEC_240_6_BREAKER[i - 1] : 0;
+    // Primary 125% band (Note 1 round-up) needs primary FLA >= 9 A, so the
+    // raw current (1.25 * FLA) must be >= 11.25 A; floor the mid-gap probe
+    // there for the lowest rung. 1-phase, Vp = 1000 V -> FLA = kVA numerically,
+    // raw = 1.25 * kVA.
+    const lo = Math.max(prev, 11.25);
+    const raw = lo + (rung - lo) / 2;
+    const mid = computeTransformerConductorProtection({ kva: raw / 1.25, primary_v: 1000, secondary_v: 240, phase: 1 });
+    assert.equal(mid.primary_ocpd_max_A, rung, `mid-gap below ${rung} A`);
+    assert.equal(roundUp(NEC_240_6_BREAKER, raw), rung);
+    const at = computeTransformerConductorProtection({ kva: rung / 1.25, primary_v: 1000, secondary_v: 240, phase: 1 });
+    assert.equal(at.primary_ocpd_max_A, rung, `at ${rung} A`);
+  });
+});
+
+// --- calc-hvacservice _STD_OCPD_A via computeHvacEquipmentCircuit (round down, 440.22) ---
+test("NEC 440.22: computeHvacEquipmentCircuit pins every rung of its 1200 A ladder, rounding down", () => {
+  NEC_440_22_HVAC.forEach((rung, i) => {
+    const mid = midGapAbove(NEC_440_22_HVAC, i); // in [rung, next) -> rounds down to rung
+    // MOCP = roundDown(1.75 * largest RLA); fan and other loads zero.
+    const r = computeHvacEquipmentCircuit({ compressor_rla_A: mid / 1.75, fan_fla_A: 0, other_load_A: 0 });
+    assert.equal(r.mocp_A, rung, `mid-gap above ${rung} A`);
+    assert.equal(roundDown(NEC_440_22_HVAC, mid), rung);
+    const at = computeHvacEquipmentCircuit({ compressor_rla_A: rung / 1.75, fan_fla_A: 0, other_load_A: 0 });
+    assert.equal(at.mocp_A, rung, `at ${rung} A`);
   });
 });
