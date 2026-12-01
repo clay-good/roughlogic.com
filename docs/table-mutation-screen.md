@@ -89,6 +89,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `SPRINKLER_HAZARD_MIN_DENSITY` and `SPRINKLER_HAZARD_MIN_AREA_FT2` (NFPA 13 density/area method) in `calc-fire.js` | Both exported tables verified against NFPA 13 and now held by `test/unit/nfpa13-sprinkler-density-area.test.js`: minimum design density (Light 0.10, OH1 0.15, OH2 0.20, EH1 0.30, EH2 0.40 gpm/ft^2) and baseline design area (1500 ft^2 light/ordinary, 2500 ft^2 extra), plus the strictly-rising-density / non-decreasing-area shape and an exact key set. An under-stated density is a life-safety defect. The values were correct; 4 of 5 in each were untested. |
 | `SPL_OCTAVE_BANDS_HZ` (ISO 266 octave-band centers) in `calc-stage.js` | The exported 125 Hz .. 8 kHz octave-band center list verified against ISO 266 and held by `test/unit/iso266-octave-bands.test.js` (exact values plus each band = 2x the one below). 5 of 7 were untested. |
 | `_K_RATINGS` (UL 1561 / IEEE C57.110 K-factor transformer ratings) in `calc-powerquality.js` | The standard K-rating ladder (1, 4, 9, 13, 20, 30, 40) held by `test/unit/ul1561-k-factor-ratings.test.js`, which drives each rung through `computeTransformerKFactor` (fundamental + one harmonic tuned to a target K-factor) and checks the round-up, plus strict increase. An under-rated unit overheats on harmonic load. 4 of 7 were untested. |
+| `NUCLEIC_ACID_FACTORS` (A260 mass-coefficient conversion) in `calc-labmolecular.js` | The four spectrophotometry factors (dsDNA 50, ssRNA 40, ssDNA 33, oligo 33 ug/mL per OD260) verified against the standard convention and held by `test/unit/a260-nucleic-acid-factors.test.js`, driving `computeNucleicAcidA260` for each type, plus the dsDNA > RNA > ssDNA ordering and the linear scaling with absorbance and dilution. 2 of 4 were untested. |
+| `_PRISM_FM_TABLE` (TMS 602 concrete-masonry unit-strength method) in `calc-masonry.js` -- **shape hold only** | The exact f'm values need the paywalled TMS 602 Table 2, so `test/unit/tms602-prism-fm-shape.test.js` pins only the required relationships through `computeMasonryPrismFm`: f'm rises with unit strength, f'm never exceeds the unit strength, and Type M/S yields a higher f'm than Type N at the same unit strength. This catches an ordering/magnitude-breaking transcription error but NOT a wrong-but-still-ordered value; a later pass with the standard should value-verify the 18 numbers. 8 of 18 were untested. |
 
 ## What to do next
 
@@ -182,7 +184,7 @@ feeds. `*` means the table finished the second round.
 - **calc-solarfield.js** (10): `_PV_EGC_TABLE_CU` 10/11
 - **calc-gas.js** (9): `_FUEL_DEFAULTS` 6/6, `_IFGC_CR` 2/2, `GAS_PROPERTIES` 1/4
 - **calc-arborist.js** (8): `GREEN_DENSITY` 6/12*, `_V608_TOLERANCE` 2/3*
-- **calc-masonry.js** (8): `_PRISM_FM_TABLE` 8/18
+- **calc-masonry.js** (8): `_PRISM_FM_TABLE` 8/18 (shape HELD)
 - **calc-powerquality.js** (8): `_MG1_DERATE` 4/12, `_K_RATINGS` 4/7 (HELD)
 - **calc-restoration.js** (8): `WATER_CLASS_LOAD_GAL_FT2` 3/4, `IICRC_LGR_FT3_PER_PINT_BY_CLASS` 3/4, `HEPA_LOADING` 2/4
 - **calc-stageproduction.js** (8): `MIRED_CORRECTIONS` 8/9
@@ -197,6 +199,6 @@ feeds. `*` means the table finished the second round.
 - **calc-wind.js** (5): `_LANCZOS` 5/9
 - **calc-lineworker.js** (4): `_NESC_DISTRICTS` 4/12
 - **calc-winterops.js** (4): `_NACL_FREEZE_F` 4/14
-- **calc-labmolecular.js** (2): `NUCLEIC_ACID_FACTORS` 2/4
+- **calc-labmolecular.js** (2): `NUCLEIC_ACID_FACTORS` 2/4 (HELD)
 - **calc-specialtytrades.js** (2): `GLASS_TYPE_FACTOR` 2/3
 - **calc-realestate.js** (1): `SECTION_121_CAP` 1/4
