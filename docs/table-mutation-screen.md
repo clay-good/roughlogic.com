@@ -102,6 +102,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `_NEC_430_7B_KVA_PER_HP` (NEC Table 430.7(B) locked-rotor code letters) in `calc-motor.js` | All 19 code letters verified against NEC Table 430.7(B) (upper end of each band; V = 22.4 and up) and held by `test/unit/nec-430-7b-code-letters.test.js`, driving `computeMotorLockedRotorKva` (returns kva_per_hp), plus the rises-A-to-V monotonicity and the rejection of the unused letters I/O/Q. A wrong value mis-states the inrush. 17 of 19 were untested. |
 | `_PV_EGC_TABLE_CU` (NEC Table 250.122 copper EGC) in `calc-solarfield.js` | A separate copy of NEC Table 250.122 (from `EGC_TABLE_AWG` in calc-electrical), so it can drift on its own; all 11 rows verified against the standard and held by `test/unit/pv-egc-table-250-122.test.js`, driving `computeSolarEgc69045` at each OCPD ceiling and mid-gap, plus the EGC-never-shrinks-as-OCPD-grows shape. An undersized grounding conductor is a fault-clearing defect. 10 of 11 were untested. |
 | `MARIN_RELIABILITY` and `MARIN_KC` (Shigley endurance-limit factors) in `calc-machining.js` | Held by `test/unit/marin-fatigue-factors.test.js`, driving `computeEnduranceLimitMarin` (returns ke, kc). The reliability factors are verified against Shigley Table 6-5 AND the k_e = 1 - 0.08 z_a formula (plus falls-with-reliability); the load factors against the standard 1.0/0.85/0.59 for bending/axial/torsion (plus the ordering). A wrong factor mis-states the fatigue endurance limit. 3/5 and 1/3 were untested. |
+| `POOL_CHLORINE_TYPES` (available-chlorine fractions) in `calc-water.js` | The exported product strengths (calcium hypochlorite 65%, trichlor 90%, liquid bleach 12.5%) verified against standard product chemistry and held by `test/unit/pool-chlorine-types.test.js`, with the fraction-in-(0,1] bound, the trichlor > cal hypo > bleach ordering, and a behavioral check that a stronger dry product needs less weight for the same dose (via `computePoolTurnover`). A wrong strength mis-doses the pool. 2 of 3 were untested. |
 
 ## What to do next
 
@@ -202,7 +203,7 @@ feeds. `*` means the table finished the second round.
 - **calc-debris.js** (7): `_VCM` 2/4*, `_V_MULT` 1/3*, `_FIXED_RANGE_CY` 1/8*, `_CY_PER_TON` 1/3*, `_CATEGORY_CY` 1/5*, `_B_MULT` 1/3*
 - **calc-references.js** (7): `SALES_TAX_NEXUS` 7/64
 - **calc-shop.js** (7): `DUST_DUCT_SIZES_IN` 7/10
-- **calc-water.js** (7): `COAGULANT_PRODUCTS` 5/8, `POOL_CHLORINE_TYPES` 2/3
+- **calc-water.js** (7): `COAGULANT_PRODUCTS` 5/8, `POOL_CHLORINE_TYPES` 2/3 (HELD)
 - **calc-elecdesign.js** (6): `IEEE80_KF` 6/7
 - **calc-finish.js** (6): `_GUTTER_PITCH` 4/5, `_THINSET_COVERAGE` 1/3, `_FLOORING_WASTE` 1/3
 - **calc-oilgas.js** (6): `_DAK` 5/12, `_OG_CLASS_DESIGN_FACTOR` 1/4
