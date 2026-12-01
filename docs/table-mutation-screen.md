@@ -59,6 +59,31 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 ## What to do next
 
+**Status (2026-12-01):** a holding-test pass closed out the crisp, independently
+verifiable standard tables -- ~30 tables across NEC, IEEE, NEMA, NFPA 70E, ASTM,
+ASME, FMCSA, FDA Food Code, GSA and the SI/US-customary unit definitions (see the
+"What is done" rows above). Every one was already correct; no wrong values were
+found, which is strong evidence the reference data is well maintained. Each test
+authors its expected values from the standard (never the code) and was
+mutation-checked (change a literal -> the test fails; restore -> it passes).
+
+What is deliberately **not** held, and why, so a later pass does not waste effort:
+- **Fit-coefficient / convention / manufacturer-varying tables** -- author only
+  from a crisp published standard, never the code. Skipped: `GEAR_TOOTH_SYSTEMS`
+  (Lewis form-factor a/b fits), `SUPPORT_SPACING_TABLE` (plumbing hanger spacing,
+  varies by code edition and IPC-vs-UPC), `GENERATOR_KW_STEPS` (manufacturer
+  ladder), `LV_DC_TOLERANCE_TABLE` (mostly industry practice; only its two ABYC
+  E-11 values are a standard), `_COAX_DEFAULT_LOSS` / `_BATTERY_STANDARD_AH`
+  (manufacturer), `CABLE_BEND_RADIUS_TABLE` (Southwire/AFC/Belden/Corning).
+- **UI-prefill-only tables** that no compute function reads, so a holding test has
+  nothing to drive: `_FIBER_DEFAULT_ATT` (and its 850 nm MMF value, 3.0 vs 3.5
+  dB/km, is edition-dependent between TIA-568.3-D and -E -- confirm against the
+  standard text, not a bug).
+- **Large empirical tables** (`BACKFLOW_CURVES`, `ROOF_HORIZ_2027`, `TR55_*`,
+  `REFRIGERANTS`, `_ADPI_TABLE`, `SCRIBNER_*`, `NMFC_DENSITY_BRACKETS`, ...) whose
+  canonical values need a primary source that is paid or refuses scripted fetch.
+  These are the remaining bulk of the screen's survivors.
+
 1. Start with tables where a wrong value could hurt someone and a free primary source
    exists. **Compare the values with the publisher.** A test that copies the code's own
    numbers verifies nothing.
