@@ -87,6 +87,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `_AMBIENT_FACTORS` (NEC Table 310.15(B)(1) ambient-temperature correction factors) in `calc-electrical.js` | All 39 cells across the 60/75/90 C columns verified against NEC 310.15(B)(1) and now held by `test/unit/nec-310-15-ambient-factors.test.js`, which drives each cell through `computeAmbientAmpacityAdjust` (base 100 A, 3 conductors so fill is 1.0) and compares to factors authored from the standard, plus the 1.00-at-30 C basis anchor and the strictly-falling-with-ambient shape. The table was correct; the screen's 61 of 78 survivors were untested. An under-derating factor overheats the conductor, so this is a safety hold. |
 | `_STD_SIZE_CMILS` (NEC Chapter 9 Table 8 conductor circular-mil areas) in `calc-electrical.js` | The kcmil ladder (250 .. 2000 kcmil plus 4/0) -- the part the screen flagged (25 of 28 untested) -- is now held by `test/unit/nec-ch9-t8-kcmil-ladder.test.js`. The table's only reader is `computeBondingJumper`'s NEC 250.102(C)(1) 12.5% rule, so the test sweeps `service_kcmil` to drive `0.125 x area` across the ladder and pins each rung as the unique round-up answer, plus strict increase. The kcmil areas are definitional (K kcmil = K x 1000 cmil) and 4/0 = 211,600 cmil is Table 8. The AWG rows below (14 .. 3/0) repeat the ASTM B258 areas already held by `awg-circular-mils-table.test.js`. All correct. |
 | `SPRINKLER_HAZARD_MIN_DENSITY` and `SPRINKLER_HAZARD_MIN_AREA_FT2` (NFPA 13 density/area method) in `calc-fire.js` | Both exported tables verified against NFPA 13 and now held by `test/unit/nfpa13-sprinkler-density-area.test.js`: minimum design density (Light 0.10, OH1 0.15, OH2 0.20, EH1 0.30, EH2 0.40 gpm/ft^2) and baseline design area (1500 ft^2 light/ordinary, 2500 ft^2 extra), plus the strictly-rising-density / non-decreasing-area shape and an exact key set. An under-stated density is a life-safety defect. The values were correct; 4 of 5 in each were untested. |
+| `SPL_OCTAVE_BANDS_HZ` (ISO 266 octave-band centers) in `calc-stage.js` | The exported 125 Hz .. 8 kHz octave-band center list verified against ISO 266 and held by `test/unit/iso266-octave-bands.test.js` (exact values plus each band = 2x the one below). 5 of 7 were untested. |
+| `_K_RATINGS` (UL 1561 / IEEE C57.110 K-factor transformer ratings) in `calc-powerquality.js` | The standard K-rating ladder (1, 4, 9, 13, 20, 30, 40) held by `test/unit/ul1561-k-factor-ratings.test.js`, which drives each rung through `computeTransformerKFactor` (fundamental + one harmonic tuned to a target K-factor) and checks the round-up, plus strict increase. An under-rated unit overheats on harmonic load. 4 of 7 were untested. |
 
 ## What to do next
 
@@ -168,7 +170,7 @@ feeds. `*` means the table finished the second round.
 - **calc-airquality.js** (37): `_PG_SIGMA` 37/48*
 - **calc-hvacservice.js** (36): `_STD_OCPD_A` 23/30 (HELD), `_V594_FUELS` 4/12, `_BEF_MIN` 3/4, `DUCT_LEAKAGE_LIMITS_2024` 3/12, `DUCT_LEAKAGE_LIMITS_2021` 2/4, `_V609_AFR` 1/3
 - **calc-electricalreferences.js** (33): `_BURIAL_COVER` 33/35
-- **calc-stage.js** (33): `TRUSS_CAPACITY_CURVES` 25/36, `SPL_OCTAVE_BANDS_HZ` 5/7, `RIGGING_HARDWARE` 3/5
+- **calc-stage.js** (33): `TRUSS_CAPACITY_CURVES` 25/36, `SPL_OCTAVE_BANDS_HZ` 5/7 (HELD), `RIGGING_HARDWARE` 3/5
 - **calc-rescue.js** (23): `_V27_DD_EFFICIENCY` 17/20, `ROPE_RIGS` 6/14
 - **calc-process.js** (20): `_RFD_ALLOY` 13/15, `_RFD_SAND` 3/4, `_RFD_SUPERHEAT_C` 2/12, `_RFD_COOLING` 2/3
 - **calc-lab.js** (15): `_VDW_CONSTANTS` 15/18
@@ -181,7 +183,7 @@ feeds. `*` means the table finished the second round.
 - **calc-gas.js** (9): `_FUEL_DEFAULTS` 6/6, `_IFGC_CR` 2/2, `GAS_PROPERTIES` 1/4
 - **calc-arborist.js** (8): `GREEN_DENSITY` 6/12*, `_V608_TOLERANCE` 2/3*
 - **calc-masonry.js** (8): `_PRISM_FM_TABLE` 8/18
-- **calc-powerquality.js** (8): `_MG1_DERATE` 4/12, `_K_RATINGS` 4/7
+- **calc-powerquality.js** (8): `_MG1_DERATE` 4/12, `_K_RATINGS` 4/7 (HELD)
 - **calc-restoration.js** (8): `WATER_CLASS_LOAD_GAL_FT2` 3/4, `IICRC_LGR_FT3_PER_PINT_BY_CLASS` 3/4, `HEPA_LOADING` 2/4
 - **calc-stageproduction.js** (8): `MIRED_CORRECTIONS` 8/9
 - **calc-debris.js** (7): `_VCM` 2/4*, `_V_MULT` 1/3*, `_FIXED_RANGE_CY` 1/8*, `_CY_PER_TON` 1/3*, `_CATEGORY_CY` 1/5*, `_B_MULT` 1/3*
