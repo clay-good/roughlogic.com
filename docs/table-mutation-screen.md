@@ -99,6 +99,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `_B16_5_GROUP_1_1` (ASME B16.5 flange P-T ratings, carbon steel) in `calc-pipefit.js` | All 42 cells (6 classes x 7 temperatures) verified against ASME B16.5 Table 2-1.1 Material Group 1.1 and held by `test/unit/asme-b16-5-flange-ratings.test.js`, driving `computeFlangeRating` (returns mawp_psig) at each table temperature, with the Class 150 = 285 psig at 100 F anchor, the falls-with-temperature shape within a class, and the rises-with-class shape at each temperature. An over-stated rating is a pressure-boundary failure. The Class 900 row was itself corrected (from a Class-600 scaling) back in 2026-09-25; 38 of 42 were untested. |
 | `_PIPE_ALPHA` (pipe thermal-expansion coefficients) in `calc-pipefit.js` | The 7 material CTEs verified against the standard values and held by `test/unit/pipe-thermal-expansion-alpha.test.js`, driving `computeColdSpring` (returns alpha_per_f), plus the physical ordering (metals expand less than plastics, PEX most, ductile iron < steel < copper < aluminum). 6 of 7 were untested. |
 | `_MSS_SP58_ROD_LB` (MSS SP-58 hanger-rod safe loads) in `calc-pipefit.js` -- **shape hold** | The absolute loads use a 10,700 psi root-area basis that varies by edition, so `test/unit/mss-sp58-rod-load-shape.test.js` holds the ladder's shape through `computeHangerRodSizing`: the sizing routine walks the rods in ascending order as load rises, each safe load and its implied root area (load/10,700) increases with diameter, and an over-range load is refused rather than mis-sized. 7 of 10 were untested. |
+| `_NEC_430_7B_KVA_PER_HP` (NEC Table 430.7(B) locked-rotor code letters) in `calc-motor.js` | All 19 code letters verified against NEC Table 430.7(B) (upper end of each band; V = 22.4 and up) and held by `test/unit/nec-430-7b-code-letters.test.js`, driving `computeMotorLockedRotorKva` (returns kva_per_hp), plus the rises-A-to-V monotonicity and the rejection of the unused letters I/O/Q. A wrong value mis-states the inrush. 17 of 19 were untested. |
 
 ## What to do next
 
@@ -172,7 +173,7 @@ feeds. `*` means the table finished the second round.
 - **calc-trucking.js** (52): `NMFC_DENSITY_BRACKETS` 23/36, `TRAILER_DIMENSIONS_IN` 18/24, `DIM_DIVISORS` 5/8, `REEFER_BURN_GPH` 3/4, `HOS_PROFILES` 3/20
 - **calc-mechanic.js** (51): `_AWG_CIRCULAR_MILS` 14/14, `SPRING_MATERIALS` 10/15, `FUEL_PROPERTIES` 9/12, `HYD_LINE_BANDS` 4/6, `GEAR_TOOTH_SYSTEMS` 4/6, `FASTENER_MODULUS_PSI` 4/5, `SHAFT_MATERIALS` 2/6, `PAD_WEAR_RATE` 2/3, `_BMEP_FACTOR` 1/2, `_ANODE_CAPACITY_AH_PER_LB` 1/3
 - **calc-riggingfield.js** (50): `WIRE_ROPE_CLIP_ROWS` 50/58
-- **calc-motor.js** (49): `_OCPD_STANDARD_SIZES` 32/37, `_NEC_430_7B_KVA_PER_HP` 17/19
+- **calc-motor.js** (49): `_OCPD_STANDARD_SIZES` 32/37, `_NEC_430_7B_KVA_PER_HP` 17/19 (HELD)
 - **calc-solar.js** (48): `_PV_STD_OCPD_A` 19/22, `_EV_BREAKER_SIZES` 16/18, `_NEC_310_16_CU_75C` 13/13
 - **calc-floodfight.js** (47): `_MH_TABLE` 47/50
 - **calc-rigging.js** (45): `DD_CURVE` 19/22, `_WIRE_ROPE_STD_DIA` 12/14, `EYEBOLT_DERATE` 8/10, `SHACKLE_DERATE` 6/6
