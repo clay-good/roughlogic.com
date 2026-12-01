@@ -100,6 +100,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `_PIPE_ALPHA` (pipe thermal-expansion coefficients) in `calc-pipefit.js` | The 7 material CTEs verified against the standard values and held by `test/unit/pipe-thermal-expansion-alpha.test.js`, driving `computeColdSpring` (returns alpha_per_f), plus the physical ordering (metals expand less than plastics, PEX most, ductile iron < steel < copper < aluminum). 6 of 7 were untested. |
 | `_MSS_SP58_ROD_LB` (MSS SP-58 hanger-rod safe loads) in `calc-pipefit.js` -- **shape hold** | The absolute loads use a 10,700 psi root-area basis that varies by edition, so `test/unit/mss-sp58-rod-load-shape.test.js` holds the ladder's shape through `computeHangerRodSizing`: the sizing routine walks the rods in ascending order as load rises, each safe load and its implied root area (load/10,700) increases with diameter, and an over-range load is refused rather than mis-sized. 7 of 10 were untested. |
 | `_NEC_430_7B_KVA_PER_HP` (NEC Table 430.7(B) locked-rotor code letters) in `calc-motor.js` | All 19 code letters verified against NEC Table 430.7(B) (upper end of each band; V = 22.4 and up) and held by `test/unit/nec-430-7b-code-letters.test.js`, driving `computeMotorLockedRotorKva` (returns kva_per_hp), plus the rises-A-to-V monotonicity and the rejection of the unused letters I/O/Q. A wrong value mis-states the inrush. 17 of 19 were untested. |
+| `_PV_EGC_TABLE_CU` (NEC Table 250.122 copper EGC) in `calc-solarfield.js` | A separate copy of NEC Table 250.122 (from `EGC_TABLE_AWG` in calc-electrical), so it can drift on its own; all 11 rows verified against the standard and held by `test/unit/pv-egc-table-250-122.test.js`, driving `computeSolarEgc69045` at each OCPD ceiling and mid-gap, plus the EGC-never-shrinks-as-OCPD-grows shape. An undersized grounding conductor is a fault-clearing defect. 10 of 11 were untested. |
 
 ## What to do next
 
@@ -190,7 +191,7 @@ feeds. `*` means the table finished the second round.
 - **calc-concrete.js** (11): `_DEFL_COEFF` 7/17*, `_RC_HMIN_DENOMS` 4/8*
 - **calc-treatment.js** (11): `_WATER_VISCOSITY_PAS` 9/18 (HELD), `_POOL_CL_PRODUCTS` 2/4
 - **calc-field.js** (10): `TERRAIN_FACTORS` 4/5, `WATER_LITERS_BASELINE` 3/4, `EXERTION_KCAL_FACTOR` 3/4
-- **calc-solarfield.js** (10): `_PV_EGC_TABLE_CU` 10/11
+- **calc-solarfield.js** (10): `_PV_EGC_TABLE_CU` 10/11 (HELD)
 - **calc-gas.js** (9): `_FUEL_DEFAULTS` 6/6, `_IFGC_CR` 2/2, `GAS_PROPERTIES` 1/4 (HELD)
 - **calc-arborist.js** (8): `GREEN_DENSITY` 6/12*, `_V608_TOLERANCE` 2/3*
 - **calc-masonry.js** (8): `_PRISM_FM_TABLE` 8/18 (shape HELD)
