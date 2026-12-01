@@ -91,6 +91,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `_K_RATINGS` (UL 1561 / IEEE C57.110 K-factor transformer ratings) in `calc-powerquality.js` | The standard K-rating ladder (1, 4, 9, 13, 20, 30, 40) held by `test/unit/ul1561-k-factor-ratings.test.js`, which drives each rung through `computeTransformerKFactor` (fundamental + one harmonic tuned to a target K-factor) and checks the round-up, plus strict increase. An under-rated unit overheats on harmonic load. 4 of 7 were untested. |
 | `NUCLEIC_ACID_FACTORS` (A260 mass-coefficient conversion) in `calc-labmolecular.js` | The four spectrophotometry factors (dsDNA 50, ssRNA 40, ssDNA 33, oligo 33 ug/mL per OD260) verified against the standard convention and held by `test/unit/a260-nucleic-acid-factors.test.js`, driving `computeNucleicAcidA260` for each type, plus the dsDNA > RNA > ssDNA ordering and the linear scaling with absorbance and dilution. 2 of 4 were untested. |
 | `_PRISM_FM_TABLE` (TMS 602 concrete-masonry unit-strength method) in `calc-masonry.js` -- **shape hold only** | The exact f'm values need the paywalled TMS 602 Table 2, so `test/unit/tms602-prism-fm-shape.test.js` pins only the required relationships through `computeMasonryPrismFm`: f'm rises with unit strength, f'm never exceeds the unit strength, and Type M/S yields a higher f'm than Type N at the same unit strength. This catches an ordering/magnitude-breaking transcription error but NOT a wrong-but-still-ordered value; a later pass with the standard should value-verify the 18 numbers. 8 of 18 were untested. |
+| `_WATER_VISCOSITY_PAS` (water dynamic viscosity 0-40 C) in `calc-treatment.js` | All 9 viscosities verified against the standard water table and held by `test/unit/water-dynamic-viscosity.test.js`, driving `computeFlocculationGValue` (which returns mu) at each breakpoint, with the 20 C = 1.002 mPa.s and 25 C = 0.890 mPa.s anchors called out and the falls-as-it-warms shape. Viscosity sets the G-value, so a wrong value mis-sizes the flocculator. 9 of 18 were untested. |
 
 ## What to do next
 
@@ -179,7 +180,7 @@ feeds. `*` means the table finished the second round.
 - **calc-fire.js** (14): `SPRINKLER_HAZARD_MIN_DENSITY` 4/5 (HELD), `SPRINKLER_HAZARD_MIN_AREA_FT2` 4/5 (HELD), `HOSE_FRICTION_COEFFICIENTS` 3/6, `MASTER_STREAM_TYPES` 2/6, `NFPA1142_TANKER_SIZES_GAL` 1/4
 - **calc-relief.js** (12): `_SAFE_ROOM` 7/10, `_POD_TYPES` 3/15, `_USABLE_REDUCTION` 2/3
 - **calc-concrete.js** (11): `_DEFL_COEFF` 7/17*, `_RC_HMIN_DENOMS` 4/8*
-- **calc-treatment.js** (11): `_WATER_VISCOSITY_PAS` 9/18, `_POOL_CL_PRODUCTS` 2/4
+- **calc-treatment.js** (11): `_WATER_VISCOSITY_PAS` 9/18 (HELD), `_POOL_CL_PRODUCTS` 2/4
 - **calc-field.js** (10): `TERRAIN_FACTORS` 4/5, `WATER_LITERS_BASELINE` 3/4, `EXERTION_KCAL_FACTOR` 3/4
 - **calc-solarfield.js** (10): `_PV_EGC_TABLE_CU` 10/11
 - **calc-gas.js** (9): `_FUEL_DEFAULTS` 6/6, `_IFGC_CR` 2/2, `GAS_PROPERTIES` 1/4
