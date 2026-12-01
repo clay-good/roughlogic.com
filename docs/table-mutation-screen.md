@@ -92,6 +92,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `NUCLEIC_ACID_FACTORS` (A260 mass-coefficient conversion) in `calc-labmolecular.js` | The four spectrophotometry factors (dsDNA 50, ssRNA 40, ssDNA 33, oligo 33 ug/mL per OD260) verified against the standard convention and held by `test/unit/a260-nucleic-acid-factors.test.js`, driving `computeNucleicAcidA260` for each type, plus the dsDNA > RNA > ssDNA ordering and the linear scaling with absorbance and dilution. 2 of 4 were untested. |
 | `_PRISM_FM_TABLE` (TMS 602 concrete-masonry unit-strength method) in `calc-masonry.js` -- **shape hold only** | The exact f'm values need the paywalled TMS 602 Table 2, so `test/unit/tms602-prism-fm-shape.test.js` pins only the required relationships through `computeMasonryPrismFm`: f'm rises with unit strength, f'm never exceeds the unit strength, and Type M/S yields a higher f'm than Type N at the same unit strength. This catches an ordering/magnitude-breaking transcription error but NOT a wrong-but-still-ordered value; a later pass with the standard should value-verify the 18 numbers. 8 of 18 were untested. |
 | `_WATER_VISCOSITY_PAS` (water dynamic viscosity 0-40 C) in `calc-treatment.js` | All 9 viscosities verified against the standard water table and held by `test/unit/water-dynamic-viscosity.test.js`, driving `computeFlocculationGValue` (which returns mu) at each breakpoint, with the 20 C = 1.002 mPa.s and 25 C = 0.890 mPa.s anchors called out and the falls-as-it-warms shape. Viscosity sets the G-value, so a wrong value mis-sizes the flocculator. 9 of 18 were untested. |
+| `GAS_PROPERTIES` (natural gas / propane SG + heating value) in `calc-gas.js` | The exported table verified against the NFPA 54 reference figures (NG 0.60 SG / 1030 Btu/ft^3, propane 1.52 SG / 2516 Btu/ft^3) and held by `test/unit/gas-properties.test.js`, plus the leak-safety invariants (NG lighter than air, propane heavier) and propane > NG in both energy/ft^3 and SG. 1 of 4 was untested. |
+| `_MG1_DERATE` (NEMA MG-1 voltage-unbalance motor derate) in `calc-powerquality.js` -- **shape hold only** | The interior derate factors are read off the MG-1 figure (vary by edition), so `test/unit/nema-mg1-unbalance-derate-shape.test.js` holds only the curve's required shape through `computeMotorUnbalanceDerate`: balanced -> 1.00, factor in (0,1] and never rising with unbalance, and do-not-operate above 5%. Catches a sign/ordering error but not a wrong-but-ordered interior value. 4 of 12 were untested. |
 
 ## What to do next
 
@@ -183,10 +185,10 @@ feeds. `*` means the table finished the second round.
 - **calc-treatment.js** (11): `_WATER_VISCOSITY_PAS` 9/18 (HELD), `_POOL_CL_PRODUCTS` 2/4
 - **calc-field.js** (10): `TERRAIN_FACTORS` 4/5, `WATER_LITERS_BASELINE` 3/4, `EXERTION_KCAL_FACTOR` 3/4
 - **calc-solarfield.js** (10): `_PV_EGC_TABLE_CU` 10/11
-- **calc-gas.js** (9): `_FUEL_DEFAULTS` 6/6, `_IFGC_CR` 2/2, `GAS_PROPERTIES` 1/4
+- **calc-gas.js** (9): `_FUEL_DEFAULTS` 6/6, `_IFGC_CR` 2/2, `GAS_PROPERTIES` 1/4 (HELD)
 - **calc-arborist.js** (8): `GREEN_DENSITY` 6/12*, `_V608_TOLERANCE` 2/3*
 - **calc-masonry.js** (8): `_PRISM_FM_TABLE` 8/18 (shape HELD)
-- **calc-powerquality.js** (8): `_MG1_DERATE` 4/12, `_K_RATINGS` 4/7 (HELD)
+- **calc-powerquality.js** (8): `_MG1_DERATE` 4/12 (shape HELD), `_K_RATINGS` 4/7 (HELD)
 - **calc-restoration.js** (8): `WATER_CLASS_LOAD_GAL_FT2` 3/4, `IICRC_LGR_FT3_PER_PINT_BY_CLASS` 3/4, `HEPA_LOADING` 2/4
 - **calc-stageproduction.js** (8): `MIRED_CORRECTIONS` 8/9
 - **calc-debris.js** (7): `_VCM` 2/4*, `_V_MULT` 1/3*, `_FIXED_RANGE_CY` 1/8*, `_CY_PER_TON` 1/3*, `_CATEGORY_CY` 1/5*, `_B_MULT` 1/3*
