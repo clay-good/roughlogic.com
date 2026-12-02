@@ -263,6 +263,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 - `computeFreshConcreteTemp` → `concrete-fresh-temp.test.js` (ACI 305.1 heat balance: T = [0.22(Ta Wa + Tc Wc) + Tw Ww + Ta Wwa] / [0.22(Wa + Wc) + Ww + Wwa]; uniform-temp identity, moisture-rides-at-Ta, water-vs-cement 1/0.22 leverage, 90 F ceiling pinned at an ~91 F edge batch). Mutation-checked (0.22, moisture-at-Ta, hot ceiling). No wrong value in the code.
 
+- `computeSlabDowelSchedule` → `concrete-slab-dowel-schedule.test.js` (ACI 302 load-transfer dowel count: per-joint = floor((L*12 - 2*clear)/spacing) + 1, total = per-joint * joints, diameter ~ t/8; fencepost +1 pinned on an exact-N-bay joint, t/8 across thicknesses, linear joint-count scaling, whole-joint and clearance-eats-joint refusals). Mutation-checked (fencepost +1, t/8, joint multiplier). No wrong value in the code.
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
