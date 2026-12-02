@@ -44,3 +44,38 @@ test("NEC 314.16(A): computeBoxFill pins every standard box volume", () => {
     assert.equal(r.box_volume_in3, vol, `${box} volume`);
   }
 });
+
+// NEC 314.16(B) also sets the clamp, device, and grounding allowances, all taken
+// on the LARGEST conductor present. The two tests above pin only the per-conductor
+// volumes, so these multipliers were held by no test. A wrong multiplier
+// under-counts fill and passes an overfilled box. Values are the NEC rule, not
+// the code: base two 12 AWG conductors (2 * 2.25 = 4.50 in^3), largest = 12 AWG
+// (2.25 in^3), and read each allowance as the delta from that base.
+const BASE = { box_volume_in3: 1000, conductors_by_size: { "12": 2 }, largest_awg_for_clamp_and_device: "12" };
+const LARGEST = 2.25; // 12 AWG volume
+const baseFill = (over) => computeBoxFill({ ...BASE, devices: 0, internal_clamps: false, grounding_conductors: 0, ...over }).fill_in3;
+
+test("NEC 314.16(B)(4): a device (yoke/strap) counts twice the largest conductor", () => {
+  assert.ok(Math.abs((baseFill({ devices: 1 }) - baseFill({})) - 2 * LARGEST) < 1e-9, "one device = 2 * largest");
+  assert.ok(Math.abs((baseFill({ devices: 3 }) - baseFill({})) - 6 * LARGEST) < 1e-9, "three devices = 6 * largest");
+});
+
+test("NEC 314.16(B)(2): internal cable clamps count one largest conductor, total", () => {
+  assert.ok(Math.abs((baseFill({ internal_clamps: true }) - baseFill({})) - LARGEST) < 1e-9, "clamps present = 1 * largest");
+});
+
+test("NEC 314.16(B)(5): one grounding allowance for up to four EGCs, a quarter each beyond", () => {
+  const g = (n) => computeBoxFill({ ...BASE, grounding_conductors: n }).grounding_in3;
+  assert.equal(g(0), 0, "no EGC -> 0");
+  assert.ok(Math.abs(g(1) - LARGEST) < 1e-9, "1 EGC -> 1 * largest");
+  assert.ok(Math.abs(g(4) - LARGEST) < 1e-9, "4 EGC -> 1 * largest (one allowance for up to four)");
+  assert.ok(Math.abs(g(5) - 1.25 * LARGEST) < 1e-9, "5 EGC -> 1.25 * largest");
+  assert.ok(Math.abs(g(8) - 2 * LARGEST) < 1e-9, "8 EGC -> 2 * largest");
+});
+
+test("NEC 314.16(B): the documented example totals the conductor, device, and clamp allowances", () => {
+  // 6x12 AWG + 1 device + clamps, largest 12 AWG: 6*2.25 + 2*2.25 + 2.25.
+  const r = computeBoxFill({ box_volume_in3: 22.5, conductors_by_size: { "12": 6 }, devices: 1, internal_clamps: true, largest_awg_for_clamp_and_device: "12" });
+  assert.equal(r.fill_in3, 6 * 2.25 + 2 * 2.25 + 2.25, "example fill");
+  assert.equal(r.pass, true, "22.5 in^3 box just holds 22.5 in^3 of fill");
+});
