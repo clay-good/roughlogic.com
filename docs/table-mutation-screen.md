@@ -115,6 +115,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `TRAILER_DIMENSIONS_IN` (trailer/container dimensions) in `calc-trucking.js` | The exported L/W/H and payload held by `test/unit/trailer-dimensions-table.test.js`: the road-trailer interior lengths are pinned as nominal length x 12 in (53/48/28/40 ft), the ocean payloads to the post-2005 ISO 668 gross (ocean 20 ft = 62,000 lb) with an explicit guard against the old 47,500 lb pre-2005 value returning, plus the length ordering, reefer-narrower-than-dry-van, and positivity. 18 of 24 were untested. |
 | `GREEN_DENSITY` (green wood density by species) in `calc-arborist.js` -- **bound/relationship hold** | The FPL Technical Note 218 green weights can be off ~20% per piece, so `test/unit/green-wood-density.test.js` holds the relationships (not exact values) through `computeLogLimbWeight`: every density in a plausible 30-70 lb/ft^3 range, dense hardwoods heavier than light softwoods (and generic hardwood over softwood), section weight scales with density, and a misspelled species is rejected rather than weighed as something lighter (a documented past bug). 6 of 12 were untested. |
 | `_OG_CLASS_DESIGN_FACTOR` (ASME B31.8 pipeline design factors) in `calc-oilgas.js` | All 4 class-location factors verified against ASME B31.8 Table 841.1.6-1 (0.72/0.60/0.50/0.40) and held by `test/unit/asme-b31-8-design-factors.test.js`, driving `computePipelineMaoBarlow` -- both the returned design_factor and the per-class MAOP (= Barlow yield x F) -- plus the falls-as-the-class-develops monotonicity. An over-stated factor over-pressures the line. 1 of 4 was untested. |
+| `_FEXX` (AWS weld electrode tensile strengths) in `calc-metalair.js` | All 6 classifications held by `test/unit/weld-electrode-strength.test.js`, driving `computeGrooveWeldStrength` (returns F_Exx_ksi). The expected value is parsed from the classification itself (the XX in an AWS A5.1 electrode number IS its minimum tensile strength in ksi -- E70 = 70), a first-principles check, plus the rises-with-classification monotonicity and the rejection of an off-table electrode (which used to run as E70). An over-stated F_EXX over-rates the weld. 5 of 6 were untested. |
 
 ## What to do next
 
@@ -219,7 +220,7 @@ feeds. `*` means the table finished the second round.
 - **calc-elecdesign.js** (6): `IEEE80_KF` 6/7
 - **calc-finish.js** (6): `_GUTTER_PITCH` 4/5, `_THINSET_COVERAGE` 1/3, `_FLOORING_WASTE` 1/3
 - **calc-oilgas.js** (6): `_DAK` 5/12, `_OG_CLASS_DESIGN_FACTOR` 1/4 (HELD)
-- **calc-metalair.js** (5): `_FEXX` 5/6
+- **calc-metalair.js** (5): `_FEXX` 5/6 (HELD)
 - **calc-wind.js** (5): `_LANCZOS` 5/9
 - **calc-lineworker.js** (4): `_NESC_DISTRICTS` 4/12
 - **calc-winterops.js** (4): `_NACL_FREEZE_F` 4/14
