@@ -121,6 +121,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `_J1` (OSHA 29 CFR 1910.141 Table J-1 toilets) in `calc-reliefwater.js` | The water-closet ladder verified against OSHA Table J-1 and held by `test/unit/osha-table-j1-toilets.test.js` via `computeOshaToiletCount` (general industry), at every band edge plus the over-150 "+1 per 40" extension and the never-decreases monotonicity. Too few fixtures is a sanitation violation. 4 of 12 were untested. |
 | `_NACL_FREEZE_F` (NaCl brine freeze-point curve) in `calc-winterops.js` | The sodium-chloride phase-diagram points verified against the standard curve and held by `test/unit/nacl-brine-freeze-point.test.js` via `computeBrineBatchSalinity` (returns freeze_point_f, interpolated so a float tolerance applies): the breakpoints (5%->26.6 .. 23.3%->-6.0 degF), pure water ~32 degF, the fall to the 23.3% eutectic as the minimum, and the rise on the hydrohalite branch. A freeze point too low leaves ice on the road. 4 of 14 were untested. |
 | `GLASS_TYPE_FACTOR` (ASTM E1300 glass type factors) in `calc-specialtytrades.js` | The exported type factors (annealed 1.0, heat-strengthened 2.0, fully tempered 4.0) verified against ASTM E1300 and held by `test/unit/astm-e1300-glass-type-factor.test.js`, both directly and via the type_factor `computeGlassThicknessWind` returns, plus the annealed < heat-strengthened < tempered ordering. An over-stated factor over-rates the glass. 2 of 3 were untested. |
+| `MIRED_CORRECTIONS` (color-correction gel mired shifts) in `calc-stageproduction.js` | The exported CTB/CTO gel mired shifts (Full CTO +167 .. Full CTB -131) verified against the Lee filter values and held by `test/unit/mired-gel-corrections.test.js` via deep-equal, with the CTB-cools-(negative) / CTO-warms-(positive) sign rule and the monotonic increase from Full CTB to Full CTO. 8 of 9 were untested. |
 
 ## What to do next
 
@@ -217,7 +218,7 @@ feeds. `*` means the table finished the second round.
 - **calc-masonry.js** (8): `_PRISM_FM_TABLE` 8/18 (shape HELD)
 - **calc-powerquality.js** (8): `_MG1_DERATE` 4/12 (shape HELD), `_K_RATINGS` 4/7 (HELD)
 - **calc-restoration.js** (8): `WATER_CLASS_LOAD_GAL_FT2` 3/4 (HELD), `IICRC_LGR_FT3_PER_PINT_BY_CLASS` 3/4 (HELD), `HEPA_LOADING` 2/4
-- **calc-stageproduction.js** (8): `MIRED_CORRECTIONS` 8/9
+- **calc-stageproduction.js** (8): `MIRED_CORRECTIONS` 8/9 (HELD)
 - **calc-debris.js** (7): `_VCM` 2/4*, `_V_MULT` 1/3*, `_FIXED_RANGE_CY` 1/8*, `_CY_PER_TON` 1/3*, `_CATEGORY_CY` 1/5*, `_B_MULT` 1/3*
 - **calc-references.js** (7): `SALES_TAX_NEXUS` 7/64
 - **calc-shop.js** (7): `DUST_DUCT_SIZES_IN` 7/10
