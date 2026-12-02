@@ -120,6 +120,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `_BAFFLING` (EPA SWTR baffling factors, relief-water copy) in `calc-reliefwater.js` | The 5 baffling-condition T10/T factors (unbaffled 0.1 .. perfect 1.0) verified against the EPA SWTR Guidance Manual and held by `test/unit/epa-swtr-baffling-reliefwater.test.js` via `computeContactTimeBaffling`, with the rises-with-quality / in-(0,1] shape. A separate copy from the calc-water _BAFFLING, so it can drift on its own. Too high a factor under-doses. 3 of 5 were untested. |
 | `_J1` (OSHA 29 CFR 1910.141 Table J-1 toilets) in `calc-reliefwater.js` | The water-closet ladder verified against OSHA Table J-1 and held by `test/unit/osha-table-j1-toilets.test.js` via `computeOshaToiletCount` (general industry), at every band edge plus the over-150 "+1 per 40" extension and the never-decreases monotonicity. Too few fixtures is a sanitation violation. 4 of 12 were untested. |
 | `_NACL_FREEZE_F` (NaCl brine freeze-point curve) in `calc-winterops.js` | The sodium-chloride phase-diagram points verified against the standard curve and held by `test/unit/nacl-brine-freeze-point.test.js` via `computeBrineBatchSalinity` (returns freeze_point_f, interpolated so a float tolerance applies): the breakpoints (5%->26.6 .. 23.3%->-6.0 degF), pure water ~32 degF, the fall to the 23.3% eutectic as the minimum, and the rise on the hydrohalite branch. A freeze point too low leaves ice on the road. 4 of 14 were untested. |
+| `GLASS_TYPE_FACTOR` (ASTM E1300 glass type factors) in `calc-specialtytrades.js` | The exported type factors (annealed 1.0, heat-strengthened 2.0, fully tempered 4.0) verified against ASTM E1300 and held by `test/unit/astm-e1300-glass-type-factor.test.js`, both directly and via the type_factor `computeGlassThicknessWind` returns, plus the annealed < heat-strengthened < tempered ordering. An over-stated factor over-rates the glass. 2 of 3 were untested. |
 
 ## What to do next
 
@@ -229,5 +230,5 @@ feeds. `*` means the table finished the second round.
 - **calc-lineworker.js** (4): `_NESC_DISTRICTS` 4/12 (HELD)
 - **calc-winterops.js** (4): `_NACL_FREEZE_F` 4/14 (HELD)
 - **calc-labmolecular.js** (2): `NUCLEIC_ACID_FACTORS` 2/4 (HELD)
-- **calc-specialtytrades.js** (2): `GLASS_TYPE_FACTOR` 2/3
+- **calc-specialtytrades.js** (2): `GLASS_TYPE_FACTOR` 2/3 (HELD)
 - **calc-realestate.js** (1): `SECTION_121_CAP` 1/4
