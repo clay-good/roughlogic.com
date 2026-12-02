@@ -110,6 +110,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `FUEL_PROPERTIES` (fuel heating value + density) in `calc-mechanic.js` | The exported LHV (Btu/gal) and density (lb/gal) of 6 fuels verified against the DOE AFDC / GREET references (diesel 128,488, CNG-GGE 114,106, E85 83,950, etc.) and held by `test/unit/fuel-properties-table.test.js`, with the physics ordering (diesel > gasoline > E85 per gallon, Jet A between, diesel denser than gasoline) and a plausible-range bound. 9 of 12 were untested. |
 | `SPRING_MATERIALS` (spring-wire G, E, density) in `calc-mechanic.js` | All 15 values (shear modulus, Young's modulus, density for 5 wire materials) verified against Shigley Table 10-5 and held by `test/unit/spring-materials-table.test.js`, with the physics invariants: G < E and G/E in the metal range (0.35-0.5), and the steels stiffer and less dense than phosphor bronze. A wrong modulus mis-rates the spring. 10 of 15 were untested. |
 | `SHAFT_MATERIALS` and `FASTENER_MODULUS_PSI` (elastic moduli) in `calc-mechanic.js` | Both exported tables verified against standard engineering material data and held by `test/unit/shaft-fastener-materials.test.js`: shaft steel 200 GPa/7850, aluminum 70 GPa/2700, carbon 130 GPa/1600; fastener steel 30e6, stainless 28e6, inconel 31e6, titanium 16.5e6, aluminum 10e6 psi -- with the material orderings (steel stiffest/densest; inconel >= steel > stainless > titanium > aluminum). 2/6 and 4/5 were untested. |
+| `IICRC_LGR_FT3_PER_PINT_BY_CLASS` and `WATER_CLASS_LOAD_GAL_FT2` (IICRC S500) in `calc-restoration.js` | The LGR dehumidifier factors (Class 1=100, 2=50, 3=40, 4=40 ft^3/pint -- confirmed against the IICRC's own Imperial chart) and the evaporation loads (0.02/0.04/0.08/0.10 gal/ft^2) held by `test/unit/iicrc-s500-water-class-tables.test.js`, driving `computeDehumidifierSize` and `computeEvaporationLoad`, with the ft^3/pint non-increasing and the evaporation load rising as the water class gets wetter. A wrong factor mis-sizes the drying equipment. 3/4 of each were untested. |
 
 ## What to do next
 
@@ -205,7 +206,7 @@ feeds. `*` means the table finished the second round.
 - **calc-arborist.js** (8): `GREEN_DENSITY` 6/12*, `_V608_TOLERANCE` 2/3*
 - **calc-masonry.js** (8): `_PRISM_FM_TABLE` 8/18 (shape HELD)
 - **calc-powerquality.js** (8): `_MG1_DERATE` 4/12 (shape HELD), `_K_RATINGS` 4/7 (HELD)
-- **calc-restoration.js** (8): `WATER_CLASS_LOAD_GAL_FT2` 3/4, `IICRC_LGR_FT3_PER_PINT_BY_CLASS` 3/4, `HEPA_LOADING` 2/4
+- **calc-restoration.js** (8): `WATER_CLASS_LOAD_GAL_FT2` 3/4 (HELD), `IICRC_LGR_FT3_PER_PINT_BY_CLASS` 3/4 (HELD), `HEPA_LOADING` 2/4
 - **calc-stageproduction.js** (8): `MIRED_CORRECTIONS` 8/9
 - **calc-debris.js** (7): `_VCM` 2/4*, `_V_MULT` 1/3*, `_FIXED_RANGE_CY` 1/8*, `_CY_PER_TON` 1/3*, `_CATEGORY_CY` 1/5*, `_B_MULT` 1/3*
 - **calc-references.js** (7): `SALES_TAX_NEXUS` 7/64
