@@ -508,6 +508,31 @@ test("Wind: Cp windward 0.8, leeward -0.5", () => {
   assert.equal(r.Cp_leeward, -0.5);
 });
 
+// ASCE 7-16/7-22 Table 26.10-1 velocity-pressure exposure coefficient Kz at
+// z = 30 ft: Exposure B 0.70, C 0.98, D 1.16. The ordering test above only
+// pins B < C < D; these pin the standard values (kz = qz_at_30ft / q_psf), so a
+// transcription that kept the ordering (e.g. C = 0.89) would still be caught.
+// Values authored from ASCE 7, not the code. A wrong Kz mis-states every
+// exposure-derived wind pressure.
+test("Wind: exposure Kz at 30 ft is B 0.70, C 0.98, D 1.16 (ASCE 7 Table 26.10-1)", () => {
+  for (const [exposure, kz] of [["B", 0.70], ["C", 0.98], ["D", 1.16]]) {
+    const r = computeWindPressure({ V_mph: 100, exposure });
+    assert.ok(close(r.qz_at_30ft_psf / r.q_psf, kz, 1e-9), `${exposure} Kz (${r.qz_at_30ft_psf / r.q_psf} vs ${kz})`);
+  }
+});
+
+// ASCE 7 design velocity pressure q = 0.00256*Kz*Kzt*Kd*V^2 and p = q*G*Cp.
+// The directionality factor Kd = 0.85 (buildings) and gust factor G = 0.85
+// (rigid) are the defaults; with Kz = 1 and the default Kzt = 1, q_design
+// isolates Kd and the windward design pressure isolates G. Values from ASCE 7.
+test("Wind: default directionality Kd 0.85 and gust G 0.85 (ASCE 7)", () => {
+  const r = computeWindPressure({ V_mph: 100, Kz: 1 });
+  // q_design = 0.00256 * 1 * Kzt(1) * Kd * 100^2  ->  Kd = q_design / 25.6
+  assert.ok(close(r.q_design_psf / (0.00256 * 100 * 100), 0.85, 1e-9), `Kd (${r.q_design_psf / 25.6})`);
+  // p_design_windward = q_design * G * Cp_windward(0.8)  ->  G = p / (q_design * 0.8)
+  assert.ok(close(r.p_design_windward_psf / (r.q_design_psf * 0.8), 0.85, 1e-9), `G (${r.p_design_windward_psf / (r.q_design_psf * 0.8)})`);
+});
+
 test("Wind: leeward pressure is negative (suction)", () => {
   const r = computeWindPressure(windPressureExample.inputs);
   assert.ok(r.pressure_leeward_psf < 0);
