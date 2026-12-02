@@ -269,6 +269,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 - `computeConcreteYield` (calc-construction.js) → `construction-concrete-yield.test.js` (ASTM C138 yield: yield(ft^3) = mass/unit weight, /27 for yd^3, relative = yield/design, cement content = cement/yield(yd^3); self-consistency mass = uw*27*design -> relative 1.0, short-load concentrates cement, over-yield clears the flag, relative inversely ∝ unit weight). Mutation-checked (/27, cement divisor, short threshold). No wrong value in the code.
 
+- `computeMasonryCoursing` (calc-construction.js) → `construction-masonry-coursing.test.js` (BIA/NCMA modular coursing: course = unit + joint, courses = round(target/course), off = target - built, on-module when |off| < 1/16; CMU 8-in module 12 courses = 96 in, modular brick 3 courses = 8 in, signed off-module miss, the 1/16 tolerance). Mutation-checked (unit+joint sum, round, 1/16 tol). No wrong value in the code.
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
