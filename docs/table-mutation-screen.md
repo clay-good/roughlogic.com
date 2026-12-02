@@ -274,6 +274,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 - `computeGuardPostLoad` (calc-construction.js) → `construction-guard-post-load.test.js` (IBC 1607.9.1 non-concurrent 200 lb / 50 plf guard loads: uniform at post = w*spacing, worse-of governs with crossover at P/w, M = load*h, S = b d^2/6, required Fb = M/S, connection force = M/lever; IDENTITY force_multiplier = h/lever exactly). Mutation-checked (w*spacing, bd^2/6, M/lever). No wrong value in the code.
 
 - `computeAdaRampSlope` (calc-construction.js) → `construction-ada-ramp-slope.test.js` (ADA 405 / IBC 1012: run = rise*ratio, slope% = 100/ratio, max 30 in rise per run so runs = ceil(rise/30), landings = (runs-1)*landing, handrails where rise > 6 in; 1:12 and 1:16/1:20 slopes, multi-run landings, the 30 in and 6 in thresholds, 1:11 and short-landing refusals). Mutation-checked (100/ratio, rise/30, rise>6). No wrong value in the code.
+- `computeConcreteMaturity` (calc-construction.js) → `construction-concrete-maturity.test.js` (ASTM C1074: Nurse-Saul M = (Tc-T0)*t deg C-hr / *1.8 F-hr, Arrhenius te = exp(-Q(1/Tc - 1/Tr))*t, target = TTF/(Tc-T0); IDENTITY age factor = 1 at Tc = Tr, target self-consistency over a RAISED datum, F-to-C on every temp, below-datum refusal). Mutation-checked ((Tc-T0)*t, *1.8, Arrhenius sign, target divisor — the last caught only after switching off the T0=0 datum). No wrong value in the code.
 
 ## A second vein: compute functions with no value test (2026-12-02)
 
