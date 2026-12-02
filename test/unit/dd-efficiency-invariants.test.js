@@ -27,3 +27,12 @@ test("DD_CURVE: sling efficiency is a [0,1] fraction that never falls as the D/d
     prev = e;
   }
 });
+
+test("DD_CURVE: the tightest bend (D/d 1) retains 50%, and no bend ever restores full strength", () => {
+  // D/d 1 at 50% is the universal low anchor across wire-rope references.
+  assert.equal(effAt(1), 0.50);
+  // A bend never reaches full straight-pull strength, even a very gentle one. This
+  // pins the regression fixed on 2026-09-19, when the curve credited full strength.
+  assert.ok(effAt(40) < 1, `D/d 40 efficiency ${effAt(40)} should be below 1`);
+  assert.ok(effAt(60) < 1, "a very large D/d is still below full strength");
+});
