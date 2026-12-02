@@ -113,6 +113,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `IICRC_LGR_FT3_PER_PINT_BY_CLASS` and `WATER_CLASS_LOAD_GAL_FT2` (IICRC S500) in `calc-restoration.js` | The LGR dehumidifier factors (Class 1=100, 2=50, 3=40, 4=40 ft^3/pint -- confirmed against the IICRC's own Imperial chart) and the evaporation loads (0.02/0.04/0.08/0.10 gal/ft^2) held by `test/unit/iicrc-s500-water-class-tables.test.js`, driving `computeDehumidifierSize` and `computeEvaporationLoad`, with the ft^3/pint non-increasing and the evaporation load rising as the water class gets wetter. A wrong factor mis-sizes the drying equipment. 3/4 of each were untested. |
 | `RIGGING_HARDWARE` (stage rigging WLLs) in `calc-stage.js` | The exported working load limits held by `test/unit/rigging-hardware-wll.test.js`: the 3/4 in shackle 9,500 lb (Crosby G-209 / ASME B30.26), the 5/8 in sling 6,700 lb, and the tonne-rated hoist/span items -- with a consistency check (2T hoist = 2x 1T hoist = 2T span set) and an explicit upper guard that the shackle stays at or below 9,500 lb (it was wrongly 10,000 until a 2026-09-25 fix, so this blocks that regression). An over-stated WLL is a life-safety defect. 3 of 5 were untested. |
 | `TRAILER_DIMENSIONS_IN` (trailer/container dimensions) in `calc-trucking.js` | The exported L/W/H and payload held by `test/unit/trailer-dimensions-table.test.js`: the road-trailer interior lengths are pinned as nominal length x 12 in (53/48/28/40 ft), the ocean payloads to the post-2005 ISO 668 gross (ocean 20 ft = 62,000 lb) with an explicit guard against the old 47,500 lb pre-2005 value returning, plus the length ordering, reefer-narrower-than-dry-van, and positivity. 18 of 24 were untested. |
+| `GREEN_DENSITY` (green wood density by species) in `calc-arborist.js` -- **bound/relationship hold** | The FPL Technical Note 218 green weights can be off ~20% per piece, so `test/unit/green-wood-density.test.js` holds the relationships (not exact values) through `computeLogLimbWeight`: every density in a plausible 30-70 lb/ft^3 range, dense hardwoods heavier than light softwoods (and generic hardwood over softwood), section weight scales with density, and a misspelled species is rejected rather than weighed as something lighter (a documented past bug). 6 of 12 were untested. |
 
 ## What to do next
 
@@ -205,7 +206,7 @@ feeds. `*` means the table finished the second round.
 - **calc-field.js** (10): `TERRAIN_FACTORS` 4/5, `WATER_LITERS_BASELINE` 3/4, `EXERTION_KCAL_FACTOR` 3/4
 - **calc-solarfield.js** (10): `_PV_EGC_TABLE_CU` 10/11 (HELD)
 - **calc-gas.js** (9): `_FUEL_DEFAULTS` 6/6, `_IFGC_CR` 2/2, `GAS_PROPERTIES` 1/4 (HELD)
-- **calc-arborist.js** (8): `GREEN_DENSITY` 6/12*, `_V608_TOLERANCE` 2/3*
+- **calc-arborist.js** (8): `GREEN_DENSITY` 6/12 (bound HELD)*, `_V608_TOLERANCE` 2/3*
 - **calc-masonry.js** (8): `_PRISM_FM_TABLE` 8/18 (shape HELD)
 - **calc-powerquality.js** (8): `_MG1_DERATE` 4/12 (shape HELD), `_K_RATINGS` 4/7 (HELD)
 - **calc-restoration.js** (8): `WATER_CLASS_LOAD_GAL_FT2` 3/4 (HELD), `IICRC_LGR_FT3_PER_PINT_BY_CLASS` 3/4 (HELD), `HEPA_LOADING` 2/4
