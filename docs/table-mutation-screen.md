@@ -131,6 +131,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `_CULVERT_OUTLET_KE` and `_BOX_OUTLET_KE` (HDS-5 entrance loss coefficients) in `calc-drainage.js` | All 13 Ke values (7 pipe, 6 box) verified against the FHWA HDS-5 entrance-loss table and held by `test/unit/hds5-culvert-entrance-loss.test.js`, driving `computeCulvertOutletControl` / `computeBoxCulvertOutletControl` (return ke), plus the [0,1] bound and the ordering (a cruder CMP entrance loses more; a beveled/groove end is the lowest loss). A wrong Ke mis-states the headwater. 4/7 and 4/6 were untested. |
 | `_IPC_712_4_2_MIN_GPM` (IPC sewage-ejector minimum) in `calc-drainage.js` | The IPC Table 712.4.2 minimum ejector capacity (2 in -> 21, 2-1/2 in -> 30, 3 in -> 46 gpm) verified against the standard and held by `test/unit/ipc-712-sewage-ejector-min.test.js` via `computeSumpBasinSizing`, plus the larger-pipe-needs-more-capacity monotonicity. 2 of 3 were untested. |
 | `GAS_HEATING_VALUE` (fuel heating value, service copy) in `calc-service.js` | The nominal heating values (natural gas 1,000, propane 2,516 Btu/ft^3) held by `test/unit/gas-heating-value-service.test.js` via `computeGasApplianceDemand`, with propane > natural gas. A separate copy from calc-gas GAS_PROPERTIES, so it can drift on its own. 1 of 2 was untested. |
+| `HOSE_FRICTION_COEFFICIENTS` (IFSTA fireground friction-loss coefficients) in `calc-fire.js` | All 6 coefficients (1.5 in -> 24, 1.75 in -> 15.5, 2.5 in -> 2, 3 in -> 0.677 for 3 in couplings, 4 in -> 0.2, 5 in -> 0.08) authored from the published IFSTA default set and held by `test/unit/ifsta-hose-friction-coefficients.test.js`, driving `computeFireFriction` (returns the coefficient), plus the larger-line-lower-coefficient ordering and a check that the coefficient drives the published FL = C*(Q/100)^2*(L/100) formula. A wrong C mis-states the pump discharge pressure (starved nozzle or burst line). 3 of 6 were untested. |
 
 ## What to do next
 
@@ -216,7 +217,7 @@ feeds. `*` means the table finished the second round.
 - **calc-rescue.js** (23): `_V27_DD_EFFICIENCY` 17/20, `ROPE_RIGS` 6/14
 - **calc-process.js** (20): `_RFD_ALLOY` 13/15, `_RFD_SAND` 3/4, `_RFD_SUPERHEAT_C` 2/12, `_RFD_COOLING` 2/3
 - **calc-lab.js** (15): `_VDW_CONSTANTS` 15/18
-- **calc-fire.js** (14): `SPRINKLER_HAZARD_MIN_DENSITY` 4/5 (HELD), `SPRINKLER_HAZARD_MIN_AREA_FT2` 4/5 (HELD), `HOSE_FRICTION_COEFFICIENTS` 3/6, `MASTER_STREAM_TYPES` 2/6, `NFPA1142_TANKER_SIZES_GAL` 1/4
+- **calc-fire.js** (14): `SPRINKLER_HAZARD_MIN_DENSITY` 4/5 (HELD), `SPRINKLER_HAZARD_MIN_AREA_FT2` 4/5 (HELD), `HOSE_FRICTION_COEFFICIENTS` 3/6 (HELD), `MASTER_STREAM_TYPES` 2/6, `NFPA1142_TANKER_SIZES_GAL` 1/4
 - **calc-relief.js** (12): `_SAFE_ROOM` 7/10, `_POD_TYPES` 3/15, `_USABLE_REDUCTION` 2/3
 - **calc-concrete.js** (11): `_DEFL_COEFF` 7/17*, `_RC_HMIN_DENOMS` 4/8*
 - **calc-treatment.js** (11): `_WATER_VISCOSITY_PAS` 9/18 (HELD), `_POOL_CL_PRODUCTS` 2/4
