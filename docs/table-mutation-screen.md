@@ -267,6 +267,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 - `computeHoopStressMawp` (calc-construction.js) → `construction-hoop-stress-mawp.test.js` (Barlow thin-wall MAWP: P_max = 2 t S / D hoop-governed, 4 t S / D longitudinal, D/t >= 20 thin-wall flag; ROUND-TRIP against the forward computeHoopStressThinWall proving sigma_h = S and DCR = 1.0 at the MAWP, t/S/D scaling, the 20 threshold). Mutation-checked (2tS/D factor, longitudinal 4, thin-wall 20). No wrong value in the code. **calc-concrete.js is now drained — all 48 compute fns held; moved to calc-construction.js (98 sweep-only).**
 
+- `computeConcreteYield` (calc-construction.js) → `construction-concrete-yield.test.js` (ASTM C138 yield: yield(ft^3) = mass/unit weight, /27 for yd^3, relative = yield/design, cement content = cement/yield(yd^3); self-consistency mass = uw*27*design -> relative 1.0, short-load concentrates cement, over-yield clears the flag, relative inversely ∝ unit weight). Mutation-checked (/27, cement divisor, short threshold). No wrong value in the code.
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
