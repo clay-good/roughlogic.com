@@ -170,6 +170,29 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `_SINGLE_EXIT_MAX` + egress-width factors + stair minimum (`computeEgressCapacity`) in `calc-construction.js` -- **value hold (fold)** | The IBC Chapter 10 single-exit occupant maxima (Table 1006.3.2/.3: A-B-E-F-M-U 49, S 29, I-row 10, H2-H3 3; second story B/F/M and S 29, else 0), the egress-width factor per occupant (1005.3.1/.2: sprinklered level 0.15, stair 0.2; unsprinklered level 0.2, stair 0.3), the exits-required ladder (2 at <=500, 3 at <=1000, else 4), and the interior-stairway minimum width (1011.2: 44 in, 36 in below 50 occupants) were held by no value test -- the dedicated `ibc-2027-egress.test.js` pinned only the two 2027 behavior changes. Folded value-pins for each through `.single_exit_max`, `.factor`, `.exits_required`, and `.per_exit_in`. Values authored from the IBC, not the code. A wrong value under-provides exit capacity (a life-safety defect). |
 | NEC 314.16(B) clamp / device / grounding allowances (`computeBoxFill`) in `calc-electrical.js` -- **value hold (fold)** | The per-conductor volumes (Table 314.16(B)) and box volumes (Table 314.16(A)) were already pinned, but the three allowances -- each taken on the largest conductor present -- were held by no test: a device (yoke/strap) counts 2x (314.16(B)(4)), internal cable clamps 1x total (314.16(B)(2)), and grounding conductors one allowance for up to four with a quarter each beyond (314.16(B)(5)). Folded value-pins into `nec-314-16-box-fill.test.js` reading each allowance as the delta from a two-conductor base and the grounding allowance through `.grounding_in3`, plus the documented example. Values are the NEC rule, not the code. A wrong multiplier under-counts fill and passes an overfilled box (an overheating hazard). |
 | NEC Ch. 9 Table 1 fill thresholds + Note 7 round-up (`computeConduitFill`) in `calc-electrical.js` -- **value hold (fold)** | The conduit-fill check's allowable fraction (Table 1: 53% one conductor, 31% two, 40% three or more) was pinned only for the 1- and 2-conductor cases, and the Note 7 rule (three-or-more same-size conductors round the maximum UP when the decimal is >= 0.8) by no test. Folded value-pins into `nec-conduit-areas.test.js`: the 40% threshold for 3+ conductors, and Note 7 through its Annex C example -- six 8 AWG THHN are permitted in 3/4 in EMT at 41.2% fill (exact count 5.82 -> 6) while seven are not. Authored from the NEC, not the code. A wrong threshold or round-up passes an overfilled conduit (conductors derate on heat). |
+| `computeAtRestEarthPressure` (Jaky at-rest earth pressure) in `calc-geotech.js` -- **function value hold** | The first of the FUNCTION value-pins (see the new vein note below). Only generic bounds sweeps drove it. `test/unit/geotech-at-rest-earth-pressure.test.js` pins K0 = 1 - sin(phi) (Jaky 1944), the base pressure K0*gamma*H, the triangular soil thrust 0.5*K0*gamma*H^2 at H/3, the uniform-surcharge thrust K0*q*H at H/2, the combined resultant height, that K0 exceeds the Rankine active Ka, and the out-of-range refusals. Expected values authored from Jaky and statics, not the code. An understated at-rest pressure under-designs a non-yielding wall (overturning / wall-failure risk). |
+
+## A second vein: compute functions with no value test (2026-12-02)
+
+The constant-table screen is essentially closed (crisp tables held; survivors need a
+human source or are convention). A wider frontier remains: of 2,283 exported
+`compute*` functions, **1,186 are mentioned ONLY by the generic sweeps**
+(`bounds-fuzzer`, `cross-tile-invariants`, `numerical-stability`, `render-text-guard`,
+`schema-extractor`, `spread-return-outputs`) and by **no dedicated value test** --
+those sweeps check for crashes, bounds and NaN, but pin no output against an external
+reference. Find them with:
+
+```
+for f in calc-*.js; do grep -oE "export function (compute[A-Za-z0-9_]+)" "$f" | sed -E 's/export function //'; done | sort -u > /tmp/fns.txt
+while read fn; do files=$(grep -rlF "$fn" test/unit/ | grep -vE "bounds-fuzzer|cross-tile-invariants|numerical-stability|render-text-guard|schema-extractor|spread-return-outputs"); [ -z "$files" ] && echo "$fn"; done < /tmp/fns.txt   # do NOT pipe to head: SIGPIPE kills the loop early
+```
+
+Same quality bar as the table holds: pick a function whose output a wrong value could
+hurt someone and whose expected is independently derivable (a published formula or
+standard, pure geometry/physics), author the expected from that -- never the code --
+and mutation-check every literal. The crisp first picks are the standards-backed
+formulas: ASCE 7 load combinations, ASHRAE 62.2 ventilation, IBC allowable area, ASME
+shell thickness, Arrhenius, and the geotechnical / structural formulas.
 
 ## What to do next
 
