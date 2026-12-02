@@ -69,6 +69,19 @@ test("FEMA P-361: a residential room is capped at the standing density and route
   assert.equal(r.residential_limit_exceeded, true, "over 16 occupants routes to community criteria");
 });
 
+test("FEMA P-361: the usable-area reduction factors are 50% / 35% / 15% of gross", () => {
+  // usable = gross x (1 - reduction). A 1,000 sq ft gross footprint:
+  const concentrated = computeSafeRoomCapacity({ room_type: "community_tornado", gross_area_sqft: 1000, usable_method: "concentrated_50" });
+  assert.equal(concentrated.usable_area_sqft, 500, "concentrated furnishings remove 50%");
+  const unconcentrated = computeSafeRoomCapacity({ room_type: "community_tornado", gross_area_sqft: 1000, usable_method: "unconcentrated_35" });
+  assert.equal(unconcentrated.usable_area_sqft, 650, "unconcentrated furnishings remove 35%");
+  const openPlan = computeSafeRoomCapacity({ room_type: "community_tornado", gross_area_sqft: 1000, usable_method: "open_plan_15" });
+  assert.equal(openPlan.usable_area_sqft, 850, "open plan removes 15%");
+  // More furnishing removes more usable area, so capacity falls the same way.
+  assert.ok(concentrated.occupant_capacity_count < unconcentrated.occupant_capacity_count);
+  assert.ok(unconcentrated.occupant_capacity_count < openPlan.occupant_capacity_count);
+});
+
 test("FEMA P-361: an unknown room type is refused", () => {
   assert.ok(computeSafeRoomCapacity({ room_type: "basement", gross_area_sqft: 1000, usable_method: "net", net_usable_area_sqft: 1000 }).error);
 });
