@@ -132,6 +132,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `_IPC_712_4_2_MIN_GPM` (IPC sewage-ejector minimum) in `calc-drainage.js` | The IPC Table 712.4.2 minimum ejector capacity (2 in -> 21, 2-1/2 in -> 30, 3 in -> 46 gpm) verified against the standard and held by `test/unit/ipc-712-sewage-ejector-min.test.js` via `computeSumpBasinSizing`, plus the larger-pipe-needs-more-capacity monotonicity. 2 of 3 were untested. |
 | `GAS_HEATING_VALUE` (fuel heating value, service copy) in `calc-service.js` | The nominal heating values (natural gas 1,000, propane 2,516 Btu/ft^3) held by `test/unit/gas-heating-value-service.test.js` via `computeGasApplianceDemand`, with propane > natural gas. A separate copy from calc-gas GAS_PROPERTIES, so it can drift on its own. 1 of 2 was untested. |
 | `HOSE_FRICTION_COEFFICIENTS` (IFSTA fireground friction-loss coefficients) in `calc-fire.js` | All 6 coefficients (1.5 in -> 24, 1.75 in -> 15.5, 2.5 in -> 2, 3 in -> 0.677 for 3 in couplings, 4 in -> 0.2, 5 in -> 0.08) authored from the published IFSTA default set and held by `test/unit/ifsta-hose-friction-coefficients.test.js`, driving `computeFireFriction` (returns the coefficient), plus the larger-line-lower-coefficient ordering and a check that the coefficient drives the published FL = C*(Q/100)^2*(L/100) formula. A wrong C mis-states the pump discharge pressure (starved nozzle or burst line). 3 of 6 were untested. |
+| `IEEE80_KF` (IEEE Std 80 Table 10 conductor material constants) in `calc-elecdesign.js` -- **partial value + shape hold** | Kf in the IEEE 80 grounding-conductor sizing relation A_kcmil = I_kA * Kf * sqrt(tc). The three free-verifiable rows are value-pinned by `test/unit/ieee80-kf-material-constants.test.js` via `computeGroundingGridConductor` (returns kf): soft-drawn copper to fusing 7.00, hard-drawn copper to fusing 7.06, steel 1020 15.95, plus the sizing relation at the module's documented 12 kA / 0.5 s anchor (59.4 kcmil copper, 135.3 steel) and its sqrt(t) scaling. The other four rows (250 C bolted copper, three copper-clad-steel) need the paywalled Table 10 Kf column, so they are held only by the required ordering: every Kf in [7, 16], copper-at-fusing lowest, steel 1020 highest, 250 C bolted copper above hard-drawn. A wrong Kf undersizes the grounding grid. 6 of 7 were untested. A later pass with the standard should value-verify the four interior rows. |
 
 ## What to do next
 
@@ -233,7 +234,7 @@ feeds. `*` means the table finished the second round.
 - **calc-references.js** (7): `SALES_TAX_NEXUS` 7/64
 - **calc-shop.js** (7): `DUST_DUCT_SIZES_IN` 7/10
 - **calc-water.js** (7): `COAGULANT_PRODUCTS` 5/8, `POOL_CHLORINE_TYPES` 2/3 (HELD)
-- **calc-elecdesign.js** (6): `IEEE80_KF` 6/7
+- **calc-elecdesign.js** (6): `IEEE80_KF` 6/7 (partial value + shape HELD)
 - **calc-finish.js** (6): `_GUTTER_PITCH` 4/5, `_THINSET_COVERAGE` 1/3, `_FLOORING_WASTE` 1/3
 - **calc-oilgas.js** (6): `_DAK` 5/12, `_OG_CLASS_DESIGN_FACTOR` 1/4 (HELD)
 - **calc-metalair.js** (5): `_FEXX` 5/6 (HELD)
