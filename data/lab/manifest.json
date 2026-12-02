@@ -1,9 +1,9 @@
 {
   "name": "lab",
-  "version": "2026-11-23",
-  "fetched": "2026-11-23",
+  "version": "2026-12-02",
+  "fetched": "2026-12-02",
   "edition": "IUPAC/CIAAW Abridged Standard Atomic Weights 2024. Common laboratory buffer pKa values, Good 1966 / PanReac AppliChem IP-022EN / CRC 95th (Good named the buffers and tabulates at 20 C; the bundled 25 C values are IP-022EN, and Tris, phosphate, acetate and bicarbonate are CRC). Manufacturer rotor specifications, current manufacturer catalogs (Eppendorf, Beckman Coulter, Thermo Fisher). Verified 2026-09-09.",
-  "asOf": "2026-11-23",
+  "asOf": "2026-12-02",
   "refresh_cadence": "annual",
   "shards": [
     {
@@ -23,8 +23,8 @@
     }
   ],
   "hashes": {
-    "iupac-atomic-weights.json": "bb6d2fe3a8d04e5485b2a8fdc887800248e53f7cf8ed7ce49a18343f14749e22",
-    "buffer-pka.json": "49081e60bec1438fa68e5bc44c5c353816c3d3b07123aea9edc5a6aae3b2c36b",
-    "centrifuge-rotors.json": "dd6edd36dd9458866051ed76d4b9e0e6e4ca27aeecf45c8290ef276622fce499"
+    "iupac-atomic-weights.json": "984adae0a4a30f86f845ff8daed1e55e436dfa7bc5d262f4a7fbbc2d02af8ea9",
+    "buffer-pka.json": "4a15e7ec816e0f7ab1bcf22b345052c41a499e2ad627ad48a1615c5bd44af103",
+    "centrifuge-rotors.json": "e5f40401876fd6ac00116e8223d6aa384ca7f3882be543b77a5faa03e84bdbc9"
   }
 }
