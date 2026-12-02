@@ -271,6 +271,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 - `computeMasonryCoursing` (calc-construction.js) → `construction-masonry-coursing.test.js` (BIA/NCMA modular coursing: course = unit + joint, courses = round(target/course), off = target - built, on-module when |off| < 1/16; CMU 8-in module 12 courses = 96 in, modular brick 3 courses = 8 in, signed off-module miss, the 1/16 tolerance). Mutation-checked (unit+joint sum, round, 1/16 tol). No wrong value in the code.
 
+- `computeGuardPostLoad` (calc-construction.js) → `construction-guard-post-load.test.js` (IBC 1607.9.1 non-concurrent 200 lb / 50 plf guard loads: uniform at post = w*spacing, worse-of governs with crossover at P/w, M = load*h, S = b d^2/6, required Fb = M/S, connection force = M/lever; IDENTITY force_multiplier = h/lever exactly). Mutation-checked (w*spacing, bd^2/6, M/lever). No wrong value in the code.
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
