@@ -280,6 +280,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 - `computeControlJointSpacing` (calc-construction.js) → `construction-control-joint-spacing.test.js` (ACI 302.1R/360R slab joints: spacing = min(factor*thickness, cap) ft, cut depth = t/4, panel grid = ceil(dim/spacing) each way, aspect = max/min panel side kept < 1.5:1; 4 in example 10 ft/1 in/4x3, thick-slab cap, depth across thicknesses, long-narrow bay trips the flag). Mutation-checked (factor*thickness, t/4 depth, 1.5 aspect). No wrong value in the code.
 - `computeMassConcreteTempRise` (calc-construction.js) → `construction-mass-concrete-temp-rise.test.js` (ACI 207 adiabatic rise: ΔT = cementitious*coeff/100, peak = placing + ΔT, screen flag at the differential limit; linear in content and coefficient, peak tracks placing 1:1, screen boundary 30<35<40, placing-temp 35-110 range refusal). Mutation-checked (/100 divisor, placing+ΔT, screen limit). No wrong value in the code.
+- `computeConcretePourRate` (calc-construction.js) → `construction-concrete-pour-rate.test.js` (rate-of-rise identity feeding formwork-pressure: ror = placement*27/area ft/hr, pour hours = volume/placement, trucks/hr = placement/truck; VOLUME-BALANCE identity ror*area = placement*27, duration consumes the volume, scaling in placement/footprint/truck). Mutation-checked (*27 conversion, volume/placement, placement/truck). No wrong value in the code.
 
 ## A second vein: compute functions with no value test (2026-12-02)
 
