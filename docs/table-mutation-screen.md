@@ -265,6 +265,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 - `computeSlabDowelSchedule` → `concrete-slab-dowel-schedule.test.js` (ACI 302 load-transfer dowel count: per-joint = floor((L*12 - 2*clear)/spacing) + 1, total = per-joint * joints, diameter ~ t/8; fencepost +1 pinned on an exact-N-bay joint, t/8 across thicknesses, linear joint-count scaling, whole-joint and clearance-eats-joint refusals). Mutation-checked (fencepost +1, t/8, joint multiplier). No wrong value in the code.
 
+- `computeHoopStressMawp` (calc-construction.js) → `construction-hoop-stress-mawp.test.js` (Barlow thin-wall MAWP: P_max = 2 t S / D hoop-governed, 4 t S / D longitudinal, D/t >= 20 thin-wall flag; ROUND-TRIP against the forward computeHoopStressThinWall proving sigma_h = S and DCR = 1.0 at the MAWP, t/S/D scaling, the 20 threshold). Mutation-checked (2tS/D factor, longitudinal 4, thin-wall 20). No wrong value in the code. **calc-concrete.js is now drained — all 48 compute fns held; moved to calc-construction.js (98 sweep-only).**
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
