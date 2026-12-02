@@ -32,3 +32,27 @@ test("NEC Ch. 9 Table 4: computeConduitFill pins every conduit area", () => {
     }
   }
 });
+
+// NEC Chapter 9, Table 1: the allowable fill fraction is 53% for one conductor,
+// 31% for two, and 40% for three or more. The module test pins the 1- and
+// 2-conductor cases; this pins the 3-or-more case, which governs most runs.
+const thr = (count) => computeConduitFill({ conduit: "EMT", trade_size: "1", conductors: [{ insulation: "THHN", awg: "12", count }] }).threshold_percent;
+test("NEC Ch. 9 Table 1: three or more conductors use the 40% fill threshold", () => {
+  assert.equal(thr(3), 40);
+  assert.equal(thr(10), 40);
+});
+
+// NEC Chapter 9, Note 7: with three or more conductors all of the same size, a
+// calculated maximum whose decimal fraction is 0.8 or larger rounds UP. The
+// Annex C tables are built on this -- six 8 AWG THHN are permitted in 3/4 in EMT
+// even though they fill 41.2% (over the 40% line), because the exact count is
+// 5.82. The rule is authored from the NEC, not the code; a regression that
+// dropped it would reject a conduit the NEC permits, or (if inverted) pass one
+// it forbids.
+test("NEC Ch. 9 Note 7: the 0.8 round-up permits six 8 AWG THHN in 3/4 in EMT", () => {
+  const six = computeConduitFill({ conduit: "EMT", trade_size: "3/4", conductors: [{ insulation: "THHN", awg: "8", count: 6 }] });
+  assert.ok(six.fill_percent > 40, "six fill is actually over the 40% line");
+  assert.equal(six.pass, true, "but Note 7 (5.82 -> 6) permits them");
+  // Seven is 6.79 -> rounds down to six, so seven do not fit.
+  assert.equal(computeConduitFill({ conduit: "EMT", trade_size: "3/4", conductors: [{ insulation: "THHN", awg: "8", count: 7 }] }).pass, false, "seven exceed the round-up");
+});
