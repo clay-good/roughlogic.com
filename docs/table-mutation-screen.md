@@ -276,6 +276,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 - `computeAdaRampSlope` (calc-construction.js) → `construction-ada-ramp-slope.test.js` (ADA 405 / IBC 1012: run = rise*ratio, slope% = 100/ratio, max 30 in rise per run so runs = ceil(rise/30), landings = (runs-1)*landing, handrails where rise > 6 in; 1:12 and 1:16/1:20 slopes, multi-run landings, the 30 in and 6 in thresholds, 1:11 and short-landing refusals). Mutation-checked (100/ratio, rise/30, rise>6). No wrong value in the code.
 - `computeConcreteMaturity` (calc-construction.js) → `construction-concrete-maturity.test.js` (ASTM C1074: Nurse-Saul M = (Tc-T0)*t deg C-hr / *1.8 F-hr, Arrhenius te = exp(-Q(1/Tc - 1/Tr))*t, target = TTF/(Tc-T0); IDENTITY age factor = 1 at Tc = Tr, target self-consistency over a RAISED datum, F-to-C on every temp, below-datum refusal). Mutation-checked ((Tc-T0)*t, *1.8, Arrhenius sign, target divisor — the last caught only after switching off the T0=0 datum). No wrong value in the code.
 
+- `computeConcreteStrengthGain` (calc-construction.js) → `construction-concrete-strength-gain.test.js` (ACI 209R: fraction = t/(a+bt), f'c(t) = fraction*f'c28, inverse target_age = af/(1-bf), asymptote 1/b; ROUND-TRIP target_age -> exactly target_pct, 1/b asymptote with a beyond-asymptote refusal, monotonic age, linear in f'c28). Mutation-checked (a+bt denom, af/(1-bf) inverse, 1/b guard). No wrong value in the code.
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
