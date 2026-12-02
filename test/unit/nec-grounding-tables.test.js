@@ -87,3 +87,33 @@ test("NEC 250.66: computeGroundingElectrodeConductor pins the copper-service col
 test("NEC 250.66: computeGroundingElectrodeConductor pins the aluminum-service column and thresholds", () => {
   checkGecTable(GEC_ALUMINUM_SERVICE, "aluminum");
 });
+
+// --- NEC 250.66(A)-(C) electrode caps: the base table above is uncapped; a
+// sole connection to certain electrodes limits the GEC to a fixed size. Values
+// authored from the NEC sections, not the code. ---
+test("NEC 250.66(A)-(C): the electrode caps limit the required GEC to the sole-connection size", () => {
+  // A 1500 kcmil service gives a 3/0 Cu base, so every cap actually bites.
+  const req = (electrode_type, material = "copper") =>
+    computeGroundingElectrodeConductor({ service_kcmil: 1500, material, electrode_type }).required_gec;
+  // 250.66(A): rod / pipe / plate caps at 6 AWG copper, 4 AWG aluminum.
+  assert.equal(req("rod-pipe-plate", "copper"), "6", "250.66(A) rod/pipe/plate Cu cap = 6 AWG");
+  assert.equal(req("rod-pipe-plate", "aluminum"), "4", "250.66(A) rod/pipe/plate Al cap = 4");
+  // 250.66(B): concrete-encased caps at 4 AWG copper.
+  assert.equal(req("concrete-encased", "copper"), "4", "250.66(B) concrete-encased Cu cap = 4 AWG");
+  // 250.66(C): ground ring caps at the 2 AWG minimum ring (copper).
+  assert.equal(req("ground-ring", "copper"), "2", "250.66(C) ground-ring Cu cap = 2 AWG");
+  // A water-pipe / structural-steel electrode takes the full table size, uncapped.
+  assert.equal(req("water-pipe-or-steel", "copper"), "3/0", "water-pipe / steel electrode uncapped");
+});
+
+test("NEC 250.66(A): a cap never upsizes a GEC that is already smaller than the cap", () => {
+  // 60 kcmil Cu service -> 8 AWG base, smaller than the 6 AWG rod cap, so it stays 8.
+  const r = computeGroundingElectrodeConductor({ service_kcmil: 60, material: "copper", electrode_type: "rod-pipe-plate" });
+  assert.equal(r.base_gec, "8");
+  assert.equal(r.required_gec, "8", "the cap must not enlarge an already-smaller GEC");
+});
+
+test("NEC 250.66: a non-positive service area and an unknown material are refused", () => {
+  assert.ok(computeGroundingElectrodeConductor({ service_kcmil: 0, material: "copper" }).error);
+  assert.ok(computeGroundingElectrodeConductor({ service_kcmil: 250, material: "steel" }).error);
+});
