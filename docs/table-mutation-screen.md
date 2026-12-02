@@ -124,6 +124,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `MIRED_CORRECTIONS` (color-correction gel mired shifts) in `calc-stageproduction.js` | The exported CTB/CTO gel mired shifts (Full CTO +167 .. Full CTB -131) verified against the Lee filter values and held by `test/unit/mired-gel-corrections.test.js` via deep-equal, with the CTB-cools-(negative) / CTO-warms-(positive) sign rule and the monotonic increase from Full CTB to Full CTO. 8 of 9 were untested. |
 | `TERRAIN_FACTORS`, `WATER_LITERS_BASELINE`, `EXERTION_KCAL_FACTOR` (field planning factors) in `calc-field.js` -- **bound/monotonic hold** | These are planning conventions rather than a single standard, so `test/unit/field-planning-factors.test.js` holds the structure, not exact values: the flat-terrain 1.0 baseline, the strict ordering within each table (harder terrain slower, hotter band more water, more effort higher metabolism), and plausible bounds (terrain 1.0-2.0, water 0-10 L/day, exertion in (1.0, 3.0]). 4/5, 3/4, 3/4 were untested. |
 | `HEPA_LOADING` (HEPA filter loading rates) in `calc-restoration.js` -- **bound/monotonic hold** | Labelled "typical engineering values", so `test/unit/hepa-loading-table.test.js` holds the structure via `computeHEPALife`: the loading rate rises low->medium->high (in a plausible range), the default capacity is plausible, and a dirtier category shortens filter life. 2 of 4 were untested. |
+| `REFRIGERANTS` (P-T saturation curves) in `calc-refrigerant.js` -- **shape hold** | The exact P-T values are manufacturer/blend-specific (from published bulletins), so `test/unit/refrigerant-pt-curves-shape.test.js` holds the thermodynamically-required shape on the exported table: for every refrigerant the saturation temperature rises monotonically with pressure (and both are positive/plausible). This catches a reversed or scrambled curve without claiming the absolute values; a later pass with the bulletins should value-verify. The screen's largest HVAC survivor (35 of ~90). |
 
 ## What to do next
 
@@ -191,7 +192,7 @@ feeds. `*` means the table finished the second round.
 - **calc-feeder.js** (65): `_V26_STD_OCPD` 35/37 (HELD), `_CLO_STD_240_6` 30/37 (HELD)
 - **calc-reliefwater.js** (64): `_RTCR_TABLE` 57/65, `_J1` 4/12 (HELD), `_BAFFLING` 3/5 (HELD)
 - **calc-electricalfield.js** (63): `_STD_OCPD_240_6` 37/37, `_V941_STD_OCPD` 26/37
-- **calc-refrigerant.js** (63): `REFRIGERANTS` 35/90, `CHARGE_OZ_PER_FT` 28/30
+- **calc-refrigerant.js** (63): `REFRIGERANTS` 35/90 (shape HELD), `CHARGE_OZ_PER_FT` 28/30
 - **calc-hvacsystems.js** (60): `_PG_VISCOSITY_CP` 12/12, `FILTER_DP_TABLE` 8/10, `BOILER_PIPE_TABLE` 8/25, `ACH_TARGET_BANDS` 8/10, `_PG_SPECIFIC_HEAT` 7/12, `_PG_DENSITY_LB_FT3` 7/12, `COMPRESSOR_CYCLE_LIMITS` 6/8, `_PG_FREEZE_F` 4/4
 - **calc-pipefit.js** (54): `_B16_5_GROUP_1_1` 38/42 (HELD), `_MSS_SP58_ROD_LB` 7/10 (shape HELD), `_PIPE_ALPHA` 6/7 (HELD), `_B16_5_TEMPS_F` 3/7
 - **calc-trucking.js** (52): `NMFC_DENSITY_BRACKETS` 23/36, `TRAILER_DIMENSIONS_IN` 18/24 (partial HELD), `DIM_DIVISORS` 5/8, `REEFER_BURN_GPH` 3/4, `HOS_PROFILES` 3/20
