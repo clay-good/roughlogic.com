@@ -273,6 +273,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 - `computeGuardPostLoad` (calc-construction.js) → `construction-guard-post-load.test.js` (IBC 1607.9.1 non-concurrent 200 lb / 50 plf guard loads: uniform at post = w*spacing, worse-of governs with crossover at P/w, M = load*h, S = b d^2/6, required Fb = M/S, connection force = M/lever; IDENTITY force_multiplier = h/lever exactly). Mutation-checked (w*spacing, bd^2/6, M/lever). No wrong value in the code.
 
+- `computeAdaRampSlope` (calc-construction.js) → `construction-ada-ramp-slope.test.js` (ADA 405 / IBC 1012: run = rise*ratio, slope% = 100/ratio, max 30 in rise per run so runs = ceil(rise/30), landings = (runs-1)*landing, handrails where rise > 6 in; 1:12 and 1:16/1:20 slopes, multi-run landings, the 30 in and 6 in thresholds, 1:11 and short-landing refusals). Mutation-checked (100/ratio, rise/30, rise>6). No wrong value in the code.
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
