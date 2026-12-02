@@ -1,9 +1,9 @@
 {
   "name": "legal",
-  "version": "2026-11-23",
-  "fetched": "2026-11-23",
+  "version": "2026-12-02",
+  "fetched": "2026-12-02",
   "edition": "Post-Wayfair sales-tax-nexus thresholds from each state's department of revenue. Verified 2026-09-03.",
-  "asOf": "2026-11-23",
+  "asOf": "2026-12-02",
   "refresh_cadence": "quarterly",
   "shards": [
     {
@@ -14,12 +14,12 @@
     {
       "file": "code-adoption.json",
       "name": "Per-state NEC adoption (signed-off rows only)",
-      "gzip_size_bytes": 43980
+      "gzip_size_bytes": 43984
     }
   ],
   "hashes": {
-    "sales-tax-nexus.json": "748019f2b12cd972ebc2060675147038c4eae9ee4d51327cd9b11e0834d5fcc7",
-    "code-adoption.json": "ed470c8d4916703c4934305a008705821e2905abe90378bf7df0ed6001185434"
+    "sales-tax-nexus.json": "f964f453b258d9c00eb87b5cccaa18f22450ec1a6f25b85ff7ac01121fe3e874",
+    "code-adoption.json": "b34cf7c72b97eb814228831d48818b8a772d7ffe862eb6f556baf90e30ce0e97"
   },
   "staleness_note": "14 of 47 rows still carry verified_on 2026-09-03; the 33 re-verified since then run to 2026-09-09. States change these by legislation, not on a calendar, so each recheck is a per-state lookup against that department of revenue and is maintainer work, not a build step. The tile prints every row's citation and verified_on date and tells the reader to confirm with the state before filing. Recheck oldest-first; this note is generated from the stamps and goes away when they are current."
 }
