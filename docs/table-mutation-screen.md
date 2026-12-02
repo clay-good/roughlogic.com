@@ -123,6 +123,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `GLASS_TYPE_FACTOR` (ASTM E1300 glass type factors) in `calc-specialtytrades.js` | The exported type factors (annealed 1.0, heat-strengthened 2.0, fully tempered 4.0) verified against ASTM E1300 and held by `test/unit/astm-e1300-glass-type-factor.test.js`, both directly and via the type_factor `computeGlassThicknessWind` returns, plus the annealed < heat-strengthened < tempered ordering. An over-stated factor over-rates the glass. 2 of 3 were untested. |
 | `MIRED_CORRECTIONS` (color-correction gel mired shifts) in `calc-stageproduction.js` | The exported CTB/CTO gel mired shifts (Full CTO +167 .. Full CTB -131) verified against the Lee filter values and held by `test/unit/mired-gel-corrections.test.js` via deep-equal, with the CTB-cools-(negative) / CTO-warms-(positive) sign rule and the monotonic increase from Full CTB to Full CTO. 8 of 9 were untested. |
 | `TERRAIN_FACTORS`, `WATER_LITERS_BASELINE`, `EXERTION_KCAL_FACTOR` (field planning factors) in `calc-field.js` -- **bound/monotonic hold** | These are planning conventions rather than a single standard, so `test/unit/field-planning-factors.test.js` holds the structure, not exact values: the flat-terrain 1.0 baseline, the strict ordering within each table (harder terrain slower, hotter band more water, more effort higher metabolism), and plausible bounds (terrain 1.0-2.0, water 0-10 L/day, exertion in (1.0, 3.0]). 4/5, 3/4, 3/4 were untested. |
+| `HEPA_LOADING` (HEPA filter loading rates) in `calc-restoration.js` -- **bound/monotonic hold** | Labelled "typical engineering values", so `test/unit/hepa-loading-table.test.js` holds the structure via `computeHEPALife`: the loading rate rises low->medium->high (in a plausible range), the default capacity is plausible, and a dirtier category shortens filter life. 2 of 4 were untested. |
 
 ## What to do next
 
@@ -218,7 +219,7 @@ feeds. `*` means the table finished the second round.
 - **calc-arborist.js** (8): `GREEN_DENSITY` 6/12 (bound HELD)*, `_V608_TOLERANCE` 2/3*
 - **calc-masonry.js** (8): `_PRISM_FM_TABLE` 8/18 (shape HELD)
 - **calc-powerquality.js** (8): `_MG1_DERATE` 4/12 (shape HELD), `_K_RATINGS` 4/7 (HELD)
-- **calc-restoration.js** (8): `WATER_CLASS_LOAD_GAL_FT2` 3/4 (HELD), `IICRC_LGR_FT3_PER_PINT_BY_CLASS` 3/4 (HELD), `HEPA_LOADING` 2/4
+- **calc-restoration.js** (8): `WATER_CLASS_LOAD_GAL_FT2` 3/4 (HELD), `IICRC_LGR_FT3_PER_PINT_BY_CLASS` 3/4 (HELD), `HEPA_LOADING` 2/4 (bound HELD)
 - **calc-stageproduction.js** (8): `MIRED_CORRECTIONS` 8/9 (HELD)
 - **calc-debris.js** (7): `_VCM` 2/4*, `_V_MULT` 1/3*, `_FIXED_RANGE_CY` 1/8*, `_CY_PER_TON` 1/3*, `_CATEGORY_CY` 1/5*, `_B_MULT` 1/3*
 - **calc-references.js** (7): `SALES_TAX_NEXUS` 7/64
