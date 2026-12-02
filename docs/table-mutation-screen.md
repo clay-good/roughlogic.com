@@ -111,6 +111,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `SPRING_MATERIALS` (spring-wire G, E, density) in `calc-mechanic.js` | All 15 values (shear modulus, Young's modulus, density for 5 wire materials) verified against Shigley Table 10-5 and held by `test/unit/spring-materials-table.test.js`, with the physics invariants: G < E and G/E in the metal range (0.35-0.5), and the steels stiffer and less dense than phosphor bronze. A wrong modulus mis-rates the spring. 10 of 15 were untested. |
 | `SHAFT_MATERIALS` and `FASTENER_MODULUS_PSI` (elastic moduli) in `calc-mechanic.js` | Both exported tables verified against standard engineering material data and held by `test/unit/shaft-fastener-materials.test.js`: shaft steel 200 GPa/7850, aluminum 70 GPa/2700, carbon 130 GPa/1600; fastener steel 30e6, stainless 28e6, inconel 31e6, titanium 16.5e6, aluminum 10e6 psi -- with the material orderings (steel stiffest/densest; inconel >= steel > stainless > titanium > aluminum). 2/6 and 4/5 were untested. |
 | `IICRC_LGR_FT3_PER_PINT_BY_CLASS` and `WATER_CLASS_LOAD_GAL_FT2` (IICRC S500) in `calc-restoration.js` | The LGR dehumidifier factors (Class 1=100, 2=50, 3=40, 4=40 ft^3/pint -- confirmed against the IICRC's own Imperial chart) and the evaporation loads (0.02/0.04/0.08/0.10 gal/ft^2) held by `test/unit/iicrc-s500-water-class-tables.test.js`, driving `computeDehumidifierSize` and `computeEvaporationLoad`, with the ft^3/pint non-increasing and the evaporation load rising as the water class gets wetter. A wrong factor mis-sizes the drying equipment. 3/4 of each were untested. |
+| `RIGGING_HARDWARE` (stage rigging WLLs) in `calc-stage.js` | The exported working load limits held by `test/unit/rigging-hardware-wll.test.js`: the 3/4 in shackle 9,500 lb (Crosby G-209 / ASME B30.26), the 5/8 in sling 6,700 lb, and the tonne-rated hoist/span items -- with a consistency check (2T hoist = 2x 1T hoist = 2T span set) and an explicit upper guard that the shackle stays at or below 9,500 lb (it was wrongly 10,000 until a 2026-09-25 fix, so this blocks that regression). An over-stated WLL is a life-safety defect. 3 of 5 were untested. |
 
 ## What to do next
 
@@ -192,7 +193,7 @@ feeds. `*` means the table finished the second round.
 - **calc-airquality.js** (37): `_PG_SIGMA` 37/48*
 - **calc-hvacservice.js** (36): `_STD_OCPD_A` 23/30 (HELD), `_V594_FUELS` 4/12, `_BEF_MIN` 3/4, `DUCT_LEAKAGE_LIMITS_2024` 3/12, `DUCT_LEAKAGE_LIMITS_2021` 2/4, `_V609_AFR` 1/3
 - **calc-electricalreferences.js** (33): `_BURIAL_COVER` 33/35
-- **calc-stage.js** (33): `TRUSS_CAPACITY_CURVES` 25/36, `SPL_OCTAVE_BANDS_HZ` 5/7 (HELD), `RIGGING_HARDWARE` 3/5
+- **calc-stage.js** (33): `TRUSS_CAPACITY_CURVES` 25/36, `SPL_OCTAVE_BANDS_HZ` 5/7 (HELD), `RIGGING_HARDWARE` 3/5 (HELD)
 - **calc-rescue.js** (23): `_V27_DD_EFFICIENCY` 17/20, `ROPE_RIGS` 6/14
 - **calc-process.js** (20): `_RFD_ALLOY` 13/15, `_RFD_SAND` 3/4, `_RFD_SUPERHEAT_C` 2/12, `_RFD_COOLING` 2/3
 - **calc-lab.js** (15): `_VDW_CONSTANTS` 15/18
