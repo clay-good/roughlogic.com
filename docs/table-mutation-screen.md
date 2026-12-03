@@ -703,6 +703,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeChlorineCylinderWithdrawal` (latent-heat ceiling) in `calc-treatment.js` -- **function value hold** | derate = clamp((T + 29)/99, 0..1); per-container = base x derate (40 cylinder / 400 ton at 70 F); containers = ceil(feed/per-container). Only the generic sweeps drove it. `test/unit/treatment-chlorine-cylinder-withdrawal.test.js` pins the 100 lb/day / cylinder / 70 F example (40 ceiling, 3 cylinders), the ton base, the cold-room derate, and the refusals. Authored from the derate and the base ceilings, not the code. |
 
+| `computeClarifierAreaForLoading` (inverse of SOR) in `calc-treatment.js` -- **function value hold** | area = flow x 1e6 / target SOR; equivalent diameter = sqrt(4 area / pi). Only the generic sweeps drove it. `test/unit/treatment-clarifier-area-for-loading.test.js` pins the 5 MGD / 1000 example (5000 ft^2, ~79.8 ft), the lower-SOR bigger-tank and flow linearity, and the refusals. Authored from the inverse and the circle geometry, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
