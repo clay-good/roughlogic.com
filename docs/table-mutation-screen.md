@@ -581,6 +581,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRollerJackForce` (rolling + grade resistance) in `calc-rigging.js` -- **function value hold** | rolling = load coef cos(incline), grade = load sin(incline), steady = sum, breakaway = 1.5 x steady, skates = ceil(load/capacity); only the generic sweeps drove it. `test/unit/rigging-roller-jack-force.test.js` pins the 20,000 lb / 0.03 / 2 deg / 8000 lb example (599.6 + 698.0 = 1297.6, breakaway 1946.4, 3 skates), the level case (no grade force), the steeper-grade growth, and the refusals. Authored from the resistance components and the 1.5 breakaway factor, not the code. |
 
+| `computeSpanlineSagTension` (shallow-cable parabola) in `calc-rigging.js` -- **function value hold** | H = (w L^2/8 + P L/4)/d, support tension = sqrt(H^2 + (wL/2 + P/2)^2), developed length = L + 8 d^2/(3 L); only the generic sweeps drove it. `test/unit/rigging-spanline-sag-tension.test.js` pins the 100 ft / 10 lb-ft / 5 ft example (H 2500, support 2549.5, 100.667 ft), the inverse-in-sag tension (halve sag -> double H) and the shallow-flag drop past 0.1, the midspan point-load superposition, and the refusals. Authored from the parabola relations, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
