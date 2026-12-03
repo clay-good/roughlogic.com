@@ -867,6 +867,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDetentionBasinVolume` in `calc-water.js` -- **function value hold** | volume = target minutes x flow; ft^3 = gal / 7.48052. Only the generic sweeps drove it. `test/unit/water-detention-basin-volume.test.js` pins 120 min / 350 gpm -> 42,000 gal / 5,614.8 ft^3 / 2 h, the linear scaling, and the refusals. Authored from the relation, not the code. |
 
+| `computeChlorineDemand` in `calc-water.js` -- **function value hold** | demand = applied - residual; dose for target = demand + target; >4 mg/L flagged. Only the generic sweeps drove it. `test/unit/water-chlorine-demand.test.js` pins 3.0/0.8 -> 2.2 demand / 3.2 dose, the high-demand flag, and the refusals. Authored from the definition, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
