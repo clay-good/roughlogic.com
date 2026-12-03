@@ -873,6 +873,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeUvRequiredExposure` in `calc-water.js` -- **function value hold** | inverse of dose = I x t: required time = dose/I or required intensity = dose/t; exactly one unknown. Only the generic sweeps drove it. `test/unit/water-uv-required-exposure.test.js` pins 40/I=10 -> 4 s, 40/t=5 -> 8 mW/cm^2, and the both-given/both-blank refusals. Authored from the relation, not the code. |
 
+| `computeCisternStorageDays` in `calc-water.js` -- **function value hold** | reserve days = usable storage / daily demand; required volume = daily demand x target days. Only the generic sweeps drove it. `test/unit/water-cistern-storage-days.test.js` pins 2,500/150 -> 16.67 days / 4,500 gal, the halving on doubled demand, and the refusals. Authored from the mass balance, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
