@@ -857,6 +857,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSubstantialImprovement` (44 CFR 59.1) in `calc-accessibility.js` -- **function value hold** | threshold = mv x pct%; countable = cost - excluded code work; triggers at >=50% of the STRUCTURE value (land excluded); historic alteration excluded; lower local threshold / cumulative period allowed. Only the generic sweeps drove it. `test/unit/accessibility-substantial-improvement.test.js` pins the $95k/$180k = 52.8% trigger with the land-trap ratio (23.75% / 55% land share), the code-correction exclusion, the cumulative-only case, and the historic exclusion. Authored from the NFIP definitions, not the code. |
 
+| `computeAccessibleParkingGeometry` (ADA 502) in `calc-accessibility.js` -- **function value hold** | car 96+60; van 132+60 OR 96+96 (both 192 in); aisle full length; angled van aisle passenger side; van 98 in vertical clearance; slope 1:48. Only the generic sweeps drove it. `test/unit/accessibility-parking-geometry.test.js` pins the two legal van layouts, the 96+60 failure (needs 96 aisle), the car case, the angled driver-side failure, and the 98 in clearance. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
