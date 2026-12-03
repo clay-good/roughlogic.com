@@ -885,6 +885,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRasFlowRate` in `calc-water.js` -- **function value hold** | Q_RAS = Q x MLSS/(RAS_SS-MLSS); ratio = Q_RAS/Q; thickening = RAS_SS/MLSS. Only the generic sweeps drove it. `test/unit/water-ras-flow-rate.test.js` pins 5/2500/8000 -> 2.27 MGD / ~45% / 3.2x, and the RAS_SS>MLSS refusal. Authored from the solids mass balance, not the code. |
 
+| `computeRasSviSettleability` in `calc-water.js` -- **function value hold** | Xr = 1e6/SVI; ratio = MLSS/(Xr-MLSS); Q_RAS = ratio x Q. Only the generic sweeps drove it. `test/unit/water-ras-svi-settleability.test.js` pins 4/2500/SVI100 -> Xr 10,000 / 33.3% / 1.33 MGD, the high-SVI case, and the Xr<MLSS refusal. Authored from the settleometer relation, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
