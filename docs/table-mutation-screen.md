@@ -537,6 +537,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFixedOrificeTargetSuperheat` (EPA 608 charging regression) in `calc-hvac.js` -- **function value hold** | Target SH = (3 x IDWB - 80 - ODT)/2, IDWB the indoor wet-bulb, ODT outdoor dry-bulb (F); only the generic sweeps drove it. `test/unit/hvac-fixed-orifice-target-superheat.test.js` pins the hot-day 7 F and mild-day 17 F examples (the target rises as it cools), the <55 F low-ambient flag, the non-positive out-of-range flag, and the non-numeric refusals. Authored from the charging-chart regression, not the code. |
 
+| `computeHeatPumpSeasonalEnergy` (AHRI 210/240 HSPF + fuel comparison) in `calc-hvac.js` -- **function value hold** | hp_kwh = load_MMBtu x 1000/HSPF, resistance_kwh = load x 1e6/3412 (COP 1), gas_therms = load x 10/AFUE; costs = units x rate; only the generic sweeps drove it. `test/unit/hvac-heat-pump-seasonal-energy.test.js` pins the 40 MMBtu / HSPF 9 example (4,444 kWh, 11,723 resistance kWh, 421 therms), the inverse-HSPF scaling and the HSPF/3.412 advantage over resistance, the null gas figures with no gas rate, and the refusals. Authored from the HSPF definition and the fuel comparison, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
