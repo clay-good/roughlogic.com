@@ -755,6 +755,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDoughWaterTemperature` (DDT) in `calc-kitchen.js` -- **function value hold** | straight: water = DDT x 3 - (flour + room + friction); preferment: water = DDT x 4 - (flour + room + preferment + friction). Only the generic sweeps drove it. `test/unit/kitchen-dough-water-temperature.test.js` pins the 3-factor example (61 F) and the 4-factor example (77 F), the below-freezing ice-water flag, and the refusals. Authored from the factor count and water = DDT x N - knowns, not the code. |
 
+| `computeDrinkAbvDilution` (ice-melt) in `calc-kitchen.js` -- **function value hold** | alcohol oz = vol x ABV/100; water = vol x method%/100 (shaken 28 / stirred 23 / rocks 15 / neat 0); final ABV = alcohol / (vol + water) x 100; standard drinks = alcohol / 0.6. Only the generic sweeps drove it. `test/unit/kitchen-drink-abv-dilution.test.js` pins the 3 oz / 30% / stirred example (~24.4% final, 1.5 drinks), the shaken-dilutes-more property, the explicit override, and the refusals. Authored from the alcohol volume, the method dilution, and the 0.6 oz standard drink, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
