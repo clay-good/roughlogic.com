@@ -663,6 +663,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFlexiblePipeDeflection` (Modified Iowa / Spangler-Watkins) in `calc-earthwork.js` -- **function value hold** | soil load = cover x density / 144; deflection % = (lag x K x load) / (0.149 PS + 0.061 E') x 100; pass if <= allowable. Only the generic sweeps drove it. `test/unit/earthwork-flexible-pipe-deflection.test.js` pins the 12 ft / 120 pcf / PS 46 / E' 1000 / 5% example (10 psi load, ~2.2%, pass), the stiffer-soil lower-deflection property, a deep-cover failure, and the refusals. Authored from the public-domain Modified Iowa formula, not the code. |
 
+| `computeHaulCycleProduction` (cycle + loader-matched fleet) in `calc-earthwork.js` -- **function value hold** | cycle = load+haul+dump+return+spot; loads/hr = working min / cycle; truck = cap x loads/hr; matched = ceil(cycle/load); loader = cap x working min / load; fleet = min(trucks x truck, loader). Only the generic sweeps drove it. `test/unit/earthwork-haul-cycle-production.test.js` pins the 20 LCY / 25 min / 5-truck balanced example (loader 200), a loader-governs round-up case, the longer-haul more-trucks property, and the refusals. Authored from the cycle build-up and the loader-match, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
