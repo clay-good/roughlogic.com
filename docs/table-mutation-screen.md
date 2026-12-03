@@ -767,6 +767,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeIceMachineSizing` (nameplate derate) in `calc-kitchen.js` -- **function value hold** | daily demand = covers x lb/cover; nameplate = demand / (derate x utilization); bin = demand x peak fraction. Only the generic sweeps drove it. `test/unit/kitchen-ice-machine-sizing.test.js` pins the 200 x 1.5 / 0.8 / 0.9 / 0.4 example (300 lb, 416.7 nameplate, 120 bin), the nameplate-exceeds-demand and harder-derate properties, and the refusals. Authored from the demand, the derate/utilization divisor, and the peak-fraction bin, not the code. |
 
+| `computeMenuEngineering` (Kasavana-Smith) in `calc-kitchen.js` -- **function value hold** | CM = price - cost; share = units/total; threshold = (1/items) x 0.70; high-margin if CM >= avg, high-pop if share >= threshold -> Star/Plowhorse/Puzzle/Dog. Only the generic sweeps drove it. `test/unit/kitchen-menu-engineering.test.js` pins the $12/$4/100-of-1000/10-item/$6 Star example (CM 8, share 0.1, threshold 0.07), all four quadrants, and the refusals. Authored from the margin, the share, and the 70% threshold, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
