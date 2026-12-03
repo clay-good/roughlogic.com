@@ -519,6 +519,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeAirPressureSetpointSavings` (isentropic compression-power ratio) in `calc-hvac.js` -- **function value hold** | with k=1.4, exp=(k-1)/k, specific work ~ (P_abs/P1)^exp - 1; saved_fraction = 1 - work_reduced/work_current, pct = x100, kw/kwh/savings follow; only the generic sweeps drove it. `test/unit/hvac-air-pressure-setpoint-savings.test.js` pins the 110->100 psig 5.16% example (~0.5%/psi DOE rule), the larger-reduction-saves-more property, and the refusals (reduced above/at current, non-positive power/hours). Authored from the isentropic work ratio at k=1.4, not the code. |
 
+| `computeBarePipeHeatLoss` (Churchill-Chu convection + radiation) in `calc-hvac.js` -- **function value hold** | h_rad = eps x sigma x (TsR^4 - TaR^4)/(TsR - TaR), sigma = 0.1714e-8 BTU/hr-ft2-R4; q' = pi(OD/12)(h_conv + h_rad)(Ts - Ta), total = q' x length; only the generic sweeps drove it. `test/unit/hvac-bare-pipe-heat-loss.test.js` authors the radiation coefficient from Stefan-Boltzmann, assembles q' from the returned coefficients, pins the 2.375 in / 250 F / 10 ft example (292.8 BTU/hr-ft), the radiation-is-about-half property, the low-emissivity reduction, the cold-pipe gain flag, and the refusals. Convection coefficient pinned to anchor (too involved to re-derive). |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
