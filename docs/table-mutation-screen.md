@@ -645,6 +645,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeOilBurnerFiringRate` (GPH nozzle for a target output) in `calc-hvacservice.js` -- **function value hold** | input = output / (eff/100); GPH = input / heating value (~138,500 BTU/gal No. 2 oil). Only the generic sweeps drove it. `test/unit/hvacservice-oil-burner-firing-rate.test.js` pins the 88,000 out / 85% / 138,500 example (103,529 input, 0.75 GPH), the 1.00 GPH-at-84% reverse case, the lower-efficiency-more-oil property, and the refusals (fraction efficiency). Authored from the input-from-efficiency and the per-gallon division, not the code. |
 
+| `computeOutsideAirPercentTemps` (mixed-air temperature balance) in `calc-hvacservice.js` -- **function value hold** | %OA = 100 (T_ra - T_ma) / (T_ra - T_oa); a return-to-outdoor spread under 10 F flags sensitivity. Only the generic sweeps drove it. `test/unit/hvacservice-outside-air-percent-temps.test.js` pins the 70/60/30 F = 25% example, the 0% (mixed at return) and 100% (mixed at outdoor) ends, the low-spread flag, and the refusals (equal return/outdoor, mixed outside the band). Authored from the mixing balance, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
