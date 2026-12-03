@@ -619,6 +619,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCondensateOverflowPan` (IRC M1411.3.1 pan sizing) in `calc-hvacservice.js` -- **function value hold** | pan not less than 3 in larger than the unit in WIDTH and LENGTH (on the overall dimension, not per side), so required = dim + 3; min depth 1.5 in; area = w x l / 144; the per-side misreading demands dim + 6. Only the generic sweeps drove it. `test/unit/hvacservice-condensate-overflow-pan.test.js` pins the 30x20 unit / 34x24x2 pan example (required 33x23, misread 36, passes), the short-and-shallow deficits, the no-pan device-only method that skips the dimension check, and the refusals. Authored from the IRC 3-in rule and the depth minimum, not the code. |
 
+| `computeCondensateTrapDepth` (P-trap geometry by fan configuration) in `calc-hvacservice.js` -- **function value hold** | draw-through (negative pan pressure): H = max negative static + 1 in, outlet leg J = H/2, total drop L = H + J + pipe dia + insulation; blow-through (positive): H = total static + 1/2 in, outlet K = 1/2 in. Only the generic sweeps drove it. `test/unit/hvacservice-condensate-trap-depth.test.js` pins the draw-through 1 in / 1 in pipe example (H 2, J 1, L 4), the pipe+insulation addition to L, the blow-through H = static + 0.5 / K = 0.5 case, and the refusals. Authored from the trap geometry, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
