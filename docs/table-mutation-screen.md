@@ -649,6 +649,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRecoveryCylinder` (EPA 608 80% fill limit) in `calc-hvacservice.js` -- **function value hold** | SG = density / 8.34 lb/gal; max net = fill (<=0.8) x WC x SG; remaining = max(0, max - current); pct = current/max x 100. Only the generic sweeps drove it. `test/unit/hvacservice-recovery-cylinder.test.js` pins the 47 lb WC / 11.76 lb/gal empty example, the SG-1 50 lb WC -> 40 lb at-max case, the linearity in WC and fill, and the refusals (fill over 0.8). Authored from the 80% rule and the WC x SG capacity, not the code. |
 
+| `computeRunCapacitorMicrofarad` (in-circuit C from volts/amps) in `calc-hvacservice.js` -- **function value hold** | measured uF = 1e6/(2 pi 60) x amps / volts (the ~2652 A/V field rule); band = rated x (1 -/+ tol/100); pct = measured/rated x 100. Only the generic sweeps drove it. `test/unit/hvacservice-run-capacitor-microfarad.test.js` pins the 45 uF / 370 V / 6.28 A / 6% in-tolerance example, the low-current weak-cap case, the linear-in-amps inverse-in-volts property, and the refusals. Authored from the capacitive-reactance constant, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
