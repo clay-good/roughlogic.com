@@ -799,6 +799,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRadiantLoopSizing` (tube / loops / gpm) in `calc-plumbing.js` -- **function value hold** | tube = area x 12 / spacing; loops = ceil(tube/max); per-loop = tube/loops; total gpm = load/(500 dT); per-loop gpm = total/loops. Only the generic sweeps drove it. `test/unit/plumbing-radiant-loop-sizing.test.js` pins the 400 ft^2 / 9 in / 20,000 Btu/hr / 300 ft / 20 F example (533.3 ft, 2 loops, 2 gpm, 1 per loop), the tighter-spacing property, and the refusals. Authored from the 12-in spacing math and the 500 x dT flow, not the code. |
 
+| `computeSpecificEnergy` (open-channel) in `calc-plumbing.js` -- **function value hold** | E = y + q_unit^2/(2 g y^2); yc = cbrt(q_unit^2/g); Ec = 1.5 yc; the alternate depth shares the same E. Only the generic sweeps drove it. `test/unit/plumbing-specific-energy.test.js` pins the 10 ft / 100 cfs / 2 ft example (E, yc, Ec, subcritical), the alternate-depth equal-energy check, and the refusals. Authored from the specific-energy equation and the critical depth, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
