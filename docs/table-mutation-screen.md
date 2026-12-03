@@ -605,6 +605,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBlowerDoorAch50` (envelope air-leakage normalization) in `calc-hvacservice.js` -- **function value hold** | ACH50 = CFM50 x 60 / conditioned volume; natural air change = ACH50 / N (LBL N-factor, default 17), cfm_nat = ach_nat x volume / 60; over an N low/high range cfm_nat = CFM50 / N and spread = N_high / N_low; seasonal infiltration energy = 1.08 x cfm_nat x 24 x HDD. Only the generic sweeps drove it. `test/unit/hvacservice-blower-door-ach50.test.js` pins the 1200 CFM50 / 24,000 ft^3 = 3.0 ACH50 example and its target pass, the N-factor spread (10 vs 30 = 3x), the seasonal-energy term, and the refusals. Authored from the normalization and the LBL division, not the code. |
 
+| `computeChilledWaterDeltaT` (500-factor sensible balance + affinity cube) in `calc-hvacservice.js` -- **function value hold** | dT = load / (500 x gpm), 500 = 8.34 lb/gal x 60 x c_p 1.0; design flow = load / (500 x design_dT); pump_penalty = (actual/design)^3 by the affinity laws; tons = load / 12,000. Only the generic sweeps drove it. `test/unit/hvacservice-chilled-water-delta-t.test.js` pins the 240-ton / 600 gpm / 12 deg example (9.6 deg, 120 gpm over, 25%, 1.95x power), the at-design no-penalty case, and the refusals. Authored from the 500 factor and the cube law, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
