@@ -505,6 +505,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBaseboardLengthForLoad` (inverse of baseboard output) in `calc-hvac.js` -- **function value hold** | length = target_load / (btu_per_ft * flow_factor), btu_per_ft interpolated at the average water temperature via the forward baseboard-output tile; only the generic sweeps drove it. `test/unit/hvac-baseboard-length-for-load.test.js` pins the length inversion (8.28 ft of 580 BTU/hr-ft at 180 F, 1 gpm), the linearity in load, the shorter run from hotter water, and the non-positive-load refusal. Authored as the target/(btu_per_ft x flow_factor) inversion, not read from the code. |
 
+| `computeDegreeDayEnergy` (base-65 degree-day method) in `calc-hvac.js` -- **function value hold** | Q = 24*HDD*UA, fuel = Q/efficiency, cost = fuel*price, with 1 therm = 1e5 Btu, 1 gal oil = 138,500 Btu, 1 kWh = 3,412 Btu, and blank efficiency defaulting to 1.00 electric / 0.80 combustion; only the generic sweeps drove it. `test/unit/hvac-degree-day-energy.test.js` pins the 24 h/day, the 72 MMBtu / 900 therm / $1,350 example, the electric default and 3,412 Btu/kWh, the direct UA scaling, and the refusals (non-positive UA/HDD, a percent typed for efficiency, a bad fuel). Authored from the degree-day method and published fuel energy contents, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
