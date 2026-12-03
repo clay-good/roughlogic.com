@@ -745,6 +745,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeAsPurchasedQuantity` (yield inverse) in `calc-kitchen.js` -- **function value hold** | AP = EP needed / (yield fraction); units = AP / purchase unit size. Only the generic sweeps drove it. `test/unit/kitchen-as-purchased-quantity.test.js` pins the 20 lb / 75% example (26.67 lb), the unit count, the 50%-yield-doubles-the-buy property, and the refusals. Authored from the divide-by-yield and the unit split, not the code. |
 
+| `computeBakersPercentage` (flour = 100%) in `calc-kitchen.js` -- **function value hold** | ingredient g = flour x percent / 100; total dough = sum; total percent = 100 + all percents; per-piece = total / pieces. Only the generic sweeps drove it. `test/unit/kitchen-bakers-percentage.test.js` pins the 1000 g / 65% / 2% / 1% / 4-piece example (650/20/10 g, 1680 total, 420 each), the linear-in-flour property, and the refusals (negative percent, fractional pieces). Authored from the per-ingredient weights and the total, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
