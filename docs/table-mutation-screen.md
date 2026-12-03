@@ -875,6 +875,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCisternStorageDays` in `calc-water.js` -- **function value hold** | reserve days = usable storage / daily demand; required volume = daily demand x target days. Only the generic sweeps drove it. `test/unit/water-cistern-storage-days.test.js` pins 2,500/150 -> 16.67 days / 4,500 gal, the halving on doubled demand, and the refusals. Authored from the mass balance, not the code. |
 
+| `computeDechlorinationDose` in `calc-water.js` -- **function value hold** | reagent dose = ratio x residual; feed lb/day = dose x flow(MGD) x 8.34 / (purity/100); bisulfite ratio 1.46. Only the generic sweeps drove it. `test/unit/water-dechlorination-dose.test.js` pins 2.0 mg/L x 1.46 -> 2.92 mg/L / 121.76 lb/day, the purity scaling, and the refusals. Authored from the stoichiometry + pounds formula, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
