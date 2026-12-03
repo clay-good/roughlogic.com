@@ -603,6 +603,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeWireRopeStretch` (axial dL = P L / (A E)) in `calc-rigging.js` -- **function value hold** | metallic area A = F d^2, dL = P L_in / (A E), stretch_pct = dL/L_in x 100; only the generic sweeps drove it. `test/unit/rigging-wire-rope-stretch.test.js` pins the 10,000 lb / 100 ft / 1/2 in / 12e6 / 0.40 example (0.1 in^2, 10 in, 0.833%), the linearity in load/length and inverse in modulus, and the refusals. Authored from the axial-stretch law and the metallic area, not the code. |
 
+| `computeBlowerDoorAch50` (envelope air-leakage normalization) in `calc-hvacservice.js` -- **function value hold** | ACH50 = CFM50 x 60 / conditioned volume; natural air change = ACH50 / N (LBL N-factor, default 17), cfm_nat = ach_nat x volume / 60; over an N low/high range cfm_nat = CFM50 / N and spread = N_high / N_low; seasonal infiltration energy = 1.08 x cfm_nat x 24 x HDD. Only the generic sweeps drove it. `test/unit/hvacservice-blower-door-ach50.test.js` pins the 1200 CFM50 / 24,000 ft^3 = 3.0 ACH50 example and its target pass, the N-factor spread (10 vs 30 = 3x), the seasonal-energy term, and the refusals. Authored from the normalization and the LBL division, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
