@@ -763,6 +763,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFryerOilTurnover` (absorption loss) in `calc-kitchen.js` -- **function value hold** | daily loss = product x absorption; turnover days = vat / loss; annual oil = loss x days; cost = oil x price; charges/yr = oil / vat. Only the generic sweeps drove it. `test/unit/kitchen-fryer-oil-turnover.test.js` pins the 100 lb vat / 200 lb / 12% / 360 d / $0.80 example (24 lb/day, 4.17 d, 8640 lb, $6912, 86.4 charges), the more-throughput property, and the refusals. Authored from the absorption loss and the turnover/charge ratios, not the code. |
 
+| `computeHotHoldingEnergy` (diversified load) in `calc-kitchen.js` -- **function value hold** | connected = sum(kw x qty); demand = max(connected x diversity, two largest); amps = kW x 1000 / (V sqrt3 three-phase / V single); sensible = kW x 3412; tons = /12,000. Only the generic sweeps drove it. `test/unit/kitchen-hot-holding-energy.test.js` pins the 4x1.5 + 2x3 / 0.65 / 208 V three-phase example (12 kW, 7.8 demand, amps, 3412 Btu/h, tons), the single-phase denominator, and the refusals. Authored from the diversified load, the three-phase denominator, and 3412 Btu/h per kW, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
