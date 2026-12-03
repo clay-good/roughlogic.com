@@ -735,6 +735,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePoolVolume` (geometry -> gallons) in `calc-treatment.js` -- **function value hold** | avg depth = (shallow+deep)/2; area = L W (rectangle) / (pi/4) L W (oval) / pi (D/2)^2 (round); volume = area x avg depth; gallons = ft^3 x 1728/231. Only the generic sweeps drove it. `test/unit/treatment-pool-volume.test.js` pins the 40x20 / 3-9 ft rectangle (4800 ft^3, ~35,906 gal), the round pi r^2 and the oval = pi/4 of the rectangle, and the refusals (unknown shape). Authored from the avg depth, the three area forms, and the 1728/231 factor, not the code. |
 
+| `computeTaperedFlocculationG` (Camp-Stein power) in `calc-treatment.js` -- **function value hold** | stage power P = G^2 mu(T) V; Gt = mean G x detention (s); taper requires falling G; 10-100 /s band. Only the generic sweeps drove it. `test/unit/treatment-tapered-flocculation-g.test.js` pins the 50/30/20 /s / 100 m^3 / 15 C / 30 min example (G^2 power ratios, ~285 W stage 1 anchoring mu to ~1.14e-3 Pa-s at 15 C, Gt 60,000, tapered, in-band), the colder-water-more-power property, and the refusals. Authored from the G^2 proportionality and Gt = mean G x seconds, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
