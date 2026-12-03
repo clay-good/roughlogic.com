@@ -715,6 +715,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDigesterVsLoading` (VSLR / detention) in `calc-treatment.js` -- **function value hold** | VS fed lb/day = feed gpd x 8.34 x TS% x VS%; VSLR = VS fed / volume x 1000 (lb VS/day per 1000 ft^3); detention = volume x 7.48 / feed; high-rate band 100-400, over-limit above 400. Only the generic sweeps drove it. `test/unit/treatment-digester-vs-loading.test.js` pins the 10,000 gpd / 4% / 75% / 10,000 ft^3 example (2502 lb, 250.2 VSLR, 7.48 d), the over-limit trip at high flow, and the refusals. Authored from the 8.34 pounds chain and the per-1000-ft^3 loading, not the code. |
 
+| `computeFlocculatorPaddlePower` (drag power) in `calc-treatment.js` -- **function value hold** | tip speed = 2 pi r n / 60; relative = tip x (1 - slip); P = 0.5 Cd (1.937 slug/ft^3) A v_rel^3 (ft-lb/s); watts = x1.35582; hp = /550. Only the generic sweeps drove it. `test/unit/treatment-flocculator-paddle-power.test.js` pins the r=2 / 3 rpm / A=10 / Cd=1.8 / slip 0.25 example, the cube law (double rpm -> x8 power), and the refusals (slip in [0,1)). Authored from the slug density and the cubed relative velocity, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
