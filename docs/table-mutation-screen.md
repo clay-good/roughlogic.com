@@ -749,6 +749,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBeverageCo2Duration` (cylinder life) in `calc-kitchen.js` -- **function value hold** | kegs/cylinder = cylinder lb / lb per keg; days = kegs / kegs per day; change-out kegs = kegs x (1 - reserve). Only the generic sweeps drove it. `test/unit/kitchen-beverage-co2-duration.test.js` pins the 20 lb / 1.2 / 2 kegs/day / 20% example (~16.7 kegs, change-out at 13.3), the higher-pressure-empties-sooner property, and the refusals (reserve >= 1). Authored from the per-keg division and the reserve hold-back, not the code. |
 
+| `computeCoversPerLaborHour` (five labor reads) in `calc-kitchen.js` -- **function value hold** | covers/hour, sales/hour, labor% = labor/sales x 100, avg check = sales/covers, labor/cover. Only the generic sweeps drove it. `test/unit/kitchen-covers-per-labor-hour.test.js` pins the 420/96/$12,600/$1,680 example (4.375 cplh, 131.25 splh, 13.3%, $30, $4), the fewer-hours-more-throughput property, and the refusals. Authored from the five ratios, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
