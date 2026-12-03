@@ -849,6 +849,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeKneeToeClearance` (ADA 306) in `calc-accessibility.js` -- **function value hold** | knee zone only where underside >=27 in; 11 in at 9 in, 8 in at 27 in, taper 3 in; toe 17 in min, both zones 25 in max, 30 in wide. Only the generic sweeps drove it. `test/unit/accessibility-knee-toe-clearance.test.js` pins the 27 in gate, the knee depths and 3 in taper, the 26 in no-knee case, toe min/max, and width. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeTactileSignMounting` (ADA 703.4) in `calc-accessibility.js` -- **function value hold** | 48 in from lowest baseline, 60 in from highest (12 in window); a block >12 in cannot mount; latch-side only (push-side-closer exception); 18x18 in clear space beyond the door arc. Only the generic sweeps drove it. `test/unit/accessibility-tactile-sign-mounting.test.js` pins the 48+4 window (usable 8 in), the 60 in overrun, the >12 in block, the position rules, and the arc. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
