@@ -901,6 +901,22 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeTwoSourceBlend` in `calc-water.js` -- **function value hold** | blend = (Q1 C1 + Q2 C2)/(Q1 + Q2); the low-source fraction for a target between the sources = (Chigh - target)/(Chigh - Clow); a target outside the two concentrations is unreachable. Only the generic sweeps drove it. `test/unit/water-two-source-blend.test.js` pins 500@4 + 300@12 -> 7.0 mg/L / 50% low source, the unreachable target, and the refusals. Authored from the flow-weighted mass balance, not the code. |
 
+| `computeDrillPointAngleFromLength` in `calc-machining.js` -- **function value hold** | included point angle = 2 x atan((D/2)/point length), inverse of point length = (D/2)/tan(angle/2); over ~135.5 deg blunt, under 90 deg steep. Only the generic sweeps drove it. `test/unit/machining-drill-point-angle-from-length.test.js` pins 0.5 in / 0.15 in -> 118.07 deg / 0.30 x D, the blunt and steep warnings, and the refusals. Authored from the drill-point triangle, not the code. |
+
+| `computeCuttingDiameterForRpm` in `calc-machining.js` -- **function value hold** | D = 12 x SFM / (pi x RPM), inverse of RPM = 12 SFM/(pi D); const 12/pi. Only the generic sweeps drove it. `test/unit/machining-cutting-diameter-for-rpm.test.js` pins 100 SFM / 1000 RPM -> 0.38197 in, the inverse-RPM scaling, and the refusals. Authored from the speeds-and-feeds relation, not the code. |
+
+| `computeCuttingFluidConcentration` in `calc-machining.js` -- **function value hold** | concentration % = Brix x factor; lean sump adds concentrate V(target-current)/(100-target), rich sump adds water V(current-target)/target. Only the generic sweeps drove it. `test/unit/machining-cutting-fluid-concentration.test.js` pins Brix 3 x 2 = 6% / 1.087 gal to 8%, the rich/at-target branches, and the refusals. Authored from the refractometer coolant method, not the code. |
+
+| `computeBoringBarMaxOverhang` in `calc-machining.js` -- **function value hold** | L_max = (3 E I delta / F)^(1/3), I = pi d^4/64, inverse of delta = F L^3/(3 E I); E defaults 30e6 steel. Only the generic sweeps drove it. `test/unit/machining-boring-bar-max-overhang.test.js` pins 0.75 in / 100 lb / 0.0154524 in -> ~6.0 in / L/d 8, the steel default, and the refusals. Authored from cantilever beam theory, not the code. |
+
+| `computeCountersinkDepth` in `calc-machining.js` -- **function value hold** | Z = (D_cs - d_hole)/(2 tan(angle/2)); full cone = D_cs/(2 tan(angle/2)). Only the generic sweeps drove it. `test/unit/machining-countersink-depth.test.js` pins 0.5 in / 82 deg / 0.25 in -> Z 0.1438 in, the 90-deg half case, and the refusals. Authored from the cone trigonometry (82 deg inch flat-head), not the code. |
+
+| `computeCountersinkDiameterFromDepth` in `calc-machining.js` -- **function value hold** | D_cs = 2 Z tan(angle/2) + d, inverse of the countersink-depth tile. Only the generic sweeps drove it. `test/unit/machining-countersink-diameter-from-depth.test.js` pins 0.1438 in / 82 deg / 0.25 in -> ~0.5 in (round-trip), the 90-deg case, and the refusals. Authored from the cone trigonometry, not the code. |
+
+| `computeAcmeThreadDepth` in `calc-machining.js` -- **function value hold** | P = 1/TPI; h = P/2 + 0.010 in (0.005 finer than 10 TPI); pitch dia = D - P/2; minor = D - 2h; crest flat = 0.3707 P. Only the generic sweeps drove it. `test/unit/machining-acme-thread-depth.test.js` pins 1-5 Acme -> 0.110/0.900/0.780/0.0741, the 1/4-16 fine-pitch minor 0.1775, and the refusals. Authored from ASME B1.5 / Machinery's Handbook, not the code. |
+
+| `computeDrillFeedThrust` in `calc-machining.js` -- **function value hold** | RPM = 3.82 SFM/D; feed = IPR x RPM; MRR = pi(D/2)^2 x feed; power = MRR x unit power; motor = /eff; torque = 63,025 hp/RPM. Only the generic sweeps drove it. `test/unit/machining-drill-feed-thrust.test.js` pins 0.5 in / 80 SFM / 0.006 IPR -> 611 rpm / 0.72 cipm / 0.90 motor hp / 74 in-lb, the D^2 torque scaling, and the refusals. Authored from the Machinery's Handbook shop relations, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
