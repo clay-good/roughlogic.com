@@ -829,6 +829,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDoorClearWidth` (ADA 404.2) in `calc-accessibility.js` -- **function value hold** | clear opening = leaf - thickness - 1/2 in stop; 32 in min, 36 in where opening > 24 in deep; latch 5/8 in is alterations-only; threshold 1/2 in (3/4 in altered beveled); doors in series 48 in + swing width. Only the generic sweeps drove it. `test/unit/accessibility-door-clear-width.test.js` pins 36 in leaf -> 33.75 in (leaf-needed 34.25), the 32 in leaf failure, the deep opening, new-construction latch, and series 48+36=84. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeFloorLevelChange` (ADA 303) in `calc-accessibility.js` -- **function value hold** | <=1/4 in vertical; 1/4-1/2 in beveled at 1:2 (run = 2 x rise); >1/2 in a ramp (run = rise x ratio); carpet pile 1/2 in max; openings pass no 1/2 in sphere. Only the generic sweeps drove it. `test/unit/accessibility-floor-level-change.test.js` pins the 1/2 in -> 1 in bevel run, the 0.625 in ramp (7.5 in run, 7.5x the bevel cliff), the vertical band, carpet, and the refusals. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
