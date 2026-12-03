@@ -653,6 +653,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCheckDamSpacing` (NRCS toe-to-crest spacing) in `calc-earthwork.js` -- **function value hold** | spacing = dam height / (channel slope%/100), dams = ceil(reach / spacing). Only the generic sweeps drove it. `test/unit/earthwork-check-dam-spacing.test.js` pins the 2 ft / 4% / 400 ft example (50 ft spacing, 8 dams), the steeper-channel closer-spacing and partial-reach round-up, and the refusals (NRCS 3 ft height cap). Authored from the spacing rule, not the code. |
 
+| `computeCompactionRollerProduction` (area + volume rate) in `calc-earthwork.js` -- **function value hold** | area/hr = width x speed x 5280 x eff / passes, SY = /9, CCY = area_sf x (lift/12) / 27. Only the generic sweeps drove it. `test/unit/earthwork-compaction-roller-production.test.js` pins the 7 ft / 3 mph / 8 in / 4-pass / 0.75 example (20,790 sf/hr, 2310 sy/hr, ~513 ccy/hr), the lift-independence of area vs lift-scaling of volume, the pass division, and the refusals. Authored from the mph->ft and pass division, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
