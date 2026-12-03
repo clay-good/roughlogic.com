@@ -843,6 +843,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeReachRange` (ADA 308) in `calc-accessibility.js` -- **function value hold** | forward unobstructed 15-48; forward obstructed 48 to 20 in depth, 44 to 25 in, none past 25; side obstructed 48 to 10 in, 46 to 24 in, obstruction 34 in high max. Only the generic sweeps drove it. `test/unit/accessibility-reach-range.test.js` pins the forward depth bands (incl. no-reach past 25), the side 46 in band and 34 in ceiling, the 15 in low floor, and the refusals. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeProtrudingObject` (ADA 307) in `calc-accessibility.js` -- **function value hold** | 4/4.5/12 in projection (wall/handrail/post) only in the 27-80 in band; below 27 in unlimited by 307.2; 80 in vertical clearance else a barrier edge <=27 in; 307.5 width. Only the generic sweeps drove it. `test/unit/accessibility-protruding-object.test.js` pins the wall 6 in over-projection (drop 21 / raise 32), the post 12 in, the below-27 exemption, and the barrier rule. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
