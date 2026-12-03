@@ -881,6 +881,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeWellMaxYield` in `calc-water.js` -- **function value hold** | max yield = specific capacity x allowable drawdown; <0.5 gpm/ft flagged marginal. Only the generic sweeps drove it. `test/unit/water-well-max-yield.test.js` pins 1.0 x 30 -> 30 gpm, the marginal flag, and the refusals. Authored from the specific-capacity inverse, not the code. |
 
+| `computePopulationEquivalent` in `calc-water.js` -- **function value hold** | PE_bod = (MGD x BOD x 8.34)/0.17; PE_flow = gpd/100; PE_ss = load/0.20; governing = max. Only the generic sweeps drove it. `test/unit/water-population-equivalent.test.js` pins 0.5 MGD/600/400 -> BOD governs ~14,718, the flow-governed case, and the refusals. Authored from the per-capita bases, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
