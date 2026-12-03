@@ -813,6 +813,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeThrustBlockSizing` (bearing area) in `calc-plumbing.js` -- **function value hold** | thrust T = 2 P A sin(bend/2); bearing face = SF T / soil. Only the generic sweeps drove it. `test/unit/plumbing-thrust-block-sizing.test.js` pins the 150 psi / 6 in / 90 deg / 2000 psf / 1.5 example, the higher-pressure-bigger-block property, and the refusals. Authored from the bend-thrust relation and the bearing-area sizing, not the code. |
 
+| `computeTimeOfConcentration` (Kirpich) in `calc-plumbing.js` -- **function value hold** | tc min = 0.0078 L^0.77 S^-0.385; tc hr = /60. Only the generic sweeps drove it. `test/unit/plumbing-time-of-concentration.test.js` pins the 1000 ft / 2% example (~7.2 min), the steeper-faster property, and the refusals (slope > 1). Authored from the Kirpich exponents and coefficient, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
