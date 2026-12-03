@@ -503,6 +503,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBuildingUa` (envelope heat-loss coefficient) in `calc-hvac.js` -- **function value hold** | UA = sum(A_i/R_i) + 1.08*CFM (the sensible-air constant 1.08 = 60*0.075*0.24) and the design load Q = UA*dT; only the generic sweeps drove it. `test/unit/hvac-building-ua.test.js` pins the per-assembly A/R conductances summed, the 1.08*CFM infiltration term, the UA total, the Q = UA*dT load, and the refusals (empty assembly list, non-positive area/R, negative CFM). Authored from the UA definition and the 1.08 sensible-air constant, not the code. |
 
+| `computeBaseboardLengthForLoad` (inverse of baseboard output) in `calc-hvac.js` -- **function value hold** | length = target_load / (btu_per_ft * flow_factor), btu_per_ft interpolated at the average water temperature via the forward baseboard-output tile; only the generic sweeps drove it. `test/unit/hvac-baseboard-length-for-load.test.js` pins the length inversion (8.28 ft of 580 BTU/hr-ft at 180 F, 1 gpm), the linearity in load, the shorter run from hotter water, and the non-positive-load refusal. Authored as the target/(btu_per_ft x flow_factor) inversion, not read from the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
