@@ -599,6 +599,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeWindOnLoad` (ASCE wind pressure + swing) in `calc-rigging.js` -- **function value hold** | q = 0.00256 V^2, force = q x area x shape, swing = atan(force/weight); only the generic sweeps drove it. `test/unit/rigging-wind-on-load.test.js` pins the 200 ft^2 / 30 mph / Cs 1.6 / 10,000 lb example (2.304 psf, 737.3 lb, 4.22 deg), the V^2 pressure scaling, the lighter-load-bigger-swing property, and the refusals. Authored from the 0.00256 V^2 pressure and the tilt angle, not the code. |
 
+| `computeWireRopeStrength` (d^2 rule of thumb) in `calc-rigging.js` -- **function value hold** | MBS (tons) = construction_factor x d^2, WLL = MBS / design_factor; only the generic sweeps drove it. `test/unit/rigging-wire-rope-strength.test.js` pins the 1/2 in / factor 46 / 5:1 example (11.5 / 2.3 tons), the d^2 scaling (double dia, 4x MBS), the design-factor division, and the refusals. Authored from the d^2 rule and the design-factor division, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
