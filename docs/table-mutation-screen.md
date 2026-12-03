@@ -695,6 +695,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeUnitCostEarthwork` (hourly cost / production) in `calc-earthwork.js` -- **function value hold** | hourly = equip + operator + support; unit = hourly / production; total = unit x cy (null if no quantity). Only the generic sweeps drove it. `test/unit/earthwork-unit-cost-earthwork.test.js` pins the $150+$65 / 656 cy/hr example ($215/hr, ~$0.328/cy, null total), the quantity-gives-total and support-adds cases, the low-production lever, and the refusals. Authored from the cost build-up and the per-cy division, not the code. |
 
+| `computeWaterForCompaction` (moisture-deficit mass balance) in `calc-earthwork.js` -- **function value hold** | dry weight = bcy x 27 x density; water = ((omc - field)/100) x dry weight; gal = lb/8.34; field > omc flags drying. Only the generic sweeps drove it. `test/unit/earthwork-water-for-compaction.test.js` pins the 100 bcy / 110 pcf / 12% / 8% example (297,000 lb, 11,880 lb, ~1424 gal), the wetter-than-optimum negative/drying flag, the linearity in deficit and volume, and the refusals. Authored from the moisture-deficit mass balance, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
