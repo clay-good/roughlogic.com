@@ -651,6 +651,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRunCapacitorMicrofarad` (in-circuit C from volts/amps) in `calc-hvacservice.js` -- **function value hold** | measured uF = 1e6/(2 pi 60) x amps / volts (the ~2652 A/V field rule); band = rated x (1 -/+ tol/100); pct = measured/rated x 100. Only the generic sweeps drove it. `test/unit/hvacservice-run-capacitor-microfarad.test.js` pins the 45 uF / 370 V / 6.28 A / 6% in-tolerance example, the low-current weak-cap case, the linear-in-amps inverse-in-volts property, and the refusals. Authored from the capacitive-reactance constant, not the code. |
 
+| `computeCheckDamSpacing` (NRCS toe-to-crest spacing) in `calc-earthwork.js` -- **function value hold** | spacing = dam height / (channel slope%/100), dams = ceil(reach / spacing). Only the generic sweeps drove it. `test/unit/earthwork-check-dam-spacing.test.js` pins the 2 ft / 4% / 400 ft example (50 ft spacing, 8 dams), the steeper-channel closer-spacing and partial-reach round-up, and the refusals (NRCS 3 ft height cap). Authored from the spacing rule, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
