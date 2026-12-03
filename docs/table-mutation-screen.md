@@ -811,6 +811,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeThrustBlockMaxPressure` (bend thrust) in `calc-plumbing.js` -- **function value hold** | pipe area = (pi/4) OD^2; max thrust = bearing x soil / SF; P = thrust / (2 A sin(bend/2)). Only the generic sweeps drove it. `test/unit/plumbing-thrust-block-max-pressure.test.js` pins the 10 ft^2 / 6 in / 90 deg / 2000 psf / 1.5 example, the sharper-bend-less-pressure property, and the refusals. Authored from the bend-thrust relation and the soil/SF capacity, not the code. |
 
+| `computeThrustBlockSizing` (bearing area) in `calc-plumbing.js` -- **function value hold** | thrust T = 2 P A sin(bend/2); bearing face = SF T / soil. Only the generic sweeps drove it. `test/unit/plumbing-thrust-block-sizing.test.js` pins the 150 psi / 6 in / 90 deg / 2000 psf / 1.5 example, the higher-pressure-bigger-block property, and the refusals. Authored from the bend-thrust relation and the bearing-area sizing, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
