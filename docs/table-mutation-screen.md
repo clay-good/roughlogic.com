@@ -561,6 +561,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBridleLegTension` (two-leg static resolution) in `calc-rigging.js` -- **function value hold** | legs satisfy horizontal equilibrium T1 a1 = T2 a2 and vertical T1 b1 + T2 b2 = W (a,b the direction cosines of run/rise); only the generic sweeps drove it. `test/unit/rigging-bridle-leg-tension.test.js` pins the symmetric 3-4-5 closed form (1250 each, 750 horizontal), checks the uneven case against BOTH equilibrium equations (steeper leg carries more, 1666.7), the shallow-bridle tension > load property, and the refusals. Authored from static equilibrium, not the code. |
 
+| `computeCgLoadShare` (two-point lever rule) in `calc-rigging.js` -- **function value hold** | P1 = W(span - d1)/span, P2 = W d1/span (the nearer pick point carries more), imbalance = |P1-P2|/W; only the generic sweeps drove it. `test/unit/rigging-cg-load-share.test.js` pins the 10,000 lb / 100 in / CG 30 example (7000/3000, 40% imbalance, sum = W), the even midspan split, the CG-outside tip flag, and the refusals. Authored from the moment balance, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
