@@ -635,6 +635,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFurnaceTempRise` (implied airflow from measured rise) in `calc-hvacservice.js` -- **function value hold** | rise = supply - return; output = input x eff/100; CFM = output/(1.08 rise); plate range governs; inverse of airflow-to-rise. Only the generic sweeps drove it. `test/unit/hvacservice-furnace-temp-rise.test.js` pins the 70/120 F / 80,000 / 80% example (50 F rise, 64,000 out, ~1185 CFM), round-trips with the forward tile, flags a small rise as high airflow / below minimum, and the refusals. Authored from the 1.08 sensible-heat factor, not the code. |
 
+| `computeGasMeterClock` (meter clocking to firing rate) in `calc-hvacservice.js` -- **function value hold** | cfh = (3600 / sec-per-rev) x dial size, firing rate = cfh x heating value (BTU/cf); verdict bands at +/-5% of nameplate. Only the generic sweeps drove it. `test/unit/hvacservice-gas-meter-clock.test.js` pins the 36 s/rev / 1 cf / 1000 BTU/cf example (100 cfh, 100,000 BTU/hr, on rate), the faster-rev overfired case, the scaling with dial and heating value, and the refusals. Authored from the 3600 s/hr clocking relation, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
