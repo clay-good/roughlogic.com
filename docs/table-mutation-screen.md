@@ -515,6 +515,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFlatOvalDuct` (ASHRAE flat-oval equivalent round) in `calc-hvac.js` -- **function value hold** | A = (pi/4)b^2 + b(a-b), P = pi*b + 2(a-b), De = 1.55*A^0.625/P^0.25 for major a, minor b; only the generic sweeps drove it. `test/unit/hvac-flat-oval-duct.test.js` pins the 20x10 in example (178.54 in^2, 51.42 in, De 14.787 in, aspect 2), the a=b round-duct limit, a flatter duct's smaller De, and the refusals (minor>major, non-positive dimensions). Authored from the ASHRAE area/perimeter/De relations, not the code. |
 
+| `computeAirLeakCost` (US DOE load/unload leak test) in `calc-hvac.js` -- **function value hold** | leak_fraction = t_load/(t_load+t_unload), leak_cfm = fraction x capacity, leak_kw = leak_cfm x specific_power/100 (kW per 100 cfm), annual_kwh = kw x hours, cost = kwh x rate; only the generic sweeps drove it. `test/unit/hvac-air-leak-cost.test.js` pins the 30% fraction / 30 leak cfm / 6.6 kW / 57,816 kWh / $5,781.60 example, the linearity in loaded fraction and capacity, and the refusals (non-positive capacity/specific-power/hours, zero cycle). Authored from the Compressed Air Challenge load/unload method, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
