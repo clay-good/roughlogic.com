@@ -891,6 +891,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRoRecoveryConcentration` in `calc-water.js` -- **function value hold** | R = permeate/feed; reject = feed-permeate; CF = 1/(1-R); reject TDS = CF x feed. Only the generic sweeps drove it. `test/unit/water-ro-recovery-concentration.test.js` pins 10/7.5/500 -> 75% / CF 4 / 2,000 mg/L, the 90% sharp rise, and the refusals. Authored from the RO mass balance, not the code. |
 
+| `computeIronManganeseChlorineDose` in `calc-water.js` -- **function value hold** | dose = 0.62 x Fe + 1.30 x Mn + other demand + residual; feed = dose x MGD x 8.34. Only the generic sweeps drove it. `test/unit/water-iron-manganese-chlorine-dose.test.js` pins 3.0/0.5/0.5/0.3 -> 3.31 mg/L / 1.38 lb/day, the per-mg factors, and the refusals. Authored from the AWWA/Ten States stoichiometry, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
