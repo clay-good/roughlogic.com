@@ -509,6 +509,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeErvSensibleRecovery` (ASHRAE 84 / AHRI 1060 sensible effectiveness) in `calc-hvac.js` -- **function value hold** | T_leave = T_oa + eps*(T_ra - T_oa); recovered Q_s = 1.08*CFM*eps*dT, no-ERV load = 1.08*CFM*dT, residual = the difference; only the generic sweeps drove it. `test/unit/hvac-erv-sensible-recovery.test.js` pins the 55 F supply and 9,720 BTU/hr recovered example, the recovery tracking effectiveness and airflow, the zero-recovery equal-temperature case, and the refusals (blank temps, non-positive airflow, effectiveness outside [0,1]). Authored from the effectiveness definition and the 1.08 sensible-air constant, not the code. |
 
+| `computeEvaporativeCoolerEffectiveness` (direct-evaporative leaving dry-bulb) in `calc-hvac.js` -- **function value hold** | depression = Tdb - Twb (the maximum drop), temp_drop = effectiveness*depression, leaving_db = Tdb - temp_drop, floored at the wet-bulb; only the generic sweeps drove it. `test/unit/hvac-evaporative-cooler-effectiveness.test.js` pins the 95/65 F, 0.85-pad 25.5 F drop to 69.5 F, the 100%-pad cooling to the wet-bulb, more cooling in a drier climate, and the refusals (db not above wb, effectiveness outside (0,1], blank temp). Authored from the saturation-effectiveness definition, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
