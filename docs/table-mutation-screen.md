@@ -793,6 +793,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeHydraulicJump` (Belanger) in `calc-plumbing.js` -- **function value hold** | Fr1 = V1/sqrt(g y1) > 1; y2 = (y1/2)(sqrt(1+8 Fr1^2)-1); dE = (y2-y1)^3/(4 y1 y2); E = y + V^2/2g. Only the generic sweeps drove it. `test/unit/plumbing-hydraulic-jump.test.js` pins the 10 ft / 200 cfs / 1 ft example (conjugate depth, energy loss, subcritical downstream, oscillating band), and the refusals (subcritical upstream). Authored from the Belanger equation and the energy terms, not the code. |
 
+| `computeHydronicFillPressure` (static + margin) in `calc-plumbing.js` -- **function value hold** | static psi = height/2.31; fill = static + top-of-system margin. Only the generic sweeps drove it. `test/unit/plumbing-hydronic-fill-pressure.test.js` pins the 30 ft / 4 psi example (~13.0 static, ~17.0 fill), the taller-needs-more property, and the refusals. Authored from the 2.31 ft/psi conversion and the margin add, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
