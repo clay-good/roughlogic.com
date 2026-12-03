@@ -571,6 +571,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCraneOutriggerReaction` (corner moment balance) in `calc-rigging.js` -- **function value hold** | M = W R - Wc Rc; even = (W+Wc)/4; corner at sp/sqrt(2); four-point loaded corner = even + M/(2 half-diag), far = even - M/(2 half-diag); once the far pad lifts, three-point loaded corner = M/half-diag; overturns if M >= total x half-diag; only the generic sweeps drove it. `test/unit/rigging-crane-outrigger-reaction.test.js` pins a four-point example (24.7 kip loaded, 15.3 far), a three-point lifted example (75.4 kip, far 0), the overturn error, and the guards. Authored from the moment balance, not the code. |
 
+| `computeForkliftCapacityDerate` (load-center moment derate) in `calc-rigging.js` -- **function value hold** | net = min(rated, rated x rated_lc/actual_lc) -- a longer load center derates, a shorter one never exceeds the plate; margin = (net-load)/net; only the generic sweeps drove it. `test/unit/rigging-forklift-capacity-derate.test.js` pins the 5000 lb / 24->36 in -> 3333 lb example (10% margin), the plate-capped short-LC case (not 10,000 lb), the moment-ratio halving, and the refusals. Authored from the moment derate, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
