@@ -679,6 +679,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRipperProduction` (swept-prism BCY/hr) in `calc-earthwork.js` -- **function value hold** | cross = spacing x penetration; continuous = cross x speed x 60 x eff / 27; with a pass length = (cross x pass/27) x (60/(pass/speed + turn)) x eff. Only the generic sweeps drove it. `test/unit/earthwork-ripper-production.test.js` pins the 3 ft / 1.5 ft / 100 fpm / 0.75 continuous example (4.5 ft^2, 750 BCY/hr), the turn-charged cycle, the linearity in spacing/penetration/speed, and the refusals. Authored from the swept-prism rate, not the code. |
 
+| `computeRiprapD50` (Isbash stone size) in `calc-earthwork.js` -- **function value hold** | D50 = SF x V^2 / (2 g C^2 (Ss - 1)), g 32.2; D50_in = D50_ft x 12. Only the generic sweeps drove it. `test/unit/earthwork-riprap-d50.test.js` pins the 8 ft/s / 2.65 / 0.86 / 1.2 example (~11.7 in), the V^2 growth and the higher-C (calmer) shrink, and the refusals (SG as pcf). Authored from the public-domain Isbash formula, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
