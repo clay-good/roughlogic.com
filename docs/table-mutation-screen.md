@@ -773,6 +773,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeParLevelOrder` (par / cases) in `calc-kitchen.js` -- **function value hold** | coverage = lead + cycle; par = usage x coverage x (1 + safety); order = max(0, par - on hand - on order); cases = ceil(order / units per case); overshoot = ordered - needed. Only the generic sweeps drove it. `test/unit/kitchen-par-level-order.test.js` pins the 10/day / 2+5 / 25% / 20 / 5 / 12-case example (87.5 par, 62.5 needed, 6 cases, 9.5 overshoot), the nothing-to-order case, and the refusals (percent safety). Authored from the par formula and the case rounding, not the code. |
 
+| `computePourCost` (bottle -> pour) in `calc-kitchen.js` -- **function value hold** | pours = bottle ml / (pour oz x 29.5735295625); cost/pour = bottle cost / pours; drink cost = cost/pour + add; price = drink cost / (target%/100). Only the generic sweeps drove it. `test/unit/kitchen-pour-cost.test.js` pins the $25 / 750 ml / 1.5 oz / 18% example (~16.9 pours), the per-drink add flow, and the refusals. Authored from the exact ml-per-oz, the pour count, and the target-markup price, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
