@@ -777,6 +777,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePrimeCost` (COGS + labor) in `calc-kitchen.js` -- **function value hold** | COGS = food + beverage; prime = COGS + labor; prime/labor/COGS each / sales x 100. Only the generic sweeps drove it. `test/unit/kitchen-prime-cost.test.js` pins the $20,000 + $5000 + $18,000 / $60,000 example (25,000 COGS, 43,000 prime, 71.7%, 30%, 41.7%), the falls-with-sales property, and the refusals. Authored from the prime-cost sum and the three percents, not the code. |
 
+| `computeSteamKettleHeatup` (sensible heat) in `calc-kitchen.js` -- **function value hold** | mass = gal x 8.34 x SG; heat = mass x cp x dT; useful = rated x jacket eff; heat-up hr = heat / useful; steam = heat / (latent x eff); boiler hp = steam rate / 34.5. Only the generic sweeps drove it. `test/unit/kitchen-steam-kettle-heatup.test.js` pins the 40 gal / 60-200 F / 130,000 Btu/h / 0.85 example (333.6 lb, 46,704 Btu, times and steam), the hotter-target property, and the refusals. Authored from the sensible-heat chain and the 34.5 lb/hr boiler-hp, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
