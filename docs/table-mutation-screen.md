@@ -791,6 +791,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFlowContinuity` (A V constant) in `calc-plumbing.js` -- **function value hold** | V2 = V1 (D1/D2)^2 (area goes as diameter squared); ratio = V2/V1. Only the generic sweeps drove it. `test/unit/plumbing-flow-continuity.test.js` pins the 8 ft/s / 4->2 in reducer example (32 ft/s, 4x), the expanding quarter-speed case, and the refusals. Authored from the square-of-diameter continuity, not the code. |
 
+| `computeHydraulicJump` (Belanger) in `calc-plumbing.js` -- **function value hold** | Fr1 = V1/sqrt(g y1) > 1; y2 = (y1/2)(sqrt(1+8 Fr1^2)-1); dE = (y2-y1)^3/(4 y1 y2); E = y + V^2/2g. Only the generic sweeps drove it. `test/unit/plumbing-hydraulic-jump.test.js` pins the 10 ft / 200 cfs / 1 ft example (conjugate depth, energy loss, subcritical downstream, oscillating band), and the refusals (subcritical upstream). Authored from the Belanger equation and the energy terms, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
