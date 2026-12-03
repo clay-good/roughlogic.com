@@ -611,6 +611,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeChimneyHeightForDraft` (inverse of the stack effect) in `calc-hvacservice.js` -- **function value hold** | H = D_net / (net_factor x 0.52 x B x (1/T_o - 1/T_m)), temperatures absolute. Only the generic sweeps drove it. `test/unit/hvacservice-chimney-height-for-draft.test.js` pins the inverse against the formula, round-trips through the forward chimney-draft tile (a 30 ft stack's net draft asks for 30 ft), the double-draft double-height property, and the refusals. Authored from the inverse, not the code. |
 
+| `computeCoAirFree` (dilution normalization to air-free) in `calc-hvacservice.js` -- **function value hold** | CO_air_free = CO x 20.9 / (20.9 - O2); compared to the 400 ppm ANSI Z21 limit and the under-100 ppm field target. Only the generic sweeps drove it. `test/unit/hvacservice-co-air-free.test.js` pins the 50 ppm / 9% O2 = 87.8 ppm example under both thresholds, the growth with flue O2, the 300 ppm / 9% case that trips both flags, and the refusals (missing O2, O2 >= 20.9%). Authored from the 20.9% oxygen normalization, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
