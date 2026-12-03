@@ -597,6 +597,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeWinchDrumLinePull` (layer moment-arm derate) in `calc-rigging.js` -- **function value hold** | mean dia = D + (2n-1)d, pull = rated x (D+d)/mean, speed ratio = mean/(D+d), wraps = floor(barrel/d); only the generic sweeps drove it. `test/unit/rigging-winch-drum-line-pull.test.js` pins the 10,000 lb / 10 in / 0.5 in / layer 3 example (8400 lb, 16% derate, ratio 1.19, 24 wraps), the layer-1 no-derate case, the outer-layer less-pull-more-speed property, and the refusals. Authored from the moment-arm derate, not the code. |
 
+| `computeWindOnLoad` (ASCE wind pressure + swing) in `calc-rigging.js` -- **function value hold** | q = 0.00256 V^2, force = q x area x shape, swing = atan(force/weight); only the generic sweeps drove it. `test/unit/rigging-wind-on-load.test.js` pins the 200 ft^2 / 30 mph / Cs 1.6 / 10,000 lb example (2.304 psf, 737.3 lb, 4.22 deg), the V^2 pressure scaling, the lighter-load-bigger-swing property, and the refusals. Authored from the 0.00256 V^2 pressure and the tilt angle, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
