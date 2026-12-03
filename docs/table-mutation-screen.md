@@ -845,6 +845,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeProtrudingObject` (ADA 307) in `calc-accessibility.js` -- **function value hold** | 4/4.5/12 in projection (wall/handrail/post) only in the 27-80 in band; below 27 in unlimited by 307.2; 80 in vertical clearance else a barrier edge <=27 in; 307.5 width. Only the generic sweeps drove it. `test/unit/accessibility-protruding-object.test.js` pins the wall 6 in over-projection (drop 21 / raise 32), the post 12 in, the below-27 exemption, and the barrier rule. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeTurningAndClearFloorSpace` (ADA 305/304) in `calc-accessibility.js` -- **function value hold** | CFS 30x48 oriented by approach; alcove forward >24 in -> 36 in wide, parallel >15 in -> 60 in wide; turning a 60 in circle or a T in a 60 in square (36/12/24). Only the generic sweeps drove it. `test/unit/accessibility-turning-and-clear-floor-space.test.js` pins the forward CFS, the rotated-wrong-way failure, both alcove widths, and both turning geometries. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
