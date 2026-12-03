@@ -629,6 +629,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeExcessAirO2` (O2 and CO2 excess-air forms) in `calc-hvacservice.js` -- **function value hold** | O2 form: excess = O2/(20.9 - O2) x 100; CO2 form: excess = (CO2max/CO2 - 1) x 100; target band 15-25%. Only the generic sweeps drove it. `test/unit/hvacservice-excess-air-o2.test.js` pins the 3.5% O2 example (~20.1%, in band), the 9.75% CO2 / 11.7 CO2max form (20%), the lean/tight out-of-band flags, and the refusals. Authored from both excess-air forms, not the code. |
 
+| `computeFlueGasDewPoint` (methane combustion + Antoine) in `calc-hvacservice.js` -- **function value hold** | water fraction = 2/(1 + 9.52 lambda), lambda = 1 + excess/100; p_h2o = fraction x 760 mmHg; Antoine log10(P) = 8.07131 - 1730.63/(233.426 + T_C) -> dew point, to F. Only the generic sweeps drove it. `test/unit/hvacservice-flue-gas-dew-point.test.js` pins the 15% excess air case (16.7% vapor, ~134 F) against the stoichiometry and the Antoine fit, the near-stoichiometric maximum and the dilution fall-off, and the refusals (negative, over 400%). Authored from the combustion stoichiometry and the Antoine relation, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
