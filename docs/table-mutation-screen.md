@@ -709,6 +709,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeConductivityFromTds` (inverse TDS/EC) in `calc-treatment.js` -- **function value hold** | EC = TDS / k (k 0.55-0.75, default 0.65); band TDS/0.75 to TDS/0.55. Only the generic sweeps drove it. `test/unit/treatment-conductivity-from-tds.test.js` pins the 650 / 0.65 = 1000 example and the band, the smaller-k higher-EC and TDS linearity, and the refusals (k outside 0.4-0.9). Authored from the TDS/EC inverse, not the code. |
 
+| `computeDesignFlowPeaking` (Harmon peak / Gifft minimum) in `calc-treatment.js` -- **function value hold** | avg = population x gpcd; PF = 1 + 14/(4 + sqrt(P_k)); peak = avg x PF; Gifft = min(1, 0.2 P_k^(1/6)); min = avg x Gifft. Only the generic sweeps drove it. `test/unit/treatment-design-flow-peaking.test.js` pins the 50,000 / 100 gpcd example (5.0 avg, ~11.3 peak, ~1.9 min), the PF falling with scale (~1.39 at 1M), the flow linearity, and the refusals. Authored from the Harmon and Gifft relations, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
