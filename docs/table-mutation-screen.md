@@ -555,6 +555,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBeamClampSidePull` (sling-leg vector resolution) in `calc-rigging.js` -- **function value hold** | vertical = T sin(th), horizontal = T cos(th), resultant = T; utilizations against the vertical WLL and side-pull rating; only the generic sweeps drove it. `test/unit/rigging-beam-clamp-side-pull.test.js` pins the 1000 lb / 60 deg example (866 vertical, 500 horizontal, 43.3%/83.3% util), the exact-zero side pull at 90 deg, the re-rig flag on an unrated clamp, and the refusals. Authored from the vector resolution, not the code. |
 
+| `computeBlockRedirectLoad` (sheave redirect resultant) in `calc-rigging.js` -- **function value hold** | resultant = 2 T sin(a/2) for a direction-change angle a; only the generic sweeps drove it. `test/unit/rigging-block-redirect-load.test.js` pins the 1000 lb / 90 deg -> 1414 lb example, the 180 deg = 2T and 0 deg = 0 limits, the monotone growth with angle (60 deg = T), and the refusals (non-positive tension, angle outside 0..180). Authored from the vector-sum resultant, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
