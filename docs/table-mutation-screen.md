@@ -687,6 +687,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSiltFenceDrainage` (tributary + slope check) in `calc-earthwork.js` -- **function value hold** | required fence = tributary ac x 400 (1/4 ac per 100 ft); max area = length/400; slope OK if <= max. Only the generic sweeps drove it. `test/unit/earthwork-silt-fence-drainage.test.js` pins the 1 ac / 400 ft / 80 ft example (both OK), the under-length and over-slope flags, and the refusals. Authored from the 400 ft/ac guideline, not the code. |
 
+| `computeSoilStabilizationQuantity` (lime/cement spread) in `calc-earthwork.js` -- **function value hold** | spread lb/sy = (pct/100) x density x (depth/12) x 9; tons = spread x area / 2000. Only the generic sweeps drove it. `test/unit/earthwork-soil-stabilization-quantity.test.js` pins the 6% / 110 pcf / 8 in / 10,000 sy example (39.6 lb/sy, 198 tons), the linearity in pct/density/depth, and the refusals (fraction or over-30% rate). Authored from the percent-of-dry-weight spread and the SF->SY factor, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
