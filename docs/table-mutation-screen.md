@@ -675,6 +675,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePipeFlotation` (empty-pipe buoyancy FS) in `calc-earthwork.js` -- **function value hold** | uplift/ft = gamma_w x (pi/4) OD^2; FS = (pipe + backfill) / uplift; required backfill = max(0, FS x uplift - pipe), WSSC form = max(0, FS x (uplift - pipe)). Only the generic sweeps drove it. `test/unit/earthwork-pipe-flotation.test.js` pins the 48 in / 200 / 900 / 1.5 example and both FS conventions, the OD^2 uplift scaling and a passing heavy-cover case, and the refusals. Authored from the displaced-water uplift and both FS conventions, not the code. |
 
+| `computeRestrainedPipeLength` (DIPRA / AWWA M41 at a bend) in `calc-earthwork.js` -- **function value hold** | area = (pi/4) OD^2; thrust = 2 P A sin(delta/2); restrained length each side = SF x P x A x tan(delta/2) / unit resistance. Only the generic sweeps drove it. `test/unit/earthwork-restrained-pipe-length.test.js` pins the 12 in / 150 psi / 90 deg / 600 plf / 1.5 example, the shallower-bend shorter-length property, the linearity in pressure and SF, and the refusals. Authored from the thrust and the per-leg tan(delta/2) resolution, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
