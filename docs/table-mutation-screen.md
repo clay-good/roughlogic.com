@@ -665,6 +665,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeHaulCycleProduction` (cycle + loader-matched fleet) in `calc-earthwork.js` -- **function value hold** | cycle = load+haul+dump+return+spot; loads/hr = working min / cycle; truck = cap x loads/hr; matched = ceil(cycle/load); loader = cap x working min / load; fleet = min(trucks x truck, loader). Only the generic sweeps drove it. `test/unit/earthwork-haul-cycle-production.test.js` pins the 20 LCY / 25 min / 5-truck balanced example (loader 200), a loader-governs round-up case, the longer-haul more-trucks property, and the refusals. Authored from the cycle build-up and the loader-match, not the code. |
 
+| `computeHaulRoadResistance` (total resistance + rimpull) in `calc-earthwork.js` -- **function value hold** | total % = grade % + rolling %; required rimpull = total%/100 x GVW; rimpull/ton = 20 x total%. Only the generic sweeps drove it. `test/unit/earthwork-haul-road-resistance.test.js` pins the 150,000 lb / 5% / 4% example (9%, 13,500 lb, 180 lb/ton), the downhill-grade subtraction, the linearity in GVW, and the refusals (fractional rolling, absurd grade). Authored from the grade-plus-rolling sum and the 20 lb/ton rule, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
