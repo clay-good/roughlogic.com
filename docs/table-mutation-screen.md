@@ -565,6 +565,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeChainLeverHoist` (mechanical advantage) in `calc-rigging.js` -- **function value hold** | hand pull = load/(MA x efficiency), chain travel = lift x MA; over the rated WLL fails; only the generic sweeps drove it. `test/unit/rigging-chain-lever-hoist.test.js` pins the 2000 lb / MA 30 / 0.85 example (78.4 lb pull, 300 ft chain), the friction effect (ideal = load/MA), the over-WLL fail, and the refusals (non-positive load/WLL/MA, efficiency outside (0,1], negative lift). Authored from the MA relations, not the code. |
 
+| `computeCraneGroundBearing` (outrigger bearing pressure) in `calc-rigging.js` -- **function value hold** | pressure = reaction/area, required area = reaction/allowable, square mat side = sqrt(required area); only the generic sweeps drove it. `test/unit/rigging-crane-ground-bearing.test.js` pins the 50,000 lb / 16 ft^2 / 4000 psf example (3125 psf pass, 12.5 ft^2, 3.54 ft), the undersized-mat fail (the required area yields exactly the allowable), and the refusals. Authored from the pressure and area formulas, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
