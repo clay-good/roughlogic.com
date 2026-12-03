@@ -569,6 +569,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCraneNetCapacity` (chart deduction arithmetic) in `calc-rigging.js` -- **function value hold** | net = gross - hook block - jib - wire rope, total hook = load + below-hook, percent = total/net with 75/90/100% bands; only the generic sweeps drove it. `test/unit/rigging-crane-net-capacity.test.js` pins the 50,000 gross example (net 47,000, 31,200 hook, 66.4% ok), the four flag bands, the negative-deduction refusal (would add phantom capacity), and the guards. Authored from the deduction arithmetic, not the code. |
 
+| `computeCraneOutriggerReaction` (corner moment balance) in `calc-rigging.js` -- **function value hold** | M = W R - Wc Rc; even = (W+Wc)/4; corner at sp/sqrt(2); four-point loaded corner = even + M/(2 half-diag), far = even - M/(2 half-diag); once the far pad lifts, three-point loaded corner = M/half-diag; overturns if M >= total x half-diag; only the generic sweeps drove it. `test/unit/rigging-crane-outrigger-reaction.test.js` pins a four-point example (24.7 kip loaded, 15.3 far), a three-point lifted example (75.4 kip, far 0), the overturn error, and the guards. Authored from the moment balance, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
