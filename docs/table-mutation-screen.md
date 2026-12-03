@@ -737,6 +737,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeTaperedFlocculationG` (Camp-Stein power) in `calc-treatment.js` -- **function value hold** | stage power P = G^2 mu(T) V; Gt = mean G x detention (s); taper requires falling G; 10-100 /s band. Only the generic sweeps drove it. `test/unit/treatment-tapered-flocculation-g.test.js` pins the 50/30/20 /s / 100 m^3 / 15 C / 30 min example (G^2 power ratios, ~285 W stage 1 anchoring mu to ~1.14e-3 Pa-s at 15 C, Gt 60,000, tapered, in-band), the colder-water-more-power property, and the refusals. Authored from the G^2 proportionality and Gt = mean G x seconds, not the code. |
 
+| `computeTdsFromConductivity` (TDS = k EC) in `calc-treatment.js` -- **function value hold** | TDS mg/L = k x EC (uS/cm), k 0.55-0.75 (default 0.65); band 0.55 EC to 0.75 EC; flag k outside 0.55-0.75. Only the generic sweeps drove it. `test/unit/treatment-tds-from-conductivity.test.js` pins the 1000 / 0.65 = 650 example and the 550-750 band, the EC linearity, the out-of-band flag, and the refusals (k outside 0.4-0.9). Authored from the TDS = k EC relation and the band, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
