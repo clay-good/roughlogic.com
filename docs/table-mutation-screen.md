@@ -671,6 +671,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeLoaderProduction` (payload -> daily LCY) in `calc-earthwork.js` -- **function value hold** | payload = capacity x fill; cycles/hr = working min / cycle; production = payload x cycles/hr; daily = x hours. Only the generic sweeps drove it. `test/unit/earthwork-loader-production.test.js` pins the 4 LCY / 0.95 / 0.5 min / 50 / 8 hr example (3.8, 100, 380, 3040), the cycle and hours scaling, and the refusals (eff over 60). Authored from the payload and cycle build-up, not the code. |
 
+| `computePipeBeddingBackfill` (trench cross-section take-off) in `calc-earthwork.js` -- **function value hold** | bedding CY = width x (bedding/12) x length / 27, tons = CY x density; embedment cross = width x OD_ft - (pi/4) OD_ft^2 (excludes pipe), CY = area x length / 27; backfill CY = width x cover x length / 27. Only the generic sweeps drove it. `test/unit/earthwork-pipe-bedding-backfill.test.js` pins the 3 ft / 24 in / 6 in / 4 ft / 100 ft example, proves the embedment deficit equals the pipe volume, and the refusals (OD >= width). Authored from the trench cross-sections, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
