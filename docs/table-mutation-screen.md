@@ -781,6 +781,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeThawTime` (Plank reversed) in `calc-kitchen.js` -- **function value hold** | t = (rho L / (Ta - Tf)) x (P a/h + R a^2/k_unfrozen); same shape constants as freezing; days = hr/24; internal vs surface term controls. Only the generic sweeps drove it. `test/unit/kitchen-thaw-time.test.js` pins the 0.5 ft sphere / 38 F cooler example (driving, surface, internal terms, total, days), the big-block internal-limited flip, and the refusals (cold cooler, unknown shape). Authored from the driving term and both resistance terms, not the code. |
 
+| `computeWarewasherHotWater` (rinse booster) in `calc-kitchen.js` -- **function value hold** | dT = rinse - supply; booster Btu/h = gpm x dT x 500.4; kW = /3412; gas input = /efficiency; hourly water = racks x gal/rack. Only the generic sweeps drove it. `test/unit/kitchen-warewasher-hot-water.test.js` pins the 2 gpm / 140-180 F / 30 racks / 0.8 example (40 dT, Btu/h, kW, gas input, 30 gal/hr), the bigger-rise property, and the refusals. Authored from the 500.4 water factor, the kW conversion, and the efficiency divisor, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
