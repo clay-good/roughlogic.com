@@ -787,6 +787,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeChannelNormalDepth` (Manning solve) in `calc-plumbing.js` -- **function value hold** | solves Q = (1.486/n) A R^(2/3) sqrt(S), A = b y, R = A/(b+2y). Only the generic sweeps drove it. `test/unit/plumbing-channel-normal-depth.test.js` re-derives Manning's Q at the returned depth and checks it equals the target (10 ft / 100 cfs / 0.013 / 0.001), the rougher-deeper property, and the refusals. Authored from Manning's equation (1.486 factor, R^(2/3)), not the code. |
 
+| `computeDrainageInvert` (invert / cover) in `calc-plumbing.js` -- **function value hold** | slope ft/ft = slope/100 (percent) or /12 (in/ft); fall = slope x run; invert out = in - fall; top = invert out + OD/12; cover = surface - top, flagged below minimum. Only the generic sweeps drove it. `test/unit/plumbing-drainage-invert.test.js` pins the 0.25 in/ft / 50 ft / 12 in example, the percent slope and min-cover flag, and the refusals. Authored from the slope conversions, the fall, and the cover, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
