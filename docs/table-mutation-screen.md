@@ -557,6 +557,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBlockRedirectLoad` (sheave redirect resultant) in `calc-rigging.js` -- **function value hold** | resultant = 2 T sin(a/2) for a direction-change angle a; only the generic sweeps drove it. `test/unit/rigging-block-redirect-load.test.js` pins the 1000 lb / 90 deg -> 1414 lb example, the 180 deg = 2T and 0 deg = 0 limits, the monotone growth with angle (60 deg = T), and the refusals (non-positive tension, angle outside 0..180). Authored from the vector-sum resultant, not the code. |
 
+| `computeBlockRedirectMaxAngle` (inverse of the resultant) in `calc-rigging.js` -- **function value hold** | max angle = 2 asin(WLL/(2T)), the inverse of resultant = 2 T sin(a/2); a block rated for >= 2T is unlimited; only the generic sweeps drove it. `test/unit/rigging-block-redirect-max-angle.test.js` pins the 1000 lb / 1414 WLL -> 90 deg example, the unlimited case at >= 2T, the round-trip against the forward resultant, and the refusals. Authored from the inverse, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
