@@ -769,6 +769,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeMenuEngineering` (Kasavana-Smith) in `calc-kitchen.js` -- **function value hold** | CM = price - cost; share = units/total; threshold = (1/items) x 0.70; high-margin if CM >= avg, high-pop if share >= threshold -> Star/Plowhorse/Puzzle/Dog. Only the generic sweeps drove it. `test/unit/kitchen-menu-engineering.test.js` pins the $12/$4/100-of-1000/10-item/$6 Star example (CM 8, share 0.1, threshold 0.07), all four quadrants, and the refusals. Authored from the margin, the share, and the 70% threshold, not the code. |
 
+| `computeOverrunPercent` (air whipped in) in `calc-kitchen.js` -- **function value hold** | overrun% = (mix - finished)/finished x 100; air% = (mix - finished)/mix x 100; FDA floor 4.5 lb/gal; gelato <35 / standard <80 / economy bands. Only the generic sweeps drove it. `test/unit/kitchen-overrun-percent.test.js` pins the 9/6 lb example (50% overrun, ~33% air, standard band, meets FDA), the dense gelato band and the sub-4.5 FDA fail, and the refusals (mix lighter). Authored from the overrun/air ratios and the 4.5 lb/gal floor, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
