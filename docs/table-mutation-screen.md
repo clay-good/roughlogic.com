@@ -583,6 +583,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSpanlineSagTension` (shallow-cable parabola) in `calc-rigging.js` -- **function value hold** | H = (w L^2/8 + P L/4)/d, support tension = sqrt(H^2 + (wL/2 + P/2)^2), developed length = L + 8 d^2/(3 L); only the generic sweeps drove it. `test/unit/rigging-spanline-sag-tension.test.js` pins the 100 ft / 10 lb-ft / 5 ft example (H 2500, support 2549.5, 100.667 ft), the inverse-in-sag tension (halve sag -> double H) and the shallow-flag drop past 0.1, the midspan point-load superposition, and the refusals. Authored from the parabola relations, not the code. |
 
+| `computeSpanlineSagForTension` (inverse of the parabola) in `calc-rigging.js` -- **function value hold** | d_min = M / sqrt(T_allow^2 - V^2), M = w L^2/8 + P L/4, V = w L/2 + P/2, H = M/d_min; T_allow must exceed V; only the generic sweeps drove it. `test/unit/rigging-spanline-sag-for-tension.test.js` pins the 100 ft / 10 lb-ft / 2000 lb example (6.455 ft), round-trips d_min through the forward tile to the allowable support tension, the higher-tension-tighter-sag property, and the refusals (T below V etc.). Authored from the inverse, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
