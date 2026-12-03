@@ -531,6 +531,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDualFuelBalancePoint` (delivered-Btu fuel-cost comparison) in `calc-hvac.js` -- **function value hold** | gas $/MMBtu = (10/AFUE) x rate_therm, HP $/MMBtu = (293.07/COP) x rate_kwh, COP_switch = 293.07 x rate_kwh/gas_per_mmbtu; run the heat pump when its cost is lower; only the generic sweeps drove it. `test/unit/hvac-dual-fuel-balance-point.test.js` pins the $0.15/$1.20/0.95-AFUE/COP-2.5 example (gas $12.63, HP $17.58, switch COP 3.48, run_hp false), the above-switchover HP-wins and cost-equalize-at-COP_switch properties, and the refusals. Authored from the delivered-Btu comparison, not the code. |
 
+| `computeEconomicInsulationThickness` (least-cost flat-surface thickness) in `calc-hvac.js` -- **function value hold** | crf = rate/(1-(1+rate)^-life) (=1/life at rate 0), C = dT x hours x cost/(1e6 x eff), optimum t = max(0, k(sqrt(C/(k x price x crf)) - R0)); only the generic sweeps drove it. `test/unit/hvac-economic-insulation-thickness.test.js` pins the crf, the C coefficient, the 4.12 in optimum example, the rate-0 straight-line crf, the not-justified branch (short hours / cheap energy), and the refusals. Authored from the capital-recovery factor and the 1/R-vs-linear cost minimum, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
