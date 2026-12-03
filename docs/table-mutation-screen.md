@@ -615,6 +615,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCombustionLambda` (excess-air lambda from flue O2) in `calc-hvacservice.js` -- **function value hold** | lambda = 20.9 / (20.9 - O2) = 1 + excess/100; actual AFR by mass = lambda x stoichiometric AFR (17.2 natural gas, 15.5 propane, 14.5 #2 oil). Only the generic sweeps drove it. `test/unit/hvacservice-combustion-lambda.test.js` pins the natural-gas / 3% O2 example (lambda 1.168, 16.8% excess, AFR 20.1), the lambda = 1 + excess/100 identity and the 0% O2 stoichiometric case, the per-fuel AFR, and the refusals. Authored from the oxygen form and the AFR multiply, not the code. |
 
+| `computeCondensateDrain` (production rate + IMC 307 drain size) in `calc-hvacservice.js` -- **function value hold** | rate = tons x pints_per_ton_hr, gph = pints / 8; min manifolded-drain size by IMC Table 307.2.2 (3/4 <=20 t, 1 <=40, 1-1/4 <=90, 1-1/2 <=125, 2 <=250); fall = run x slope (>= 1/8 in/ft). Only the generic sweeps drove it. `test/unit/hvacservice-condensate-drain.test.js` pins the 5-ton / 3 pints / 50 ft example (15 pints/hr, 1.875 gph, 3/4 in, 6.25 in fall), the five table boundaries and the >250-ton refusal, the rate linearity, and the guards. Authored from the per-pint conversion and checked at the IMC boundaries, not read from the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
