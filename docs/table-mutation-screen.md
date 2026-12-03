@@ -553,6 +553,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRadiantFloorOutput` (EN 1264 power law) in `calc-hvac.js` -- **function value hold** | q = 1.481 x (T_surface - T_room)^1.1 Btu/hr-ft^2 (EN 1264's 8.92 W/m^2 per K^1.1 converted), with a q_to_surface inverse and an 85 F mean-surface comfort cap; only the generic sweeps drove it. `test/unit/hvac-radiant-floor-output.test.js` authors the 1.481 coefficient from the EN 1264 8.92 W/m^2/K^1.1 (unit conversions), pins the 85 F / 70 F -> 29.13 example at the comfort cap, the 1.1-power scaling and the >85 F comfort flag, the q_to_surface round-trip, and the refusals. Coefficient and power authored from the standard, not the code. |
 
+| `computeBeamClampSidePull` (sling-leg vector resolution) in `calc-rigging.js` -- **function value hold** | vertical = T sin(th), horizontal = T cos(th), resultant = T; utilizations against the vertical WLL and side-pull rating; only the generic sweeps drove it. `test/unit/rigging-beam-clamp-side-pull.test.js` pins the 1000 lb / 60 deg example (866 vertical, 500 horizontal, 43.3%/83.3% util), the exact-zero side pull at 90 deg, the re-rig flag on an unrated clamp, and the refusals. Authored from the vector resolution, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
