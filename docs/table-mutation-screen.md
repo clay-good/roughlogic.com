@@ -593,6 +593,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeTandemLiftShare` (two-crane lever rule + derate) in `calc-rigging.js` -- **function value hold** | C1 = W(span-cg)/span, C2 = W cg/span, each allowable = chart x derate/100; only the generic sweeps drove it. `test/unit/rigging-tandem-lift-share.test.js` pins the 100,000 lb / 200 in / CG 80 / 75% / 90k example (60k/40k shares, 67.5k allowables, pass), the even-midspan and skewed-overload cases, and the refusals (CG outside, derate over 100). Authored from the lever rule and the derate, not the code. |
 
+| `computeThreePointBridle` (exact 3-D static resolution) in `calc-rigging.js` -- **function value hold** | solves sum(T_i x u_i) = (0,0,W) for the three leg tensions via the leg unit vectors; only the generic sweeps drove it. `test/unit/rigging-three-point-bridle.test.js` checks the symmetric-tripod solution against vertical equilibrium (sum T_i u_iz = W) and horizontal cancellation, pins the ~1077 lb tension and leg length, the slack-leg (apex outside the triangle) refusal, and the guards. Authored from 3-D static equilibrium, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
