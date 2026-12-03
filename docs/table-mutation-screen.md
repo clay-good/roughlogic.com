@@ -733,6 +733,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePoolSaltDose` (chlorinator salt) in `calc-treatment.js` -- **function value hold** | add: lb = gal x 8.34 x delta / 1e6, bags = ceil(lb/40); lower: drain fraction = 1 - target/current, drain gal = fraction x gallons. Only the generic sweeps drove it. `test/unit/treatment-pool-salt-dose.test.js` pins the 1000->3200 ppm / 20,000 gal add (~367 lb, 10 bags) and the 4000->3200 dilute (20% drain), and the refusals. Authored from the mass-per-ppm step, the 40 lb bag, and the dilution fraction, not the code. |
 
+| `computePoolVolume` (geometry -> gallons) in `calc-treatment.js` -- **function value hold** | avg depth = (shallow+deep)/2; area = L W (rectangle) / (pi/4) L W (oval) / pi (D/2)^2 (round); volume = area x avg depth; gallons = ft^3 x 1728/231. Only the generic sweeps drove it. `test/unit/treatment-pool-volume.test.js` pins the 40x20 / 3-9 ft rectangle (4800 ft^3, ~35,906 gal), the round pi r^2 and the oval = pi/4 of the rectangle, and the refusals (unknown shape). Authored from the avg depth, the three area forms, and the 1728/231 factor, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
