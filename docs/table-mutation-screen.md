@@ -719,6 +719,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeOilWaterSeparatorSizing` (API 421 Stokes) in `calc-treatment.js` -- **function value hold** | oil-droplet rise Vt = g (rho_w - rho_o) d^2 / (18 mu) (SI -> ft/min); design plan area = F x Q / Vt, F = Ft x 1.2 >= 1.2. Only the generic sweeps drove it. `test/unit/treatment-oil-water-separator-sizing.test.js` pins the 50 gpm / 0.85 SG / 150 micron / 1.1 cP Stokes rise (~0.33 ft/min), the A = F Q / Vt relation, the lighter-oil-rises-faster property, and the refusals. Authored from the Stokes rise and the F Q / Vt area, not the code. |
 
+| `computePoolAlkalinityAdjust` (bicarb / acid dose) in `calc-treatment.js` -- **function value hold** | raise: sodium bicarbonate lb = 1.5 x (gal/10,000) x (delta/10); lower: muriatic acid fl oz = 25 x (gal/10,000) x (|delta|/10). Only the generic sweeps drove it. `test/unit/treatment-pool-alkalinity-adjust.test.js` pins the 80->100 ppm / 20,000 gal raise (6 lb) and the 120->100 lower (100 fl oz), the no-op at target, and the refusals. Authored from the per-10,000-gal / per-10-ppm dosing, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
