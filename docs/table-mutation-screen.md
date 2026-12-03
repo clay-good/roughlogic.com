@@ -587,6 +587,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSpreaderBeam` (sling + bar vector resolution) in `calc-rigging.js` -- **function value hold** | angle = atan(top/(bar/2)), top sling = (W/2)/sin(angle), bar compression = (W/2)/tan(angle), beam moment = (W/2)(bar/2); only the generic sweeps drove it. `test/unit/rigging-spreader-beam.test.js` pins the 10,000 lb / 10 ft / 5 ft example (45 deg, 7071 lb sling, 5000 lb compression, 25,000 ft-lb), the low-height below-30-deg flag and its higher tension, and the refusals. Authored from the vector resolution, not the code. |
 
+| `computeSpreaderBeamMinHeight` (inverse + ASME B30.9 30-deg floor) in `calc-rigging.js` -- **function value hold** | angle = asin(load/(2 WLL)) floored at 30 deg, min top = (bar/2) tan(angle), compression = (W/2)/tan(angle); only the generic sweeps drove it. `test/unit/rigging-spreader-beam-min-height.test.js` pins the 10,000 lb / 8000 WLL example (38.68 deg, 4.003 ft), the strong-sling 30-deg floor case, the WLL-must-exceed-W/2 refusal, and the guards. Authored from the inverse and the B30.9 floor, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
