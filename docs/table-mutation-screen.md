@@ -641,6 +641,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeInfiltrationLoad` (ASHRAE sensible + latent) in `calc-hvacservice.js` -- **function value hold** | Qs = 1.08 x CFM x |dT|, Ql = 0.68 x CFM x d-grains, total = Qs + Ql; dT taken as a magnitude. Only the generic sweeps drove it. `test/unit/hvacservice-infiltration-load.test.js` pins the 100 cfm / 20 F / 30 gr example (2160 / 2040 / 4200), the |dT| magnitude (a cooling-day negative does not subtract), the linearity in airflow, and the refusals. Authored from the 1.08 and 0.68 ASHRAE constants, not the code. |
 
+| `computeNitrogenPressureTest` (Gay-Lussac temperature correction) in `calc-hvacservice.js` -- **function value hold** | leak-free, the gauge reads P1_abs x T2/T1 (psia = psig + atm, Rankine = F + 459.67); leak = temperature-corrected expected_psig - measured end, banded at +/- tolerance. Only the generic sweeps drove it. `test/unit/hvacservice-nitrogen-pressure-test.test.js` pins the no-change hold, a temperature-drop no-leak case that lands on the corrected pressure, a 10-psi leak, and the refusals (missing temps). Authored from Gay-Lussac's law, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
