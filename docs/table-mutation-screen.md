@@ -785,6 +785,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeChannelFroudeNumber` (open-channel regime) in `calc-plumbing.js` -- **function value hold** | V = Q/(b y); Fr = V/sqrt(g y), g=32.2; subcritical/supercritical by Fr; critical depth yc = cbrt((Q/b)^2/g). Only the generic sweeps drove it. `test/unit/plumbing-channel-froude-number.test.js` pins the 10 ft / 100 cfs / 2 ft example (Fr ~0.62 subcritical, yc), the shallow supercritical flip, and the refusals. Authored from the Froude ratio and the critical depth, not the code. |
 
+| `computeChannelNormalDepth` (Manning solve) in `calc-plumbing.js` -- **function value hold** | solves Q = (1.486/n) A R^(2/3) sqrt(S), A = b y, R = A/(b+2y). Only the generic sweeps drove it. `test/unit/plumbing-channel-normal-depth.test.js` re-derives Manning's Q at the returned depth and checks it equals the target (10 ft / 100 cfs / 0.013 / 0.001), the rougher-deeper property, and the refusals. Authored from Manning's equation (1.486 factor, R^(2/3)), not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
