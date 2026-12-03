@@ -797,6 +797,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeOrificeDiameterForFlow` (orifice inverse) in `calc-plumbing.js` -- **function value hold** | A = Q/(Cd sqrt(2 g h)); d_in = 12 sqrt(4A/pi). Only the generic sweeps drove it. `test/unit/plumbing-orifice-diameter-for-flow.test.js` pins the 5 cfs / 4 ft / 0.60 example (~0.52 ft^2, ~9.76 in), the more-head-smaller-orifice property, and the refusals (Cd > 1). Authored from the orifice-equation inverse and the area-to-diameter step, not the code. |
 
+| `computeRadiantLoopSizing` (tube / loops / gpm) in `calc-plumbing.js` -- **function value hold** | tube = area x 12 / spacing; loops = ceil(tube/max); per-loop = tube/loops; total gpm = load/(500 dT); per-loop gpm = total/loops. Only the generic sweeps drove it. `test/unit/plumbing-radiant-loop-sizing.test.js` pins the 400 ft^2 / 9 in / 20,000 Btu/hr / 300 ft / 20 F example (533.3 ft, 2 loops, 2 gpm, 1 per loop), the tighter-spacing property, and the refusals. Authored from the 12-in spacing math and the 500 x dT flow, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
