@@ -657,6 +657,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDewateringRate` (drawdown + inflow + safety) in `calc-earthwork.js` -- **function value hold** | drawdown gal = L x W x drawdown x 7.48052 (1728/231); pump gpm = gal/time + inflow; sized = pump x (1 + safety/100). Only the generic sweeps drove it. `test/unit/earthwork-dewatering-rate.test.js` pins the 20x10 ft / 5 ft / 60 min / 50 gpm / 25% example, the inflow-dominated slow drawdown, and the refusals (fractional safety). Authored from the 7.48 gal/cf conversion and the margin, not the code. |
 
+| `computeDozerProduction` (cycle -> LCY/hr) in `calc-earthwork.js` -- **function value hold** | cycle = push/push_speed + push/return_speed + fixed; cycles/hr = working min / cycle; production = blade x cycles/hr. Only the generic sweeps drove it. `test/unit/earthwork-dozer-production.test.js` pins the 10 LCY / 100 ft / 200/400 fpm / 50 min example (0.8 min cycle, 62.5 cycles, 625 LCY/hr), the longer-push lower-production property, and the refusals (eff over 60). Authored from the cycle build-up, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
