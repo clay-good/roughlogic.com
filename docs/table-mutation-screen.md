@@ -595,6 +595,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeThreePointBridle` (exact 3-D static resolution) in `calc-rigging.js` -- **function value hold** | solves sum(T_i x u_i) = (0,0,W) for the three leg tensions via the leg unit vectors; only the generic sweeps drove it. `test/unit/rigging-three-point-bridle.test.js` checks the symmetric-tripod solution against vertical equilibrium (sum T_i u_iz = W) and horizontal cancellation, pins the ~1077 lb tension and leg length, the slack-leg (apex outside the triangle) refusal, and the guards. Authored from 3-D static equilibrium, not the code. |
 
+| `computeWinchDrumLinePull` (layer moment-arm derate) in `calc-rigging.js` -- **function value hold** | mean dia = D + (2n-1)d, pull = rated x (D+d)/mean, speed ratio = mean/(D+d), wraps = floor(barrel/d); only the generic sweeps drove it. `test/unit/rigging-winch-drum-line-pull.test.js` pins the 10,000 lb / 10 in / 0.5 in / layer 3 example (8400 lb, 16% derate, ratio 1.19, 24 wraps), the layer-1 no-derate case, the outer-layer less-pull-more-speed property, and the refusals. Authored from the moment-arm derate, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
