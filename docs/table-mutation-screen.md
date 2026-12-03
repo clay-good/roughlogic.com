@@ -895,6 +895,12 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFluorideFeedDose` in `calc-water.js` -- **function value hold** | net = target - raw; pure = net x MGD x 8.34; feed = pure/(AFI x purity); FSA AFI 0.792. Only the generic sweeps drove it. `test/unit/water-fluoride-feed-dose.test.js` pins 0.7/0.1/2 at 0.792/25% -> ~50.55 lb/day / 10.0 lb F ion, the background subtraction, and the refusals. Authored from the available-fluoride-ion pounds formula, not the code. |
 
+| `computeChlorineDecayConstant` in `calc-water.js` -- **function value hold** | first-order C(t) = C0 exp(-k t) solved for k = ln(C0/C)/t; half-life = ln(2)/k; a rate over 0.5 1/hr is warned. Only the generic sweeps drove it. `test/unit/water-chlorine-decay-constant.test.js` pins 2.0 -> 0.7358 over 10 hr -> k ~0.1 1/hr / half-life ~6.93 hr, the fast-decay warning, and the refusals. Authored from the first-order model, not the code. |
+
+| `computeAerationOxygenDemand` in `calc-water.js` -- **function value hold** | AOR = factor x BOD removed + 4.6 x NH3-N; SOR = AOR / [alpha F 1.024^(T-20)(beta Cs,T - C)/Cs,20]; air scfm = SOR/(0.075 x 0.232 x SOTE/100 x 1440). Only the generic sweeps drove it. `test/unit/water-aeration-oxygen-demand.test.js` pins 2000 x 1.1 + 200 x 4.6 -> 3,120 lb/day, the WEF SOR correction, the air relation, and the refusals. Authored from the WEF aeration formula, not the code. |
+
+| `computeTwoSourceBlend` in `calc-water.js` -- **function value hold** | blend = (Q1 C1 + Q2 C2)/(Q1 + Q2); the low-source fraction for a target between the sources = (Chigh - target)/(Chigh - Clow); a target outside the two concentrations is unreachable. Only the generic sweeps drove it. `test/unit/water-two-source-blend.test.js` pins 500@4 + 300@12 -> 7.0 mg/L / 50% low source, the unreachable target, and the refusals. Authored from the flow-weighted mass balance, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
