@@ -855,6 +855,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRampDetailCheck` (ADA 405) in `calc-accessibility.js` -- **function value hold** | cross slope 1:48 max; width 36 in measured BETWEEN handrails; landing 60 in long and as wide as the widest run, 60x60 at a direction change; edge protection required. Only the generic sweeps drove it. `test/unit/accessibility-ramp-detail-check.test.js` pins the 1:48 pass / 1:40 fail, the 36 in ramp netting 30 between rails, the 60x60 turn landing, and the edge requirement. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeSubstantialImprovement` (44 CFR 59.1) in `calc-accessibility.js` -- **function value hold** | threshold = mv x pct%; countable = cost - excluded code work; triggers at >=50% of the STRUCTURE value (land excluded); historic alteration excluded; lower local threshold / cumulative period allowed. Only the generic sweeps drove it. `test/unit/accessibility-substantial-improvement.test.js` pins the $95k/$180k = 52.8% trigger with the land-trap ratio (23.75% / 55% land share), the code-correction exclusion, the cumulative-only case, and the historic exclusion. Authored from the NFIP definitions, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
