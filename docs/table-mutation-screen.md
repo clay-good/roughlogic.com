@@ -833,6 +833,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeHandrailGeometry` (ADA 505) in `calc-accessibility.js` -- **function value hold** | height 34-38 in; clearance 1.5 in min; circular 1.25-2 in dia; non-circular 4-6.25 in perimeter, 2.25 in cross-section max; extensions asymmetric -- top 12 in, stair bottom = one tread depth, ramp both ends 12 in. Only the generic sweeps drove it. `test/unit/accessibility-handrail-geometry.test.js` pins the 2.5 in too-fat grip, the too-high rail, the stair bottom = tread, and the ramp's flat 12 in. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeFloodOpeningArea` (44 CFR 60.3) in `calc-accessibility.js` -- **function value hold** | non-engineered: 1 sq in net area per sq ft, min 2 openings, bottom <= 12 in above grade; engineered rated by certified coverage (sq in rule does not apply). Only the generic sweeps drove it. `test/unit/accessibility-flood-opening-area.test.js` pins 1,200 sq ft -> 1,200 sq in / 24 openings / 16 in bottom fail, the two-opening floor on a tiny enclosure, the engineered coverage path, and the refusals. Authored from the NFIP minimum criteria, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
