@@ -523,6 +523,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBlownInsulationCoverage` (bag count + settled depth) in `calc-hvac.js` -- **function value hold** | bags = ceil(area/1000 x bags_per_1000), coverage_per_bag = 1000/bags_per_1000, min_thickness = target_R/R_per_inch; only the generic sweeps drove it. `test/unit/hvac-blown-insulation-coverage.test.js` pins the 1500 sq ft / 20-bag / R-49 example (30 bags, 50 sq ft/bag, 14 in), the round-UP bag count, the deeper depth for a lower R/in, and the refusals. Authored as the coverage and depth-from-R formulas, not the code. |
 
+| `computeCombustionAirMaxInput` (NFPA 54 / IFGC standard volume method) in `calc-hvac.js` -- **function value hold** | a space is un-confined up to 50 ft^3 per 1,000 BTU/hr, so max_btu_input = (V/50) x 1000; only the generic sweeps drove it. `test/unit/hvac-combustion-air-max-input.test.js` pins the 2,000 ft^3 -> 40,000 BTU/hr example, the 50 ft^3 = 1,000 BTU/hr linearity, and the non-positive-volume refusal. Authored from the 50 ft^3/1,000 BTU/hr rule, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
