@@ -817,6 +817,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeTrapezoidalChannelFlow` (Manning) in `calc-plumbing.js` -- **function value hold** | area = (b + z y) y; perimeter = b + 2 y sqrt(1+z^2); R = A/P; V = (1.486/n) R^(2/3) sqrt(S); Q = A V; top = b + 2 z y; Fr = V/sqrt(g D). Only the generic sweeps drove it. `test/unit/plumbing-trapezoidal-channel-flow.test.js` pins the b=4/z=2/y=3/n=0.03/S=0.001 example, the V-ditch case, and the refusals (no section). Authored from the trapezoid geometry and Manning's velocity, not the code. |
 
+| `computeVelocityHead` (V^2/2g) in `calc-plumbing.js` -- **function value hold** | head = V^2/(2 g); dynamic pressure q = 0.5 rho V^2 psf (rho 1.94); q_psi = q_psf/144. Only the generic sweeps drove it. `test/unit/plumbing-velocity-head.test.js` pins the 10 ft/s example (1.55 ft, 97 psf, 0.674 psi), the square-of-velocity property, and the refusals. Authored from the V^2/2g head and the 0.5 rho V^2 dynamic pressure, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
