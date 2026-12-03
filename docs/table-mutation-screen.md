@@ -863,6 +863,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeLavatoryTubClearance` (ADA 606/607) in `calc-accessibility.js` -- **function value hold** | front of the HIGHER of rim or counter 34 in max; metering faucet 10 s min; tub clearance = tub length x 30 in wide, +12 in beyond the head wall with a permanent seat. Only the generic sweeps drove it. `test/unit/accessibility-lavatory-tub-clearance.test.js` pins the 34 in pass, the 36 in counter hiding a 33 in rim, the 6 s metering shortfall, and the +12 in seat extension (72 in / 15 sq ft). Authored from the 2010 ADA Standards, not the code. |
 
+| `computeFilterAreaForLoading` in `calc-water.js` -- **function value hold** | area = flow / loading rate; backwash = backwash rate x area; rapid sand 2-5, high-rate 5-8 gpm/ft^2. Only the generic sweeps drove it. `test/unit/water-filter-area-for-loading.test.js` pins 800 gpm / 4 -> 200 ft^2 / 3,000 gpm backwash, the loading bands, and the refusals. Authored from the filtration relation, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
