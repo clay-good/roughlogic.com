@@ -551,6 +551,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePumpSuctionSpecificSpeed` (US customary Nss) in `calc-hvac.js` -- **function value hold** | Nss = N sqrt(Q)/NPSHr^(3/4); the Hydraulic Institute guideline caps near 8,500, ~11,000 a reliability concern; only the generic sweeps drove it. `test/unit/hvac-pump-suction-specific-speed.test.js` pins the 1750/1000/15 -> Nss ~7261 in-guideline example, the three bands (under 8,500 / 8,500-11,000 / above 11,000), the (NPSHr ratio)^0.75 scaling, and the refusals. Authored from the Nss formula and the HI thresholds, not the code. |
 
+| `computeRadiantFloorOutput` (EN 1264 power law) in `calc-hvac.js` -- **function value hold** | q = 1.481 x (T_surface - T_room)^1.1 Btu/hr-ft^2 (EN 1264's 8.92 W/m^2 per K^1.1 converted), with a q_to_surface inverse and an 85 F mean-surface comfort cap; only the generic sweeps drove it. `test/unit/hvac-radiant-floor-output.test.js` authors the 1.481 coefficient from the EN 1264 8.92 W/m^2/K^1.1 (unit conversions), pins the 85 F / 70 F -> 29.13 example at the comfort cap, the 1.1-power scaling and the >85 F comfort flag, the q_to_surface round-trip, and the refusals. Coefficient and power authored from the standard, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
