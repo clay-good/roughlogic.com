@@ -757,6 +757,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDrinkAbvDilution` (ice-melt) in `calc-kitchen.js` -- **function value hold** | alcohol oz = vol x ABV/100; water = vol x method%/100 (shaken 28 / stirred 23 / rocks 15 / neat 0); final ABV = alcohol / (vol + water) x 100; standard drinks = alcohol / 0.6. Only the generic sweeps drove it. `test/unit/kitchen-drink-abv-dilution.test.js` pins the 3 oz / 30% / stirred example (~24.4% final, 1.5 drinks), the shaken-dilutes-more property, the explicit override, and the refusals. Authored from the alcohol volume, the method dilution, and the 0.6 oz standard drink, not the code. |
 
+| `computeFoodCostPercentage` (COGS / sales) in `calc-kitchen.js` -- **function value hold** | COGS = beginning + purchases - ending - employee meals; cost% = COGS / sales x 100; variance pts = actual - theoretical; variance $ = pts/100 x sales. Only the generic sweeps drove it. `test/unit/kitchen-food-cost-percentage.test.js` pins the $5000+$20,000-$6000-$1000 / $60,000 example (30%, +2 pts, $1200), the no-target null, and the refusals (negative COGS, zero sales). Authored from the COGS identity and the cost-percent ratio, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
