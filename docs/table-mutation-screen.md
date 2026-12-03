@@ -713,6 +713,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDigesterGasProduction` (VS -> gas -> energy) in `calc-treatment.js` -- **function value hold** | VS destroyed = fed x reduction%; gas = destroyed x yield; methane = gas x CH4%; energy = methane x 960 BTU/ft^3. Only the generic sweeps drove it. `test/unit/treatment-digester-gas-production.test.js` pins the 10,000 / 50% / 15 / 65% example (5000, 75,000, 48,750, 46.8 MMBTU), the linearity in reduction/yield and methane-only energy, and the refusals. Authored from the yield chain and the 960 BTU/ft^3, not the code. |
 
+| `computeDigesterVsLoading` (VSLR / detention) in `calc-treatment.js` -- **function value hold** | VS fed lb/day = feed gpd x 8.34 x TS% x VS%; VSLR = VS fed / volume x 1000 (lb VS/day per 1000 ft^3); detention = volume x 7.48 / feed; high-rate band 100-400, over-limit above 400. Only the generic sweeps drove it. `test/unit/treatment-digester-vs-loading.test.js` pins the 10,000 gpd / 4% / 75% / 10,000 ft^3 example (2502 lb, 250.2 VSLR, 7.48 d), the over-limit trip at high flow, and the refusals. Authored from the 8.34 pounds chain and the per-1000-ft^3 loading, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
