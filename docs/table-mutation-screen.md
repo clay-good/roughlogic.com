@@ -609,6 +609,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeChimneyDraft` (stack-effect theoretical draft) in `calc-hvacservice.js` -- **function value hold** | D = 0.52 x B x H x (1/T_o - 1/T_m), B in psia, H in ft, temperatures absolute (F + 460); net = net_factor x D. Only the generic sweeps drove it. `test/unit/hvacservice-chimney-draft.test.js` pins the 30 ft / 60 F / 350 F / 14.7 psia / 0.6 example against the stack-effect formula, the linearity in height and the rise with flue temperature, and the refusals (missing temps, flue not above ambient, factor > 1). Authored from the stack-effect coefficient, not the code. |
 
+| `computeChimneyHeightForDraft` (inverse of the stack effect) in `calc-hvacservice.js` -- **function value hold** | H = D_net / (net_factor x 0.52 x B x (1/T_o - 1/T_m)), temperatures absolute. Only the generic sweeps drove it. `test/unit/hvacservice-chimney-height-for-draft.test.js` pins the inverse against the formula, round-trips through the forward chimney-draft tile (a 30 ft stack's net draft asks for 30 ft), the double-draft double-height property, and the refusals. Authored from the inverse, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
