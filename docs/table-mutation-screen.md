@@ -667,6 +667,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeHaulRoadResistance` (total resistance + rimpull) in `calc-earthwork.js` -- **function value hold** | total % = grade % + rolling %; required rimpull = total%/100 x GVW; rimpull/ton = 20 x total%. Only the generic sweeps drove it. `test/unit/earthwork-haul-road-resistance.test.js` pins the 150,000 lb / 5% / 4% example (9%, 13,500 lb, 180 lb/ton), the downhill-grade subtraction, the linearity in GVW, and the refusals (fractional rolling, absurd grade). Authored from the grade-plus-rolling sum and the 20 lb/ton rule, not the code. |
 
+| `computeHydroseedMix` (slurry pounds + tank loads) in `calc-earthwork.js` -- **function value hold** | each component lb = area x rate (lb/ac); total solids = seed + mulch + tackifier; tanks = ceil(total / (tank gal x max loading)). Only the generic sweeps drove it. `test/unit/earthwork-hydroseed-mix.test.js` pins the 2 ac / 5-2000-50 / 3000 gal / 0.4 example (4110 lb, 4 tanks), the linearity in area, and the refusals. Authored from the per-acre build-up and the agitation limit, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
