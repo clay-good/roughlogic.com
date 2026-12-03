@@ -819,6 +819,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeVelocityHead` (V^2/2g) in `calc-plumbing.js` -- **function value hold** | head = V^2/(2 g); dynamic pressure q = 0.5 rho V^2 psf (rho 1.94); q_psi = q_psf/144. Only the generic sweeps drove it. `test/unit/plumbing-velocity-head.test.js` pins the 10 ft/s example (1.55 ft, 97 psf, 0.674 psi), the square-of-velocity property, and the refusals. Authored from the V^2/2g head and the 0.5 rho V^2 dynamic pressure, not the code. |
 
+| `computeWaterHeaterInput` (recovery inverse) in `calc-plumbing.js` -- **function value hold** | input = recovery x 8.33 x delta-T / efficiency; electric kW = input/3412. Only the generic sweeps drove it. `test/unit/plumbing-water-heater-input.test.js` pins the 40 gph / 50-120 F / gas 0.80 example (~29,155 BTU/hr), the more-efficient-less-input property, and the refusals (percent efficiency). Authored from the inverted recovery relation and the 8.33 water weight, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
