@@ -725,6 +725,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePoolChlorineDose` (ppm -> pounds) in `calc-treatment.js` -- **function value hold** | lb available Cl = rise x (gal/1e6) x 8.34; dry product lb = lb Cl / (available fraction), dry oz = x16. Only the generic sweeps drove it. `test/unit/treatment-pool-chlorine-dose.test.js` pins the +5 ppm / 20,000 gal / cal-hypo-65 example (0.834 lb Cl, ~1.283 lb product), the weaker-product-weighs-more property, and the refusals (zero rise/volume, unknown product). Authored from the ppm-to-pounds step and the available-chlorine division, not the code. |
 
+| `computePoolCyaDose` (stabilizer / drain) in `calc-treatment.js` -- **function value hold** | raise: CYA lb = 0.81 x (gal/10,000) x (delta/10), oz = x16; lower: drain fraction = 1 - target/current, drain gal = fraction x gallons. Only the generic sweeps drove it. `test/unit/treatment-pool-cya-dose.test.js` pins the 20->50 ppm / 10,000 gal raise (2.43 lb) and the 100->50 dilute (50% drain, 5,000 gal), and the refusals. Authored from the per-10,000-gal dosing and the dilution fraction, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
