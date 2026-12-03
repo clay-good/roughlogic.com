@@ -559,6 +559,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBlockRedirectMaxAngle` (inverse of the resultant) in `calc-rigging.js` -- **function value hold** | max angle = 2 asin(WLL/(2T)), the inverse of resultant = 2 T sin(a/2); a block rated for >= 2T is unlimited; only the generic sweeps drove it. `test/unit/rigging-block-redirect-max-angle.test.js` pins the 1000 lb / 1414 WLL -> 90 deg example, the unlimited case at >= 2T, the round-trip against the forward resultant, and the refusals. Authored from the inverse, not the code. |
 
+| `computeBridleLegTension` (two-leg static resolution) in `calc-rigging.js` -- **function value hold** | legs satisfy horizontal equilibrium T1 a1 = T2 a2 and vertical T1 b1 + T2 b2 = W (a,b the direction cosines of run/rise); only the generic sweeps drove it. `test/unit/rigging-bridle-leg-tension.test.js` pins the symmetric 3-4-5 closed form (1250 each, 750 horizontal), checks the uneven case against BOTH equilibrium equations (steeper leg carries more, 1666.7), the shallow-bridle tension > load property, and the refusals. Authored from static equilibrium, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
