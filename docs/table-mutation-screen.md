@@ -823,6 +823,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeWaterHeaterStorageSizing` (first-hour rating) in `calc-plumbing.js` -- **function value hold** | recovery = (input x eff%/100)/(8.33 x rise); FHR = tank x usable + recovery; meets peak when FHR >= peak. Only the generic sweeps drove it. `test/unit/plumbing-water-heater-storage-sizing.test.js` pins the 50 gal / 40,000 / 80% / 90 F / 0.70 / 80 gph short example, the adequate case, and the refusals (fraction / over-100 efficiency). Authored from the recovery relation and the first-hour rating, not the code. |
 
+| `computeAccessibleParkingCount` (ADA Table 208.2) in `calc-accessibility.js` -- **function value hold** | Table 208.2 bands (1-25->1 ... 401-500->9, 501-1000->2%, 1001+->20+1/100 over 1,000); van = ceil(accessible/6) per 208.2.4 (six OR fraction of six); car = accessible - van; a van is one OF the accessible spaces. Only the generic sweeps drove it. `test/unit/accessibility-parking-count.test.js` pins 100->4/1/3, the step at 500 (501->11/2), 1,200->22, the 7->2 fraction-of-six case, and the refusals. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
