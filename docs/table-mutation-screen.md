@@ -563,6 +563,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCgLoadShare` (two-point lever rule) in `calc-rigging.js` -- **function value hold** | P1 = W(span - d1)/span, P2 = W d1/span (the nearer pick point carries more), imbalance = |P1-P2|/W; only the generic sweeps drove it. `test/unit/rigging-cg-load-share.test.js` pins the 10,000 lb / 100 in / CG 30 example (7000/3000, 40% imbalance, sum = W), the even midspan split, the CG-outside tip flag, and the refusals. Authored from the moment balance, not the code. |
 
+| `computeChainLeverHoist` (mechanical advantage) in `calc-rigging.js` -- **function value hold** | hand pull = load/(MA x efficiency), chain travel = lift x MA; over the rated WLL fails; only the generic sweeps drove it. `test/unit/rigging-chain-lever-hoist.test.js` pins the 2000 lb / MA 30 / 0.85 example (78.4 lb pull, 300 ft chain), the friction effect (ideal = load/MA), the over-WLL fail, and the refusals (non-positive load/WLL/MA, efficiency outside (0,1], negative lift). Authored from the MA relations, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
