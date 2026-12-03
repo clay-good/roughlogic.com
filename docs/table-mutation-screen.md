@@ -741,6 +741,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeVaAlkalinityRatio` (digester health) in `calc-treatment.js` -- **function value hold** | ratio = volatile acids / alkalinity; bands <0.1 stable / 0.1-0.25 acceptable / 0.25-0.4 corrective / >0.4 souring; buffer = alkalinity - VA. Only the generic sweeps drove it. `test/unit/treatment-va-alkalinity-ratio.test.js` pins the 30/500 = 0.06 stable (buffer 470), the four bands at 0.2/0.4/0.6, and the refusals. Authored from the ratio, the health bands, and the buffer margin, not the code. |
 
+| `computeAbvFromGravity` (brewer's estimate) in `calc-kitchen.js` -- **function value hold** | ABV% = (OG - FG) x 131.25; apparent attenuation = (OG - FG)/(OG - 1) x 100. Only the generic sweeps drove it. `test/unit/kitchen-abv-from-gravity.test.js` pins the 1.055/1.012 example (5.64% ABV, ~78% attenuation), the bigger-drop-stronger property, and the refusals (FG above OG). Authored from the 131.25 factor and the attenuation ratio, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
