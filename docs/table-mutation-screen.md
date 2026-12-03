@@ -513,6 +513,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFanSheaveForTargetCfm` (fan laws + sheave geometry) in `calc-hvac.js` -- **function value hold** | ratio = target/current CFM; fan rpm and drive sheave scale with the ratio, driven sheave = motor_rpm*drive/current_rpm, new bhp = bhp*ratio^3, new sp = sp*ratio^2; only the generic sweeps drove it. `test/unit/hvac-fan-sheave-for-target-cfm.test.js` pins the ratio-1.2 example (840 fan rpm, 4.8 in drive, 10 in driven, 5.184 bhp, 2.16 inwg), the cube-law 72.8% bhp bump that overloads a 5 hp motor, the ratio<1 cube reduction, and the refusals. Authored from the three fan laws and the sheave-diameter geometry, not the code. |
 
+| `computeFlatOvalDuct` (ASHRAE flat-oval equivalent round) in `calc-hvac.js` -- **function value hold** | A = (pi/4)b^2 + b(a-b), P = pi*b + 2(a-b), De = 1.55*A^0.625/P^0.25 for major a, minor b; only the generic sweeps drove it. `test/unit/hvac-flat-oval-duct.test.js` pins the 20x10 in example (178.54 in^2, 51.42 in, De 14.787 in, aspect 2), the a=b round-duct limit, a flatter duct's smaller De, and the refusals (minor>major, non-positive dimensions). Authored from the ASHRAE area/perimeter/De relations, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
