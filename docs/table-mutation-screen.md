@@ -743,6 +743,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeAbvFromGravity` (brewer's estimate) in `calc-kitchen.js` -- **function value hold** | ABV% = (OG - FG) x 131.25; apparent attenuation = (OG - FG)/(OG - 1) x 100. Only the generic sweeps drove it. `test/unit/kitchen-abv-from-gravity.test.js` pins the 1.055/1.012 example (5.64% ABV, ~78% attenuation), the bigger-drop-stronger property, and the refusals (FG above OG). Authored from the 131.25 factor and the attenuation ratio, not the code. |
 
+| `computeAsPurchasedQuantity` (yield inverse) in `calc-kitchen.js` -- **function value hold** | AP = EP needed / (yield fraction); units = AP / purchase unit size. Only the generic sweeps drove it. `test/unit/kitchen-as-purchased-quantity.test.js` pins the 20 lb / 75% example (26.67 lb), the unit count, the 50%-yield-doubles-the-buy property, and the refusals. Authored from the divide-by-yield and the unit split, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
