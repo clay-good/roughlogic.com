@@ -677,6 +677,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRestrainedPipeLength` (DIPRA / AWWA M41 at a bend) in `calc-earthwork.js` -- **function value hold** | area = (pi/4) OD^2; thrust = 2 P A sin(delta/2); restrained length each side = SF x P x A x tan(delta/2) / unit resistance. Only the generic sweeps drove it. `test/unit/earthwork-restrained-pipe-length.test.js` pins the 12 in / 150 psi / 90 deg / 600 plf / 1.5 example, the shallower-bend shorter-length property, the linearity in pressure and SF, and the refusals. Authored from the thrust and the per-leg tan(delta/2) resolution, not the code. |
 
+| `computeRipperProduction` (swept-prism BCY/hr) in `calc-earthwork.js` -- **function value hold** | cross = spacing x penetration; continuous = cross x speed x 60 x eff / 27; with a pass length = (cross x pass/27) x (60/(pass/speed + turn)) x eff. Only the generic sweeps drove it. `test/unit/earthwork-ripper-production.test.js` pins the 3 ft / 1.5 ft / 100 fpm / 0.75 continuous example (4.5 ft^2, 750 BCY/hr), the turn-charged cycle, the linearity in spacing/penetration/speed, and the refusals. Authored from the swept-prism rate, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
