@@ -601,6 +601,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeWireRopeStrength` (d^2 rule of thumb) in `calc-rigging.js` -- **function value hold** | MBS (tons) = construction_factor x d^2, WLL = MBS / design_factor; only the generic sweeps drove it. `test/unit/rigging-wire-rope-strength.test.js` pins the 1/2 in / factor 46 / 5:1 example (11.5 / 2.3 tons), the d^2 scaling (double dia, 4x MBS), the design-factor division, and the refusals. Authored from the d^2 rule and the design-factor division, not the code. |
 
+| `computeWireRopeStretch` (axial dL = P L / (A E)) in `calc-rigging.js` -- **function value hold** | metallic area A = F d^2, dL = P L_in / (A E), stretch_pct = dL/L_in x 100; only the generic sweeps drove it. `test/unit/rigging-wire-rope-stretch.test.js` pins the 10,000 lb / 100 ft / 1/2 in / 12e6 / 0.40 example (0.1 in^2, 10 in, 0.833%), the linearity in load/length and inverse in modulus, and the refusals. Authored from the axial-stretch law and the metallic area, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
