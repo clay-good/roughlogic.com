@@ -955,6 +955,22 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFrostDepthBerggren` in `calc-geotech.js` -- **function value hold** | Stefan X = sqrt(48 kf FI / L), L = 144 gamma_d w/100; modified Berggren = lambda x Stefan. Only the generic sweeps drove it. `test/unit/geotech-frost-depth-berggren.test.js` pins FI2000/kf1/100pcf/15%/0.8 -> L 2160 / Stefan 6.67 ft / Berggren 5.33 ft, the drier-freezes-deeper check, and the refusals. Authored from the Stefan/modified-Berggren heat-of-fusion model, not the code. |
 
+| `computeSoilSettlementElastic` in `calc-geotech.js` -- **function value hold** | Se = q B (1-nu^2) Is / Es (Bowles). Only the generic sweeps drove it. `test/unit/geotech-soil-settlement-elastic.test.js` pins q3/B6/Es250/nu0.3/Is0.82 -> 0.645 in, the soft-soil over-limit read, and the refusals. Authored from the elastic settlement formula, not the code. |
+
+| `computeElasticSettlementAllowablePressure` in `calc-geotech.js` -- **function value hold** | q = Se Es / (B (1-nu^2) Is), inverse of soil-settlement-elastic. Only the generic sweeps drove it. `test/unit/geotech-elastic-settlement-allowable-pressure.test.js` pins 1 in/B6/Es250 -> 4.65 ksf (round-trips to 1 in), the wider-footing drop, and the refusals. Authored from the inverse, not the code. |
+
+| `computePileAxialCapacity` in `calc-geotech.js` -- **function value hold** | alpha method Qult = alpha cu (pi D L) + 9 cu (pi D^2/4), Qall = Qult/FS (FHWA/Das). Only the generic sweeps drove it. `test/unit/geotech-pile-axial-capacity.test.js` pins D1.3333/L40/cu1/0.55/FS3 -> Qs92/Qp12.6/Qult104.7/Qall34.9, skin-dominant, L<4D + alpha>1 + FS<1 refusals. Authored from the total-stress method, not the code. |
+
+| `computePileLengthForCapacity` in `calc-geotech.js` -- **function value hold** | L = (Qall FS - Qp)/(alpha cu pi D), inverse of pile-axial-capacity. Only the generic sweeps drove it. `test/unit/geotech-pile-length-for-capacity.test.js` pins Qall50/D1.3333/cu1 -> Qult150/Qp12.6/L59.7 (round-trips), the tip-alone-meets-target refusal, and the refusals. Authored from the inverse, not the code. |
+
+| `computeSlopeStabilityInfinite` in `calc-geotech.js` -- **function value hold** | FS = (c' + gamma H cos^2 b tan phi')/(gamma H sin b cos b); cohesionless -> tan phi'/tan b. Only the generic sweeps drove it. `test/unit/geotech-slope-stability-infinite.test.js` pins beta25/phi30/c200/120/H8 -> 367.7/655.3/FS1.78, the depth-independent cohesionless case, and the refusals. Authored from the infinite-slope relation (Das/NAVFAC), not the code. |
+
+| `computeSlopeFailureDepthForFs` in `calc-geotech.js` -- **function value hold** | H = c'/(gamma cos b (FS sin b - cos b tan phi')), inverse of the infinite slope; deep limit tan phi'/tan b. Only the generic sweeps drove it. `test/unit/geotech-slope-failure-depth-for-fs.test.js` pins beta25/phi30/c200/FS1.5 -> 16.6 ft / limit 1.24 (round-trips to FS 1.5), target-below-limit + cohesionless refusals. Authored from the inverse, not the code. |
+
+| `computeSptBearingCapacity` in `calc-geotech.js` -- **function value hold** | Meyerhof qa = N60/4 (B<=4) else (N60/6)((B+1)/B)^2, x Kd=min(1+0.33 D/B,1.33). Only the generic sweeps drove it. `test/unit/geotech-spt-bearing-capacity.test.js` pins N20/B6/D2 -> base 4.54/Kd1.11/qa5.04, the narrow N/4 branch, the Kd 1.33 cap, and the refusals. Authored from the Meyerhof correlation, not the code. |
+
+| `computeLiquefactionScreening` in `calc-geotech.js` -- **function value hold** | Seed-Idriss CSR = 0.65 amax (sv/sv') rd, FS = (CRR/CSR) MSF; Youd rd depth law. Only the generic sweeps drove it. `test/unit/geotech-liquefaction-screening.test.js` pins amax0.30/2000/1200/z16.4/CRR0.20 -> rd0.962/CSR0.313/FS0.64 liquefiable, the second rd branch at 50 ft, and the refusals. Authored from the triggering screen, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
