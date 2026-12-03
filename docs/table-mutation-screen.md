@@ -691,6 +691,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSoilSwellShrink` (bank/loose/compacted) in `calc-earthwork.js` -- **function value hold** | loose = bank x (1 + swell/100); load factor = 1/(1 + swell/100); compacted = bank x (1 - shrink/100); borrow/compacted = 1/(1 - shrink/100). Only the generic sweeps drove it. `test/unit/earthwork-soil-swell-shrink.test.js` pins the 1000 BCY / 25% / 15% example (1250, 0.8, 850, 150), the load-factor round-trip, the more-shrink-more-borrow property, and the refusals. Authored from the swell/shrink conversions, not the code. |
 
+| `computeSpoilSetback` (OSHA 1926.651 + failure wedge) in `calc-earthwork.js` -- **function value hold** | base half-width = height / tan(repose); setback = max(min, depth) (one-depth wedge); total clear = setback + base. Only the generic sweeps drove it. `test/unit/earthwork-spoil-setback.test.js` pins the 8 ft / 4 ft / 34 deg / 2 ft example (base ~5.93, setback 8, surcharge governs), the shallow-trench 2 ft floor, the flatter-repose wider-base property, and the refusals. Authored from the repose geometry and the one-depth rule, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
