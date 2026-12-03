@@ -517,6 +517,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeAirLeakCost` (US DOE load/unload leak test) in `calc-hvac.js` -- **function value hold** | leak_fraction = t_load/(t_load+t_unload), leak_cfm = fraction x capacity, leak_kw = leak_cfm x specific_power/100 (kW per 100 cfm), annual_kwh = kw x hours, cost = kwh x rate; only the generic sweeps drove it. `test/unit/hvac-air-leak-cost.test.js` pins the 30% fraction / 30 leak cfm / 6.6 kW / 57,816 kWh / $5,781.60 example, the linearity in loaded fraction and capacity, and the refusals (non-positive capacity/specific-power/hours, zero cycle). Authored from the Compressed Air Challenge load/unload method, not the code. |
 
+| `computeAirPressureSetpointSavings` (isentropic compression-power ratio) in `calc-hvac.js` -- **function value hold** | with k=1.4, exp=(k-1)/k, specific work ~ (P_abs/P1)^exp - 1; saved_fraction = 1 - work_reduced/work_current, pct = x100, kw/kwh/savings follow; only the generic sweeps drove it. `test/unit/hvac-air-pressure-setpoint-savings.test.js` pins the 110->100 psig 5.16% example (~0.5%/psi DOE rule), the larger-reduction-saves-more property, and the refusals (reduced above/at current, non-positive power/hours). Authored from the isentropic work ratio at k=1.4, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
