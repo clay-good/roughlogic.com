@@ -705,6 +705,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeClarifierAreaForLoading` (inverse of SOR) in `calc-treatment.js` -- **function value hold** | area = flow x 1e6 / target SOR; equivalent diameter = sqrt(4 area / pi). Only the generic sweeps drove it. `test/unit/treatment-clarifier-area-for-loading.test.js` pins the 5 MGD / 1000 example (5000 ft^2, ~79.8 ft), the lower-SOR bigger-tank and flow linearity, and the refusals. Authored from the inverse and the circle geometry, not the code. |
 
+| `computeClarifierSurfaceLoading` (Ten States SOR/weir/solids) in `calc-treatment.js` -- **function value hold** | SOR = flow x 1e6 / area; weir = flow x 1e6 / weir length; solids = (flow + RAS) x MLSS x 8.34 / area; weir limit 20,000 (<=1 MGD) / 30,000. Only the generic sweeps drove it. `test/unit/treatment-clarifier-surface-loading.test.js` pins the 2 MGD / 3000 / 200 / 2500 / 1 RAS example, proves the RAS raises the solids loading, the 1 MGD weir-limit step and SOR flag, and the refusals. Authored from the loading formulas and the Ten States limits, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
