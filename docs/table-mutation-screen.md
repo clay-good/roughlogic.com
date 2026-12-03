@@ -933,6 +933,12 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRackAndPinion` in `calc-machining.js` -- **function value hold** | PD = N/Pd; travel pi PD/rev, pi/Pd/tooth; speed pi PD rpm; rack force 2 T/PD. Only the generic sweeps drove it. `test/unit/machining-rack-and-pinion.test.js` pins 20T/Pd10/100 in-lb/500 rpm -> PD 2.0 / 261.8 ft/min / 100 lbf, the speed-for-force trade, and the refusals. Authored from the Machinery's Handbook kinematics, not the code. |
 
+| `computeWormGearGeometry` in `calc-machining.js` -- **function value hold** | lead = axial pitch x starts; lead angle = atan(lead/(pi d_worm)); ratio = wheel teeth/starts; wheel pitch dia = N px/pi; center = (d_worm+d_wheel)/2; <5 deg self-locks. Only the generic sweeps drove it. `test/unit/machining-worm-gear-geometry.test.js` pins 0.5 in/1-start/2 in/40T -> 0.5 lead / 4.55 deg (self-locking) / 40:1 / 6.37 / 4.18 in, the multi-start back-drive, and the refusals. Authored from Machinery's Handbook worm geometry, not the code. |
+
+| `computeGearIdentification` in `calc-machining.js` -- **function value hold** | Pd = (N+2)/OD, pitch dia = N/Pd, module = 25.4/Pd, snapped to the nearest standard Pd (inverse of spur-gear-geometry). Only the generic sweeps drove it. `test/unit/machining-gear-identification.test.js` pins 40T / 4.2 in -> Pd 10 / 4.0 in / 2.54 mm / 0% off, the snap of an off reading, and the refusals. Authored from the diametral-pitch inverse, not the code. |
+
+| `computeGearUndercutBacklash` in `calc-machining.js` -- **function value hold** | N_min = 2k/sin^2(phi) (32/18/12 at 14.5/20/25 deg); backlash = 2 dC tan(phi); circular pitch = pi/Pd. Only the generic sweeps drove it. `test/unit/machining-gear-undercut-backlash.test.js` pins the three published minimums, a 14T/20-deg undercut (short 4, 0.00728 in backlash) vs a clearing 20T, and the refusals. Authored from involute gear geometry, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
