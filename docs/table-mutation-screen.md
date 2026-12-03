@@ -545,6 +545,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeMuaTemperingLoad` (ASHRAE psychrometric MUA load) in `calc-hvac.js` -- **function value hold** | Q_s = 1.08 x CFM x |dT|, Q_l = 0.68 x CFM x |dW| (both magnitudes ADD), Q_t = Q_s + Q_l, heating input = Q_s/eff (cooling MUA has no burner input); only the generic sweeps drove it. `test/unit/hvac-mua-tempering-load.test.js` pins the heating example (129,600 + 40,800 = 170,400, input 162,000) and the cooling example (86,400 + 74,800 = 161,200 coil, input 0 - the latent ADDS, not cancels), the wetter-target cooling refusal, and the guards. Authored from the 1.08/0.68 psychrometric loads, not the code. |
 
+| `computePipeInsulationForCondensation` (dew-point balance thickness) in `calc-hvac.js` -- **function value hold** | ambient dew point by the Magnus inversion, then the outer radius r2 where 2 pi (k/12)(dew - Tp)/ln(r2/r1) = h x (2 pi r2/12)(Tamb - dew); only the generic sweeps drove it. `test/unit/hvac-pipe-insulation-for-condensation.test.js` authors the Magnus dew point (6.112/17.625/243.04), pins the 2.375 in / 40 F / 75 F-50% example (dew 55.1 F, ~0.119 in), checks the balance at the returned r2, the above-dew-point no-risk branch, the higher-RH-more-thickness property, and the refusals. Dew point and balance authored, bisection result checked against the balance. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
