@@ -865,6 +865,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFilterAreaForLoading` in `calc-water.js` -- **function value hold** | area = flow / loading rate; backwash = backwash rate x area; rapid sand 2-5, high-rate 5-8 gpm/ft^2. Only the generic sweeps drove it. `test/unit/water-filter-area-for-loading.test.js` pins 800 gpm / 4 -> 200 ft^2 / 3,000 gpm backwash, the loading bands, and the refusals. Authored from the filtration relation, not the code. |
 
+| `computeDetentionBasinVolume` in `calc-water.js` -- **function value hold** | volume = target minutes x flow; ft^3 = gal / 7.48052. Only the generic sweeps drove it. `test/unit/water-detention-basin-volume.test.js` pins 120 min / 350 gpm -> 42,000 gal / 5,614.8 ft^3 / 2 h, the linear scaling, and the refusals. Authored from the relation, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
