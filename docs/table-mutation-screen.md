@@ -613,6 +613,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCoAirFree` (dilution normalization to air-free) in `calc-hvacservice.js` -- **function value hold** | CO_air_free = CO x 20.9 / (20.9 - O2); compared to the 400 ppm ANSI Z21 limit and the under-100 ppm field target. Only the generic sweeps drove it. `test/unit/hvacservice-co-air-free.test.js` pins the 50 ppm / 9% O2 = 87.8 ppm example under both thresholds, the growth with flue O2, the 300 ppm / 9% case that trips both flags, and the refusals (missing O2, O2 >= 20.9%). Authored from the 20.9% oxygen normalization, not the code. |
 
+| `computeCombustionLambda` (excess-air lambda from flue O2) in `calc-hvacservice.js` -- **function value hold** | lambda = 20.9 / (20.9 - O2) = 1 + excess/100; actual AFR by mass = lambda x stoichiometric AFR (17.2 natural gas, 15.5 propane, 14.5 #2 oil). Only the generic sweeps drove it. `test/unit/hvacservice-combustion-lambda.test.js` pins the natural-gas / 3% O2 example (lambda 1.168, 16.8% excess, AFR 20.1), the lambda = 1 + excess/100 identity and the 0% O2 stoichiometric case, the per-fuel AFR, and the refusals. Authored from the oxygen form and the AFR multiply, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
