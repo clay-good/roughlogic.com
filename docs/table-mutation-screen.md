@@ -543,6 +543,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeInsulationThicknessForHeatLoss` (inverse log-mean cylindrical conduction) in `calc-hvac.js` -- **function value hold** | r2 = (od/2) x exp(2 pi (k/12)(hot-amb)/q), thickness = r2 - r1, the inverse of q = 2 pi (k/12)(hot-amb)/ln(r2/r1); only the generic sweeps drove it. `test/unit/hvac-insulation-thickness-for-heat-loss.test.js` pins the 2.375 in / k 0.27 / 250->70 F / 50 BTU/hr-ft example (0.788 in), re-derives the target q from the forward conduction at r2, the tighter-budget-more-insulation property, and the refusals. Authored from the log-mean inversion, not the code. |
 
+| `computeMuaTemperingLoad` (ASHRAE psychrometric MUA load) in `calc-hvac.js` -- **function value hold** | Q_s = 1.08 x CFM x |dT|, Q_l = 0.68 x CFM x |dW| (both magnitudes ADD), Q_t = Q_s + Q_l, heating input = Q_s/eff (cooling MUA has no burner input); only the generic sweeps drove it. `test/unit/hvac-mua-tempering-load.test.js` pins the heating example (129,600 + 40,800 = 170,400, input 162,000) and the cooling example (86,400 + 74,800 = 161,200 coil, input 0 - the latent ADDS, not cancels), the wetter-target cooling refusal, and the guards. Authored from the 1.08/0.68 psychrometric loads, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
