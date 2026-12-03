@@ -617,6 +617,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCondensateDrain` (production rate + IMC 307 drain size) in `calc-hvacservice.js` -- **function value hold** | rate = tons x pints_per_ton_hr, gph = pints / 8; min manifolded-drain size by IMC Table 307.2.2 (3/4 <=20 t, 1 <=40, 1-1/4 <=90, 1-1/2 <=125, 2 <=250); fall = run x slope (>= 1/8 in/ft). Only the generic sweeps drove it. `test/unit/hvacservice-condensate-drain.test.js` pins the 5-ton / 3 pints / 50 ft example (15 pints/hr, 1.875 gph, 3/4 in, 6.25 in fall), the five table boundaries and the >250-ton refusal, the rate linearity, and the guards. Authored from the per-pint conversion and checked at the IMC boundaries, not read from the code. |
 
+| `computeCondensateOverflowPan` (IRC M1411.3.1 pan sizing) in `calc-hvacservice.js` -- **function value hold** | pan not less than 3 in larger than the unit in WIDTH and LENGTH (on the overall dimension, not per side), so required = dim + 3; min depth 1.5 in; area = w x l / 144; the per-side misreading demands dim + 6. Only the generic sweeps drove it. `test/unit/hvacservice-condensate-overflow-pan.test.js` pins the 30x20 unit / 34x24x2 pan example (required 33x23, misread 36, passes), the short-and-shallow deficits, the no-pan device-only method that skips the dimension check, and the refusals. Authored from the IRC 3-in rule and the depth minimum, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
