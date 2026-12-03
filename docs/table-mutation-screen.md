@@ -621,6 +621,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCondensateTrapDepth` (P-trap geometry by fan configuration) in `calc-hvacservice.js` -- **function value hold** | draw-through (negative pan pressure): H = max negative static + 1 in, outlet leg J = H/2, total drop L = H + J + pipe dia + insulation; blow-through (positive): H = total static + 1/2 in, outlet K = 1/2 in. Only the generic sweeps drove it. `test/unit/hvacservice-condensate-trap-depth.test.js` pins the draw-through 1 in / 1 in pipe example (H 2, J 1, L 4), the pipe+insulation addition to L, the blow-through H = static + 0.5 / K = 0.5 case, and the refusals. Authored from the trap geometry, not the code. |
 
+| `computeCondensingFlueCondensate` (combustion-water drain rate) in `calc-hvacservice.js` -- **function value hold** | CH4 + 2 O2 -> CO2 + 2 H2O, ~9.4 lb water/therm; therms/hr = input/100,000, water = therms x lb/therm, drained condensate = water x condensing fraction / 8.34 lb/gal. Only the generic sweeps drove it. `test/unit/hvacservice-condensing-flue-condensate.test.js` pins the 100,000 BTU/hr / 9.4 / 0.85 example (9.4 lb/hr vapor, ~0.96 gph), the 150,000 BTU/hr fully-condensing case, the linearity in input and fraction, and the refusals. Authored from the per-therm water and the 8.34 lb/gal conversion, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
