@@ -1,9 +1,9 @@
 {
   "name": "accounting",
-  "version": "2026-11-23",
-  "fetched": "2026-11-23",
+  "version": "2026-12-01",
+  "fetched": "2026-12-01",
   "edition": "IRS Pub 946 (MACRS), Pub 15-T (payroll percentage method), annual Rev. Proc. (Section 179 cap), SSA wage-base announcement (SE tax), IRS Form 1040-ES schedule (estimated tax), IRS standard mileage rate notice. U.S. Census ARTS 2022 (benchmarked) industry aggregates (inventory turnover; ARTS has no later data year, having folded into the Annual Integrated Economic Survey). Per-year entries with verified-on date; verified 2026-09-09.",
-  "asOf": "2026-11-23",
+  "asOf": "2026-12-01",
   "refresh_cadence": "annual",
   "shards": [
     {
@@ -29,7 +29,7 @@
     {
       "file": "standard-mileage-rates.json",
       "name": "IRS standard mileage rate, per-year",
-      "gzip_size_bytes": 421
+      "gzip_size_bytes": 420
     },
     {
       "file": "inventory-benchmarks.json",
@@ -43,12 +43,12 @@
     }
   ],
   "hashes": {
-    "macrs-tables.json": "182d166de04bf92fbddff05b3dbad7a6616bdad99359083e759958c800ef3727",
-    "section-179-limits.json": "63bf370381f7dbbab3a3e55e3cba46d4ec1c393fbea549eb4c97142a0aa78698",
-    "se-tax-parameters.json": "4ceb9985ad0cb39d0b04760e58b7f3f1f21df4b659317f393b68fea869e017b9",
-    "estimated-tax-due-dates.json": "91d8e1dae8081c913f479faab8843605369aac6ba3a2f463cbaa63b9819c6f9e",
-    "standard-mileage-rates.json": "1aff79fab3d51b168e8bdadfcaf5402110ed4b26fbad395c5819a18810ade262",
-    "inventory-benchmarks.json": "b0760f46be34740c5814a6c23f27194d2f0ae438e51478ce9701464722116049",
-    "pub-15-t-tables.json": "06402eb2060748450a542af16b292210083ff81b2c9586e444d40d6c1357a937"
+    "macrs-tables.json": "7ae342836a2f3a9a1be41ff4c98793608fa18e91187a0e61b8251bb4b4e12b07",
+    "section-179-limits.json": "bd231b199b81adc208bfb85572d81e86f73505d7f81df8711fcec069ff2368bd",
+    "se-tax-parameters.json": "5c8211d7f629b5b8282d34ffd57a46ed7dd6f0c7e26357f53d27d57662a9c959",
+    "estimated-tax-due-dates.json": "1ed8d35bdecf49449786541752708b6c2a3d2f53c2167e115992956b9e6ee165",
+    "standard-mileage-rates.json": "25f445146474731f7e6f6ba3b229c36f89ed6576f80292bb6ef1ea44da92a575",
+    "inventory-benchmarks.json": "fc85002ec813055cec5111aa746de84283568a3f189cb4da3ba6a638b7b1115d",
+    "pub-15-t-tables.json": "0d7847c478fc26303d0ff000aa84cf60a0b17ee4c2d9230b72a243187419bf8d"
   }
 }
