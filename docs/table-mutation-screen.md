@@ -573,6 +573,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeForkliftCapacityDerate` (load-center moment derate) in `calc-rigging.js` -- **function value hold** | net = min(rated, rated x rated_lc/actual_lc) -- a longer load center derates, a shorter one never exceeds the plate; margin = (net-load)/net; only the generic sweeps drove it. `test/unit/rigging-forklift-capacity-derate.test.js` pins the 5000 lb / 24->36 in -> 3333 lb example (10% margin), the plate-capped short-LC case (not 10,000 lb), the moment-ratio halving, and the refusals. Authored from the moment derate, not the code. |
 
+| `computeLiftingLugDesign` (ASME BTH-1 four-mode) in `calc-rigging.js` -- **function value hold** | bearing = 1.25 Fy Dp t/Nd and Cr = 1 - 0.275 sqrt(1 - (Dp/Dh)^2) authored from BTH-1; net-tension / tear-out / single-plane-fracture pinned to anchors; governing = min, dcr = P/governing; only the generic sweeps drove it. `test/unit/rigging-lifting-lug-design.test.js` pins the A36 / 1 in / 2.0-in-pin example (bearing governs 45 kip, DCR 0.89, Cr 0.934), the thickness and Nd scalings, and the refusals (pin>hole, Fy>=Fu, Nd<1, width<=hole). |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
