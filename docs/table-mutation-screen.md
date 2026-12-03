@@ -633,6 +633,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFurnaceAirflowToRise` (sensible-heat rise from airflow) in `calc-hvacservice.js` -- **function value hold** | Qs = 1.08 x CFM x dT; output = input x eff/100; rise = output/(1.08 CFM); supply = return + rise; plate range (40-70 F) governs. Only the generic sweeps drove it. `test/unit/hvacservice-furnace-airflow-to-rise.test.js` pins the 80,000 BTU/hr / 80% / 1200 CFM / 70 F example (64,000 out, ~49.4 F rise, in range), the low-airflow overshoot, the inverse-in-airflow property, and the refusals. Authored from the 1.08 sensible-heat factor, not the code. |
 
+| `computeFurnaceTempRise` (implied airflow from measured rise) in `calc-hvacservice.js` -- **function value hold** | rise = supply - return; output = input x eff/100; CFM = output/(1.08 rise); plate range governs; inverse of airflow-to-rise. Only the generic sweeps drove it. `test/unit/hvacservice-furnace-temp-rise.test.js` pins the 70/120 F / 80,000 / 80% example (50 F rise, 64,000 out, ~1185 CFM), round-trips with the forward tile, flags a small rise as high airflow / below minimum, and the refusals. Authored from the 1.08 sensible-heat factor, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
