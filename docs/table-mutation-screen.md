@@ -939,6 +939,22 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeGearUndercutBacklash` in `calc-machining.js` -- **function value hold** | N_min = 2k/sin^2(phi) (32/18/12 at 14.5/20/25 deg); backlash = 2 dC tan(phi); circular pitch = pi/Pd. Only the generic sweeps drove it. `test/unit/machining-gear-undercut-backlash.test.js` pins the three published minimums, a 14T/20-deg undercut (short 4, 0.00728 in backlash) vs a clearing 20T, and the refusals. Authored from involute gear geometry, not the code. |
 
+| `computeSoilVerticalEffectiveStress` in `calc-geotech.js` -- **function value hold** | Terzaghi sigma' = sigma - u; total = surcharge + moist to the table + saturated below; u = 62.4 x depth below the table. Only the generic sweeps drove it. `test/unit/geotech-soil-vertical-effective-stress.test.js` pins 20 ft / table 10 ft / 120,125 pcf -> 2450 / 624 / 1826 psf, the dry and surcharge cases, and the refusals. Authored from the effective-stress principle (Das / NAVFAC DM-7.01), not the code. |
+
+| `computeLateralEarthPressure` in `calc-geotech.js` -- **function value hold** | Rankine Ka = (1-sin phi)/(1+sin phi), Kp = 1/Ka; Pa = 0.5 Ka gamma H^2 at H/3 + Ka q H at H/2; Pp = 0.5 Kp gamma H^2. Only the generic sweeps drove it. `test/unit/geotech-lateral-earth-pressure.test.js` pins phi30/120/10 -> Ka 1/3 / Pa 2000 / Pp 18000, the surcharge thrust, and the refusals. Authored from Rankine (Das / NAVFAC DM-7.02), not the code. |
+
+| `computeCoulombEarthPressure` in `calc-geotech.js` -- **function value hold** | Coulomb Ka with wall friction delta, batter theta, backfill alpha; reduces exactly to Rankine Ka0 when all zero. Only the generic sweeps drove it. `test/unit/geotech-coulomb-earth-pressure.test.js` pins phi30/delta20 -> Ka 0.2973 (< 1/3), the Rankine reduction, the (delta+theta) components, and the refusals. Authored from the Coulomb closed form, not the code. |
+
+| `computeSubmergedEarthPressure` in `calc-geotech.js` -- **function value hold** | buoyant soil thrust 0.5 Ka (gamma_sat-62.4) H^2 + hydrostatic 0.5 x 62.4 H^2 + surcharge Ka q H. Only the generic sweeps drove it. `test/unit/geotech-submerged-earth-pressure.test.js` pins phi30/125/10 -> buoyant 62.6 / soil 1043 / water 3120 / total 4163, the ~2x-dry contrast, and the refusals. Authored from the effective-stress thrust split, not the code. |
+
+| `computeSlopedBackfillEarthPressure` in `calc-geotech.js` -- **function value hold** | sloped Rankine Ka = cos b (cos b - sqrt(cos^2 b - cos^2 phi))/(cos b + sqrt(...)); Pa parallel to slope, components Pa cos/sin beta. Only the generic sweeps drove it. `test/unit/geotech-sloped-backfill-earth-pressure.test.js` pins phi30/beta15 -> Ka 0.3730 (> level 1/3), the level reduction, and the refusals. Authored from sloped Rankine, not the code. |
+
+| `computeSeismicEarthPressure` in `calc-geotech.js` -- **function value hold** | Mononobe-Okabe: psi = atan(kh/(1-kv)), Pae = 0.5 Kae gamma H^2 (1-kv); Kae -> static Coulomb Ka at kh=kv=0; Seed-Whitman increment 0.375 kh gamma H^2. Only the generic sweeps drove it. `test/unit/geotech-seismic-earth-pressure.test.js` pins the kh=kv=0 reduction identity (Ka 0.2461), the psi / increment / seismic>static at kh0.15, and the wedge-cannot-exist refusal. Authored from M-O (NAVFAC / Kramer), not the code. |
+
+| `computeCohesiveEarthPressure` in `calc-geotech.js` -- **function value hold** | sigma_a = Ka(gamma z + q) - 2c sqrt(Ka); tension crack zc; Hc = 4c/(gamma sqrt(Ka)) = 2 zc; water-filled-crack case. Only the generic sweeps drove it. `test/unit/geotech-cohesive-earth-pressure.test.js` pins phi20/c300/115/20 -> Ka 0.4903 / sigma_top -420 / sigma_base 707 / zc 7.45, Hc = 2 zc + hydrostatic crack, phi0 allowed, cohesionless refused. Authored from cohesion-reduced Rankine, not the code. |
+
+| `computeFrostDepthBerggren` in `calc-geotech.js` -- **function value hold** | Stefan X = sqrt(48 kf FI / L), L = 144 gamma_d w/100; modified Berggren = lambda x Stefan. Only the generic sweeps drove it. `test/unit/geotech-frost-depth-berggren.test.js` pins FI2000/kf1/100pcf/15%/0.8 -> L 2160 / Stefan 6.67 ft / Berggren 5.33 ft, the drier-freezes-deeper check, and the refusals. Authored from the Stefan/modified-Berggren heat-of-fusion model, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
