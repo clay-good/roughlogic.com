@@ -731,6 +731,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePoolHeaterSize` (inverse of run time) in `calc-treatment.js` -- **function value hold** | Q = gal x 8.34 x dT; required output = Q / (hours x efficiency); efficiency a fraction <= 1.0. Only the generic sweeps drove it. `test/unit/treatment-pool-heater-size.test.js` pins the 20,000 gal / +10 F / 5 h / 0.80 example (417,000 Btu/h), the half-time and half-efficiency doubling, and the refusals. Authored from the 8.34 pounds-per-gallon and the output = Q / (hours x eff) inverse, not the code. |
 
+| `computePoolSaltDose` (chlorinator salt) in `calc-treatment.js` -- **function value hold** | add: lb = gal x 8.34 x delta / 1e6, bags = ceil(lb/40); lower: drain fraction = 1 - target/current, drain gal = fraction x gallons. Only the generic sweeps drove it. `test/unit/treatment-pool-salt-dose.test.js` pins the 1000->3200 ppm / 20,000 gal add (~367 lb, 10 bags) and the 4000->3200 dilute (20% drain), and the refusals. Authored from the mass-per-ppm step, the 40 lb bag, and the dilution fraction, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
