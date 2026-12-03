@@ -699,6 +699,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBodTssLoadingRemoval` (8.34 pounds formula) in `calc-treatment.js` -- **function value hold** | load lb/day = flow (MGD) x conc (mg/L) x 8.34; removed = influent - effluent; removal% = (inf - eff)/inf x 100; effluent over influent = upset. Only the generic sweeps drove it. `test/unit/treatment-bod-tss-loading-removal.test.js` pins the 2 MGD / 200->20 example (3336/333.6 lb, 90%), the load-scales-with-flow / efficiency-does-not property, the negative-removal upset, and the refusals. Authored from the 8.34 pounds formula, not the code. |
 
+| `computeBreakpointChlorination` (shock dose) in `calc-treatment.js` -- **function value hold** | combined = total - free; dose = ratio x combined (~10:1); lb product = dose x Mgal x 8.34 / (avail/100). Only the generic sweeps drove it. `test/unit/treatment-breakpoint-chlorination.test.js` pins the 3/1/10 example (2 ppm combined, 20 ppm dose), the volume/strength product weight, the heavier-load heavier-shock property, and the refusals. Authored from the combined-chlorine and ratio dose, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
