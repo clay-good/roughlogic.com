@@ -585,6 +585,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSpanlineSagForTension` (inverse of the parabola) in `calc-rigging.js` -- **function value hold** | d_min = M / sqrt(T_allow^2 - V^2), M = w L^2/8 + P L/4, V = w L/2 + P/2, H = M/d_min; T_allow must exceed V; only the generic sweeps drove it. `test/unit/rigging-spanline-sag-for-tension.test.js` pins the 100 ft / 10 lb-ft / 2000 lb example (6.455 ft), round-trips d_min through the forward tile to the allowable support tension, the higher-tension-tighter-sag property, and the refusals (T below V etc.). Authored from the inverse, not the code. |
 
+| `computeSpreaderBeam` (sling + bar vector resolution) in `calc-rigging.js` -- **function value hold** | angle = atan(top/(bar/2)), top sling = (W/2)/sin(angle), bar compression = (W/2)/tan(angle), beam moment = (W/2)(bar/2); only the generic sweeps drove it. `test/unit/rigging-spreader-beam.test.js` pins the 10,000 lb / 10 ft / 5 ft example (45 deg, 7071 lb sling, 5000 lb compression, 25,000 ft-lb), the low-height below-30-deg flag and its higher tension, and the refusals. Authored from the vector resolution, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
