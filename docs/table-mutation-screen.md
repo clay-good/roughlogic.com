@@ -683,6 +683,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRusleSoilLoss` (sheet-and-rill loss) in `calc-earthwork.js` -- **function value hold** | A = R x K x LS x C x P (tons/ac/yr); site = A x acres; C and P at most 1. Only the generic sweeps drove it. `test/unit/earthwork-rusle-soil-loss.test.js` pins the R200/K0.3/LS1.5/C0.1/P1 / 5 ac example (9 tons/ac/yr, 45 tons/yr), the C-factor lever and area linearity, and the refusals (missing C/P, C over 1). Authored from the RUSLE product, not the code. |
 
+| `computeSedimentBasinVolume` (settling storage) in `calc-earthwork.js` -- **function value hold** | required cf = disturbed ac x rule (cf/ac); CY = cf/27; surface = cf/depth. Only the generic sweeps drove it. `test/unit/earthwork-sediment-basin-volume.test.js` pins the 5 ac / 3600 / 3 ft example (18,000 cf, 666.7 cy, 6000 sf), the area/rule linearity and depth-vs-footprint tradeoff, and the refusals. Authored from the per-acre storage and the depth division, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
