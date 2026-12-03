@@ -721,6 +721,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePoolAlkalinityAdjust` (bicarb / acid dose) in `calc-treatment.js` -- **function value hold** | raise: sodium bicarbonate lb = 1.5 x (gal/10,000) x (delta/10); lower: muriatic acid fl oz = 25 x (gal/10,000) x (|delta|/10). Only the generic sweeps drove it. `test/unit/treatment-pool-alkalinity-adjust.test.js` pins the 80->100 ppm / 20,000 gal raise (6 lb) and the 120->100 lower (100 fl oz), the no-op at target, and the refusals. Authored from the per-10,000-gal / per-10-ppm dosing, not the code. |
 
+| `computePoolCalciumHardnessDose` (CaCl2 molar) in `calc-treatment.js` -- **function value hold** | CaCl2 lb = ppm x gal x 8.34e-6 x (110.98/100.09 molar ratio) / (purity fraction); oz = lb x 16. Only the generic sweeps drove it. `test/unit/treatment-pool-calcium-hardness-dose.test.js` pins the +20 ppm / 20,000 gal / 77% example (~4.80 lb), the inverse-purity and linear ppm/volume scaling, and the refusals. Authored from the 8.34e-6, the molar ratio, and the purity divisor, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
