@@ -669,6 +669,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeHydroseedMix` (slurry pounds + tank loads) in `calc-earthwork.js` -- **function value hold** | each component lb = area x rate (lb/ac); total solids = seed + mulch + tackifier; tanks = ceil(total / (tank gal x max loading)). Only the generic sweeps drove it. `test/unit/earthwork-hydroseed-mix.test.js` pins the 2 ac / 5-2000-50 / 3000 gal / 0.4 example (4110 lb, 4 tanks), the linearity in area, and the refusals. Authored from the per-acre build-up and the agitation limit, not the code. |
 
+| `computeLoaderProduction` (payload -> daily LCY) in `calc-earthwork.js` -- **function value hold** | payload = capacity x fill; cycles/hr = working min / cycle; production = payload x cycles/hr; daily = x hours. Only the generic sweeps drove it. `test/unit/earthwork-loader-production.test.js` pins the 4 LCY / 0.95 / 0.5 min / 50 / 8 hr example (3.8, 100, 380, 3040), the cycle and hours scaling, and the refusals (eff over 60). Authored from the payload and cycle build-up, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
