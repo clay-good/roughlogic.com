@@ -795,6 +795,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeHydronicFillPressure` (static + margin) in `calc-plumbing.js` -- **function value hold** | static psi = height/2.31; fill = static + top-of-system margin. Only the generic sweeps drove it. `test/unit/plumbing-hydronic-fill-pressure.test.js` pins the 30 ft / 4 psi example (~13.0 static, ~17.0 fill), the taller-needs-more property, and the refusals. Authored from the 2.31 ft/psi conversion and the margin add, not the code. |
 
+| `computeOrificeDiameterForFlow` (orifice inverse) in `calc-plumbing.js` -- **function value hold** | A = Q/(Cd sqrt(2 g h)); d_in = 12 sqrt(4A/pi). Only the generic sweeps drove it. `test/unit/plumbing-orifice-diameter-for-flow.test.js` pins the 5 cfs / 4 ft / 0.60 example (~0.52 ft^2, ~9.76 in), the more-head-smaller-orifice property, and the refusals (Cd > 1). Authored from the orifice-equation inverse and the area-to-diameter step, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
