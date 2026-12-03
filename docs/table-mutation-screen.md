@@ -529,6 +529,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDcvCo2Ventilation` (ASHRAE 62.1 single-zone CO2 mass balance) in `calc-hvac.js` -- **function value hold** | C_in = C_oa + N/Q inverted to Q = gen_cfm/((C_set - C_oa)/1e6), total = Q x occupants; only the generic sweeps drove it. `test/unit/hvac-dcv-co2-ventilation.test.js` pins the 10-person / 1000 ppm / 400 ppm / 0.0106 cfm example (17.67 per person, 176.7 total, setpoint reproduced), the tighter-setpoint-more-air and occupancy-scaling properties, and the refusals (setpoint at/below outdoor, non-positive occupancy/generation). Authored from the mass-balance inversion, not the code. |
 
+| `computeDualFuelBalancePoint` (delivered-Btu fuel-cost comparison) in `calc-hvac.js` -- **function value hold** | gas $/MMBtu = (10/AFUE) x rate_therm, HP $/MMBtu = (293.07/COP) x rate_kwh, COP_switch = 293.07 x rate_kwh/gas_per_mmbtu; run the heat pump when its cost is lower; only the generic sweeps drove it. `test/unit/hvac-dual-fuel-balance-point.test.js` pins the $0.15/$1.20/0.95-AFUE/COP-2.5 example (gas $12.63, HP $17.58, switch COP 3.48, run_hp false), the above-switchover HP-wins and cost-equalize-at-COP_switch properties, and the refusals. Authored from the delivered-Btu comparison, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
