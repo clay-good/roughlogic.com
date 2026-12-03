@@ -739,6 +739,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeTdsFromConductivity` (TDS = k EC) in `calc-treatment.js` -- **function value hold** | TDS mg/L = k x EC (uS/cm), k 0.55-0.75 (default 0.65); band 0.55 EC to 0.75 EC; flag k outside 0.55-0.75. Only the generic sweeps drove it. `test/unit/treatment-tds-from-conductivity.test.js` pins the 1000 / 0.65 = 650 example and the 550-750 band, the EC linearity, the out-of-band flag, and the refusals (k outside 0.4-0.9). Authored from the TDS = k EC relation and the band, not the code. |
 
+| `computeVaAlkalinityRatio` (digester health) in `calc-treatment.js` -- **function value hold** | ratio = volatile acids / alkalinity; bands <0.1 stable / 0.1-0.25 acceptable / 0.25-0.4 corrective / >0.4 souring; buffer = alkalinity - VA. Only the generic sweeps drove it. `test/unit/treatment-va-alkalinity-ratio.test.js` pins the 30/500 = 0.06 stable (buffer 470), the four bands at 0.2/0.4/0.6, and the refusals. Authored from the ratio, the health bands, and the buffer margin, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
