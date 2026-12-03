@@ -723,6 +723,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePoolCalciumHardnessDose` (CaCl2 molar) in `calc-treatment.js` -- **function value hold** | CaCl2 lb = ppm x gal x 8.34e-6 x (110.98/100.09 molar ratio) / (purity fraction); oz = lb x 16. Only the generic sweeps drove it. `test/unit/treatment-pool-calcium-hardness-dose.test.js` pins the +20 ppm / 20,000 gal / 77% example (~4.80 lb), the inverse-purity and linear ppm/volume scaling, and the refusals. Authored from the 8.34e-6, the molar ratio, and the purity divisor, not the code. |
 
+| `computePoolChlorineDose` (ppm -> pounds) in `calc-treatment.js` -- **function value hold** | lb available Cl = rise x (gal/1e6) x 8.34; dry product lb = lb Cl / (available fraction), dry oz = x16. Only the generic sweeps drove it. `test/unit/treatment-pool-chlorine-dose.test.js` pins the +5 ppm / 20,000 gal / cal-hypo-65 example (0.834 lb Cl, ~1.283 lb product), the weaker-product-weighs-more property, and the refusals (zero rise/volume, unknown product). Authored from the ppm-to-pounds step and the available-chlorine division, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
