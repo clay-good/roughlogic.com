@@ -535,6 +535,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeErvTotalEnthalpyRecovery` (enthalpy-wheel recovery) in `calc-hvac.js` -- **function value hold** | Q = 4.5 x CFM x eff x (h_oa - h_ra) (4.5 = 60 x 0.075), h_supply = h_oa - eff x (h_oa - h_ra); only the generic sweeps drove it. `test/unit/hvac-erv-total-enthalpy-recovery.test.js` pins the 1000 cfm / 0.70 / 36-28 Btu/lb example (25,200 Btu/hr, 30.4 supply, cooling), the winter negative-Q heating recovery, the airflow and effectiveness scaling, and the refusals. Authored from the total-enthalpy recovery and supply-enthalpy formulas, not the code. |
 
+| `computeFixedOrificeTargetSuperheat` (EPA 608 charging regression) in `calc-hvac.js` -- **function value hold** | Target SH = (3 x IDWB - 80 - ODT)/2, IDWB the indoor wet-bulb, ODT outdoor dry-bulb (F); only the generic sweeps drove it. `test/unit/hvac-fixed-orifice-target-superheat.test.js` pins the hot-day 7 F and mild-day 17 F examples (the target rises as it cools), the <55 F low-ambient flag, the non-positive out-of-range flag, and the non-numeric refusals. Authored from the charging-chart regression, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
