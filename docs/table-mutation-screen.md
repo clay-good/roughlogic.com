@@ -753,6 +753,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDoughBallScaling` (thickness factor) in `calc-kitchen.js` -- **function value hold** | area = pi (D/2)^2 or L W; dough oz = factor x area; reference scales by area ratio (square of diameter). Only the generic sweeps drove it. `test/unit/kitchen-dough-ball-scaling.test.js` pins the 16 in / 0.10 example (201.1 sq in, 20.1 oz), the area-ratio scaling exceeding the diameter ratio, and the refusals (factor > 1, unknown shape). Authored from the circle area and the factor-times-area, not the code. |
 
+| `computeDoughWaterTemperature` (DDT) in `calc-kitchen.js` -- **function value hold** | straight: water = DDT x 3 - (flour + room + friction); preferment: water = DDT x 4 - (flour + room + preferment + friction). Only the generic sweeps drove it. `test/unit/kitchen-dough-water-temperature.test.js` pins the 3-factor example (61 F) and the 4-factor example (77 F), the below-freezing ice-water flag, and the refusals. Authored from the factor count and water = DDT x N - knowns, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
