@@ -661,6 +661,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDustControlWater` (daily water + truck trips) in `calc-earthwork.js` -- **function value hold** | area SY = L x W / 9; gal/app = area x rate; trips/app = ceil(gal/truck); daily = per-app x apps/day. Only the generic sweeps drove it. `test/unit/earthwork-dust-control-water.test.js` pins the 2000x20 ft / 0.5 gal/sy / 4000 gal / 6-app example, the heavier-rate more-trips case, the frequency-drives-the-budget property, and the refusals. Authored from the area and per-application build-up, not the code. |
 
+| `computeFlexiblePipeDeflection` (Modified Iowa / Spangler-Watkins) in `calc-earthwork.js` -- **function value hold** | soil load = cover x density / 144; deflection % = (lag x K x load) / (0.149 PS + 0.061 E') x 100; pass if <= allowable. Only the generic sweeps drove it. `test/unit/earthwork-flexible-pipe-deflection.test.js` pins the 12 ft / 120 pcf / PS 46 / E' 1000 / 5% example (10 psi load, ~2.2%, pass), the stiffer-soil lower-deflection property, a deep-cover failure, and the refusals. Authored from the public-domain Modified Iowa formula, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
