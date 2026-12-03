@@ -801,6 +801,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSpecificEnergy` (open-channel) in `calc-plumbing.js` -- **function value hold** | E = y + q_unit^2/(2 g y^2); yc = cbrt(q_unit^2/g); Ec = 1.5 yc; the alternate depth shares the same E. Only the generic sweeps drove it. `test/unit/plumbing-specific-energy.test.js` pins the 10 ft / 100 cfs / 2 ft example (E, yc, Ec, subcritical), the alternate-depth equal-energy check, and the refusals. Authored from the specific-energy equation and the critical depth, not the code. |
 
+| `computeStormwaterDetentionVolume` (Rational storage) in `calc-plumbing.js` -- **function value hold** | Q = C i A; storage cf = (Q - release) x duration x 60; acre-ft = /43,560; gal = x1728/231. Only the generic sweeps drove it. `test/unit/plumbing-stormwater-detention-volume.test.js` pins the C 0.9 / 4 in/hr / 5 ac / 10 cfs / 30 min example (18 cfs, 14,400 cf), the longer-storm property, and the refusals. Authored from the C i A inflow and the storage volume, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
