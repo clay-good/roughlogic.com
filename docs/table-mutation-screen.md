@@ -859,6 +859,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeAccessibleParkingGeometry` (ADA 502) in `calc-accessibility.js` -- **function value hold** | car 96+60; van 132+60 OR 96+96 (both 192 in); aisle full length; angled van aisle passenger side; van 98 in vertical clearance; slope 1:48. Only the generic sweeps drove it. `test/unit/accessibility-parking-geometry.test.js` pins the two legal van layouts, the 96+60 failure (needs 96 aisle), the car case, the angled driver-side failure, and the 98 in clearance. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeWaterClosetLocation` (ADA 604) in `calc-accessibility.js` -- **function value hold** | centerline 16-18 in (17-19 ambulatory); IPC 15 in is outside it; seat 17-19 in to the top; clearance 60 side x 56 rear; flush on the open side except ambulatory. Only the generic sweeps drove it. `test/unit/accessibility-water-closet-location.test.js` pins the 17/18/60x56 pass (23.33 sq ft), the IPC-15 code-compliant ADA failure, the 20 in too-far, the 16.5 in low seat, wall-side flush, and the ambulatory window. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
