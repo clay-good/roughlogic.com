@@ -821,6 +821,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeWaterHeaterInput` (recovery inverse) in `calc-plumbing.js` -- **function value hold** | input = recovery x 8.33 x delta-T / efficiency; electric kW = input/3412. Only the generic sweeps drove it. `test/unit/plumbing-water-heater-input.test.js` pins the 40 gph / 50-120 F / gas 0.80 example (~29,155 BTU/hr), the more-efficient-less-input property, and the refusals (percent efficiency). Authored from the inverted recovery relation and the 8.33 water weight, not the code. |
 
+| `computeWaterHeaterStorageSizing` (first-hour rating) in `calc-plumbing.js` -- **function value hold** | recovery = (input x eff%/100)/(8.33 x rise); FHR = tank x usable + recovery; meets peak when FHR >= peak. Only the generic sweeps drove it. `test/unit/plumbing-water-heater-storage-sizing.test.js` pins the 50 gal / 40,000 / 80% / 90 F / 0.70 / 80 gph short example, the adequate case, and the refusals (fraction / over-100 efficiency). Authored from the recovery relation and the first-hour rating, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
