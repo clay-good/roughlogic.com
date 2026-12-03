@@ -507,6 +507,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDegreeDayEnergy` (base-65 degree-day method) in `calc-hvac.js` -- **function value hold** | Q = 24*HDD*UA, fuel = Q/efficiency, cost = fuel*price, with 1 therm = 1e5 Btu, 1 gal oil = 138,500 Btu, 1 kWh = 3,412 Btu, and blank efficiency defaulting to 1.00 electric / 0.80 combustion; only the generic sweeps drove it. `test/unit/hvac-degree-day-energy.test.js` pins the 24 h/day, the 72 MMBtu / 900 therm / $1,350 example, the electric default and 3,412 Btu/kWh, the direct UA scaling, and the refusals (non-positive UA/HDD, a percent typed for efficiency, a bad fuel). Authored from the degree-day method and published fuel energy contents, not the code. |
 
+| `computeErvSensibleRecovery` (ASHRAE 84 / AHRI 1060 sensible effectiveness) in `calc-hvac.js` -- **function value hold** | T_leave = T_oa + eps*(T_ra - T_oa); recovered Q_s = 1.08*CFM*eps*dT, no-ERV load = 1.08*CFM*dT, residual = the difference; only the generic sweeps drove it. `test/unit/hvac-erv-sensible-recovery.test.js` pins the 55 F supply and 9,720 BTU/hr recovered example, the recovery tracking effectiveness and airflow, the zero-recovery equal-temperature case, and the refusals (blank temps, non-positive airflow, effectiveness outside [0,1]). Authored from the effectiveness definition and the 1.08 sensible-air constant, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
