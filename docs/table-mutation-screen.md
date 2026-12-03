@@ -655,6 +655,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCompactionRollerProduction` (area + volume rate) in `calc-earthwork.js` -- **function value hold** | area/hr = width x speed x 5280 x eff / passes, SY = /9, CCY = area_sf x (lift/12) / 27. Only the generic sweeps drove it. `test/unit/earthwork-compaction-roller-production.test.js` pins the 7 ft / 3 mph / 8 in / 4-pass / 0.75 example (20,790 sf/hr, 2310 sy/hr, ~513 ccy/hr), the lift-independence of area vs lift-scaling of volume, the pass division, and the refusals. Authored from the mph->ft and pass division, not the code. |
 
+| `computeDewateringRate` (drawdown + inflow + safety) in `calc-earthwork.js` -- **function value hold** | drawdown gal = L x W x drawdown x 7.48052 (1728/231); pump gpm = gal/time + inflow; sized = pump x (1 + safety/100). Only the generic sweeps drove it. `test/unit/earthwork-dewatering-rate.test.js` pins the 20x10 ft / 5 ft / 60 min / 50 gpm / 25% example, the inflow-dominated slow drawdown, and the refusals (fractional safety). Authored from the 7.48 gal/cf conversion and the margin, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
