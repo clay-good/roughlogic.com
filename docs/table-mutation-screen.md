@@ -547,6 +547,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePipeInsulationForCondensation` (dew-point balance thickness) in `calc-hvac.js` -- **function value hold** | ambient dew point by the Magnus inversion, then the outer radius r2 where 2 pi (k/12)(dew - Tp)/ln(r2/r1) = h x (2 pi r2/12)(Tamb - dew); only the generic sweeps drove it. `test/unit/hvac-pipe-insulation-for-condensation.test.js` authors the Magnus dew point (6.112/17.625/243.04), pins the 2.375 in / 40 F / 75 F-50% example (dew 55.1 F, ~0.119 in), checks the balance at the returned r2, the above-dew-point no-risk branch, the higher-RH-more-thickness property, and the refusals. Dew point and balance authored, bisection result checked against the balance. |
 
+| `computePumpSpecificSpeed` (US customary Ns) in `calc-hvac.js` -- **function value hold** | Ns = N sqrt(Q)/H^(3/4) (N rpm, Q gpm at BEP, H ft/stage); radial < 2,000, mixed flow 2,000-4,500, axial > 4,500; only the generic sweeps drove it. `test/unit/hvac-pump-specific-speed.test.js` pins the 1750/1000/100 -> Ns 1750 radial example, the three band thresholds (radial/mixed/axial), the (H ratio)^0.75 scaling, and the non-positive refusals. Authored from the Ns formula and the impeller-family thresholds, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
