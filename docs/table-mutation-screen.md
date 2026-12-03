@@ -607,6 +607,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeChilledWaterDeltaT` (500-factor sensible balance + affinity cube) in `calc-hvacservice.js` -- **function value hold** | dT = load / (500 x gpm), 500 = 8.34 lb/gal x 60 x c_p 1.0; design flow = load / (500 x design_dT); pump_penalty = (actual/design)^3 by the affinity laws; tons = load / 12,000. Only the generic sweeps drove it. `test/unit/hvacservice-chilled-water-delta-t.test.js` pins the 240-ton / 600 gpm / 12 deg example (9.6 deg, 120 gpm over, 25%, 1.95x power), the at-design no-penalty case, and the refusals. Authored from the 500 factor and the cube law, not the code. |
 
+| `computeChimneyDraft` (stack-effect theoretical draft) in `calc-hvacservice.js` -- **function value hold** | D = 0.52 x B x H x (1/T_o - 1/T_m), B in psia, H in ft, temperatures absolute (F + 460); net = net_factor x D. Only the generic sweeps drove it. `test/unit/hvacservice-chimney-draft.test.js` pins the 30 ft / 60 F / 350 F / 14.7 psia / 0.6 example against the stack-effect formula, the linearity in height and the rise with flue temperature, and the refusals (missing temps, flue not above ambient, factor > 1). Authored from the stack-effect coefficient, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
