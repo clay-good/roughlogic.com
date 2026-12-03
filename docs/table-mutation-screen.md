@@ -685,6 +685,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSedimentBasinVolume` (settling storage) in `calc-earthwork.js` -- **function value hold** | required cf = disturbed ac x rule (cf/ac); CY = cf/27; surface = cf/depth. Only the generic sweeps drove it. `test/unit/earthwork-sediment-basin-volume.test.js` pins the 5 ac / 3600 / 3 ft example (18,000 cf, 666.7 cy, 6000 sf), the area/rule linearity and depth-vs-footprint tradeoff, and the refusals. Authored from the per-acre storage and the depth division, not the code. |
 
+| `computeSiltFenceDrainage` (tributary + slope check) in `calc-earthwork.js` -- **function value hold** | required fence = tributary ac x 400 (1/4 ac per 100 ft); max area = length/400; slope OK if <= max. Only the generic sweeps drove it. `test/unit/earthwork-silt-fence-drainage.test.js` pins the 1 ac / 400 ft / 80 ft example (both OK), the under-length and over-slope flags, and the refusals. Authored from the 400 ft/ac guideline, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
