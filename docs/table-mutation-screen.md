@@ -511,6 +511,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeEvaporativeCoolerEffectiveness` (direct-evaporative leaving dry-bulb) in `calc-hvac.js` -- **function value hold** | depression = Tdb - Twb (the maximum drop), temp_drop = effectiveness*depression, leaving_db = Tdb - temp_drop, floored at the wet-bulb; only the generic sweeps drove it. `test/unit/hvac-evaporative-cooler-effectiveness.test.js` pins the 95/65 F, 0.85-pad 25.5 F drop to 69.5 F, the 100%-pad cooling to the wet-bulb, more cooling in a drier climate, and the refusals (db not above wb, effectiveness outside (0,1], blank temp). Authored from the saturation-effectiveness definition, not the code. |
 
+| `computeFanSheaveForTargetCfm` (fan laws + sheave geometry) in `calc-hvac.js` -- **function value hold** | ratio = target/current CFM; fan rpm and drive sheave scale with the ratio, driven sheave = motor_rpm*drive/current_rpm, new bhp = bhp*ratio^3, new sp = sp*ratio^2; only the generic sweeps drove it. `test/unit/hvac-fan-sheave-for-target-cfm.test.js` pins the ratio-1.2 example (840 fan rpm, 4.8 in drive, 10 in driven, 5.184 bhp, 2.16 inwg), the cube-law 72.8% bhp bump that overloads a 5 hp motor, the ratio<1 cube reduction, and the refusals. Authored from the three fan laws and the sheave-diameter geometry, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
