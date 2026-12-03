@@ -539,6 +539,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeHeatPumpSeasonalEnergy` (AHRI 210/240 HSPF + fuel comparison) in `calc-hvac.js` -- **function value hold** | hp_kwh = load_MMBtu x 1000/HSPF, resistance_kwh = load x 1e6/3412 (COP 1), gas_therms = load x 10/AFUE; costs = units x rate; only the generic sweeps drove it. `test/unit/hvac-heat-pump-seasonal-energy.test.js` pins the 40 MMBtu / HSPF 9 example (4,444 kWh, 11,723 resistance kWh, 421 therms), the inverse-HSPF scaling and the HSPF/3.412 advantage over resistance, the null gas figures with no gas rate, and the refusals. Authored from the HSPF definition and the fuel comparison, not the code. |
 
+| `computeIndirectEvaporativeCooling` (sensible indirect leaving dry-bulb) in `calc-hvac.js` -- **function value hold** | T_out = T_ent - eff x (T_ent - T_wb,secondary), cooled sensibly toward the secondary wet-bulb with no moisture added; only the generic sweeps drove it. `test/unit/hvac-indirect-evaporative-cooling.test.js` pins the 95 F / 65 F secondary WB / 0.65 example (19.5 F drop to 75.5 F), the 100%-effective reach-the-wet-bulb limit, and the refusals (db not above secondary wb, effectiveness outside (0,1], blank temp). Authored from the effectiveness definition, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
