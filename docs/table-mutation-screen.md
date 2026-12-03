@@ -631,6 +631,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFlueGasDewPoint` (methane combustion + Antoine) in `calc-hvacservice.js` -- **function value hold** | water fraction = 2/(1 + 9.52 lambda), lambda = 1 + excess/100; p_h2o = fraction x 760 mmHg; Antoine log10(P) = 8.07131 - 1730.63/(233.426 + T_C) -> dew point, to F. Only the generic sweeps drove it. `test/unit/hvacservice-flue-gas-dew-point.test.js` pins the 15% excess air case (16.7% vapor, ~134 F) against the stoichiometry and the Antoine fit, the near-stoichiometric maximum and the dilution fall-off, and the refusals (negative, over 400%). Authored from the combustion stoichiometry and the Antoine relation, not the code. |
 
+| `computeFurnaceAirflowToRise` (sensible-heat rise from airflow) in `calc-hvacservice.js` -- **function value hold** | Qs = 1.08 x CFM x dT; output = input x eff/100; rise = output/(1.08 CFM); supply = return + rise; plate range (40-70 F) governs. Only the generic sweeps drove it. `test/unit/hvacservice-furnace-airflow-to-rise.test.js` pins the 80,000 BTU/hr / 80% / 1200 CFM / 70 F example (64,000 out, ~49.4 F rise, in range), the low-airflow overshoot, the inverse-in-airflow property, and the refusals. Authored from the 1.08 sensible-heat factor, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
