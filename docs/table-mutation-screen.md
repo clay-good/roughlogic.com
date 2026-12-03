@@ -841,6 +841,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSignCharacterHeight` (ADA Table 703.5.5) in `calc-accessibility.js` -- **function value hold** | base height by baseline band (40-70->5/8, 70-120->2, >120->3 in) plus 1/8 in per ft of viewing distance past the band threshold (72/180/252 in); band boundaries jump the base. Only the generic sweeps drove it. `test/unit/accessibility-sign-character-height.test.js` pins 60 in / 120 in -> 1.125 in, the base-only case at the threshold, the next-band cliff, the >120 band, and the refusals. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeReachRange` (ADA 308) in `calc-accessibility.js` -- **function value hold** | forward unobstructed 15-48; forward obstructed 48 to 20 in depth, 44 to 25 in, none past 25; side obstructed 48 to 10 in, 46 to 24 in, obstruction 34 in high max. Only the generic sweeps drove it. `test/unit/accessibility-reach-range.test.js` pins the forward depth bands (incl. no-reach past 25), the side 46 in band and 34 in ceiling, the 15 in low floor, and the refusals. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
