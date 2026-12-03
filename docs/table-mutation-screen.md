@@ -697,6 +697,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeWaterForCompaction` (moisture-deficit mass balance) in `calc-earthwork.js` -- **function value hold** | dry weight = bcy x 27 x density; water = ((omc - field)/100) x dry weight; gal = lb/8.34; field > omc flags drying. Only the generic sweeps drove it. `test/unit/earthwork-water-for-compaction.test.js` pins the 100 bcy / 110 pcf / 12% / 8% example (297,000 lb, 11,880 lb, ~1424 gal), the wetter-than-optimum negative/drying flag, the linearity in deficit and volume, and the refusals. Authored from the moisture-deficit mass balance, not the code. |
 
+| `computeBodTssLoadingRemoval` (8.34 pounds formula) in `calc-treatment.js` -- **function value hold** | load lb/day = flow (MGD) x conc (mg/L) x 8.34; removed = influent - effluent; removal% = (inf - eff)/inf x 100; effluent over influent = upset. Only the generic sweeps drove it. `test/unit/treatment-bod-tss-loading-removal.test.js` pins the 2 MGD / 200->20 example (3336/333.6 lb, 90%), the load-scales-with-flow / efficiency-does-not property, the negative-removal upset, and the refusals. Authored from the 8.34 pounds formula, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
