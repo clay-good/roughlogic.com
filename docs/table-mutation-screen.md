@@ -835,6 +835,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFloodOpeningArea` (44 CFR 60.3) in `calc-accessibility.js` -- **function value hold** | non-engineered: 1 sq in net area per sq ft, min 2 openings, bottom <= 12 in above grade; engineered rated by certified coverage (sq in rule does not apply). Only the generic sweeps drove it. `test/unit/accessibility-flood-opening-area.test.js` pins 1,200 sq ft -> 1,200 sq in / 24 openings / 16 in bottom fail, the two-opening floor on a tiny enclosure, the engineered coverage path, and the refusals. Authored from the NFIP minimum criteria, not the code. |
 
+| `computeAdaStairCheck` (ADA 504) in `calc-accessibility.js` -- **function value hold** | riser 4-7 in, tread 11 in min; open risers barred; radius 1/2 in max, nosing 1.5 in max, slope 30 deg max; holding total rise, a 7 in riser adds risers and 11 in of run each. Only the generic sweeps drove it. `test/unit/accessibility-ada-stair-check.test.js` pins the 7.75/10 flight missing both bounds, the compliance cost (14->16 risers, 130->165 in run, +35), open risers, and the refusals. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
