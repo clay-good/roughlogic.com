@@ -525,6 +525,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCombustionAirMaxInput` (NFPA 54 / IFGC standard volume method) in `calc-hvac.js` -- **function value hold** | a space is un-confined up to 50 ft^3 per 1,000 BTU/hr, so max_btu_input = (V/50) x 1000; only the generic sweeps drove it. `test/unit/hvac-combustion-air-max-input.test.js` pins the 2,000 ft^3 -> 40,000 BTU/hr example, the 50 ft^3 = 1,000 BTU/hr linearity, and the non-positive-volume refusal. Authored from the 50 ft^3/1,000 BTU/hr rule, not the code. |
 
+| `computeCompressedAirPressureDrop` (Darcy-Weisbach on actual cfm) in `calc-hvac.js` -- **function value hold** | acfm = scfm x (P_std/P_abs) x (T_R/T_std), rho = P_abs x 144/(53.35 x T_R), V = acfm/60/area, dP = f(L/D) rho V^2/(2x32.174)/144 psi; only the generic sweeps drove it. `test/unit/hvac-compressed-air-pressure-drop.test.js` authors the SCFM->ACFM conversion, the ideal-gas density, the velocity and the Darcy assembly (given f), pins the 100 scfm / 1.049 in / 100 ft / 100 psig example (12.8 acfm, 2.18 psi, 2.2%), the smaller-pipe-steeper-drop property, the choke refusal, and the guards. Colebrook f pinned to anchor. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
