@@ -883,6 +883,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePopulationEquivalent` in `calc-water.js` -- **function value hold** | PE_bod = (MGD x BOD x 8.34)/0.17; PE_flow = gpd/100; PE_ss = load/0.20; governing = max. Only the generic sweeps drove it. `test/unit/water-population-equivalent.test.js` pins 0.5 MGD/600/400 -> BOD governs ~14,718, the flow-governed case, and the refusals. Authored from the per-capita bases, not the code. |
 
+| `computeRasFlowRate` in `calc-water.js` -- **function value hold** | Q_RAS = Q x MLSS/(RAS_SS-MLSS); ratio = Q_RAS/Q; thickening = RAS_SS/MLSS. Only the generic sweeps drove it. `test/unit/water-ras-flow-rate.test.js` pins 5/2500/8000 -> 2.27 MGD / ~45% / 3.2x, and the RAS_SS>MLSS refusal. Authored from the solids mass balance, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
