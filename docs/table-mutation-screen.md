@@ -707,6 +707,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeClarifierSurfaceLoading` (Ten States SOR/weir/solids) in `calc-treatment.js` -- **function value hold** | SOR = flow x 1e6 / area; weir = flow x 1e6 / weir length; solids = (flow + RAS) x MLSS x 8.34 / area; weir limit 20,000 (<=1 MGD) / 30,000. Only the generic sweeps drove it. `test/unit/treatment-clarifier-surface-loading.test.js` pins the 2 MGD / 3000 / 200 / 2500 / 1 RAS example, proves the RAS raises the solids loading, the 1 MGD weir-limit step and SOR flag, and the refusals. Authored from the loading formulas and the Ten States limits, not the code. |
 
+| `computeConductivityFromTds` (inverse TDS/EC) in `calc-treatment.js` -- **function value hold** | EC = TDS / k (k 0.55-0.75, default 0.65); band TDS/0.75 to TDS/0.55. Only the generic sweeps drove it. `test/unit/treatment-conductivity-from-tds.test.js` pins the 650 / 0.65 = 1000 example and the band, the smaller-k higher-EC and TDS linearity, and the refusals (k outside 0.4-0.9). Authored from the TDS/EC inverse, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
