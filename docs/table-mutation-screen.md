@@ -839,6 +839,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDrinkingFountainCheck` (ADA 211.2 / 602) in `calc-accessibility.js` -- **function value hold** | two units (seated spout 36 in max, standing 38-43 in) or one bi-level; 15 in from support, 5 in max from front, 4 in min stream; 36-38 in is a dead band satisfying neither. Only the generic sweeps drove it. `test/unit/accessibility-drinking-fountain-check.test.js` pins the single 37 in unit in the dead band, the bi-level substitution, two separate units, the location/flow rules, and the refusals. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeSignCharacterHeight` (ADA Table 703.5.5) in `calc-accessibility.js` -- **function value hold** | base height by baseline band (40-70->5/8, 70-120->2, >120->3 in) plus 1/8 in per ft of viewing distance past the band threshold (72/180/252 in); band boundaries jump the base. Only the generic sweeps drove it. `test/unit/accessibility-sign-character-height.test.js` pins 60 in / 120 in -> 1.125 in, the base-only case at the threshold, the next-band cliff, the >120 band, and the refusals. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
