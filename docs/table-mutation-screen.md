@@ -917,6 +917,22 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDrillFeedThrust` in `calc-machining.js` -- **function value hold** | RPM = 3.82 SFM/D; feed = IPR x RPM; MRR = pi(D/2)^2 x feed; power = MRR x unit power; motor = /eff; torque = 63,025 hp/RPM. Only the generic sweeps drove it. `test/unit/machining-drill-feed-thrust.test.js` pins 0.5 in / 80 SFM / 0.006 IPR -> 611 rpm / 0.72 cipm / 0.90 motor hp / 74 in-lb, the D^2 torque scaling, and the refusals. Authored from the Machinery's Handbook shop relations, not the code. |
 
+| `computeGrindingWheelRpm` in `calc-machining.js` -- **function value hold** | SFPM = pi D RPM/12; wheel max RPM = rated SFPM x 12/(pi D); within rating when grinder RPM <= max. Only the generic sweeps drove it. `test/unit/machining-grinding-wheel-rpm.test.js` pins 7 in / 6500 SFPM -> 3547 max rpm (3450 within), the over-speed verdict, and the refusals. Authored from the ANSI B7.1 surface-speed identity, not the code. |
+
+| `computeReamingDrillAllowance` in `calc-machining.js` -- **function value hold** | drill = reamer - allowance; Machinery's Handbook diameter bands (0.010 <1/4, 0.015 to 1/2, 0.020 to 1, 0.025 to 1-1/2, 0.030 to 2); override replaces the band. Only the generic sweeps drove it. `test/unit/machining-reaming-drill-allowance.test.js` pins all five bands, the 0.5 -> 0.485 prebore and an override, and the refusals. Authored from the stock-allowance table, not the code. |
+
+| `computeRadialChipThinning` in `calc-machining.js` -- **function value hold** | RCTF = 1/(2 sqrt((ae/D)-(ae/D)^2)) for ae < D/2 (1.0 at half immersion+); fz_prog = fz x RCTF. Only the generic sweeps drove it. `test/unit/machining-radial-chip-thinning.test.js` pins ae/D 0.1 -> RCTF 1.6667 / feed 0.006667, the half-immersion and full-slot RCTF 1.0, and the refusals. Authored from the milling thinning geometry, not the code. |
+
+| `computeThreadSingleDepth` in `calc-machining.js` -- **function value hold** | P = 1/TPI; UN external height = 0.6134 P; compound infeed at 29.5 deg = depth/cos(29.5). Only the generic sweeps drove it. `test/unit/machining-thread-single-depth.test.js` pins 1/2-13 -> pitch 0.0769 / depth 0.0472 / compound 0.0542 in, the coarser 3/4-10, and the refusal. Authored from the 60-deg UN thread form, not the code. |
+
+| `computeStubAcmeThreadDepth` in `calc-machining.js` -- **function value hold** | P = 1/TPI; h = 0.3 P; pitch dia = D - 0.3 P; minor = D - 0.6 P; crest flat = P/2 - h tan(14.5) = 0.4224 P. Only the generic sweeps drove it. `test/unit/machining-stub-acme-thread-depth.test.js` pins 1-5 Stub Acme -> 0.060/0.940/0.880/0.0845, the shallower-than-general check, and the refusals. Authored from ASME B1.8 / Machinery's Handbook, not the code. |
+
+| `computeTaylorToolLife` in `calc-machining.js` -- **function value hold** | Taylor V T^n = C; life T = (C/V)^(1/n); speed for a target life V = C/T^n. Only the generic sweeps drove it. `test/unit/machining-taylor-tool-life.test.js` pins C300/n0.2/200 sfm -> 7.59 min and 15 min -> 174.5 sfm, the V=C -> 1 min definition, and the refusals. Authored from F.W. Taylor's tool-life equation, not the code. |
+
+| `computeSpurGearGeometry` in `calc-machining.js` -- **function value hold** | 20-deg full-depth involute: pitch = N/Pd, OD = (N+2)/Pd, add 1/Pd, ded 1.25/Pd, whole 2.25/Pd, root (N-2.5)/Pd, center (N1+N2)/(2 Pd). Only the generic sweeps drove it. `test/unit/machining-spur-gear-geometry.test.js` pins Pd10/40T/20T mate -> 4.0/4.2/0.1/0.125/3.75/3.0, the null center with no mate, and the whole-tooth refusals. Authored from the AGMA proportions, not the code. |
+
+| `computeRackAndPinion` in `calc-machining.js` -- **function value hold** | PD = N/Pd; travel pi PD/rev, pi/Pd/tooth; speed pi PD rpm; rack force 2 T/PD. Only the generic sweeps drove it. `test/unit/machining-rack-and-pinion.test.js` pins 20T/Pd10/100 in-lb/500 rpm -> PD 2.0 / 261.8 ft/min / 100 lbf, the speed-for-force trade, and the refusals. Authored from the Machinery's Handbook kinematics, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
