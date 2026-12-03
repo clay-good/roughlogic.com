@@ -815,6 +815,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeTimeOfConcentration` (Kirpich) in `calc-plumbing.js` -- **function value hold** | tc min = 0.0078 L^0.77 S^-0.385; tc hr = /60. Only the generic sweeps drove it. `test/unit/plumbing-time-of-concentration.test.js` pins the 1000 ft / 2% example (~7.2 min), the steeper-faster property, and the refusals (slope > 1). Authored from the Kirpich exponents and coefficient, not the code. |
 
+| `computeTrapezoidalChannelFlow` (Manning) in `calc-plumbing.js` -- **function value hold** | area = (b + z y) y; perimeter = b + 2 y sqrt(1+z^2); R = A/P; V = (1.486/n) R^(2/3) sqrt(S); Q = A V; top = b + 2 z y; Fr = V/sqrt(g D). Only the generic sweeps drove it. `test/unit/plumbing-trapezoidal-channel-flow.test.js` pins the b=4/z=2/y=3/n=0.03/S=0.001 example, the V-ditch case, and the refusals (no section). Authored from the trapezoid geometry and Manning's velocity, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
