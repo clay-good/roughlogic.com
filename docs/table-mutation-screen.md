@@ -851,6 +851,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeTactileSignMounting` (ADA 703.4) in `calc-accessibility.js` -- **function value hold** | 48 in from lowest baseline, 60 in from highest (12 in window); a block >12 in cannot mount; latch-side only (push-side-closer exception); 18x18 in clear space beyond the door arc. Only the generic sweeps drove it. `test/unit/accessibility-tactile-sign-mounting.test.js` pins the 48+4 window (usable 8 in), the 60 in overrun, the >12 in block, the position rules, and the arc. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeAccessibleShowerCheck` (ADA 608.2) in `calc-accessibility.js` -- **function value hold** | transfer 36x36 EXACT (0.5 in tol, 36 entry, 36x48 clearance); standard roll-in 30x60 (60 entry); alternate roll-in 36x60 (36 entry); roll-in minimums, either rotation. Only the generic sweeps drove it. `test/unit/accessibility-shower-check.test.js` pins the transfer exact 36x36 (area 9, footprint 21) rejecting 48x48, the rotated roll-in, the alternate entry, and the refusals. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
