@@ -803,6 +803,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeStormwaterDetentionVolume` (Rational storage) in `calc-plumbing.js` -- **function value hold** | Q = C i A; storage cf = (Q - release) x duration x 60; acre-ft = /43,560; gal = x1728/231. Only the generic sweeps drove it. `test/unit/plumbing-stormwater-detention-volume.test.js` pins the C 0.9 / 4 in/hr / 5 ac / 10 cfs / 30 min example (18 cfs, 14,400 cf), the longer-storm property, and the refusals. Authored from the C i A inflow and the storage volume, not the code. |
 
+| `computeStormwaterMaxDrainageArea` (Rational inverse) in `calc-plumbing.js` -- **function value hold** | A = Q / (C i) acres (C the surface runoff coeff), x43,560 for ft^2. Only the generic sweeps drove it. `test/unit/plumbing-stormwater-max-drainage-area.test.js` pins the 5 cfs / asphalt 0.95 / 4 in/hr example (1.32 ac), the more-permeable-bigger-area property, and the refusals (unknown surface). Authored from the inverted Rational relation and the ft^2-per-acre, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
