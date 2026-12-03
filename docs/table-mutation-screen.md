@@ -541,6 +541,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeIndirectEvaporativeCooling` (sensible indirect leaving dry-bulb) in `calc-hvac.js` -- **function value hold** | T_out = T_ent - eff x (T_ent - T_wb,secondary), cooled sensibly toward the secondary wet-bulb with no moisture added; only the generic sweeps drove it. `test/unit/hvac-indirect-evaporative-cooling.test.js` pins the 95 F / 65 F secondary WB / 0.65 example (19.5 F drop to 75.5 F), the 100%-effective reach-the-wet-bulb limit, and the refusals (db not above secondary wb, effectiveness outside (0,1], blank temp). Authored from the effectiveness definition, not the code. |
 
+| `computeInsulationThicknessForHeatLoss` (inverse log-mean cylindrical conduction) in `calc-hvac.js` -- **function value hold** | r2 = (od/2) x exp(2 pi (k/12)(hot-amb)/q), thickness = r2 - r1, the inverse of q = 2 pi (k/12)(hot-amb)/ln(r2/r1); only the generic sweeps drove it. `test/unit/hvac-insulation-thickness-for-heat-loss.test.js` pins the 2.375 in / k 0.27 / 250->70 F / 50 BTU/hr-ft example (0.788 in), re-derives the target q from the forward conduction at r2, the tighter-budget-more-insulation property, and the refusals. Authored from the log-mean inversion, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
