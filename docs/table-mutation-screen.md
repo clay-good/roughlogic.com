@@ -689,6 +689,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSoilStabilizationQuantity` (lime/cement spread) in `calc-earthwork.js` -- **function value hold** | spread lb/sy = (pct/100) x density x (depth/12) x 9; tons = spread x area / 2000. Only the generic sweeps drove it. `test/unit/earthwork-soil-stabilization-quantity.test.js` pins the 6% / 110 pcf / 8 in / 10,000 sy example (39.6 lb/sy, 198 tons), the linearity in pct/density/depth, and the refusals (fraction or over-30% rate). Authored from the percent-of-dry-weight spread and the SF->SY factor, not the code. |
 
+| `computeSoilSwellShrink` (bank/loose/compacted) in `calc-earthwork.js` -- **function value hold** | loose = bank x (1 + swell/100); load factor = 1/(1 + swell/100); compacted = bank x (1 - shrink/100); borrow/compacted = 1/(1 - shrink/100). Only the generic sweeps drove it. `test/unit/earthwork-soil-swell-shrink.test.js` pins the 1000 BCY / 25% / 15% example (1250, 0.8, 850, 150), the load-factor round-trip, the more-shrink-more-borrow property, and the refusals. Authored from the swell/shrink conversions, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
