@@ -877,6 +877,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDechlorinationDose` in `calc-water.js` -- **function value hold** | reagent dose = ratio x residual; feed lb/day = dose x flow(MGD) x 8.34 / (purity/100); bisulfite ratio 1.46. Only the generic sweeps drove it. `test/unit/water-dechlorination-dose.test.js` pins 2.0 mg/L x 1.46 -> 2.92 mg/L / 121.76 lb/day, the purity scaling, and the refusals. Authored from the stoichiometry + pounds formula, not the code. |
 
+| `computeFloatMethodFlow` in `calc-water.js` -- **function value hold** | Q = C x (distance/time) x (width x depth); gpm = cfs x 60 x 7.48052. Only the generic sweeps drove it. `test/unit/water-float-method-flow.test.js` pins 20 ft/10 s, 4x1.5, C 0.85 -> 2.0 ft/s / 6 ft^2 / 10.2 cfs / ~4,578 gpm, the C scaling, and the refusals. Authored from the velocity-area method, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
