@@ -771,6 +771,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeOverrunPercent` (air whipped in) in `calc-kitchen.js` -- **function value hold** | overrun% = (mix - finished)/finished x 100; air% = (mix - finished)/mix x 100; FDA floor 4.5 lb/gal; gelato <35 / standard <80 / economy bands. Only the generic sweeps drove it. `test/unit/kitchen-overrun-percent.test.js` pins the 9/6 lb example (50% overrun, ~33% air, standard band, meets FDA), the dense gelato band and the sub-4.5 FDA fail, and the refusals (mix lighter). Authored from the overrun/air ratios and the 4.5 lb/gal floor, not the code. |
 
+| `computeParLevelOrder` (par / cases) in `calc-kitchen.js` -- **function value hold** | coverage = lead + cycle; par = usage x coverage x (1 + safety); order = max(0, par - on hand - on order); cases = ceil(order / units per case); overshoot = ordered - needed. Only the generic sweeps drove it. `test/unit/kitchen-par-level-order.test.js` pins the 10/day / 2+5 / 25% / 20 / 5 / 12-case example (87.5 par, 62.5 needed, 6 cases, 9.5 overshoot), the nothing-to-order case, and the refusals (percent safety). Authored from the par formula and the case rounding, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
