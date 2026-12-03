@@ -789,6 +789,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDrainageInvert` (invert / cover) in `calc-plumbing.js` -- **function value hold** | slope ft/ft = slope/100 (percent) or /12 (in/ft); fall = slope x run; invert out = in - fall; top = invert out + OD/12; cover = surface - top, flagged below minimum. Only the generic sweeps drove it. `test/unit/plumbing-drainage-invert.test.js` pins the 0.25 in/ft / 50 ft / 12 in example, the percent slope and min-cover flag, and the refusals. Authored from the slope conversions, the fall, and the cover, not the code. |
 
+| `computeFlowContinuity` (A V constant) in `calc-plumbing.js` -- **function value hold** | V2 = V1 (D1/D2)^2 (area goes as diameter squared); ratio = V2/V1. Only the generic sweeps drove it. `test/unit/plumbing-flow-continuity.test.js` pins the 8 ft/s / 4->2 in reducer example (32 ft/s, 4x), the expanding quarter-speed case, and the refusals. Authored from the square-of-diameter continuity, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
