@@ -717,6 +717,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFlocculatorPaddlePower` (drag power) in `calc-treatment.js` -- **function value hold** | tip speed = 2 pi r n / 60; relative = tip x (1 - slip); P = 0.5 Cd (1.937 slug/ft^3) A v_rel^3 (ft-lb/s); watts = x1.35582; hp = /550. Only the generic sweeps drove it. `test/unit/treatment-flocculator-paddle-power.test.js` pins the r=2 / 3 rpm / A=10 / Cd=1.8 / slip 0.25 example, the cube law (double rpm -> x8 power), and the refusals (slip in [0,1)). Authored from the slug density and the cubed relative velocity, not the code. |
 
+| `computeOilWaterSeparatorSizing` (API 421 Stokes) in `calc-treatment.js` -- **function value hold** | oil-droplet rise Vt = g (rho_w - rho_o) d^2 / (18 mu) (SI -> ft/min); design plan area = F x Q / Vt, F = Ft x 1.2 >= 1.2. Only the generic sweeps drove it. `test/unit/treatment-oil-water-separator-sizing.test.js` pins the 50 gpm / 0.85 SG / 150 micron / 1.1 cP Stokes rise (~0.33 ft/min), the A = F Q / Vt relation, the lighter-oil-rises-faster property, and the refusals. Authored from the Stokes rise and the F Q / Vt area, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
