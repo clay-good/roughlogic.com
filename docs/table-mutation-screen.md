@@ -779,6 +779,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSteamKettleHeatup` (sensible heat) in `calc-kitchen.js` -- **function value hold** | mass = gal x 8.34 x SG; heat = mass x cp x dT; useful = rated x jacket eff; heat-up hr = heat / useful; steam = heat / (latent x eff); boiler hp = steam rate / 34.5. Only the generic sweeps drove it. `test/unit/kitchen-steam-kettle-heatup.test.js` pins the 40 gal / 60-200 F / 130,000 Btu/h / 0.85 example (333.6 lb, 46,704 Btu, times and steam), the hotter-target property, and the refusals. Authored from the sensible-heat chain and the 34.5 lb/hr boiler-hp, not the code. |
 
+| `computeThawTime` (Plank reversed) in `calc-kitchen.js` -- **function value hold** | t = (rho L / (Ta - Tf)) x (P a/h + R a^2/k_unfrozen); same shape constants as freezing; days = hr/24; internal vs surface term controls. Only the generic sweeps drove it. `test/unit/kitchen-thaw-time.test.js` pins the 0.5 ft sphere / 38 F cooler example (driving, surface, internal terms, total, days), the big-block internal-limited flip, and the refusals (cold cooler, unknown shape). Authored from the driving term and both resistance terms, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
