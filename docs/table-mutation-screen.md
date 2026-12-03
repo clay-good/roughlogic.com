@@ -639,6 +639,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeGasMeterClockTarget` (inverse: on-rate seconds-per-rev) in `calc-hvacservice.js` -- **function value hold** | cfh_target = target / heating value, sec-per-rev = 3600 x dial / cfh_target; the +/-5% window is sec/1.05 (fast) and sec/0.95 (slow). Only the generic sweeps drove it. `test/unit/hvacservice-gas-meter-clock-target.test.js` pins the 100,000 BTU/hr / 1 cf / 1000 example (100 cfh, 36 s/rev, the fast/slow band), round-trips through the clocking tile, the higher-target faster-rev property, and the refusals. Authored from the inverse, not the code. |
 
+| `computeInfiltrationLoad` (ASHRAE sensible + latent) in `calc-hvacservice.js` -- **function value hold** | Qs = 1.08 x CFM x |dT|, Ql = 0.68 x CFM x d-grains, total = Qs + Ql; dT taken as a magnitude. Only the generic sweeps drove it. `test/unit/hvacservice-infiltration-load.test.js` pins the 100 cfm / 20 F / 30 gr example (2160 / 2040 / 4200), the |dT| magnitude (a cooling-day negative does not subtract), the linearity in airflow, and the refusals. Authored from the 1.08 and 0.68 ASHRAE constants, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
