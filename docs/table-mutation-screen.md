@@ -727,6 +727,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePoolCyaDose` (stabilizer / drain) in `calc-treatment.js` -- **function value hold** | raise: CYA lb = 0.81 x (gal/10,000) x (delta/10), oz = x16; lower: drain fraction = 1 - target/current, drain gal = fraction x gallons. Only the generic sweeps drove it. `test/unit/treatment-pool-cya-dose.test.js` pins the 20->50 ppm / 10,000 gal raise (2.43 lb) and the 100->50 dilute (50% drain, 5,000 gal), and the refusals. Authored from the per-10,000-gal dosing and the dilution fraction, not the code. |
 
+| `computePoolHeaterBtu` (heat / delivered rate) in `calc-treatment.js` -- **function value hold** | Q = gal x 8.34 x dT (Btu); delivered = input x efficiency; hours = Q / delivered; efficiency a fraction <= 1.0. Only the generic sweeps drove it. `test/unit/treatment-pool-heater-btu.test.js` pins the 20,000 gal / +10 F / 400,000 Btu/h / 0.80 example (1,668,000 Btu, 5.2125 h), the inverse-efficiency time, and the refusals (over-1.0 efficiency). Authored from the 8.34 pounds-per-gallon and the delivered-rate division, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
