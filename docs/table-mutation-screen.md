@@ -521,6 +521,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBarePipeHeatLoss` (Churchill-Chu convection + radiation) in `calc-hvac.js` -- **function value hold** | h_rad = eps x sigma x (TsR^4 - TaR^4)/(TsR - TaR), sigma = 0.1714e-8 BTU/hr-ft2-R4; q' = pi(OD/12)(h_conv + h_rad)(Ts - Ta), total = q' x length; only the generic sweeps drove it. `test/unit/hvac-bare-pipe-heat-loss.test.js` authors the radiation coefficient from Stefan-Boltzmann, assembles q' from the returned coefficients, pins the 2.375 in / 250 F / 10 ft example (292.8 BTU/hr-ft), the radiation-is-about-half property, the low-emissivity reduction, the cold-pipe gain flag, and the refusals. Convection coefficient pinned to anchor (too involved to re-derive). |
 
+| `computeBlownInsulationCoverage` (bag count + settled depth) in `calc-hvac.js` -- **function value hold** | bags = ceil(area/1000 x bags_per_1000), coverage_per_bag = 1000/bags_per_1000, min_thickness = target_R/R_per_inch; only the generic sweeps drove it. `test/unit/hvac-blown-insulation-coverage.test.js` pins the 1500 sq ft / 20-bag / R-49 example (30 bags, 50 sq ft/bag, 14 in), the round-UP bag count, the deeper depth for a lower R/in, and the refusals. Authored as the coverage and depth-from-R formulas, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
