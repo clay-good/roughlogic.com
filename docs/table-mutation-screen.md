@@ -831,6 +831,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFloorLevelChange` (ADA 303) in `calc-accessibility.js` -- **function value hold** | <=1/4 in vertical; 1/4-1/2 in beveled at 1:2 (run = 2 x rise); >1/2 in a ramp (run = rise x ratio); carpet pile 1/2 in max; openings pass no 1/2 in sphere. Only the generic sweeps drove it. `test/unit/accessibility-floor-level-change.test.js` pins the 1/2 in -> 1 in bevel run, the 0.625 in ramp (7.5 in run, 7.5x the bevel cliff), the vertical band, carpet, and the refusals. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeHandrailGeometry` (ADA 505) in `calc-accessibility.js` -- **function value hold** | height 34-38 in; clearance 1.5 in min; circular 1.25-2 in dia; non-circular 4-6.25 in perimeter, 2.25 in cross-section max; extensions asymmetric -- top 12 in, stair bottom = one tread depth, ramp both ends 12 in. Only the generic sweeps drove it. `test/unit/accessibility-handrail-geometry.test.js` pins the 2.5 in too-fat grip, the too-high rail, the stair bottom = tread, and the ramp's flat 12 in. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
