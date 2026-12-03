@@ -761,6 +761,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeFreezingTimePlank` (Plank's equation) in `calc-kitchen.js` -- **function value hold** | t = (rho L / (Tf - Ta)) x (P a/h + R a^2/k); slab P=1/2 R=1/8, cylinder P=1/4 R=1/16, sphere P=1/6 R=1/24; surface vs internal term says which controls. Only the generic sweeps drove it. `test/unit/kitchen-freezing-time-plank.test.js` pins the 0.5 ft slab example (driving, surface, internal terms and total, surface-limited), the thick-slab internal-limited flip, and the refusals (warm medium, unknown shape). Authored from Plank's equation and the shape constants, not the code. |
 
+| `computeFryerOilTurnover` (absorption loss) in `calc-kitchen.js` -- **function value hold** | daily loss = product x absorption; turnover days = vat / loss; annual oil = loss x days; cost = oil x price; charges/yr = oil / vat. Only the generic sweeps drove it. `test/unit/kitchen-fryer-oil-turnover.test.js` pins the 100 lb vat / 200 lb / 12% / 360 d / $0.80 example (24 lb/day, 4.17 d, 8640 lb, $6912, 86.4 charges), the more-throughput property, and the refusals. Authored from the absorption loss and the turnover/charge ratios, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
