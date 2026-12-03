@@ -853,6 +853,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeAccessibleShowerCheck` (ADA 608.2) in `calc-accessibility.js` -- **function value hold** | transfer 36x36 EXACT (0.5 in tol, 36 entry, 36x48 clearance); standard roll-in 30x60 (60 entry); alternate roll-in 36x60 (36 entry); roll-in minimums, either rotation. Only the generic sweeps drove it. `test/unit/accessibility-shower-check.test.js` pins the transfer exact 36x36 (area 9, footprint 21) rejecting 48x48, the rotated roll-in, the alternate entry, and the refusals. Authored from the 2010 ADA Standards, not the code. |
 
+| `computeRampDetailCheck` (ADA 405) in `calc-accessibility.js` -- **function value hold** | cross slope 1:48 max; width 36 in measured BETWEEN handrails; landing 60 in long and as wide as the widest run, 60x60 at a direction change; edge protection required. Only the generic sweeps drove it. `test/unit/accessibility-ramp-detail-check.test.js` pins the 1:48 pass / 1:40 fail, the 36 in ramp netting 30 between rails, the 60x60 turn landing, and the edge requirement. Authored from the 2010 ADA Standards, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
