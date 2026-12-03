@@ -747,6 +747,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeBakersPercentage` (flour = 100%) in `calc-kitchen.js` -- **function value hold** | ingredient g = flour x percent / 100; total dough = sum; total percent = 100 + all percents; per-piece = total / pieces. Only the generic sweeps drove it. `test/unit/kitchen-bakers-percentage.test.js` pins the 1000 g / 65% / 2% / 1% / 4-piece example (650/20/10 g, 1680 total, 420 each), the linear-in-flour property, and the refusals (negative percent, fractional pieces). Authored from the per-ingredient weights and the total, not the code. |
 
+| `computeBeverageCo2Duration` (cylinder life) in `calc-kitchen.js` -- **function value hold** | kegs/cylinder = cylinder lb / lb per keg; days = kegs / kegs per day; change-out kegs = kegs x (1 - reserve). Only the generic sweeps drove it. `test/unit/kitchen-beverage-co2-duration.test.js` pins the 20 lb / 1.2 / 2 kegs/day / 20% example (~16.7 kegs, change-out at 13.3), the higher-pressure-empties-sooner property, and the refusals (reserve >= 1). Authored from the per-keg division and the reserve hold-back, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
