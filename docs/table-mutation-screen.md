@@ -637,6 +637,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeGasMeterClock` (meter clocking to firing rate) in `calc-hvacservice.js` -- **function value hold** | cfh = (3600 / sec-per-rev) x dial size, firing rate = cfh x heating value (BTU/cf); verdict bands at +/-5% of nameplate. Only the generic sweeps drove it. `test/unit/hvacservice-gas-meter-clock.test.js` pins the 36 s/rev / 1 cf / 1000 BTU/cf example (100 cfh, 100,000 BTU/hr, on rate), the faster-rev overfired case, the scaling with dial and heating value, and the refusals. Authored from the 3600 s/hr clocking relation, not the code. |
 
+| `computeGasMeterClockTarget` (inverse: on-rate seconds-per-rev) in `calc-hvacservice.js` -- **function value hold** | cfh_target = target / heating value, sec-per-rev = 3600 x dial / cfh_target; the +/-5% window is sec/1.05 (fast) and sec/0.95 (slow). Only the generic sweeps drove it. `test/unit/hvacservice-gas-meter-clock-target.test.js` pins the 100,000 BTU/hr / 1 cf / 1000 example (100 cfh, 36 s/rev, the fast/slow band), round-trips through the clocking tile, the higher-target faster-rev property, and the refusals. Authored from the inverse, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
