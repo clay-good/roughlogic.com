@@ -971,6 +971,12 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeLiquefactionScreening` in `calc-geotech.js` -- **function value hold** | Seed-Idriss CSR = 0.65 amax (sv/sv') rd, FS = (CRR/CSR) MSF; Youd rd depth law. Only the generic sweeps drove it. `test/unit/geotech-liquefaction-screening.test.js` pins amax0.30/2000/1200/z16.4/CRR0.20 -> rd0.962/CSR0.313/FS0.64 liquefiable, the second rd branch at 50 ft, and the refusals. Authored from the triggering screen, not the code. |
 
+| `computePileGroupEfficiency` in `calc-geotech.js` -- **function value hold** | Converse-Labarre theta=atan(d/s), Eg=1-theta((n-1)m+(m-1)n)/(90 m n), group=Eg(mn)Q. Only the generic sweeps drove it. `test/unit/geotech-pile-group-efficiency.test.js` pins 3x3/12in/36in/100kip -> theta18.43/Eg0.727/group654 (naive900), the tighter-spacing drop, and the refusals. Authored from Converse-Labarre, not the code. |
+
+| `computePileGroupSpacingForEfficiency` in `calc-geotech.js` -- **function value hold** | inverse: theta=(1-Eg)90 m n/K, s=d/tan(theta). Only the generic sweeps drove it. `test/unit/geotech-pile-group-spacing-for-efficiency.test.js` pins 3x3/12in/Eg0.75 -> theta16.875/39.56in (3.30d, round-trips), the single-pile + out-of-range + too-low refusals. Authored from the inverse, not the code. |
+
+| `computeRetainingWallStability` in `calc-geotech.js` -- **function value hold** | overturning FS=Mr/Mo, sliding FS=mu V/Pa, toe bearing (V/B)(1+/-6e/B), Rankine Ka; surcharge drives but not credited on the heel. Only the generic sweeps drove it. `test/unit/geotech-retaining-wall-stability.test.js` pins H10/B6/phi30/mu0.5 -> V6210/Mr20565/FS_ot3.37/FS_sl1.69, middle-third bearing, and the no-heel/phi/mu refusals. Authored from the global-stability checks (Das/NAVFAC), not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
