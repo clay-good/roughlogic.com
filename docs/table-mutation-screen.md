@@ -681,6 +681,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeRiprapD50` (Isbash stone size) in `calc-earthwork.js` -- **function value hold** | D50 = SF x V^2 / (2 g C^2 (Ss - 1)), g 32.2; D50_in = D50_ft x 12. Only the generic sweeps drove it. `test/unit/earthwork-riprap-d50.test.js` pins the 8 ft/s / 2.65 / 0.86 / 1.2 example (~11.7 in), the V^2 growth and the higher-C (calmer) shrink, and the refusals (SG as pcf). Authored from the public-domain Isbash formula, not the code. |
 
+| `computeRusleSoilLoss` (sheet-and-rill loss) in `calc-earthwork.js` -- **function value hold** | A = R x K x LS x C x P (tons/ac/yr); site = A x acres; C and P at most 1. Only the generic sweeps drove it. `test/unit/earthwork-rusle-soil-loss.test.js` pins the R200/K0.3/LS1.5/C0.1/P1 / 5 ac example (9 tons/ac/yr, 45 tons/yr), the C-factor lever and area linearity, and the refusals (missing C/P, C over 1). Authored from the RUSLE product, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
