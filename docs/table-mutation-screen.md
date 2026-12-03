@@ -533,6 +533,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeEconomicInsulationThickness` (least-cost flat-surface thickness) in `calc-hvac.js` -- **function value hold** | crf = rate/(1-(1+rate)^-life) (=1/life at rate 0), C = dT x hours x cost/(1e6 x eff), optimum t = max(0, k(sqrt(C/(k x price x crf)) - R0)); only the generic sweeps drove it. `test/unit/hvac-economic-insulation-thickness.test.js` pins the crf, the C coefficient, the 4.12 in optimum example, the rate-0 straight-line crf, the not-justified branch (short hours / cheap energy), and the refusals. Authored from the capital-recovery factor and the 1/R-vs-linear cost minimum, not the code. |
 
+| `computeErvTotalEnthalpyRecovery` (enthalpy-wheel recovery) in `calc-hvac.js` -- **function value hold** | Q = 4.5 x CFM x eff x (h_oa - h_ra) (4.5 = 60 x 0.075), h_supply = h_oa - eff x (h_oa - h_ra); only the generic sweeps drove it. `test/unit/hvac-erv-total-enthalpy-recovery.test.js` pins the 1000 cfm / 0.70 / 36-28 Btu/lb example (25,200 Btu/hr, 30.4 supply, cooling), the winter negative-Q heating recovery, the airflow and effectiveness scaling, and the refusals. Authored from the total-enthalpy recovery and supply-enthalpy formulas, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
