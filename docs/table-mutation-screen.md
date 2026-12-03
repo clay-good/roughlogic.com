@@ -673,6 +673,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePipeBeddingBackfill` (trench cross-section take-off) in `calc-earthwork.js` -- **function value hold** | bedding CY = width x (bedding/12) x length / 27, tons = CY x density; embedment cross = width x OD_ft - (pi/4) OD_ft^2 (excludes pipe), CY = area x length / 27; backfill CY = width x cover x length / 27. Only the generic sweeps drove it. `test/unit/earthwork-pipe-bedding-backfill.test.js` pins the 3 ft / 24 in / 6 in / 4 ft / 100 ft example, proves the embedment deficit equals the pipe volume, and the refusals (OD >= width). Authored from the trench cross-sections, not the code. |
 
+| `computePipeFlotation` (empty-pipe buoyancy FS) in `calc-earthwork.js` -- **function value hold** | uplift/ft = gamma_w x (pi/4) OD^2; FS = (pipe + backfill) / uplift; required backfill = max(0, FS x uplift - pipe), WSSC form = max(0, FS x (uplift - pipe)). Only the generic sweeps drove it. `test/unit/earthwork-pipe-flotation.test.js` pins the 48 in / 200 / 900 / 1.5 example and both FS conventions, the OD^2 uplift scaling and a passing heavy-cover case, and the refusals. Authored from the displaced-water uplift and both FS conventions, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
