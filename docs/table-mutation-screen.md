@@ -501,6 +501,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeAssemblyRValue` (parallel-path framed-wall R) in `calc-hvac.js` -- **function value hold** | Two heat paths: a framing path R = films + finishes + continuous + stud_depth*1.25 (R-1.25/in softwood) and a cavity path R = films + finishes + continuous + cavity; U-assembly = ff*U_framing + (1-ff)*U_cavity, R = 1/U, and the WRONG area-weighted R average returned beside it; only the generic sweeps drove it. `test/unit/hvac-assembly-r-value.test.js` pins the 1.25/in stud resistance, both path R-values, the U-weighted assembly R (never the R-average), the bridging percent, the area-weighted overstatement, and the refusals. Authored from the parallel-path (isothermal-planes) method and ASHRAE softwood R/in, not the code. |
 
+| `computeBuildingUa` (envelope heat-loss coefficient) in `calc-hvac.js` -- **function value hold** | UA = sum(A_i/R_i) + 1.08*CFM (the sensible-air constant 1.08 = 60*0.075*0.24) and the design load Q = UA*dT; only the generic sweeps drove it. `test/unit/hvac-building-ua.test.js` pins the per-assembly A/R conductances summed, the 1.08*CFM infiltration term, the UA total, the Q = UA*dT load, and the refusals (empty assembly list, non-positive area/R, negative CFM). Authored from the UA definition and the 1.08 sensible-air constant, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
