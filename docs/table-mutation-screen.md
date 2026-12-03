@@ -625,6 +625,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeDamperAuthority` (control authority + sqrt-pressure leakage) in `calc-hvacservice.js` -- **function value hold** | authority = damper drop / branch total; JCI 268.1 bands parallel 0.20-0.25, opposed 0.08-0.10; leakage_1in = class x area, leakage_actual = leakage_1in x sqrt(closed_dp/1.0), leakage_pct = /design x 100. Only the generic sweeps drove it. `test/unit/hvacservice-damper-authority.test.js` pins the 0.15/0.60 = 0.25 parallel in-band example with its 11.3 cfm leakage of 2000 at 0.5 in, the opposed-band shift, the low-authority case, and the refusals (damper drop over branch). Authored from the authority ratio, the JCI bands, and the sqrt-pressure law, not the code. |
 
+| `computeDraftHoodDilution` (O2-balance dilution ratio) in `calc-hvacservice.js` -- **function value hold** | dilution ratio = (20.9 - Oa) / (20.9 - Od), dilution-air fraction = (Od - Oa)/(20.9 - Oa) x 100, diluted CO reads 1/ratio of true. Only the generic sweeps drove it. `test/unit/hvacservice-draft-hood-dilution.test.js` pins the 5% appliance / 13% diluted example against the balance, the monotonic rise of the ratio and fall of the read-back fraction with more dilution, and the refusals (O2 out of range, swapped sample points). Authored from the oxygen balance, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
