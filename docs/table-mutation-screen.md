@@ -579,6 +579,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeMultiLegSling` (ASME B30.9 two-leg assumption) in `calc-rigging.js` -- **function value hold** | load factor = 1/sin(angle); a 3+ leg rigid load is assumed carried by 2, so tension = (load/min(legs,2)) x load factor, equal-share (reference) divides by all legs; only the generic sweeps drove it. `test/unit/rigging-multi-leg-sling.test.js` pins the 10,000 lb / 2 legs / 60 deg example (1.1547, 5773.5), the 4-leg B30.9 share-over-2 rule, the 1.414@45/2.0@30 load factors, and the refusals (non-integer legs etc.). Authored from the B30.9 rule and 1/sin, not the code. |
 
+| `computeRollerJackForce` (rolling + grade resistance) in `calc-rigging.js` -- **function value hold** | rolling = load coef cos(incline), grade = load sin(incline), steady = sum, breakaway = 1.5 x steady, skates = ceil(load/capacity); only the generic sweeps drove it. `test/unit/rigging-roller-jack-force.test.js` pins the 20,000 lb / 0.03 / 2 deg / 8000 lb example (599.6 + 698.0 = 1297.6, breakaway 1946.4, 3 skates), the level case (no grade force), the steeper-grade growth, and the refusals. Authored from the resistance components and the 1.5 breakaway factor, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
