@@ -783,6 +783,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeWarewasherHotWater` (rinse booster) in `calc-kitchen.js` -- **function value hold** | dT = rinse - supply; booster Btu/h = gpm x dT x 500.4; kW = /3412; gas input = /efficiency; hourly water = racks x gal/rack. Only the generic sweeps drove it. `test/unit/kitchen-warewasher-hot-water.test.js` pins the 2 gpm / 140-180 F / 30 racks / 0.8 example (40 dT, Btu/h, kW, gas input, 30 gal/hr), the bigger-rise property, and the refusals. Authored from the 500.4 water factor, the kW conversion, and the efficiency divisor, not the code. |
 
+| `computeChannelFroudeNumber` (open-channel regime) in `calc-plumbing.js` -- **function value hold** | V = Q/(b y); Fr = V/sqrt(g y), g=32.2; subcritical/supercritical by Fr; critical depth yc = cbrt((Q/b)^2/g). Only the generic sweeps drove it. `test/unit/plumbing-channel-froude-number.test.js` pins the 10 ft / 100 cfs / 2 ft example (Fr ~0.62 subcritical, yc), the shallow supercritical flip, and the refusals. Authored from the Froude ratio and the critical depth, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
