@@ -549,6 +549,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computePumpSpecificSpeed` (US customary Ns) in `calc-hvac.js` -- **function value hold** | Ns = N sqrt(Q)/H^(3/4) (N rpm, Q gpm at BEP, H ft/stage); radial < 2,000, mixed flow 2,000-4,500, axial > 4,500; only the generic sweeps drove it. `test/unit/hvac-pump-specific-speed.test.js` pins the 1750/1000/100 -> Ns 1750 radial example, the three band thresholds (radial/mixed/axial), the (H ratio)^0.75 scaling, and the non-positive refusals. Authored from the Ns formula and the impeller-family thresholds, not the code. |
 
+| `computePumpSuctionSpecificSpeed` (US customary Nss) in `calc-hvac.js` -- **function value hold** | Nss = N sqrt(Q)/NPSHr^(3/4); the Hydraulic Institute guideline caps near 8,500, ~11,000 a reliability concern; only the generic sweeps drove it. `test/unit/hvac-pump-suction-specific-speed.test.js` pins the 1750/1000/15 -> Nss ~7261 in-guideline example, the three bands (under 8,500 / 8,500-11,000 / above 11,000), the (NPSHr ratio)^0.75 scaling, and the refusals. Authored from the Nss formula and the HI thresholds, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
