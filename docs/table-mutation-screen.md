@@ -575,6 +575,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeLiftingLugDesign` (ASME BTH-1 four-mode) in `calc-rigging.js` -- **function value hold** | bearing = 1.25 Fy Dp t/Nd and Cr = 1 - 0.275 sqrt(1 - (Dp/Dh)^2) authored from BTH-1; net-tension / tear-out / single-plane-fracture pinned to anchors; governing = min, dcr = P/governing; only the generic sweeps drove it. `test/unit/rigging-lifting-lug-design.test.js` pins the A36 / 1 in / 2.0-in-pin example (bearing governs 45 kip, DCR 0.89, Cr 0.934), the thickness and Nd scalings, and the refusals (pin>hole, Fy>=Fu, Nd<1, width<=hole). |
 
+| `computeMaxWindSpeedForLift` (swing-limit wind) in `calc-rigging.js` -- **function value hold** | wind force F = W tan(swing); ASCE q = 0.00256 V^2 on the sail area x shape gives V_max = sqrt(F/(0.00256 A Cs)); only the generic sweeps drove it. `test/unit/rigging-max-wind-speed-for-lift.test.js` pins the 10,000 lb / 200 ft^2 / Cs 1.6 / 5 deg example (875 lb, 32.7 mph), the large-light-load lower-wind property (V ~ sqrt(W/A)), and the refusals. Authored from the tilt balance and the 0.00256 V^2 wind pressure, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
