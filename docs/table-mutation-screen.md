@@ -889,6 +889,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeWasSrtControl` in `calc-water.js` -- **function value hold** | system solids = V x MLSS x 8.34; to waste = /SRT; Q_WAS = (to waste - effluent solids)/(WAS x 8.34); gpm = MGD x 1e6/1440. Only the generic sweeps drove it. `test/unit/water-was-srt-control.test.js` pins the 2 MG/3000/10 d example, the SRT inverse scaling, and the effluent-over-target refusal. Authored from the solids balance, not the code. |
 
+| `computeRoRecoveryConcentration` in `calc-water.js` -- **function value hold** | R = permeate/feed; reject = feed-permeate; CF = 1/(1-R); reject TDS = CF x feed. Only the generic sweeps drove it. `test/unit/water-ro-recovery-concentration.test.js` pins 10/7.5/500 -> 75% / CF 4 / 2,000 mg/L, the 90% sharp rise, and the refusals. Authored from the RO mass balance, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
