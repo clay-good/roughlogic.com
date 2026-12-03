@@ -693,6 +693,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeSpoilSetback` (OSHA 1926.651 + failure wedge) in `calc-earthwork.js` -- **function value hold** | base half-width = height / tan(repose); setback = max(min, depth) (one-depth wedge); total clear = setback + base. Only the generic sweeps drove it. `test/unit/earthwork-spoil-setback.test.js` pins the 8 ft / 4 ft / 34 deg / 2 ft example (base ~5.93, setback 8, surcharge governs), the shallow-trench 2 ft floor, the flatter-repose wider-base property, and the refusals. Authored from the repose geometry and the one-depth rule, not the code. |
 
+| `computeUnitCostEarthwork` (hourly cost / production) in `calc-earthwork.js` -- **function value hold** | hourly = equip + operator + support; unit = hourly / production; total = unit x cy (null if no quantity). Only the generic sweeps drove it. `test/unit/earthwork-unit-cost-earthwork.test.js` pins the $150+$65 / 656 cy/hr example ($215/hr, ~$0.328/cy, null total), the quantity-gives-total and support-adds cases, the low-production lever, and the refusals. Authored from the cost build-up and the per-cy division, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
