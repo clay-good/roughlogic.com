@@ -623,6 +623,8 @@ if the suite passes, none of them is held; if it fails, at least one is.
 
 | `computeCondensingFlueCondensate` (combustion-water drain rate) in `calc-hvacservice.js` -- **function value hold** | CH4 + 2 O2 -> CO2 + 2 H2O, ~9.4 lb water/therm; therms/hr = input/100,000, water = therms x lb/therm, drained condensate = water x condensing fraction / 8.34 lb/gal. Only the generic sweeps drove it. `test/unit/hvacservice-condensing-flue-condensate.test.js` pins the 100,000 BTU/hr / 9.4 / 0.85 example (9.4 lb/hr vapor, ~0.96 gph), the 150,000 BTU/hr fully-condensing case, the linearity in input and fraction, and the refusals. Authored from the per-therm water and the 8.34 lb/gal conversion, not the code. |
 
+| `computeDamperAuthority` (control authority + sqrt-pressure leakage) in `calc-hvacservice.js` -- **function value hold** | authority = damper drop / branch total; JCI 268.1 bands parallel 0.20-0.25, opposed 0.08-0.10; leakage_1in = class x area, leakage_actual = leakage_1in x sqrt(closed_dp/1.0), leakage_pct = /design x 100. Only the generic sweeps drove it. `test/unit/hvacservice-damper-authority.test.js` pins the 0.15/0.60 = 0.25 parallel in-band example with its 11.3 cfm leakage of 2000 at 0.5 in, the opposed-band shift, the low-authority case, and the refusals (damper drop over branch). Authored from the authority ratio, the JCI bands, and the sqrt-pressure law, not the code. |
+
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
