@@ -10814,6 +10814,21 @@
    "kind": "question"
   },
   {
+   "term": "how many gallons in a hot tub",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how much water in a hot tub",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons in a round tank",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
    "term": "how many gallons is my pool",
    "target": "pool-volume",
    "kind": "question"
