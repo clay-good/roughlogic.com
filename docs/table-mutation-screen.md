@@ -1604,6 +1604,9 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `computeGaussianDispersionScreen` in `calc-airquality.js` -- **function value hold** | Gaussian plume ground-level screen: exact US->SI conversions (453.59237 g/lb, 0.3048 m/ft, 1609.344 m/mi, 1.609344 km/mi), centreline C=Q/(pi u sy sz) exp(-H^2/(2 sz^2)), ug=g 1e6; Pasquill-Gifford sy/sz from the standard tabulated power-law fits (code table) so the governing equation is verified against the RETURNED sigmas (same approach as table-coefficient correlations). 10 lb/hr / 164 ft / 11.2 mph / 0.621 mi / class D -> 1.260 g/s, 49.99 m, sy 67.96 sz 31.49, exp term 0.2836, 10.615 ug/m^3; max >= conc at entered distance; curves stop at ~62 mi. Only the generic sweeps drove it. `test/unit/airquality-gaussian-dispersion-screen.test.js` authors the expected values from the published standard, not the code. |
 | `computeFutureValueOfAnnuity` in `calc-accounting.js` -- **function value hold** | level-annuity TVM: FV=PMT((1+i)^n-1)/i, PV=PMT(1-(1+i)^-n)/i, annuity-due x(1+i), i=0 -> FV=PV=PMT n; i is the PERIODIC rate. $500/mo at 0.5%/mo for 120 mo (ordinary) -> FV $81,939.67, PV $45,036.73, $60,000 contributions, $21,939.67 interest; due -> $82,349.37. Only the generic sweeps drove it. `test/unit/accounting-future-value-of-annuity.test.js` authors the expected values from the published standard, not the code. |
 | `computeSumOfYearsDigitsDepreciation` in `calc-accounting.js` -- **function value hold** | SYD accelerated depreciation: denominator=life(life+1)/2, base=cost-salvage (salvage subtracted first, like SL), year-y charge=base(life-y+1)/SYD (fraction falls 1/SYD/yr), book lands exactly on salvage in the final year. $50,000 / $5,000 salvage / 5 yr: SYD 15, yr1 $15,000, yr2 $12,000 (accum $27,000, book $23,000), yr5 $3,000 (accum $45,000, book $5,000=salvage). Only the generic sweeps drove it. `test/unit/accounting-sum-of-years-digits-depreciation.test.js` authors the expected values from the published standard, not the code. |
+| `computeRiserFeedingDistance` in `calc-process.js` -- **function value hold** | SFSA end-effect feeding distance (Carlson/Ou/Beckermann 2003): FD/T base=-4.29e-4(W/T)^4+0.0174(W/T)^3-0.266(W/T)^2+1.99(W/T)+1.97 to W/T 15 then 9.0, FD=base*(sand*cooling*alloy*superheat)*T; base case AISI 1025/furan/end-effect/60C=108F all 1.0. T2/W4 -> W/T 2, base 5.018336, FD 10.04 in; zircon 0.96 x end-chill 1.19 scale it; W/T 20 -> base 9.0. Multipliers are code tables; the polynomial is the published rule. Only the generic sweeps drove it. `test/unit/process-riser-feeding-distance.test.js` authors the expected values from the published standard, not the code. |
+| `computePoolEvaporationRate` in `calc-pool.js` -- **function value hold** | ASHRAE/Carrier natatorium evaporation: indoor W=0.1 A (pw-pa) Fa, outdoor W=A (pw-pa)(95+0.425 V)/1046 (V=mph*88 ft/min); gal/day=lb/hr*24/8.34, latent=lb/hr*1046; saturated air at/above the water condenses (W=0). pw/pa from a shared Magnus helper so the governing eqn is verified against RETURNED pw/pa. 800 ft^2 / 82 F water / 80 F air / 50% indoor -> 46.77 lb/hr, 134.6 gal/day, 48,926 BTU/hr; outdoor 5 mph -> 126.1 lb/hr. Only the generic sweeps drove it. `test/unit/pool-evaporation-rate.test.js` authors the expected values from the published standard, not the code. |
+| `computeSampleSizeForMargin` in `calc-edu.js` -- **function value hold** | sample size for a proportion MoE: n=z^2 p(1-p)/E^2 rounded up; z two-sided (95%=1.96, 99%=2.5758). p0.5/E0.05/95% -> exact 384.16, n 385; p0 or 1 rejected (no variability). Only the generic sweeps drove it. `test/unit/edu-sample-size-for-margin.test.js` authors the expected values from the published standard, not the code. |
 
 ## A second vein: compute functions with no value test (2026-12-02)
 
@@ -1626,6 +1629,17 @@ standard, pure geometry/physics), author the expected from that -- never the cod
 and mutation-check every literal. The crisp first picks are the standards-backed
 formulas: ASCE 7 load combinations, ASHRAE 62.2 ventilation, IBC allowable area, ASME
 shell thickness, Arrhenius, and the geotechnical / structural formulas.
+
+**Status (2026-12-04): the second vein is drained.** Chunks 2-137 pinned 99 modules'
+worth of sweep-only compute functions (the "function value hold" rows above), each
+authored from a published standard and mutation-checked, each pushed to `main` with the
+full suite green. The only sweep-only functions that remain are **categorical** --
+their output is a code-prose checklist, verdict tree, or enum-keyed mapping with no
+standard-derived numeric formula -- and are deliberately left unpinned under the same
+skip rule as the fit-coefficient / convention tables below. The known one is
+`computePoolBonding68026` in `calc-electricalreferences.js` (a NEC 680.26 bonding
+checklist keyed by pool type). Re-run the finder above after any new tile batch; a new
+compute function with a numeric formula and only generic-sweep coverage is a fresh pick.
 
 ## What to do next
 
