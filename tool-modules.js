@@ -537,6 +537,7 @@ export const TOOL_MODULES = (() => {
     "stair-stringer-layout", "hip-valley-rafter", "rebar-schedule", "welded-wire-mesh",
     "plywood-span", "helical-pile", "helical-pile-torque", "crane-lift-quick",
     "liquid-weight",
+    "gypsum-board-weight",
     // v8
     "residential-framing",
     // v9

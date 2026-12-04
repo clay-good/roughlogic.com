@@ -8349,6 +8349,36 @@
    "kind": "industry"
   },
   {
+   "term": "drywall weight",
+   "target": "gypsum-board-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "how much does a sheet of drywall weigh",
+   "target": "gypsum-board-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of a sheet of 5/8 drywall",
+   "target": "gypsum-board-weight",
+   "kind": "question"
+  },
+  {
+   "term": "gypsum board weight",
+   "target": "gypsum-board-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "how much does drywall weigh per square foot",
+   "target": "gypsum-board-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of drywall for dumpster",
+   "target": "gypsum-board-weight",
+   "kind": "question"
+  },
+  {
    "term": "how much does a gallon of water weigh",
    "target": "liquid-weight",
    "kind": "question"

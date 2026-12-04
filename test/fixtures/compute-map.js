@@ -774,6 +774,7 @@ export const COMPUTE_MAP = {
   "weld-heat-input": { module: "../../calc-construction.js", fn: "computeWeldHeatInput" },
   "metal-weight": { module: "../../calc-construction.js", fn: "computeMetalWeight" },
   "liquid-weight": { module: "../../calc-construction.js", fn: "computeLiquidWeight" },
+  "gypsum-board-weight": { module: "../../calc-construction.js", fn: "computeGypsumBoardWeight" },
   "layout-squaring": { module: "../../calc-construction.js", fn: "computeLayoutSquaring" },
   "rolling-offset": { module: "../../calc-cross.js", fn: "computeRollingOffset" },
   "speaker-impedance": { module: "../../calc-stage.js", fn: "computeSpeakerImpedance" },

@@ -8419,6 +8419,17 @@ export const CITATIONS = {
       { name: "Contents only", value: "the vessel is weighed separately and added", source: "general" },
     ],
   },
+  "gypsum-board-weight": {
+    formula: "weight per sheet = sheet width (ft) x sheet length (ft) x surface weight (lb/ft^2); total = that x number of sheets; total area = sheet area x sheets.",
+    edition: "First-principles arithmetic (area x surface weight). Board surface weights are the manufacturer's published figures; typical nominals are about 1.2 lb/ft^2 for 1/4 in, 1.4 for 3/8 in, 1.6 for 1/2 in regular, and 2.2 for 5/8 in Type X (Gypsum Association GA-235; ASTM C1396).",
+    freeAccess: "The arithmetic is public. A board's surface weight is on its own submittal or data sheet; published weights vary by product (lightweight, standard, Type X) and brand, so the submittal governs.",
+    governance: GOVERNANCE.general,
+    editionNote: "Surface weight is an INPUT, not a bundled table, because published gypsum-board weights differ by product and manufacturer: a lightweight 1/2 in board runs lighter than a standard one, and design dead loads (GA-235 lists 2.0 lb/ft^2 for 1/2 in, 2.5 for 5/8 in) are padded above the board's own weight and are not used here. The weight returned is the board alone -- fasteners, joint compound, and the framing that carries it are weighed separately. Sheet sizes are 4 ft wide by 8, 9, 10, 12 or 16 ft long.",
+    assumptions: [
+      { name: "Surface weight is the input", value: "typical nominals 1.2 (1/4 in), 1.4 (3/8 in), 1.6 (1/2 in regular), 2.2 (5/8 in Type X)", source: "Gypsum Association GA-235 / ASTM C1396 / manufacturer submittal" },
+      { name: "Board alone", value: "fasteners, compound, and framing are weighed separately", source: "general" },
+    ],
+  },
   "layout-squaring": {
     formula: "Diagonal = sqrt(a^2 + b^2) (Pythagoras / the 3-4-5 rule). For a rectangle the two diagonals are equal when square, so out-of-square = |d1 - d2| and the longer diagonal's corner is the one to draw in.",
     edition: "The Pythagorean 3-4-5 right-angle layout method (public) and the standard foundation- and deck-squaring technique.",

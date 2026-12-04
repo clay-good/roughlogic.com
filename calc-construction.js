@@ -14056,3 +14056,54 @@ CONSTRUCTION_RENDERERS["liquid-weight"] = _simpleRenderer({
   ],
   compute: computeLiquidWeight,
 });
+
+// spec-v2000: the weight of gypsum board (drywall) sheets, for lifting, for the
+// dead load on a ceiling or floor, and for a demolition haul. Weight = area x
+// the board's surface weight (lb/ft^2) x sheets. Surface weight is an INPUT
+// because published board weights vary by product (lightweight vs standard vs
+// Type X) and manufacturer; typical nominals from Gypsum Association GA-235 and
+// manufacturer submittals are offered, and the submittal governs -- the same
+// way metal-weight takes alloy density as an input.
+// dims: in { surface_weight_psf: M*L^-2, sheets: dimensionless, sheet_width_ft: L, sheet_length_ft: L } out: { weight_lb_total: M, weight_lb_per_sheet: M, area_ft2_total: L^2 }
+export function computeGypsumBoardWeight({ surface_weight_psf = 2.2, sheets = 1, sheet_width_ft = 4, sheet_length_ft = 8 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(surface_weight_psf > 0)) return { error: "Surface weight must be positive (lb/ft^2)." };
+  if (surface_weight_psf > 10) return { error: "Surface weight above 10 lb/ft^2 is heavier than any single gypsum board (5/8 in Type X is about 2.2)." };
+  if (!(sheets >= 1) || !Number.isInteger(sheets)) return { error: "Sheets must be a whole number of 1 or more." };
+  if (!(sheet_width_ft > 0)) return { error: "Sheet width must be positive (ft)." };
+  if (sheet_width_ft > 8) return { error: "Sheet width above 8 ft is wider than any stock gypsum panel (4 ft is standard)." };
+  if (!(sheet_length_ft > 0)) return { error: "Sheet length must be positive (ft)." };
+  if (sheet_length_ft > 20) return { error: "Sheet length above 20 ft is longer than any stock gypsum panel (16 ft is the longest common)." };
+  const area_ft2_each = sheet_width_ft * sheet_length_ft;
+  const area_ft2_total = area_ft2_each * sheets;
+  const weight_lb_per_sheet = area_ft2_each * surface_weight_psf;
+  const weight_lb_total = weight_lb_per_sheet * sheets;
+  if (![weight_lb_total, weight_lb_per_sheet, area_ft2_total].every(Number.isFinite)) return { error: "Gypsum-board-weight math is not a finite value." };
+  const two_person = weight_lb_per_sheet > 50;
+  return {
+    weight_lb_total, weight_lb_per_sheet, area_ft2_total,
+    note: "Weight = sheet area x surface weight x sheets. Surface weight (lb/ft^2) is the board's own figure: typical nominals are about 1.2 for 1/4 in, 1.4 for 3/8 in, 1.6 for 1/2 in regular (lightweight board is lighter) and 2.2 for 5/8 in Type X (Gypsum Association GA-235 and manufacturer submittals; published weights vary by product, so the submittal governs). "
+      + (two_person
+        ? "At " + fmt(weight_lb_per_sheet, 0) + " lb a sheet this is a two-person lift (over the roughly 50 lb one-person guideline) -- a 4x12 sheet of 5/8 in Type X is about 106 lb."
+        : "At " + fmt(weight_lb_per_sheet, 0) + " lb a sheet this is within the roughly 50 lb one-person lifting guideline.")
+      + " This is the board alone: fasteners, joint compound, and the framing that carries it are weighed separately. For a ceiling dead load, this weight is spread over the sheet area as the surface weight entered.",
+  };
+}
+const gypsumBoardWeightExample = { inputs: { surface_weight_psf: 2.2, sheets: 10, sheet_width_ft: 4, sheet_length_ft: 8 } };
+CONSTRUCTION_RENDERERS["gypsum-board-weight"] = _simpleRenderer({
+  citation: "Citation: weight = sheet area x surface weight x sheets, first-principles arithmetic. Surface weight is the board's own published figure (lb/ft^2): typical nominals are about 1.2 for 1/4 in, 1.4 for 3/8 in, 1.6 for 1/2 in regular, and 2.2 for 5/8 in Type X, from Gypsum Association GA-235 and manufacturer submittals. Published weights vary by product (lightweight, standard, Type X) and brand, so the manufacturer's submittal governs. The weight is of the board alone, not fasteners, compound, or framing.",
+  example: gypsumBoardWeightExample.inputs,
+  fields: [
+    { key: "surface_weight_psf", label: "Board surface weight (lb/ft²: 1/4 in ~1.2, 3/8 in ~1.4, 1/2 in ~1.6, 5/8 in Type X ~2.2)", kind: "number", default: 2.2, attrs: { step: "any", min: "0", max: "10" } },
+    { key: "sheets", label: "Number of sheets", kind: "number", default: 1, attrs: { step: "1", min: "1" } },
+    { key: "sheet_width_ft", label: "Sheet width (ft)", kind: "number", default: 4, attrs: { step: "any", min: "0" } },
+    { key: "sheet_length_ft", label: "Sheet length (ft: 8 / 9 / 10 / 12 / 16)", kind: "number", default: 8, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "t", id: "gbw-out-t", label: "Total weight", value: (r) => fmt(r.weight_lb_total, 0) + " lb" },
+    { key: "s", id: "gbw-out-s", label: "Per sheet", value: (r) => fmt(r.weight_lb_per_sheet, 1) + " lb" },
+    { key: "a", id: "gbw-out-a", label: "Total area", value: (r) => fmt(r.area_ft2_total, 0) + " ft²" },
+    { key: "n", id: "gbw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeGypsumBoardWeight,
+});

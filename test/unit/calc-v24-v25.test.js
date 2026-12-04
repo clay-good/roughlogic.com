@@ -15,7 +15,7 @@ import {
 } from "../../calc-fab.js";
 import {
   computeWeldHeatInput, computeMetalWeight, computeLayoutSquaring,
-  computeBendAllowance, computeLiquidWeight,
+  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight,
 } from "../../calc-construction.js";
 import {
   computeHorizontalCurve, computeVerticalCurve, computeEarthworkEndArea, computeSlopeStakeCutFill,
@@ -103,6 +103,20 @@ test("liquid-weight: water density, specific-gravity scaling, volume-density con
   assert.ok(near(diesel.weight_lb_total, w.weight_lb_total * 0.85, 1e-6));
   assert.ok("error" in computeLiquidWeight({ gallons: 0 }));
   assert.ok("error" in computeLiquidWeight({ gallons: 55, specific_gravity: 0 }));
+});
+
+// --- E.2c gypsum-board-weight: published 4x8 sheet weights, internal consistency ---
+test("gypsum-board-weight: 5/8 Type X and 1/2 regular 4x8 sheet weights, consistency", () => {
+  // Independent of the arithmetic: the industry-published weight of a 4x8 sheet
+  // of 5/8 in Type X (2.2 lb/ft^2) is about 70 lb, and 1/2 in regular about 51.
+  assert.ok(near(computeGypsumBoardWeight({ surface_weight_psf: 2.2, sheets: 1 }).weight_lb_per_sheet, 70, 1));
+  assert.ok(near(computeGypsumBoardWeight({ surface_weight_psf: 1.6, sheets: 1 }).weight_lb_per_sheet, 51, 1));
+  // The returned pieces hang together: total = per-sheet x sheets, area = w x l x sheets.
+  const r = computeGypsumBoardWeight({ surface_weight_psf: 2.2, sheets: 10, sheet_width_ft: 4, sheet_length_ft: 8 });
+  assert.ok(near(r.weight_lb_total, r.weight_lb_per_sheet * 10, 1e-9));
+  assert.ok(near(r.area_ft2_total, 4 * 8 * 10, 1e-9));
+  assert.ok("error" in computeGypsumBoardWeight({ surface_weight_psf: 0 }));
+  assert.ok("error" in computeGypsumBoardWeight({ sheets: 1.5 }));
 });
 
 // --- E.3 layout-squaring: check-square mode ---

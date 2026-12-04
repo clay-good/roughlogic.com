@@ -62657,3 +62657,23 @@ test("bounds: spec-v1999 computeLiquidWeight pins water, diesel, and the error s
     assert.ok("error" in _liqw(bad), JSON.stringify(bad));
   }
 });
+
+import { computeGypsumBoardWeight as _gbw } from "../../calc-construction.js";
+test("bounds: spec-v2000 computeGypsumBoardWeight pins the lift figures and the error seams", () => {
+  // 5/8 in Type X (2.2 lb/ft^2), ten 4x8 sheets: 32 ft^2 x 2.2 = 70.4 lb each, 704 lb total.
+  const ex = _gbw({ surface_weight_psf: 2.2, sheets: 10, sheet_width_ft: 4, sheet_length_ft: 8 });
+  assert.ok(Math.abs(ex.weight_lb_per_sheet - 70.4) < 1e-9, String(ex.weight_lb_per_sheet));
+  assert.ok(Math.abs(ex.weight_lb_total - 704) < 1e-9, String(ex.weight_lb_total));
+  assert.ok(Math.abs(ex.area_ft2_total - 320) < 1e-9, String(ex.area_ft2_total));
+  // A 4x12 sheet of 5/8 Type X is the ~106 lb the note names, and reads two-person.
+  const big = _gbw({ surface_weight_psf: 2.2, sheets: 1, sheet_width_ft: 4, sheet_length_ft: 12 });
+  assert.ok(Math.abs(big.weight_lb_per_sheet - 105.6) < 1e-9, String(big.weight_lb_per_sheet));
+  assert.match(big.note, /two-person lift/);
+  // A 1/2 in regular 4x8 (1.6 lb/ft^2) is 51.2 lb, just over the one-person line.
+  assert.ok(Math.abs(_gbw({ surface_weight_psf: 1.6, sheets: 1 }).weight_lb_per_sheet - 51.2) < 1e-9);
+  // The defaults are 5/8 Type X at 4x8, one sheet: 70.4 lb.
+  assert.ok(Math.abs(_gbw({}).weight_lb_total - 70.4) < 1e-9);
+  for (const bad of [{ surface_weight_psf: 0 }, { surface_weight_psf: -1 }, { surface_weight_psf: 11 }, { sheets: 1.5 }, { sheets: 0 }, { sheet_width_ft: 0 }, { sheet_width_ft: 9 }, { sheet_length_ft: 0 }, { sheet_length_ft: 21 }]) {
+    assert.ok("error" in _gbw({ surface_weight_psf: 2.2, sheets: 1, sheet_width_ft: 4, sheet_length_ft: 8, ...bad }), JSON.stringify(bad));
+  }
+});
