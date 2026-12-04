@@ -14208,3 +14208,66 @@ CONSTRUCTION_RENDERERS["wood-panel-weight"] = _simpleRenderer({
   ],
   compute: computeWoodPanelWeight,
 });
+
+// spec-v2004: the weight of a concrete masonry unit (CMU / "cinder block") for a
+// mason's lift, a pallet's load, and a wall's material weight. Weight = gross
+// block volume x percent solid x concrete density x count. A CMU's specified
+// (actual) size is its nominal size minus the 3/8 in mortar joint (ASTM C90), so
+// a nominal 8x8x16 unit is 7.625 x 7.625 x 15.625 in. Concrete density is an
+// INPUT (the ASTM C90 weight class) and percent solid is an INPUT (the unit's net
+// area) because both vary by product -- the same way metal-weight takes alloy
+// density -- so the manufacturer's listed weight governs for ordering.
+// dims: in { nominal_length_in: L, nominal_height_in: L, nominal_width_in: L, mortar_joint_in: L, percent_solid: dimensionless, density_pcf: M*L^-3, count: dimensionless } out: { weight_lb_total: M, weight_lb_per_block: M, gross_ft3: L^3, length_in: L, height_in: L, width_in: L }
+export function computeCmuBlockWeight({ nominal_length_in = 16, nominal_height_in = 8, nominal_width_in = 8, mortar_joint_in = 0.375, percent_solid = 53, density_pcf = 135, count = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(nominal_length_in > 0) || !(nominal_height_in > 0) || !(nominal_width_in > 0)) return { error: "Nominal block dimensions must be positive (in)." };
+  if (nominal_length_in > 24 || nominal_height_in > 24 || nominal_width_in > 24) return { error: "A nominal dimension above 24 in is larger than any stock CMU (24 in long is the longest common)." };
+  if (!(mortar_joint_in >= 0)) return { error: "Mortar joint must be zero or positive (in)." };
+  if (mortar_joint_in > 1) return { error: "A mortar joint above 1 in is larger than any standard bed joint (3/8 in is standard)." };
+  const length_in = nominal_length_in - mortar_joint_in;
+  const height_in = nominal_height_in - mortar_joint_in;
+  const width_in = nominal_width_in - mortar_joint_in;
+  if (!(length_in > 0) || !(height_in > 0) || !(width_in > 0)) return { error: "The mortar joint is larger than a nominal dimension, leaving no block." };
+  if (!(percent_solid > 0)) return { error: "Percent solid must be positive." };
+  if (percent_solid > 100) return { error: "Percent solid cannot exceed 100 (a solid unit is 100%)." };
+  if (!(density_pcf > 0)) return { error: "Concrete density must be positive (lb/ft^3)." };
+  if (density_pcf > 200) return { error: "Density above 200 lb/ft^3 is denser than any masonry concrete (normal-weight CMU is about 135)." };
+  if (!(count >= 1) || !Number.isInteger(count)) return { error: "Count must be a whole number of 1 or more." };
+  const gross_ft3 = (length_in / 12) * (height_in / 12) * (width_in / 12);
+  const net_fraction = percent_solid / 100;
+  const weight_lb_per_block = gross_ft3 * net_fraction * density_pcf;
+  const weight_lb_total = weight_lb_per_block * count;
+  if (![weight_lb_total, weight_lb_per_block, gross_ft3].every(Number.isFinite)) return { error: "CMU-block-weight math is not a finite value." };
+  const two_person = weight_lb_per_block > 50;
+  return {
+    weight_lb_total, weight_lb_per_block, gross_ft3,
+    length_in, height_in, width_in,
+    note: "Weight = gross block volume x percent solid x concrete density x count. A CMU's specified (actual) size is its nominal size minus the 3/8 in mortar joint (ASTM C90), so a nominal 8x8x16 unit is 7.625 x 7.625 x 15.625 in. Concrete density is the ASTM C90 weight class (lightweight under 105 lb/ft^3, medium 105 to 125, normal 125 and over; typical example values 103, 115, and 135) and percent solid is the unit's net area (a standard two-core hollow 8 in unit is about 53%; solid units are 100%) -- both vary by product, so the manufacturer's listed weight governs for ordering. "
+      + (two_person
+        ? "At " + fmt(weight_lb_per_block, 0) + " lb a block this is over the roughly 50 lb one-person lifting guideline -- a normal-weight hollow 8x8x16 is about 38 lb, so this is a heavier or larger unit."
+        : "At " + fmt(weight_lb_per_block, 0) + " lb a block this is within the roughly 50 lb one-person lifting guideline (a normal-weight hollow 8x8x16 is about 38 lb).")
+      + " This is the block alone, before mortar and any grout fill (grout is about 140 lb/ft^3 in the hollow cores).",
+  };
+}
+const cmuBlockWeightExample = { inputs: { nominal_length_in: 16, nominal_height_in: 8, nominal_width_in: 8, mortar_joint_in: 0.375, percent_solid: 53, density_pcf: 135, count: 1 } };
+CONSTRUCTION_RENDERERS["cmu-block-weight"] = _simpleRenderer({
+  citation: "Citation: weight = gross block volume x percent solid x concrete density x count, first-principles arithmetic. The specified (actual) size is the nominal size minus the 3/8 in mortar joint per ASTM C90, so a nominal 8x8x16 unit is 7.625 x 7.625 x 15.625 in. Concrete density is the ASTM C90 weight class (lightweight under 105 lb/ft^3, medium 105 to under 125, normal 125 and over), with typical example densities of 103, 115, and 135 lb/ft^3; percent solid is the unit's net area (about 53% for a standard two-core hollow 8 in unit, 100% for a solid unit). A normal-weight hollow 8x8x16 works out to about 38 lb. Both density and net area vary by product, so the manufacturer's listed weight governs. The weight is of the block alone, before mortar or grout.",
+  example: cmuBlockWeightExample.inputs,
+  fields: [
+    { key: "nominal_length_in", label: "Nominal length (in: 16 standard)", kind: "number", default: 16, attrs: { step: "any", min: "0", max: "24" } },
+    { key: "nominal_height_in", label: "Nominal height (in: 8 standard)", kind: "number", default: 8, attrs: { step: "any", min: "0", max: "24" } },
+    { key: "nominal_width_in", label: "Nominal width / thickness (in: 4 / 6 / 8 / 10 / 12)", kind: "number", default: 8, attrs: { step: "any", min: "0", max: "24" } },
+    { key: "mortar_joint_in", label: "Mortar joint (in: 3/8 = 0.375 standard)", kind: "number", default: 0.375, attrs: { step: "any", min: "0", max: "1" } },
+    { key: "percent_solid", label: "Percent solid (net area %: hollow 8 in ~53, solid 100)", kind: "number", default: 53, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "density_pcf", label: "Concrete density (lb/ft³: lightweight ~103, medium ~115, normal ~135)", kind: "number", default: 135, attrs: { step: "any", min: "0", max: "200" } },
+    { key: "count", label: "Number of blocks", kind: "number", default: 1, attrs: { step: "1", min: "1" } },
+  ],
+  outputs: [
+    { key: "b", id: "cbw-out-b", label: "Weight per block", value: (r) => fmt(r.weight_lb_per_block, 1) + " lb" },
+    { key: "t", id: "cbw-out-t", label: "Total weight", value: (r) => fmt(r.weight_lb_total, 0) + " lb" },
+    { key: "s", id: "cbw-out-s", label: "Specified size", value: (r) => fmt(r.length_in, 3) + " × " + fmt(r.height_in, 3) + " × " + fmt(r.width_in, 3) + " in" },
+    { key: "v", id: "cbw-out-v", label: "Gross volume", value: (r) => fmt(r.gross_ft3, 3) + " ft³/block" },
+    { key: "n", id: "cbw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeCmuBlockWeight,
+});

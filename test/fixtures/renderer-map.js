@@ -619,6 +619,7 @@ export const RENDERER_MAP = {
   "gypsum-board-weight": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "concrete-weight": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "wood-panel-weight": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
+  "cmu-block-weight": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "residential-framing": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "excavation-bench-plan": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "header-sizing": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },

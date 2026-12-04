@@ -62740,3 +62740,26 @@ test("bounds: spec-v2003 computeRecessedLightLayout pins the grid and the error 
     assert.ok("error" in _rll(bad), JSON.stringify(bad));
   }
 });
+
+import { computeCmuBlockWeight as _cbw } from "../../calc-construction.js";
+test("bounds: spec-v2004 computeCmuBlockWeight pins the unit weights and the error seams", () => {
+  // Normal-weight hollow 8x8x16 at 135 lb/ft^3, 53% net area is about 37.6 lb (published ~38 lb).
+  const nw = _cbw({});
+  assert.ok(Math.abs(nw.weight_lb_per_block - 37.6) < 0.1, String(nw.weight_lb_per_block));
+  assert.ok(Math.abs(nw.length_in - 15.625) < 1e-9 && Math.abs(nw.height_in - 7.625) < 1e-9 && Math.abs(nw.width_in - 7.625) < 1e-9);
+  assert.ok(Math.abs(nw.gross_ft3 - (15.625 / 12) * (7.625 / 12) * (7.625 / 12)) < 1e-9);
+  assert.match(nw.note, /within the roughly 50 lb/);
+  // Lightweight (103) about 28.7, medium (115) about 32.0.
+  assert.ok(Math.abs(_cbw({ density_pcf: 103 }).weight_lb_per_block - 28.7) < 0.1);
+  assert.ok(Math.abs(_cbw({ density_pcf: 115 }).weight_lb_per_block - 32) < 0.1);
+  // A solid normal-weight unit (~71 lb) and a 12 in unit (~57 lb) trip the over-50-lb two-person note.
+  const solid = _cbw({ percent_solid: 100 });
+  assert.ok(Math.abs(solid.weight_lb_per_block - 71) < 0.5, String(solid.weight_lb_per_block));
+  assert.match(solid.note, /over the roughly 50 lb/);
+  assert.ok(Math.abs(_cbw({ nominal_width_in: 12 }).weight_lb_per_block - 57.3) < 0.5);
+  // Count scales the total: a pallet of 90 is 90x the per-block weight.
+  assert.ok(Math.abs(_cbw({ count: 90 }).weight_lb_total - 90 * nw.weight_lb_per_block) < 1e-6);
+  for (const bad of [{ nominal_length_in: 0 }, { nominal_length_in: -1 }, { nominal_length_in: 25 }, { nominal_width_in: 0.25 }, { mortar_joint_in: -1 }, { mortar_joint_in: 1.5 }, { percent_solid: 0 }, { percent_solid: 101 }, { density_pcf: 0 }, { density_pcf: 201 }, { count: 0 }, { count: 2.5 }]) {
+    assert.ok("error" in _cbw(bad), JSON.stringify(bad));
+  }
+});

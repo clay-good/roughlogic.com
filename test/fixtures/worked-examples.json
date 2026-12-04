@@ -1,8 +1,8 @@
 {
- "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2293 of 2293 tiles.",
+ "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2294 of 2294 tiles.",
  "_updated": "2026-09-18",
  "_schema": "Each row: { tile_id, source_publisher, source_title, source_edition_or_year, source_section_or_page, verified_by, verified_on (ISO date), inputs (object), outputs (object: { name: { value, tolerance: { abs?, pct? } } }) }. Tolerance defaults per spec-v10 §5.3: code-table 1 percent or 1 unit-of-least-precision; first-principles 0.5 percent; standard-rounded sizes exact match.",
- "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2293 of 2293 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
+ "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2294 of 2294 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
  "rows": [
   {
    "tile_id": "ohms-law",
@@ -114943,6 +114943,44 @@
      "value": 32,
      "tolerance": {
       "abs": 0.01
+     }
+    }
+   }
+  },
+  {
+   "tile_id": "cmu-block-weight",
+   "source_publisher": "first-principles (gross volume x percent solid x density)",
+   "source_title": "weight = gross block volume x (percent solid/100) x concrete density (lb/ft3) x count; ASTM C90 specified size = nominal minus the 3/8 in mortar joint",
+   "source_edition_or_year": "ASTM C90 weight classes; normal-weight CMU concrete about 135 lb/ft3 (CMACN example), a standard hollow 8 in unit about 53% net area",
+   "source_section_or_page": "normal-weight hollow 8x8x16 at 135 lb/ft3, 53% solid: 0.5257 x 0.53 x 135 = 37.6 lb (about the published 38 lb)",
+   "verified_by": "rl",
+   "verified_on": "2026-12-04",
+   "inputs": {
+    "nominal_length_in": 16,
+    "nominal_height_in": 8,
+    "nominal_width_in": 8,
+    "mortar_joint_in": 0.375,
+    "percent_solid": 53,
+    "density_pcf": 135,
+    "count": 1
+   },
+   "outputs": {
+    "weight_lb_total": {
+     "value": 37.6154,
+     "tolerance": {
+      "abs": 0.01
+     }
+    },
+    "weight_lb_per_block": {
+     "value": 37.6154,
+     "tolerance": {
+      "abs": 0.01
+     }
+    },
+    "gross_ft3": {
+     "value": 0.52572,
+     "tolerance": {
+      "abs": 0.0001
      }
     }
    }

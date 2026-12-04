@@ -8466,6 +8466,18 @@ export const CITATIONS = {
       { name: "Panel alone", value: "fasteners, adhesive, and framing are separate", source: "general" },
     ],
   },
+  "cmu-block-weight": {
+    formula: "weight per block (lb) = gross volume (ft^3) x (percent solid / 100) x concrete density (lb/ft^3); gross volume = (L_actual/12) x (H_actual/12) x (W_actual/12), where each actual dimension = nominal - mortar joint; total = weight per block x count.",
+    edition: "First-principles arithmetic (net volume x density). Specified (actual) dimensions are the nominal size minus the 3/8 in mortar joint per ASTM C90, so a nominal 8x8x16 unit is 7.625 x 7.625 x 15.625 in. ASTM C90 weight classes: lightweight under 105 lb/ft^3, medium 105 to under 125, normal 125 and over; typical example densities 103, 115, and 135 lb/ft^3.",
+    freeAccess: "The arithmetic and the ASTM C90 nominal/specified-dimension convention are public; a normal-weight hollow 8x8x16 block is the widely published ~38 lb. The product's density class and net area (or its listed unit weight) are on the manufacturer's data sheet and govern.",
+    governance: GOVERNANCE.general,
+    editionNote: "Concrete density is an INPUT (the ASTM C90 weight class: lightweight under 105 lb/ft^3, medium 105 to 125, normal 125 and over, with typical example values of 103, 115, and 135) and percent solid is an INPUT (the unit's net area: about 53% for a standard two-core hollow 8 in unit, 100% for a solid unit). Both vary by product -- aggregate, configuration, and web geometry -- so the manufacturer's listed weight governs for ordering. The weight is of the block alone, before mortar and any grout fill (grout is about 140 lb/ft^3 in the hollow cores).",
+    assumptions: [
+      { name: "Specified size is nominal minus 3/8 in", value: "nominal 8x8x16 is 7.625 x 7.625 x 15.625 in", source: "ASTM C90" },
+      { name: "Concrete density is the input", value: "lightweight ~103, medium ~115, normal ~135 lb/ft^3 (C90 classes <105 / 105-125 / 125+)", source: "ASTM C90 / CMACN" },
+      { name: "Percent solid is the net area", value: "hollow two-core 8 in ~53%, solid 100%; a normal-weight hollow 8x8x16 is ~38 lb", source: "manufacturer net area" },
+    ],
+  },
   "layout-squaring": {
     formula: "Diagonal = sqrt(a^2 + b^2) (Pythagoras / the 3-4-5 rule). For a rectangle the two diagonals are equal when square, so out-of-square = |d1 - d2| and the longer diagonal's corner is the one to draw in.",
     edition: "The Pythagorean 3-4-5 right-angle layout method (public) and the standard foundation- and deck-squaring technique.",

@@ -8404,6 +8404,36 @@
    "kind": "question"
   },
   {
+   "term": "how much does a concrete block weigh",
+   "target": "cmu-block-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a cinder block weigh",
+   "target": "cmu-block-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how heavy is a concrete block",
+   "target": "cmu-block-weight",
+   "kind": "question"
+  },
+  {
+   "term": "cmu block weight",
+   "target": "cmu-block-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "weight of an 8 inch cmu",
+   "target": "cmu-block-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a cmu weigh",
+   "target": "cmu-block-weight",
+   "kind": "question"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"

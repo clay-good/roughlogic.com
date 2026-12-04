@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2293,
-  "covered_count": 2232,
+  "total_tiles": 2294,
+  "covered_count": 2234,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -297,6 +297,7 @@
     "closet-shelf-takeoff",
     "closing-costs",
     "clutch-engagement-energy",
+    "cmu-block-weight",
     "cmu-grout-volume",
     "cmu-shear-wall",
     "cmu-wall-axial",
@@ -1506,6 +1507,7 @@
     "rebar-weight-takeoff",
     "receiver-pump-up-time",
     "receiver-pumpdown-capacity",
+    "recessed-light-layout",
     "recipe-scale",
     "recirc-loop-sizing",
     "recirc-pump-head",

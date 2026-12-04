@@ -1651,6 +1651,7 @@ cross-check.
 | calc-construction.js | `computeCarpetTakeoff` | `{ area_sf = 900, waste_pct = 10, roll_width_ft = 12 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeChainLinkFenceTakeoff` | `{ perimeter_ft = 200, height_ft = 4, gate_width_ft = 0, corners = 4, line_pos...` | _ | _ | _ |
 | calc-construction.js | `computeChipSealMcleod` | `{ median_size_in = 0, flakiness_index_pct = 0, loose_unit_weight_pcf = 0, bul...` | _ | _ | _ |
+| calc-construction.js | `computeCmuBlockWeight` | `{ nominal_length_in = 16, nominal_height_in = 8, nominal_width_in = 8, mortar...` | _ | _ | _ |
 | calc-construction.js | `computeCmuGroutVolume` | `{ wall_len_ft = 0, wall_ht_ft = 0, core_spacing_in = 0, core_area_in2 = 24, b...` | _ | _ | _ |
 | calc-construction.js | `computeCoAlarmPlacement` | `{ sleeping_areas = 1, bedrooms_with_appliance = 0, has_fuel_appliance = "yes"...` | _ | _ | _ |
 | calc-construction.js | `computeCoatingCoverageDft` | `{ vol_solids_pct, dft_mils, area_ft2, loss_pct = 35, reduction_pct = 0, wet_r...` | _ | _ | _ |
@@ -3964,7 +3965,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2548.
+Row count: 2549.
 
 <!-- END function-corpus-v14 -->
 
@@ -4755,7 +4756,7 @@ per spec-v14 §13.1 second paragraph.
 | `water-extraction-rate` | Water Extraction Volume, Time, and Waste-Tank Dumps | Project (first-principles); standing + absorbed; wand time = total / gpm | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `wood-emc` | Equilibrium Moisture Content of Wood | USDA Forest Products Laboratory Wood ...; spec-v119 section 2.1 pinned example (textbook ~9.1%) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 
-### Group E Construction (647 tiles)
+### Group E Construction (648 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -4832,6 +4833,7 @@ per spec-v14 §13.1 second paragraph.
 | `circulating-load-ratio` | Grinding Circuit Circulating Load (Two-Product Formula) | Project (first-principles); U/O = (70 - 40)/(40 - 25) = 2.00 (200%); 100 st/h new fee... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `close-interval-survey-readings` | Close Interval Survey Planning | Project (first-principles); NACE SP0207 governs | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `closet-shelf-takeoff` | Closet Rod and Shelf Takeoff | takeoff arithmetic; 6-ft single + 4-ft double + 3-ft linen (4 shelves), 32-in... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
+| `cmu-block-weight` | Concrete Block (CMU) Weight | first-principles (gross volume x perc...; normal-weight hollow 8x8x16 at 135 lb/ft3, 53% solid: 0.5... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `cmu-grout-volume` | CMU Grout Volume (Partial and Full Grout) | TMS 602 / ACI 530.1, NCMA TEK; spec-v212 section 2.1 pinned example (partial grout, 24 i... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `cmu-shear-wall` | Reinforced CMU Shear Wall In-Plane Shear (TMS 402 ASD) | TMS 402-16 (ACI 530 / ASCE 5) via Mas...; spec-v270 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `cmu-wall-axial` | Reinforced CMU Wall Axial Compression (TMS 402 ASD) | TMS 402-16 (ACI 530 / ASCE 5) via Mas...; spec-v271 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
@@ -6430,6 +6432,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2293. Fixture-covered or reference-cadence: 2293 / 2293.
+Tile count: 2294. Fixture-covered or reference-cadence: 2294 / 2294.
 
 <!-- END tile-index-v14 -->

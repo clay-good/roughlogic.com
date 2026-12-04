@@ -15,7 +15,7 @@ import {
 } from "../../calc-fab.js";
 import {
   computeWeldHeatInput, computeMetalWeight, computeLayoutSquaring,
-  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight, computeWoodPanelWeight,
+  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight, computeWoodPanelWeight, computeCmuBlockWeight,
 } from "../../calc-construction.js";
 import {
   computeHorizontalCurve, computeVerticalCurve, computeEarthworkEndArea, computeSlopeStakeCutFill,
@@ -154,6 +154,34 @@ test("wood-panel-weight: a 3/4 in plywood sheet, OSB, half-inch, consistency", (
   assert.ok("error" in computeWoodPanelWeight({ density_pcf: 0 }));
   assert.ok("error" in computeWoodPanelWeight({ density_pcf: 100 }));
   assert.ok("error" in computeWoodPanelWeight({ sheets: 1.5 }));
+});
+
+// --- E.2f cmu-block-weight: published CMU unit weights, ASTM C90 dims, consistency ---
+test("cmu-block-weight: normal/medium/light 8x8x16, solid, 12 in, consistency", () => {
+  // Independent of the arithmetic: a normal-weight hollow 8x8x16 unit (135 lb/ft^3,
+  // ~53% net area) is the widely published ~38 lb.
+  assert.ok(near(computeCmuBlockWeight().weight_lb_per_block, 37.6, 1));
+  // Lightweight (103) and medium (115) units fall below it.
+  assert.ok(near(computeCmuBlockWeight({ density_pcf: 103 }).weight_lb_per_block, 28.7, 1));
+  assert.ok(near(computeCmuBlockWeight({ density_pcf: 115 }).weight_lb_per_block, 32, 1));
+  // A solid normal-weight 8x8x16 is about 71 lb; a 12 in normal-weight unit about 57 lb.
+  assert.ok(near(computeCmuBlockWeight({ percent_solid: 100 }).weight_lb_per_block, 71, 1));
+  assert.ok(near(computeCmuBlockWeight({ nominal_width_in: 12 }).weight_lb_per_block, 57.3, 1));
+  // ASTM C90: specified size is nominal minus the 3/8 in mortar joint.
+  const d = computeCmuBlockWeight();
+  assert.ok(near(d.length_in, 15.625, 1e-9) && near(d.height_in, 7.625, 1e-9) && near(d.width_in, 7.625, 1e-9));
+  // Pieces hang together: gross = product of actual dims /12; per block = gross x solid x density; total = per block x count.
+  const r = computeCmuBlockWeight({ count: 90 });
+  assert.ok(near(r.gross_ft3, (15.625 / 12) * (7.625 / 12) * (7.625 / 12), 1e-9));
+  assert.ok(near(r.weight_lb_per_block, r.gross_ft3 * 0.53 * 135, 1e-9));
+  assert.ok(near(r.weight_lb_total, 90 * r.weight_lb_per_block, 1e-9));
+  assert.ok("error" in computeCmuBlockWeight({ nominal_length_in: 0 }));
+  assert.ok("error" in computeCmuBlockWeight({ percent_solid: 0 }));
+  assert.ok("error" in computeCmuBlockWeight({ percent_solid: 120 }));
+  assert.ok("error" in computeCmuBlockWeight({ density_pcf: 0 }));
+  assert.ok("error" in computeCmuBlockWeight({ density_pcf: 300 }));
+  assert.ok("error" in computeCmuBlockWeight({ count: 1.5 }));
+  assert.ok("error" in computeCmuBlockWeight({ nominal_width_in: 0.25 }));
 });
 
 // --- E.3 layout-squaring: check-square mode ---

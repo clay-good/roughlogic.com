@@ -540,6 +540,7 @@ export const TOOL_MODULES = (() => {
     "gypsum-board-weight",
     "concrete-weight",
     "wood-panel-weight",
+    "cmu-block-weight",
     // v8
     "residential-framing",
     // v9
