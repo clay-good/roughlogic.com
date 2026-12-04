@@ -62638,3 +62638,22 @@ test("bounds: spec-v1997 computeApplianceEnergyCost pins the Extension example a
     assert.ok("error" in _aec(bad), JSON.stringify(bad));
   }
 });
+
+import { computeLiquidWeight as _liqw } from "../../calc-construction.js";
+test("bounds: spec-v1999 computeLiquidWeight pins water, diesel, and the error seams", () => {
+  // Water weighs 8.34 lb/gal, so a full 55-gallon drum is 458.7 lb.
+  const drum = _liqw({ gallons: 55, specific_gravity: 1 });
+  assert.ok(Math.abs(drum.weight_lb_total - 458.7) < 1e-9, String(drum.weight_lb_total));
+  assert.ok(Math.abs(drum.weight_lb_per_gal - 8.34) < 1e-12, String(drum.weight_lb_per_gal));
+  assert.ok(Math.abs(drum.cubic_feet - 55 * 231 / 1728) < 1e-9, String(drum.cubic_feet));
+  assert.ok(Math.abs(drum.density_pcf - 8.34 * 1728 / 231) < 1e-9, String(drum.density_pcf));
+  // One gallon of water is 8.34 lb; that is the per-gallon figure itself.
+  assert.ok(Math.abs(_liqw({ gallons: 1, specific_gravity: 1 }).weight_lb_total - 8.34) < 1e-12);
+  // Specific gravity scales it linearly: 100 gal of diesel (0.85) is 708.9 lb.
+  assert.ok(Math.abs(_liqw({ gallons: 100, specific_gravity: 0.85 }).weight_lb_total - 708.9) < 1e-9);
+  // The default specific gravity is water, so a bare volume reads as water.
+  assert.ok(Math.abs(_liqw({ gallons: 55 }).weight_lb_total - 458.7) < 1e-9);
+  for (const bad of [{ gallons: 0 }, { gallons: -5 }, { gallons: 10, specific_gravity: 0 }, { gallons: 10, specific_gravity: -1 }, { gallons: 10, specific_gravity: 26 }]) {
+    assert.ok("error" in _liqw(bad), JSON.stringify(bad));
+  }
+});

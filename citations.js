@@ -8406,6 +8406,19 @@ export const CITATIONS = {
       { name: "Alloy density", value: "published nominal lb/in^3 by alloy, or user-supplied", source: "alloy reference" },
     ],
   },
+  // spec-v1999: the weight of a volume of water or another liquid.
+  "liquid-weight": {
+    formula: "weight = volume (US gallons) x 8.34 lb/gal x specific gravity; density per gallon = 8.34 x specific gravity; density per cubic foot = that x 7.48052 gal/ft^3; cubic feet = gallons / 7.48052.",
+    edition: "Water weighs 8.34 lb per US gallon (about 62.4 lb/ft^3) at ordinary temperature, a defined physical constant; the weight of any other liquid is its specific gravity times that. Standard engineering and NIST references.",
+    freeAccess: "The density of water is a published physical constant; a liquid's specific gravity is from its own data sheet, and its measured density governs where temperature or dissolved load matters.",
+    governance: GOVERNANCE.general,
+    editionNote: "Single-edition (a physical constant plus a specific gravity). This weighs the LIQUID only -- the tank, drum, or pipe that holds it is weighed separately and added. Water is 8.34 lb/gal at ordinary temperature; it is about 0.5% lighter at 120 F than at 60 F, and a dissolved or suspended solids load raises the specific gravity, so where either is large the fluid's own measured density is the figure to use. Volume comes from the pipe- or tank-volume tiles, which report gallons.",
+    assumptions: [
+      { name: "Water is 8.34 lb/gal", value: "about 62.4 lb/ft^3 at ordinary temperature", source: "NIST / standard engineering reference" },
+      { name: "Specific gravity scales it", value: "1.03 seawater, 0.85 diesel, 0.79 gasoline, 13.6 mercury", source: "liquid data sheet" },
+      { name: "Contents only", value: "the vessel is weighed separately and added", source: "general" },
+    ],
+  },
   "layout-squaring": {
     formula: "Diagonal = sqrt(a^2 + b^2) (Pythagoras / the 3-4-5 rule). For a rectangle the two diagonals are equal when square, so out-of-square = |d1 - d2| and the longer diagonal's corner is the one to draw in.",
     edition: "The Pythagorean 3-4-5 right-angle layout method (public) and the standard foundation- and deck-squaring technique.",

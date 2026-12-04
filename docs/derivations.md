@@ -1723,6 +1723,7 @@ cross-check.
 | calc-construction.js | `computeJoistNotchBoreLimit` | `{ joist_depth_in = 9.25 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeLandingCheck` | `{ landing_depth_in = 0, landing_width_in = 0, flight_width_in = 36, threshold...` | _ | _ | _ |
 | calc-construction.js | `computeLayoutSquaring` | `{ mode, side_a, side_b, diag1, diag2, tolerance = 0, sym_left = 0, sym_right ...` | _ | _ | _ |
+| calc-construction.js | `computeLiquidWeight` | `{ gallons = 55, specific_gravity = 1 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeLumberSpan` | `{ species_grade, nominal_size, total_load_psf, tributary_width_in = 16, defle...` | _ | _ | _ |
 | calc-construction.js | `computeMasonryControlJointLayout` | `{ wall_length_ft = 80, wall_height_ft = 16, max_spacing_cap_ft = 25 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeMasonryCount` | `{ wall_area_ft2, unit_type, mortar_joint_in = 0.375, waste_factor = 0.05, was...` | _ | _ | _ |
@@ -3958,7 +3959,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2542.
+Row count: 2543.
 
 <!-- END function-corpus-v14 -->
 
@@ -4748,7 +4749,7 @@ per spec-v14 §13.1 second paragraph.
 | `water-extraction-rate` | Water Extraction Volume, Time, and Waste-Tank Dumps | Project (first-principles); standing + absorbed; wand time = total / gpm | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `wood-emc` | Equilibrium Moisture Content of Wood | USDA Forest Products Laboratory Wood ...; spec-v119 section 2.1 pinned example (textbook ~9.1%) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 
-### Group E Construction (643 tiles)
+### Group E Construction (644 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5038,6 +5039,7 @@ per spec-v14 §13.1 second paragraph.
 | `lidar-point-density` | LiDAR Point Density and Flight Line Spacing | Project (first-principles); the standards named in the tile citation govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `liquefaction-screening` | Liquefaction Triggering Screening (Seed-Idriss CSR) | Seed-Idriss; spec-v416 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `liquid-pipeline-station-spacing` | Liquid Pipeline Friction Loss and Pump Station Spacing | Project (first-principles); the standards named in the tile citation govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
+| `liquid-weight` | Liquid Weight by Volume | first-principles (volume x unit weigh...; a full 55-gallon drum of water: 55 x 8.34 = 458.7 lb, in ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `loader-production` | Wheel-Loader / Excavator Bucket Production Rate | Caterpillar Performance Handbook cycl...; 3.5 lcy bucket, 0.95 fill, 0.50 min cycle, 50-min hour, 8... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `locate-depth-offset` | Utility Locate Depth Cross-Check and Distortion Screen | Project (first-principles); exposing the utility establishes position and depth | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `lock-backset-strike-layout` | Lock Backset, Bore, Stile, and Strike Layout | Project (first-principles); the lock manufacturer's template governs | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
@@ -6419,6 +6421,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2288. Fixture-covered or reference-cadence: 2288 / 2288.
+Tile count: 2289. Fixture-covered or reference-cadence: 2289 / 2289.
 
 <!-- END tile-index-v14 -->

@@ -15,7 +15,7 @@ import {
 } from "../../calc-fab.js";
 import {
   computeWeldHeatInput, computeMetalWeight, computeLayoutSquaring,
-  computeBendAllowance,
+  computeBendAllowance, computeLiquidWeight,
 } from "../../calc-construction.js";
 import {
   computeHorizontalCurve, computeVerticalCurve, computeEarthworkEndArea, computeSlopeStakeCutFill,
@@ -88,6 +88,21 @@ test("metal-weight: tube and hex cross sections, kg round-trip", () => {
   const r = computeMetalWeight({ shape: "plate", width_in: 12, thickness_in: 1, length_in: 120, quantity: 1, density_lb_in3: 0.2836 });
   assert.ok(near(r.weight_total_kg, 408.384 * 0.453592, 1e-2));
   assert.ok("error" in computeMetalWeight({ shape: "plate", width_in: 12, thickness_in: 1, length_in: 120, quantity: 1, density_lb_in3: -1 }));
+});
+
+// --- E.2b liquid-weight: water density cross-check, SG scaling, internal consistency ---
+test("liquid-weight: water density, specific-gravity scaling, volume-density consistency", () => {
+  const w = computeLiquidWeight({ gallons: 55, specific_gravity: 1 });
+  // Independent of the per-gallon constant the spec pins: water is ~62.4 lb/ft^3
+  // (the standard density of water), which the gallon figure has to land on.
+  assert.ok(near(w.density_pcf, 62.4, 0.05));
+  // The returned pieces must hang together: total = cubic feet x density.
+  assert.ok(near(w.weight_lb_total, w.cubic_feet * w.density_pcf, 1e-6));
+  // Specific gravity scales the weight linearly; diesel (0.85) is lighter.
+  const diesel = computeLiquidWeight({ gallons: 55, specific_gravity: 0.85 });
+  assert.ok(near(diesel.weight_lb_total, w.weight_lb_total * 0.85, 1e-6));
+  assert.ok("error" in computeLiquidWeight({ gallons: 0 }));
+  assert.ok("error" in computeLiquidWeight({ gallons: 55, specific_gravity: 0 }));
 });
 
 // --- E.3 layout-squaring: check-square mode ---

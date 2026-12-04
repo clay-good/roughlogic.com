@@ -773,6 +773,7 @@ export const COMPUTE_MAP = {
   "conduit-90-stub": { module: "../../calc-fab.js", fn: "computeConduit90Stub" },
   "weld-heat-input": { module: "../../calc-construction.js", fn: "computeWeldHeatInput" },
   "metal-weight": { module: "../../calc-construction.js", fn: "computeMetalWeight" },
+  "liquid-weight": { module: "../../calc-construction.js", fn: "computeLiquidWeight" },
   "layout-squaring": { module: "../../calc-construction.js", fn: "computeLayoutSquaring" },
   "rolling-offset": { module: "../../calc-cross.js", fn: "computeRollingOffset" },
   "speaker-impedance": { module: "../../calc-stage.js", fn: "computeSpeakerImpedance" },

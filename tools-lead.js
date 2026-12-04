@@ -347,6 +347,7 @@ export const TOOLS = [
   {"id":"point-load-bearing","name":"Bearing Length on a Wood Plate","group":"E","trades":["carpentry"],"desc":"Required bearing length and actual compression-perpendicular-to-grain stress for a point load on a wood plate, with a pass/fail against the allowable Fc-perp."},
   {"id":"column-buckling-wood","name":"Wood Column Capacity (Slenderness)","group":"E","trades":["carpentry"],"desc":"Slenderness ratio, column stability factor Cp, allowable Fc-prime, and allowable axial capacity for a solid rectangular sawn-lumber column via the NDS Cp / Euler buckling basis."},
   {"id":"beam-reactions","name":"Simple-Span Beam Reactions and Max Moment","group":"E","trades":["carpentry"],"desc":"Reactions, max shear, and max moment for a simple-span beam under uniform and point loads.","more":1},
+  {"id":"liquid-weight","name":"Liquid Weight by Volume","group":"E","trades":["carpentry","plumbing"],"desc":"The weight of the water or other liquid in a tank, drum, or line, the dead load a rigger, plumber, and structural reviewer all have to carry.","more":1},
   {"id":"fire-friction","name":"Fire Hose Friction Loss","group":"F","trades":["fire"],"desc":"Friction loss through a hose lay, from its diameter, length, and flow.","more":1},
   {"id":"pdp","name":"Pump Discharge Pressure","group":"F","trades":["fire"],"desc":"Required PDP from nozzle, friction, elevation."},
   {"id":"hydrant-flow","name":"Hydrant Flow","group":"F","trades":["fire"],"desc":"GPM from Pitot pressure and outlet diameter."},

@@ -434,10 +434,10 @@ than sitting here misinforming a reader for three months.
 
 | Figure | Live |
 | --- | --- |
-| Calculators (tiles) in `TOOLS` | **2288 live tiles** |
+| Calculators (tiles) in `TOOLS` | **2289 live tiles** |
 | Active catalog groups | **21 live groups** |
 | `calc-*.js` modules | **123 live calc modules** |
-| Sitemap URLs (one per tile, one per group hub, home, catalog hub, corrections log) | **2313 live sitemap URLs** |
+| Sitemap URLs (one per tile, one per group hub, home, catalog hub, corrections log) | **2314 live sitemap URLs** |
 
 ### Gates
 

@@ -14013,3 +14013,46 @@ CONSTRUCTION_RENDERERS["work-zone-buffer-space"] = _simpleRenderer({
   ],
   compute: computeWorkZoneBufferSpace,
 });
+
+// spec-v1999: the weight of a volume of water or another liquid. Water weighs
+// 8.34 lb per US gallon (about 62.4 lb/ft^3) at ordinary temperatures, and the
+// weight of any other liquid is its specific gravity times that. This is the
+// liquid sibling of metal-weight and lumber-weight -- the number a rigger needs
+// before picking a filled tank or drum, a plumber for the dead load of a full
+// line, and an estimator for a water delivery. Volume is entered in US gallons
+// (the pipe- and tank-volume tiles report gallons); the ft^3 figure follows at
+// 7.48052 gal/ft^3.
+const _LIQUID_WATER_LB_PER_GAL = 8.34;   // US water at ordinary temperature (repo convention)
+const _GAL_PER_CU_FT = 1728 / 231;       // 7.48052, exact (231 in^3/gal)
+// dims: in { gallons: L^3, specific_gravity: dimensionless } out: { weight_lb_total: M, weight_lb_per_gal: M*L^-3, density_pcf: M*L^-3, cubic_feet: L^3 }
+export function computeLiquidWeight({ gallons = 55, specific_gravity = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(gallons > 0)) return { error: "Volume must be positive (US gallons)." };
+  if (!(specific_gravity > 0)) return { error: "Specific gravity must be positive (water is 1.0)." };
+  if (specific_gravity > 25) return { error: "Specific gravity above 25 is denser than any liquid (mercury, the densest common one, is about 13.6)." };
+  const weight_lb_per_gal = _LIQUID_WATER_LB_PER_GAL * specific_gravity;
+  const weight_lb_total = gallons * weight_lb_per_gal;
+  const cubic_feet = gallons / _GAL_PER_CU_FT;
+  const density_pcf = weight_lb_per_gal * _GAL_PER_CU_FT;
+  if (![weight_lb_total, weight_lb_per_gal, cubic_feet, density_pcf].every(Number.isFinite)) return { error: "Liquid-weight math is not a finite value." };
+  return {
+    weight_lb_total, weight_lb_per_gal, density_pcf, cubic_feet,
+    note: "Weight = volume x " + _LIQUID_WATER_LB_PER_GAL + " lb/gal x specific gravity. Water is 8.34 lb per US gallon (about 62.4 lb/ft^3) at ordinary temperature; a specific gravity scales that for another liquid -- about 1.03 for seawater, 0.85 for diesel, 0.79 for gasoline, 1.84 for concentrated sulphuric acid, 13.6 for mercury. This is the weight of the LIQUID only: the tank, drum, or pipe that holds it is weighed separately and added. A filled vessel is a dead load a rigger, a plumber sizing supports, and a structural reviewer all have to carry. Temperature moves the figure a little (water is about 0.5% lighter at 120 F than at 60 F) and a dissolved or suspended solids load raises the specific gravity; where either matters, the fluid's own measured density governs.",
+  };
+}
+const liquidWeightExample = { inputs: { gallons: 55, specific_gravity: 1 } };
+CONSTRUCTION_RENDERERS["liquid-weight"] = _simpleRenderer({
+  citation: "Citation: the weight of water is a defined physical constant -- 8.34 lb per US gallon, about 62.4 lb/ft^3, at ordinary temperature (NIST and standard engineering references). The weight of any other liquid is its specific gravity times that. Volume is entered in US gallons; 1 ft^3 is 7.48052 gallons. The weight is of the liquid alone; the vessel is added separately, and the fluid's measured density governs where temperature or dissolved load matters.",
+  example: liquidWeightExample.inputs,
+  fields: [
+    { key: "gallons", label: "Volume (US gallons)", kind: "number", default: 55, attrs: { step: "any", min: "0" } },
+    { key: "specific_gravity", label: "Specific gravity (water 1.0 / seawater 1.03 / diesel 0.85 / gasoline 0.79)", kind: "number", default: 1, attrs: { step: "any", min: "0", max: "25" } },
+  ],
+  outputs: [
+    { key: "t", id: "liqw-out-t", label: "Weight of the liquid", value: (r) => fmt(r.weight_lb_total, 1) + " lb" },
+    { key: "d", id: "liqw-out-d", label: "Density", value: (r) => fmt(r.weight_lb_per_gal, 2) + " lb/gal, " + fmt(r.density_pcf, 1) + " lb/ft³" },
+    { key: "v", id: "liqw-out-v", label: "Volume", value: (r) => fmt(r.cubic_feet, 2) + " ft³" },
+    { key: "n", id: "liqw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeLiquidWeight,
+});

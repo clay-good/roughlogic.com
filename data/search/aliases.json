@@ -8344,6 +8344,36 @@
    "kind": "industry"
   },
   {
+   "term": "liquid weight",
+   "target": "liquid-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "how much does a gallon of water weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of water in a tank",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a drum of water weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of water per gallon",
+   "target": "liquid-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "weight of fuel or diesel by volume",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
    "term": "max moment",
    "target": "beam-reactions",
    "kind": "redirect"

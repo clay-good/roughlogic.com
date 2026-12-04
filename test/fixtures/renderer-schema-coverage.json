@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2288,
-  "covered_count": 2228,
+  "total_tiles": 2289,
+  "covered_count": 2229,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -1059,6 +1059,7 @@
     "linear-system-2x2",
     "liquefaction-screening",
     "liquid-pipeline-station-spacing",
+    "liquid-weight",
     "litter-carry-team",
     "livestock-dry-matter-intake",
     "livestock-water-requirement",

@@ -150,7 +150,7 @@ const _TILES = [
   ["water-supply-duration", "F"],
   ["point-load-bearing", "E"],
   ["column-buckling-wood", "E"],
-  ["beam-reactions", "E"],
+  ["beam-reactions", "E"], ["liquid-weight", "E"],
   ["grains-removed", "D"],
   ["evaporation-load", "D"],
   ["economizer-savings-hours", "C"],
