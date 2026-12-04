@@ -1083,6 +1083,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `computeFirewoodCord` in `calc-arborist.js` -- **function value hold** | stacked volume/128 ft^3 = cords. 4x4x8 ft -> 1 cord. Only the generic sweeps drove it. `test/unit/arborist-firewood-cord.test.js` authors the expected values from the published standard, not the code. |
 | `computeTreeHeightClinometer` in `calc-arborist.js` -- **function value hold** | height=D(top%-base%)/100 (percent-grade scale), base below eye adds. 100 ft/55/-7 -> 62 ft. Only the generic sweeps drove it. `test/unit/arborist-tree-height-clinometer.test.js` authors the expected values from the published standard, not the code. |
 | `computeFellingNotchHinge` in `calc-arborist.js` -- **function value hold** | notch depth=dia pct/100, hinge thick=dia 0.10, hinge width=min(dia 0.80, 2 sqrt(depth(dia-depth))). 24in/22% -> 5.28 depth, 2.4 hinge, 19.2 width. Only the generic sweeps drove it. `test/unit/arborist-felling-notch-hinge.test.js` authors the expected values from the published standard, not the code. |
+| `computePortaWrapFriction` in `calc-arborist.js` -- **function value hold** | capstan hold=load exp(-mu n 2pi); more wraps hold less. 500 lb/0.25 mu -> 3 wraps 23.05 lb held. Only the generic sweeps drove it. `test/unit/arborist-porta-wrap-friction.test.js` authors the expected values from the published standard, not the code. |
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
