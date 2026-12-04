@@ -14151,3 +14151,60 @@ CONSTRUCTION_RENDERERS["concrete-weight"] = _simpleRenderer({
   ],
   compute: computeConcreteWeight,
 });
+
+// spec-v2002: the weight of wood structural panels (plywood, OSB, particleboard,
+// MDF) for lifting a sheet by hand, the dead load of a sheathed deck, and a
+// demolition haul. Weight = area x (thickness/12) x panel density x sheets.
+// Panel density is an INPUT because it varies by product and species -- softwood
+// plywood runs about 34 to 37 lb/ft^3, OSB about 40 to 45, and MDF about 48 --
+// the same way metal-weight takes alloy density. A nominal 3/4 in panel is
+// 23/32 in (0.71875 in) actual, and published sheet weights use the actual
+// thickness.
+// dims: in { thickness_in: L, density_pcf: M*L^-3, sheets: dimensionless, sheet_width_ft: L, sheet_length_ft: L } out: { weight_lb_total: M, weight_lb_per_sheet: M, surface_weight_psf: M*L^-2, area_ft2_total: L^2 }
+export function computeWoodPanelWeight({ thickness_in = 0.71875, density_pcf = 36, sheets = 1, sheet_width_ft = 4, sheet_length_ft = 8 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(thickness_in > 0)) return { error: "Panel thickness must be positive (in)." };
+  if (thickness_in > 3) return { error: "Thickness above 3 in is thicker than any stock wood panel (1-1/8 in is the thickest common)." };
+  if (!(density_pcf > 0)) return { error: "Panel density must be positive (lb/ft^3)." };
+  if (density_pcf > 80) return { error: "Density above 80 lb/ft^3 is denser than any wood panel (MDF, the heaviest, is about 48)." };
+  if (!(sheets >= 1) || !Number.isInteger(sheets)) return { error: "Sheets must be a whole number of 1 or more." };
+  if (!(sheet_width_ft > 0)) return { error: "Sheet width must be positive (ft)." };
+  if (sheet_width_ft > 8) return { error: "Sheet width above 8 ft is wider than any stock wood panel (4 ft is standard)." };
+  if (!(sheet_length_ft > 0)) return { error: "Sheet length must be positive (ft)." };
+  if (sheet_length_ft > 20) return { error: "Sheet length above 20 ft is longer than any stock wood panel (10 ft is the longest common)." };
+  const area_ft2_each = sheet_width_ft * sheet_length_ft;
+  const area_ft2_total = area_ft2_each * sheets;
+  const surface_weight_psf = (thickness_in / 12) * density_pcf;
+  const weight_lb_per_sheet = area_ft2_each * surface_weight_psf;
+  const weight_lb_total = weight_lb_per_sheet * sheets;
+  if (![weight_lb_total, weight_lb_per_sheet, surface_weight_psf, area_ft2_total].every(Number.isFinite)) return { error: "Wood-panel-weight math is not a finite value." };
+  const two_person = weight_lb_per_sheet > 50;
+  return {
+    weight_lb_total, weight_lb_per_sheet, surface_weight_psf, area_ft2_total,
+    note: "Weight = sheet area x thickness x panel density x sheets. Panel density (lb/ft^3) is the product's own figure: softwood plywood runs about 34 to 37, OSB about 40 to 45, particleboard about 45, and MDF about 48 (USDA Wood Handbook and APA panel data; it varies by species, resin, and moisture, so a manufacturer's listed weight governs for ordering). A nominal 3/4 in panel is 23/32 in (0.71875 in) actual. "
+      + (two_person
+        ? "At " + fmt(weight_lb_per_sheet, 0) + " lb a sheet this is a two-person lift (over the roughly 50 lb one-person guideline) -- a 4x8 sheet of 23/32 in OSB is about 78 lb."
+        : "At " + fmt(weight_lb_per_sheet, 0) + " lb a sheet this is within the roughly 50 lb one-person lifting guideline.")
+      + " This is the panel alone: fasteners, adhesive, and the framing that carries it are weighed separately. For a deck dead load, this weight is spread over the sheet area as the surface weight shown.",
+  };
+}
+const woodPanelWeightExample = { inputs: { thickness_in: 0.71875, density_pcf: 36, sheets: 1, sheet_width_ft: 4, sheet_length_ft: 8 } };
+CONSTRUCTION_RENDERERS["wood-panel-weight"] = _simpleRenderer({
+  citation: "Citation: weight = sheet area x (thickness/12) x panel density x sheets, first-principles arithmetic. Panel density is the product's own figure (lb/ft^3): softwood plywood about 34 to 37, OSB about 40 to 45, particleboard about 45, and MDF about 48, from the USDA Wood Handbook and APA panel data. A nominal 3/4 in panel is 23/32 in (0.71875 in) actual, so a 4x8 sheet of 3/4 in softwood plywood is about 70 lb (APA's 2.2 lb/ft^2 dead-load value). Density varies by species, resin, and moisture, so the manufacturer's listed weight governs. The weight is of the panel alone, not fasteners, adhesive, or framing.",
+  example: woodPanelWeightExample.inputs,
+  fields: [
+    { key: "thickness_in", label: "Panel thickness (in: 3/4 = 23/32 actual = 0.71875, 1/2 = 0.5, 7/16 OSB = 0.4375)", kind: "number", default: 0.71875, attrs: { step: "any", min: "0", max: "3" } },
+    { key: "density_pcf", label: "Panel density (lb/ft³: softwood plywood ~36, OSB ~42, MDF ~48)", kind: "number", default: 36, attrs: { step: "any", min: "0", max: "80" } },
+    { key: "sheets", label: "Number of sheets", kind: "number", default: 1, attrs: { step: "1", min: "1" } },
+    { key: "sheet_width_ft", label: "Sheet width (ft)", kind: "number", default: 4, attrs: { step: "any", min: "0" } },
+    { key: "sheet_length_ft", label: "Sheet length (ft: 8 / 9 / 10)", kind: "number", default: 8, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "t", id: "wpw-out-t", label: "Total weight", value: (r) => fmt(r.weight_lb_total, 0) + " lb" },
+    { key: "s", id: "wpw-out-s", label: "Per sheet", value: (r) => fmt(r.weight_lb_per_sheet, 1) + " lb" },
+    { key: "p", id: "wpw-out-p", label: "Surface weight", value: (r) => fmt(r.surface_weight_psf, 2) + " lb/ft²" },
+    { key: "a", id: "wpw-out-a", label: "Total area", value: (r) => fmt(r.area_ft2_total, 0) + " ft²" },
+    { key: "n", id: "wpw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeWoodPanelWeight,
+});

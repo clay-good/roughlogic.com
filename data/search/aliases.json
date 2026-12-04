@@ -8379,6 +8379,31 @@
    "kind": "industry"
   },
   {
+   "term": "how much does a sheet of plywood weigh",
+   "target": "wood-panel-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a sheet of osb weigh",
+   "target": "wood-panel-weight",
+   "kind": "question"
+  },
+  {
+   "term": "plywood weight",
+   "target": "wood-panel-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "weight of a 4x8 sheet of plywood",
+   "target": "wood-panel-weight",
+   "kind": "question"
+  },
+  {
+   "term": "osb panel weight per sheet",
+   "target": "wood-panel-weight",
+   "kind": "question"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"

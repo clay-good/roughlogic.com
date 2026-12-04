@@ -15,7 +15,7 @@ import {
 } from "../../calc-fab.js";
 import {
   computeWeldHeatInput, computeMetalWeight, computeLayoutSquaring,
-  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight,
+  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight, computeWoodPanelWeight,
 } from "../../calc-construction.js";
 import {
   computeHorizontalCurve, computeVerticalCurve, computeEarthworkEndArea, computeSlopeStakeCutFill,
@@ -133,6 +133,27 @@ test("concrete-weight: a cubic yard of normal-weight concrete, consistency, ligh
   assert.ok(near(computeConcreteWeight({ cubic_yards: 1, density_pcf: 110 }).weight_lb, 2970, 1e-9));
   assert.ok("error" in computeConcreteWeight({ cubic_yards: 0 }));
   assert.ok("error" in computeConcreteWeight({ cubic_yards: 1, density_pcf: 400 }));
+});
+
+// --- E.2e wood-panel-weight: published 4x8 plywood/OSB sheet weights, consistency ---
+test("wood-panel-weight: a 3/4 in plywood sheet, OSB, half-inch, consistency", () => {
+  // Independent of the arithmetic: a 4x8 sheet of 23/32 in softwood plywood at
+  // ~36 lb/ft^3 is about 69 lb, within range of APA's widely published ~70 lb.
+  assert.ok(near(computeWoodPanelWeight({ thickness_in: 0.71875, density_pcf: 36 }).weight_lb_per_sheet, 69, 1));
+  // A 23/32 in OSB sheet at ~42 lb/ft^3 is heavier, about 80 lb.
+  assert.ok(near(computeWoodPanelWeight({ thickness_in: 0.71875, density_pcf: 42 }).weight_lb_per_sheet, 80.5, 1));
+  // Half-inch plywood: half the thickness is about half the 3/4 in weight.
+  assert.ok(near(computeWoodPanelWeight({ thickness_in: 0.5, density_pcf: 36 }).weight_lb_per_sheet, 48, 1));
+  // Pieces hang together: surface weight = thickness/12 x density; per-sheet = area x surface; total = per-sheet x sheets.
+  const r = computeWoodPanelWeight({ thickness_in: 0.71875, density_pcf: 36, sheets: 50, sheet_width_ft: 4, sheet_length_ft: 8 });
+  assert.ok(near(r.surface_weight_psf, (0.71875 / 12) * 36, 1e-9));
+  assert.ok(near(r.weight_lb_per_sheet, 32 * r.surface_weight_psf, 1e-9));
+  assert.ok(near(r.weight_lb_total, 50 * r.weight_lb_per_sheet, 1e-9));
+  assert.ok(near(r.area_ft2_total, 50 * 32, 1e-9));
+  assert.ok("error" in computeWoodPanelWeight({ thickness_in: 0 }));
+  assert.ok("error" in computeWoodPanelWeight({ density_pcf: 0 }));
+  assert.ok("error" in computeWoodPanelWeight({ density_pcf: 100 }));
+  assert.ok("error" in computeWoodPanelWeight({ sheets: 1.5 }));
 });
 
 // --- E.3 layout-squaring: check-square mode ---

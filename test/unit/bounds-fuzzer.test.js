@@ -62698,3 +62698,24 @@ test("bounds: spec-v2001 computeConcreteWeight pins the yard weight and the erro
     assert.ok("error" in _ccw(bad), JSON.stringify(bad));
   }
 });
+
+import { computeWoodPanelWeight as _wpw } from "../../calc-construction.js";
+test("bounds: spec-v2002 computeWoodPanelWeight pins the sheet weights and the error seams", () => {
+  // A 4x8 sheet of 23/32 in (nominal 3/4 in) softwood plywood at 36 lb/ft^3 is about 69 lb.
+  const ply = _wpw({ thickness_in: 0.71875, density_pcf: 36, sheets: 1 });
+  assert.ok(Math.abs(ply.weight_lb_per_sheet - 69) < 0.1, String(ply.weight_lb_per_sheet));
+  assert.ok(Math.abs(ply.surface_weight_psf - (0.71875 / 12) * 36) < 1e-9, String(ply.surface_weight_psf));
+  assert.ok(Math.abs(ply.area_ft2_total - 32) < 1e-9, String(ply.area_ft2_total));
+  // The same sheet in OSB at 42 lb/ft^3 is heavier, about 80.5 lb.
+  assert.ok(Math.abs(_wpw({ thickness_in: 0.71875, density_pcf: 42 }).weight_lb_per_sheet - 80.5) < 0.1);
+  // Half-inch plywood at 36 lb/ft^3 is 48 lb -- within the one-person guideline, so no two-person note.
+  const half = _wpw({ thickness_in: 0.5, density_pcf: 36 });
+  assert.ok(Math.abs(half.weight_lb_per_sheet - 48) < 1e-9, String(half.weight_lb_per_sheet));
+  assert.match(half.note, /one-person lifting guideline/);
+  assert.match(ply.note, /two-person lift/);
+  // The defaults are one 3/4 in plywood sheet: about 69 lb total.
+  assert.ok(Math.abs(_wpw({}).weight_lb_total - 69) < 0.1);
+  for (const bad of [{ thickness_in: 0 }, { thickness_in: -1 }, { thickness_in: 3.5 }, { density_pcf: 0 }, { density_pcf: -5 }, { density_pcf: 81 }, { sheets: 0 }, { sheets: 2.5 }, { sheet_width_ft: 9 }, { sheet_length_ft: 21 }]) {
+    assert.ok("error" in _wpw(bad), JSON.stringify(bad));
+  }
+});

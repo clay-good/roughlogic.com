@@ -1846,6 +1846,7 @@ cross-check.
 | calc-construction.js | `computeWoodLagWithdrawal` | `{ g = 0, d_in = 0, p_thread_in = 0, cd = 1.0, end_grain = "no" } = {}` | _ | _ | _ |
 | calc-construction.js | `computeWoodNailLateral` | `{ d_in = 0, length_in = 0, side_in = 0, gm = 0.5, gs = 0.5, fyb_psi, toenail ...` | _ | _ | _ |
 | calc-construction.js | `computeWoodNailWithdrawal` | `{ g = 0, d_in = 0, p_in = 0, cd = 1.0, toenail = "no", cm = 1.0 } = {}` | _ | _ | _ |
+| calc-construction.js | `computeWoodPanelWeight` | `{ thickness_in = 0.71875, density_pcf = 36, sheets = 1, sheet_width_ft = 4, s...` | _ | _ | _ |
 | calc-construction.js | `computeWoodRowGroupTearout` | `{ t_in = 0, d_in = 0, dh_in = 0, n_rows = 1, bolts_outer_row = 0, bolts_inner...` | _ | _ | _ |
 | calc-construction.js | `computeWoodScrewWithdrawal` | `{ g = 0, d_in = 0, p_in = 0, cd = 1.0 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeWoodStudWallTakeoff` | `{ wall_length_ft = 0, stud_oc_in = 16, corners = 0, studs_per_corner = 2, int...` | _ | _ | _ |
@@ -3961,7 +3962,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2545.
+Row count: 2546.
 
 <!-- END function-corpus-v14 -->
 
@@ -4751,7 +4752,7 @@ per spec-v14 §13.1 second paragraph.
 | `water-extraction-rate` | Water Extraction Volume, Time, and Waste-Tank Dumps | Project (first-principles); standing + absorbed; wand time = total / gpm | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `wood-emc` | Equilibrium Moisture Content of Wood | USDA Forest Products Laboratory Wood ...; spec-v119 section 2.1 pinned example (textbook ~9.1%) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 
-### Group E Construction (646 tiles)
+### Group E Construction (647 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5395,6 +5396,7 @@ per spec-v14 §13.1 second paragraph.
 | `wood-lag-withdrawal` | Lag Screw Withdrawal Design Value (NDS 12.2.1) | NDS 2018 12.2.1; spec-v333 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `wood-nail-lateral` | Nail Lateral Design Value (NDS Yield Limit, Face- or Toe-Nailed) | American Wood Council (AWC); Table, common nail 0.162 in x 3.5 in (Ls 1.17, Lm 1.86 in... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `wood-nail-withdrawal` | Nail Withdrawal Design Value (NDS 12.2.3) | NDS 2018 12.2.3; spec-v332 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
+| `wood-panel-weight` | Plywood & OSB Panel Weight | first-principles (area x thickness x ...; one 4x8 sheet of 23/32 in plywood at 36 lb/ft3: 32 x (0.7... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `wood-row-group-tearout` | Wood Connection Row and Group Tear-Out (NDS Appendix E) | American Wood Council (AWC); pp. 10-11: 3-1/8 x 12 Comb. 3 DF glulam, Fv' 240 psi, Ft'... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `wood-screw-withdrawal` | Wood Screw Withdrawal Design Value (NDS 12.2.2) | NDS 2018 12.2.2; spec-v334 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `wood-stud-wall-takeoff` | Wood Stud Wall Takeoff: Studs and Plates | Project (first-principles); field = ceil(480/16) + 1 = 31; extras = 2x2 + 1x2 + 2x2 =... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
@@ -6425,6 +6427,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2291. Fixture-covered or reference-cadence: 2291 / 2291.
+Tile count: 2292. Fixture-covered or reference-cadence: 2292 / 2292.
 
 <!-- END tile-index-v14 -->

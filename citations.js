@@ -8442,6 +8442,18 @@ export const CITATIONS = {
       { name: "Concrete alone", value: "reinforcing steel, forms, and embedments are separate", source: "general" },
     ],
   },
+  "wood-panel-weight": {
+    formula: "weight (lb) = sheet area (ft^2) x (thickness_in / 12) x panel density (lb/ft^3) x sheets; surface weight (lb/ft^2) = (thickness_in / 12) x panel density.",
+    edition: "First-principles arithmetic (volume x density). Panel density is about 34 to 37 lb/ft^3 for softwood plywood, 40 to 45 for OSB, 45 for particleboard, and 48 for MDF (USDA Forest Products Laboratory Wood Handbook; APA panel data).",
+    freeAccess: "The arithmetic is public; a 4x8 sheet of 3/4 in softwood plywood is the widely published ~70 lb (APA's 2.2 lb/ft^2 dead load). The product's density or listed sheet weight is on the manufacturer's data sheet and governs.",
+    governance: GOVERNANCE.general,
+    editionNote: "Panel density is an INPUT, not a bundled constant, because it depends on the product and species: softwood plywood runs about 34 to 37 lb/ft^3, OSB 40 to 45, particleboard about 45, and MDF about 48. A nominal 3/4 in panel is 23/32 in (0.71875 in) actual, and published sheet weights use the actual thickness, so a 4x8 sheet of 3/4 in plywood is about 70 lb and the same sheet in OSB about 78 lb -- both over the roughly 50 lb one-person lifting guideline. The weight is of the panel alone; fasteners, adhesive, and the framing that carries it are weighed separately.",
+    assumptions: [
+      { name: "Panel density is the input", value: "softwood plywood ~34 to 37, OSB ~40 to 45, MDF ~48 lb/ft^3", source: "Wood Handbook / APA" },
+      { name: "Nominal 3/4 in is 23/32 in actual", value: "0.71875 in; a 4x8 sheet of plywood is about 70 lb", source: "APA 2.2 lb/ft^2 dead load" },
+      { name: "Panel alone", value: "fasteners, adhesive, and framing are separate", source: "general" },
+    ],
+  },
   "layout-squaring": {
     formula: "Diagonal = sqrt(a^2 + b^2) (Pythagoras / the 3-4-5 rule). For a rectangle the two diagonals are equal when square, so out-of-square = |d1 - d2| and the longer diagonal's corner is the one to draw in.",
     edition: "The Pythagorean 3-4-5 right-angle layout method (public) and the standard foundation- and deck-squaring technique.",
