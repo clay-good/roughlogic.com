@@ -8444,6 +8444,21 @@
    "kind": "question"
   },
   {
+   "term": "how much does a 5 gallon bucket of water weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a gallon of diesel weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a gallon of milk weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
    "term": "weight of water per gallon",
    "target": "liquid-weight",
    "kind": "industry"
@@ -51510,6 +51525,11 @@
   },
   {
    "term": "yards of gravel for a driveway",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
+   "term": "gravel tons for a driveway",
    "target": "aggregate",
    "kind": "question"
   },
