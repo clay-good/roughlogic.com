@@ -8434,6 +8434,31 @@
    "kind": "question"
   },
   {
+   "term": "how much does a brick weigh",
+   "target": "brick-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how heavy is a brick",
+   "target": "brick-weight",
+   "kind": "question"
+  },
+  {
+   "term": "brick weight",
+   "target": "brick-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "weight of a pallet of bricks",
+   "target": "brick-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a clay brick weigh",
+   "target": "brick-weight",
+   "kind": "question"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"

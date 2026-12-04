@@ -1646,6 +1646,7 @@ cross-check.
 | calc-construction.js | `computeBendAllowance` | `{ thickness_in = 0, bend_angle_deg = 0, inside_radius_in = 0, k_factor = 0.44...` | _ | _ | _ |
 | calc-construction.js | `computeBoardFootage` | `{ thickness_in, width_in, length_ft, count = 1 }` | _ | _ | _ |
 | calc-construction.js | `computeBoltTorque` | `{ grade = "SAE_5", diameter_in = 0.5, lubrication = "dry", preload_fraction =...` | _ | _ | _ |
+| calc-construction.js | `computeBrickWeight` | `{ length_in = 7.625, width_in = 3.625, height_in = 2.25, percent_solid = 100,...` | _ | _ | _ |
 | calc-construction.js | `computeCantileverBeam` | `{ L_ft = 0, P_lb = 0, w_plf = 0, E_psi = 29e6, I_in4 = 0 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeCarpetSeamLayout` | `{ room_length_ft = 0, room_width_ft = 0, roll_width_ft = 12, pattern_repeat_i...` | _ | _ | _ |
 | calc-construction.js | `computeCarpetTakeoff` | `{ area_sf = 900, waste_pct = 10, roll_width_ft = 12 } = {}` | _ | _ | _ |
@@ -3965,7 +3966,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2549.
+Row count: 2550.
 
 <!-- END function-corpus-v14 -->
 
@@ -4756,7 +4757,7 @@ per spec-v14 §13.1 second paragraph.
 | `water-extraction-rate` | Water Extraction Volume, Time, and Waste-Tank Dumps | Project (first-principles); standing + absorbed; wand time = total / gpm | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `wood-emc` | Equilibrium Moisture Content of Wood | USDA Forest Products Laboratory Wood ...; spec-v119 section 2.1 pinned example (textbook ~9.1%) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 
-### Group E Construction (648 tiles)
+### Group E Construction (649 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -4814,6 +4815,7 @@ per spec-v14 §13.1 second paragraph.
 | `boussinesq-surcharge-wall` | Surcharge Lateral Pressure on a Wall from a Line Load (Boussinesq) | NAVFAC DM-7.2 modified Boussinesq; spec-v310 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 | `brick-veneer-anchor-spacing` | Brick Veneer Anchor Spacing and Count (TMS 402 / IBC 1405) | TMS 402 / IBC 1405; spec-v369 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `brick-veneer-weep-count` | Brick Veneer Weep-Hole Count (IRC R703.8.6) | brick veneer weep spacing (IRC R703.8.6); weeps = ceil(30*12/33) + 1 = ceil(10.9) + 1 = 11 + 1 = 12 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
+| `brick-weight` | Brick Weight | first-principles (brick volume x perc...; solid modular brick at 125 lb/ft3: 0.036 x 125 = 4.5 lb (... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `buffer-stroke-speed` | Elevator Buffer Stroke and Impact Speed | Project (first-principles); ASME A17.1 retardation limits named | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `cabinet-linear-feet` | Kitchen Cabinet Linear-Foot Takeoff | cabinet takeoff arithmetic; 22-ft base run, 5 ft of appliance openings, 2 inside corn... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `cantilever-beam` | Cantilever Beam Moment, Shear, and Deflection | Roark / AISC beam diagrams; spec-v341 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
@@ -6432,6 +6434,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2294. Fixture-covered or reference-cadence: 2294 / 2294.
+Tile count: 2295. Fixture-covered or reference-cadence: 2295 / 2295.
 
 <!-- END tile-index-v14 -->

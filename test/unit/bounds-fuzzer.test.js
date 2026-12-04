@@ -62763,3 +62763,21 @@ test("bounds: spec-v2004 computeCmuBlockWeight pins the unit weights and the err
     assert.ok("error" in _cbw(bad), JSON.stringify(bad));
   }
 });
+
+import { computeBrickWeight as _bkw } from "../../calc-construction.js";
+test("bounds: spec-v2005 computeBrickWeight pins the brick weights and the error seams", () => {
+  // A solid modular brick (3-5/8 x 2-1/4 x 7-5/8 in) at 125 lb/ft^3 is the widely cited ~4.5 lb.
+  const m = _bkw({});
+  assert.ok(Math.abs(m.weight_lb_per_brick - 4.5) < 0.1, String(m.weight_lb_per_brick));
+  assert.ok(Math.abs(m.volume_ft3 - (7.625 / 12) * (3.625 / 12) * (2.25 / 12)) < 1e-9);
+  // Coring a face brick to 80% drops it to about 3.6 lb; a 2-3/4 in queen brick is about 5.5 lb.
+  assert.ok(Math.abs(_bkw({ percent_solid: 80 }).weight_lb_per_brick - 3.6) < 0.1);
+  assert.ok(Math.abs(_bkw({ height_in: 2.75 }).weight_lb_per_brick - 5.5) < 0.1);
+  // Count scales the total: a pallet of 500 is well over a ton.
+  const pallet = _bkw({ count: 500 });
+  assert.ok(Math.abs(pallet.weight_lb_total - 500 * m.weight_lb_per_brick) < 1e-6);
+  assert.ok(pallet.weight_lb_total > 2000, String(pallet.weight_lb_total));
+  for (const bad of [{ length_in: 0 }, { width_in: -1 }, { height_in: 25 }, { percent_solid: 0 }, { percent_solid: 101 }, { density_pcf: 0 }, { density_pcf: 201 }, { count: 0 }, { count: 2.5 }]) {
+    assert.ok("error" in _bkw(bad), JSON.stringify(bad));
+  }
+});

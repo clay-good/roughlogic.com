@@ -8478,6 +8478,18 @@ export const CITATIONS = {
       { name: "Percent solid is the net area", value: "hollow two-core 8 in ~53%, solid 100%; a normal-weight hollow 8x8x16 is ~38 lb", source: "manufacturer net area" },
     ],
   },
+  "brick-weight": {
+    formula: "weight per brick (lb) = brick volume (ft^3) x (percent solid / 100) x clay density (lb/ft^3); brick volume = (length_in/12) x (width_in/12) x (height_in/12); total = weight per brick x count.",
+    edition: "First-principles arithmetic (volume x density). Dimensions are the brick's actual size (a standard modular brick is 3-5/8 x 2-1/4 x 7-5/8 in). Fired-clay brick density runs about 120 to 135 lb/ft^3 (Brick Industry Association Technical Notes; ASTM C62 building brick, ASTM C216 facing brick).",
+    freeAccess: "The arithmetic is public; a solid modular brick at 125 lb/ft^3 is the widely cited ~4.5 lb. The product's density and coring (or its listed unit weight) are on the manufacturer's data sheet and govern.",
+    governance: GOVERNANCE.general,
+    editionNote: "Clay density is an INPUT (fired-clay brick runs about 120 to 135 lb/ft^3, varying with the clay and firing) and percent solid is an INPUT (the unit's net area: building brick is usually solid at 100%, while face brick is commonly cored at about 75 to 90%). Both vary by product, so the manufacturer's listed weight governs for ordering. Dimensions are entered as the actual size rather than a nominal size, so no mortar-joint convention is assumed. The weight is of the brick alone, before mortar.",
+    assumptions: [
+      { name: "Dimensions are the actual size", value: "a standard modular brick is 3-5/8 x 2-1/4 x 7-5/8 in (0.036 ft^3)", source: "Brick Industry Association" },
+      { name: "Clay density is the input", value: "fired-clay brick about 120 to 135 lb/ft^3, typical 125", source: "BIA Technical Notes / ASTM C62 / C216" },
+      { name: "Percent solid is the net area", value: "building brick ~100%, cored face brick ~75 to 90%; a solid modular brick is ~4.5 lb", source: "manufacturer net area" },
+    ],
+  },
   "layout-squaring": {
     formula: "Diagonal = sqrt(a^2 + b^2) (Pythagoras / the 3-4-5 rule). For a rectangle the two diagonals are equal when square, so out-of-square = |d1 - d2| and the longer diagonal's corner is the one to draw in.",
     edition: "The Pythagorean 3-4-5 right-angle layout method (public) and the standard foundation- and deck-squaring technique.",

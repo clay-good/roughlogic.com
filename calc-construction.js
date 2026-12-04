@@ -14271,3 +14271,54 @@ CONSTRUCTION_RENDERERS["cmu-block-weight"] = _simpleRenderer({
   ],
   compute: computeCmuBlockWeight,
 });
+
+// spec-v2005: the weight of a brick for a mason's lift, a pallet's load, and
+// material planning. Weight = brick volume x percent solid x clay density x
+// count. The dimensions are entered as the brick's actual size (a standard
+// modular brick is 3-5/8 x 2-1/4 x 7-5/8 in), so no nominal/joint convention is
+// baked in. Clay density is an INPUT because fired-clay brick runs about 120 to
+// 135 lb/ft^3, and percent solid is an INPUT because face brick is commonly
+// cored (75 to 90% solid) while building brick is usually solid -- the same way
+// cmu-block-weight takes concrete density and net area.
+// dims: in { length_in: L, width_in: L, height_in: L, percent_solid: dimensionless, density_pcf: M*L^-3, count: dimensionless } out: { weight_lb_total: M, weight_lb_per_brick: M, volume_ft3: L^3 }
+export function computeBrickWeight({ length_in = 7.625, width_in = 3.625, height_in = 2.25, percent_solid = 100, density_pcf = 125, count = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(length_in > 0) || !(width_in > 0) || !(height_in > 0)) return { error: "Brick dimensions must be positive (in)." };
+  if (length_in > 24 || width_in > 24 || height_in > 24) return { error: "A dimension above 24 in is larger than any brick (a 16 in utility/soap unit is among the longest)." };
+  if (!(percent_solid > 0)) return { error: "Percent solid must be positive." };
+  if (percent_solid > 100) return { error: "Percent solid cannot exceed 100 (a solid brick is 100%)." };
+  if (!(density_pcf > 0)) return { error: "Clay density must be positive (lb/ft^3)." };
+  if (density_pcf > 200) return { error: "Density above 200 lb/ft^3 is denser than any masonry brick (fired clay is about 125)." };
+  if (!(count >= 1) || !Number.isInteger(count)) return { error: "Count must be a whole number of 1 or more." };
+  const gross_ft3 = (length_in / 12) * (width_in / 12) * (height_in / 12);
+  const volume_ft3 = gross_ft3 * (percent_solid / 100);
+  const weight_lb_per_brick = volume_ft3 * density_pcf;
+  const weight_lb_total = weight_lb_per_brick * count;
+  if (![weight_lb_total, weight_lb_per_brick, volume_ft3].every(Number.isFinite)) return { error: "Brick-weight math is not a finite value." };
+  return {
+    weight_lb_total, weight_lb_per_brick, volume_ft3,
+    note: "Weight = brick volume x percent solid x clay density x count. Dimensions are the brick's actual size (a standard modular brick is 3-5/8 x 2-1/4 x 7-5/8 in = 0.036 ft^3), so a solid modular brick at 125 lb/ft^3 is about 4.5 lb -- the widely cited figure. Clay density (lb/ft^3) is the product's own figure: fired-clay brick runs about 120 to 135 (Brick Industry Association Technical Notes; ASTM C62 building brick, C216 facing brick), and it varies with the clay and firing. Percent solid is the unit's net area: building brick is usually solid (100%), while face brick is commonly cored at about 75 to 90%, which the product data sheet governs. "
+      + "At " + fmt(weight_lb_per_brick, 1) + " lb each, the order totals about " + fmt(weight_lb_total, 0) + " lb (a full pallet of modular brick runs well over a ton). "
+      + "This is the brick alone, before mortar.",
+  };
+}
+const brickWeightExample = { inputs: { length_in: 7.625, width_in: 3.625, height_in: 2.25, percent_solid: 100, density_pcf: 125, count: 1 } };
+CONSTRUCTION_RENDERERS["brick-weight"] = _simpleRenderer({
+  citation: "Citation: weight = brick volume x percent solid x clay density x count, first-principles arithmetic. Dimensions are entered as the brick's actual size, so no nominal/joint convention is assumed; a standard modular brick is 3-5/8 x 2-1/4 x 7-5/8 in (0.036 ft^3), and solid at 125 lb/ft^3 it is about 4.5 lb, the widely cited figure. Clay density is the product's own figure: fired-clay brick runs about 120 to 135 lb/ft^3 (Brick Industry Association Technical Notes; ASTM C62 building brick, C216 facing brick). Percent solid is the unit's net area: building brick is usually solid (100%), face brick commonly cored at 75 to 90%. The weight is of the brick alone, not mortar.",
+  example: brickWeightExample.inputs,
+  fields: [
+    { key: "length_in", label: "Length (in: modular 7.625)", kind: "number", default: 7.625, attrs: { step: "any", min: "0", max: "24" } },
+    { key: "width_in", label: "Width (in: modular 3.625)", kind: "number", default: 3.625, attrs: { step: "any", min: "0", max: "24" } },
+    { key: "height_in", label: "Height (in: modular 2.25)", kind: "number", default: 2.25, attrs: { step: "any", min: "0", max: "24" } },
+    { key: "percent_solid", label: "Percent solid (net area %: solid building brick 100, cored face brick ~75–90)", kind: "number", default: 100, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "density_pcf", label: "Clay density (lb/ft³: fired clay ~120–135)", kind: "number", default: 125, attrs: { step: "any", min: "0", max: "200" } },
+    { key: "count", label: "Number of bricks", kind: "number", default: 1, attrs: { step: "1", min: "1" } },
+  ],
+  outputs: [
+    { key: "b", id: "bkw-out-b", label: "Weight per brick", value: (r) => fmt(r.weight_lb_per_brick, 2) + " lb" },
+    { key: "t", id: "bkw-out-t", label: "Total weight", value: (r) => fmt(r.weight_lb_total, 0) + " lb" },
+    { key: "v", id: "bkw-out-v", label: "Volume per brick", value: (r) => fmt(r.volume_ft3, 4) + " ft³" },
+    { key: "n", id: "bkw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeBrickWeight,
+});

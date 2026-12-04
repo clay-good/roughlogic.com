@@ -15,7 +15,7 @@ import {
 } from "../../calc-fab.js";
 import {
   computeWeldHeatInput, computeMetalWeight, computeLayoutSquaring,
-  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight, computeWoodPanelWeight, computeCmuBlockWeight,
+  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight, computeWoodPanelWeight, computeCmuBlockWeight, computeBrickWeight,
 } from "../../calc-construction.js";
 import {
   computeHorizontalCurve, computeVerticalCurve, computeEarthworkEndArea, computeSlopeStakeCutFill,
@@ -182,6 +182,31 @@ test("cmu-block-weight: normal/medium/light 8x8x16, solid, 12 in, consistency", 
   assert.ok("error" in computeCmuBlockWeight({ density_pcf: 300 }));
   assert.ok("error" in computeCmuBlockWeight({ count: 1.5 }));
   assert.ok("error" in computeCmuBlockWeight({ nominal_width_in: 0.25 }));
+});
+
+// --- E.2g brick-weight: the widely cited ~4.5 lb modular brick, coring, consistency ---
+test("brick-weight: solid modular, cored face, pallet, larger unit, consistency", () => {
+  // Independent of the arithmetic: a solid modular brick (3-5/8 x 2-1/4 x 7-5/8 in)
+  // at 125 lb/ft^3 is the widely cited ~4.5 lb.
+  assert.ok(near(computeBrickWeight().weight_lb_per_brick, 4.5, 0.1));
+  // Coring a face brick to 80% net area drops it to about 3.6 lb.
+  assert.ok(near(computeBrickWeight({ percent_solid: 80 }).weight_lb_per_brick, 3.6, 0.1));
+  // A taller queen brick (2-3/4 in) is heavier, about 5.5 lb.
+  assert.ok(near(computeBrickWeight({ height_in: 2.75 }).weight_lb_per_brick, 5.5, 0.1));
+  // Pieces hang together: volume = product of dims /12 x solid; per brick = volume x density; total = per brick x count.
+  const r = computeBrickWeight({ count: 500 });
+  assert.ok(near(r.volume_ft3, (7.625 / 12) * (3.625 / 12) * (2.25 / 12) * 1, 1e-9));
+  assert.ok(near(r.weight_lb_per_brick, r.volume_ft3 * 125, 1e-9));
+  assert.ok(near(r.weight_lb_total, 500 * r.weight_lb_per_brick, 1e-6));
+  assert.ok(r.weight_lb_total > 2000); // a pallet of 500 is well over a ton
+  assert.ok("error" in computeBrickWeight({ length_in: 0 }));
+  assert.ok("error" in computeBrickWeight({ width_in: -1 }));
+  assert.ok("error" in computeBrickWeight({ height_in: 25 }));
+  assert.ok("error" in computeBrickWeight({ percent_solid: 0 }));
+  assert.ok("error" in computeBrickWeight({ percent_solid: 101 }));
+  assert.ok("error" in computeBrickWeight({ density_pcf: 0 }));
+  assert.ok("error" in computeBrickWeight({ density_pcf: 201 }));
+  assert.ok("error" in computeBrickWeight({ count: 2.5 }));
 });
 
 // --- E.3 layout-squaring: check-square mode ---

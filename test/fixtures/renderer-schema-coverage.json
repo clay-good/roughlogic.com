@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2294,
-  "covered_count": 2234,
+  "total_tiles": 2295,
+  "covered_count": 2235,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -188,6 +188,7 @@
     "brewhouse-efficiency",
     "brick-veneer-anchor-spacing",
     "brick-veneer-weep-count",
+    "brick-weight",
     "bridge-formula-min-spacing",
     "bridle-leg-tension",
     "brine-batch-salinity",
