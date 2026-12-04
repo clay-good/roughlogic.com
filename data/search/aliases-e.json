@@ -471,6 +471,8 @@
     {"term":"how much does a 5 gallon bucket of water weigh","target":"liquid-weight","kind":"question"},
     {"term":"how much does a gallon of diesel weigh","target":"liquid-weight","kind":"question"},
     {"term":"how much does a gallon of milk weigh","target":"liquid-weight","kind":"question"},
+    {"term":"how much does a cubic foot of water weigh","target":"liquid-weight","kind":"question"},
+    {"term":"how much does a gallon of propane weigh","target":"liquid-weight","kind":"question"},
     {"term":"weight of water per gallon","target":"liquid-weight","kind":"industry"},
     {"term":"weight of fuel or diesel by volume","target":"liquid-weight","kind":"question"},
     {"term":"max moment","target":"beam-reactions","kind":"redirect"},

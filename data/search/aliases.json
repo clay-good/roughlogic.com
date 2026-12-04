@@ -8459,6 +8459,16 @@
    "kind": "question"
   },
   {
+   "term": "how much does a cubic foot of water weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a gallon of propane weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
    "term": "weight of water per gallon",
    "target": "liquid-weight",
    "kind": "industry"
@@ -118077,6 +118087,26 @@
   "term": "lumber weight",
   "target": "lumber-weight",
   "kind": "industry"
+ },
+ {
+  "term": "how much does a 2x4 weigh",
+  "target": "lumber-weight",
+  "kind": "question"
+ },
+ {
+  "term": "how much does a 2x6 weigh",
+  "target": "lumber-weight",
+  "kind": "question"
+ },
+ {
+  "term": "weight of dimensional lumber",
+  "target": "lumber-weight",
+  "kind": "question"
+ },
+ {
+  "term": "how much does a board foot of lumber weigh",
+  "target": "lumber-weight",
+  "kind": "question"
  },
  {
   "term": "how much does a 2x10 weigh",
