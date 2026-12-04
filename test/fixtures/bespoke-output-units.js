@@ -501,6 +501,7 @@ export const BESPOKE_OUTPUT_UNITS = {
   "rainwater-yield": {"annual_gal":{"prefix":"","suffix":" gal","digits":0}},
   "reaming-drill-allowance": {"drill_diameter_in":{"prefix":"","suffix":" in","digits":4}},
   "rebar-schedule": {"total_weight_lb":{"prefix":"","suffix":" lb","digits":1}},
+  "recessed-light-layout": {"fixture_count":{"prefix":"","suffix":" recessed lights"}},
   "recirc-loop-sizing": {"q_per_ft_btu_hr":{"prefix":"","suffix":" Btu/hr/ft","digits":2},"Q_total_btu_hr":{"prefix":"","suffix":" Btu/hr","digits":0},"gpm_required":{"prefix":"","suffix":" GPM","digits":3},"head_ft":{"prefix":"","suffix":" ft","digits":2},"pressure_psi":{"prefix":"","suffix":" psi","digits":2}},
   "recirc-pump-head": {"head_ft":{"prefix":"","suffix":" ft","digits":3},"pressure_psi":{"prefix":"","suffix":" psi","digits":3},"equivalent_length_ft":{"prefix":"","suffix":" ft","digits":1}},
   "reduced-voltage-starter": {"motor_current_a":{"prefix":"","suffix":" A","digits":0},"line_current_a":{"prefix":"","suffix":" A","digits":0}},

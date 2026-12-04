@@ -1905,6 +1905,18 @@ export const CITATIONS = {
       { name: "LPD edition", value: "IECC 2024 Building Area Method by default; IECC 2021 / ASHRAE 90.1-2019 on request", source: "data/electrical/lighting-density.json" },
     ],
   },
+  "recessed-light-layout": {
+    formula: "Maximum center-to-center spacing = SC × mounting height above the work plane; luminaires per room dimension = ceil(dimension / max spacing); total = rows × columns, an even grid with edge rows half a spacing from the walls.",
+    edition: "IES Lighting Handbook spacing-criterion method. First-principles arithmetic once the luminaire's spacing criterion (SC) is entered; SC is about 1.0 to 1.5 for recessed downlights.",
+    freeAccess: "The method is public; SC is on the luminaire's photometric report (IES file) and governs. This lays out even coverage, not a maintained light level -- footcandles are the separate lumen method.",
+    governance: GOVERNANCE.electrical,
+    editionNote: "Spacing criterion (SC, the spacing-to-mounting-height ratio) is an INPUT because it is a published photometric property of the specific luminaire, the same way lighting-density reads a table value: a narrower-beam fixture has a lower SC and needs more units for even coverage. Mounting height is measured above the work plane (about 2.5 ft for a counter or desk, 0 for floor-level ambient). The grid is the even-coverage layout for general lighting; task areas, wall washing, and the maintained footcandle level are separate questions, the last by the lumen method (see lux-to-footcandle).",
+    assumptions: [
+      { name: "Spacing criterion is the input", value: "about 1.0 to 1.5 for recessed downlights; from the luminaire's IES photometric report", source: "IES Lighting Handbook spacing-criterion method" },
+      { name: "Mounting height is above the work plane", value: "ceiling height minus work-plane height (about 2.5 ft typical, 0 for floor)", source: "IES convention" },
+      { name: "Even general lighting", value: "not a light level; footcandles are a separate lumen-method check", source: "general" },
+    ],
+  },
   "pulling-tension": {
     formula: "Capstan equation T_out = T_in × exp(μ × θ) accumulated per bend; sidewall pressure T/R per bend; flagged against 5000 lb head-end / 1000 lb-per-ft sidewall thresholds.",
     edition: "Manufacturer pull-tension guides (Southwire, Encore Wire) by name.",

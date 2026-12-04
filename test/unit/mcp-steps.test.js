@@ -55,16 +55,31 @@ test("the door's rows are the website panel's rows for the same inputs", async (
   const { RENDERER_MAP } = await import("../fixtures/renderer-map.js");
   const firstRow = new Map();
   for (const r of rows) if (!firstRow.has(r.tile_id)) firstRow.set(r.tile_id, r);
-  const candidates = TOOLS.map((t) => t.id).filter((id) => COMPUTE_MAP[id] && RENDERER_MAP[id] && firstRow.has(id));
+  const modCache = new Map();
+  async function rendererFor(id) {
+    const rm = RENDERER_MAP[id];
+    const key = rm.module + "#" + rm.exportName;
+    if (!modCache.has(key)) modCache.set(key, (await import(resolve(ROOT, rm.module.replace("../../", ""))))[rm.exportName]);
+    return modCache.get(key)?.[id];
+  }
+  // Only declarative renderers (a _simpleRenderer object carrying a field
+  // schema) draw the panel this test reconstructs; bespoke hand-written
+  // renderers are plain functions with no schema, so they are excluded up
+  // front and the strided sample stays declarative no matter how many bespoke
+  // tiles the catalogue holds.
+  const allCandidates = TOOLS.map((t) => t.id).filter((id) => COMPUTE_MAP[id] && RENDERER_MAP[id] && firstRow.has(id));
+  const candidates = [];
+  for (const id of allCandidates) {
+    const fields = (await rendererFor(id))?.schema?.inputs;
+    if (Array.isArray(fields) && fields.length) candidates.push(id);
+  }
   const stride = Math.max(1, Math.floor(candidates.length / 50));
   const mismatch = [];
   let compared = 0;
   for (let i = 0; i < candidates.length && compared < 50; i += stride) {
     const id = candidates[i];
-    const cm = COMPUTE_MAP[id], rm = RENDERER_MAP[id];
-    const render = (await import(resolve(ROOT, rm.module.replace("../../", ""))))[rm.exportName]?.[id];
-    const fields = render?.schema?.inputs;
-    if (!Array.isArray(fields) || !fields.length) continue;
+    const cm = COMPUTE_MAP[id];
+    const fields = (await rendererFor(id)).schema.inputs;
     const fn = (await import(resolve(ROOT, cm.module.replace("../../", ""))))[cm.fn];
     const inputs = firstRow.get(id).inputs || {};
     const page = stepRows(fields, inputs, fn({ ...inputs }), humanizeKey);

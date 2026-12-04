@@ -6708,6 +6708,7 @@ import {
   renderAmbientAmpacityAdjust,
   renderServiceLoadOptional,
   renderLuxFootcandle,
+  renderRecessedLightLayout,
 } from "../../calc-electrical.js";
 // spec-v129 cap-relief split: the spec-v121..v124 motor bench
 // moved to calc-motor.js (calc-electrical.js was over its gzip cap at 100.1%).
@@ -10091,6 +10092,7 @@ test("bounds: calc-electrical render* renderers are exported as functions (DOM-b
     renderVoltageImbalance, renderWireAmpacity,
     renderVoltageDropReactance, renderPowerTriangle, renderEvChargerLoad,
     renderAmbientAmpacityAdjust, renderServiceLoadOptional, renderLuxFootcandle,
+    renderRecessedLightLayout,
   ]) {
     assert.strictEqual(typeof fn, "function", "render symbol must be a function");
   }
@@ -62717,5 +62719,24 @@ test("bounds: spec-v2002 computeWoodPanelWeight pins the sheet weights and the e
   assert.ok(Math.abs(_wpw({}).weight_lb_total - 69) < 0.1);
   for (const bad of [{ thickness_in: 0 }, { thickness_in: -1 }, { thickness_in: 3.5 }, { density_pcf: 0 }, { density_pcf: -5 }, { density_pcf: 81 }, { sheets: 0 }, { sheets: 2.5 }, { sheet_width_ft: 9 }, { sheet_length_ft: 21 }]) {
     assert.ok("error" in _wpw(bad), JSON.stringify(bad));
+  }
+});
+
+import { computeRecessedLightLayout as _rll } from "../../calc-electrical.js";
+test("bounds: spec-v2003 computeRecessedLightLayout pins the grid and the error seams", () => {
+  // 12x16 ft room, 8 ft ceiling, 2.5 ft work plane, SC 1.0 -> 3x3 grid of 9 fixtures.
+  const r = _rll({ room_length_ft: 16, room_width_ft: 12, ceiling_height_ft: 8, work_plane_height_ft: 2.5, spacing_criterion: 1 });
+  assert.strictEqual(r.fixture_count, 9, String(r.fixture_count));
+  assert.strictEqual(r.rows_length, 3);
+  assert.strictEqual(r.rows_width, 3);
+  assert.ok(Math.abs(r.max_spacing_ft - 5.5) < 1e-9, String(r.max_spacing_ft));
+  assert.ok(Math.abs(r.mounting_height_ft - 5.5) < 1e-9);
+  assert.ok(Math.abs(r.spacing_length_ft - 16 / 3) < 1e-9);
+  // The defaults match the example room: 9 fixtures.
+  assert.strictEqual(_rll({}).fixture_count, 9);
+  // A 20x15 ft room, 9 ft ceiling, SC 1.0 -> max spacing 6.5 ft -> 4x3 = 12.
+  assert.strictEqual(_rll({ room_length_ft: 20, room_width_ft: 15, ceiling_height_ft: 9, work_plane_height_ft: 2.5, spacing_criterion: 1 }).fixture_count, 12);
+  for (const bad of [{ room_length_ft: 0 }, { room_width_ft: -1 }, { ceiling_height_ft: 0 }, { ceiling_height_ft: 61 }, { ceiling_height_ft: 8, work_plane_height_ft: 8 }, { work_plane_height_ft: -1 }, { spacing_criterion: 0 }, { spacing_criterion: 4 }]) {
+    assert.ok("error" in _rll(bad), JSON.stringify(bad));
   }
 });

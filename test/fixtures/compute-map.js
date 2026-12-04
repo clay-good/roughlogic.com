@@ -450,6 +450,7 @@ export const COMPUTE_MAP = {
   "friction-loss": { module: "../../calc-plumbing.js", fn: "computeFrictionLoss" },
   "superheat-subcool": { module: "../../calc-refrigerant.js", fn: "computeSuperheatSubcool" },
   "lighting-density": { module: "../../calc-electrical.js", fn: "computeLightingDensity" },
+  "recessed-light-layout": { module: "../../calc-electrical.js", fn: "computeRecessedLightLayout" },
   "lv-dc-drop": { module: "../../calc-electrical.js", fn: "computeLVDCDrop" },
   "approach-delta-t": { module: "../../calc-hvac.js", fn: "computeApproachDeltaT" },
   "outdoor-air-mix": { module: "../../calc-hvac.js", fn: "computeOutdoorAirMix" },

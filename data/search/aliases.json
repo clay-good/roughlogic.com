@@ -42999,6 +42999,31 @@
    "kind": "question"
   },
   {
+   "term": "how many recessed lights for a room",
+   "target": "recessed-light-layout",
+   "kind": "question"
+  },
+  {
+   "term": "how many can lights in a room",
+   "target": "recessed-light-layout",
+   "kind": "question"
+  },
+  {
+   "term": "recessed light spacing",
+   "target": "recessed-light-layout",
+   "kind": "industry"
+  },
+  {
+   "term": "how far apart to space recessed lights",
+   "target": "recessed-light-layout",
+   "kind": "question"
+  },
+  {
+   "term": "downlight layout spacing criterion",
+   "target": "recessed-light-layout",
+   "kind": "industry"
+  },
+  {
    "term": "lighting watts allowed for office space",
    "target": "lighting-density",
    "kind": "question"

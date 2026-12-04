@@ -26,6 +26,7 @@ export const RENDERER_MAP = {
   "voltage-imbalance": { module: "../../calc-electrical.js", exportName: "ELECTRICAL_RENDERERS" },
   "gfci-afci-reference": { module: "../../calc-electrical.js", exportName: "ELECTRICAL_RENDERERS" },
   "lighting-density": { module: "../../calc-electrical.js", exportName: "ELECTRICAL_RENDERERS" },
+  "recessed-light-layout": { module: "../../calc-electrical.js", exportName: "ELECTRICAL_RENDERERS" },
   "pulling-tension": { module: "../../calc-electrical.js", exportName: "ELECTRICAL_RENDERERS" },
   "cable-bend-radius": { module: "../../calc-electrical.js", exportName: "ELECTRICAL_RENDERERS" },
   "pf-correction": { module: "../../calc-electrical.js", exportName: "ELECTRICAL_RENDERERS" },

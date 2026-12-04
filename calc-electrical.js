@@ -4250,6 +4250,97 @@ export function renderLuxFootcandle(inputRegion, outputRegion, citationEl) {
 
 ELECTRICAL_RENDERERS["lux-to-footcandle"] = renderLuxFootcandle;
 
+// spec-v2003: how many recessed downlights a room needs for even general
+// lighting, and how far apart to space them, by the IES Lighting Handbook
+// spacing-criterion method. Maximum center-to-center spacing = SC x the
+// mounting height above the work plane; the fixtures per room dimension are
+// that dimension / the maximum spacing, rounded up, laid out as an even grid
+// with the edge rows half a spacing from the walls. SC (the luminaire's
+// spacing-to-mounting-height ratio) is an INPUT because it is a published
+// photometric property of the fixture (about 1.0 to 1.5 for recessed
+// downlights). This lays out even coverage; the maintained light LEVEL in
+// footcandles is the separate lumen-method question (see lux-to-footcandle).
+// dims: in { room_length_ft: L, room_width_ft: L, ceiling_height_ft: L, work_plane_height_ft: L, spacing_criterion: dimensionless } out: { fixture_count: dimensionless, rows_length: dimensionless, rows_width: dimensionless, max_spacing_ft: L, spacing_length_ft: L, spacing_width_ft: L, mounting_height_ft: L }
+export function computeRecessedLightLayout({ room_length_ft = 16, room_width_ft = 12, ceiling_height_ft = 8, work_plane_height_ft = 2.5, spacing_criterion = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const L = Number(room_length_ft) || 0;
+  const W = Number(room_width_ft) || 0;
+  const H = Number(ceiling_height_ft) || 0;
+  const WP = Number(work_plane_height_ft);
+  const SC = Number(spacing_criterion) || 0;
+  if (!(L > 0)) return { error: "Room length must be positive (ft)." };
+  if (L > 500) return { error: "Room length above 500 ft is outside this layout's scope." };
+  if (!(W > 0)) return { error: "Room width must be positive (ft)." };
+  if (W > 500) return { error: "Room width above 500 ft is outside this layout's scope." };
+  if (!(H > 0)) return { error: "Ceiling height must be positive (ft)." };
+  if (H > 60) return { error: "Ceiling height above 60 ft is outside this layout's scope." };
+  if (!(WP >= 0) || !Number.isFinite(WP)) return { error: "Work-plane height must be zero or more (ft)." };
+  if (WP >= H) return { error: "Work-plane height must be below the ceiling height." };
+  if (!(SC > 0)) return { error: "Spacing criterion must be positive." };
+  if (SC > 3) return { error: "A spacing criterion above 3 is higher than any real luminaire (recessed downlights are about 1.0 to 1.5)." };
+  const mounting_height_ft = H - WP;
+  const max_spacing_ft = SC * mounting_height_ft;
+  const rows_length = Math.ceil(L / max_spacing_ft - 1e-9);
+  const rows_width = Math.ceil(W / max_spacing_ft - 1e-9);
+  const fixture_count = rows_length * rows_width;
+  const spacing_length_ft = L / rows_length;
+  const spacing_width_ft = W / rows_width;
+  if (![mounting_height_ft, max_spacing_ft, spacing_length_ft, spacing_width_ft].every(Number.isFinite) || !Number.isInteger(fixture_count)) return { error: "Recessed-light-layout math is not a finite value." };
+  return {
+    fixture_count, rows_length, rows_width, max_spacing_ft, spacing_length_ft, spacing_width_ft, mounting_height_ft,
+    note: "Even-coverage layout by the IES spacing criterion: maximum spacing = SC x mounting height above the work plane (" + fmt(max_spacing_ft, 1) + " ft here), so the room takes a grid of " + fixture_count + " fixtures (" + rows_length + " x " + rows_width + "), about " + fmt(spacing_length_ft, 1) + " ft by " + fmt(spacing_width_ft, 1) + " ft apart, with the edge rows half a spacing from the walls. SC is the fixture's own published spacing-to-mounting-height ratio (about 1.0 to 1.5 for recessed downlights; a lower SC is a tighter beam and more fixtures). This is even spacing, not a light level -- the maintained footcandles are a separate lumen-method check, and task areas may want their own fixtures.",
+  };
+}
+export const recessedLightLayoutExample = { inputs: { room_length_ft: 16, room_width_ft: 12, ceiling_height_ft: 8, work_plane_height_ft: 2.5, spacing_criterion: 1 } };
+
+// dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
+export function renderRecessedLightLayout(inputRegion, outputRegion, citationEl, params) {
+  citationEl.textContent = "Citation: IES Lighting Handbook spacing-criterion (SC) layout. Maximum center-to-center spacing = SC x mounting height above the work plane; the luminaires along each room dimension are that dimension / the maximum spacing, rounded up, with the edge rows half a spacing from the walls. SC is the luminaire's published spacing-to-mounting-height ratio (about 1.0 to 1.5 for recessed downlights). This lays out even general lighting; the maintained light level in footcandles is the separate lumen-method question. Public photometric practice.";
+  attachExampleButton(inputRegion, () => fillExample(recessedLightLayoutExample.inputs));
+
+  const len = makeNumber("Room length (ft)", "rll-len", { step: "any", min: "0" });
+  const wid = makeNumber("Room width (ft)", "rll-wid", { step: "any", min: "0" });
+  const ceil = makeNumber("Ceiling height (ft)", "rll-ceil", { step: "any", min: "0" });
+  const wp = makeNumber("Work-plane height (ft: 2.5 for a counter/desk, 0 for floor)", "rll-wp", { step: "any", min: "0", value: "2.5" });
+  wp.input.value = "2.5";
+  const sc = makeNumber("Spacing criterion (SC: recessed downlights ~1.0 to 1.5)", "rll-sc", { step: "any", min: "0", value: "1" });
+  sc.input.value = "1";
+  for (const f of [len, wid, ceil, wp, sc]) inputRegion.appendChild(f.wrap);
+
+  const outCount = makeOutputLine(outputRegion, "Fixtures", "rll-out-count");
+  const outGrid = makeOutputLine(outputRegion, "Grid", "rll-out-grid");
+  const outSpacing = makeOutputLine(outputRegion, "Spacing", "rll-out-spacing");
+  const outMax = makeOutputLine(outputRegion, "Max spacing", "rll-out-max");
+  const outNote = makeOutputLine(outputRegion, "Note", "rll-out-note");
+
+  function fillExample(v) {
+    len.input.value = v.room_length_ft;
+    wid.input.value = v.room_width_ft;
+    ceil.input.value = v.ceiling_height_ft;
+    wp.input.value = v.work_plane_height_ft;
+    sc.input.value = v.spacing_criterion;
+    update();
+  }
+  const update = debounce(() => {
+    const args = {
+      room_length_ft: Number(len.input.value) || 0,
+      room_width_ft: Number(wid.input.value) || 0,
+      ceiling_height_ft: Number(ceil.input.value) || 0,
+      spacing_criterion: Number(sc.input.value) || 0,
+    };
+    if (wp.input.value !== "") args.work_plane_height_ft = Number(wp.input.value);
+    const r = computeRecessedLightLayout(args); stepsFor(outputRegion, inputRegion, ["room_length_ft", "room_width_ft", "ceiling_height_ft", "work_plane_height_ft", "spacing_criterion"], r);
+    if (r.error) { outCount.textContent = r.error; outGrid.textContent = "-"; outSpacing.textContent = "-"; outMax.textContent = "-"; outNote.textContent = "-"; return; }
+    outCount.textContent = r.fixture_count + " recessed lights";
+    outGrid.textContent = r.rows_length + " x " + r.rows_width + " grid";
+    outSpacing.textContent = fmt(r.spacing_length_ft, 1) + " ft x " + fmt(r.spacing_width_ft, 1) + " ft on center";
+    outMax.textContent = fmt(r.max_spacing_ft, 1) + " ft (SC x " + fmt(r.mounting_height_ft, 1) + " ft mounting height)";
+    outNote.textContent = r.note;
+  }, DEBOUNCE_MS);
+  for (const el of [len.input, wid.input, ceil.input, wp.input, sc.input]) el.addEventListener("input", update);
+}
+ELECTRICAL_RENDERERS["recessed-light-layout"] = renderRecessedLightLayout;
+
 // --- v24 conduit-bending suite (conduit-offset, conduit-saddle, conduit-90-stub) ---
 // Relocated to calc-fab.js at spec-v39 to relieve this module's gzip cap (it
 // had reached 99.3%). The three tiles are first-principles bend/layout geometry

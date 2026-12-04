@@ -2166,6 +2166,7 @@ cross-check.
 | calc-electrical.js | `computePoEBudget` | `{ poe_class = "at", category = "Cat6", run_length_ft = 100, ambient_C = 25 }` | _ | _ | _ |
 | calc-electrical.js | `computePowerTriangle` | `{ kw = null, kva = null, kvar = null, pf = null, angle_deg = null, sign = "la...` | _ | _ | _ |
 | calc-electrical.js | `computePullingTension` | `{ cable_weight_lb_per_ft = 0, run_length_ft = 0, lubricant = "polymer", strai...` | _ | _ | _ |
+| calc-electrical.js | `computeRecessedLightLayout` | `{ room_length_ft = 16, room_width_ft = 12, ceiling_height_ft = 8, work_plane_...` | _ | _ | _ |
 | calc-electrical.js | `computeRooftopTempAdder` | `{ measured_ambient_f = null, height_above_roof_in = 0, base_ampacity_a = 0 } ...` | _ | _ | _ |
 | calc-electrical.js | `computeServiceLoad` | `{ area_ft2 = 0, small_appliance_circuits = 2, laundry_circuits = 1, fixed_app...` | _ | _ | _ |
 | calc-electrical.js | `computeServiceLoadOptional` | `{ area_ft2 = 0, small_appliance_circuits = 2, laundry_circuits = 1, fixed_app...` | _ | _ | _ |
@@ -2198,6 +2199,7 @@ cross-check.
 | calc-electrical.js | `renderMotorFLA` | `inputRegion, outputRegion, citationEl, params` | _ | _ | _ |
 | calc-electrical.js | `renderOhmsLaw` | `inputRegion, outputRegion, citationEl, params` | _ | _ | _ |
 | calc-electrical.js | `renderPowerTriangle` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
+| calc-electrical.js | `renderRecessedLightLayout` | `inputRegion, outputRegion, citationEl, params` | _ | _ | _ |
 | calc-electrical.js | `renderServiceLoad` | `inputRegion, outputRegion, citationEl, params` | _ | _ | _ |
 | calc-electrical.js | `renderServiceLoadOptional` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-electrical.js | `renderThreePhase` | `inputRegion, outputRegion, citationEl, params` | _ | _ | _ |
@@ -3962,7 +3964,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2546.
+Row count: 2548.
 
 <!-- END function-corpus-v14 -->
 
@@ -4030,7 +4032,7 @@ spec-v14 §12.1) record the v6 source-stamp recheck row in
 [docs/v6-audit.md](v6-audit.md) rather than a formula derivation,
 per spec-v14 §13.1 second paragraph.
 
-### Group A Electrical (266 tiles)
+### Group A Electrical (267 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -4229,6 +4231,7 @@ per spec-v14 §13.1 second paragraph.
 | `raceway-expansion-fitting` | PVC Raceway Expansion Fitting | NEC Article 352.44 / Table 352.44 (by...; 100 ft PVC, dT 100 F -> 3.38e-5 * 1200 in * 100 = 4.056 i... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `radio-site-duty-cycle-battery` | Radio and Communications Site Duty-Cycle Battery | Project (first-principles); spec-v1895 Section 3, first example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `range-demand-220-55` | Household Range Demand Load (NEC Table 220.55 Col. C) | NEC 2023 (NFPA 70); 1 range Column C = 8 kW (not 12); demand 8 kW = 33.3 A at... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
+| `recessed-light-layout` | Recessed Light Layout & Count | first-principles (IES spacing criterion); 12x16 ft room, 8 ft ceiling, 2.5 ft work plane, SC 1.0: M... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `recloser-fuse-coordination` | Recloser-to-Fuse Coordination Screen | Project (first-principles); the manufacturer time-current curves and the utility prot... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `reduced-voltage-starter` | Reduced-Voltage Starter Current and Torque | reduced-voltage-starter current and t...; spec-v522 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `regulator-tap-bandwidth` | Line Voltage Regulator Tap and Bandwidth | Project (first-principles); ANSI C57.15, IEEE 1783 and the regulator control manual g... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
@@ -6427,6 +6430,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2292. Fixture-covered or reference-cadence: 2292 / 2292.
+Tile count: 2293. Fixture-covered or reference-cadence: 2293 / 2293.
 
 <!-- END tile-index-v14 -->

@@ -32,7 +32,10 @@ import {
   threePhaseExample,
   conductorResistanceExample,
   egcSizeExample,
+  computeRecessedLightLayout,
 } from "../../calc-electrical.js";
+
+const _near = (a, b, tol = 1e-3) => Math.abs(a - b) <= tol;
 
 const close = (a, b, tol = 0.01) => Math.abs(a - b) <= tol;
 
@@ -393,4 +396,30 @@ test("box-fill: a standard box carries its Table 314.16(A) volume", async () => 
   assert.ok(computeBoxFill({ standard_box: "toString", conductors_by_size: { "12": 1 } }).error);
   assert.equal(computeBoxFill({ standard_box: "custom", box_volume_in3: 22.5, conductors_by_size: { "12": 2 } }).box_volume_in3, 22.5);
   assert.equal(Object.keys(NEC_314_16A_BOX_IN3).length, 14);
+});
+
+// Reference suite for spec-v2003 recessed-light-layout: the IES spacing-criterion
+// method, cross-checked independently of the implementation's arithmetic.
+test("recessed-light-layout: spacing-criterion grid, consistency, and guards", () => {
+  // A 12x16 ft room, 8 ft ceiling, 2.5 ft work plane, SC 1.0: mounting height
+  // 5.5 ft, max spacing 5.5 ft -> ceil(16/5.5)=3 by ceil(12/5.5)=3 = 9 fixtures.
+  const r = computeRecessedLightLayout({ room_length_ft: 16, room_width_ft: 12, ceiling_height_ft: 8, work_plane_height_ft: 2.5, spacing_criterion: 1 });
+  assert.strictEqual(r.fixture_count, 9);
+  assert.strictEqual(r.rows_length, 3);
+  assert.strictEqual(r.rows_width, 3);
+  assert.ok(_near(r.mounting_height_ft, 5.5));
+  assert.ok(_near(r.max_spacing_ft, 5.5));
+  // Pieces hang together: count = rows x cols; actual spacing = dimension / rows; max = SC x MH.
+  assert.strictEqual(r.fixture_count, r.rows_length * r.rows_width);
+  assert.ok(_near(r.spacing_length_ft, 16 / 3));
+  assert.ok(_near(r.spacing_width_ft, 12 / 3));
+  assert.ok(r.spacing_length_ft <= r.max_spacing_ft + 1e-9 && r.spacing_width_ft <= r.max_spacing_ft + 1e-9);
+  // A lower SC (tighter beam) needs more fixtures; a higher ceiling needs fewer.
+  assert.ok(computeRecessedLightLayout({ room_length_ft: 16, room_width_ft: 12, ceiling_height_ft: 8, work_plane_height_ft: 2.5, spacing_criterion: 0.7 }).fixture_count
+    > computeRecessedLightLayout({ room_length_ft: 16, room_width_ft: 12, ceiling_height_ft: 8, work_plane_height_ft: 2.5, spacing_criterion: 1.4 }).fixture_count);
+  // Floor-level work plane uses the full ceiling height as the mounting height.
+  assert.ok(_near(computeRecessedLightLayout({ room_length_ft: 10, room_width_ft: 10, ceiling_height_ft: 8, work_plane_height_ft: 0, spacing_criterion: 1.2 }).max_spacing_ft, 9.6));
+  for (const bad of [{ room_length_ft: 0 }, { room_width_ft: -1 }, { ceiling_height_ft: 0 }, { ceiling_height_ft: 8, work_plane_height_ft: 8 }, { spacing_criterion: 0 }, { spacing_criterion: 4 }]) {
+    assert.ok("error" in computeRecessedLightLayout(bad), JSON.stringify(bad));
+  }
 });

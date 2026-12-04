@@ -29,7 +29,7 @@ export const TOOL_MODULES = (() => {
     "copper-resistance", "egc-sizing",
     // v2
     "service-load", "generator-sizing",
-    "voltage-imbalance", "gfci-afci-reference", "lighting-density",
+    "voltage-imbalance", "gfci-afci-reference", "lighting-density", "recessed-light-layout",
     // v3
     "pulling-tension", "cable-bend-radius", "pf-correction", "phase-balance",
     "multi-load-vd", "lv-dc-drop", "poe-budget",
