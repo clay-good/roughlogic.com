@@ -1081,6 +1081,7 @@ if the suite passes, none of them is held; if it fails, at least one is.
 | `computeReinekeSdi` in `calc-arborist.js` -- **function value hold** | SDI=TPA(QMD/10)^1.605; %max=SDI/max. 300 TPA/10in/450 max -> SDI 300, 66.7% of max. Only the generic sweeps drove it. `test/unit/arborist-reineke-sdi.test.js` authors the expected values from the published standard, not the code. |
 | `computeThinningTargetTpa` in `calc-arborist.js` -- **function value hold** | target TPA=SDI_target/(QMD/10)^1.605, SDI_target=max x pct/100; cut=current-target; ba=TPA 0.005454 QMD^2. 450 max/35%/10in/300 current -> 157.5 target, 142.5 cut. Only the generic sweeps drove it. `test/unit/arborist-thinning-target-tpa.test.js` authors the expected values from the published standard, not the code. |
 | `computeFirewoodCord` in `calc-arborist.js` -- **function value hold** | stacked volume/128 ft^3 = cords. 4x4x8 ft -> 1 cord. Only the generic sweeps drove it. `test/unit/arborist-firewood-cord.test.js` authors the expected values from the published standard, not the code. |
+| `computeTreeHeightClinometer` in `calc-arborist.js` -- **function value hold** | height=D(top%-base%)/100 (percent-grade scale), base below eye adds. 100 ft/55/-7 -> 62 ft. Only the generic sweeps drove it. `test/unit/arborist-tree-height-clinometer.test.js` authors the expected values from the published standard, not the code. |
 ## A second vein: compute functions with no value test (2026-12-02)
 
 The constant-table screen is essentially closed (crisp tables held; survivors need a
