@@ -775,6 +775,7 @@ export const COMPUTE_MAP = {
   "metal-weight": { module: "../../calc-construction.js", fn: "computeMetalWeight" },
   "liquid-weight": { module: "../../calc-construction.js", fn: "computeLiquidWeight" },
   "gypsum-board-weight": { module: "../../calc-construction.js", fn: "computeGypsumBoardWeight" },
+  "concrete-weight": { module: "../../calc-construction.js", fn: "computeConcreteWeight" },
   "layout-squaring": { module: "../../calc-construction.js", fn: "computeLayoutSquaring" },
   "rolling-offset": { module: "../../calc-cross.js", fn: "computeRollingOffset" },
   "speaker-impedance": { module: "../../calc-stage.js", fn: "computeSpeakerImpedance" },

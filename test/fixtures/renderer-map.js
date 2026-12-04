@@ -616,6 +616,7 @@ export const RENDERER_MAP = {
   "crane-lift-quick": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "liquid-weight": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "gypsum-board-weight": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
+  "concrete-weight": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "residential-framing": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "excavation-bench-plan": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "header-sizing": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },

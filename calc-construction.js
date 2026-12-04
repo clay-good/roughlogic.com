@@ -14107,3 +14107,47 @@ CONSTRUCTION_RENDERERS["gypsum-board-weight"] = _simpleRenderer({
   ],
   compute: computeGypsumBoardWeight,
 });
+
+// spec-v2001: the weight of a volume of concrete, for the ready-mix truck's
+// legal payload, the slab or beam dead load, a crane pick of a precast
+// element, and the demolition haul. Weight = volume x unit weight. Unit weight
+// is an INPUT because it varies -- plain normal-weight is about 145 lb/ft^3,
+// reinforced normal-weight about 150 (ACI 318 dead-load value), and structural
+// lightweight 90 to 120 -- the same way metal-weight takes alloy density.
+// dims: in { cubic_yards: L^3, density_pcf: M*L^-3 } out: { weight_lb: M, weight_tons: M, weight_per_yd3_lb: M, cubic_feet: L^3 }
+export function computeConcreteWeight({ cubic_yards = 10, density_pcf = 150 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(cubic_yards > 0)) return { error: "Volume must be positive (cubic yards)." };
+  if (!(density_pcf > 0)) return { error: "Unit weight must be positive (lb/ft^3)." };
+  if (density_pcf > 350) return { error: "Unit weight above 350 lb/ft^3 is heavier than any concrete (heavyweight concrete tops out around 300)." };
+  const cubic_feet = cubic_yards * 27;
+  const weight_lb = cubic_feet * density_pcf;
+  const weight_tons = weight_lb / 2000;
+  const weight_per_yd3_lb = 27 * density_pcf;
+  if (![weight_lb, weight_tons, weight_per_yd3_lb, cubic_feet].every(Number.isFinite)) return { error: "Concrete-weight math is not a finite value." };
+  const over_truck = weight_lb > 40000 + 1e-9 * Math.abs(40000);
+  return {
+    weight_lb, weight_tons, weight_per_yd3_lb, cubic_feet,
+    note: "Weight = volume x unit weight; a cubic yard is 27 ft^3, so at 150 lb/ft^3 a yard of concrete is 4,050 lb. Unit weight is the mix's own figure: normal-weight concrete is about 145 lb/ft^3 plain and 150 reinforced (the ACI 318 dead-load value), and structural lightweight runs 90 to 120 -- the mix design or batch ticket governs. "
+      + (over_truck
+        ? "At " + fmt(weight_tons, 1) + " tons this is past the roughly 40,000 lb a standard ready-mix truck carries on the road, so it is more than one legal load."
+        : "At " + fmt(weight_tons, 1) + " tons this is within the roughly 40,000 lb a standard ready-mix truck carries on the road.")
+      + " This is the concrete itself; reinforcing steel, forms, and embedments are weighed separately. Fresh concrete is a little heavier than cured because of its mix water.",
+  };
+}
+const concreteWeightExample = { inputs: { cubic_yards: 10, density_pcf: 150 } };
+CONSTRUCTION_RENDERERS["concrete-weight"] = _simpleRenderer({
+  citation: "Citation: weight = volume x unit weight, with 27 ft^3 per cubic yard. Normal-weight concrete is about 145 lb/ft^3 plain and 150 reinforced (the ACI 318 value used for dead load), so a cubic yard is about 4,050 lb; structural lightweight concrete runs 90 to 120 lb/ft^3. Unit weight is entered because it depends on the mix (aggregate, air, reinforcement); the mix design or batch ticket governs. Weight is of the concrete alone, not the reinforcing steel, forms, or embedments.",
+  example: concreteWeightExample.inputs,
+  fields: [
+    { key: "cubic_yards", label: "Volume (cubic yards)", kind: "number", default: 10, attrs: { step: "any", min: "0" } },
+    { key: "density_pcf", label: "Unit weight (lb/ft³: normal 145–150, lightweight 90–120)", kind: "number", default: 150, attrs: { step: "any", min: "0", max: "350" } },
+  ],
+  outputs: [
+    { key: "w", id: "ccw-out-w", label: "Weight", value: (r) => fmt(r.weight_lb, 0) + " lb (" + fmt(r.weight_tons, 2) + " tons)" },
+    { key: "y", id: "ccw-out-y", label: "Per cubic yard", value: (r) => fmt(r.weight_per_yd3_lb, 0) + " lb/yd³" },
+    { key: "v", id: "ccw-out-v", label: "Volume", value: (r) => fmt(r.cubic_feet, 1) + " ft³" },
+    { key: "n", id: "ccw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeConcreteWeight,
+});

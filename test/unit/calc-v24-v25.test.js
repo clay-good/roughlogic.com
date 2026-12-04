@@ -15,7 +15,7 @@ import {
 } from "../../calc-fab.js";
 import {
   computeWeldHeatInput, computeMetalWeight, computeLayoutSquaring,
-  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight,
+  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight,
 } from "../../calc-construction.js";
 import {
   computeHorizontalCurve, computeVerticalCurve, computeEarthworkEndArea, computeSlopeStakeCutFill,
@@ -117,6 +117,22 @@ test("gypsum-board-weight: 5/8 Type X and 1/2 regular 4x8 sheet weights, consist
   assert.ok(near(r.area_ft2_total, 4 * 8 * 10, 1e-9));
   assert.ok("error" in computeGypsumBoardWeight({ surface_weight_psf: 0 }));
   assert.ok("error" in computeGypsumBoardWeight({ sheets: 1.5 }));
+});
+
+// --- E.2d concrete-weight: the 4,050 lb cubic yard, consistency, truckload flag ---
+test("concrete-weight: a cubic yard of normal-weight concrete, consistency, lightweight", () => {
+  // Independent of the arithmetic: a cubic yard of normal-weight concrete is the
+  // widely published ~4,050 lb (27 ft^3 x ~150 lb/ft^3).
+  assert.ok(near(computeConcreteWeight({ cubic_yards: 1, density_pcf: 150 }).weight_lb, 4050, 1));
+  // Pieces hang together: tons = lb/2000, cubic feet = yards x 27, per-yard = 27 x unit weight.
+  const r = computeConcreteWeight({ cubic_yards: 10, density_pcf: 150 });
+  assert.ok(near(r.weight_tons, r.weight_lb / 2000, 1e-9));
+  assert.ok(near(r.cubic_feet, 10 * 27, 1e-9));
+  assert.ok(near(r.weight_per_yd3_lb, 27 * 150, 1e-9));
+  // Lightweight concrete weighs proportionally less.
+  assert.ok(near(computeConcreteWeight({ cubic_yards: 1, density_pcf: 110 }).weight_lb, 2970, 1e-9));
+  assert.ok("error" in computeConcreteWeight({ cubic_yards: 0 }));
+  assert.ok("error" in computeConcreteWeight({ cubic_yards: 1, density_pcf: 400 }));
 });
 
 // --- E.3 layout-squaring: check-square mode ---

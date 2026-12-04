@@ -8354,6 +8354,31 @@
    "kind": "industry"
   },
   {
+   "term": "how much does a yard of concrete weigh",
+   "target": "concrete-weight",
+   "kind": "question"
+  },
+  {
+   "term": "concrete weight",
+   "target": "concrete-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "weight of concrete per cubic yard",
+   "target": "concrete-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does concrete weigh",
+   "target": "concrete-weight",
+   "kind": "question"
+  },
+  {
+   "term": "concrete dead load weight",
+   "target": "concrete-weight",
+   "kind": "industry"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"

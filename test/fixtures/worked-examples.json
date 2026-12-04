@@ -1,8 +1,8 @@
 {
- "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2290 of 2290 tiles.",
+ "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2291 of 2291 tiles.",
  "_updated": "2026-09-18",
  "_schema": "Each row: { tile_id, source_publisher, source_title, source_edition_or_year, source_section_or_page, verified_by, verified_on (ISO date), inputs (object), outputs (object: { name: { value, tolerance: { abs?, pct? } } }) }. Tolerance defaults per spec-v10 §5.3: code-table 1 percent or 1 unit-of-least-precision; first-principles 0.5 percent; standard-rounded sizes exact match.",
- "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2290 of 2290 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
+ "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2291 of 2291 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
  "rows": [
   {
    "tile_id": "ohms-law",
@@ -114860,6 +114860,45 @@
     },
     "area_ft2_total": {
      "value": 320,
+     "tolerance": {
+      "abs": 0.01
+     }
+    }
+   }
+  },
+  {
+   "tile_id": "concrete-weight",
+   "source_publisher": "first-principles (volume x unit weight)",
+   "source_title": "weight = cubic yards x 27 ft3/yd3 x unit weight (lb/ft3); normal-weight concrete about 150 lb/ft3 reinforced (ACI 318)",
+   "source_edition_or_year": "ACI 318 normal-weight concrete dead-load unit weight; a cubic yard is 27 ft3",
+   "source_section_or_page": "ten cubic yards at 150 lb/ft3: 10 x 27 x 150 = 40,500 lb (20.25 tons); one yard is 4,050 lb",
+   "verified_by": "rl",
+   "verified_on": "2026-12-04",
+   "inputs": {
+    "cubic_yards": 10,
+    "density_pcf": 150
+   },
+   "outputs": {
+    "weight_lb": {
+     "value": 40500,
+     "tolerance": {
+      "abs": 0.01
+     }
+    },
+    "weight_tons": {
+     "value": 20.25,
+     "tolerance": {
+      "abs": 0.001
+     }
+    },
+    "weight_per_yd3_lb": {
+     "value": 4050,
+     "tolerance": {
+      "abs": 0.01
+     }
+    },
+    "cubic_feet": {
+     "value": 270,
      "tolerance": {
       "abs": 0.01
      }

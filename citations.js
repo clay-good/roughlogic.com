@@ -8430,6 +8430,18 @@ export const CITATIONS = {
       { name: "Board alone", value: "fasteners, compound, and framing are weighed separately", source: "general" },
     ],
   },
+  "concrete-weight": {
+    formula: "weight (lb) = cubic yards x 27 ft^3/yd^3 x unit weight (lb/ft^3); tons = weight / 2000; weight per cubic yard = 27 x unit weight.",
+    edition: "First-principles arithmetic (volume x unit weight). Normal-weight concrete unit weight is about 145 lb/ft^3 plain and 150 reinforced (ACI 318 uses 150 lb/ft^3 for normal-weight reinforced concrete dead load); structural lightweight concrete is 90 to 120 lb/ft^3 (ACI 213).",
+    freeAccess: "The arithmetic is public; a cubic yard of normal-weight concrete is the widely published ~4,050 lb. The mix's unit weight is on its design or batch ticket and governs.",
+    governance: GOVERNANCE.general,
+    editionNote: "Unit weight is an INPUT, not a bundled constant, because it depends on the aggregate, air content, and reinforcement: normal-weight is about 145 lb/ft^3 plain and 150 reinforced, heavyweight (magnetite, barite) reaches 300, and structural lightweight runs 90 to 120. The weight is of the concrete alone -- reinforcing steel, forms, and embedments are weighed separately -- and fresh concrete is slightly heavier than cured because of its mix water. A standard ready-mix truck carries about 40,000 lb (roughly 10 yd^3 of normal-weight) on the road, which is why the note flags a volume past one legal load.",
+    assumptions: [
+      { name: "Unit weight is the input", value: "normal-weight about 145 plain / 150 reinforced lb/ft^3; lightweight 90 to 120", source: "ACI 318 / ACI 213 / mix design" },
+      { name: "A cubic yard is 27 ft^3", value: "so 150 lb/ft^3 is about 4,050 lb/yd^3", source: "definition" },
+      { name: "Concrete alone", value: "reinforcing steel, forms, and embedments are separate", source: "general" },
+    ],
+  },
   "layout-squaring": {
     formula: "Diagonal = sqrt(a^2 + b^2) (Pythagoras / the 3-4-5 rule). For a rectangle the two diagonals are equal when square, so out-of-square = |d1 - d2| and the longer diagonal's corner is the one to draw in.",
     edition: "The Pythagorean 3-4-5 right-angle layout method (public) and the standard foundation- and deck-squaring technique.",

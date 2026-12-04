@@ -62677,3 +62677,24 @@ test("bounds: spec-v2000 computeGypsumBoardWeight pins the lift figures and the 
     assert.ok("error" in _gbw({ surface_weight_psf: 2.2, sheets: 1, sheet_width_ft: 4, sheet_length_ft: 8, ...bad }), JSON.stringify(bad));
   }
 });
+
+import { computeConcreteWeight as _ccw } from "../../calc-construction.js";
+test("bounds: spec-v2001 computeConcreteWeight pins the yard weight and the error seams", () => {
+  // A cubic yard of normal-weight concrete at 150 lb/ft^3 is the canonical 4,050 lb.
+  const one = _ccw({ cubic_yards: 1, density_pcf: 150 });
+  assert.ok(Math.abs(one.weight_lb - 4050) < 1e-9, String(one.weight_lb));
+  assert.ok(Math.abs(one.weight_per_yd3_lb - 4050) < 1e-9, String(one.weight_per_yd3_lb));
+  assert.ok(Math.abs(one.cubic_feet - 27) < 1e-9, String(one.cubic_feet));
+  // Ten yards is 40,500 lb / 20.25 tons -- past one legal truckload, which the note flags.
+  const ten = _ccw({ cubic_yards: 10, density_pcf: 150 });
+  assert.ok(Math.abs(ten.weight_lb - 40500) < 1e-9, String(ten.weight_lb));
+  assert.ok(Math.abs(ten.weight_tons - 20.25) < 1e-9, String(ten.weight_tons));
+  assert.match(ten.note, /one legal load/);
+  // Structural lightweight at 110 lb/ft^3 is 2,970 lb a yard.
+  assert.ok(Math.abs(_ccw({ cubic_yards: 1, density_pcf: 110 }).weight_lb - 2970) < 1e-9);
+  // The defaults are 10 yd^3 of normal-weight: 40,500 lb.
+  assert.ok(Math.abs(_ccw({}).weight_lb - 40500) < 1e-9);
+  for (const bad of [{ cubic_yards: 0 }, { cubic_yards: -1 }, { cubic_yards: 1, density_pcf: 0 }, { cubic_yards: 1, density_pcf: -5 }, { cubic_yards: 1, density_pcf: 351 }]) {
+    assert.ok("error" in _ccw(bad), JSON.stringify(bad));
+  }
+});

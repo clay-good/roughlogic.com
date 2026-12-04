@@ -538,6 +538,7 @@ export const TOOL_MODULES = (() => {
     "plywood-span", "helical-pile", "helical-pile-torque", "crane-lift-quick",
     "liquid-weight",
     "gypsum-board-weight",
+    "concrete-weight",
     // v8
     "residential-framing",
     // v9
