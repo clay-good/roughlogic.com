@@ -830,7 +830,7 @@ export const TOOLS = [
 
   // v12 Group X: Real Estate.
   { id: "ltv", name: "Loan-to-Value (LTV)", group: "X", trades: ["real-estate", "small-business"], desc: "LTV percent and PMI-required flag from loan amount and appraised / purchase value. Bands per FNMA conforming convention." },
-  { id: "dti", name: "Debt-to-Income (DTI)", group: "X", trades: ["real-estate", "small-business"], desc: "Front-end and back-end DTI vs FNMA / FHA / VA underwriting thresholds." },
+  { id: "dti", name: "Debt-to-Income (DTI)", group: "X", trades: ["real-estate", "small-business"], desc: "Front-end and back-end DTI vs FNMA / FHA / VA underwriting thresholds, and the largest housing payment each program allows for an income and its other debts." },
   { id: "piti", name: "PITI Mortgage Payment", group: "X", trades: ["real-estate", "small-business"], desc: "Monthly P+I+T+I from principal, APR, term, and annual tax / insurance line items. Adds monthly HOA and PMI pass-through." },
   { id: "exchange-1031-timeline", name: "IRC §1031 Exchange Timeline", group: "X", trades: ["real-estate", "tax"], desc: "45-day identification and 180-day acquisition deadlines from the relinquished-property sale-close date. Flags the April-15 / 180-day interaction." },
   { id: "section-121-exclusion", name: "Home-Sale Capital-Gains Exclusion (§121)", group: "X", trades: ["real-estate", "tax"], desc: "Realized gain, $250k / $500k IRC §121 exclusion, and taxable gain. Two-of-five-year and non-qualified-use flags." },

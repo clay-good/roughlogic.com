@@ -8809,6 +8809,21 @@
    "kind": "question"
   },
   {
+   "term": "how much house can i afford",
+   "target": "dti",
+   "kind": "question"
+  },
+  {
+   "term": "how much mortgage can i afford",
+   "target": "dti",
+   "kind": "question"
+  },
+  {
+   "term": "max house payment for my income",
+   "target": "dti",
+   "kind": "question"
+  },
+  {
    "term": "compound interest",
    "target": "compound-interest",
    "kind": "industry"

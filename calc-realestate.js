@@ -119,7 +119,7 @@ export function renderLTV(inputRegion, outputRegion, citationEl) {
 // Handbook 4000.1 §II.A.5.
 
 // dims: in { gross_monthly_income: dimensionless, housing_payment: dimensionless, other_monthly_debts: dimensionless }
-//        out: { front_end_dti_percent: dimensionless, back_end_dti_percent: dimensionless, conventional_pass: dimensionless, fha_pass: dimensionless, va_pass: dimensionless }
+//        out: { front_end_dti_percent: dimensionless, back_end_dti_percent: dimensionless, conventional_pass: dimensionless, fha_pass: dimensionless, va_pass: dimensionless, max_housing_conventional: dimensionless, max_housing_fha: dimensionless, max_housing_va_loan: dimensionless }
 // (Income, payment, and debt monetary aggregates are dimensionless
 //  dollars; DTI percent is a dimensionless ratio. FNMA / FHA / VA
 //  pass-flag booleans are categorical (dimensionless).)
@@ -145,12 +145,21 @@ export function computeDTI({ gross_monthly_income, housing_payment, other_monthl
   const conventional_pass = back <= 45 + 1e-9 * Math.abs(45);
   const fha_pass = front <= 31 + 1e-9 * Math.abs(31) && back <= 43 + 1e-9 * Math.abs(43);
   const va_pass = back <= 41 + 1e-9 * Math.abs(41);
+  // The same limits read the other way: the largest housing payment (PITI +
+  // HOA) that keeps this income and these other debts inside each program.
+  // FHA binds on whichever of its two ratios is tighter.
+  const max_housing_conventional = Math.max(0, 0.45 * I - D);
+  const max_housing_fha = Math.max(0, Math.min(0.31 * I, 0.43 * I - D));
+  const max_housing_va_loan = Math.max(0, 0.41 * I - D);
   return {
     front_end_dti_percent: front,
     back_end_dti_percent: back,
     conventional_pass,
     fha_pass,
     va_pass,
+    max_housing_conventional,
+    max_housing_fha,
+    max_housing_va_loan,
   };
 }
 
@@ -180,6 +189,7 @@ export function renderDTI(inputRegion, outputRegion, citationEl) {
   const oConv = makeOutputLine(outputRegion, "Conventional (total DTI 45 max; no front-end ratio)", "dti-out-conv");
   const oFHA = makeOutputLine(outputRegion, "FHA thresholds (31/43)", "dti-out-fha");
   const oVA = makeOutputLine(outputRegion, "VA threshold (41 back)", "dti-out-va");
+  const oMax = makeOutputLine(outputRegion, "Largest housing payment that fits", "dti-out-max");
   const update = debounce(() => {
     const r = computeDTI({
       gross_monthly_income: I.input.value,
@@ -188,7 +198,7 @@ export function renderDTI(inputRegion, outputRegion, citationEl) {
     }); stepsFor(outputRegion, inputRegion, ["gross_monthly_income", "housing_payment", "other_monthly_debts"], r);
     if (r.error) {
       oFront.textContent = r.error;
-      for (const o of [oBack, oConv, oFHA, oVA]) o.textContent = "-";
+      for (const o of [oBack, oConv, oFHA, oVA, oMax]) o.textContent = "-";
       return;
     }
     oFront.textContent = fmt(r.front_end_dti_percent, 1) + "%";
@@ -196,6 +206,7 @@ export function renderDTI(inputRegion, outputRegion, citationEl) {
     oConv.textContent = r.conventional_pass ? "PASS" : "Exceeds typical conventional limits";
     oFHA.textContent = r.fha_pass ? "PASS" : "Exceeds FHA default thresholds";
     oVA.textContent = r.va_pass ? "PASS" : "Exceeds VA default back-end";
+    oMax.textContent = "$" + fmt(r.max_housing_conventional, 0) + "/mo conventional (45%), $" + fmt(r.max_housing_fha, 0) + " FHA (31/43), $" + fmt(r.max_housing_va_loan, 0) + " VA (41%) -- the PITI calculator turns a payment into a price";
   }, DEBOUNCE_MS);
   for (const el of [I.input, H.input, D.input]) el.addEventListener("input", update);
 }

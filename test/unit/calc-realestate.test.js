@@ -84,6 +84,19 @@ test("computeDTI: $7500/mo income, $2100 housing, $600 debts -> 28/36 (passes al
   assert.equal(r.va_pass, true);
 });
 
+test("computeDTI: the largest housing payment each program allows ($7,500 income, $600 debts)", () => {
+  const r = computeDTI(dtiExample.inputs);
+  assert.ok(Math.abs(r.max_housing_conventional - 2775) < 1e-9); // 0.45 x 7,500 - 600
+  assert.ok(Math.abs(r.max_housing_fha - 2325) < 1e-9);          // min(0.31 x 7,500, 0.43 x 7,500 - 600)
+  assert.ok(Math.abs(r.max_housing_va_loan - 2475) < 1e-9);           // 0.41 x 7,500 - 600
+  // Heavy other debt: FHA binds on the back-end ratio, and no program leaves room below 0.
+  const h = computeDTI({ gross_monthly_income: 5000, housing_payment: 0, other_monthly_debts: 1000 });
+  assert.ok(Math.abs(h.max_housing_fha - 1150) < 1e-9);          // 2,150 - 1,000 < 1,550
+  assert.equal(computeDTI({ gross_monthly_income: 2000, housing_payment: 0, other_monthly_debts: 1500 }).max_housing_va_loan, 0);
+  // A payment exactly at the computed maximum passes that program.
+  assert.equal(computeDTI({ gross_monthly_income: 7500, housing_payment: r.max_housing_va_loan, other_monthly_debts: 600 }).va_pass, true);
+});
+
 test("computeDTI: high housing payment fails FHA but may pass conventional with compensating factors", () => {
   // Front 32%, back 42% -> FHA fails front (31), conventional passes (36).
   const r = computeDTI({ gross_monthly_income: 7500, housing_payment: 2400, other_monthly_debts: 750 });
