@@ -1005,3 +1005,52 @@ ELECDESIGN_RENDERERS["fuse-let-through"] = _simpleRenderer({
   ],
   compute: computeFuseLetThrough,
 });
+
+// ===================== spec-v2010: branch-circuit capacity in watts =====================
+// What a circuit can carry, the inverse of breaker sizing: watts = amps x volts.
+// A continuous load (3 hours or more) is held to 80% of the rating, because the
+// overcurrent device must be rated at least 125% of it (NEC 210.20(A)). On a 15 or
+// 20 A circuit, one cord-and-plug appliance may not exceed 80% of the rating
+// (210.23(A)(1)), and fastened-in-place equipment may not exceed 50% where lights
+// or cord-and-plug equipment share the circuit (210.23(A)(2)).
+// dims: in { breaker_a: I, volts: M L^2 T^-3 I^-1, device_w: M L^2 T^-3 } out: { max_w: M L^2 T^-3, continuous_w: M L^2 T^-3, fixed_equipment_w: M L^2 T^-3, continuous_a: I, devices_continuous: dimensionless, devices_max: dimensionless }
+export function computeCircuitCapacityWatts({ breaker_a = 15, volts = 120, device_w = 0 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(breaker_a > 0)) return { error: "Breaker rating must be positive (A)." };
+  if (breaker_a > 200) return { error: "A breaker above 200 A is a feeder or service, not a branch circuit." };
+  if (!(volts > 0)) return { error: "Circuit voltage must be positive (V)." };
+  if (volts > 600) return { error: "A circuit above 600 V is outside this calculator." };
+  if (!(device_w >= 0)) return { error: "Watts per device must be 0 (skip the count) or positive." };
+  const max_w = breaker_a * volts;
+  const continuous_a = breaker_a * 0.8;
+  const continuous_w = max_w * 0.8;
+  const fixed_equipment_w = max_w * 0.5;
+  const devices_continuous = device_w > 0 ? Math.floor(continuous_w / device_w + 1e-9) : null;
+  const devices_max = device_w > 0 ? Math.floor(max_w / device_w + 1e-9) : null;
+  if (![max_w, continuous_w, fixed_equipment_w, continuous_a].every(Number.isFinite)) return { error: "Circuit math is not a finite value." };
+  const small = breaker_a <= 20 + 1e-9;
+  return {
+    max_w, continuous_w, fixed_equipment_w, continuous_a, devices_continuous, devices_max,
+    note: "Watts = amps x volts, so this circuit carries up to " + fmt(max_w, 0) + " W. A continuous load (on 3 hours or more, as most lighting is) is held to 80%, " + fmt(continuous_w, 0) + " W or " + fmt(continuous_a, 1) + " A, because the breaker must be rated at least 125% of a continuous load (NEC 210.20(A)). "
+      + (small ? "On a 15 or 20 A circuit, one cord-and-plug appliance may not exceed 80% of the rating (NEC 210.23(A)(1)), and fastened-in-place equipment may not exceed 50%, " + fmt(fixed_equipment_w, 0) + " W, where lights or plug-in loads share the circuit (210.23(A)(2)). " : "")
+      + "The wire must be sized for the breaker, and a long run may need a larger wire for voltage drop. The NEC as adopted and the AHJ govern.",
+  };
+}
+export const circuitCapacityWattsExample = { inputs: { breaker_a: 15, volts: 120, device_w: 60 } };
+ELECDESIGN_RENDERERS["circuit-capacity-watts"] = _simpleRenderer({
+  citation: "Citation: watts = amps x volts; NEC 2023 210.20(A) (overcurrent device at least 125% of the continuous load, so a continuous load is at most 80% of the rating), 210.23(A)(1) (one cord-and-plug appliance at most 80% of a 15 or 20 A circuit) and 210.23(A)(2) (fastened-in-place equipment at most 50% where lights or cord-and-plug equipment share the circuit), by name. The NEC as adopted and the AHJ govern.",
+  example: circuitCapacityWattsExample.inputs,
+  fields: [
+    { key: "breaker_a", label: "Breaker rating (A: 15, 20, 30...)", kind: "number", default: 15, attrs: { step: "any", min: "0", max: "200" } },
+    { key: "volts", label: "Circuit voltage (V: 120 or 240)", kind: "number", default: 120, attrs: { step: "any", min: "0", max: "600" } },
+    { key: "device_w", label: "Watts per light or device (0 to skip the count)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "m", id: "ccw-out-m", label: "Circuit maximum", value: (r) => fmt(r.max_w, 0) + " W" },
+    { key: "c", id: "ccw-out-c", label: "Continuous load limit (80%)", value: (r) => fmt(r.continuous_w, 0) + " W (" + fmt(r.continuous_a, 1) + " A)" },
+    { key: "f", id: "ccw-out-f", label: "Fastened-in-place equipment (50%)", value: (r) => fmt(r.fixed_equipment_w, 0) + " W" },
+    { key: "d", id: "ccw-out-d", label: "Count at that wattage", value: (r) => (r.devices_continuous === null ? "- (enter watts per device)" : fmt(r.devices_continuous, 0) + (fmt(r.devices_continuous, 0) === "1" ? " device" : " devices") + " on a continuous load, " + fmt(r.devices_max, 0) + " at the circuit maximum") },
+    { key: "n", id: "ccw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeCircuitCapacityWatts,
+});

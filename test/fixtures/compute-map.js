@@ -1340,6 +1340,7 @@ export const COMPUTE_MAP = {
   // spec-v1420..v1422: the 2026-08-26 trade-expansion electrical band.
   "grounding-grid-conductor": { module: "../../calc-elecdesign.js", fn: "computeGroundingGridConductor" },
   "selective-coordination-screen": { module: "../../calc-elecdesign.js", fn: "computeSelectiveCoordinationScreen" },
+  "circuit-capacity-watts": { module: "../../calc-elecdesign.js", fn: "computeCircuitCapacityWatts" },
   "fuse-let-through": { module: "../../calc-elecdesign.js", fn: "computeFuseLetThrough" },
   // spec-v1425..v1434: the 2026-08-26 trade-expansion specialty-trades band.
   "elevator-handling-capacity": { module: "../../calc-specialtytrades.js", fn: "computeElevatorHandlingCapacity" },

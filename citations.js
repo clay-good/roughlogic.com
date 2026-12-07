@@ -9233,6 +9233,18 @@ export const CITATIONS = {
       { name: "The conflict is real", value: "removing the instantaneous to coordinate raises arc-flash incident energy", source: "overcurrent protection practice" },
     ],
   },
+  "circuit-capacity-watts": {
+    formula: "max W = breaker A x volts; continuous W = 0.8 x max W (continuous A = 0.8 x breaker A); fastened-in-place W = 0.5 x max W; devices = floor(W / watts per device).",
+    edition: "NEC 2023 210.20(A) (overcurrent device not less than 125% of the continuous load), 210.23(A)(1) (cord-and-plug utilization equipment not over 80% of a 15 or 20 A branch-circuit rating) and 210.23(A)(2) (fastened-in-place equipment not over 50% where lighting or cord-and-plug equipment is also supplied).",
+    freeAccess: "The NEC is free to read (registration) at nfpa.org.",
+    governance: GOVERNANCE.electrical,
+    editionNote: "A continuous load is one expected to run 3 hours or more (NEC Article 100). The 80% continuous limit is the inverse of the 125% overcurrent rule; 100%-rated breaker assemblies are an exception the listing must state. The 210.23(A) limits apply to 15 and 20 A circuits. The conductor must be sized for the breaker, and voltage drop on a long run is checked separately.",
+    assumptions: [
+      { name: "Continuous load limit", value: "80% of the rating (inverse of the 125% rule)", source: "NEC 2023 210.20(A)" },
+      { name: "Single cord-and-plug appliance", value: "80% of a 15 or 20 A circuit", source: "NEC 2023 210.23(A)(1)" },
+      { name: "Fastened-in-place equipment", value: "50% where lights or plug-in loads share the circuit", source: "NEC 2023 210.23(A)(2)" },
+    ],
+  },
   "fuse-let-through": {
     formula: "withstand_a = conductor_cmil x sqrt(0.0297 x log10((damage_temp_c + 234) / (initial_temp_c + 234)) / duration_s) (ICEA P-32-382; 0.0297 inside the root since 2026-09-19); withstand_i2t = withstand_a^2 x duration_s; margin = withstand_i2t / device let-through I2t; and separately, device peak let-through against equipment peak withstand.",
     edition: "Conductor thermal withstand by the public-domain ICEA / Onderdonk adiabatic relation (copper constants 0.0297 and 234), compared against the current-limiting device's published let-through I-squared-t and peak current, by name. The let-through values are read off the manufacturer's curve and entered. A series rating is a TESTED, listed, marked combination per NEC 240.86 and cannot be calculated from a let-through curve. The manufacturer's curves, the equipment's marked ratings, and the engineer of record govern.",

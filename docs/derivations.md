@@ -2115,6 +2115,7 @@ cross-check.
 | calc-educationassessment.js | `computeSpearman` | `{ x_values, y_values, alpha = 0.05 } = {}` | _ | _ | _ |
 | calc-educationassessment.js | `computeTwoProportionZTest` | `{ x1 = 0, n1 = 0, x2 = 0, n2 = 0, tail = "two", alpha = 0.05 } = {}` | _ | _ | _ |
 | calc-educationassessment.js | `computeTwoSampleTTest` | `{ mean1 = 0, sd1 = 0, n1 = 0, mean2 = 0, sd2 = 0, n2 = 0, tail = "two", alpha...` | _ | _ | _ |
+| calc-elecdesign.js | `computeCircuitCapacityWatts` | `{ breaker_a = 15, volts = 120, device_w = 0 } = {}` | _ | _ | _ |
 | calc-elecdesign.js | `computeEgressLightingCheck` | `{ avg_fc = 0, min_fc = 0, max_fc = 0, mode = "normal" } = {}` | _ | _ | _ |
 | calc-elecdesign.js | `computeFuseLetThrough` | `{ conductor_cmil = 0, initial_temp_c = 75, damage_temp_c = 250, duration_s = ...` | _ | _ | _ |
 | calc-elecdesign.js | `computeGroundPotentialRise` | `{ grid_current_a = 0, grid_resistance_ohm = 0, tolerable_touch_v = 0 } = {}` | _ | _ | _ |
@@ -3970,7 +3971,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2554.
+Row count: 2555.
 
 <!-- END function-corpus-v14 -->
 
@@ -4038,7 +4039,7 @@ spec-v14 §12.1) record the v6 source-stamp recheck row in
 [docs/v6-audit.md](v6-audit.md) rather than a formula derivation,
 per spec-v14 §13.1 second paragraph.
 
-### Group A Electrical (267 tiles)
+### Group A Electrical (268 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -4079,6 +4080,7 @@ per spec-v14 §13.1 second paragraph.
 | `ceiling-speaker-coverage` | Ceiling Speaker Coverage and Spacing | commercial-audio design practice; spec-v457 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+5 more) |
 | `ceiling-speaker-coverage-angle` | Ceiling Speaker Coverage Angle for a Target Spacing | commercial-audio design practice (sol...; spec-v740 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `chromatic-dispersion-reach` | Fiber Chromatic Dispersion Penalty and Reach | Project (first-principles); the equipment dispersion tolerance and cable data govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
+| `circuit-capacity-watts` | Circuit Capacity in Watts | NFPA 70 (NEC 2023); 15 A x 120 V = 1,800 W; continuous 80% = 1,440 W; 60 W fi... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `coax-rg-loss` | Coaxial Cable Attenuation | Belden / CommScope loss curves (by name); 100 ft RG6 @ 1000 MHz (6 dB/100 ft) -> 6 dB; source 0 dBm... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `commercial-lighting-load` | Commercial General-Lighting and Receptacle Load (NEC 220.42(A) / 220.47) | NEC 2023 (NFPA 70); office 1.3 VA/ft2 (Table 220.42(A)): 5,000 ft2 x 1.3 = 6,... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `conductor-blowout` | Conductor Blowout and Horizontal Clearance | Project (first-principles); the applicable NESC edition and the right-of-way requirem... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
@@ -6442,6 +6444,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2299. Fixture-covered or reference-cadence: 2299 / 2299.
+Tile count: 2300. Fixture-covered or reference-cadence: 2300 / 2300.
 
 <!-- END tile-index-v14 -->

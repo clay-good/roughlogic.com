@@ -647,6 +647,7 @@ const _TILES = [
   ["grounding-grid-conductor", "A"],
   ["selective-coordination-screen", "A"],
   ["fuse-let-through", "A"],
+  ["circuit-capacity-watts", "A"],
   // spec-v1425..v1434: the 2026-08-26 trade-expansion specialty-trades band.
   ["elevator-handling-capacity", "E"],
   ["glass-thickness-wind", "E"],

@@ -681,6 +681,7 @@ export const TOOL_MODULES = (() => {
     "grounding-grid-conductor",
     "selective-coordination-screen",
     "fuse-let-through",
+    "circuit-capacity-watts",
     "pull-box-sizing", "lumen-method",
     "room-cavity-ratio",
     "luminaire-spacing-mh-ratio",

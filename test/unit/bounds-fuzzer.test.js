@@ -62835,3 +62835,15 @@ test("bounds: spec-v2009 computeJoistCount pins the layout and the error seams",
     assert.ok("error" in _jc(bad), JSON.stringify(bad));
   }
 });
+
+import { computeCircuitCapacityWatts as _ccw2010 } from "../../calc-elecdesign.js";
+test("bounds: spec-v2010 computeCircuitCapacityWatts pins the 80% and 50% limits and the error seams", () => {
+  const d = _ccw2010({});
+  assert.equal(d.max_w, 1800);
+  assert.equal(d.continuous_w, 1440);
+  assert.equal(d.fixed_equipment_w, 900);
+  assert.equal(_ccw2010({ breaker_a: 20, device_w: 100 }).devices_continuous, 19);
+  for (const bad of [{ breaker_a: -15 }, { breaker_a: 500 }, { volts: -1 }, { volts: 1000 }, { device_w: -5 }]) {
+    assert.ok("error" in _ccw2010(bad), JSON.stringify(bad));
+  }
+});

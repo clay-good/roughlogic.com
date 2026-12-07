@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2299,
-  "covered_count": 2239,
+  "total_tiles": 2300,
+  "covered_count": 2240,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -281,6 +281,7 @@
     "cipp-fully-deteriorated",
     "cipp-liner-thickness",
     "circle-from-3-points",
+    "circuit-capacity-watts",
     "circular-arc",
     "circular-arc-rise-from-radius",
     "circular-sector",

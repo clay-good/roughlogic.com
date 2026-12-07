@@ -8784,6 +8784,31 @@
    "kind": "question"
   },
   {
+   "term": "how many watts can a 15 amp circuit handle",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
+   "term": "how many watts on a 20 amp circuit",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
+   "term": "how many lights on a 15 amp circuit",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
+   "term": "how many lights on a 20 amp circuit",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
+   "term": "circuit capacity in watts",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"
