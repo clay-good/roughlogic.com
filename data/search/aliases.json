@@ -8619,6 +8619,41 @@
    "kind": "industry"
   },
   {
+   "term": "what size ductwork for 3 ton",
+   "target": "duct-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size duct for a 3 ton ac",
+   "target": "duct-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size furnace do i need",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "how many btu furnace do i need",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "how much electricity does an air conditioner use",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "cost to run a refrigerator per month",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "what size breaker for a hot tub",
+   "target": "breaker-sizing",
+   "kind": "question"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"
