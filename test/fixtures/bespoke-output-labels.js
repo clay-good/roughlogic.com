@@ -710,7 +710,6 @@ export const BESPOKE_OUTPUT_LABELS = {
   "pv-interconnection-busbar": {"sum_of_breakers_a":"Sum of breakers (A)","limit_a":"Busbar limit (A)","passes":"Verdict"},
   "pv-inverter-ratio": {"ilr":"Loading ratio (DC:AC)","verdict":"Verdict","clip_dc_kw":"Clipping onset (DC power)","clip_fraction":"Clipping onset (% of nameplate)","note":"Note"},
   "pv-max-ambient-for-power": {"max_ambient_C":"Max ambient temperature","max_cell_C":"Cell temperature at that point","note":"Note"},
-  "pv-performance-ratio": {"pr":"Performance ratio (PR)","total_loss_pct":"Total loss","note":"Note"},
   "pv-rail-clamp-takeoff": {"rail_lf":"Rail footage","mid_clamps":"Mid clamps","end_clamps":"End clamps","splices":"Rail splices"},
   "pv-row-shade-angle": {"profile_angle_deg":"Shade-free down to (profile angle)","gcr":"Ground-coverage ratio","note":"Note"},
   "pv-row-spacing": {"pitch_ft":"Row pitch (front to front)","gap_ft":"Clear gap between rows","gcr":"Ground-coverage ratio","note":"Note"},

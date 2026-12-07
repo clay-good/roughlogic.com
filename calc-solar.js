@@ -1305,7 +1305,6 @@ function renderPvPerformanceRatio(inputRegion, outputRegion, citationEl) {
   const inp = {};
   for (const [key, label, val] of fields) {
     const f = makeNumber(label, "ppr-" + key, { step: "any", min: "0", max: "100" });
-    if (val) f.input.value = val;
     inp[key] = f;
     inputRegion.appendChild(f.wrap);
   }
@@ -1328,6 +1327,30 @@ function renderPvPerformanceRatio(inputRegion, outputRegion, citationEl) {
   for (const [key] of fields) inp[key].input.addEventListener("input", update);
 }
 SOLAR_RENDERERS["pv-performance-ratio"] = renderPvPerformanceRatio;
+// Loop-built boxes the static schema extractor cannot read; written out here
+// to match the makeNumber calls above (each loss 0 to 100 percent). The
+// boxes open empty; the Example button fills the typical stack.
+renderPvPerformanceRatio.schema = {
+  inputs: [
+    { key: "soiling", label: "Soiling loss (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "temperature", label: "Temperature loss (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "wiring_dc", label: "DC wiring loss (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "wiring_ac", label: "AC wiring loss (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "inverter", label: "Inverter loss (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "mismatch", label: "Mismatch loss (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "shading", label: "Shading loss (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "availability", label: "Availability loss (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "nameplate", label: "Nameplate tolerance loss (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "lid", label: "Light-induced degradation loss (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "connections", label: "Connections loss (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+  ],
+  outputs: [
+    { key: "pr", label: "Performance ratio (PR)", unit: null, format: (r) => fmt(r.pr, 3) },
+    { key: "total_loss_pct", label: "Total loss", unit: null, format: (r) => fmt(r.total_loss_pct, 1) + "%" },
+    { key: "note", label: "Note", unit: null, format: (r) => r.note },
+  ],
+  citation: "Citation: PV performance ratio as the product of (1 - loss) over the NREL/PVWatts-style derate stack (soiling, temperature, wiring, inverter, mismatch, shading, availability, nameplate, LID, connections), by name. A screening stack, not a metered performance ratio. A design aid.",
+};
 
 // NEC 240.6(A) standard overcurrent-device ampere ratings (the range PV source circuits use).
 const _PV_STD_OCPD_A = [1, 3, 6, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200];

@@ -42,7 +42,6 @@ export const CONDITIONAL_KINDS = {
   "periodic-element": {"query":"text"},
   "pipe-filled-support-load": {"fluid_density":"number","pipe_density":"number"},
   "primer-tm": {"sequence":"text"},
-  "pv-performance-ratio": {"availability":"number","connections":"number","inverter":"number","lid":"number","mismatch":"number","nameplate":"number","shading":"number","soiling":"number","temperature":"number","wiring_ac":"number","wiring_dc":"number"},
   "quadratic-mean-diameter": {"tally":"text"},
   "readability": {"text":"text"},
   "refrigerant-pt": {"indoor_wb_F":"number","outdoor_F":"number"},

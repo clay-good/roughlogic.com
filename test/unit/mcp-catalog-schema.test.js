@@ -800,11 +800,11 @@ test("every advertised input carries a usable `key`, whichever route described i
   );
 
   // `name` stays, because things are built on it. The two must not disagree.
-  const d = await describe({ id: "pv-performance-ratio" });
+  const d = await describe({ id: "egress-capacity" });
   assert.equal(d.inputs_source, "compute", "this tile is described from its signature");
-  assert.equal(d.inputs.length, 11);
+  assert.equal(d.inputs.length, 6);
   for (const f of d.inputs) assert.equal(f.key, f.name, "key and its legacy alias agree");
-  assert.ok(d.inputs.some((f) => f.key === "soiling"), "and the keys are the real parameters");
+  assert.ok(d.inputs.some((f) => f.key === "occupant_load"), "and the keys are the real parameters");
 });
 
 // The calculator's own words, on the inputs that had none.

@@ -485,7 +485,6 @@ export const BESPOKE_OUTPUT_UNITS = {
   "pv-interconnection-busbar": {"sum_of_breakers_a":{"prefix":"","suffix":" A","digits":1}},
   "pv-inverter-ratio": {"clip_dc_kw":{"prefix":"","suffix":" kW","digits":3},"clip_fraction":{"prefix":"","suffix":"%","digits":1,"scale":100}},
   "pv-max-ambient-for-power": {"max_cell_C":{"prefix":"","suffix":" C","digits":1}},
-  "pv-performance-ratio": {"total_loss_pct":{"prefix":"","suffix":"%","digits":1}},
   "pv-rail-clamp-takeoff": {"mid_clamps":{"prefix":"","suffix":" mid clamps","digits":0},"end_clamps":{"prefix":"","suffix":" end clamps","digits":0},"splices":{"prefix":"","suffix":" splices","digits":0}},
   "pv-row-spacing": {"pitch_ft":{"prefix":"","suffix":" ft","digits":2},"gap_ft":{"prefix":"","suffix":" ft","digits":2}},
   "pv-string-fusing": {"req_A":{"prefix":"","suffix":" A","digits":2},"fuse_A":{"prefix":"","suffix":" A","digits":0}},
