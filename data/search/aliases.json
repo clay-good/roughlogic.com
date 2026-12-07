@@ -8574,6 +8574,21 @@
    "kind": "question"
   },
   {
+   "term": "how many solar panels do i need",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "how many solar panels to power my house",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "number of solar panels for my electric bill",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"

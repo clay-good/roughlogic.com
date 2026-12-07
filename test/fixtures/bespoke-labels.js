@@ -703,7 +703,7 @@ export const BESPOKE_LABELS = {
   "punch-capacity": {"capacity_tons":"Press capacity (tons)","shear_strength_psi":"Shear strength (psi, ~0.8 x UTS)","solve_for":"Solve for","diameter_in":"Hole diameter (in)","thickness_in":"Material thickness (in)"},
   "punch-force": {"shape":"Hole shape","diameter_in":"Hole diameter (in, round)","side_a_in":"Side a (in, rectangular)","side_b_in":"Side b (in, rectangular)","perimeter_in":"Cut perimeter (in, direct)","thickness_in":"Material thickness T (in)","shear_strength_psi":"Shear strength (psi)"},
   "pv-ac-output-circuit": {"ac_power_w":"Inverter AC power (W)","ac_voltage_v":"AC voltage (V, line-to-line)","phases":"Phases (1 or 3)"},
-  "pv-array-sizing": {"target_annual_kwh":"Target annual energy (kWh/yr)","psh":"Peak-sun-hours (kWh/m2/day)","perf_ratio":"Performance ratio (0-1)"},
+  "pv-array-sizing": {"target_annual_kwh":"Target annual energy (kWh/yr)","psh":"Peak-sun-hours (kWh/m2/day)","perf_ratio":"Performance ratio (0-1)","module_w":"Module rating (W STC: residential ~400)"},
   "pv-ballast-weight": {"modules":"Module count","module_wt_lb":"Module weight (lb)","ballast_per_module_lb":"Ballast per module (lb)","racking_wt_lb":"Total racking weight (lb)","array_area_sf":"Array footprint area (ft²)","allowable_psf":"Allowable added pressure (psf)"},
   "pv-cell-temperature-power": {"T_amb_C":"Ambient temperature (°C)","G_wm2":"Plane-of-array irradiance (W/m²)","NOCT_C":"NOCT (C, datasheet, default 45)","P_stc_W":"Module STC power (W)","gamma":"Power temp coefficient (%/C, e.g. -0.35)"},
   "pv-circuit-ampacity": {"module_isc_a":"Module Isc per source circuit (A)","parallel_strings":"Parallel source circuits (strings)","ocpd_a":"Series fuse / OCPD rating to check (A, optional)"},

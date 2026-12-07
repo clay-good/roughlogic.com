@@ -749,18 +749,22 @@ function renderPvEnergyYield(inputRegion, outputRegion, citationEl) {
 
 // ===================== spec-v647: PV array sizing (inverse of the energy yield) =====================
 
-// dims: in { target_annual_kwh: M L^2 T^-2, psh: T, perf_ratio: dimensionless } out: { dc_kw: M L^2 T^-3, specific_yield: T, monthly_kwh_avg: M L^2 T^-2 }
-export function computePvArraySizing({ target_annual_kwh = 0, psh = 5.0, perf_ratio = 0.77 } = {}) {
+// dims: in { target_annual_kwh: M L^2 T^-2, psh: T, perf_ratio: dimensionless, module_w: M L^2 T^-3 } out: { dc_kw: M L^2 T^-3, specific_yield: T, monthly_kwh_avg: M L^2 T^-2, module_count: dimensionless, installed_dc_kw: M L^2 T^-3 }
+export function computePvArraySizing({ target_annual_kwh = 0, psh = 5.0, perf_ratio = 0.77, module_w = 400 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(target_annual_kwh > 0)) return { error: "Target annual energy must be positive (kWh)." };
   if (!(psh > 0)) return { error: "Peak-sun-hours must be positive." };
   if (!(perf_ratio > 0 && perf_ratio <= 1)) return { error: "Performance ratio must be in (0, 1]." };
+  if (!(module_w > 0)) return { error: "Module rating must be positive (W)." };
+  if (module_w > 1000) return { error: "A module rating above 1,000 W is larger than any PV module (utility-scale modules run about 550 to 700 W)." };
   const specific_yield = psh * 365 * perf_ratio;
   const dc_kw = target_annual_kwh / specific_yield;
   const monthly_kwh_avg = target_annual_kwh / 12;
+  const module_count = Math.ceil(dc_kw * 1000 / module_w - 1e-9);
+  const installed_dc_kw = module_count * module_w / 1000;
   return {
-    dc_kw, specific_yield, monthly_kwh_avg,
-    note: "The inverse of the NREL PVWatts energy model: the DC nameplate needed to hit a target annual production. From annual energy = DC x peak-sun-hours x 365 x performance ratio, the required DC = target_annual / (PSH x 365 x PR). The specific yield PSH x 365 x PR (kWh per kWp) is the site's annual production per installed kW, so dividing the target by it gives the array size. To size from a monthly bill, enter the annual total (monthly x 12). The peak-sun-hours is the plane-of-array daily irradiation from NREL NSRDB / PVWatts for the site, tilt, and azimuth (not a fixed 5); the performance ratio (default 0.77, a typical whole-system ratio that includes temperature loss; it equals the retired PVWatts V1 derate -- current PVWatts takes 14% system losses and a 96% inverter, 0.826, and models temperature separately) is the single biggest lever, and the array must be oversized slightly to cover degradation over its life. A pre-design estimate, not a bankable production model; module count and roof area then follow.",
+    dc_kw, specific_yield, monthly_kwh_avg, module_count, installed_dc_kw,
+    note: "The inverse of the NREL PVWatts energy model: the DC nameplate needed to hit a target annual production. From annual energy = DC x peak-sun-hours x 365 x performance ratio, the required DC = target_annual / (PSH x 365 x PR). The specific yield PSH x 365 x PR (kWh per kWp) is the site's annual production per installed kW, so dividing the target by it gives the array size. To size from a monthly bill, enter the annual total (monthly x 12). The peak-sun-hours is the plane-of-array daily irradiation from NREL NSRDB / PVWatts for the site, tilt, and azimuth (not a fixed 5); the performance ratio (default 0.77, a typical whole-system ratio that includes temperature loss; it equals the retired PVWatts V1 derate -- current PVWatts takes 14% system losses and a 96% inverter, 0.826, and models temperature separately) is the single biggest lever, and the array must be oversized slightly to cover degradation over its life. A pre-design estimate, not a bankable production model. Module count = the DC size divided by the module's nameplate rating (STC watts), rounded up to whole modules, so the installed DC is slightly above the target; the module's datasheet rating governs, and string sizing and roof area then follow.",
   };
 }
 function renderPvArraySizing(inputRegion, outputRegion, citationEl) {
@@ -768,21 +772,26 @@ function renderPvArraySizing(inputRegion, outputRegion, citationEl) {
   const kwh = makeNumber("Target annual energy (kWh/yr)", "pas-kwh", { step: "any", min: "0" });
   const psh = makeNumber("Peak-sun-hours (kWh/m2/day)", "pas-psh", { step: "any", min: "0" });
   const pr = makeNumber("Performance ratio (0-1)", "pas-pr", { step: "any", min: "0", value: "0.77" });
-  for (const f of [kwh, psh, pr]) inputRegion.appendChild(f.wrap);
-  attachExampleButton(inputRegion, () => { kwh.input.value = "12000"; psh.input.value = "5"; pr.input.value = "0.77"; update(); });
+  const mw = makeNumber("Module rating (W STC: residential ~400)", "pas-mw", { step: "any", min: "0", max: "1000", value: "400" });
+  for (const f of [kwh, psh, pr, mw]) inputRegion.appendChild(f.wrap);
+  attachExampleButton(inputRegion, () => { kwh.input.value = "12000"; psh.input.value = "5"; pr.input.value = "0.77"; mw.input.value = "400"; update(); });
   const oDc = makeOutputLine(outputRegion, "Required DC array size", "pas-out-dc");
   const oYield = makeOutputLine(outputRegion, "Specific yield", "pas-out-yield");
+  const oModules = makeOutputLine(outputRegion, "Modules needed", "pas-out-modules");
   const oMonthly = makeOutputLine(outputRegion, "Target monthly average", "pas-out-monthly");
   const oNote = makeOutputLine(outputRegion, "Note", "pas-out-note");
   const update = debounce(() => {
-    const r = computePvArraySizing({ target_annual_kwh: Number(kwh.input.value) || 0, psh: Number(psh.input.value) || 0, perf_ratio: Number(pr.input.value) || 0 }); stepsFor(outputRegion, inputRegion, ["target_annual_kwh", "psh", "perf_ratio"], r);
-    if (r.error) { oDc.textContent = r.error; oYield.textContent = "-"; oMonthly.textContent = "-"; oNote.textContent = ""; return; }
+    const args = { target_annual_kwh: Number(kwh.input.value) || 0, psh: Number(psh.input.value) || 0, perf_ratio: Number(pr.input.value) || 0 };
+    if (mw.input.value !== "") args.module_w = Number(mw.input.value);
+    const r = computePvArraySizing(args); stepsFor(outputRegion, inputRegion, ["target_annual_kwh", "psh", "perf_ratio", "module_w"], r);
+    if (r.error) { oDc.textContent = r.error; oYield.textContent = "-"; oModules.textContent = "-"; oMonthly.textContent = "-"; oNote.textContent = ""; return; }
     oDc.textContent = fmt(r.dc_kw, 2) + " kW DC";
+    oModules.textContent = fmt(r.module_count, 0) + " " + (fmt(r.module_count, 0) === "1" ? "module" : "modules") + " (" + fmt(r.installed_dc_kw, 2) + " kW DC installed)";
     oYield.textContent = fmt(r.specific_yield, 0) + " kWh/kWp";
     oMonthly.textContent = fmt(r.monthly_kwh_avg, 0) + " kWh/month";
     oNote.textContent = r.note;
   }, DEBOUNCE_MS);
-  for (const f of [kwh, psh, pr]) f.input.addEventListener("input", update);
+  for (const f of [kwh, psh, pr, mw]) f.input.addEventListener("input", update);
 }
 
 // ===================== spec-v222: PV inter-row spacing and GCR =====================

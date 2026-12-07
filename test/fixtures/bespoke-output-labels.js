@@ -703,7 +703,7 @@ export const BESPOKE_OUTPUT_LABELS = {
   "punch-capacity": {"solve_for":"Max the press can punch","note":"Note"},
   "punch-force": {"perimeter_in":"Cut perimeter","force_lb":"Punching force","stripping_lb":"Stripping force (est.)","notes":"Notes"},
   "pv-ac-output-circuit": {"continuous_current_a":"Continuous output current","min_conductor_ampacity_a":"Min conductor ampacity (125%)","ocpd_a":"Overcurrent device"},
-  "pv-array-sizing": {"dc_kw":"Required DC array size","specific_yield":"Specific yield","monthly_kwh_avg":"Target monthly average","note":"Note"},
+  "pv-array-sizing": {"dc_kw":"Required DC array size","module_count":"Modules needed","specific_yield":"Specific yield","monthly_kwh_avg":"Target monthly average","note":"Note"},
   "pv-ballast-weight": {"total_wt_lb":"Total added weight","added_psf":"Added roof pressure","pass":"Screen"},
   "pv-cell-temperature-power": {"T_cell_C":"Cell temperature","P_W":"Power at cell temperature","loss_pct":"Temperature loss","note":"Note"},
   "pv-circuit-ampacity": {"max_current_a":"Maximum current (690.8(A))","min_ampacity_a":"Min conductor ampacity (690.8(B))","stacked_factor":"Stacked factor on Isc","ocpd_ok":"OCPD check","note":"Note"},

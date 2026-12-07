@@ -15436,6 +15436,10 @@ test("bounds: spec-v647 computePvArraySizing inverts the PVWatts yield, round-tr
   assert.ok(Math.abs(r.specific_yield - 1405.25) < 1e-9); // 5 x 365 x 0.77
   assert.ok(Math.abs(r.dc_kw - 12000 / 1405.25) < 1e-9);
   assert.ok(Math.abs(r.monthly_kwh_avg - 1000) < 1e-9);
+  // 8.539 kW at the default 400 W module is 21.35 -> 22 whole modules, 8.8 kW installed.
+  assert.equal(r.module_count, 22);
+  assert.ok(Math.abs(r.installed_dc_kw - 8.8) < 1e-9);
+  assert.ok("error" in _v647({ target_annual_kwh: 12000, psh: 5, perf_ratio: 0.77, module_w: 0 }));
   // Exact inverse of pv-energy-yield: the annual energy the sized array produces equals the target.
   assert.ok(Math.abs(_v221({ dc_kw: r.dc_kw, psh: 5.0, perf_ratio: 0.77 }).annual_kwh - 12000) < 1e-9);
   // Round-trip the energy tile's own desert example: 14235 kWh at 6.5 PSH, 0.75 PR sizes to exactly 8 kW.
