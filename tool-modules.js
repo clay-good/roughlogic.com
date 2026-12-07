@@ -726,6 +726,7 @@ export const TOOL_MODULES = (() => {
     "flue-gas-dew-point",
     "condensing-flue-condensate",
     "bath-exhaust-fan-sizing",
+    "range-hood-cfm",
   ]);
   // spec-v103 new pipe/well disinfection bench; relieves the standing
   // calc-plumbing.js cap watch. Both tiles keep group "B".

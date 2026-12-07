@@ -1671,3 +1671,56 @@ HVACSERVICE_RENDERERS["bath-exhaust-fan-sizing"] = _simpleRenderer({
   ],
   compute: computeBathExhaustFanSizing,
 });
+
+// ===================== spec-v2007: residential range hood airflow =====================
+// The Home Ventilating Institute's published range-hood guidance: recommended
+// 100 cfm per linear foot of range against a wall and 150 in an island (its
+// minimum column is 40 and 50). A gas cooktop is also checked by the common
+// industry rule of 1 cfm per 100 Btu/h of total burner input (not an HVI
+// figure). IRC 2024 Table M1505.5 sets the kitchen floor at 100 cfm
+// intermittent, and M1503.6 asks for makeup air over 400 cfm where an
+// atmospherically vented fuel-burning appliance is inside the air barrier.
+const _RH_PER_FT = { wall: { rec: 100, min: 40 }, island: { rec: 150, min: 50 } };
+// dims: in { cooktop_width_in: L, mount: dimensionless, burner_btuh: M L^2 T^-3 } out: { width_cfm: L^3 T^-1, hvi_min_cfm: L^3 T^-1, btu_cfm: L^3 T^-1, code_min_cfm: L^3 T^-1, recommended_cfm: L^3 T^-1, makeup_air_flag: dimensionless }
+export function computeRangeHoodCfm({ cooktop_width_in = 30, mount = "wall", burner_btuh = 0 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const k = _RH_PER_FT[String(mount)];
+  if (!k) return { error: "Mounting must be wall or island." };
+  if (!(cooktop_width_in > 0)) return { error: "Cooktop width must be positive (in)." };
+  if (cooktop_width_in > 120) return { error: "A cooktop wider than 120 in is outside a residential range hood." };
+  if (!(burner_btuh >= 0)) return { error: "Total burner input must be 0 (electric) or positive (Btu/h)." };
+  if (burner_btuh > 300000) return { error: "Total burner input above 300,000 Btu/h is a commercial line, sized by IMC 507 (the commercial hood exhaust calculator)." };
+  const width_ft = cooktop_width_in / 12;
+  const width_cfm = width_ft * k.rec;
+  const hvi_min_cfm = width_ft * k.min;
+  const btu_cfm = burner_btuh / 100;
+  const code_min_cfm = 100;
+  const recommended_cfm = Math.ceil(Math.max(width_cfm, btu_cfm, code_min_cfm) / 10 - 1e-9) * 10;
+  const makeup_air_flag = recommended_cfm > 400 + 1e-9 * 400;
+  if (![width_cfm, hvi_min_cfm, btu_cfm, recommended_cfm].every(Number.isFinite)) return { error: "Range-hood math is not a finite value." };
+  const governs = btu_cfm > width_cfm + 1e-9 && btu_cfm > code_min_cfm ? "the gas burner rule governs" : width_cfm > code_min_cfm + 1e-9 ? "the HVI width rule governs" : "the code floor of 100 cfm governs";
+  return {
+    width_cfm, hvi_min_cfm, btu_cfm, code_min_cfm, recommended_cfm, makeup_air_flag,
+    advice: "Pick a hood rated at least " + recommended_cfm + " cfm; " + governs + ". "
+      + (makeup_air_flag ? "Over 400 cfm, IRC 2024 M1503.6 requires makeup air where an atmospherically vented fuel-burning appliance (a gas water heater or furnace) is inside the air barrier; check the kitchen makeup air calculator and the AHJ." : "At 400 cfm or less, the IRC M1503.6 makeup-air trigger does not apply."),
+    note: "Home Ventilating Institute range-hood guidance: 100 cfm per linear foot of range against a wall and 150 in an island (its stated minimums are 40 and 50). For gas, the common industry rule is 1 cfm per 100 Btu/h of total burner input (100 cfm per 10,000 Btu/h); it is a rule of thumb, not an HVI or code figure, and the larger of the two rules is the safer pick. IRC 2024 Table M1505.5: a kitchen needs 100 cfm intermittent or 25 cfm continuous. A hood wider than the cooktop (3 in each side is common) captures better, and duct size, length, and elbows cut delivered airflow below the rating. The range and hood manufacturers' instructions govern.",
+  };
+}
+export const rangeHoodCfmExample = { inputs: { cooktop_width_in: 30, mount: "wall", burner_btuh: 0 } };
+HVACSERVICE_RENDERERS["range-hood-cfm"] = _simpleRenderer({
+  citation: "Citation: Home Ventilating Institute range-hood guidance by name: 100 cfm per linear foot of range against a wall, 150 in an island (minimums 40 and 50). Gas: the common industry rule of 1 cfm per 100 Btu/h of burner input, a rule of thumb. IRC 2024 Table M1505.5 kitchen floor 100 cfm intermittent; IRC 2024 M1503.6 makeup air over 400 cfm where an atmospherically vented fuel-burning appliance is inside the air barrier; free at codes.iccsafe.org. The manufacturers' instructions, the adopted code, and the AHJ govern.",
+  example: rangeHoodCfmExample.inputs,
+  fields: [
+    { key: "cooktop_width_in", label: "Cooktop or range width (in: 30 or 36 common)", kind: "number", default: 30, attrs: { step: "any", min: "0", max: "120" } },
+    { key: "mount", label: "Hood mounting", kind: "select", default: "wall", options: [{ value: "wall", label: "Against a wall" }, { value: "island", label: "Island or peninsula" }] },
+    { key: "burner_btuh", label: "Total gas burner input (Btu/h; 0 for electric or induction)", kind: "number", default: 0, attrs: { step: "any", min: "0", max: "300000" } },
+  ],
+  outputs: [
+    { key: "r", id: "rhc-out-r", label: "Recommended hood rating", value: (r) => fmt(r.recommended_cfm, 0) + " cfm" },
+    { key: "w", id: "rhc-out-w", label: "HVI width rule", value: (r) => fmt(r.width_cfm, 0) + " cfm (HVI minimum " + fmt(r.hvi_min_cfm, 0) + " cfm)" },
+    { key: "b", id: "rhc-out-b", label: "Gas burner rule", value: (r) => (r.btu_cfm > 0 ? fmt(r.btu_cfm, 0) + " cfm" : "- (electric or induction)") },
+    { key: "a", id: "rhc-out-a", label: "Which number governs", value: (r) => r.advice },
+    { key: "n", id: "rhc-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeRangeHoodCfm,
+});

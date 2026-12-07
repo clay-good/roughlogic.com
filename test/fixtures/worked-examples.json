@@ -1,8 +1,8 @@
 {
- "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2296 of 2296 tiles.",
+ "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2297 of 2297 tiles.",
  "_updated": "2026-09-18",
  "_schema": "Each row: { tile_id, source_publisher, source_title, source_edition_or_year, source_section_or_page, verified_by, verified_on (ISO date), inputs (object), outputs (object: { name: { value, tolerance: { abs?, pct? } } }) }. Tolerance defaults per spec-v10 §5.3: code-table 1 percent or 1 unit-of-least-precision; first-principles 0.5 percent; standard-rounded sizes exact match.",
- "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2296 of 2296 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
+ "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2297 of 2297 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
  "rows": [
   {
    "tile_id": "ohms-law",
@@ -115036,6 +115036,22 @@
     "weight_lb_per_piece": { "value": 355.23, "tolerance": { "abs": 0.1 } },
     "surface_weight_psf": { "value": 16.717, "tolerance": { "abs": 0.01 } },
     "area_ft2": { "value": 21.25, "tolerance": { "abs": 0.001 } }
+   }
+  },
+  {
+   "tile_id": "range-hood-cfm",
+   "source_publisher": "first-principles (Home Ventilating Institute per-foot rate x range width)",
+   "source_title": "HVI range-hood guidance: 100 cfm per linear foot of range against a wall, 150 in an island",
+   "source_edition_or_year": "HVI published guidance; IRC 2024 Table M1505.5 kitchen floor 100 cfm",
+   "source_section_or_page": "30 in electric range on a wall: 2.5 ft x 100 = 250 cfm (HVI minimum 2.5 x 40 = 100)",
+   "verified_by": "rl",
+   "verified_on": "2026-12-07",
+   "inputs": { "cooktop_width_in": 30, "mount": "wall", "burner_btuh": 0 },
+   "outputs": {
+    "recommended_cfm": { "value": 250, "tolerance": { "abs": 0 } },
+    "width_cfm": { "value": 250, "tolerance": { "abs": 0.001 } },
+    "hvi_min_cfm": { "value": 100, "tolerance": { "abs": 0.001 } },
+    "btu_cfm": { "value": 0, "tolerance": { "abs": 0 } }
    }
   },
   {

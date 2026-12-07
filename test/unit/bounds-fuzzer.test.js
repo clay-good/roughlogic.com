@@ -62801,3 +62801,16 @@ test("bounds: spec-v2006 computeStoneSlabWeight pins the slab weights and the er
     assert.ok("error" in _ssw(bad), JSON.stringify(bad));
   }
 });
+
+import { computeRangeHoodCfm as _rhc } from "../../calc-hvacservice.js";
+test("bounds: spec-v2007 computeRangeHoodCfm pins the HVI and gas rules and the error seams", () => {
+  const d = _rhc({});
+  assert.equal(d.recommended_cfm, 250); // 30 in wall, 2.5 ft x 100
+  assert.equal(_rhc({ mount: "island" }).recommended_cfm, 380); // 2.5 x 150 = 375 -> 380
+  assert.equal(_rhc({ burner_btuh: 45000 }).recommended_cfm, 450);
+  assert.equal(_rhc({ burner_btuh: 45000 }).makeup_air_flag, true);
+  assert.equal(_rhc({ cooktop_width_in: 6 }).recommended_cfm, 100);
+  for (const bad of [{ mount: "x" }, { cooktop_width_in: -1 }, { cooktop_width_in: 200 }, { burner_btuh: -5 }, { burner_btuh: 1e6 }]) {
+    assert.ok("error" in _rhc(bad), JSON.stringify(bad));
+  }
+});

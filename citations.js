@@ -26812,6 +26812,18 @@ export const CITATIONS = {
       { name: "Centerline layout", value: "bender take-up and springback are not included", source: "stated assumption" },
     ],
   },
+  "range-hood-cfm": {
+    formula: "width rule cfm = (cooktop_width_in/12) x 100 (wall) or 150 (island); HVI minimum = width_ft x 40 (wall) or 50 (island); gas rule cfm = burner_btuh / 100; recommended = ceil(max(width rule, gas rule, 100) / 10) x 10; makeup air flagged over 400 cfm.",
+    edition: "Home Ventilating Institute range-hood guidance by name (recommended 100 cfm per linear foot against a wall, 150 in an island; minimums 40 and 50). Gas rule of 1 cfm per 100 Btu/h: common industry practice, not an HVI or code figure. " + IRC_2024 + " Table M1505.5 (kitchen 100 cfm intermittent or 25 continuous) and Section M1503.6 (makeup air over 400 cfm).",
+    freeAccess: "The IRC is free to read at codes.iccsafe.org; HVI's range-hood guidance is published by the Home Ventilating Institute.",
+    governance: GOVERNANCE.general,
+    editionNote: "The HVI per-foot rates and the gas Btu rule are sizing practice above the code floor, not code requirements. IRC 2024 M1503.6 requires makeup air for an exhaust system over 400 cfm where an atmospherically vented fuel-burning appliance is inside the air barrier. Duct size, length, and elbows reduce delivered airflow below the rating. The manufacturers' instructions, the adopted code, and the AHJ govern.",
+    assumptions: [
+      { name: "HVI width rule", value: "100 cfm per linear foot against a wall, 150 in an island (minimums 40 and 50)", source: "Home Ventilating Institute" },
+      { name: "Gas burner rule", value: "1 cfm per 100 Btu/h of total burner input, a rule of thumb", source: "industry practice" },
+      { name: "Code floor and makeup air", value: "100 cfm intermittent; makeup air over 400 cfm with an atmospheric appliance inside the air barrier", source: "IRC 2024 Table M1505.5, M1503.6" },
+    ],
+  },
   "bath-exhaust-fan-sizing": {
     formula: "code minimum from IRC 2024 Table M1505.5 by room and operation; 8 ACH rule cfm = L x W x H x 8 / 60; HVI area rule cfm = L x W x (H / 8); fixture rule cfm = 50 x (toilets + showers + tubs) + 100 x jetted tubs; intermittent size = ceil(max(intermittent minimum, rule) / 10) x 10; recommended = the continuous minimum for a continuous fan, else the intermittent size; air changes = cfm x 60 / volume.",
     edition: IRC_2024 + " Section M1505.5 and Table M1505.5 (M1505.4.4 and Table M1505.4.4 in IRC 2021), read on the IRC 2024 text on 2026-10-19 and the IRC 2021 text on 2026-10-20. Home Ventilating Institute sizing practice by name.",

@@ -14,7 +14,7 @@ import {
   computeWindowSolarHeatGain, computeCoilFaceVelocity, computeRefractoryShellTemperature,
 } from "../../calc-hvacsystems.js";
 import { computeDrybulbFromEnthalpy, computeMoistAirEnthalpy } from "../../calc-hvacairside.js";
-import { computeVacuumDecayTest } from "../../calc-hvacservice.js";
+import { computeVacuumDecayTest, computeRangeHoodCfm } from "../../calc-hvacservice.js";
 import { computeRefrigerantRecoveryTime } from "../../calc-refrigerant.js";
 import { computePitotTraverseCfm } from "../../calc-velocity.js";
 import {
@@ -629,4 +629,30 @@ test("Bernoulli head: each term matches its own textbook conversion", () => {
   within(computeBernoulliHead({ P_psi: 30, V_fps: 12, z_ft: 0, gamma: 62.4 }).h_vel_ft / r.h_vel_ft, 4, 1e-9, "quadratic in velocity");
   const brine = computeBernoulliHead({ P_psi: 30, V_fps: 6, z_ft: 10, gamma: 74.9 });
   within(brine.h_press_ft * 74.9, r.h_press_ft * 62.4, 1e-9, "P/gamma: heavier fluid, fewer feet for the same psi");
+});
+
+// --- spec-v2007 range-hood-cfm: HVI per-foot rates, the gas Btu rule, the code floor, makeup air ---
+test("range-hood-cfm: HVI wall/island rates, gas rule, 100 cfm floor, 400 cfm makeup-air trigger", () => {
+  // Authored from the HVI guidance (100 cfm/ft wall, 150 island; minimums 40/50), not the code.
+  const wall30 = computeRangeHoodCfm({ cooktop_width_in: 30, mount: "wall", burner_btuh: 0 });
+  assert.equal(wall30.width_cfm, 250);
+  assert.equal(wall30.hvi_min_cfm, 100);
+  assert.equal(wall30.recommended_cfm, 250);
+  assert.equal(wall30.makeup_air_flag, false);
+  // 36 in island: 3 ft x 150 = 450 cfm, over 400 so makeup air is flagged.
+  const island36 = computeRangeHoodCfm({ cooktop_width_in: 36, mount: "island" });
+  assert.equal(island36.recommended_cfm, 450);
+  assert.equal(island36.hvi_min_cfm, 150);
+  assert.equal(island36.makeup_air_flag, true);
+  // Gas: 60,000 Btu/h / 100 = 600 cfm beats the 250 cfm width rule.
+  assert.equal(computeRangeHoodCfm({ burner_btuh: 60000 }).recommended_cfm, 600);
+  // Exactly 400 cfm does not trigger makeup air ("over 400").
+  assert.equal(computeRangeHoodCfm({ burner_btuh: 40000 }).makeup_air_flag, false);
+  // A narrow cooktop falls back to the IRC kitchen floor of 100 cfm intermittent.
+  assert.equal(computeRangeHoodCfm({ cooktop_width_in: 12 }).recommended_cfm, 100);
+  // Rounded up to the next 10 cfm: 32 in wall = 266.7 -> 270.
+  assert.equal(computeRangeHoodCfm({ cooktop_width_in: 32 }).recommended_cfm, 270);
+  for (const bad of [{ mount: "ceiling" }, { cooktop_width_in: 0 }, { cooktop_width_in: 121 }, { burner_btuh: -1 }, { burner_btuh: 300001 }]) {
+    assert.ok("error" in computeRangeHoodCfm(bad), JSON.stringify(bad));
+  }
 });

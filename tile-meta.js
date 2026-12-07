@@ -1518,6 +1518,7 @@ const _TILES = [
   ["conduit-concentric-bend", "A"],
   // spec-v1981: bathroom and kitchen exhaust fan sizing (calc-hvacservice.js).
   ["bath-exhaust-fan-sizing", "C"],
+  ["range-hood-cfm", "C"],
   // spec-v1982: safety glazing hazardous location check (calc-construction.js).
   ["safety-glazing-check", "E"],
   // spec-v1983: hearth extension size and thickness (calc-masonry.js).

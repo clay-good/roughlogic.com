@@ -8589,6 +8589,36 @@
    "kind": "question"
   },
   {
+   "term": "what size range hood do i need",
+   "target": "range-hood-cfm",
+   "kind": "question"
+  },
+  {
+   "term": "what size range hood cfm",
+   "target": "range-hood-cfm",
+   "kind": "question"
+  },
+  {
+   "term": "how many cfm range hood",
+   "target": "range-hood-cfm",
+   "kind": "question"
+  },
+  {
+   "term": "range hood cfm",
+   "target": "range-hood-cfm",
+   "kind": "industry"
+  },
+  {
+   "term": "how many cfm for a gas range hood",
+   "target": "range-hood-cfm",
+   "kind": "question"
+  },
+  {
+   "term": "range hood makeup air",
+   "target": "range-hood-cfm",
+   "kind": "industry"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"
