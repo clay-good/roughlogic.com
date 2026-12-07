@@ -514,8 +514,8 @@ const renderBearing = _r({
   citation: "Citation: NOAA NCEI World Magnetic Model by name only. East is least, west is best.",
   example: bearingExample.inputs,
   fields: [
-    { key: "declination_deg", label: "Declination (deg, +E / -W)", kind: "number" },
-    { key: "bearing_deg",     label: "Bearing (deg)",              kind: "number", required: true },
+    { key: "declination_deg", label: "Declination (deg, +E / -W)", kind: "number", attrs: { step: "any", min: "-180", max: "180" } },
+    { key: "bearing_deg",     label: "Bearing (deg)",              kind: "number", attrs: { step: "any", min: "0", max: "360" }, required: true },
     { key: "direction", label: "Direction", kind: "select", options: [{ value: "magnetic_to_true", label: "Magnetic -> True" }, { value: "true_to_magnetic", label: "True -> Magnetic" }] },
   ],
   outputs: [
@@ -609,10 +609,10 @@ const renderSolar = _r({
   citation: "Citation: NOAA Solar Calculator algorithm by name only. Bundles no almanac data; the algorithm is deterministic from date and location.",
   example: solarExample.inputs,
   fields: [
-    { key: "lat_deg", label: "Latitude (deg)", kind: "number", required: true },
-    { key: "lon_deg", label: "Longitude (deg)", kind: "number", required: true },
+    { key: "lat_deg", label: "Latitude (deg)", kind: "number", attrs: { step: "any", min: "-89.5", max: "89.5" }, required: true },
+    { key: "lon_deg", label: "Longitude (deg)", kind: "number", attrs: { step: "any", min: "-180", max: "180" }, required: true },
     { key: "date_iso", label: "Date (YYYY-MM-DD)", kind: "text" },
-    { key: "tz_offset_hours", label: "Timezone offset (hr)", kind: "number", required: true },
+    { key: "tz_offset_hours", label: "Timezone offset (hr)", kind: "number", attrs: { step: "any", min: "-24", max: "24" }, required: true },
   ],
   outputs: [
     { key: "sr", id: "ss-out-sr", label: "Sunrise",          value: (r) => r.sunrise || (r.polar === "day" ? "none -- polar day, the sun stays up" : "none -- polar night, the sun stays down") },

@@ -571,8 +571,8 @@ export function renderOhmsLaw(inputRegion, outputRegion, citationEl, params) {
   const fields = {
     V: makeNumber("Voltage (V)", "ol-v", { step: "any" }),
     I: makeNumber("Current (A)", "ol-i", { step: "any" }),
-    R: makeNumber("Resistance (ohm)", "ol-r", { step: "any" }),
-    P: makeNumber("Power (W)", "ol-p", { step: "any" }),
+    R: makeNumber("Resistance (ohm)", "ol-r", { step: "any", min: "0" }),
+    P: makeNumber("Power (W)", "ol-p", { step: "any", min: "0" }),
   };
   for (const f of Object.values(fields)) inputRegion.appendChild(f.wrap);
 
@@ -5392,8 +5392,8 @@ renderOhmsLaw.schema = {
   inputs: [
     { key: "V", label: "Voltage (V)", kind: "number", options: null, default: null, attrs: { step: "any" } },
     { key: "I", label: "Current (A)", kind: "number", options: null, default: null, attrs: { step: "any" } },
-    { key: "R", label: "Resistance (ohm)", kind: "number", options: null, default: null, attrs: { step: "any" } },
-    { key: "P", label: "Power (W)", kind: "number", options: null, default: null, attrs: { step: "any" } },
+    { key: "R", label: "Resistance (ohm)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "P", label: "Power (W)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
   ],
   outputs: [
     { key: "V", label: "Voltage", unit: "V", format: (r) => (r.V == null ? "-" : fmt(r.V, 3) + " V") },

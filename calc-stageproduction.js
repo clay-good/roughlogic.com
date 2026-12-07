@@ -617,8 +617,8 @@ STAGEPRODUCTION_RENDERERS["mired-gel-shift"] = _r({
   citation: "Citation: reciprocal color temperature (mireds = 1,000,000 / kelvin) and the mired-shift specification of correction filters, by name. The full/half/quarter/eighth CTB and CTO shift values are Rosco's published figures (Full CTB -131, Full CTO +167, 3/4 CTO +131); other makers' sheets differ (Lee Full CTO +159); the filter manufacturer's published mired shift for the specific sheet, and a color meter, govern a critical match.",
   example: miredGelShiftExample.inputs,
   fields: [
-    { key: "source_k", label: "Source color temperature (K)", kind: "number", whenBlank: 3200 },
-    { key: "target_k", label: "Target color temperature (K)", kind: "number", whenBlank: 5600 },
+    { key: "source_k", label: "Source color temperature (K)", kind: "number", attrs: { step: "any", min: "1000" }, whenBlank: 3200 },
+    { key: "target_k", label: "Target color temperature (K)", kind: "number", attrs: { step: "any", min: "1000" }, whenBlank: 5600 },
     { key: "applied_shift", label: "Applied mired shift (0 to use the nearest standard sheet)", kind: "number" },
   ],
   outputs: [

@@ -118,6 +118,7 @@ function _simpleRenderer(spec) {
 export const OUTAGE_RENDERERS = {};
 
 const _SIGNED = { step: "any" };
+const _NONNEG = { step: "any", min: "0" };
 
 // Hours for a cooling building to fall to a threshold, or null when the
 // threshold sits at or below the equilibrium and is never reached. Module level
@@ -172,16 +173,16 @@ OUTAGE_RENDERERS["building-outage-cooldown"] = _simpleRenderer({
   citation: "Citation: lumped-capacitance (Newton cooling) model, tau = C / UA, T(t) = T_eq + (T_start - T_eq) x e^(-t/tau), with T_eq = T_out + internal gains / UA; the hours-of-safety thermal-resilience metric of LBNL, Assessing thermal resilience of an assisted living facility during heat waves and cold snaps with power outages (OSTI 1984644); material specific heats per ASHRAE Handbook -- Fundamentals. The mechanical contractor or engineer and local emergency guidance govern.",
   example: buildingOutageCooldownExample.inputs,
   fields: [
-    { key: "envelope_ua_btuh_per_degf", label: "Envelope heat loss coefficient UA (Btu/h-degF, from building-ua)" },
-    { key: "capacitance_btu_per_degf", label: "Effective thermal capacitance entered directly (Btu/degF; 0 to use the masses below)" },
-    { key: "gypsum_lb", label: "Helper: gypsum board mass (lb, cp 0.26)" },
-    { key: "wood_lb", label: "Helper: wood framing and furniture mass (lb, cp 0.3)" },
-    { key: "concrete_lb", label: "Helper: interior concrete or masonry mass (lb, cp 0.2)" },
-    { key: "water_lb", label: "Helper: stored water mass (lb, cp 1.0)" },
+    { key: "envelope_ua_btuh_per_degf", label: "Envelope heat loss coefficient UA (Btu/h-degF, from building-ua)", attrs: _NONNEG },
+    { key: "capacitance_btu_per_degf", label: "Effective thermal capacitance entered directly (Btu/degF; 0 to use the masses below)", attrs: _NONNEG },
+    { key: "gypsum_lb", label: "Helper: gypsum board mass (lb, cp 0.26)", attrs: _NONNEG },
+    { key: "wood_lb", label: "Helper: wood framing and furniture mass (lb, cp 0.3)", attrs: _NONNEG },
+    { key: "concrete_lb", label: "Helper: interior concrete or masonry mass (lb, cp 0.2)", attrs: _NONNEG },
+    { key: "water_lb", label: "Helper: stored water mass (lb, cp 1.0)", attrs: _NONNEG },
     { key: "indoor_start_degf", label: "Indoor temperature when heat is lost (degF)", default: 68, attrs: _SIGNED },
     { key: "outdoor_degf", required: true, label: "Outdoor temperature (degF)", default: 10, attrs: _SIGNED },
-    { key: "occupants", label: "People inside (about 250 Btu/h each)" },
-    { key: "other_gains_btuh", label: "Other internal gains still running (Btu/h)" },
+    { key: "occupants", label: "People inside (about 250 Btu/h each)", attrs: _NONNEG },
+    { key: "other_gains_btuh", label: "Other internal gains still running (Btu/h)", attrs: _NONNEG },
     { key: "first_threshold_degf", required: true, label: "First threshold, e.g. habitability (degF)", default: 50, attrs: _SIGNED },
     { key: "second_threshold_degf", required: true, label: "Second threshold, e.g. pipe screening line (degF)", default: 40, attrs: _SIGNED },
   ],
