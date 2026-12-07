@@ -11,7 +11,6 @@ export const BESPOKE_OUTPUT_LABELS = {
   "accessible-toilet-compartment": {"passes":"Verdict","required_wheelchair_depth_in":"Wheelchair compartment","survives_mounting_swap":"If the water closet mounting changed","note":"Note"},
   "acme-thread-depth": {"crest_flat_in":"Crest flat width","note":"Note"},
   "acoustic-gain-pag-nag": {"margin_db":"Margin","verdict":"Verdict"},
-  "adpi-diffuser-selection": {"ratio":"T/L ratio","opt_ratio":"Optimum T/L (max ADPI)","max_adpi":"Achievable ADPI at this load","has_band":"Comfort band","target_throw_ft":"Throw to spec for max ADPI","note":"Note"},
   "aerial-ladder": {"horizontal_reach_ft":"Horizontal reach","vertical_reach_ft":"Vertical reach"},
   "affinity-laws": {"RPM":"RPM","CFM":"CFM","SP_in_wc":"SP","kW":"kW"},
   "air-changes-hour": {"ach":"Air changes per hour","net_ach":"Net / pressurization","comparison":"Comparison","warnings":"Notes"},

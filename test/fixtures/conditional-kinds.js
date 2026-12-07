@@ -9,7 +9,6 @@
 //
 // mcp/catalog.mjs merges these ONLY where describe() has no kind already.
 export const CONDITIONAL_KINDS = {
-  "adpi-diffuser-selection": {"char_length_ft":"number","throw_ft":"number"},
   "alternate-readability": {"text":"text"},
   "bar-nesting": {"cut_list":"text"},
   "base-converter": {"value":"text"},

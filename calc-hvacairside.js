@@ -269,6 +269,35 @@ function _renderAdpiSelection(inputRegion, outputRegion, citationEl) {
   syncFields();
 }
 HVACAIRSIDE_RENDERERS["adpi-diffuser-selection"] = _renderAdpiSelection;
+// The load select hides for the perforated type, so the static extractor
+// treats the form as conditional and reads no schema; written out here to
+// match the controls above (throw and length at least 0).
+_renderAdpiSelection.schema = {
+  inputs: [
+    { key: "diffuser_type", label: "Outlet type", kind: "select", options: [
+      { value: "high-sidewall", label: "High sidewall grille (T0.25)" },
+      { value: "circular-ceiling", label: "Circular ceiling diffuser (T0.25)" },
+      { value: "sill-straight", label: "Sill grille, straight vanes (T0.25)" },
+      { value: "sill-spread", label: "Sill grille, spread vanes (T0.25)" },
+      { value: "ceiling-slot", label: "Ceiling slot diffuser (T0.5)" },
+      { value: "perforated", label: "Perforated / louvered ceiling (T0.25)" },
+    ], default: "circular-ceiling", attrs: null },
+    { key: "cooling_load", label: "Room cooling load (Btu/hr-ft\u00b2)", kind: "select", options: [
+      { value: "20", label: "20 (light)" }, { value: "40", label: "40" }, { value: "60", label: "60" }, { value: "80", label: "80 (heavy)" },
+    ], default: "40", attrs: null },
+    { key: "throw_ft", label: "Catalog isothermal throw T (ft)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "char_length_ft", label: "Characteristic length L (ft)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "ratio", label: "T/L ratio", unit: null, format: (r) => fmt(r.ratio, 2) },
+    { key: "opt_ratio", label: "Optimum T/L (max ADPI)", unit: null, format: (r) => fmt(r.opt_ratio, 2) },
+    { key: "max_adpi", label: "Achievable ADPI at this load", unit: null, format: (r) => "up to ADPI " + fmt(r.max_adpi, Math.abs(r.max_adpi - 80) < 0.5 && r.max_adpi !== 80 ? 2 : 0) + (r.max_adpi < 80 ? " (load caps comfort below 80)" : "") },
+    { key: "has_band", label: "Comfort band", unit: null, format: (r) => (r.has_band ? (r.in_band ? "in the band" : "OUTSIDE the band") + " (ADPI > " + fmt(r.threshold, 0) + " for T/L " + fmt(r.band_lo, 1) + " to " + fmt(r.band_hi, 1) + ")" : "no band above threshold at this load (optimum only)") },
+    { key: "target_throw_ft", label: "Throw to spec for max ADPI", unit: null, format: (r) => fmt(r.target_throw_ft, 1) + " ft (T/L " + fmt(r.opt_ratio, 2) + " x L)" },
+    { key: "note", label: "Note", unit: null, format: (r) => r.note },
+  ],
+  citation: "Citation: ASHRAE Handbook -- Fundamentals, Space Air Diffusion, ADPI Selection Guide (throw per ASHRAE Standard 70, ADPI per Standard 113; the Miller / Nevins Kansas State research). T/L predicts the Air Diffusion Performance Index; each outlet type and cooling load has a max-ADPI T/L and an above-threshold band. Isothermal catalog throw to the outlet's terminal velocity (50 fpm most; 100 fpm ceiling slots). Cooling mode; a selection aid, the manufacturer's data and the design engineer govern.",
+};
 
 // ===================== spec-v483: vibration isolation efficiency (ASHRAE) =====================
 
