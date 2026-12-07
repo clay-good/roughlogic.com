@@ -197,7 +197,7 @@ export const materialCostExample = {
   expected: { subtotal: 1000 },
 };
 
-// --- Utility 61: Markup and Margin ---
+// --- Utility 61: Selling Price from Markup or Margin (named "Markup and Margin" until 2026-12-07) ---
 
 // dims: in { cost: dimensionless, mode: dimensionless, value: dimensionless } out: { price: dimensionless, margin: dimensionless, margin_percent: dimensionless, markup_percent: dimensionless, profit: dimensionless, selling_price: dimensionless }
 export function computeMarkup({ cost, mode, value }) {

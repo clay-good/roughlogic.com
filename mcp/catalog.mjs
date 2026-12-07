@@ -1835,7 +1835,7 @@ export async function answerQuery({ query } = {}) {
   // partial name still defers to curation, which is the case a human curated.
   //
   // Searched across the top 3, not just rank 0. Two tiles rank SECOND for their
-  // own name behind a near neighbour -- "Markup and Margin" behind the
+  // own name behind a near neighbour -- "Markup and Margin" (renamed "Selling Price from Markup or Margin" 2026-12-07) behind the
   // Markup vs. Margin Converter, "Two-Leg Bridle Leg Tension" behind the Sling
   // Angle Load Multiplier -- and being someone's exact name is a stronger
   // signal than one rank of separation. With the sweep across the top 3, all

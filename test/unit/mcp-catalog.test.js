@@ -501,7 +501,7 @@ test("a tile's own exact name outranks a partial curated alias", async () => {
 
   // And nothing anywhere in the catalog answers to a different tile when asked
   // for by its own name -- all of them, not only the ones that rank first.
-  // Two rank SECOND behind a near neighbour ("Markup and Margin" behind the
+  // Two ranked SECOND behind a near neighbour ("Markup and Margin", since renamed, behind the
   // Markup vs. Margin Converter, "Two-Leg Bridle Leg Tension" behind the Sling
   // Angle Load Multiplier), and being someone's exact name is a stronger signal
   // than one rank of separation. 81 tiles failed this before 2026-09-02.

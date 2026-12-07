@@ -397,7 +397,7 @@ export const TOOLS = [
   {"id":"lfg-flare-capacity","name":"Landfill Gas Flare Capacity and Destruction","group":"G","trades":["waste","mechanical","safety"],"desc":"Sizes an enclosed flare from the peak gas flow and a design margin, with the minimum stable flow from its turndown and the methane destruction credit.","more":1},
   {"id":"unit-converter","name":"Unit Converter","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Length, area, volume, mass, force, pressure, temperature, energy, power, flow, electrical."},
   {"id":"material-cost","name":"Material Cost Estimator","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Total cost from price per unit and quantity."},
-  {"id":"markup","name":"Markup and Margin","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Selling price from cost and target."},
+  {"id":"markup","name":"Selling Price from Markup or Margin","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Selling price from cost and target."},
   {"id":"time-and-materials","name":"Time and Materials","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Total billable from hours, rate, and material cost."},
   {"id":"sales-tax","name":"Sales Tax","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Tax and total by state."},
   {"id":"tip-out","name":"Tip Out","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Per-person split for crews."},
