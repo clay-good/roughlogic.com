@@ -140,6 +140,8 @@
     {"term":"how much salt for a driveway","target":"ice-melt-working-temperature","kind":"question"},
     {"term":"how many pounds of ice melt per square foot","target":"ice-melt-working-temperature","kind":"question"},
     {"term":"how much ice melt do i need","target":"ice-melt-working-temperature","kind":"question"},
+    {"term":"btu to tons","target":"unit-converter","kind":"question"},
+    {"term":"what size well pump","target":"pump-tdh","kind":"question"},
     {"term":"hourly to salary","target":"hourly-to-salary","kind":"question"},
     {"term":"salary to hourly","target":"hourly-to-salary","kind":"question"},
     {"term":"how much is 25 an hour a year","target":"hourly-to-salary","kind":"question"},

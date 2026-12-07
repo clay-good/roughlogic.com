@@ -498,6 +498,8 @@
     {"term":"joist count","target":"joist-count","kind":"question"},
     {"term":"how much does a cubic foot of snow weigh","target":"roof-snow-ice-weight","kind":"question"},
     {"term":"how much snow can my roof hold","target":"roof-snow-ice-weight","kind":"question"},
+    {"term":"how many yards of dirt in a dump truck","target":"dump-truck-loads","kind":"question"},
+    {"term":"how long before i can drive on new concrete","target":"concrete-strength-gain","kind":"question"},
     {"term":"wire feed speed to deposition rate","target":"wire-feed-deposition","kind":"industry"},
     {"term":"how much does a sheet of drywall weigh","target":"gypsum-board-weight","kind":"question"},
     {"term":"weight of a sheet of 5/8 drywall","target":"gypsum-board-weight","kind":"question"},

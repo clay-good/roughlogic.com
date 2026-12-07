@@ -73,6 +73,7 @@
     {"term":"how deep does a handicap stall need to be","target":"accessible-toilet-compartment","kind":"question"},
     {"term":"how long should a drain field be","target":"septic-drainfield","kind":"question"},
     {"term":"how long should a leach field be","target":"septic-drainfield","kind":"question"},
+    {"term":"how many gpm does a house need","target":"wsfu-demand","kind":"question"},
     {"term":"thermal expansion","target":"thermal-expansion-volume","kind":"industry"},
     {"term":"water expansion volume","target":"thermal-expansion-volume","kind":"redirect"},
     {"term":"expansion gallons","target":"thermal-expansion-volume","kind":"adjacent"},

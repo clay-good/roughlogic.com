@@ -8809,6 +8809,71 @@
    "kind": "question"
   },
   {
+   "term": "how many amps is a ton ac unit",
+   "target": "hvac-equipment-circuit",
+   "kind": "question"
+  },
+  {
+   "term": "what size breaker for a heat pump",
+   "target": "hvac-equipment-circuit",
+   "kind": "question"
+  },
+  {
+   "term": "how far apart are outlets required",
+   "target": "wall-receptacle-count",
+   "kind": "question"
+  },
+  {
+   "term": "subcooling target",
+   "target": "superheat-subcool",
+   "kind": "question"
+  },
+  {
+   "term": "how many tons do i need per square foot",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
+   "term": "btu to tons",
+   "target": "unit-converter",
+   "kind": "question"
+  },
+  {
+   "term": "how big should my return air be",
+   "target": "grille-face-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "return air grille size",
+   "target": "grille-face-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "how many gpm does a house need",
+   "target": "wsfu-demand",
+   "kind": "question"
+  },
+  {
+   "term": "what size well pump",
+   "target": "pump-tdh",
+   "kind": "question"
+  },
+  {
+   "term": "how many yards of dirt in a dump truck",
+   "target": "dump-truck-loads",
+   "kind": "question"
+  },
+  {
+   "term": "how long before i can drive on new concrete",
+   "target": "concrete-strength-gain",
+   "kind": "question"
+  },
+  {
+   "term": "watts from amps and volts",
+   "target": "ohms-law",
+   "kind": "question"
+  },
+  {
    "term": "hourly to salary",
    "target": "hourly-to-salary",
    "kind": "question"
