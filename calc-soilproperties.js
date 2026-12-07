@@ -410,6 +410,25 @@ function _v799renderFinenessModulus(inputRegion, outputRegion, citationEl) {
   for (const [key] of defs) fields[key].input.addEventListener("input", update);
 }
 SOILPROPERTIES_RENDERERS["fineness-modulus"] = _v799renderFinenessModulus;
+// The page builds its six boxes in a loop, which the static schema extractor
+// cannot read, so the inputs (and their 0-100 limits) are written out here to
+// match the makeNumber calls above.
+_v799renderFinenessModulus.schema = {
+  inputs: [
+    { key: "r4", label: "Cumulative retained on #4 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "r8", label: "Cumulative retained on #8 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "r16", label: "Cumulative retained on #16 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "r30", label: "Cumulative retained on #30 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "r50", label: "Cumulative retained on #50 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "r100", label: "Cumulative retained on #100 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+  ],
+  outputs: [
+    { key: "fm", label: "Fineness modulus", unit: null, format: (r) => fmt(r.fm, 2) },
+    { key: "band", label: "Against ASTM C33", unit: null, format: (r) => r.band },
+    { key: "note", label: "Note", unit: null, format: (r) => r.note },
+  ],
+  citation: "Citation: aggregate fineness modulus (ASTM C136 sieve analysis / C125 definition): FM = sum of the cumulative percent retained on the #4, #8, #16, #30, #50, #100 sieves / 100. ASTM C33 holds concrete sand to FM 2.3-3.1, and it should not drift more than 0.20 without a mix adjustment. A gradation summary, not the full sieve check. A QC aid; the sieve analysis and mix design govern.",
+};
 
 // ===================== spec-v1195: fine-aggregate grading check (ASTM C33 §6) =====================
 // The full sieve-band acceptance that fineness-modulus names as its own gap: "it
@@ -500,6 +519,26 @@ function _v1195renderFineAggregateGrading(inputRegion, outputRegion, citationEl)
   for (const [key] of defs) fields[key].input.addEventListener("input", update);
 }
 SOILPROPERTIES_RENDERERS["fine-aggregate-grading"] = _v1195renderFineAggregateGrading;
+// Loop-built boxes, written out for the same reason as fineness-modulus above.
+_v1195renderFineAggregateGrading.schema = {
+  inputs: [
+    { key: "p38", label: "Passing 3/8 in (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "p4", label: "Passing #4 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "p8", label: "Passing #8 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "p16", label: "Passing #16 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "p30", label: "Passing #30 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "p50", label: "Passing #50 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "p100", label: "Passing #100 (%)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0", max: "100" } },
+  ],
+  outputs: [
+    { key: "verdict", label: "Against ASTM C33 §6", unit: null, format: (r) => r.verdict },
+    { key: "band", label: "Grading band (§6.1)", unit: null, format: (r) => (r.band_ok ? "all 7 sieves within band" : r.band_detail) },
+    { key: "gap", label: "Widest consecutive gap (§6.2, 45% max)", unit: "%", format: (r) => fmt(r.max_retained_pct, 0) + "% " + (r.max_retained_gap ? "(" + r.max_retained_gap + ") " : "") + (r.consecutive_ok ? "- OK" : "- OVER 45%") },
+    { key: "fm", label: "Fineness modulus (2.3-3.1)", unit: null, format: (r) => fmt(r.fm, 2) + (r.fm_ok ? " - in band" : " - out of band") },
+    { key: "note", label: "Note", unit: null, format: (r) => r.note },
+  ],
+  citation: "Citation: ASTM C33/C33M §6 fine-aggregate grading, by name. §6.1 limits (percent passing): 3/8 in 100, No.4 95-100, No.8 80-100, No.16 50-85, No.30 25-60, No.50 5-30, No.100 0-10. §6.2: not more than 45% passing any sieve and retained on the next consecutive sieve, and fineness modulus 2.3-3.1. The FM is delegated to the fineness-modulus tile so the two cannot drift. An acceptance screen on your own C136 sieve analysis; the sieve report and the mix design govern.",
+};
 
 // ===================== spec-v1018: soil gradation coefficients Cu / Cc (ASTM D2487) =====================
 // The coarse-fraction half of USCS that atterberg-indices names as its own gap

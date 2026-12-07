@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
   "total_tiles": 2300,
-  "covered_count": 2240,
+  "covered_count": 2243,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -717,6 +717,8 @@
     "filter-loading",
     "filter-pressure-drop",
     "final-grade-needed",
+    "fine-aggregate-grading",
+    "fineness-modulus",
     "fire-alarm-nac-voltage-drop",
     "fire-door-clearance",
     "fire-friction",
@@ -2028,6 +2030,7 @@
     "transformer-conductor-protection",
     "transformer-diversity-loading",
     "transformer-inrush-point",
+    "transformer-k-factor",
     "transformer-kva-sizing",
     "transformer-loading-efficiency",
     "transformer-sizing",

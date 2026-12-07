@@ -25,8 +25,6 @@ export const CONDITIONAL_KINDS = {
   "exchange-1031-timeline": {"sale_close_iso":"text"},
   "exterior-opening-protection": {"actual_opening":"number","fsd_ft":"number","wall_area":"number"},
   "fall-protection-clearance": {"harness_stretch_ft":"number","safety_factor_ft":"number","worker_height_ft":"number"},
-  "fine-aggregate-grading": {"p100":"number","p16":"number","p30":"number","p38":"number","p4":"number","p50":"number","p8":"number"},
-  "fineness-modulus": {"r100":"number","r16":"number","r30":"number","r4":"number","r50":"number","r8":"number"},
   "geometry": {"radius":"number","sector_deg":"number"},
   "gpa-calculator": {"courses":"text"},
   "hos-math": {"current_time_iso":"text"},
@@ -58,6 +56,5 @@ export const CONDITIONAL_KINDS = {
   "statistics-quickread": {"values":"text"},
   "taping-corrections": {"t0_f":"number","t_f":"number"},
   "tolerance-stack-rss": {"tolerances":"text"},
-  "transformer-k-factor": {"i1":"number","i11":"number","i13":"number","i3":"number","i5":"number","i7":"number","i9":"number"},
   "water-service-pressure-check": {"min_fixture_pressure_psi":"number"},
 };

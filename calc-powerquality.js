@@ -396,6 +396,25 @@ function _v183renderTransformerKFactor(inputRegion, outputRegion, citationEl) {
   for (const h in fields) fields[h].input.addEventListener("input", update);
 }
 POWERQUALITY_RENDERERS["transformer-k-factor"] = _v183renderTransformerKFactor;
+// Loop-built boxes the static schema extractor cannot read; written out here
+// to match the makeNumber calls above (each harmonic at least 0).
+_v183renderTransformerKFactor.schema = {
+  inputs: [
+    { key: "i1", label: "Fundamental current", kind: "number", options: null, default: 1, attrs: { step: "any", min: "0" } },
+    { key: "i3", label: "3rd harmonic", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "i5", label: "5th harmonic", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "i7", label: "7th harmonic", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "i9", label: "9th harmonic", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "i11", label: "11th harmonic", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "i13", label: "13th harmonic", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "k_factor", label: "K-factor", unit: null, format: (r) => fmt(r.k_factor, 2) },
+    { key: "recommended_k_rating", label: "Recommended K-rating", unit: null, format: (r) => (r.recommended_k_rating === 1 ? "K-1 (standard transformer)" : "K-" + r.recommended_k_rating) },
+    { key: "note", label: "Note", unit: null, format: (r) => r.note },
+  ],
+  citation: "Citation: UL 1561 / IEEE C57.110 K-factor = sum(Ih^2 x h^2) / sum(Ih^2), harmonics in per-unit of the fundamental; round up to the next standard K-rating (K-1/K-4/K-9/K-13/K-20/K-30/K-40). The measured spectrum and the manufacturer govern.",
+};
 
 // =====================================================================
 // spec-v184 - Group A: Electrical (1 tile)
