@@ -119,9 +119,9 @@
     "realestate/loan-limits.json": "9c11c213bcbbed7a423ca47f8587876b5a8ddf2dde63a33e4e4d7d08628c23c7",
     "realestate/hud-fmr.json": "4fc4a6400f5d3028bd16d3e8c8f63fd6cf14a1a1110e8e962fee83f9b9deef7f",
     "realestate/manifest.json": "0b143bb2971cfba66831420635c000f142936e550e32f31b4ace0bac709e727c",
-    "fields/manifest.json": "a2f6ed1cf49c557d45787228e681b43439197e953e490dcf5d70c88f4f763a7a",
-    "search/manifest.json": "1a39d6c2b48597161d9e81706a57ad963ad1d4cc4d84c680cebc361c9f0da1f3",
-    "desc/manifest.json": "f2581ad0f9e6ee902c57f317a5287dcae214ca41282d990720fe4696fa969d86",
-    "citations/manifest.json": "cfebde9ae3c58b7d882423f62c9a9f1bf66f69e74aa23dd09a35214fa71df89a"
+    "fields/manifest.json": "b1beb65a299630877e416a9e12c73ca4b200209b606e39873c78617af9596f6e",
+    "search/manifest.json": "54f8e7ee175bdb4a30984dd8c254c881712fe71603832a05ed8e6543b3b194b7",
+    "desc/manifest.json": "03a511db387ad8c3a329207ae99a385c718a09e3faa997bbc846adb1c9fbff2f",
+    "citations/manifest.json": "c89d11c136025e93ff236fa92534c1c8409de52dcbe3f44e32faf20542bf8062"
   }
 }

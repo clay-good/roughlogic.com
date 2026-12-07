@@ -8879,6 +8879,41 @@
    "kind": "question"
   },
   {
+   "term": "how long to pay off credit card",
+   "target": "debt-payoff-time",
+   "kind": "question"
+  },
+  {
+   "term": "credit card payoff",
+   "target": "debt-payoff-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to pay off debt",
+   "target": "debt-payoff-time",
+   "kind": "question"
+  },
+  {
+   "term": "months to pay off balance",
+   "target": "debt-payoff-time",
+   "kind": "question"
+  },
+  {
+   "term": "rule of 72",
+   "target": "compound-interest",
+   "kind": "question"
+  },
+  {
+   "term": "how much should i save for retirement",
+   "target": "compound-interest",
+   "kind": "question"
+  },
+  {
+   "term": "what size air conditioner do i need",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
    "term": "salary to hourly",
    "target": "hourly-to-salary",
    "kind": "question"

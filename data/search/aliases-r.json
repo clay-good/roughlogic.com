@@ -21,6 +21,8 @@
     {"term":"employer payroll tax","target":"employer-payroll-tax","kind":"industry"},
     {"term":"futa suta","target":"employer-payroll-tax","kind":"redirect"},
     {"term":"fully loaded labor cost","target":"labor-burden-rate","kind":"industry"},
+    {"term":"rule of 72","target":"compound-interest","kind":"question"},
+    {"term":"how much should i save for retirement","target":"compound-interest","kind":"question"},
     {"term":"compound interest","target":"compound-interest","kind":"industry"},
     {"term":"compound interest calculator","target":"compound-interest","kind":"industry"},
     {"term":"how much will my savings grow","target":"compound-interest","kind":"question"},

@@ -3394,3 +3394,54 @@ CROSS_RENDERERS["hourly-to-salary"] = _simpleRendererG({
   ],
   compute: computeHourlyToSalary,
 });
+
+// spec-v2016 debt-payoff-time: how many months a fixed monthly payment takes
+// to clear a balance at an APR, and the interest paid on the way. Monthly
+// rate r = APR / 12; months n = -ln(1 - r B / P) / ln(1 + r), rounded up, with
+// the last (smaller) payment found from the balance left after n - 1 payments.
+// dims: in { balance: dimensionless, apr_pct: dimensionless, monthly_payment: dimensionless } out: { months: dimensionless, months_exact: dimensionless, years: T, total_interest: dimensionless, total_paid: dimensionless, last_payment: dimensionless, interest_only_payment: dimensionless }
+export function computeDebtPayoffTime({ balance = 5000, apr_pct = 22, monthly_payment = 200 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(balance > 0)) return { error: "Balance must be above 0 ($)." };
+  if (!(apr_pct >= 0) || apr_pct > 100) return { error: "APR must be from 0 to 100%." };
+  if (!(monthly_payment > 0)) return { error: "Monthly payment must be above 0 ($)." };
+  const r = apr_pct / 1200;
+  const interest_only_payment = balance * r;
+  if (!(monthly_payment > interest_only_payment + 1e-9 * Math.abs(interest_only_payment))) {
+    return { error: "A payment of $" + fmt(monthly_payment, 2) + " does not cover the first month's interest of $" + fmt(interest_only_payment, 2) + ", so the balance never falls. Pay more than that." };
+  }
+  const months_exact = r > 0 ? -Math.log(1 - (r * balance) / monthly_payment) / Math.log(1 + r) : balance / monthly_payment;
+  const months = Math.max(1, Math.ceil(months_exact - 1e-9));
+  const k = months - 1;
+  const grow = Math.pow(1 + r, k);
+  const left = r > 0 ? balance * grow - (monthly_payment * (grow - 1)) / r : balance - monthly_payment * k;
+  const last_payment = Math.max(0, left) * (1 + r);
+  const total_paid = monthly_payment * k + last_payment;
+  const total_interest = total_paid - balance;
+  if (![months_exact, last_payment, total_paid, total_interest].every(Number.isFinite)) return { error: "Payoff math is not a finite value." };
+  const mos = months % 12, yrs = (months - mos) / 12;
+  const span = (yrs ? yrs + (yrs === 1 ? " year" : " years") : "") + (yrs && mos ? " " : "") + (mos ? mos + (mos === 1 ? " month" : " months") : "");
+  return {
+    months, months_exact, years: months / 12, total_interest, total_paid, last_payment, interest_only_payment,
+    note: "Paid off in " + span + ", the last payment $" + fmt(last_payment, 2) + ". "
+      + "Interest is charged monthly at APR / 12 on the balance carried, with no new charges and no fees; a card that compounds daily runs a little higher. "
+      + "Any payment above $" + fmt(interest_only_payment, 2) + " (this month's interest) shrinks the balance, and each extra dollar shortens the payoff and cuts the interest.",
+  };
+}
+export const debtPayoffTimeExample = { inputs: { balance: 5000, apr_pct: 22, monthly_payment: 200 } };
+CROSS_RENDERERS["debt-payoff-time"] = _simpleRendererG({
+  citation: "Citation: time to repay a balance with a level payment, n = -ln(1 - rB/P) / ln(1 + r) at monthly rate r = APR / 12, the standard annuity relation solved for the number of periods (the payoff-time form of the CARD Act minimum-payment disclosure, 15 U.S.C. 1637(b)(11), by name). Free at uscode.house.gov.",
+  example: debtPayoffTimeExample.inputs,
+  fields: [
+    { key: "balance", label: "Balance owed ($)", kind: "number", default: 5000, attrs: { step: "any", min: "0" } },
+    { key: "apr_pct", label: "APR (%)", kind: "number", default: 22, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "monthly_payment", label: "Monthly payment ($)", kind: "number", default: 200, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "m", id: "dpt-out-m", label: "Time to pay off", value: (r) => fmt(r.months, 0) + (r.months === 1 ? " month" : " months") + " (" + fmt(r.years, 1) + " years)" },
+    { key: "i", id: "dpt-out-i", label: "Total interest", value: (r) => "$" + fmt(r.total_interest, 2) },
+    { key: "t", id: "dpt-out-t", label: "Total paid", value: (r) => "$" + fmt(r.total_paid, 2) },
+    { key: "n", id: "dpt-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeDebtPayoffTime,
+});

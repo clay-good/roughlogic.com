@@ -1325,6 +1325,7 @@ export const RENDERER_MAP = {
   "mileage-cost": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "overtime": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "hourly-to-salary": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
+  "debt-payoff-time": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "per-diem": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "geometry": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "dilution": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },

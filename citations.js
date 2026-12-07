@@ -6617,6 +6617,18 @@ export const CITATIONS = {
       { name: "Gross pay", value: "before taxes and deductions, no overtime", source: "pay-period arithmetic" },
     ],
   },
+  "debt-payoff-time": {
+    formula: "r = APR / 12; months n = -ln(1 - r x balance / payment) / ln(1 + r), rounded up (n = balance / payment at 0% APR); last payment = balance left after n - 1 payments x (1 + r); total interest = (n - 1) x payment + last payment - balance.",
+    edition: "The level-payment annuity relation solved for the number of periods, the same payoff-time figure the CARD Act minimum-payment disclosure requires on a card statement (15 U.S.C. 1637(b)(11), by name).",
+    freeAccess: "15 U.S.C. 1637 is free to read at uscode.house.gov.",
+    governance: GOVERNANCE.general,
+    editionNote: "No new charges, fees, or rate changes are modeled; interest is monthly at APR / 12, so a card that compounds daily on the average daily balance runs slightly higher.",
+    assumptions: [
+      { name: "Monthly rate", value: "APR / 12", source: "nominal-rate convention" },
+      { name: "Payment", value: "the same amount every month until the last", source: "entered" },
+      { name: "Balance", value: "no new purchases, fees, or promotional rates", source: "assumed" },
+    ],
+  },
 
   "per-diem": {
     formula: "Lodging + M&IE looked up by state. GSA publishes per-diem by LOCALITY (county or city), not by state: there is one standard CONUS rate plus several hundred non-standard localities set above it. The bundled per-state values approximate standard CONUS, raised where a state is broadly above it (DC, NY, MA, HI and similar).",

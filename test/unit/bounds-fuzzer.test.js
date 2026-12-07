@@ -62898,3 +62898,12 @@ test("bounds: spec-v2015 computeHourlyToSalary pins 2,080 hours and the error se
     assert.ok("error" in _hts2015(bad), JSON.stringify(bad));
   }
 });
+
+import { computeDebtPayoffTime as _dpt2016 } from "../../calc-cross.js";
+test("bounds: spec-v2016 computeDebtPayoffTime pins the 34-month example and the error seams", () => {
+  assert.equal(_dpt2016({}).months, 34);
+  assert.equal(_dpt2016({ balance: 1000, apr_pct: 0, monthly_payment: 250 }).months, 4);
+  for (const bad of [{ balance: 0 }, { apr_pct: -1 }, { apr_pct: 101 }, { monthly_payment: 0 }, { monthly_payment: 91.6 }]) {
+    assert.ok("error" in _dpt2016(bad), JSON.stringify(bad));
+  }
+});

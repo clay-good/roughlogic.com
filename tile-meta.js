@@ -282,7 +282,7 @@ const _TILES = [
   ["unit-converter", "G"], ["material-cost", "G"], ["markup", "G"],
   ["time-and-materials", "G"], ["sales-tax", "G"], ["tip-out", "G"],
   ["loan-payment", "G"], ["upgrade-roi", "G"], ["mileage-cost", "G"],
-  ["overtime", "G"], ["hourly-to-salary", "G"], ["per-diem", "G"], ["geometry", "G"],
+  ["overtime", "G"], ["hourly-to-salary", "G"], ["debt-payoff-time", "G"], ["per-diem", "G"], ["geometry", "G"],
   ["dilution", "G"], ["slope-from-level", "G"], ["haversine", "G"],
   ["trench-slope", "G"], ["niosh-lifting", "G"], ["heat-stress", "G"],
   ["wind-chill", "G"], ["wind-chill-wind-speed", "G"], ["ladder-angle", "G"], ["extension-ladder-overlap", "G"], ["portable-ladder-setup", "G"], ["swing-fall-geometry", "G"], ["pulley-ma-gen", "G"],
