@@ -8494,6 +8494,86 @@
    "kind": "question"
   },
   {
+   "term": "how many gallons in a pond",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons is my pond",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "pond volume in gallons",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how many lights for a kitchen",
+   "target": "recessed-light-layout",
+   "kind": "question"
+  },
+  {
+   "term": "how many can lights in a kitchen",
+   "target": "recessed-light-layout",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a yard of sand weigh",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a yard of topsoil weigh",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a yard of mulch weigh",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a pipe weigh per foot",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does copper pipe weigh",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a steel pipe weigh per foot",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a fish tank weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does an aquarium weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a cubic yard of water weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a yard of dirt weigh",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a cubic foot of dirt weigh",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"

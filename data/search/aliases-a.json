@@ -128,6 +128,8 @@
     {"term":"reflected impedance transformer","target":"transformer-turns-ratio","kind":"industry"},
     {"term":"impedance matching transformer ratio","target":"transformer-turns-ratio","kind":"adjacent"},
     {"term":"primary current from secondary current transformer","target":"transformer-turns-ratio","kind":"adjacent"},
+    {"term":"how many lights for a kitchen","target":"recessed-light-layout","kind":"question"},
+    {"term":"how many can lights in a kitchen","target":"recessed-light-layout","kind":"question"},
     {"term":"amps","target":"breaker-sizing","kind":"industry"},
     {"term":"amperage","target":"breaker-sizing","kind":"industry"},
     {"term":"what size breaker","target":"breaker-sizing","kind":"adjacent"},
