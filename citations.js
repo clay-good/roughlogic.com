@@ -8490,6 +8490,18 @@ export const CITATIONS = {
       { name: "Percent solid is the net area", value: "building brick ~100%, cored face brick ~75 to 90%; a solid modular brick is ~4.5 lb", source: "manufacturer net area" },
     ],
   },
+  "stone-slab-weight": {
+    formula: "weight per piece (lb) = (length_in/12) x (width_in/12) x (thickness_in/12) x stone density (lb/ft^3); weight per square foot (lb/ft^2) = density x thickness_in/12; total = weight per piece x count.",
+    edition: "First-principles arithmetic (volume x density). Stone densities: ASTM C615 (granite dimension stone, 160 lb/ft^3 minimum), ASTM C503 (marble, calcite 162 lb/ft^3 minimum), ASTM C616 (quartz-based dimension stone); engineered quartz about 150 lb/ft^3 by manufacturer data.",
+    freeAccess: "The arithmetic is public; 3 cm (1.18 in) granite at 170 lb/ft^3 is about 17 lb/ft^2. The ASTM minimum densities are public in the standards' scopes and in the Natural Stone Institute's Dimension Stone Design Manual; a fabricator's or slab's listed weight governs.",
+    governance: GOVERNANCE.general,
+    editionNote: "Stone density is an INPUT (granite about 165 to 175 lb/ft^3, calcite marble about 165 to 170, quartzite about 160 to 170, soapstone about 170 to 180, engineered quartz about 150) because it varies by stone and quarry. The ASTM figures are minimums for acceptance, not the stone's actual density. Thickness is in inches (2 cm = 0.79 in, 3 cm = 1.18 in). The weight is of the stone alone, before cabinets, subtop, sink, or backsplash.",
+    assumptions: [
+      { name: "Thickness is the actual slab thickness", value: "2 cm = 0.79 in, 3 cm = 1.18 in", source: "metric slab convention" },
+      { name: "Stone density is the input", value: "granite ~170, marble ~168, quartzite ~165, soapstone ~175, engineered quartz ~150 lb/ft^3", source: "ASTM C615 / C503 / C616 minimums; manufacturer data" },
+      { name: "Weight per square foot", value: "3 cm granite at 170 lb/ft^3 is about 17 lb/ft^2; 2 cm about 11", source: "first-principles" },
+    ],
+  },
   "layout-squaring": {
     formula: "Diagonal = sqrt(a^2 + b^2) (Pythagoras / the 3-4-5 rule). For a rectangle the two diagonals are equal when square, so out-of-square = |d1 - d2| and the longer diagonal's corner is the one to draw in.",
     edition: "The Pythagorean 3-4-5 right-angle layout method (public) and the standard foundation- and deck-squaring technique.",

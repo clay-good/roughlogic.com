@@ -14322,3 +14322,55 @@ CONSTRUCTION_RENDERERS["brick-weight"] = _simpleRenderer({
   ],
   compute: computeBrickWeight,
 });
+
+// spec-v2006: the weight of a stone countertop or slab -- granite, marble,
+// quartzite, engineered quartz, soapstone -- for the install crew's lift, the
+// cabinet and floor load, and a slab's delivery. Weight = length x width x
+// thickness x stone density x count. Density is an INPUT because it varies by
+// stone (ASTM C615 sets a 160 lb/ft^3 minimum for granite, C503 162 for calcite
+// marble; engineered quartz runs about 150), and thickness is entered in inches
+// (2 cm = 0.79 in, 3 cm = 1.18 in), the same way wood-panel-weight takes panel
+// density and the actual thickness.
+// dims: in { length_in: L, width_in: L, thickness_in: L, density_pcf: M*L^-3, count: dimensionless } out: { weight_lb_total: M, weight_lb_per_piece: M, surface_weight_psf: M*L^-2, area_ft2: L^2, volume_ft3: L^3 }
+export function computeStoneSlabWeight({ length_in = 120, width_in = 25.5, thickness_in = 1.18, density_pcf = 170, count = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(length_in > 0) || !(width_in > 0)) return { error: "Length and width must be positive (in)." };
+  if (length_in > 240 || width_in > 240) return { error: "A side above 240 in (20 ft) is larger than any quarried or engineered slab (a jumbo slab is about 130 x 80 in)." };
+  if (!(thickness_in > 0)) return { error: "Thickness must be positive (in)." };
+  if (thickness_in > 12) return { error: "A thickness above 12 in is a block, not a countertop or slab." };
+  if (!(density_pcf > 0)) return { error: "Stone density must be positive (lb/ft^3)." };
+  if (density_pcf > 250) return { error: "Density above 250 lb/ft^3 is denser than any countertop stone (granite is about 165 to 175)." };
+  if (!(count >= 1) || !Number.isInteger(count)) return { error: "Count must be a whole number of 1 or more." };
+  const area_ft2 = (length_in / 12) * (width_in / 12);
+  const volume_ft3 = area_ft2 * (thickness_in / 12);
+  const surface_weight_psf = density_pcf * (thickness_in / 12);
+  const weight_lb_per_piece = volume_ft3 * density_pcf;
+  const weight_lb_total = weight_lb_per_piece * count;
+  if (![weight_lb_total, weight_lb_per_piece, surface_weight_psf, area_ft2, volume_ft3].every(Number.isFinite)) return { error: "Stone-weight math is not a finite value." };
+  return {
+    weight_lb_total, weight_lb_per_piece, surface_weight_psf, area_ft2, volume_ft3,
+    note: "Weight = length x width x thickness x stone density x count. Stone density (lb/ft^3) is the stone's own figure: granite runs about 165 to 175 (ASTM C615 sets a 160 minimum), calcite marble about 165 to 170 (ASTM C503 minimum 162), quartzite about 160 to 170, soapstone about 170 to 180, and engineered quartz about 150, so the fabricator's or the slab's listed weight governs. Thickness is in inches: a 2 cm top is 0.79 in and a 3 cm top is 1.18 in. "
+      + "At " + fmt(thickness_in, 2) + " in thick the stone weighs " + fmt(surface_weight_psf, 1) + " lb per square foot, so this piece of " + fmt(area_ft2, 1) + " ft^2 is about " + fmt(weight_lb_per_piece, 0) + " lb and the order totals about " + fmt(weight_lb_total, 0) + " lb. "
+      + "This is the stone alone, before the cabinets, plywood subtop, sink, or backsplash; a piece over about 50 lb per carrier needs more hands or a slab cart.",
+  };
+}
+const stoneSlabWeightExample = { inputs: { length_in: 120, width_in: 25.5, thickness_in: 1.18, density_pcf: 170, count: 1 } };
+CONSTRUCTION_RENDERERS["stone-slab-weight"] = _simpleRenderer({
+  citation: "Citation: weight = length x width x thickness x stone density x count, first-principles arithmetic. Stone density is the stone's own figure: granite about 165 to 175 lb/ft^3 (ASTM C615 Standard Specification for Granite Dimension Stone, 160 lb/ft^3 minimum), calcite marble about 165 to 170 (ASTM C503, 162 minimum), quartzite about 160 to 170 (ASTM C616), soapstone about 170 to 180, engineered quartz about 150. A 2 cm top is 0.79 in thick and a 3 cm top 1.18 in, so 3 cm granite at 170 lb/ft^3 is about 17 lb/ft^2. The weight is of the stone alone; the fabricator's or slab's listed weight governs.",
+  example: stoneSlabWeightExample.inputs,
+  fields: [
+    { key: "length_in", label: "Length (in: a 10 ft run is 120)", kind: "number", default: 120, attrs: { step: "any", min: "0", max: "240" } },
+    { key: "width_in", label: "Width / depth (in: a kitchen counter is 25.5)", kind: "number", default: 25.5, attrs: { step: "any", min: "0", max: "240" } },
+    { key: "thickness_in", label: "Thickness (in: 2 cm = 0.79, 3 cm = 1.18)", kind: "number", default: 1.18, attrs: { step: "any", min: "0", max: "12" } },
+    { key: "density_pcf", label: "Stone density (lb/ft³: granite ~170, marble ~168, quartz ~150, soapstone ~175)", kind: "number", default: 170, attrs: { step: "any", min: "0", max: "250" } },
+    { key: "count", label: "Number of pieces", kind: "number", default: 1, attrs: { step: "1", min: "1" } },
+  ],
+  outputs: [
+    { key: "p", id: "ssw-out-p", label: "Weight per piece", value: (r) => fmt(r.weight_lb_per_piece, 0) + " lb" },
+    { key: "t", id: "ssw-out-t", label: "Total weight", value: (r) => fmt(r.weight_lb_total, 0) + " lb" },
+    { key: "s", id: "ssw-out-s", label: "Weight per square foot", value: (r) => fmt(r.surface_weight_psf, 1) + " lb/ft²" },
+    { key: "a", id: "ssw-out-a", label: "Area per piece", value: (r) => fmt(r.area_ft2, 2) + " ft²" },
+    { key: "n", id: "ssw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeStoneSlabWeight,
+});

@@ -780,6 +780,7 @@ export const COMPUTE_MAP = {
   "wood-panel-weight": { module: "../../calc-construction.js", fn: "computeWoodPanelWeight" },
   "cmu-block-weight": { module: "../../calc-construction.js", fn: "computeCmuBlockWeight" },
   "brick-weight": { module: "../../calc-construction.js", fn: "computeBrickWeight" },
+  "stone-slab-weight": { module: "../../calc-construction.js", fn: "computeStoneSlabWeight" },
   "layout-squaring": { module: "../../calc-construction.js", fn: "computeLayoutSquaring" },
   "rolling-offset": { module: "../../calc-cross.js", fn: "computeRollingOffset" },
   "speaker-impedance": { module: "../../calc-stage.js", fn: "computeSpeakerImpedance" },

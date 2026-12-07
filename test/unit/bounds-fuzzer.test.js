@@ -62781,3 +62781,19 @@ test("bounds: spec-v2005 computeBrickWeight pins the brick weights and the error
     assert.ok("error" in _bkw(bad), JSON.stringify(bad));
   }
 });
+
+import { computeStoneSlabWeight as _ssw } from "../../calc-construction.js";
+test("bounds: spec-v2006 computeStoneSlabWeight pins the slab weights and the error seams", () => {
+  // 3 cm granite: 0.03 m x 2,700 kg/m^3 = 81 kg/m^2 = about 16.6 lb/ft^2; at 170 lb/ft^3 it is 16.7.
+  const d = _ssw({});
+  assert.ok(Math.abs(d.surface_weight_psf - 16.6) < 0.2, String(d.surface_weight_psf));
+  assert.ok(Math.abs(d.area_ft2 - 21.25) < 1e-9);
+  assert.ok(Math.abs(d.weight_lb_per_piece - 355.2) < 0.1, String(d.weight_lb_per_piece));
+  // 2 cm is about two thirds of 3 cm; engineered quartz at 150 is lighter.
+  assert.ok(Math.abs(_ssw({ thickness_in: 0.79 }).surface_weight_psf - 11.19) < 0.01);
+  assert.ok(Math.abs(_ssw({ density_pcf: 150 }).weight_lb_per_piece - 313.4) < 0.1);
+  assert.ok(Math.abs(_ssw({ count: 3 }).weight_lb_total - 3 * d.weight_lb_per_piece) < 1e-6);
+  for (const bad of [{ length_in: 0 }, { width_in: -1 }, { length_in: 241 }, { thickness_in: 0 }, { thickness_in: 13 }, { density_pcf: 0 }, { density_pcf: 251 }, { count: 0 }, { count: 1.5 }]) {
+    assert.ok("error" in _ssw(bad), JSON.stringify(bad));
+  }
+});

@@ -15,7 +15,7 @@ import {
 } from "../../calc-fab.js";
 import {
   computeWeldHeatInput, computeMetalWeight, computeLayoutSquaring,
-  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight, computeWoodPanelWeight, computeCmuBlockWeight, computeBrickWeight,
+  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight, computeWoodPanelWeight, computeCmuBlockWeight, computeBrickWeight, computeStoneSlabWeight,
 } from "../../calc-construction.js";
 import {
   computeHorizontalCurve, computeVerticalCurve, computeEarthworkEndArea, computeSlopeStakeCutFill,
@@ -207,6 +207,26 @@ test("brick-weight: solid modular, cored face, pallet, larger unit, consistency"
   assert.ok("error" in computeBrickWeight({ density_pcf: 0 }));
   assert.ok("error" in computeBrickWeight({ density_pcf: 201 }));
   assert.ok("error" in computeBrickWeight({ count: 2.5 }));
+});
+
+// --- E.2h stone-slab-weight: metric cross-check, thickness and stone, consistency ---
+test("stone-slab-weight: 3 cm granite per square foot, 2 cm, quartz, consistency", () => {
+  // Independent of the inch arithmetic: 3 cm granite at 2,723 kg/m^3 (170 lb/ft^3)
+  // is 0.03 m x 2723 = 81.7 kg/m^2; 1 kg/m^2 = 0.204816 lb/ft^2 -> about 16.7 lb/ft^2
+  // (3 cm = 1.181 in, the field takes the rounded 1.18).
+  assert.ok(near(computeStoneSlabWeight().surface_weight_psf, 0.03 * 2723 * 0.204816, 0.05));
+  // A 2 cm top is about two thirds as heavy per square foot.
+  assert.ok(near(computeStoneSlabWeight({ thickness_in: 0.79 }).surface_weight_psf, 11.19, 0.01));
+  // Pieces hang together: area x psf = per piece; per piece x count = total.
+  const r = computeStoneSlabWeight({ length_in: 96, width_in: 25.5, density_pcf: 150, count: 2 });
+  assert.ok(near(r.area_ft2, 17, 1e-9));
+  assert.ok(near(r.weight_lb_per_piece, r.area_ft2 * r.surface_weight_psf, 1e-9));
+  assert.ok(near(r.volume_ft3 * 150, r.weight_lb_per_piece, 1e-9));
+  assert.ok(near(r.weight_lb_total, 2 * r.weight_lb_per_piece, 1e-9));
+  assert.ok("error" in computeStoneSlabWeight({ length_in: 0 }));
+  assert.ok("error" in computeStoneSlabWeight({ thickness_in: 13 }));
+  assert.ok("error" in computeStoneSlabWeight({ density_pcf: 251 }));
+  assert.ok("error" in computeStoneSlabWeight({ count: 1.5 }));
 });
 
 // --- E.3 layout-squaring: check-square mode ---

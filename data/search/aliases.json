@@ -8459,6 +8459,41 @@
    "kind": "question"
   },
   {
+   "term": "how much does a granite countertop weigh",
+   "target": "stone-slab-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a granite slab weigh",
+   "target": "stone-slab-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a quartz countertop weigh",
+   "target": "stone-slab-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a marble slab weigh",
+   "target": "stone-slab-weight",
+   "kind": "question"
+  },
+  {
+   "term": "countertop weight",
+   "target": "stone-slab-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "stone slab weight",
+   "target": "stone-slab-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "how much does granite weigh per square foot",
+   "target": "stone-slab-weight",
+   "kind": "question"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"
