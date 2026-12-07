@@ -9,12 +9,12 @@
     {
       "file": "aliases.json",
       "name": "Search aliases master (authoring source; runtime loads the per-group aliases-<letter>.json shards)",
-      "gzip_size_bytes": 340657
+      "gzip_size_bytes": 340750
     },
     {
       "file": "aliases-a.json",
       "name": "Search aliases, group A runtime shard (generated from aliases.json)",
-      "gzip_size_bytes": 41617
+      "gzip_size_bytes": 41667
     },
     {
       "file": "aliases-b.json",
@@ -44,7 +44,7 @@
     {
       "file": "aliases-g.json",
       "name": "Search aliases, group G runtime shard (generated from aliases.json)",
-      "gzip_size_bytes": 19258
+      "gzip_size_bytes": 19292
     },
     {
       "file": "aliases-h.json",
@@ -128,14 +128,14 @@
     }
   ],
   "hashes": {
-    "aliases.json": "391d62b56703d4c501dc7025823c9b229ce4413ee5d9340c772bee4533865ac2",
-    "aliases-a.json": "0e99020341c275d5a28391cdb40ab97e4349e418de3341e551d78c037f06bd42",
+    "aliases.json": "fba5f77a1cf81a24d21ab7c45c2dcd39dfb08e90fbde0139a60804f0c25b97cb",
+    "aliases-a.json": "a81ac5042cae275a66859197ed3548646fabe4f9269fd593121b7682672a53b1",
     "aliases-b.json": "d280b1be0c71e209729c1431d24ccf957a1e429863cde17d966a166da5eab5c5",
     "aliases-c.json": "48a4a4e783dcda692d425af0f176d0d9c8f6c1a021c6fac80422c6c34c347504",
     "aliases-d.json": "1d34f4d7356d4b6a722695dfc0b6bb9b4e114de57ca4b2af73e9072ef4a92dff",
     "aliases-e.json": "6d6150b56c27f4395d74b2dadafca70925b3f520e43badf8cfb8e16e371fa617",
     "aliases-f.json": "55ff548618395776e95d546853ea3f332564c2e15467f65f1d91cf7c00d87539",
-    "aliases-g.json": "346dea96aa66103d221c91f43a8233c88e74e3702f3658f6d8004135be78845f",
+    "aliases-g.json": "60c75d15ae932e9fd817ecef2130477c636a3c1d91442b00fdbcd70e9ae52191",
     "aliases-h.json": "524289408a182bcf2c84dc9c2a279946a114495d11410e363cfd891e6844d812",
     "aliases-j.json": "672218f8c645284968b17e1772e24f8769063c069db77dc54a945425f2a1a541",
     "aliases-k.json": "d81594ca423a1851604c6476cc535c54e777c7ef4e8d21b01084743f5be07901",

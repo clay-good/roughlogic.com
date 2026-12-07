@@ -9234,7 +9234,7 @@ export const CITATIONS = {
     ],
   },
   "circuit-capacity-watts": {
-    formula: "max W = breaker A x volts; continuous W = 0.8 x max W (continuous A = 0.8 x breaker A); fastened-in-place W = 0.5 x max W; devices = floor(W / watts per device).",
+    formula: "max W = breaker A x volts; continuous W = 0.8 x max W (continuous A = 0.8 x breaker A); fastened-in-place W = 0.5 x max W; devices = floor(W / watts per device); receptacles (non-dwelling) = floor(max W / 180).",
     edition: "NEC 2023 210.20(A) (overcurrent device not less than 125% of the continuous load), 210.23(A)(1) (cord-and-plug utilization equipment not over 80% of a 15 or 20 A branch-circuit rating) and 210.23(A)(2) (fastened-in-place equipment not over 50% where lighting or cord-and-plug equipment is also supplied).",
     freeAccess: "The NEC is free to read (registration) at nfpa.org.",
     governance: GOVERNANCE.electrical,
@@ -9243,6 +9243,7 @@ export const CITATIONS = {
       { name: "Continuous load limit", value: "80% of the rating (inverse of the 125% rule)", source: "NEC 2023 210.20(A)" },
       { name: "Single cord-and-plug appliance", value: "80% of a 15 or 20 A circuit", source: "NEC 2023 210.23(A)(1)" },
       { name: "Fastened-in-place equipment", value: "50% where lights or plug-in loads share the circuit", source: "NEC 2023 210.23(A)(2)" },
+      { name: "Receptacle load outside dwellings", value: "180 VA per single or multiple receptacle on one yoke; dwelling general-purpose receptacles are in the 3 VA/ft2 general lighting load instead", source: "NEC 2023 220.14(I), 220.14(J)" },
     ],
   },
   "fuse-let-through": {

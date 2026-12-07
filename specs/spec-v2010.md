@@ -27,3 +27,7 @@ breaker not positive or above 200 A; voltage not positive or above 600 V; device
 | 20 A, 120 V | | 2,400 W max, 1,920 W continuous |
 | 60 W lights on 15 A | | 24 continuous, 30 at the maximum |
 | 30 A, 240 V | | 5,760 W continuous |
+
+## Enhancement 2026-12-07: receptacle count at 180 VA
+
+"How many outlets on a 20 amp circuit" routed to the wire-ampacity calculator. The tile now also returns `receptacles_180va = floor(max W / 180)`: NEC 2023 220.14(I) counts each single or duplex receptacle yoke at 180 VA outside dwellings, which gives 10 on 15 A and 13 on 20 A at 120 V. The note says that in a dwelling, general-purpose receptacles fall under the 3 VA/ft² general lighting load (220.14(J)), so the NEC sets no per-circuit count. Four question aliases route the phrasing here.

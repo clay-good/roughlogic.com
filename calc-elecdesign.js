@@ -1013,7 +1013,7 @@ ELECDESIGN_RENDERERS["fuse-let-through"] = _simpleRenderer({
 // 20 A circuit, one cord-and-plug appliance may not exceed 80% of the rating
 // (210.23(A)(1)), and fastened-in-place equipment may not exceed 50% where lights
 // or cord-and-plug equipment share the circuit (210.23(A)(2)).
-// dims: in { breaker_a: I, volts: M L^2 T^-3 I^-1, device_w: M L^2 T^-3 } out: { max_w: M L^2 T^-3, continuous_w: M L^2 T^-3, fixed_equipment_w: M L^2 T^-3, continuous_a: I, devices_continuous: dimensionless, devices_max: dimensionless }
+// dims: in { breaker_a: I, volts: M L^2 T^-3 I^-1, device_w: M L^2 T^-3 } out: { max_w: M L^2 T^-3, continuous_w: M L^2 T^-3, fixed_equipment_w: M L^2 T^-3, continuous_a: I, devices_continuous: dimensionless, devices_max: dimensionless, receptacles_180va: dimensionless }
 export function computeCircuitCapacityWatts({ breaker_a = 15, volts = 120, device_w = 0 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(breaker_a > 0)) return { error: "Breaker rating must be positive (A)." };
@@ -1027,18 +1027,21 @@ export function computeCircuitCapacityWatts({ breaker_a = 15, volts = 120, devic
   const fixed_equipment_w = max_w * 0.5;
   const devices_continuous = device_w > 0 ? Math.floor(continuous_w / device_w + 1e-9) : null;
   const devices_max = device_w > 0 ? Math.floor(max_w / device_w + 1e-9) : null;
+  // NEC 220.14(I): outside dwellings each receptacle yoke is counted at 180 VA.
+  const receptacles_180va = Math.floor(max_w / 180 + 1e-9);
   if (![max_w, continuous_w, fixed_equipment_w, continuous_a].every(Number.isFinite)) return { error: "Circuit math is not a finite value." };
   const small = breaker_a <= 20 + 1e-9;
   return {
-    max_w, continuous_w, fixed_equipment_w, continuous_a, devices_continuous, devices_max,
+    max_w, continuous_w, fixed_equipment_w, continuous_a, devices_continuous, devices_max, receptacles_180va,
     note: "Watts = amps x volts, so this circuit carries up to " + fmt(max_w, 0) + " W. A continuous load (on 3 hours or more, as most lighting is) is held to 80%, " + fmt(continuous_w, 0) + " W or " + fmt(continuous_a, 1) + " A, because the breaker must be rated at least 125% of a continuous load (NEC 210.20(A)). "
       + (small ? "On a 15 or 20 A circuit, one cord-and-plug appliance may not exceed 80% of the rating (NEC 210.23(A)(1)), and fastened-in-place equipment may not exceed 50%, " + fmt(fixed_equipment_w, 0) + " W, where lights or plug-in loads share the circuit (210.23(A)(2)). " : "")
+      + "Outside a dwelling, NEC 220.14(I) counts each single or duplex receptacle yoke at 180 VA, so " + fmt(max_w, 0) + " / 180 allows " + fmt(receptacles_180va, 0) + (receptacles_180va === 1 ? " receptacle" : " receptacles") + " on this circuit; in a dwelling, general-purpose receptacles are part of the 3 VA per square foot general lighting load (220.14(J)) and the NEC sets no per-circuit count. "
       + "The wire must be sized for the breaker, and a long run may need a larger wire for voltage drop. The NEC as adopted and the AHJ govern.",
   };
 }
 export const circuitCapacityWattsExample = { inputs: { breaker_a: 15, volts: 120, device_w: 60 } };
 ELECDESIGN_RENDERERS["circuit-capacity-watts"] = _simpleRenderer({
-  citation: "Citation: watts = amps x volts; NEC 2023 210.20(A) (overcurrent device at least 125% of the continuous load, so a continuous load is at most 80% of the rating), 210.23(A)(1) (one cord-and-plug appliance at most 80% of a 15 or 20 A circuit) and 210.23(A)(2) (fastened-in-place equipment at most 50% where lights or cord-and-plug equipment share the circuit), by name. The NEC as adopted and the AHJ govern.",
+  citation: "Citation: watts = amps x volts; NEC 2023 210.20(A) (overcurrent device at least 125% of the continuous load, so a continuous load is at most 80% of the rating), 210.23(A)(1) (one cord-and-plug appliance at most 80% of a 15 or 20 A circuit) and 210.23(A)(2) (fastened-in-place equipment at most 50% where lights or cord-and-plug equipment share the circuit), and 220.14(I) (outside dwellings, 180 VA per receptacle yoke), by name. The NEC as adopted and the AHJ govern.",
   example: circuitCapacityWattsExample.inputs,
   fields: [
     { key: "breaker_a", label: "Breaker rating (A: 15, 20, 30...)", kind: "number", default: 15, attrs: { step: "any", min: "0", max: "200" } },
@@ -1050,6 +1053,7 @@ ELECDESIGN_RENDERERS["circuit-capacity-watts"] = _simpleRenderer({
     { key: "c", id: "ccw-out-c", label: "Continuous load limit (80%)", value: (r) => fmt(r.continuous_w, 0) + " W (" + fmt(r.continuous_a, 1) + " A)" },
     { key: "f", id: "ccw-out-f", label: "Fastened-in-place equipment (50%)", value: (r) => fmt(r.fixed_equipment_w, 0) + " W" },
     { key: "d", id: "ccw-out-d", label: "Count at that wattage", value: (r) => (r.devices_continuous === null ? "- (enter watts per device)" : fmt(r.devices_continuous, 0) + (fmt(r.devices_continuous, 0) === "1" ? " device" : " devices") + " on a continuous load, " + fmt(r.devices_max, 0) + " at the circuit maximum") },
+    { key: "r", id: "ccw-out-r", label: "Receptacles at 180 VA (non-dwelling)", value: (r) => fmt(r.receptacles_180va, 0) + (r.receptacles_180va === 1 ? " receptacle" : " receptacles") },
     { key: "n", id: "ccw-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computeCircuitCapacityWatts,

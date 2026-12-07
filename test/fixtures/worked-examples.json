@@ -115098,7 +115098,8 @@
     "max_w": { "value": 1800, "tolerance": { "abs": 0 } },
     "continuous_w": { "value": 1440, "tolerance": { "abs": 0.001 } },
     "fixed_equipment_w": { "value": 900, "tolerance": { "abs": 0 } },
-    "devices_continuous": { "value": 24, "tolerance": { "abs": 0 } }
+    "devices_continuous": { "value": 24, "tolerance": { "abs": 0 } },
+    "receptacles_180va": { "value": 10, "tolerance": { "abs": 0 } }
    }
   },
   {

@@ -26,6 +26,14 @@ test("device count: 60 W lights on 15 A, exact fit not shorted", () => {
   assert.equal(compute({}).devices_continuous, null);
 });
 
+test("NEC 220.14(I): 180 VA per receptacle yoke outside dwellings", () => {
+  // 1,800 / 180 = 10 and 2,400 / 180 = 13.33 -> 13; 3,600 / 180 is exactly 20.
+  assert.equal(compute({ breaker_a: 15, volts: 120 }).receptacles_180va, 10);
+  assert.equal(compute({ breaker_a: 20, volts: 120 }).receptacles_180va, 13);
+  assert.equal(compute({ breaker_a: 30, volts: 120 }).receptacles_180va, 20);
+  assert.match(compute({ breaker_a: 20 }).note, /220\.14\(J\)/);
+});
+
 test("240 V and guards", () => {
   assert.equal(compute({ breaker_a: 30, volts: 240 }).continuous_w, 5760);
   for (const bad of [{ breaker_a: 0 }, { breaker_a: 201 }, { volts: 0 }, { volts: 601 }, { device_w: -1 }]) {

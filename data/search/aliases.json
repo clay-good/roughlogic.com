@@ -8809,6 +8809,46 @@
    "kind": "question"
   },
   {
+   "term": "how many outlets on a 20 amp circuit",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
+   "term": "how many outlets on a 15 amp circuit",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
+   "term": "how many receptacles per circuit",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
+   "term": "180 va per receptacle",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
+   "term": "how long to charge an electric car",
+   "target": "ev-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "electric car charging time",
+   "target": "ev-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "how much rain falls on my roof",
+   "target": "rainwater-yield",
+   "kind": "question"
+  },
+  {
+   "term": "how much rainwater can i collect",
+   "target": "rainwater-yield",
+   "kind": "question"
+  },
+  {
    "term": "wire feed speed to deposition rate",
    "target": "wire-feed-deposition",
    "kind": "industry"
