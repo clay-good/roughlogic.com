@@ -8809,6 +8809,36 @@
    "kind": "question"
   },
   {
+   "term": "compost ratio",
+   "target": "compost-cn-blend",
+   "kind": "question"
+  },
+  {
+   "term": "compost c:n ratio",
+   "target": "compost-cn-blend",
+   "kind": "industry"
+  },
+  {
+   "term": "carbon to nitrogen ratio compost",
+   "target": "compost-cn-blend",
+   "kind": "industry"
+  },
+  {
+   "term": "greens to browns ratio",
+   "target": "compost-cn-blend",
+   "kind": "question"
+  },
+  {
+   "term": "how many leaves to mix with grass clippings",
+   "target": "compost-cn-blend",
+   "kind": "question"
+  },
+  {
+   "term": "compost mix calculator",
+   "target": "compost-cn-blend",
+   "kind": "question"
+  },
+  {
    "term": "how many bales of hay do i need",
    "target": "hay-needed",
    "kind": "question"

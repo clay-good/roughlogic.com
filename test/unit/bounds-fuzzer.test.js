@@ -62879,3 +62879,13 @@ test("bounds: spec-v2013 computeHayNeeded pins the dry-matter balance and the er
     assert.ok("error" in _hn2013(bad), JSON.stringify(bad));
   }
 });
+
+import { computeCompostCnBlend as _ccb2014 } from "../../calc-agriculture.js";
+test("bounds: spec-v2014 computeCompostCnBlend pins the mass balance and the error seams", () => {
+  const d = _ccb2014({});
+  assert.ok(Math.abs(d.ratio_2_per_1 - 795.6 / 1339.2) < 1e-12);
+  assert.ok(Math.abs(d.mix_cn - 30) < 1e-9);
+  for (const bad of [{ target_cn: 100 }, { n1_pct: -1 }, { moisture2_pct: 120 }, { amount1_lb: -5 }]) {
+    assert.ok("error" in _ccb2014(bad), JSON.stringify(bad));
+  }
+});

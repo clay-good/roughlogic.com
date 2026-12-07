@@ -16750,7 +16750,19 @@ export const CITATIONS = {
       { name: "Waste", value: "10 to 40% storage plus feeding loss (entered)", source: "land-grant extension feeding trials" },
       { name: "Bale dry matter", value: "bale weight x (1 - moisture)", source: "first principles" },
     ],
+  },  "compost-cn-blend": {
+    formula: "Q2/Q1 = N1 (R - R1)(100 - M1) / [N2 (R2 - R)(100 - M2)]; blend moisture = (Q1 M1 + Q2 M2) / (Q1 + Q2); blend C:N recomputed from the dry-matter carbon and nitrogen of each ingredient.",
+    edition: "Two-ingredient compost mass balance per the Cornell Waste Management Institute composting guidance (by name), with its C:N 25-35 and moisture 50-60% targets; no edition cycle.",
+    freeAccess: "The mass balance is public; ingredient nitrogen, C:N, and moisture are entered. A lab analysis of the actual feedstocks governs.",
+    governance: GOVERNANCE.general,
+    editionNote: "Nitrogen content and C:N vary widely by source and season; published tables give typical ranges only.",
+    assumptions: [
+      { name: "Dry-matter basis", value: "carbon and nitrogen counted on each ingredient's dry matter", source: "Cornell Waste Management Institute" },
+      { name: "Target C:N", value: "about 25 to 35 (entered)", source: "Cornell Waste Management Institute" },
+      { name: "Target moisture", value: "50 to 60%", source: "Cornell Waste Management Institute" },
+    ],
   },
+
 
   "sprinkler-gpm-for-precip": {
     formula: "required_gpm = target_precip_in_hr x zone_ft2 / 96.3, the inverse of precip_in_hr = 96.3 x zone_gpm / zone_ft2 (the 96.3 constant = 231 in^3/gal / 144 in^2/ft^2 x 60 min/hr spreads 1 gpm over 1 ft^2).",

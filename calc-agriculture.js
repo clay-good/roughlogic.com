@@ -2546,6 +2546,63 @@ const renderHayNeeded = _v23SimpleRenderer({
 });
 AGRICULTURE_RENDERERS["hay-needed"] = renderHayNeeded;
 
+// --- spec-v2014: compost-cn-blend ---
+// How much of a second ingredient to mix with a first to hit a target
+// carbon-to-nitrogen ratio, by the two-ingredient mass balance in the Cornell
+// Waste Management Institute composting guidance: carbon and nitrogen are
+// counted on the DRY matter of each wet ingredient, so
+//   Q2 / Q1 = N1 (R - R1)(100 - M1) / [N2 (R2 - R)(100 - M2)]
+// with N in % of dry weight, R the C:N ratios, M moisture %. The target must
+// lie between the two ingredients' ratios. Ingredient values are entered
+// (they vary widely by source; a lab analysis governs).
+// dims: in { n1_pct: dimensionless, cn1: dimensionless, moisture1_pct: dimensionless, n2_pct: dimensionless, cn2: dimensionless, moisture2_pct: dimensionless, target_cn: dimensionless, amount1_lb: M } out: { ratio_2_per_1: dimensionless, amount2_lb: M, mix_moisture_pct: dimensionless, mix_cn: dimensionless, total_lb: M }
+export function computeCompostCnBlend({ n1_pct = 3.4, cn1 = 17, moisture1_pct = 82, n2_pct = 0.9, cn2 = 54, moisture2_pct = 38, target_cn = 30, amount1_lb = 100 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(n1_pct > 0) || !(n2_pct > 0) || n1_pct > 20 || n2_pct > 20) return { error: "Each nitrogen content must be above 0 and at most 20% of dry weight." };
+  if (!(cn1 > 0) || !(cn2 > 0) || !(target_cn > 0)) return { error: "C:N ratios must be positive." };
+  if (!(moisture1_pct >= 0) || !(moisture2_pct >= 0) || moisture1_pct >= 100 || moisture2_pct >= 100) return { error: "Moisture must be at least 0 and below 100%." };
+  if (!(amount1_lb > 0)) return { error: "Amount of the first ingredient must be positive (lb)." };
+  const lo = Math.min(cn1, cn2), hi = Math.max(cn1, cn2);
+  if (!(target_cn > lo + 1e-9 * lo && target_cn < hi - 1e-9 * hi)) return { error: "The target C:N must lie strictly between the two ingredients' ratios (" + fmt(lo, 0) + " and " + fmt(hi, 0) + "); no blend of these two reaches it." };
+  const ratio_2_per_1 = n1_pct * (target_cn - cn1) * (100 - moisture1_pct) / (n2_pct * (cn2 - target_cn) * (100 - moisture2_pct));
+  const amount2_lb = amount1_lb * ratio_2_per_1;
+  const total_lb = amount1_lb + amount2_lb;
+  const mix_moisture_pct = (amount1_lb * moisture1_pct + amount2_lb * moisture2_pct) / total_lb;
+  const dry1 = amount1_lb * (1 - moisture1_pct / 100), dry2 = amount2_lb * (1 - moisture2_pct / 100);
+  const n_total = dry1 * n1_pct + dry2 * n2_pct;
+  const mix_cn = (dry1 * n1_pct * cn1 + dry2 * n2_pct * cn2) / n_total;
+  if (![ratio_2_per_1, amount2_lb, mix_moisture_pct, mix_cn].every(Number.isFinite) || !(ratio_2_per_1 > 0)) return { error: "Blend math is not a finite positive value." };
+  const wet = mix_moisture_pct > 60 + 1e-9 * 60, dry = mix_moisture_pct < 50 - 1e-9 * 50;
+  return {
+    ratio_2_per_1, amount2_lb, total_lb, mix_moisture_pct, mix_cn,
+    moisture_verdict: wet ? "wetter than the 50-60% target -- add more dry material or turn and aerate" : dry ? "drier than the 50-60% target -- add water as the pile is built" : "within the 50-60% moisture target",
+    note: "Carbon and nitrogen are counted on each ingredient's dry matter, so a wet ingredient contributes less than its weight suggests. A C:N near 25 to 35 composts fastest; much higher is slow, much lower loses nitrogen as ammonia. Nitrogen and C:N for a real batch vary widely by source; a lab analysis governs.",
+  };
+}
+export const compostCnBlendExample = { inputs: { n1_pct: 3.4, cn1: 17, moisture1_pct: 82, n2_pct: 0.9, cn2: 54, moisture2_pct: 38, target_cn: 30, amount1_lb: 100 } };
+const renderCompostCnBlend = _v23SimpleRenderer({
+  citation: "Citation: two-ingredient compost blend by mass balance on dry matter, Q2/Q1 = N1 (R - R1)(100 - M1) / [N2 (R2 - R)(100 - M2)], per the Cornell Waste Management Institute composting guidance (by name); target C:N about 25-35 and moisture 50-60% per the same guidance. Ingredient values are entered.",
+  example: compostCnBlendExample.inputs,
+  fields: [
+    { key: "n1_pct", label: "Ingredient 1 nitrogen (% of dry weight)", kind: "number", default: 3.4, attrs: { step: "any", min: "0", max: "20" } },
+    { key: "cn1", label: "Ingredient 1 C:N ratio", kind: "number", default: 17, attrs: { step: "any", min: "0" } },
+    { key: "moisture1_pct", label: "Ingredient 1 moisture (%)", kind: "number", default: 82, attrs: { step: "any", min: "0", max: "99" } },
+    { key: "n2_pct", label: "Ingredient 2 nitrogen (% of dry weight)", kind: "number", default: 0.9, attrs: { step: "any", min: "0", max: "20" } },
+    { key: "cn2", label: "Ingredient 2 C:N ratio", kind: "number", default: 54, attrs: { step: "any", min: "0" } },
+    { key: "moisture2_pct", label: "Ingredient 2 moisture (%)", kind: "number", default: 38, attrs: { step: "any", min: "0", max: "99" } },
+    { key: "target_cn", label: "Target C:N ratio (about 25 to 35)", kind: "number", default: 30, attrs: { step: "any", min: "0" } },
+    { key: "amount1_lb", label: "Amount of ingredient 1 (lb)", kind: "number", default: 100, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "a", id: "ccb-out-a", label: "Ingredient 2 to add", value: (r) => fmt(r.amount2_lb, 1) + " lb (" + fmt(r.ratio_2_per_1, 3) + " lb per lb of ingredient 1)" },
+    { key: "m", id: "ccb-out-m", label: "Blend moisture", value: (r) => fmt(r.mix_moisture_pct, 1) + "% -- " + r.moisture_verdict },
+    { key: "c", id: "ccb-out-c", label: "Blend C:N check", value: (r) => fmt(r.mix_cn, 1) + " (" + fmt(r.total_lb, 0) + " lb in the pile)" },
+    { key: "n", id: "ccb-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeCompostCnBlend,
+});
+AGRICULTURE_RENDERERS["compost-cn-blend"] = renderCompostCnBlend;
+
 // =====================================================================
 // spec-v207..v211 (Group L) - landscape irrigation and planting install
 // cluster: precipitation rate, zone runtime, drip flow, plant spacing,

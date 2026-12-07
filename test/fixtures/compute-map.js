@@ -1771,6 +1771,7 @@ export const COMPUTE_MAP = {
   "lifting-lug-design": { module: "../../calc-rigging.js", fn: "computeLiftingLugDesign" },
   "hay-dry-matter": { module: "../../calc-agriculture.js", fn: "computeHayDryMatter" },
   "hay-needed": { module: "../../calc-agriculture.js", fn: "computeHayNeeded" },
+  "compost-cn-blend": { module: "../../calc-agriculture.js", fn: "computeCompostCnBlend" },
   "sprinkler-precip-rate": { module: "../../calc-agriculture.js", fn: "computeSprinklerPrecipRate" },
   "sprinkler-gpm-for-precip": { module: "../../calc-agriculture.js", fn: "computeSprinklerGpmForPrecip" },
   "irrigation-zone-runtime": { module: "../../calc-agriculture.js", fn: "computeIrrigationZoneRuntime" },
