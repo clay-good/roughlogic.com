@@ -8809,6 +8809,21 @@
    "kind": "question"
   },
   {
+   "term": "wire feed speed to deposition rate",
+   "target": "wire-feed-deposition",
+   "kind": "industry"
+  },
+  {
+   "term": "two-leg bridle leg tension",
+   "target": "bridle-leg-tension",
+   "kind": "industry"
+  },
+  {
+   "term": "bridle leg tension",
+   "target": "bridle-leg-tension",
+   "kind": "industry"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"
