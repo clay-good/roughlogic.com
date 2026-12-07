@@ -931,6 +931,10 @@ const EARTH_RADIUS_KM = 6371.0088;
 // dims: in { lat1: dimensionless, lon1: dimensionless, lat2: dimensionless, lon2: dimensionless } out: { miles: L, initial_bearing_deg: dimensionless, final_bearing_deg: dimensionless, bearing_drift_deg: dimensionless, kilometers: L }
 export function computeHaversineDistance({ lat1, lon1, lat2, lon2 }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  // A latitude past a pole or a longitude past the antimeridian is a typo, not
+  // a place; the trig would wrap it silently into some other point.
+  if ([lat1, lat2].some((v) => Math.abs(Number(v) || 0) > 90)) return { error: "Latitude must be from -90 to 90 deg." };
+  if ([lon1, lon2].some((v) => Math.abs(Number(v) || 0) > 180)) return { error: "Longitude must be from -180 to 180 deg." };
   const phi1 = (Number(lat1) || 0) * Math.PI / 180;
   const phi2 = (Number(lat2) || 0) * Math.PI / 180;
   const dphi = phi2 - phi1;
@@ -1199,10 +1203,10 @@ export function renderSlopeFromLevel(inputRegion, outputRegion, citationEl) {
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 export function renderHaversineDistance(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: Haversine formula. Earth radius 3958.8 mi / 6371.0088 km. Initial bearing from atan2; final bearing is the reverse leg's initial bearing turned 180 degrees. A great-circle course changes heading continuously, so the initial bearing is a departure heading and not a course to steer the whole way.";
-  const a1 = makeNumber("Lat 1", "ha-a1", { step: "any" });
-  const o1 = makeNumber("Lon 1", "ha-o1", { step: "any" });
-  const a2 = makeNumber("Lat 2", "ha-a2", { step: "any" });
-  const o2 = makeNumber("Lon 2", "ha-o2", { step: "any" });
+  const a1 = makeNumber("Lat 1", "ha-a1", { step: "any", min: "-90", max: "90" });
+  const o1 = makeNumber("Lon 1", "ha-o1", { step: "any", min: "-180", max: "180" });
+  const a2 = makeNumber("Lat 2", "ha-a2", { step: "any", min: "-90", max: "90" });
+  const o2 = makeNumber("Lon 2", "ha-o2", { step: "any", min: "-180", max: "180" });
   for (const f of [a1, o1, a2, o2]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { a1.input.value = "40.7128"; o1.input.value = "-74.0060"; a2.input.value = "34.0522"; o2.input.value = "-118.2437"; update(); });
   const oM = makeOutputLine(outputRegion, "Distance (miles)", "ha-out-m");
@@ -1214,6 +1218,7 @@ export function renderHaversineDistance(inputRegion, outputRegion, citationEl) {
       lat1: Number(a1.input.value) || 0, lon1: Number(o1.input.value) || 0,
       lat2: Number(a2.input.value) || 0, lon2: Number(o2.input.value) || 0,
     }); stepsFor(outputRegion, inputRegion, ["lat1", "lon1", "lat2", "lon2"], r);
+    if (r.error) { oM.textContent = r.error; oK.textContent = "-"; oB.textContent = "-"; oF.textContent = "-"; return; }
     oM.textContent = fmt(r.miles, 2);
     oK.textContent = fmt(r.kilometers, 2);
     oB.textContent = fmt(r.initial_bearing_deg, 2);

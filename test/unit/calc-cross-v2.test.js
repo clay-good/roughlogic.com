@@ -491,6 +491,15 @@ test("Haversine: same point -> 0 distance", () => {
   assert.ok(close(r.kilometers, 0));
 });
 
+test("Haversine: a latitude past a pole or a longitude past 180 is refused, the poles themselves are not", () => {
+  assert.match(computeHaversineDistance({ lat1: 91, lon1: 0, lat2: 0, lon2: 0 }).error, /Latitude/);
+  assert.match(computeHaversineDistance({ lat1: 0, lon1: 0, lat2: -90.5, lon2: 0 }).error, /Latitude/);
+  assert.match(computeHaversineDistance({ lat1: 0, lon1: 181, lat2: 0, lon2: 0 }).error, /Longitude/);
+  // Pole to pole is half the circumference: pi x 3958.8 = 12,437 mi.
+  const r = computeHaversineDistance({ lat1: 90, lon1: 180, lat2: -90, lon2: -180 });
+  assert.ok(Math.abs(r.miles - Math.PI * 3958.8) < 1e-6);
+});
+
 test("Haversine: km/mi ratio ~ 1.609", () => {
   const r = computeHaversineDistance(haversineExample.inputs);
   assert.ok(close(r.kilometers / r.miles, 1.6093, 0.005));

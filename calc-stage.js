@@ -1512,7 +1512,7 @@ const renderSpeedOfSoundAir = _r({
   citation: "Citation: speed of sound in dry air c = 331.3 sqrt(1 + T_C/273.15) m/s, from c = sqrt(gamma R T / M) (kinetic theory; NIST), converted to ft/s (x 3.28084); propagation delay = 1000/c ms per foot. 1,126 ft/s at 68 F, the ~1,130 ft/s rule of thumb. Dry air; humidity is a small second-order correction. A first-principles aid; the system tuning governs.",
   example: speedOfSoundAirExample.inputs,
   fields: [
-    { key: "temperature_f", label: "Air temperature (°F)", kind: "number", default: 68, attrs: { step: "any" } },
+    { key: "temperature_f", label: "Air temperature (°F)", kind: "number", default: 68, attrs: { step: "any", min: "-459.67" } },
   ],
   outputs: [
     { key: "ft", id: "sos-out-ft", label: "Speed of sound", value: (r) => fmt(r.speed_ftps, 1) + " ft/s (" + fmt(r.speed_mps, 1) + " m/s)" },
