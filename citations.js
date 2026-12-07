@@ -495,7 +495,19 @@ export const CITATIONS = {
       { name: "Compounding identity", value: "EAR = (1 + APR/m)^m - 1; continuous EAR = e^APR - 1", source: "time-value-of-money" },
       { name: "APY disclosure", value: "the effective rate is the APY defined by Truth in Savings / Reg DD (12 CFR 1030)", source: "12 CFR 1030 Appendix A" },
     ],
+  },  "compound-interest": {
+    formula: "FV = P (1 + r/m)^(m t) + C ((1 + i)^n - 1) / i, with i = (1 + r/m)^(m/12) - 1 and n = 12 t end-of-month additions C; APY = (1 + r/m)^m - 1; doubling time = ln 2 / ln(1 + APY).",
+    edition: "Compound-interest identity, with APY as defined by the Truth in Savings Act / Regulation DD, 12 CFR 1030 Appendix A, by name.",
+    freeAccess: "12 CFR 1030 is free to read at ecfr.gov.",
+    governance: GOVERNANCE.general,
+    editionNote: "Assumes a constant rate and end-of-month additions, before taxes, fees, and inflation. An account's actual terms, including day-count and crediting dates, govern.",
+    assumptions: [
+      { name: "Constant rate", value: "the entered annual rate for the whole term", source: "the account terms" },
+      { name: "Additions", value: "end of each month, growing at the monthly-equivalent rate", source: "ordinary-annuity convention" },
+      { name: "APY", value: "(1 + r/m)^m - 1", source: "12 CFR 1030 Appendix A" },
+    ],
   },
+
 
   "markup-vs-margin": {
     formula: "markup% = (price-cost)/cost*100; margin% = (price-cost)/price*100; margin% = markup%/(1+markup%); markup% = margin%/(1-margin%); price = cost*(1+markup%) = cost/(1-margin%).",

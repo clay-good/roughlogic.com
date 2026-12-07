@@ -140,6 +140,8 @@
     {"term":"how much salt for a driveway","target":"ice-melt-working-temperature","kind":"question"},
     {"term":"how many pounds of ice melt per square foot","target":"ice-melt-working-temperature","kind":"question"},
     {"term":"how much ice melt do i need","target":"ice-melt-working-temperature","kind":"question"},
+    {"term":"pythagorean theorem","target":"triangle-sas","kind":"question"},
+    {"term":"find the hypotenuse of a right triangle","target":"triangle-sas","kind":"question"},
     {"term":"how much rain falls on my roof","target":"rainwater-yield","kind":"question"},
     {"term":"how much rainwater can i collect","target":"rainwater-yield","kind":"question"},
     {"term":"tdh","target":"pump-tdh","kind":"industry"},

@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2301,
-  "covered_count": 2244,
+  "total_tiles": 2302,
+  "covered_count": 2245,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -344,6 +344,7 @@
     "composite-beam-flexure",
     "composite-curve-number",
     "compound-curve",
+    "compound-interest",
     "compound-miter",
     "compressed-air-condensate",
     "compressed-air-power",

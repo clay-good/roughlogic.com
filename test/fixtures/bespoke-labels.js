@@ -190,6 +190,7 @@ export const BESPOKE_LABELS = {
   "compare-refrigerants": {"refrigerant_a":"Refrigerant A","refrigerant_b":"Refrigerant B"},
   "composite-curve-number": {"pervious_cn":"Pervious curve number CNp","impervious_pct":"Impervious area (% of the area)","connection":"Impervious connection","unconnected_ratio":"Unconnected fraction R (0 to 1)"},
   "compound-curve": {"r1_ft":"First radius R1 (ft)","r2_ft":"Second radius R2 (ft)","delta1_deg":"First central angle delta1 (deg)","delta2_deg":"Second central angle delta2 (deg)"},
+  "compound-interest": {"principal":"Starting amount ($)","rate_pct":"Annual interest rate (%)","compounding":"Compounding","years":"Years","monthly_contribution":"Monthly addition ($, 0 for none)"},
   "compound-miter": {"spring_angle_deg":"Spring angle (deg, 38 or 45)","corner_angle_deg":"Wall corner angle (deg, 90 square)"},
   "compressed-air-pressure-drop": {"scfm":"Airflow (scfm)","pipe_id_in":"Pipe inside diameter (in, actual ID)","length_ft":"Run length incl. fitting equiv. (ft)","line_pressure_psig":"Line pressure (psig)","air_temp_f":"Air temperature (°F)","roughness_ft":"Pipe roughness (ft)"},
   "compression-ratio-refrig": {"suction_psig":"Suction pressure (psig)","discharge_psig":"Discharge pressure (psig)","atmospheric_psia":"Atmospheric pressure (psia)"},

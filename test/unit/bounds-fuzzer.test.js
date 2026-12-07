@@ -62858,3 +62858,14 @@ test("bounds: spec-v2011 computeHorizonDistance pins 1.17 sqrt(h) and the error 
     assert.ok("error" in _hzd2011(bad), JSON.stringify(bad));
   }
 });
+
+import { computeCompoundInterest as _ci2012 } from "../../calc-accounting.js";
+test("bounds: spec-v2012 computeCompoundInterest pins FV, APY, and the error seams", () => {
+  const d = _ci2012({});
+  assert.ok(Math.abs(d.future_value - 16470.0949769) < 1e-6);
+  assert.ok(Math.abs(d.apy_pct - 5.1161897882) < 1e-8);
+  assert.equal(_ci2012({ rate_pct: 0, principal: 100 }).future_value, 100);
+  for (const bad of [{ principal: -100 }, { rate_pct: 500 }, { years: -1 }, { years: 1000 }, { compounding: "weekly" }]) {
+    assert.ok("error" in _ci2012(bad), JSON.stringify(bad));
+  }
+});

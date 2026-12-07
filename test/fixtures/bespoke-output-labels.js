@@ -188,6 +188,7 @@ export const BESPOKE_OUTPUT_LABELS = {
   "compaction-roller-production": {"area_sf_hr":"Surface coverage","production_ccy_hr":"Compacted production"},
   "composite-curve-number": {"composite_cn":"Composite CN","impervious_add":"Lift over the pervious CN","note":"Note"},
   "compound-curve": {"note":"Note"},
+  "compound-interest": {"future_value":"Future value","interest_earned":"Interest earned","apy_pct":"Effective annual rate (APY)","note":"Note"},
   "compound-miter": {"miter_angle_deg":"Miter angle (saw table)","bevel_angle_deg":"Bevel angle (blade tilt)","notes":"Notes"},
   "compressed-air-pressure-drop": {"pressure_drop_psi":"Pressure drop","note":"Note"},
   "compression-ratio-refrig": {"compression_ratio":"Compression ratio","suction_psia":"Absolute pressures","notes":"Notes"},

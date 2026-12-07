@@ -1584,6 +1584,86 @@ function renderEffectiveAnnualRate(inputRegion, outputRegion, citationEl) {
 }
 ACCOUNTING_RENDERERS["effective-annual-rate"] = renderEffectiveAnnualRate;
 
+// --- spec-v2012 R: Compound interest on a lump sum, with monthly additions (`compound-interest`) ---
+// FV = P (1 + r/m)^(m t) for the principal. Monthly additions at each month's
+// end grow at the monthly-equivalent rate i = (1 + r/m)^(m/12) - 1, so the
+// deposit schedule and the compounding schedule can differ:
+// FV_add = C ((1 + i)^n - 1) / i over n = 12 t months (C n when i is 0).
+// dims: in { principal: dimensionless, rate_pct: dimensionless, compounding: dimensionless, years: T, monthly_contribution: dimensionless } out: { future_value: dimensionless, principal_fv: dimensionless, contributions_fv: dimensionless, total_contributions: dimensionless, interest_earned: dimensionless, apy_pct: dimensionless, doubling_years: T, months: dimensionless }
+export function computeCompoundInterest({ principal = 10000, rate_pct = 5, compounding = "monthly", years = 10, monthly_contribution = 0 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(principal >= 0)) return { error: "Starting amount cannot be negative." };
+  if (!(monthly_contribution >= 0)) return { error: "Monthly addition cannot be negative (enter 0 for none)." };
+  if (!(principal > 0) && !(monthly_contribution > 0)) return { error: "Enter a starting amount, a monthly addition, or both." };
+  if (!(rate_pct >= 0)) return { error: "Interest rate cannot be negative (%)." };
+  if (rate_pct > 100) return { error: "An annual rate above 100% is outside this calculator." };
+  if (!(years > 0)) return { error: "Years must be positive." };
+  if (years > 100) return { error: "Years above 100 are outside this calculator." };
+  const m = _EAR_FREQ[compounding];
+  if (!(m >= 1)) return { error: "Compounding must be annual, semiannual, quarterly, monthly, or daily." };
+  const r = rate_pct / 100;
+  const growth = Math.pow(1 + r / m, m * years);
+  const principal_fv = principal * growth;
+  const i = Math.pow(1 + r / m, m / 12) - 1;
+  const months = Math.floor(12 * years + 1e-9);
+  const contributions_fv = i > 1e-12 ? monthly_contribution * (Math.pow(1 + i, months) - 1) / i : monthly_contribution * months;
+  const total_contributions = principal + monthly_contribution * months;
+  const future_value = principal_fv + contributions_fv;
+  const interest_earned = future_value - total_contributions;
+  const apy_pct = (Math.pow(1 + r / m, m) - 1) * 100;
+  const doubling_years = apy_pct > 1e-9 ? Math.log(2) / Math.log(1 + apy_pct / 100) : null;
+  if (![principal_fv, contributions_fv, future_value, interest_earned, apy_pct].every(Number.isFinite)) return { error: "Compound-interest math is not a finite value." };
+  return {
+    future_value, principal_fv, contributions_fv, total_contributions, interest_earned, apy_pct, doubling_years, months,
+    note: "Compound interest earns interest on past interest: the balance grows by (1 + rate / periods per year) each compounding period, so " + fmt(rate_pct, 2) + "% compounded " + compounding + " is an effective " + fmt(apy_pct, 3) + "% a year (APY)"
+      + (doubling_years === null ? ". " : ", which doubles money in about " + fmt(doubling_years, 1) + " years (the rule of 72 gives " + fmt(72 / rate_pct, 1) + "). ")
+      + (monthly_contribution > 0 ? "Monthly additions are assumed at the end of each month and earn the monthly-equivalent rate. " : "")
+      + "The rate is assumed constant and before taxes, fees, and inflation; a real account's terms govern.",
+  };
+}
+export const compoundInterestExample = { inputs: { principal: 10000, rate_pct: 5, compounding: "monthly", years: 10, monthly_contribution: 100 } };
+
+function renderCompoundInterest(inputRegion, outputRegion, citationEl) {
+  citationEl.textContent = "Citation: compound interest FV = P (1 + r/m)^(m t), with end-of-month additions FV = C ((1 + i)^n - 1) / i at the monthly-equivalent rate i = (1 + r/m)^(m/12) - 1; APY = (1 + r/m)^m - 1, the Truth in Savings / Reg DD (12 CFR 1030, Appendix A) definition. Free at ecfr.gov.";
+  const principal = makeNumber("Starting amount ($)", "ci-p", { step: "any", min: "0", value: "10000" });
+  principal.input.value = "10000";
+  const rate = makeNumber("Annual interest rate (%)", "ci-r", { step: "any", min: "0", max: "100", value: "5" });
+  rate.input.value = "5";
+  const comp = makeSelect("Compounding", "ci-comp", [
+    { value: "annual", label: "Annually" }, { value: "semiannual", label: "Semiannually" },
+    { value: "quarterly", label: "Quarterly" }, { value: "monthly", label: "Monthly", selected: true },
+    { value: "daily", label: "Daily (365)" },
+  ]);
+  const years = makeNumber("Years", "ci-y", { step: "any", min: "0", max: "100", value: "10" });
+  years.input.value = "10";
+  const add = makeNumber("Monthly addition ($, 0 for none)", "ci-c", { step: "any", min: "0", value: "0" });
+  add.input.value = "0";
+  for (const f of [principal, rate, comp, years, add]) inputRegion.appendChild(f.wrap);
+  attachExampleButton(inputRegion, () => { principal.input.value = "10000"; rate.input.value = "5"; comp.select.value = "monthly"; years.input.value = "10"; add.input.value = "100"; update(); });
+  const oFv = makeOutputLine(outputRegion, "Future value", "ci-out-fv");
+  const oInt = makeOutputLine(outputRegion, "Interest earned", "ci-out-int");
+  const oApy = makeOutputLine(outputRegion, "Effective annual rate (APY)", "ci-out-apy");
+  const oNote = makeOutputLine(outputRegion, "Note", "ci-out-note");
+  const update = debounce(() => {
+    const r = computeCompoundInterest({
+      principal: principal.input.value === "" ? undefined : Number(principal.input.value),
+      rate_pct: rate.input.value === "" ? undefined : Number(rate.input.value),
+      compounding: comp.select.value,
+      years: years.input.value === "" ? undefined : Number(years.input.value),
+      monthly_contribution: add.input.value === "" ? undefined : Number(add.input.value),
+    }); stepsFor(outputRegion, inputRegion, ["principal", "rate_pct", "compounding", "years", "monthly_contribution"], r);
+    if (r.error) { oFv.textContent = r.error; oInt.textContent = "-"; oApy.textContent = "-"; oNote.textContent = ""; return; }
+    oFv.textContent = "$" + fmt(r.future_value, 2) + " after " + fmt(r.months, 0) + (fmt(r.months, 0) === "1" ? " month" : " months");
+    oInt.textContent = "$" + fmt(r.interest_earned, 2) + " on $" + fmt(r.total_contributions, 2) + " put in";
+    oApy.textContent = fmt(r.apy_pct, 3) + "%" + (r.doubling_years === null ? "" : " (doubles in about " + fmt(r.doubling_years, 1) + " years)");
+    oNote.textContent = r.note;
+  }, DEBOUNCE_MS);
+  for (const f of [principal.input, rate.input, years.input, add.input]) f.addEventListener("input", update);
+  comp.select.addEventListener("change", update);
+  update();
+}
+ACCOUNTING_RENDERERS["compound-interest"] = renderCompoundInterest;
+
 // --- v20 R.2: Markup vs. margin converter (`markup-vs-margin`) ---
 // markup% = (price-cost)/cost*100; margin% = (price-cost)/price*100.
 // dims: in { cost: dimensionless, price: dimensionless, markup_pct: dimensionless, margin_pct: dimensionless, units: dimensionless } out: { markup_pct: dimensionless, margin_pct: dimensionless, cost: dimensionless, price: dimensionless, profit_per_unit: dimensionless }

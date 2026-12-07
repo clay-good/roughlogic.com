@@ -231,12 +231,12 @@ test("HomeOffice: office exceeding home area is rejected", () => { assert.ok("er
 test("HomeOffice: non-positive areas are rejected", () => { assert.ok("error" in computeHomeOffice({ office_ft2: 0, home_ft2: 2000 })); assert.ok("error" in computeHomeOffice({ office_ft2: 100, home_ft2: 0 })); });
 
 // Renderer registry
-test("the split accounting renderer registries expose all 31 utilities", () => {
+test("the split accounting renderer registries expose all 32 utilities", () => {
   const ids = Object.keys(ACCOUNTING_RENDERERS);
-  assert.equal(ids.length, 19);
+  assert.equal(ids.length, 20);
   for (const id of [
     "straight-line-depreciation", "macrs-depreciation", "section-179",
-    "sum-of-years-digits-depreciation", "future-value-of-annuity", "effective-annual-rate",
+    "sum-of-years-digits-depreciation", "future-value-of-annuity", "effective-annual-rate", "compound-interest",
     "se-tax", "estimated-tax", "payroll-withholding",
     "loan-amortization", "breakeven", "sales-tax-compound",
     "inventory-turnover", "cash-conversion-cycle", "mileage-rollup",

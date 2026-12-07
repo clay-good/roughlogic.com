@@ -117,6 +117,8 @@
     {"term":"how much water does a lawn need","target":"irrigation-zone-runtime","kind":"question"},
     {"term":"how many tomato plants per square foot","target":"plant-spacing-count","kind":"question"},
     {"term":"how many plants fit in a garden bed","target":"plant-spacing-count","kind":"question"},
+    {"term":"raised bed soil volume","target":"mulch-topsoil-volume","kind":"question"},
+    {"term":"how much soil for a raised bed","target":"mulch-topsoil-volume","kind":"question"},
     {"term":"acre feet irrigation","target":"irrigation-requirement","kind":"industry"},
     {"term":"crop water requirement","target":"irrigation-requirement","kind":"industry"},
     {"term":"evapotranspiration irrigation","target":"irrigation-requirement","kind":"adjacent"},

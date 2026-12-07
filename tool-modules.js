@@ -1786,7 +1786,7 @@ export const TOOL_MODULES = (() => {
     "home-office",
   
     // v20
-    "declining-balance-depreciation", "sum-of-years-digits-depreciation", "future-value-of-annuity", "effective-annual-rate", "markup-vs-margin", "employer-payroll-tax",
+    "declining-balance-depreciation", "sum-of-years-digits-depreciation", "future-value-of-annuity", "effective-annual-rate", "compound-interest", "markup-vs-margin", "employer-payroll-tax",
   ]);
   // spec-v1877 Group R contractor-finance cap-relief split.
   declare("./calc-contractorfinance.js", "CONTRACTOR_FINANCE_RENDERERS", [

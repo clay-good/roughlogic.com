@@ -335,6 +335,7 @@
     {"term":"distance to horizon from height","target":"horizon-distance","kind":"question"},
     {"term":"how far can i see from a mountain","target":"horizon-distance","kind":"question"},
     {"term":"when does a lighthouse come into view","target":"horizon-distance","kind":"question"},
+    {"term":"distance to the horizon from feet up","target":"horizon-distance","kind":"question"},
     {"term":"cv","target":"valve-flow-coefficient","kind":"industry"},
     {"term":"valve sizing","target":"valve-flow-coefficient","kind":"redirect"},
     {"term":"flow coefficient","target":"valve-flow-coefficient","kind":"adjacent"},

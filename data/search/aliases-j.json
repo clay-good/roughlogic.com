@@ -62,6 +62,7 @@
     {"term":"truck rollover speed","target":"static-rollover-threshold","kind":"industry"},
     {"term":"rollover g","target":"static-rollover-threshold","kind":"adjacent"},
     {"term":"tanker rollover","target":"static-rollover-threshold","kind":"adjacent"},
+    {"term":"towing capacity calculation","target":"gcwr-check","kind":"question"},
     {"term":"bridge law","target":"bridge-formula","kind":"industry"},
     {"term":"axle weight","target":"bridge-formula","kind":"redirect"},
     {"term":"dim weight","target":"dim-weight","kind":"industry"},

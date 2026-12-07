@@ -8809,6 +8809,106 @@
    "kind": "question"
   },
   {
+   "term": "compound interest",
+   "target": "compound-interest",
+   "kind": "industry"
+  },
+  {
+   "term": "compound interest calculator",
+   "target": "compound-interest",
+   "kind": "industry"
+  },
+  {
+   "term": "how much will my savings grow",
+   "target": "compound-interest",
+   "kind": "question"
+  },
+  {
+   "term": "how much will i save",
+   "target": "compound-interest",
+   "kind": "question"
+  },
+  {
+   "term": "what will my money be worth in 10 years",
+   "target": "compound-interest",
+   "kind": "question"
+  },
+  {
+   "term": "interest on savings account",
+   "target": "compound-interest",
+   "kind": "question"
+  },
+  {
+   "term": "how long to double my money",
+   "target": "compound-interest",
+   "kind": "question"
+  },
+  {
+   "term": "savings growth with monthly deposits",
+   "target": "compound-interest",
+   "kind": "question"
+  },
+  {
+   "term": "pythagorean theorem",
+   "target": "triangle-sas",
+   "kind": "question"
+  },
+  {
+   "term": "find the hypotenuse of a right triangle",
+   "target": "triangle-sas",
+   "kind": "question"
+  },
+  {
+   "term": "how many amp hours do i need for camping",
+   "target": "off-grid-battery",
+   "kind": "question"
+  },
+  {
+   "term": "what size battery for my trolling motor",
+   "target": "off-grid-battery",
+   "kind": "question"
+  },
+  {
+   "term": "battery bank size for a camper",
+   "target": "off-grid-battery",
+   "kind": "question"
+  },
+  {
+   "term": "raised bed soil volume",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how much soil for a raised bed",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "towing capacity calculation",
+   "target": "gcwr-check",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons of fuel oil per year",
+   "target": "degree-day-energy",
+   "kind": "question"
+  },
+  {
+   "term": "how much heating oil will i use",
+   "target": "degree-day-energy",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons of fuel oil per month",
+   "target": "degree-day-energy",
+   "kind": "question"
+  },
+  {
+   "term": "how much propane to heat my house for a winter",
+   "target": "degree-day-energy",
+   "kind": "question"
+  },
+  {
    "term": "how far can i see to the horizon",
    "target": "horizon-distance",
    "kind": "question"
@@ -8860,6 +8960,11 @@
   },
   {
    "term": "when does a lighthouse come into view",
+   "target": "horizon-distance",
+   "kind": "question"
+  },
+  {
+   "term": "distance to the horizon from feet up",
    "target": "horizon-distance",
    "kind": "question"
   },
