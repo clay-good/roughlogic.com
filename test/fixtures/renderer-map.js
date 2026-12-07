@@ -1605,6 +1605,7 @@ export const RENDERER_MAP = {
   "control-cable-tension": { module: "../../calc-marineaviation.js", exportName: "MARINEAVIATION_RENDERERS" },
   "propeller-track-balance": { module: "../../calc-marineaviation.js", exportName: "MARINEAVIATION_RENDERERS" },
   "aviation-fuel-weight": { module: "../../calc-marineaviation.js", exportName: "MARINEAVIATION_RENDERERS" },
+  "horizon-distance": { module: "../../calc-marineaviation.js", exportName: "MARINEAVIATION_RENDERERS" },
   "cutting-speed-rpm": { module: "../../calc-machining.js", exportName: "MACHINING_RENDERERS" },
   "thread-single-depth": { module: "../../calc-machining.js", exportName: "MACHINING_RENDERERS" },
   "acme-thread-depth": { module: "../../calc-machining.js", exportName: "MACHINING_RENDERERS" },

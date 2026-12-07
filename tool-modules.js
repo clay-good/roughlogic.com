@@ -1295,7 +1295,7 @@ export const TOOL_MODULES = (() => {
   declare("./calc-marineaviation.js", "MARINEAVIATION_RENDERERS", [
     "metacentric-height", "free-surface-moment", "marine-shaft-diameter", "house-battery-alternator",
     "travel-lift-sling-placement", "dock-piling-lateral", "control-cable-tension",
-    "propeller-track-balance", "aviation-fuel-weight",
+    "propeller-track-balance", "aviation-fuel-weight", "horizon-distance",
   ]);
   // spec-v76 cap-relief split: the cohesive machining bench (cutting-speed-rpm,
   // drill-point-depth) relocated out of calc-mechanic.js (which had reached

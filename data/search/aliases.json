@@ -8809,6 +8809,61 @@
    "kind": "question"
   },
   {
+   "term": "how far can i see to the horizon",
+   "target": "horizon-distance",
+   "kind": "question"
+  },
+  {
+   "term": "distance to the horizon",
+   "target": "horizon-distance",
+   "kind": "industry"
+  },
+  {
+   "term": "how far away is the horizon",
+   "target": "horizon-distance",
+   "kind": "question"
+  },
+  {
+   "term": "how far can you see from a height",
+   "target": "horizon-distance",
+   "kind": "question"
+  },
+  {
+   "term": "geographic range of a light",
+   "target": "horizon-distance",
+   "kind": "industry"
+  },
+  {
+   "term": "how far can i see from a lighthouse",
+   "target": "horizon-distance",
+   "kind": "question"
+  },
+  {
+   "term": "when will a ship appear over the horizon",
+   "target": "horizon-distance",
+   "kind": "question"
+  },
+  {
+   "term": "how far is the horizon",
+   "target": "horizon-distance",
+   "kind": "question"
+  },
+  {
+   "term": "distance to horizon from height",
+   "target": "horizon-distance",
+   "kind": "question"
+  },
+  {
+   "term": "how far can i see from a mountain",
+   "target": "horizon-distance",
+   "kind": "question"
+  },
+  {
+   "term": "when does a lighthouse come into view",
+   "target": "horizon-distance",
+   "kind": "question"
+  },
+  {
    "term": "how many outlets on a 20 amp circuit",
    "target": "circuit-capacity-watts",
    "kind": "question"

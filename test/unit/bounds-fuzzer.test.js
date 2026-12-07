@@ -62847,3 +62847,14 @@ test("bounds: spec-v2010 computeCircuitCapacityWatts pins the 80% and 50% limits
     assert.ok("error" in _ccw2010(bad), JSON.stringify(bad));
   }
 });
+
+import { computeHorizonDistance as _hzd2011 } from "../../calc-marineaviation.js";
+test("bounds: spec-v2011 computeHorizonDistance pins 1.17 sqrt(h) and the error seams", () => {
+  const d = _hzd2011({});
+  assert.ok(Math.abs(d.horizon_nmi - 1.17 * Math.sqrt(6)) < 1e-9);
+  assert.equal(d.target_horizon_nmi, 0);
+  assert.ok(Math.abs(_hzd2011({ eye_height_ft: 100, target_height_ft: 100 }).range_nmi - 23.4) < 1e-9);
+  for (const bad of [{ eye_height_ft: 0 }, { target_height_ft: -10 }, { target_height_ft: 100000 }]) {
+    assert.ok("error" in _hzd2011(bad), JSON.stringify(bad));
+  }
+});

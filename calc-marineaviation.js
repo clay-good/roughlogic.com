@@ -901,3 +901,51 @@ MARINEAVIATION_RENDERERS["aviation-fuel-weight"] = _simpleRenderer({
   ],
   compute: computeAviationFuelWeight,
 });
+
+// spec-v2011 horizon-distance: how far away the horizon is from a given eye
+// height, and how far apart two heights can be and still see each other.
+// Geometric: d = sqrt(2 R h + h^2) on a sphere of mean radius R = 6,371 km.
+// With standard terrestrial refraction the line of sight bends with the
+// curve, and Bowditch (NGA Pub. 9, Table 12) gives D = 1.17 sqrt(h) nautical
+// miles with h in feet. The geographic range between two heights is the sum
+// of their two horizon distances.
+const _HZ_R_FT = 6371000 / 0.3048;
+const _HZ_MI_PER_NMI = 1.150779;
+const _HZ_KM_PER_NMI = 1.852;
+// dims: in { eye_height_ft: L, target_height_ft: L } out: { geometric_mi: L, horizon_nmi: L, horizon_mi: L, horizon_km: L, target_horizon_nmi: L, range_nmi: L, range_mi: L, range_km: L }
+export function computeHorizonDistance({ eye_height_ft = 6, target_height_ft = 0 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(eye_height_ft > 0)) return { error: "Eye height must be above the water or ground (ft)." };
+  if (!(target_height_ft >= 0)) return { error: "Target height cannot be negative (ft, 0 for the horizon itself)." };
+  if (eye_height_ft > 60000 || target_height_ft > 60000) return { error: "Heights above 60,000 ft are outside the standard-refraction range." };
+  const geometric_mi = Math.sqrt(2 * _HZ_R_FT * eye_height_ft + eye_height_ft * eye_height_ft) / 5280;
+  const horizon_nmi = 1.17 * Math.sqrt(eye_height_ft);
+  const target_horizon_nmi = 1.17 * Math.sqrt(target_height_ft);
+  const range_nmi = horizon_nmi + target_horizon_nmi;
+  if (![geometric_mi, horizon_nmi, range_nmi].every(Number.isFinite)) return { error: "Horizon math is not a finite value." };
+  return {
+    geometric_mi,
+    horizon_nmi, horizon_mi: horizon_nmi * _HZ_MI_PER_NMI, horizon_km: horizon_nmi * _HZ_KM_PER_NMI,
+    target_horizon_nmi,
+    range_nmi, range_mi: range_nmi * _HZ_MI_PER_NMI, range_km: range_nmi * _HZ_KM_PER_NMI,
+    note: "From " + fmt(eye_height_ft, 1) + " ft the horizon is " + fmt(horizon_nmi, 1) + " nautical miles away with normal atmospheric refraction (Bowditch: 1.17 x the square root of the height in feet), a little farther than the " + fmt(geometric_mi, 1) + " statute miles of pure geometry. "
+      + (target_height_ft > 0 ? "An object " + fmt(target_height_ft, 0) + " ft tall has its own horizon " + fmt(target_horizon_nmi, 1) + " nmi out, so its top first shows over the horizon at about " + fmt(range_nmi, 1) + " nmi. " : "Enter a target height (a lighthouse, a tower, another boat's mast) to see how far off its top shows over the horizon. ")
+      + "Refraction varies with the air; over cold water or in a temperature inversion it can be much larger, and haze often limits what is visible well short of the horizon.",
+  };
+}
+export const horizonDistanceExample = { inputs: { eye_height_ft: 6, target_height_ft: 100 } };
+MARINEAVIATION_RENDERERS["horizon-distance"] = _simpleRenderer({
+  citation: "Citation: distance to the horizon with standard terrestrial refraction, D = 1.17 sqrt(h) nautical miles with h in feet, and geographic range as the sum of the observer's and the object's horizon distances, per The American Practical Navigator (Bowditch, NGA Pub. 9), Table 12, by name; geometric distance sqrt(2 R h + h^2) on a sphere of mean radius 6,371 km. Free at msi.nga.mil.",
+  example: horizonDistanceExample.inputs,
+  fields: [
+    { key: "eye_height_ft", label: "Eye height above the water or ground (ft)", kind: "number", default: 6, attrs: { step: "any", min: "0", max: "60000" } },
+    { key: "target_height_ft", label: "Target height (ft, 0 for the horizon only)", kind: "number", default: 0, attrs: { step: "any", min: "0", max: "60000" } },
+  ],
+  outputs: [
+    { key: "h", id: "hz-out-h", label: "Distance to the horizon", value: (r) => fmt(r.horizon_mi, 1) + " mi (" + fmt(r.horizon_nmi, 1) + " nmi, " + fmt(r.horizon_km, 1) + " km) with refraction" },
+    { key: "g", id: "hz-out-g", label: "Geometric (no refraction)", value: (r) => fmt(r.geometric_mi, 2) + " mi" },
+    { key: "r", id: "hz-out-r", label: "Range to see the target's top", value: (r) => (r.target_horizon_nmi > 0 ? fmt(r.range_mi, 1) + " mi (" + fmt(r.range_nmi, 1) + " nmi, " + fmt(r.range_km, 1) + " km)" : "- (enter a target height)") },
+    { key: "n", id: "hz-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeHorizonDistance,
+});

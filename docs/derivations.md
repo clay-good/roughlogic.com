@@ -2885,6 +2885,7 @@ cross-check.
 | calc-marineaviation.js | `computeControlCableTension` | `{ nominal_tension_lb = 0, reference_temp_f = 70, ambient_temp_f = 70, cable_a...` | _ | _ | _ |
 | calc-marineaviation.js | `computeDockPilingLateral` | `{ lateral_load_lb = 0, height_above_mudline_ft = 0, pile_diameter_in = 0, soi...` | _ | _ | _ |
 | calc-marineaviation.js | `computeFreeSurfaceMoment` | `{ tank_length_ft = 0, tank_breadth_ft = 0, liquid_density_lb_ft3 = 64, compar...` | _ | _ | _ |
+| calc-marineaviation.js | `computeHorizonDistance` | `{ eye_height_ft = 6, target_height_ft = 0 } = {}` | _ | _ | _ |
 | calc-marineaviation.js | `computeHouseBatteryAlternator` | `{ daily_consumption_ah = 0, bank_ah = 0, usable_dod = 0.5, alternator_a = 0, ...` | _ | _ | _ |
 | calc-marineaviation.js | `computeMarineShaftDiameter` | `{ engine_hp = 0, shaft_rpm = 0, shaft_diameter_in = 0, allowable_stress_psi =...` | _ | _ | _ |
 | calc-marineaviation.js | `computeMetacentricHeight` | `{ km_ft = 0, kg_ft = 0, displacement_lb = 0, added_weight_lb = 0, added_kg_ft...` | _ | _ | _ |
@@ -3971,7 +3972,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2555.
+Row count: 2556.
 
 <!-- END function-corpus-v14 -->
 
@@ -5738,7 +5739,7 @@ per spec-v14 §13.1 second paragraph.
 | `truck-swept-path-width` | Swept-Path Width (Turn Lane Occupancy) | AASHTO Green Book (swept-path width =...; OT = 50 - sqrt(2500 - (400 + 1600)) = 50 - sqrt(500) = 50... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `warehouse-cube-utilization` | Storage Position Count and Cube Utilisation | Project (first-principles); layout drawings and the slotting policy govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 
-### Group K Mechanic (175 tiles)
+### Group K Mechanic (176 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5827,6 +5828,7 @@ per spec-v14 §13.1 second paragraph.
 | `glidepath-descent-rate` | Glidepath Rate of Descent | FAA Instrument Flying Handbook; TERPS...; 120 kt on a 3.0 deg glidepath -> 637 ft/min, 318 ft/nm (T... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `grinding-wheel-rpm` | Grinding Wheel Surface Speed and Max Safe RPM | grinding wheel surface-speed identity...; max_rpm = 6500*12/(pi*7) = 3547; actual_sfpm = pi*7*3450/... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `helical-spring-rate` | Helical Compression Spring Rate | Machinery's Handbook / Shigley; k = 11.5e6 x 0.080^4 / (8 x 0.75^3 x 8) = 471.04 / 27.0 =... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
+| `horizon-distance` | Distance to the Horizon | NGA Pub. 9 (Bowditch, The American Pr...; eye 6 ft: 1.17 x sqrt(6) = 2.87 nmi; 100 ft light: 11.7 n... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `house-battery-alternator` | Marine House Battery Load and Alternator Recharge | Project (first-principles); the standards named in the tile citation govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `hp-from-torque` | Horsepower from Torque and RPM | Classical mechanical power (Watt) + S...; 400 lb-ft at 5000 RPM -> 380.8 HP | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `hull-displacement` | Hull Displacement and Block Coefficient | Hull displacement (Archimedes + block...; vol = 30*10*4*0.5 = 600; wt = 600*64 = 38400; long tons =... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
@@ -6444,6 +6446,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2300. Fixture-covered or reference-cadence: 2300 / 2300.
+Tile count: 2301. Fixture-covered or reference-cadence: 2301 / 2301.
 
 <!-- END tile-index-v14 -->

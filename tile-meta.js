@@ -1145,6 +1145,7 @@ const _TILES = [
   ["control-cable-tension", "K"],
   ["propeller-track-balance", "K"],
   ["aviation-fuel-weight", "K"],
+  ["horizon-distance", "K"],
   ["spray-transfer-efficiency", "K"],
   ["adhesive-bond-area", "K"],
   ["refractory-shell-temperature", "C"],

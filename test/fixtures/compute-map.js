@@ -2079,6 +2079,7 @@ export const COMPUTE_MAP = {
   "control-cable-tension": { module: "../../calc-marineaviation.js", fn: "computeControlCableTension" },
   "propeller-track-balance": { module: "../../calc-marineaviation.js", fn: "computePropellerTrackBalance" },
   "aviation-fuel-weight": { module: "../../calc-marineaviation.js", fn: "computeAviationFuelWeight" },
+  "horizon-distance": { module: "../../calc-marineaviation.js", fn: "computeHorizonDistance" },
   "spray-transfer-efficiency": { module: "../../calc-mechanic.js", fn: "computeSprayTransferEfficiency" },
   "adhesive-bond-area": { module: "../../calc-mechanic.js", fn: "computeAdhesiveBondArea" },
   "refractory-shell-temperature": { module: "../../calc-hvacsystems.js", fn: "computeRefractoryShellTemperature" },

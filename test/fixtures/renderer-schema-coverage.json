@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2300,
-  "covered_count": 2243,
+  "total_tiles": 2301,
+  "covered_count": 2244,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -929,6 +929,7 @@
     "hood-exhaust",
     "hoop-stress-mawp",
     "hoop-stress-thin-wall",
+    "horizon-distance",
     "horizontal-curve",
     "horizontal-sightline-offset",
     "hos-math",

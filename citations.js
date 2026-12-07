@@ -22699,6 +22699,18 @@ export const CITATIONS = {
       { name: "Not weight and balance", value: "the centre of gravity envelope is checked elsewhere", source: "the aircraft flight manual" },
     ],
   },
+  "horizon-distance": {
+    formula: "horizon (nmi) = 1.17 x sqrt(eye height ft) with standard refraction; geometric (ft) = sqrt(2 R h + h^2), R = 6,371 km; range to an object = 1.17 x (sqrt(eye ft) + sqrt(object ft)).",
+    edition: "The American Practical Navigator (Bowditch), NGA Pub. 9, Table 12 (distance of the horizon) and the geographic-range relation, by name.",
+    freeAccess: "Bowditch is free to read at msi.nga.mil.",
+    governance: GOVERNANCE.general,
+    editionNote: "The 1.17 coefficient carries the standard terrestrial refraction; actual refraction varies with the air, and over cold water or in an inversion it can be much larger. Visibility often limits sighting well short of the horizon.",
+    assumptions: [
+      { name: "Standard refraction", value: "1.17 sqrt(h) nmi, h in feet", source: "Bowditch Table 12" },
+      { name: "Earth radius for the geometric figure", value: "6,371 km mean radius", source: "a sphere of mean Earth radius" },
+      { name: "Geographic range", value: "sum of the observer's and the object's horizon distances", source: "Bowditch" },
+    ],
+  },
   // spec-v1468, v1506: the 2026-09-09 trade-expansion final band, CLOSING the
   // scope-trade-expansion-2 program. spec-v1505 was cut into assembly-r-value.
   "duct-bank-ampacity-derate": {
