@@ -150,7 +150,7 @@ const _TILES = [
   ["water-supply-duration", "F"],
   ["point-load-bearing", "E"],
   ["column-buckling-wood", "E"],
-  ["beam-reactions", "E"], ["liquid-weight", "E"], ["gypsum-board-weight", "E"], ["concrete-weight", "E"], ["wood-panel-weight", "E"], ["cmu-block-weight", "E"], ["brick-weight", "E"], ["stone-slab-weight", "E"],
+  ["beam-reactions", "E"], ["liquid-weight", "E"], ["gypsum-board-weight", "E"], ["concrete-weight", "E"], ["wood-panel-weight", "E"], ["cmu-block-weight", "E"], ["brick-weight", "E"], ["stone-slab-weight", "E"], ["joist-count", "E"],
   ["grains-removed", "D"],
   ["evaporation-load", "D"],
   ["economizer-savings-hours", "C"],

@@ -14374,3 +14374,53 @@ CONSTRUCTION_RENDERERS["stone-slab-weight"] = _simpleRenderer({
   ],
   compute: computeStoneSlabWeight,
 });
+
+// spec-v2009: how many joists a deck or floor takes. Joists are spaced along the
+// run (the beam or ledger length) at the on-center spacing, with one at each
+// end: count = ceil(run_in / spacing_in) + 1 -- the same spaces-plus-one rule
+// as a stud wall. Two rim (band) boards cap the joist ends, each the run long.
+// Lumber is sold in 2 ft increments, so each joist is ordered at the span
+// rounded up to the next even foot (8 ft minimum stock).
+// dims: in { run_ft: L, span_ft: L, spacing_in: L, extra_joists: dimensionless } out: { joists: dimensionless, spaces: dimensionless, order_length_ft: L, joist_lf: L, rim_lf: L, last_space_in: L }
+export function computeJoistCount({ run_ft = 16, span_ft = 12, spacing_in = 16, extra_joists = 0 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(run_ft > 0)) return { error: "Run (the length the joists are spaced along) must be positive (ft)." };
+  if (run_ft > 200) return { error: "A run over 200 ft is outside a deck or floor takeoff." };
+  if (!(span_ft > 0)) return { error: "Joist span (length) must be positive (ft)." };
+  if (span_ft > 40) return { error: "A joist span over 40 ft is longer than any sawn or common engineered joist stock." };
+  if (!(spacing_in > 0)) return { error: "Joist spacing must be positive (in on center)." };
+  if (spacing_in > 48) return { error: "Joist spacing above 48 in on center is outside deck and floor framing (12, 16, and 24 in are standard)." };
+  if (!(extra_joists >= 0) || !Number.isInteger(extra_joists) || extra_joists > 100) return { error: "Extra joists must be a whole number from 0 to 100." };
+  const run_in = run_ft * 12;
+  const spaces = Math.ceil(run_in / spacing_in - 1e-9);
+  const joists = spaces + 1 + extra_joists;
+  const last_space_in = run_in - (spaces - 1) * spacing_in;
+  const order_length_ft = Math.max(8, Math.ceil(span_ft / 2 - 1e-9) * 2);
+  const joist_lf = joists * order_length_ft;
+  const rim_lf = 2 * run_ft;
+  if (![joists, spaces, last_space_in, order_length_ft, joist_lf, rim_lf].every(Number.isFinite)) return { error: "Joist math is not a finite value." };
+  return {
+    joists, spaces, order_length_ft, joist_lf, rim_lf, last_space_in,
+    note: "Joists = the run divided by the on-center spacing, rounded up, plus one, so there is a joist at each end; the last space is " + fmt(last_space_in, 2) + " in, which is at or under the spacing. "
+      + "Order " + joists + " joists at " + order_length_ft + " ft (lumber is sold in 2 ft increments) and about " + fmt(rim_lf, 0) + " linear ft of rim board for the two ends. "
+      + "Add joists for doubled members under a post, a hot tub, or a stair opening as extra joists. The span each joist can carry at this spacing comes from IRC Table R507.6 (decks) or R502.3.1 (floors) for the species and grade; check it with the span calculator before ordering.",
+  };
+}
+const joistCountExample = { inputs: { run_ft: 16, span_ft: 12, spacing_in: 16, extra_joists: 0 } };
+CONSTRUCTION_RENDERERS["joist-count"] = _simpleRenderer({
+  citation: "Citation: joist count = ceil(run_in / spacing_in) + 1, the spaces-plus-one layout rule, first-principles arithmetic; rim board = 2 x run; order length = span rounded up to the next 2 ft stock length (8 ft minimum). Standard spacings are 12, 16, and 24 in on center; the allowable span at a spacing comes from IRC Table R507.6 (deck joists) or R502.3.1 (floor joists).",
+  example: joistCountExample.inputs,
+  fields: [
+    { key: "run_ft", label: "Run: the length the joists are spaced along (ft)", kind: "number", default: 16, attrs: { step: "any", min: "0", max: "200" } },
+    { key: "span_ft", label: "Joist span / length (ft)", kind: "number", default: 12, attrs: { step: "any", min: "0", max: "40" } },
+    { key: "spacing_in", label: "Spacing (in on center: 12, 16, or 24)", kind: "number", default: 16, attrs: { step: "any", min: "0", max: "48" } },
+    { key: "extra_joists", label: "Extra joists (doubled members, openings)", kind: "number", default: 0, attrs: { step: "1", min: "0", max: "100" } },
+  ],
+  outputs: [
+    { key: "j", id: "jc-out-j", label: "Joists", value: (r) => r.joists + " at " + r.order_length_ft + " ft (" + fmt(r.joist_lf, 0) + " linear ft)" },
+    { key: "r", id: "jc-out-r", label: "Rim board", value: (r) => fmt(r.rim_lf, 0) + " linear ft (two ends)" },
+    { key: "s", id: "jc-out-s", label: "Last space", value: (r) => fmt(r.last_space_in, 2) + " in" },
+    { key: "n", id: "jc-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeJoistCount,
+});

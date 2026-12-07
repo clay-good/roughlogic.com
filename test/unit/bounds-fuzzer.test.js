@@ -62824,3 +62824,14 @@ test("bounds: spec-v2008 computeLawnSeedRate pins the seed pounds and the error 
     assert.ok("error" in _lsr(bad), JSON.stringify(bad));
   }
 });
+
+import { computeJoistCount as _jc } from "../../calc-construction.js";
+test("bounds: spec-v2009 computeJoistCount pins the layout and the error seams", () => {
+  assert.equal(_jc({}).joists, 13);
+  assert.equal(_jc({ run_ft: 12 }).joists, 10);
+  assert.equal(_jc({ run_ft: 10, spacing_in: 24 }).joists, 6);
+  assert.equal(_jc({ span_ft: 12.5 }).order_length_ft, 14);
+  for (const bad of [{ run_ft: -1 }, { run_ft: 201 }, { span_ft: 0 }, { spacing_in: -16 }, { extra_joists: -1 }, { extra_joists: 101 }]) {
+    assert.ok("error" in _jc(bad), JSON.stringify(bad));
+  }
+});

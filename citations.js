@@ -8490,6 +8490,18 @@ export const CITATIONS = {
       { name: "Percent solid is the net area", value: "building brick ~100%, cored face brick ~75 to 90%; a solid modular brick is ~4.5 lb", source: "manufacturer net area" },
     ],
   },
+  "joist-count": {
+    formula: "spaces = ceil(run_ft x 12 / spacing_in); joists = spaces + 1 + extras; last space = run_in - (spaces - 1) x spacing_in; order length = max(8, span rounded up to the next 2 ft); joist lf = joists x order length; rim lf = 2 x run_ft.",
+    edition: "First-principles layout arithmetic (the spaces-plus-one rule). Standard joist spacings 12, 16, and 24 in on center; allowable spans by spacing from IRC Table R507.6 (deck joists) and Table R502.3.1 (floor joists).",
+    freeAccess: "The arithmetic is public; the IRC span tables are free to read at codes.iccsafe.org.",
+    governance: GOVERNANCE.general,
+    editionNote: "This counts joists; it does not check that a joist can span the distance at the chosen spacing. Use IRC Table R507.6 (decks) or R502.3.1 (floors) for the species, grade, and size. Lumber is sold in 2 ft increments, so the order length rounds the span up to the next even foot.",
+    assumptions: [
+      { name: "A joist at each end", value: "joists = spaces + 1", source: "layout practice" },
+      { name: "Stock lengths", value: "2 ft increments, 8 ft minimum", source: "dimension lumber practice" },
+      { name: "Rim board", value: "two boards, each the run long", source: "layout practice" },
+    ],
+  },
   "stone-slab-weight": {
     formula: "weight per piece (lb) = (length_in/12) x (width_in/12) x (thickness_in/12) x stone density (lb/ft^3); weight per square foot (lb/ft^2) = density x thickness_in/12; total = weight per piece x count.",
     edition: "First-principles arithmetic (volume x density). Stone densities: ASTM C615 (granite dimension stone, 160 lb/ft^3 minimum), ASTM C503 (marble, calcite 162 lb/ft^3 minimum), ASTM C616 (quartz-based dimension stone); engineered quartz about 150 lb/ft^3 by manufacturer data.",

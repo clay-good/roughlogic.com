@@ -1722,6 +1722,7 @@ cross-check.
 | calc-construction.js | `computeInsulationBattCoverage` | `{ area_ft2 = 0, coverage_per_batt = 0, coverage_per_bag = 0, waste_pct = 0 } ...` | _ | _ | _ |
 | calc-construction.js | `computeIntermittentFilletWeld` | `{ w_req_in = 0, w_intermit_in = 0, increment_in = 0 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeJoistCantileverCheck` | `{ backspan_ft = 10, overhang_ft = 2, joist_size = "2x10", species = "southern...` | _ | _ | _ |
+| calc-construction.js | `computeJoistCount` | `{ run_ft = 16, span_ft = 12, spacing_in = 16, extra_joists = 0 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeJoistDeflection` | `{ uniform_load_plf, span_ft, E_psi, I_in4 }` | _ | _ | _ |
 | calc-construction.js | `computeJoistHangerCount` | `{ run_width_ft = 16, spacing_in = 16, ends_per_joist = 2, nails_per_hanger = ...` | _ | _ | _ |
 | calc-construction.js | `computeJoistNotchBoreLimit` | `{ joist_depth_in = 9.25 } = {}` | _ | _ | _ |
@@ -3969,7 +3970,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2553.
+Row count: 2554.
 
 <!-- END function-corpus-v14 -->
 
@@ -4761,7 +4762,7 @@ per spec-v14 §13.1 second paragraph.
 | `water-extraction-rate` | Water Extraction Volume, Time, and Waste-Tank Dumps | Project (first-principles); standing + absorbed; wand time = total / gpm | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `wood-emc` | Equilibrium Moisture Content of Wood | USDA Forest Products Laboratory Wood ...; spec-v119 section 2.1 pinned example (textbook ~9.1%) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 
-### Group E Construction (650 tiles)
+### Group E Construction (651 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5040,6 +5041,7 @@ per spec-v14 §13.1 second paragraph.
 | `interpass-temperature-control` | Interpass Temperature Window and Time Between Passes | Project (first-principles); tau x ln((T1 - ambient)/(T2 - ambient)); recomputed 2026-... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `intersection-sight-triangle` | Intersection Sight Triangle and Departure Distance | Project (first-principles); the AASHTO Green Book, the agency design standards and th... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `joist-cantilever-check` | Joist / Deck Cantilever Ratio Check (IRC R507.6) | IRC 2021 Table R507.6 deck-joist cant...; 2x10 southern pine at a 10 ft backspan: Table R507.6 2-6 ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
+| `joist-count` | Deck & Floor Joist Count | first-principles (spaces-plus-one joi...; 16 ft run at 16 in o.c.: 192 / 16 = 12 spaces + 1 = 13 jo... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `joist-deflection` | Joist Mid-Span Deflection | Project (first-principles); 50 plf / 12 ft span / E 1.6e6 psi / I 47.6 in^4 (a 2x8; a... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `joist-hanger-count` | Joist Hanger and Connector-Nail Count | Joist-hanger count identity (first-pr...; joists = ceil(16*12/16)+1 = 13; hangers = 13*2 = 26; nail... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `joist-notch-bore-limit` | Floor Joist Notching and Boring Limits (IRC R502.8.1) | floor joist notch/bore limits (IRC R5...; end = 9.25/4 = 2.3125; depth = 9.25/6 = 1.5417; length = ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
@@ -6440,6 +6442,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2298. Fixture-covered or reference-cadence: 2298 / 2298.
+Tile count: 2299. Fixture-covered or reference-cadence: 2299 / 2299.
 
 <!-- END tile-index-v14 -->

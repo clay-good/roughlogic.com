@@ -15,7 +15,7 @@ import {
 } from "../../calc-fab.js";
 import {
   computeWeldHeatInput, computeMetalWeight, computeLayoutSquaring,
-  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight, computeWoodPanelWeight, computeCmuBlockWeight, computeBrickWeight, computeStoneSlabWeight,
+  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight, computeWoodPanelWeight, computeCmuBlockWeight, computeBrickWeight, computeStoneSlabWeight, computeJoistCount,
 } from "../../calc-construction.js";
 import {
   computeHorizontalCurve, computeVerticalCurve, computeEarthworkEndArea, computeSlopeStakeCutFill,
@@ -227,6 +227,29 @@ test("stone-slab-weight: 3 cm granite per square foot, 2 cm, quartz, consistency
   assert.ok("error" in computeStoneSlabWeight({ thickness_in: 13 }));
   assert.ok("error" in computeStoneSlabWeight({ density_pcf: 251 }));
   assert.ok("error" in computeStoneSlabWeight({ count: 1.5 }));
+});
+
+// --- E.2i joist-count: spaces-plus-one layout, stock length, rim ---
+test("joist-count: 16 in and 24 in layouts, stock rounding, extras, last space", () => {
+  // Authored from the layout rule, not the code: 16 ft = 192 in; /16 = 12 spaces -> 13 joists.
+  const r = computeJoistCount({ run_ft: 16, span_ft: 12, spacing_in: 16 });
+  assert.equal(r.joists, 13);
+  assert.equal(r.order_length_ft, 12);
+  assert.equal(r.rim_lf, 32);
+  assert.equal(r.last_space_in, 16);
+  // 24 in o.c.: 192 / 24 = 8 spaces -> 9 joists.
+  assert.equal(computeJoistCount({ run_ft: 16, spacing_in: 24 }).joists, 9);
+  // A run that does not divide: 10 ft at 16 in = 7.5 -> 8 spaces, 9 joists, last space 120 - 7 x 16 = 8 in.
+  const odd = computeJoistCount({ run_ft: 10, spacing_in: 16 });
+  assert.equal(odd.joists, 9);
+  assert.equal(odd.last_space_in, 8);
+  // Stock length rounds the span up to the next even foot, 8 ft minimum.
+  assert.equal(computeJoistCount({ span_ft: 13 }).order_length_ft, 14);
+  assert.equal(computeJoistCount({ span_ft: 5 }).order_length_ft, 8);
+  assert.equal(computeJoistCount({ extra_joists: 2 }).joists, 15);
+  for (const bad of [{ run_ft: 0 }, { span_ft: 41 }, { spacing_in: 0 }, { spacing_in: 49 }, { extra_joists: 1.5 }]) {
+    assert.ok("error" in computeJoistCount(bad), JSON.stringify(bad));
+  }
 });
 
 // --- E.3 layout-squaring: check-square mode ---
