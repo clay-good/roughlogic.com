@@ -62814,3 +62814,13 @@ test("bounds: spec-v2007 computeRangeHoodCfm pins the HVI and gas rules and the 
     assert.ok("error" in _rhc(bad), JSON.stringify(bad));
   }
 });
+
+import { computeLawnSeedRate as _lsr } from "../../calc-farmproduction.js";
+test("bounds: spec-v2008 computeLawnSeedRate pins the seed pounds and the error seams", () => {
+  assert.equal(_lsr({}).seed_lb, 35);
+  assert.equal(_lsr({ rate_pct: 50 }).seed_lb, 17.5);
+  assert.equal(_lsr({ rate_pct: 50 }).bags, 4);
+  for (const bad of [{ area_ft2: -1 }, { area_ft2: 2e7 }, { seed_lb_per_1000: -1 }, { rate_pct: 150 }, { bag_weight_lb: 101 }]) {
+    assert.ok("error" in _lsr(bad), JSON.stringify(bad));
+  }
+});

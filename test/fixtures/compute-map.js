@@ -2401,6 +2401,7 @@ export const COMPUTE_MAP = {
   "mver-calcium-chloride": { module: "../../calc-finish.js", fn: "computeMverCalciumChloride" },
   "work-zone-buffer-space": { module: "../../calc-construction.js", fn: "computeWorkZoneBufferSpace" },
   "wood-stud-wall-takeoff": { module: "../../calc-construction.js", fn: "computeWoodStudWallTakeoff" },
+  "lawn-seed-rate": { module: "../../calc-farmproduction.js", fn: "computeLawnSeedRate" },
   "lawn-fertilizer-rate": { module: "../../calc-farmproduction.js", fn: "computeLawnFertilizerRate" },
   "sensible-heat-airflow": { module: "../../calc-hvacairside.js", fn: "computeSensibleHeatAirflow" },
   "appliance-energy-cost": { module: "../../calc-electricalanalysis.js", fn: "computeApplianceEnergyCost" },

@@ -8654,6 +8654,41 @@
    "kind": "question"
   },
   {
+   "term": "how much grass seed do i need",
+   "target": "lawn-seed-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how much grass seed per square foot",
+   "target": "lawn-seed-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how much seed to overseed a lawn",
+   "target": "lawn-seed-rate",
+   "kind": "question"
+  },
+  {
+   "term": "grass seed calculator",
+   "target": "lawn-seed-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how many bricks in a square foot",
+   "target": "masonry-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many blocks for a wall",
+   "target": "masonry-count",
+   "kind": "question"
+  },
+  {
+   "term": "how much water does a lawn need",
+   "target": "irrigation-zone-runtime",
+   "kind": "question"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"

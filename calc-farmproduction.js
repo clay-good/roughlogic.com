@@ -973,3 +973,50 @@ FARMPRODUCTION_RENDERERS["lawn-fertilizer-rate"] = _r({
   ],
   compute: computeLawnFertilizerRate,
 });
+
+// ===================== spec-v2008: grass seed for a lawn =====================
+// Pounds of seed = area / 1,000 x the species' seeding rate (lb per 1,000 sq ft)
+// x the share of the full rate (100% for a new lawn on bare soil, about half to
+// overseed a thin one). The rate is an INPUT because extension services publish
+// ranges that differ by source and cultivar: Kentucky bluegrass about 1.5 to 3,
+// tall fescue about 6 to 10, perennial ryegrass about 4 to 8, fine fescue about
+// 4 to 5 (Purdue AY-25-W, Penn State, Ohio State, University of Maryland).
+// dims: in { area_ft2: L^2, seed_lb_per_1000: dimensionless, rate_pct: dimensionless, bag_weight_lb: M } out: { seed_lb: M, seed_lb_per_1000_applied: M, seed_lb_per_acre: M, bags_exact: dimensionless, bags: dimensionless, bag_coverage_ft2: L^2 }
+export function computeLawnSeedRate({ area_ft2 = 5000, seed_lb_per_1000 = 7, rate_pct = 100, bag_weight_lb = 5 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const A = Number(area_ft2), R = Number(seed_lb_per_1000), P = Number(rate_pct), bag = Number(bag_weight_lb);
+  if (!(A > 0)) return { error: "Lawn area must be positive (sq ft)." };
+  if (A > 10000000) return { error: "An area over 10,000,000 sq ft is outside this calculator." };
+  if (!(R > 0)) return { error: "Seeding rate must be positive (lb per 1,000 sq ft)." };
+  if (R > 20) return { error: "A seeding rate above 20 lb per 1,000 sq ft is outside lawn practice (tall fescue, the heaviest common lawn seed, runs about 6 to 10)." };
+  if (!(P > 0) || P > 100) return { error: "Share of the full rate must be above 0 and at most 100% (about 50% to overseed)." };
+  if (!(bag > 0) || bag > 100) return { error: "Bag weight must be above 0 and at most 100 lb." };
+  const seed_lb_per_1000_applied = R * P / 100;
+  const seed_lb = seed_lb_per_1000_applied * A / 1000;
+  const seed_lb_per_acre = seed_lb_per_1000_applied * 43.56;
+  const bags_exact = seed_lb / bag;
+  const bags = Math.ceil(bags_exact - 1e-9);
+  const bag_coverage_ft2 = bag / seed_lb_per_1000_applied * 1000;
+  if (![seed_lb, seed_lb_per_1000_applied, seed_lb_per_acre, bags_exact, bag_coverage_ft2].every(Number.isFinite)) return { error: "Seed math is not a finite value." };
+  return {
+    seed_lb, seed_lb_per_1000_applied, seed_lb_per_acre, bags_exact, bags, bag_coverage_ft2,
+    note: "Pounds of seed = area / 1,000 x the seeding rate x the share of the full rate. Extension seeding rates for a new lawn, in lb per 1,000 sq ft, differ by source: Kentucky bluegrass about 1.5 to 3, tall fescue about 6 to 10, perennial ryegrass about 4 to 8, fine fescue about 4 to 5 (Purdue AY-25-W, Penn State, Ohio State, University of Maryland). Overseeding a thin lawn takes about half the new-lawn rate (University of Nebraska, Missouri Botanical Garden). For a mix, use the rate the seed label gives for the mix. Seeding much heavier than the rate crowds seedlings and does not thicken the lawn faster.",
+  };
+}
+export const lawnSeedRateExample = { inputs: { area_ft2: 5000, seed_lb_per_1000: 7, rate_pct: 100, bag_weight_lb: 5 } };
+FARMPRODUCTION_RENDERERS["lawn-seed-rate"] = _r({
+  citation: "Citation: pounds of seed = area / 1,000 x seeding rate (lb per 1,000 sq ft) x share of the full rate. Extension new-lawn rates by name: Purdue Turfgrass Science AY-25-W, Penn State Extension \"Turfgrass Seed and Seed Mixtures\", Ohio State Buckeye Turf, University of Maryland Extension -- Kentucky bluegrass about 1.5 to 3, tall fescue about 6 to 10, perennial ryegrass about 4 to 8, fine fescue about 4 to 5. Overseeding at about half the full rate (University of Nebraska-Lincoln Extension). The seed label governs.",
+  example: lawnSeedRateExample.inputs,
+  fields: [
+    { key: "area_ft2", label: "Lawn area (sq ft)", kind: "number", default: 5000, attrs: { step: "any", min: "0" } },
+    { key: "seed_lb_per_1000", label: "Seeding rate (lb per 1,000 sq ft: bluegrass ~2, tall fescue ~7, perennial rye ~5, fine fescue ~4.5)", kind: "number", default: 7, attrs: { step: "any", min: "0", max: "20" } },
+    { key: "rate_pct", label: "Share of the full rate (%: 100 new lawn, ~50 overseed)", kind: "number", default: 100, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "bag_weight_lb", label: "Bag weight (lb)", kind: "number", default: 5, attrs: { step: "any", min: "0", max: "100" } },
+  ],
+  outputs: [
+    { key: "s", id: "lsr-out-s", label: "Seed needed", value: (r) => fmt(r.seed_lb, 1) + " lb (" + fmt(r.seed_lb_per_1000_applied, 2) + " lb per 1,000 sq ft, " + fmt(r.seed_lb_per_acre, 0) + " lb per acre)" },
+    { key: "b", id: "lsr-out-b", label: "Bags", value: (r) => fmt(r.bags_exact, 2) + " bags (buy " + r.bags + "); one bag covers " + fmt(r.bag_coverage_ft2, 0) + " sq ft" },
+    { key: "n", id: "lsr-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeLawnSeedRate,
+});

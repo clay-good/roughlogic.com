@@ -26970,6 +26970,17 @@ export const CITATIONS = {
       { name: "Waste", value: "10% on studs and plates", source: "estimating practice" },
     ],
   },
+  "lawn-seed-rate": {
+    formula: "seed (lb) = area_ft2 / 1,000 x seeding rate (lb per 1,000 sq ft) x share of the full rate / 100; lb per acre = applied rate x 43.56; bags = ceil(seed / bag weight).",
+    edition: "Extension new-lawn seeding rates by name: Purdue Turfgrass Science AY-25-W; Penn State Extension, Turfgrass Seed and Seed Mixtures; Ohio State Buckeye Turf; University of Maryland Extension. Overseeding at about half rate: University of Nebraska-Lincoln Extension; Missouri Botanical Garden.",
+    freeAccess: "All the extension publications named are free online.",
+    governance: GOVERNANCE.general,
+    editionNote: "The seeding rate is an INPUT because the published new-lawn ranges differ by source and cultivar: Kentucky bluegrass about 1.5 to 3 lb per 1,000 sq ft, tall fescue about 6 to 10, perennial ryegrass about 4 to 8, fine fescue about 4 to 5. Overseeding a thin lawn takes about half. A mix is seeded at the rate its label gives.",
+    assumptions: [
+      { name: "Seeding rate is the input", value: "bluegrass ~1.5-3, tall fescue ~6-10, perennial rye ~4-8, fine fescue ~4-5 lb per 1,000 sq ft", source: "Purdue / Penn State / Ohio State / UMD Extension" },
+      { name: "Overseeding share", value: "about 50% of the new-lawn rate", source: "University of Nebraska-Lincoln Extension" },
+    ],
+  },
   "lawn-fertilizer-rate": {
     formula: "lb product per 1,000 sq ft = lb N per 1,000 sq ft / (N% / 100); lb P2O5 or K2O per 1,000 sq ft = product rate x P% or K% / 100; lb product = rate x area / 1,000; per acre = rate x 43.56; bags = lb product / bag weight.",
     edition: "Penn State Extension, \"Calculations Used to Determine the Amount of Fertilizer Needed to Treat Turf\" (Peter Landschoot; updated 2025-10-01), read 2026-11-16: 26-5-10 at 1.0 lb N per 1,000 sq ft is 3.8 lb product, 0.19 lb P2O5 and 0.38 lb K2O; a 50 lb bag covers about 13,200 sq ft; 30,000 sq ft takes about 2.3 bags. Purdue Turfgrass Science and the UF/IFAS GI-BMP fertilizer worksheet (16-0-8, 1 lb N, 5,000 sq ft: 31.25 lb) state the same division.",

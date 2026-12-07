@@ -22,3 +22,20 @@ test("lawn-fertilizer-rate: the nitrogen spread is the nitrogen asked for", () =
     assert.equal(r.high_rate, N > 1);
   }
 });
+
+// spec-v2008 lawn-seed-rate, authored from the extension rates, not the code.
+import { computeLawnSeedRate } from "../../calc-farmproduction.js";
+test("lawn-seed-rate: new lawn, overseed at half rate, per acre, bags", () => {
+  // 5,000 sq ft of tall fescue at 7 lb per 1,000 sq ft: 5 x 7 = 35 lb, seven 5-lb bags.
+  const r = computeLawnSeedRate({ area_ft2: 5000, seed_lb_per_1000: 7, rate_pct: 100, bag_weight_lb: 5 });
+  assert.equal(r.seed_lb, 35);
+  assert.equal(r.bags, 7);
+  assert.ok(Math.abs(r.seed_lb_per_acre - 7 * 43.56) < 1e-9);
+  // Overseeding 8,000 sq ft of bluegrass (2 lb) at half rate: 8 x 1 = 8 lb.
+  assert.equal(computeLawnSeedRate({ area_ft2: 8000, seed_lb_per_1000: 2, rate_pct: 50 }).seed_lb, 8);
+  // An exact bag count does not round up: 25 lb in 5-lb bags is 5.
+  assert.equal(computeLawnSeedRate({ area_ft2: 5000, seed_lb_per_1000: 5, bag_weight_lb: 5 }).bags, 5);
+  for (const bad of [{ area_ft2: 0 }, { seed_lb_per_1000: 0 }, { seed_lb_per_1000: 21 }, { rate_pct: 0 }, { rate_pct: 101 }, { bag_weight_lb: 0 }]) {
+    assert.ok("error" in computeLawnSeedRate(bad), JSON.stringify(bad));
+  }
+});
