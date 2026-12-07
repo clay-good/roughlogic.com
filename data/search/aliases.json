@@ -8879,6 +8879,86 @@
    "kind": "question"
   },
   {
+   "term": "what size wire for amps",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "wire size for amps",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "what gauge wire for amps",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "wire gauge for amps",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "what size wire for 30 amps",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "wire size for 50 amp breaker",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "what size wire for 100 amp sub panel",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "what size wire for 60 amp subpanel",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "nec ampacity chart",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "table 310.16",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "what gauge wire for 40 amp",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "how many studs for a 20 foot wall",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "what size header for a 6 foot opening",
+   "target": "header-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size header for a door opening",
+   "target": "header-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "kwh to dollars",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how many yards of fill dirt",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
    "term": "how long to pay off credit card",
    "target": "debt-payoff-time",
    "kind": "question"
@@ -36370,7 +36450,7 @@
   },
   {
    "term": "what size wire for 50 amps",
-   "target": "wire-ampacity",
+   "target": "conductor-size-for-amps",
    "kind": "question"
   },
   {

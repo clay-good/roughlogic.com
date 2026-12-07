@@ -682,6 +682,7 @@ export const TOOL_MODULES = (() => {
     "selective-coordination-screen",
     "fuse-let-through",
     "circuit-capacity-watts",
+    "conductor-size-for-amps",
     "pull-box-sizing", "lumen-method",
     "room-cavity-ratio",
     "luminaire-spacing-mh-ratio",

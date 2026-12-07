@@ -855,6 +855,7 @@ export const RENDERER_MAP = {
   "selective-coordination-screen": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "fuse-let-through": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "circuit-capacity-watts": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
+  "conductor-size-for-amps": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "pull-box-sizing": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "lumen-method": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "room-cavity-ratio": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },

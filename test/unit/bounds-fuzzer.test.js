@@ -62907,3 +62907,12 @@ test("bounds: spec-v2016 computeDebtPayoffTime pins the 34-month example and the
     assert.ok("error" in _dpt2016(bad), JSON.stringify(bad));
   }
 });
+
+import { computeConductorSizeForAmps as _csa2017 } from "../../calc-elecdesign.js";
+test("bounds: spec-v2017 computeConductorSizeForAmps pins the 40 A / 8 AWG example and the error seams", () => {
+  assert.equal(_csa2017({}).size, "8 AWG");
+  assert.equal(_csa2017({ load_a: 380, termination_c: "75" }).size, "500 kcmil");
+  for (const bad of [{ load_a: 0 }, { load_a: -5 }, { material: "silver" }, { termination_c: "90" }, { load_a: 381, termination_c: "75" }]) {
+    assert.ok("error" in _csa2017(bad), JSON.stringify(bad));
+  }
+});

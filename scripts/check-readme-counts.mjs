@@ -471,6 +471,9 @@ async function main() {
   // These move on every extractor improvement and were being hand-edited.
   const dataSources = await readFile(resolve(ROOT, "docs", "data-sources.md"), "utf8");
   checked += checkPattern(dataSources, /index reaches ([\d,]+) of [\d,]+/g, live.indexedTiles, "field-index tile count (docs/data-sources.md)", errors);
+  // The "of N" is the whole catalog; it sat at a hand-typed figure while the
+  // first number was gated, until the sentence read "2,274 of 2,273".
+  checked += checkPattern(dataSources, /index reaches [\d,]+ of ([\d,]+)/g, live.tiles, "catalog tile count (docs/data-sources.md)", errors);
   checked += checkPattern(dataSources, /rather than the ([\d,]+) that carry a schema/g, live.schemaTiles, "schema-carrying tile count (docs/data-sources.md)", errors);
   checked += checkPattern(mcpReadme, /descriptors the website reads, which\s*\nexist for ([\d,]+) calculators/g, live.indexedTiles, "field-index tile count (mcp/README.md)", errors);
   checked += checkPattern(mcpReadme, /For the other ([\d,]+) it projects/g, live.unindexedTiles, "un-indexed tile count (mcp/README.md)", errors);

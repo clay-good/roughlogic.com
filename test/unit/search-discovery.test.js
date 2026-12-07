@@ -182,7 +182,7 @@ test("acceptance: question-shaped queries rank the expected tile first", async (
   const { TOOLS, aliases } = await loadCatalog();
   const table = [
     ["how many yards of concrete do i need for a slab", "concrete"],
-    ["what size wire for 50 amps", "wire-ampacity"],
+    ["what size wire for 50 amps", "conductor-size-for-amps"],
     ["voltage drop 3 phase", "voltage-drop"],
   ];
   for (const [query, expected] of table) {
@@ -246,7 +246,7 @@ test("MCP search parity: typo query resolves through the same ranker", async () 
   assert.ok(got.results.length > 0);
   assert.equal(got.results[0].id, "conduit-fill");
   const questioned = await mcpSearch({ query: "what size wire for 50 amps" });
-  assert.equal(questioned.results[0].id, "wire-ampacity");
+  assert.equal(questioned.results[0].id, "conductor-size-for-amps");
   // Trade filter still constrains the pool.
   const traded = await mcpSearch({ query: "voltage drop", trade: "electrical" });
   assert.ok(traded.results.every((r) => r.trades.includes("electrical")));

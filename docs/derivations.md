@@ -2121,6 +2121,7 @@ cross-check.
 | calc-educationassessment.js | `computeTwoProportionZTest` | `{ x1 = 0, n1 = 0, x2 = 0, n2 = 0, tail = "two", alpha = 0.05 } = {}` | _ | _ | _ |
 | calc-educationassessment.js | `computeTwoSampleTTest` | `{ mean1 = 0, sd1 = 0, n1 = 0, mean2 = 0, sd2 = 0, n2 = 0, tail = "two", alpha...` | _ | _ | _ |
 | calc-elecdesign.js | `computeCircuitCapacityWatts` | `{ breaker_a = 15, volts = 120, device_w = 0 } = {}` | _ | _ | _ |
+| calc-elecdesign.js | `computeConductorSizeForAmps` | `{ load_a = 40, material = "copper", termination_c = "auto" } = {}` | _ | _ | _ |
 | calc-elecdesign.js | `computeEgressLightingCheck` | `{ avg_fc = 0, min_fc = 0, max_fc = 0, mode = "normal" } = {}` | _ | _ | _ |
 | calc-elecdesign.js | `computeFuseLetThrough` | `{ conductor_cmil = 0, initial_temp_c = 75, damage_temp_c = 250, duration_s = ...` | _ | _ | _ |
 | calc-elecdesign.js | `computeGroundPotentialRise` | `{ grid_current_a = 0, grid_resistance_ohm = 0, tolerable_touch_v = 0 } = {}` | _ | _ | _ |
@@ -3977,7 +3978,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2561.
+Row count: 2562.
 
 <!-- END function-corpus-v14 -->
 
@@ -4045,7 +4046,7 @@ spec-v14 §12.1) record the v6 source-stamp recheck row in
 [docs/v6-audit.md](v6-audit.md) rather than a formula derivation,
 per spec-v14 §13.1 second paragraph.
 
-### Group A Electrical (268 tiles)
+### Group A Electrical (269 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -4093,6 +4094,7 @@ per spec-v14 §13.1 second paragraph.
 | `conductor-creep-elongation` | Conductor Long-Term Creep and Sag Increase | Project (first-principles); the conductor manufacturer creep and stress-strain data g... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `conductor-sag-at-temperature` | Conductor Sag Change With Temperature | Project (first-principles); the conductor manufacturer stress-strain data and the app... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `conductor-short-circuit-withstand` | Conductor Short-Circuit Thermal Withstand (Onderdonk / ICEA) | ICEA / Onderdonk; spec-v125 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
+| `conductor-size-for-amps` | Wire Size for Amps | NFPA 70 (NEC); Table 310.16 copper 60 C column: 10 AWG 30 A, 8 AWG 40 A;... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `conductor-uplift-check` | Suspension Insulator Uplift Check at a Low Point | Project (first-principles); the utility construction standards and the line designer ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `conduit-90-stub` | Conduit 90 Stub and Back-to-Back | Ugly's Electrical References (by name); 3/4 in EMT, 8 in stub, 6 in deduct -> 2 in mark | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `conduit-concentric-bend` | Concentric Conduit Bend Radii and Lengths | roughlogic (circular-arc geometry); Four 1 in EMT, OD 1.163 in, gap 0.5 in, R1 = 12 in, 90 de... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
@@ -6456,6 +6458,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2306. Fixture-covered or reference-cadence: 2306 / 2306.
+Tile count: 2307. Fixture-covered or reference-cadence: 2307 / 2307.
 
 <!-- END tile-index-v14 -->

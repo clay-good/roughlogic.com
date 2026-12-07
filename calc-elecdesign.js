@@ -1058,3 +1058,70 @@ ELECDESIGN_RENDERERS["circuit-capacity-watts"] = _simpleRenderer({
   ],
   compute: computeCircuitCapacityWatts,
 });
+
+// spec-v2017 conductor-size-for-amps: the smallest copper or aluminum
+// conductor whose NEC Table 310.16 allowable ampacity (30 C ambient, not more
+// than three current-carrying conductors) covers a required ampacity, read in
+// the termination's temperature column per 110.14(C), and held to the 240.4(D)
+// small-conductor overcurrent limits. Rows: [size, 60 C, 75 C, 90 C].
+const _T310_16 = {
+  copper: [
+    ["14 AWG", 15, 20, 25], ["12 AWG", 20, 25, 30], ["10 AWG", 30, 35, 40], ["8 AWG", 40, 50, 55],
+    ["6 AWG", 55, 65, 75], ["4 AWG", 70, 85, 95], ["3 AWG", 85, 100, 115], ["2 AWG", 95, 115, 130],
+    ["1 AWG", 110, 130, 145], ["1/0 AWG", 125, 150, 170], ["2/0 AWG", 145, 175, 195], ["3/0 AWG", 165, 200, 225],
+    ["4/0 AWG", 195, 230, 260], ["250 kcmil", 215, 255, 290], ["300 kcmil", 240, 285, 320], ["350 kcmil", 260, 310, 350],
+    ["400 kcmil", 280, 335, 380], ["500 kcmil", 320, 380, 430],
+  ],
+  aluminum: [
+    ["12 AWG", 15, 20, 25], ["10 AWG", 25, 30, 35], ["8 AWG", 35, 40, 45], ["6 AWG", 40, 50, 55],
+    ["4 AWG", 55, 65, 75], ["3 AWG", 65, 75, 85], ["2 AWG", 75, 90, 100], ["1 AWG", 85, 100, 115],
+    ["1/0 AWG", 100, 120, 135], ["2/0 AWG", 115, 135, 150], ["3/0 AWG", 130, 155, 175], ["4/0 AWG", 150, 180, 205],
+    ["250 kcmil", 170, 205, 230], ["300 kcmil", 195, 230, 260], ["350 kcmil", 210, 250, 280], ["400 kcmil", 225, 270, 305],
+    ["500 kcmil", 260, 310, 350],
+  ],
+};
+// NEC 240.4(D): the largest overcurrent device on the small conductors.
+const _OCPD_240_4_D = { copper: { "14 AWG": 15, "12 AWG": 20, "10 AWG": 30 }, aluminum: { "12 AWG": 15, "10 AWG": 25 } };
+// dims: in { load_a: I, material: dimensionless, termination_c: dimensionless } out: { size: dimensionless, table_ampacity_a: I, column_c: dimensionless, ocpd_max_a: I }
+export function computeConductorSizeForAmps({ load_a = 40, material = "copper", termination_c = "auto" } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const rows = _T310_16[material];
+  if (!rows) return { error: "Material must be copper or aluminum." };
+  if (!(load_a > 0)) return { error: "Required ampacity must be positive (A)." };
+  const tc = String(termination_c);
+  if (!["auto", "60", "75"].includes(tc)) return { error: "Termination rating must be auto, 60, or 75 (C)." };
+  // 110.14(C)(1): at 100 A or less (or 14-1 AWG) the 60 C column unless listed
+  // for 75 C; above 100 A the 75 C column.
+  const column_c = tc === "auto" ? (load_a <= 100 + 1e-9 ? 60 : 75) : Number(tc);
+  const col = column_c === 60 ? 1 : 2;
+  const caps = _OCPD_240_4_D[material];
+  const fits = (row, c) => row[c] >= load_a - 1e-9 && !(row[0] in caps && caps[row[0]] < load_a - 1e-9);
+  const row = rows.find((r) => fits(r, col));
+  if (!row) return { error: "Above the 500 kcmil row of Table 310.16 (" + fmt(rows[rows.length - 1][col], 0) + " A in this column); run conductors in parallel (310.10(G)) or size from the full table." };
+  const ocpd_max_a = row[0] in caps ? caps[row[0]] : null;
+  const name = material === "copper" ? "copper" : "aluminum";
+  return {
+    size: row[0], table_ampacity_a: row[col], column_c, ocpd_max_a,
+    note: fmt(load_a, 0) + " A needs " + row[0] + " " + name + ", " + fmt(row[col], 0) + " A in the " + column_c + " C column of NEC Table 310.16. "
+      + (tc === "auto" ? (column_c === 60 ? "At 100 A or less the 60 C column applies unless every termination and the conductor are listed for 75 C (110.14(C)(1)(a)); most modern breakers and lugs are, so pick 75 to read that column. " : "Above 100 A the 75 C column applies (110.14(C)(1)(b)). ") : "")
+      + (ocpd_max_a !== null ? "240.4(D) limits " + row[0] + " " + name + " to a " + fmt(ocpd_max_a, 0) + " A breaker. " : "")
+      + "Enter the breaker rating or 125% of a continuous load, before any ambient or bundling derating (which starts from the 90 C column and must still land at or above the load). Voltage drop on a long run can call for a larger size. The NEC as adopted and the AHJ govern.",
+  };
+}
+export const conductorSizeForAmpsExample = { inputs: { load_a: 40, material: "copper", termination_c: "auto" } };
+ELECDESIGN_RENDERERS["conductor-size-for-amps"] = _simpleRenderer({
+  citation: "Citation: NEC 2023 Table 310.16 (allowable ampacities, not more than three current-carrying conductors, 30 C ambient), read in the termination's column per 110.14(C)(1), with the 240.4(D) small-conductor overcurrent limits (14 AWG Cu 15 A, 12 AWG Cu 20 A, 10 AWG Cu 30 A; 12 AWG Al 15 A, 10 AWG Al 25 A).",
+  example: conductorSizeForAmpsExample.inputs,
+  fields: [
+    { key: "load_a", label: "Required ampacity (A: breaker, or 125% of a continuous load)", kind: "number", default: 40, attrs: { step: "any", min: "0" } },
+    { key: "material", label: "Conductor", kind: "select", options: [{ value: "copper", label: "Copper" }, { value: "aluminum", label: "Aluminum" }], default: "copper" },
+    { key: "termination_c", label: "Termination rating", kind: "select", options: [{ value: "auto", label: "Auto (60 C to 100 A, 75 C above)" }, { value: "75", label: "75 C (listed lugs and breakers)" }, { value: "60", label: "60 C" }], default: "auto" },
+  ],
+  outputs: [
+    { key: "s", id: "csa-out-s", label: "Minimum conductor", value: (r) => r.size },
+    { key: "a", id: "csa-out-a", label: "Table ampacity", value: (r) => fmt(r.table_ampacity_a, 0) + " A (" + r.column_c + " C column)" },
+    { key: "o", id: "csa-out-o", label: "Small-conductor breaker limit", value: (r) => (r.ocpd_max_a === null ? "none (above 10 AWG)" : fmt(r.ocpd_max_a, 0) + " A max (240.4(D))") },
+    { key: "n", id: "csa-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeConductorSizeForAmps,
+});

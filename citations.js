@@ -9282,6 +9282,18 @@ export const CITATIONS = {
       { name: "Receptacle load outside dwellings", value: "180 VA per single or multiple receptacle on one yoke; dwelling general-purpose receptacles are in the 3 VA/ft2 general lighting load instead", source: "NEC 2023 220.14(I), 220.14(J)" },
     ],
   },
+  "conductor-size-for-amps": {
+    formula: "column = 60 C at 100 A or less, 75 C above (or as entered); size = the first Table 310.16 row, smallest first, whose ampacity in that column is at least the required ampacity and whose 240.4(D) overcurrent limit (where it has one) is at least it.",
+    edition: "NEC 2023 Table 310.16 (allowable ampacities of insulated conductors, not more than three current-carrying conductors in raceway, cable, or earth, 30 C ambient; values unchanged from the 2020 edition), 110.14(C)(1)(a) and (b) (termination temperature column), and 240.4(D) (small-conductor overcurrent protection).",
+    freeAccess: "The NEC is free to read (registration) at nfpa.org.",
+    governance: GOVERNANCE.electrical,
+    editionNote: "The required ampacity is the overcurrent device rating or, for a continuous load, 125% of it (210.19(A), 215.2(A)). Ambient temperature above 30 C, more than three current-carrying conductors (310.15(B), (C)), the 310.12 dwelling service and feeder allowance, motor and HVAC rules, and voltage drop are separate checks. Rows run 14 AWG to 500 kcmil copper and 12 AWG to 500 kcmil aluminum.",
+    assumptions: [
+      { name: "Termination column", value: "60 C at 100 A or less unless listed 75 C; 75 C above 100 A", source: "NEC 2023 110.14(C)(1)" },
+      { name: "Small-conductor breaker limit", value: "Cu 14/12/10 AWG: 15/20/30 A; Al 12/10 AWG: 15/25 A", source: "NEC 2023 240.4(D)" },
+      { name: "Table conditions", value: "30 C ambient, not more than three current-carrying conductors", source: "NEC 2023 Table 310.16" },
+    ],
+  },
   "fuse-let-through": {
     formula: "withstand_a = conductor_cmil x sqrt(0.0297 x log10((damage_temp_c + 234) / (initial_temp_c + 234)) / duration_s) (ICEA P-32-382; 0.0297 inside the root since 2026-09-19); withstand_i2t = withstand_a^2 x duration_s; margin = withstand_i2t / device let-through I2t; and separately, device peak let-through against equipment peak withstand.",
     edition: "Conductor thermal withstand by the public-domain ICEA / Onderdonk adiabatic relation (copper constants 0.0297 and 234), compared against the current-limiting device's published let-through I-squared-t and peak current, by name. The let-through values are read off the manufacturer's curve and entered. A series rating is a TESTED, listed, marked combination per NEC 240.86 and cannot be calculated from a let-through curve. The manufacturer's curves, the equipment's marked ratings, and the engineer of record govern.",

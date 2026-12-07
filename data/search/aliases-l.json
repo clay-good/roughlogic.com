@@ -117,6 +117,7 @@
     {"term":"how much water does a lawn need","target":"irrigation-zone-runtime","kind":"question"},
     {"term":"how many tomato plants per square foot","target":"plant-spacing-count","kind":"question"},
     {"term":"how many plants fit in a garden bed","target":"plant-spacing-count","kind":"question"},
+    {"term":"how many yards of fill dirt","target":"mulch-topsoil-volume","kind":"question"},
     {"term":"compost ratio","target":"compost-cn-blend","kind":"question"},
     {"term":"compost c:n ratio","target":"compost-cn-blend","kind":"industry"},
     {"term":"carbon to nitrogen ratio compost","target":"compost-cn-blend","kind":"industry"},
