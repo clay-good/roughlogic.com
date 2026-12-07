@@ -62869,3 +62869,13 @@ test("bounds: spec-v2012 computeCompoundInterest pins FV, APY, and the error sea
     assert.ok("error" in _ci2012(bad), JSON.stringify(bad));
   }
 });
+
+import { computeHayNeeded as _hn2013 } from "../../calc-agriculture.js";
+test("bounds: spec-v2013 computeHayNeeded pins the dry-matter balance and the error seams", () => {
+  const d = _hn2013({});
+  assert.equal(d.total_dm_lb, 54000);
+  assert.equal(d.bales, 61);
+  for (const bad of [{ head: -1 }, { intake_pct: 50 }, { days: 10000 }, { moisture_pct: -5 }, { waste_pct: 100 }]) {
+    assert.ok("error" in _hn2013(bad), JSON.stringify(bad));
+  }
+});

@@ -1,8 +1,8 @@
 {
- "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2302 of 2302 tiles.",
+ "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2303 of 2303 tiles.",
  "_updated": "2026-09-18",
  "_schema": "Each row: { tile_id, source_publisher, source_title, source_edition_or_year, source_section_or_page, verified_by, verified_on (ISO date), inputs (object), outputs (object: { name: { value, tolerance: { abs?, pct? } } }) }. Tolerance defaults per spec-v10 §5.3: code-table 1 percent or 1 unit-of-least-precision; first-principles 0.5 percent; standard-rounded sizes exact match.",
- "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2302 of 2302 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
+ "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2303 of 2303 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
  "rows": [
   {
    "tile_id": "ohms-law",
@@ -115083,6 +115083,21 @@
     "order_length_ft": { "value": 12, "tolerance": { "abs": 0 } },
     "rim_lf": { "value": 32, "tolerance": { "abs": 0 } },
     "joist_lf": { "value": 156, "tolerance": { "abs": 0 } }
+   }
+  },
+  {
+   "tile_id": "hay-needed",
+   "source_publisher": "first-principles (dry-matter balance; land-grant extension intake and waste ranges)",
+   "source_title": "bales = head x body weight x intake% x days / (bale weight x (1 - moisture) x (1 - waste))",
+   "source_edition_or_year": "intake about 2-2.5% of body weight; waste 10-40%",
+   "source_section_or_page": "10 x 1,200 lb x 2.5% x 180 d = 54,000 lb DM; bale 1,200 lb at 12% = 1,056 lb DM; 15% waste -> 60.16 -> 61 bales",
+   "verified_by": "rl",
+   "verified_on": "2026-12-07",
+   "inputs": { "head": 10, "body_weight_lb": 1200, "intake_pct": 2.5, "days": 180, "bale_weight_lb": 1200, "moisture_pct": 12, "waste_pct": 15 },
+   "outputs": {
+    "total_dm_lb": { "value": 54000, "tolerance": { "abs": 0.001 } },
+    "bale_dm_lb": { "value": 1056, "tolerance": { "abs": 0.001 } },
+    "bales": { "value": 61, "tolerance": { "abs": 0 } }
    }
   },
   {

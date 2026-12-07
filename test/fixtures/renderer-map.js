@@ -1685,6 +1685,7 @@ export const RENDERER_MAP = {
   "spray-drift-buffer": { module: "../../calc-agriculture.js", exportName: "AGRICULTURE_RENDERERS" },
   "sprayer-field-capacity": { module: "../../calc-agriculture.js", exportName: "AGRICULTURE_RENDERERS" },
   "hay-dry-matter": { module: "../../calc-agriculture.js", exportName: "AGRICULTURE_RENDERERS" },
+  "hay-needed": { module: "../../calc-agriculture.js", exportName: "AGRICULTURE_RENDERERS" },
   "sprinkler-precip-rate": { module: "../../calc-agriculture.js", exportName: "AGRICULTURE_RENDERERS" },
   "sprinkler-gpm-for-precip": { module: "../../calc-agriculture.js", exportName: "AGRICULTURE_RENDERERS" },
   "irrigation-zone-runtime": { module: "../../calc-agriculture.js", exportName: "AGRICULTURE_RENDERERS" },

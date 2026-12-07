@@ -16739,7 +16739,19 @@ export const CITATIONS = {
       { name: "Safe ceiling", value: "default 18%, the large-package ceiling; enter 20% for small squares; wetter hay heats and molds", source: "USDA NRCS / extension" },
       { name: "Combustion risk", value: "very wet, tightly stacked hay can heat enough to spontaneously combust; monitor and do not store tight above the ceiling", source: "extension guidance" },
     ],
+  },  "hay-needed": {
+    formula: "dry matter per head per day = body weight x intake%; total = head x that x days; bales = ceil(total / (bale weight x (1 - moisture) x (1 - waste))); tons as fed = total / (1 - moisture) / (1 - waste) / 2000.",
+    edition: "First-principles dry-matter balance with land-grant extension forage guidance (daily dry-matter intake near 2 to 2.5% of body weight for beef cows and horses; storage and feeding losses of 10 to 40%), by name; no edition cycle.",
+    freeAccess: "The balance is public; intake and waste are entered. A forage test and the local extension office govern the ration.",
+    governance: GOVERNANCE.general,
+    editionNote: "Intake rises for lactating, growing, or cold-stressed animals and falls for poor-quality hay; waste depends on storage (barn vs. outside, net wrap) and the feeder.",
+    assumptions: [
+      { name: "Dry-matter intake", value: "about 2 to 2.5% of body weight a day (entered)", source: "land-grant extension forage guidance" },
+      { name: "Waste", value: "10 to 40% storage plus feeding loss (entered)", source: "land-grant extension feeding trials" },
+      { name: "Bale dry matter", value: "bale weight x (1 - moisture)", source: "first principles" },
+    ],
   },
+
   "sprinkler-gpm-for-precip": {
     formula: "required_gpm = target_precip_in_hr x zone_ft2 / 96.3, the inverse of precip_in_hr = 96.3 x zone_gpm / zone_ft2 (the 96.3 constant = 231 in^3/gal / 144 in^2/ft^2 x 60 min/hr spreads 1 gpm over 1 ft^2).",
     edition: "First-principles precipitation-rate relation with the Irrigation Association design references and the Rain Bird / Hunter design manuals (by name), solved for the flow; no edition cycle.",

@@ -8809,6 +8809,41 @@
    "kind": "question"
   },
   {
+   "term": "how many bales of hay do i need",
+   "target": "hay-needed",
+   "kind": "question"
+  },
+  {
+   "term": "how much hay for the winter",
+   "target": "hay-needed",
+   "kind": "question"
+  },
+  {
+   "term": "how much hay does a cow eat",
+   "target": "hay-needed",
+   "kind": "question"
+  },
+  {
+   "term": "how much hay does a horse eat per day",
+   "target": "hay-needed",
+   "kind": "question"
+  },
+  {
+   "term": "round bales per cow per winter",
+   "target": "hay-needed",
+   "kind": "question"
+  },
+  {
+   "term": "hay needed for cattle",
+   "target": "hay-needed",
+   "kind": "question"
+  },
+  {
+   "term": "how much hay for cows",
+   "target": "hay-needed",
+   "kind": "question"
+  },
+  {
    "term": "how much house can i afford",
    "target": "dti",
    "kind": "question"

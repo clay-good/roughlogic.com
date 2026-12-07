@@ -2493,6 +2493,59 @@ function renderHayDryMatter(inputRegion, outputRegion, citationEl) {
 }
 AGRICULTURE_RENDERERS["hay-dry-matter"] = renderHayDryMatter;
 
+// --- spec-v2013: hay-needed ---
+// How many bales carry a herd through a feeding period. Daily dry-matter
+// intake is a share of body weight (beef cows and horses about 2 to 2.5%,
+// land-grant extension rule of thumb, entered); a bale's dry matter is its
+// weight x (1 - moisture); storage and feeding waste is entered (10 to 40%
+// across extension feeding trials, depending on storage and feeder).
+// dims: in { head: dimensionless, body_weight_lb: M, intake_pct: dimensionless, days: T, bale_weight_lb: M, moisture_pct: dimensionless, waste_pct: dimensionless } out: { dm_per_head_day_lb: M T^-1, total_dm_lb: M, bale_dm_lb: M, bales: dimensionless, tons_as_fed: M, bales_per_week: T^-1 }
+export function computeHayNeeded({ head = 10, body_weight_lb = 1200, intake_pct = 2.5, days = 180, bale_weight_lb = 1200, moisture_pct = 12, waste_pct = 15 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(head > 0)) return { error: "Number of animals must be positive." };
+  if (!(body_weight_lb > 0)) return { error: "Body weight must be positive (lb)." };
+  if (!(intake_pct > 0) || intake_pct > 5) return { error: "Daily dry-matter intake must be above 0 and at most 5% of body weight." };
+  if (!(days > 0) || days > 3650) return { error: "Days on hay must be positive and at most 3,650." };
+  if (!(bale_weight_lb > 0)) return { error: "Bale weight must be positive (lb)." };
+  if (!(moisture_pct >= 0) || moisture_pct >= 100) return { error: "Bale moisture must be at least 0 and below 100%." };
+  if (!(waste_pct >= 0) || waste_pct > 90) return { error: "Waste must be from 0 to 90%." };
+  const dm_per_head_day_lb = body_weight_lb * intake_pct / 100;
+  const total_dm_lb = head * dm_per_head_day_lb * days;
+  const bale_dm_lb = bale_weight_lb * (1 - moisture_pct / 100);
+  const fed_fraction = 1 - waste_pct / 100;
+  const bales = Math.ceil(total_dm_lb / (bale_dm_lb * fed_fraction) - 1e-9);
+  const tons_as_fed = total_dm_lb / (1 - moisture_pct / 100) / fed_fraction / 2000;
+  const bales_per_week = 7 * head * dm_per_head_day_lb / (bale_dm_lb * fed_fraction);
+  if (![dm_per_head_day_lb, total_dm_lb, bale_dm_lb, tons_as_fed, bales_per_week].every(Number.isFinite)) return { error: "Hay math is not a finite value." };
+  return {
+    dm_per_head_day_lb, total_dm_lb, bale_dm_lb, bales, tons_as_fed, bales_per_week,
+    note: "Each animal eats about " + fmt(intake_pct, 1) + "% of its body weight in dry matter a day, " + fmt(dm_per_head_day_lb, 1) + " lb. A " + fmt(bale_weight_lb, 0) + " lb bale at " + fmt(moisture_pct, 0) + "% moisture holds " + fmt(bale_dm_lb, 0) + " lb of dry matter, and " + fmt(waste_pct, 0) + "% is lost to storage and feeding waste. "
+      + "Lactating cows, growing animals, and cold weather eat more; poor hay is eaten less and may need supplement. A forage test and the local extension office govern the ration.",
+  };
+}
+export const hayNeededExample = { inputs: { head: 10, body_weight_lb: 1200, intake_pct: 2.5, days: 180, bale_weight_lb: 1200, moisture_pct: 12, waste_pct: 15 } };
+const renderHayNeeded = _v23SimpleRenderer({
+  citation: "Citation: dry-matter balance -- bales = head x body weight x intake % x days / (bale weight x (1 - moisture) x (1 - waste)) -- with daily dry-matter intake near 2 to 2.5% of body weight for beef cows and horses and storage-plus-feeding losses of 10 to 40%, per land-grant extension forage guidance (by name). Both are entered.",
+  example: hayNeededExample.inputs,
+  fields: [
+    { key: "head", label: "Number of animals", kind: "number", default: 10, attrs: { step: "1", min: "0" } },
+    { key: "body_weight_lb", label: "Average body weight (lb)", kind: "number", default: 1200, attrs: { step: "any", min: "0" } },
+    { key: "intake_pct", label: "Daily dry-matter intake (% of body weight, about 2 to 2.5)", kind: "number", default: 2.5, attrs: { step: "any", min: "0", max: "5" } },
+    { key: "days", label: "Days on hay", kind: "number", default: 180, attrs: { step: "any", min: "0", max: "3650" } },
+    { key: "bale_weight_lb", label: "Bale weight (lb)", kind: "number", default: 1200, attrs: { step: "any", min: "0" } },
+    { key: "moisture_pct", label: "Bale moisture (%)", kind: "number", default: 12, attrs: { step: "any", min: "0", max: "99" } },
+    { key: "waste_pct", label: "Storage and feeding waste (%)", kind: "number", default: 15, attrs: { step: "any", min: "0", max: "90" } },
+  ],
+  outputs: [
+    { key: "b", id: "hn-out-b", label: "Bales needed", value: (r) => fmt(r.bales, 0) + (fmt(r.bales, 0) === "1" ? " bale" : " bales") + " (" + fmt(r.tons_as_fed, 1) + " tons as fed)" },
+    { key: "w", id: "hn-out-w", label: "Bales a week", value: (r) => fmt(r.bales_per_week, 1) },
+    { key: "d", id: "hn-out-d", label: "Dry matter", value: (r) => fmt(r.dm_per_head_day_lb, 1) + " lb per animal a day; " + fmt(r.total_dm_lb, 0) + " lb in all" },
+    { key: "n", id: "hn-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeHayNeeded,
+});
+AGRICULTURE_RENDERERS["hay-needed"] = renderHayNeeded;
+
 // =====================================================================
 // spec-v207..v211 (Group L) - landscape irrigation and planting install
 // cluster: precipitation rate, zone runtime, drip flow, plant spacing,
