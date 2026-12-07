@@ -405,6 +405,7 @@ export const TOOLS = [
   {"id":"upgrade-roi","name":"Upgrade ROI / Payback","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Simple payback and NPV over the entered horizon (default 10 years) at a user-supplied discount rate."},
   {"id":"mileage-cost","name":"Mileage and Fuel Cost","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Gallons, fuel cost, and IRS reimbursement from miles and MPG."},
   {"id":"overtime","name":"Overtime Hours","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Regular, overtime, and double-time pay breakdown."},
+  {"id":"hourly-to-salary","name":"Hourly to Salary","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"An hourly rate as annual, monthly, biweekly, and weekly pay, or an annual salary back to its hourly rate.","more":1},
   {"id":"per-diem","name":"Per-Diem (GSA)","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Federal per-diem lodging or M&IE rate by state."},
   {"id":"geometry","name":"Geometry Pack","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Circle, ellipse (Ramanujan), hexagon, sphere."},
   {"id":"dilution","name":"Dilution / Mixing Ratio","group":"G","trades":["electrical","plumbing","hvac","restoration","carpentry","fire"],"desc":"Concentrate volume and diluent volume from target strength."},

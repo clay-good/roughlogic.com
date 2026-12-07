@@ -8809,6 +8809,36 @@
    "kind": "question"
   },
   {
+   "term": "hourly to salary",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "salary to hourly",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "how much is 25 an hour a year",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "what is my hourly rate from my salary",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "annual salary calculator",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "how much do i make a year",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
    "term": "compost ratio",
    "target": "compost-cn-blend",
    "kind": "question"

@@ -3346,3 +3346,46 @@ CROSS_RENDERERS["radiant-heat-exchange"] = _simpleRendererG({
   ],
   compute: computeRadiantHeatExchange,
  attrs: { min: "0" } });
+
+// spec-v2015 hourly-to-salary: an hourly rate to annual, monthly, biweekly,
+// and weekly pay, or an annual salary back to its hourly rate. Paid hours a
+// year = hours per week x paid weeks per year (40 x 52 = 2,080, the
+// conventional full-time year; federal pay divides by 2,087 under 5 U.S.C.
+// 5504(b), an average that counts leap years).
+// dims: in { hourly_rate: dimensionless, hours_per_week: T, weeks_per_year: dimensionless, annual_salary: dimensionless } out: { hourly: dimensionless, annual: dimensionless, monthly: dimensionless, biweekly: dimensionless, weekly: dimensionless, hours_per_year: T }
+export function computeHourlyToSalary({ hourly_rate = 25, hours_per_week = 40, weeks_per_year = 52, annual_salary = 0 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(hours_per_week > 0) || hours_per_week > 168) return { error: "Hours per week must be above 0 and at most 168." };
+  if (!(weeks_per_year > 0) || weeks_per_year > 52.18) return { error: "Paid weeks per year must be above 0 and at most 52.18." };
+  if (!(annual_salary >= 0)) return { error: "Annual salary cannot be negative (enter 0 to convert from the hourly rate)." };
+  const hours_per_year = hours_per_week * weeks_per_year;
+  const fromSalary = annual_salary > 0;
+  if (!fromSalary && !(hourly_rate > 0)) return { error: "Enter an hourly rate, or an annual salary to convert to hourly." };
+  const annual = fromSalary ? annual_salary : hourly_rate * hours_per_year;
+  const hourly = fromSalary ? annual_salary / hours_per_year : hourly_rate;
+  if (![annual, hourly].every(Number.isFinite)) return { error: "Pay math is not a finite value." };
+  return {
+    hourly, annual, monthly: annual / 12, biweekly: annual / 26, weekly: hourly * hours_per_week, hours_per_year,
+    direction: fromSalary ? "salary_to_hourly" : "hourly_to_salary",
+    note: fmt(hours_per_week, 1) + " hours a week for " + fmt(weeks_per_year, 1) + " paid weeks is " + fmt(hours_per_year, 0) + " paid hours a year (40 x 52 = 2,080 is the standard full-time year). "
+      + "Count paid vacation and holidays as paid weeks; count unpaid time off out. This is gross pay before taxes, benefits, and deductions, and overtime is not included.",
+  };
+}
+export const hourlyToSalaryExample = { inputs: { hourly_rate: 25, hours_per_week: 40, weeks_per_year: 52, annual_salary: 0 } };
+CROSS_RENDERERS["hourly-to-salary"] = _simpleRendererG({
+  citation: "Citation: annual pay = hourly rate x hours per week x paid weeks per year, and hourly = annual / those hours, with 40 x 52 = 2,080 hours the conventional full-time year (federal pay uses 2,087 under 5 U.S.C. 5504(b), by name). Free at uscode.house.gov.",
+  example: hourlyToSalaryExample.inputs,
+  fields: [
+    { key: "hourly_rate", label: "Hourly rate ($)", kind: "number", default: 25, attrs: { step: "any", min: "0" } },
+    { key: "hours_per_week", label: "Hours per week", kind: "number", default: 40, attrs: { step: "any", min: "0", max: "168" } },
+    { key: "weeks_per_year", label: "Paid weeks per year", kind: "number", default: 52, attrs: { step: "any", min: "0", max: "52.18" } },
+    { key: "annual_salary", label: "Annual salary ($, 0 to convert from the hourly rate)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "a", id: "hts-out-a", label: "Annual", value: (r) => "$" + fmt(r.annual, 2) },
+    { key: "h", id: "hts-out-h", label: "Hourly", value: (r) => "$" + fmt(r.hourly, 2) + " an hour" },
+    { key: "p", id: "hts-out-p", label: "Per paycheck", value: (r) => "$" + fmt(r.monthly, 2) + " monthly, $" + fmt(r.biweekly, 2) + " biweekly, $" + fmt(r.weekly, 2) + " weekly" },
+    { key: "n", id: "hts-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeHourlyToSalary,
+});

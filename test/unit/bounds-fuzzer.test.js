@@ -62889,3 +62889,12 @@ test("bounds: spec-v2014 computeCompostCnBlend pins the mass balance and the err
     assert.ok("error" in _ccb2014(bad), JSON.stringify(bad));
   }
 });
+
+import { computeHourlyToSalary as _hts2015 } from "../../calc-cross.js";
+test("bounds: spec-v2015 computeHourlyToSalary pins 2,080 hours and the error seams", () => {
+  assert.equal(_hts2015({}).annual, 52000);
+  assert.ok(Math.abs(_hts2015({ annual_salary: 52000 }).hourly - 25) < 1e-12);
+  for (const bad of [{ hourly_rate: -5 }, { hours_per_week: -1 }, { weeks_per_year: 0 }, { annual_salary: -100 }]) {
+    assert.ok("error" in _hts2015(bad), JSON.stringify(bad));
+  }
+});

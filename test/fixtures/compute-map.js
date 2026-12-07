@@ -243,6 +243,7 @@ export const COMPUTE_MAP = {
   "rafter": { module: "../../calc-construction.js", fn: "computeRafter" },
   "breaker-sizing": { module: "../../calc-electrical.js", fn: "computeBreakerSize" },
   "overtime": { module: "../../calc-cross.js", fn: "computeOvertime" },
+  "hourly-to-salary": { module: "../../calc-cross.js", fn: "computeHourlyToSalary" },
   "upgrade-roi": { module: "../../calc-cross.js", fn: "computeUpgradeROI" },
   "trench-slope": { module: "../../calc-cross.js", fn: "computeTrenchSlope" },
   "rainwater-yield": { module: "../../calc-cross.js", fn: "computeRainwaterYield" },

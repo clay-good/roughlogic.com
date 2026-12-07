@@ -6605,7 +6605,19 @@ export const CITATIONS = {
     assumptions: [
       { name: "FLSA threshold", value: "40 hr/week federal; state daily thresholds may apply (CA / AK / NV 8 hr/day)", source: "29 USC 207 + state codes" },
     ],
+  },  "hourly-to-salary": {
+    formula: "hours per year = hours per week x paid weeks per year; annual = hourly x hours per year (or hourly = annual / hours per year); monthly = annual / 12; biweekly = annual / 26; weekly = hourly x hours per week.",
+    edition: "Pay-period arithmetic with the conventional 2,080-hour full-time year (40 x 52); federal pay instead divides by 2,087 under 5 U.S.C. 5504(b), by name.",
+    freeAccess: "5 U.S.C. 5504 is free to read at uscode.house.gov.",
+    governance: GOVERNANCE.general,
+    editionNote: "Gross pay only: taxes, benefits, deductions, and overtime are not included. Paid vacation and holidays count as paid weeks; unpaid time off does not.",
+    assumptions: [
+      { name: "Full-time year", value: "40 x 52 = 2,080 hours (entered)", source: "conventional payroll practice" },
+      { name: "Federal divisor", value: "2,087 hours", source: "5 U.S.C. 5504(b)" },
+      { name: "Gross pay", value: "before taxes and deductions, no overtime", source: "pay-period arithmetic" },
+    ],
   },
+
   "per-diem": {
     formula: "Lodging + M&IE looked up by state. GSA publishes per-diem by LOCALITY (county or city), not by state: there is one standard CONUS rate plus several hundred non-standard localities set above it. The bundled per-state values approximate standard CONUS, raised where a state is broadly above it (DC, NY, MA, HI and similar).",
     edition: "GSA Federal Travel Regulation per-diem rates; the fiscal year is selected by date (FY2026 / FY2027). FY2026 (effective 2025-10-01): standard CONUS $110 lodging / $68 M&IE, through 2026-09-30. FY2027 (effective 2026-10-01): standard lodging $113, applied to the states carried at the standard rate. M&IE figures are the published tier values ($68 / $74 / $80 / $86 / $92), unchanged in FY2027.",

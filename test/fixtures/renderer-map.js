@@ -1324,6 +1324,7 @@ export const RENDERER_MAP = {
   "upgrade-roi": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "mileage-cost": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "overtime": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
+  "hourly-to-salary": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "per-diem": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "geometry": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "dilution": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
