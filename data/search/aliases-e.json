@@ -496,6 +496,8 @@
     {"term":"how many floor joists do i need","target":"joist-count","kind":"question"},
     {"term":"how many joists for a 12x16 deck","target":"joist-count","kind":"question"},
     {"term":"joist count","target":"joist-count","kind":"question"},
+    {"term":"how much does a cubic foot of snow weigh","target":"roof-snow-ice-weight","kind":"question"},
+    {"term":"how much snow can my roof hold","target":"roof-snow-ice-weight","kind":"question"},
     {"term":"how much does a sheet of drywall weigh","target":"gypsum-board-weight","kind":"question"},
     {"term":"weight of a sheet of 5/8 drywall","target":"gypsum-board-weight","kind":"question"},
     {"term":"gypsum board weight","target":"gypsum-board-weight","kind":"industry"},

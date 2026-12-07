@@ -8749,6 +8749,41 @@
    "kind": "question"
   },
   {
+   "term": "how much salt for a driveway",
+   "target": "ice-melt-working-temperature",
+   "kind": "question"
+  },
+  {
+   "term": "how many pounds of ice melt per square foot",
+   "target": "ice-melt-working-temperature",
+   "kind": "question"
+  },
+  {
+   "term": "how much ice melt do i need",
+   "target": "ice-melt-working-temperature",
+   "kind": "question"
+  },
+  {
+   "term": "how many tomato plants per square foot",
+   "target": "plant-spacing-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many plants fit in a garden bed",
+   "target": "plant-spacing-count",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a cubic foot of snow weigh",
+   "target": "roof-snow-ice-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much snow can my roof hold",
+   "target": "roof-snow-ice-weight",
+   "kind": "question"
+  },
+  {
    "term": "how much does a sheet of drywall weigh",
    "target": "gypsum-board-weight",
    "kind": "question"

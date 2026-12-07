@@ -115,6 +115,8 @@
     {"term":"how much seed to overseed a lawn","target":"lawn-seed-rate","kind":"question"},
     {"term":"grass seed calculator","target":"lawn-seed-rate","kind":"question"},
     {"term":"how much water does a lawn need","target":"irrigation-zone-runtime","kind":"question"},
+    {"term":"how many tomato plants per square foot","target":"plant-spacing-count","kind":"question"},
+    {"term":"how many plants fit in a garden bed","target":"plant-spacing-count","kind":"question"},
     {"term":"acre feet irrigation","target":"irrigation-requirement","kind":"industry"},
     {"term":"crop water requirement","target":"irrigation-requirement","kind":"industry"},
     {"term":"evapotranspiration irrigation","target":"irrigation-requirement","kind":"adjacent"},
