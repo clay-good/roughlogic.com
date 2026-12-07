@@ -52,7 +52,6 @@ export const BESPOKE_OUTPUT_UNITS = {
   "belt-hp-transmitted": {"power_hp":{"prefix":"","suffix":" HP","digits":2},"belt_speed_fpm":{"prefix":"","suffix":" ft/min","digits":0},"effective_tension_lb":{"prefix":"","suffix":" lb","digits":1}},
   "belt-pulley": {"belt_length_in":{"prefix":"","suffix":" in","digits":2}},
   "bend-springback": {"springback_factor_ks":{"prefix":"","suffix":" (Ri/Rf)","digits":4}},
-  "bends-between-pulls": {"total_deg":{"prefix":"","suffix":" deg","digits":0}},
   "bernoulli-head": {"H_ft":{"prefix":"","suffix":" ft of fluid","digits":2}},
   "bifacial-pv-gain": {"bifacial_gain_pct":{"prefix":"","suffix":" %","digits":2},"effective_power_w":{"prefix":"","suffix":" W","digits":1}},
   "blended-mortgage-rate": {"combined":{"prefix":"$","suffix":"","digits":0},"monthly_interest":{"prefix":"$","suffix":"/mo","digits":0}},

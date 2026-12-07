@@ -5268,9 +5268,9 @@ function _v185renderBendsBetweenPulls(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: NEC 2023 358.26 (EMT) and the matching .26 sections of the Chapter 3 raceway articles - no more than 360 degrees of total bend (four quarter bends) between pull points. Offsets and saddles count every bend they contain. The AHJ governs. Free at nfpa.org/freeaccess.";
   const fields = [];
   const defaults = ["90", "90", "45", "45", "0", "0"];
+  const _BBP_ORD = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"];
   for (let i = 0; i < 6; i++) {
-    const f = makeNumber("Bend " + (i + 1) + " (deg)", "bbp-" + i, { step: "any", min: "0", value: defaults[i] });
-    f.input.value = defaults[i];
+    const f = makeNumber(_BBP_ORD[i] + " bend (deg)", "bbp-" + i, { step: "any", min: "0" });
     fields.push(f);
     inputRegion.appendChild(f.wrap);
   }
@@ -5296,6 +5296,26 @@ function _v185renderBendsBetweenPulls(inputRegion, outputRegion, citationEl) {
   for (const f of fields) f.input.addEventListener("input", update);
 }
 ELECTRICAL_RENDERERS["bends-between-pulls"] = _v185renderBendsBetweenPulls;
+// Loop-built boxes the static schema extractor cannot read; written out here
+// to match the makeNumber calls above (each bend at least 0). The boxes open
+// empty; the Example button fills 90/90/45/45.
+_v185renderBendsBetweenPulls.schema = {
+  inputs: [
+    { key: "bend1_deg", label: "First bend (deg)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "bend2_deg", label: "Second bend (deg)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "bend3_deg", label: "Third bend (deg)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "bend4_deg", label: "Fourth bend (deg)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "bend5_deg", label: "Fifth bend (deg)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+    { key: "bend6_deg", label: "Sixth bend (deg)", kind: "number", options: null, default: null, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "total_deg", label: "Total bend (deg)", unit: null, format: (r) => fmt(r.total_deg, 0) + " deg" },
+    { key: "quarter_bends_eq", label: "Equivalent quarter bends", unit: null, format: (r) => fmt(r.quarter_bends_eq, 2) },
+    { key: "verdict", label: "Verdict", unit: null, format: (r) => r.verdict },
+    { key: "note", label: "Note", unit: null, format: (r) => r.note },
+  ],
+  citation: "Citation: NEC 2023 358.26 (EMT) and the matching .26 sections of the Chapter 3 raceway articles - no more than 360 degrees of total bend (four quarter bends) between pull points. Offsets and saddles count every bend they contain. The AHJ governs. Free at nfpa.org/freeaccess.",
+};
 
 // =====================================================================
 // spec-v186 - Group A: Electrical (1 tile)

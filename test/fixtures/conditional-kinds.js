@@ -13,7 +13,6 @@ export const CONDITIONAL_KINDS = {
   "alternate-readability": {"text":"text"},
   "bar-nesting": {"cut_list":"text"},
   "base-converter": {"value":"text"},
-  "bends-between-pulls": {"bend1_deg":"number","bend2_deg":"number","bend3_deg":"number","bend4_deg":"number","bend5_deg":"number","bend6_deg":"number"},
   "chi-square-gof": {"expected":"text","observed":"text"},
   "chi-square-independence": {"table_text":"text"},
   "codon-table": {"sequence":"text"},

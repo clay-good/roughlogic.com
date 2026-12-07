@@ -72,7 +72,6 @@ export const BESPOKE_OUTPUT_LABELS = {
   "belt-hp-transmitted": {"power_hp":"Power transmitted","belt_speed_fpm":"Belt speed","effective_tension_lb":"Effective (net) tension","note":"Note"},
   "belt-pulley": {"belt_length_in":"Belt length","driven_rpm":"Driven RPM","belt_speed_fpm":"Belt speed"},
   "bend-springback": {"springback_factor_ks":"Springback factor Ks","final_radius_in":"Released (final) radius"},
-  "bends-between-pulls": {"total_deg":"Total bend (deg)","quarter_bends_eq":"Equivalent quarter bends","verdict":"Verdict","note":"Note"},
   "bernoulli-head": {"H_ft":"Total head","note":"Note"},
   "bifacial-pv-gain": {"bifacial_gain_pct":"Bifacial gain","effective_power_w":"Effective power"},
   "blended-mortgage-rate": {"blended_rate":"Blended rate","combined":"Combined balance","monthly_interest":"Total monthly interest","note":"Note"},
