@@ -605,8 +605,10 @@ test("query-fill: hp and volts fill their dropdowns, pitch and counts read as wr
   const w = queryFill("2 corners 3 openings", wall).filled;
   assert.deepEqual([w.corners, w.openings, w.studs_per_corner], ["2", "3", undefined]);
   // A conversion nobody named is flagged for the door.
-  const r = queryFill("200 ft", [num("dbh_in", "Trunk diameter", "in")]);
-  assert.deepEqual(r.converted, ["dbh_in"]);
+  const r = queryFill("200 ft", [num("height_in", "Trunk height", "in")]);
+  assert.deepEqual(r.converted, ["height_in"]);
+  // Feet into an inch diameter box need the diameter said (2026-12-08).
+  assert.deepEqual(queryFill("200 ft", [num("dbh_in", "Trunk diameter", "in")]).filled, {});
 });
 
 // 2026-11-16: a label that IS a unit word declares it -- an allowlist, since

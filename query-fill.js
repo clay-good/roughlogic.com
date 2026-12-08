@@ -550,6 +550,12 @@ export function queryFill(query, rows, opts) {
   if (selectRows.some((r) => r.o.includes("cmu_8x8x16")) && !/\b8\s*x\s*16\s*x\s*16\b/i.test(query)) {
     query = String(query).replace(/\b(?:(?:cinder|concrete|cmu)\s+)?blocks?\b/i, "cmu_8x8x16");
   }
+  // "the hypotenuse of a 3 4 triangle" on a find-diagonal tile is its two
+  // sides (2026-12-08: layout-squaring read neither).
+  if (selectRows.some((r) => r.o.includes("find-diagonal")) && numberRows.some((r) => r.d === "side_a") && numberRows.some((r) => r.d === "side_b")) {
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:,|and|by|x)?\s*(\d+(?:\.\d+)?)\s+(?:right\s+)?triangle\b/i,
+      (m, a, b) => `find-diagonal side a ${a}, side b ${b}`);
+  }
   // "500 bricks" on a unit-count tile is the count and the brick kind
   // (2026-12-08: mortar-mix read nothing).
   const kind = selectRows.find((r) => r.o.includes("brick"));
@@ -1944,6 +1950,10 @@ export function queryFill(query, rows, opts) {
       const foreign = (w) => w && !TERM_STOPWORDS.has(w) && !NON_UNIT_WORDS.has(w) && !ASKING.has(w) && canonicalUnit(w) === null &&
         !t.has(w) && !t.has(w.replace(/s$/, ""));
       if (foreign(before && before[1]) || foreign(after && after[1])) return;
+      // Feet into an inch diameter or thickness box needs that measure said:
+      // "a pump for 10 gpm at 50 feet" is a head, not a 600 in pipe (2026-12-08).
+      if (rowUnit(candidates[0]) === "in" && qtyUnit === "ft" && /\b(diameter|thickness|bore)\b/i.test(candidates[0].l || "") &&
+          !/\b(diameter|dia|across|round|pipe|thick|bore|wide)\b/i.test(text)) return;
     }
     const value = valueFor(qty, candidates[0], text, labelWords);
     if (value === null) return;

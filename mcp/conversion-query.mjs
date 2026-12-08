@@ -112,8 +112,9 @@ const NUM = "(-?\\d[\\d,]*(?:\\.\\d+)?(?:\\s*/\\s*\\d+)?|-?\\.\\d+)";
 const ONE = "(a|an|one|1)";
 
 const SHAPES = [
-  // "convert 100 psi to bar", "50 feet in meters", "what is 20 c in f"
-  { re: new RegExp(`^(?:(?:convert|change|what\\s+is|what's|whats)\\s+)?${NUM}\\s*${UNIT}\\s+(?:to|in|into|as|=|equals|is\\s+how\\s+many|in\\s+terms\\s+of)\\s+${UNIT}$`), v: 1, from: 2, to: 3 },
+  // "convert 100 psi to bar", "50 feet in meters", "what is 20 c in f",
+  // "how fast is 100 km/h in mph"
+  { re: new RegExp(`^(?:(?:convert|change|what\\s+is|what's|whats|how\\s+(?:fast|far|long|heavy|hot|cold|big|much)\\s+is)\\s+)?${NUM}\\s*${UNIT}\\s+(?:to|in|into|as|=|equals|is\\s+how\\s+many|in\\s+terms\\s+of)\\s+${UNIT}$`), v: 1, from: 2, to: 3 },
   // "how many square feet in an acre", "how many feet are in a mile"
   { re: new RegExp(`^how\\s+many\\s+${UNIT}\\s+(?:are\\s+|is\\s+)?(?:in|per)\\s+(?:${ONE}|${NUM})\\s*${UNIT}$`), to: 1, one: 2, v: 3, from: 4 },
   // "how many feet is 50 meters"

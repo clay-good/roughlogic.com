@@ -8929,6 +8929,26 @@
    "kind": "question"
   },
   {
+   "term": "what size pump for",
+   "target": "pump-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "pump size for gpm at feet",
+   "target": "pump-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "hypotenuse of a",
+   "target": "layout-squaring",
+   "kind": "question"
+  },
+  {
+   "term": "hypotenuse of a right triangle",
+   "target": "layout-squaring",
+   "kind": "question"
+  },
+  {
    "term": "downspouts for feet of gutter",
    "target": "gutter-downspout-takeoff",
    "kind": "question"
