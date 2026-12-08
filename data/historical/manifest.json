@@ -1,96 +1,96 @@
 {
   "name": "historical",
-  "version": "2026-12-01",
-  "fetched": "2026-12-01",
-  "edition": "Modeled after BLS PPI / EIA / USDA NASS / FRED federal series (series IDs named verbatim; the monthly values are generated from an in-tree anchor, not downloaded -- the build fetches nothing); built 2026-12-01. Build fails if any shard's latest point is more than 30 days behind the build date.",
-  "asOf": "2026-12-01",
+  "version": "2026-12-08",
+  "fetched": "2026-12-08",
+  "edition": "Modeled after BLS PPI / EIA / USDA NASS / FRED federal series (series IDs named verbatim; the monthly values are generated from an in-tree anchor, not downloaded -- the build fetches nothing); built 2026-12-08. Build fails if any shard's latest point is more than 30 days behind the build date.",
+  "asOf": "2026-12-08",
   "refresh_cadence": "monthly",
   "shards": [
     {
       "file": "commodities/copper.json",
       "name": "BLS PPI WPU102502 (Index 1982=100)",
-      "gzip_size_bytes": 600
+      "gzip_size_bytes": 602
     },
     {
       "file": "commodities/aluminum.json",
       "name": "BLS PPI WPU102501 (Index 1982=100)",
-      "gzip_size_bytes": 600
+      "gzip_size_bytes": 601
     },
     {
       "file": "commodities/structural-steel.json",
       "name": "BLS PPI WPU101704 (Index Jun 1982=100)",
-      "gzip_size_bytes": 605
+      "gzip_size_bytes": 606
     },
     {
       "file": "commodities/rebar.json",
       "name": "BLS PPI WPU1074051 (Index 1982=100)",
-      "gzip_size_bytes": 604
+      "gzip_size_bytes": 606
     },
     {
       "file": "commodities/framing-lumber.json",
       "name": "BLS PPI WPU081 (Index 1982=100)",
-      "gzip_size_bytes": 593
+      "gzip_size_bytes": 595
     },
     {
       "file": "commodities/osb.json",
       "name": "BLS PPI WPU083 (Index 1982=100)",
-      "gzip_size_bytes": 603
+      "gzip_size_bytes": 605
     },
     {
       "file": "commodities/drywall.json",
       "name": "BLS PPI WPU137 (Index 1982=100)",
-      "gzip_size_bytes": 585
+      "gzip_size_bytes": 587
     },
     {
       "file": "commodities/asphalt.json",
       "name": "BLS PPI WPU058102 (Index Jun 1985=100)",
-      "gzip_size_bytes": 591
+      "gzip_size_bytes": 593
     },
     {
       "file": "commodities/diesel.json",
       "name": "EIA PET.EMD_EPD2D_PTE_NUS_DPG.M (USD/gal)",
-      "gzip_size_bytes": 594
+      "gzip_size_bytes": 596
     },
     {
       "file": "commodities/gasoline.json",
       "name": "EIA PET.EMM_EPMR_PTE_NUS_DPG.M (USD/gal)",
-      "gzip_size_bytes": 584
+      "gzip_size_bytes": 586
     },
     {
       "file": "commodities/natural-gas.json",
       "name": "EIA NG.N3050US3.M (USD/Mcf)",
-      "gzip_size_bytes": 596
+      "gzip_size_bytes": 598
     },
     {
       "file": "commodities/wheat.json",
       "name": "USDA NASS WHEAT - PRICE RECEIVED, MEASURED IN $ / BU (USD/bushel)",
-      "gzip_size_bytes": 623
+      "gzip_size_bytes": 626
     },
     {
       "file": "commodities/corn.json",
       "name": "USDA NASS CORN, GRAIN - PRICE RECEIVED, MEASURED IN $ / BU (USD/bushel)",
-      "gzip_size_bytes": 619
+      "gzip_size_bytes": 621
     },
     {
       "file": "commodities/soybeans.json",
       "name": "USDA NASS SOYBEANS - PRICE RECEIVED, MEASURED IN $ / BU (USD/bushel)",
-      "gzip_size_bytes": 639
+      "gzip_size_bytes": 641
     }
   ],
   "hashes": {
-    "commodities/copper.json": "02ae91b010165ad75382da646075941a2196e8447546145eba0a96b34584368a",
-    "commodities/aluminum.json": "c74d5b320c75364d8f185f6a503d3fe3c227782a2f6294469a78cc6735023f59",
-    "commodities/structural-steel.json": "c53d4d6974891d892948adf870abf47424a39ebda12c079036393d3f05eb08e9",
-    "commodities/rebar.json": "03b0f85955b3e9488f2d259c0bcc2fa33af0ba78fc724ebd25f604bda0e00c20",
-    "commodities/framing-lumber.json": "94b50932b0089720ffda1ef5c58f0ddb2021e0231ca9e05f08025dccf3def208",
-    "commodities/osb.json": "487f812e857ed57177410ac77dcc097b4082933e9a217ec5eadf250d08bd68c7",
-    "commodities/drywall.json": "06aca478b09f1c947671040055b5aa383400e27ca2dd3ef5b26ffd911da1b992",
-    "commodities/asphalt.json": "067855e56de26bab450a27dd7be84f42b0d83e7c228dd130195d31a21c255daf",
-    "commodities/diesel.json": "dc92f74f078a1323773ce6910e20c3ada822c44fa98bacfcb49e9f7765c80d05",
-    "commodities/gasoline.json": "744e166547988de41faf4af8c4b2909b49334ce52154292b282260bb30d1cac3",
-    "commodities/natural-gas.json": "c36124f2fc32048790edf60b1f9ef92b0cca53b830702abb46d2e2c22e9fc545",
-    "commodities/wheat.json": "f333709acaf4e62c02835204e2938d8c22e824422568cce4d282de782538c18f",
-    "commodities/corn.json": "5a5d5c478e7066733ce8dcc1c261a8c26362b9e09e6ff286ddca16c80703f571",
-    "commodities/soybeans.json": "f7be1bb2b41ea7aa9232fd574aecf298477f81a77e7af02e4dd3dee5af417d66"
+    "commodities/copper.json": "c8c3b36bfce85852e0aa794bedd2e8353530f15f31c9f4d07c159994c50024d8",
+    "commodities/aluminum.json": "f8dca07c58967ecc03f2b380a7187769f9a82ff8997fa9fb63fcabe56b9b09dc",
+    "commodities/structural-steel.json": "bb2e56074bae6793ba6fb8e7092bc8f00e9c2b5f813ccc470b6afa9c98be298c",
+    "commodities/rebar.json": "0246b4823c7fd39982b15394612af9fecd271448863563514a85d270df2a304f",
+    "commodities/framing-lumber.json": "27948df0aa2e861d2566ca1ec9b779c092bbe87a47a2e96fd7540d8e77b34d9f",
+    "commodities/osb.json": "c5a964688feee276419e48afa7aab70f800265778607b485950db5cf5747d2a7",
+    "commodities/drywall.json": "c27f8e018191dfe8edc01cf24e51483044159d99d53f56b568259f439f8f2bcb",
+    "commodities/asphalt.json": "a2b7088afb7debc965dfba311c7f4bae0be610b16ab6cf0e504a68b6b86f25f5",
+    "commodities/diesel.json": "37d16c131301046d78e5a33269440ab683d7f3335e9a3ebbeb9aaa63fdecd4df",
+    "commodities/gasoline.json": "9aab6bc224807257531821664792adb0663de325b358251fe758b0392ef70c90",
+    "commodities/natural-gas.json": "f983e95b99d18823bb6a134e096a97fd97d5938837076aa60e166be08bd3cf66",
+    "commodities/wheat.json": "51614d438ebfbbaf6f3624ff7f3169c27a60cdd7ce1a7a632b40126ee5a09505",
+    "commodities/corn.json": "990319c7993509383ef169b984315bb9578ff648628072db1a818f246fb708b1",
+    "commodities/soybeans.json": "bc901e0700ec793f6598cb277af77675ac37e7ade7e7b191025b2057d5e537c2"
   }
 }

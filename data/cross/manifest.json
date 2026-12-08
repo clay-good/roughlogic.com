@@ -1,9 +1,9 @@
 {
   "name": "cross",
-  "version": "2026-12-01",
-  "fetched": "2026-12-01",
+  "version": "2026-12-08",
+  "fetched": "2026-12-08",
   "edition": "Original plain-English glossary entries authored by the project (v5 Step 62, utility 271). MIT licensed.",
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-08",
   "refresh_cadence": "annual",
   "shards": [
     {
@@ -13,6 +13,6 @@
     }
   ],
   "hashes": {
-    "glossary.json": "37a269c41f74d73bb5d499e54d1a7691b6fd857c1f638ac07f98a51e6ee9fd86"
+    "glossary.json": "3d5cc2638d415f0313bb13c8393d8c051adbf0c8006a4f0a312c5ff20c42a936"
   }
 }
