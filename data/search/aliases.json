@@ -8929,6 +8929,21 @@
    "kind": "question"
   },
   {
+   "term": "yard of gravel weigh",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
+   "term": "how many 2x4 for a",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "how many 2x4s for a",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "question"
+  },
+  {
    "term": "area of a triangle base",
    "target": "square-footage",
    "kind": "question"

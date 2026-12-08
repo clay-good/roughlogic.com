@@ -3580,8 +3580,8 @@ CROSS_RENDERERS["fuel-economy-fillup"] = _simpleRendererG({
   citation: "Citation: fueleconomy.gov (U.S. Department of Energy and EPA), \"My MPG\": the full-tank method, miles driven between full fill-ups divided by the gallons to refill; liters per 100 km = 235.2146 / mpg from the exact U.S. gallon (3.785411784 L) and mile (1.609344 km), NIST Handbook 44 Appendix C.",
   example: fuelEconomyFillupExample.inputs,
   fields: [
-    { key: "miles", label: "Miles since the last full fill-up", kind: "number", default: 300, attrs: { step: "any", min: "0", max: "10000" } },
-    { key: "gallons", label: "Gallons to fill the tank again", kind: "number", default: 12, attrs: { step: "any", min: "0", max: "500" } },
+    { key: "miles", label: "Miles since the last full fill-up (mi)", kind: "number", default: 300, attrs: { step: "any", min: "0", max: "10000" } },
+    { key: "gallons", label: "Gallons to fill the tank again (gal)", kind: "number", default: 12, attrs: { step: "any", min: "0", max: "500" } },
     { key: "price_per_gallon", label: "Fuel price ($ per gallon, optional)", kind: "number", attrs: { step: "any", min: "0", max: "50" } },
   ],
   outputs: [

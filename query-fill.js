@@ -451,6 +451,15 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)(?:\s*(?:ft|feet|foot|'))?(?=\s+(?:sheets?|panels?)\b)/gi,
       (m, a, b) => `${a} ft wide, ${b} ft long`);
   }
+  // "a pool 5 ft deep" names no shallow end: both ends are that depth
+  // (2026-12-08: pool-volume asked for the shallow end).
+  if (numberRows.some((r) => /^shallow/i.test(r.l || "")) && numberRows.some((r) => /^deep/i.test(r.l || ""))) {
+    // "3 to 8 ft deep" is the two ends.
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:to|-)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s+deep\b/i, (m, a, b) => `shallow-end depth ${a} ft, deep-end depth ${b} ft`);
+  }
+  if (numberRows.some((r) => /^shallow/i.test(r.l || "")) && numberRows.some((r) => /^deep/i.test(r.l || "")) && !/\bshallow\b/i.test(query)) {
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(ft|feet|foot|')\s+deep\b/i, (m, n) => `shallow-end depth ${n} ft, deep-end depth ${n} ft`);
+  }
   // "sides 3, 4 and 5" on Side a / Side b / Side c: a list in label order
   // (2026-12-08: triangle-sss went NO_VALUES).
   const series = new Map();
@@ -1044,7 +1053,7 @@ export function queryFill(query, rows, opts) {
     let m = after.match(/^\s+of\s+([a-z][a-z -]*)/i);
     let terms = null;
     if (m) terms = windowTerms(m[1]);
-    else if (unitFamily(unit) === "length" && (m = after.match(/^\s+(tall|high|deep|wide|long|thick|apart|rise|drop|fall|run|shallow|round)\b/i))) {
+    else if (unitFamily(unit) === "length" && (m = after.match(/^\s+(tall|high|deep|wide|long|thick|apart|rise|drop|fall|run|shallow|round)\b(?![\s-]+end\b)/i))) {
       terms = new Set([m[1].toLowerCase(), ...POST_WORDS.get(m[1].toLowerCase())]);
     }
     // "12 inches on center" is a spacing (2026-11-23: beside an edge
