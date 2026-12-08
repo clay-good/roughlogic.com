@@ -115627,7 +115627,7 @@
    "source_section_or_page": "5 gal in 30 s = 10 gpm; 20,000 gal / 10 gpm = 2,000 min = 33.3 h",
    "verified_by": "rl",
    "verified_on": "2026-12-07",
-   "inputs": { "volume_gal": 20000, "bucket_gal": 5, "bucket_seconds": 30, "hoses": 1, "water_cost_per_1000_gal": 0 },
+   "inputs": { "volume_gal": 20000, "bucket_gal": 5, "bucket_seconds": 30, "hoses": 1, "known_gpm": 0, "water_cost_per_1000_gal": 0 },
    "outputs": {
     "flow_gpm": { "value": 10, "tolerance": { "abs": 1e-9 } },
     "minutes": { "value": 2000, "tolerance": { "abs": 1e-9 } }

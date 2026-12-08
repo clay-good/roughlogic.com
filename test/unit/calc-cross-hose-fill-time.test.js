@@ -30,3 +30,16 @@ test("guards", () => {
   assert.ok(compute({ hoses: 2.5 }).error);
   assert.match(compute({ bucket_seconds: 0.5 }).error, /500 gpm/);
 });
+
+test("a known flow replaces the bucket test: 20,000 gal at 10 gpm is 2,000 min", () => {
+  // time = volume / flow; the bucket fields are not needed and not checked.
+  const r = compute({ volume_gal: 20000, known_gpm: 10, bucket_gal: 0, bucket_seconds: 0, hoses: 0 });
+  assert.equal(r.flow_gpm, 10);
+  assert.equal(r.minutes, 2000);
+  assert.ok(Math.abs(r.hours - 2000 / 60) < 1e-9);
+  assert.match(r.note, /known 10\.00 gpm/);
+  // 0 skips it: the bucket test governs again.
+  assert.equal(compute({ known_gpm: 0 }).flow_gpm, 10);
+  assert.ok(compute({ known_gpm: -1 }).error);
+  assert.match(compute({ known_gpm: 600 }).error, /known flow/);
+});

@@ -8929,6 +8929,36 @@
    "kind": "question"
   },
   {
+   "term": "gallon pool with a hose",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "gallon bucket in",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "gallon pool at",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "gallon tank at",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long does it take to fill a pool",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to fill a tank at",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
    "term": "inch pipe flow",
    "target": "pipe-velocity",
    "kind": "question"
@@ -121100,7 +121130,7 @@
  },
  {
   "term": "how long to fill a pool",
-  "target": "water-supply-duration",
+  "target": "hose-fill-time",
   "kind": "question"
  },
  {

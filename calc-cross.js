@@ -3465,29 +3465,35 @@ CROSS_RENDERERS["debt-payoff-time"] = _simpleRendererG({
 // gallons / seconds to fill x 60; time = volume / flow. A bucket test measures
 // the flow the spigot, hose, and pressure really deliver, which no pipe-flow
 // formula predicts well for a hose bib.
-// dims: in { volume_gal: L^3, bucket_gal: L^3, bucket_seconds: T, hoses: dimensionless, water_cost_per_1000_gal: dimensionless } out: { flow_gpm: L^3 T^-1, minutes: T, hours: T, water_cost: dimensionless }
-export function computeHoseFillTime({ volume_gal = 20000, bucket_gal = 5, bucket_seconds = 30, hoses = 1, water_cost_per_1000_gal = 0 } = {}) {
+// dims: in { volume_gal: L^3, bucket_gal: L^3, bucket_seconds: T, hoses: dimensionless, known_gpm: L^3 T^-1, water_cost_per_1000_gal: dimensionless } out: { flow_gpm: L^3 T^-1, minutes: T, hours: T, water_cost: dimensionless }
+export function computeHoseFillTime({ volume_gal = 20000, bucket_gal = 5, bucket_seconds = 30, hoses = 1, known_gpm = 0, water_cost_per_1000_gal = 0 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(volume_gal > 0)) return { error: "Volume to fill must be positive (gal)." };
-  if (!(bucket_gal > 0)) return { error: "Bucket size must be positive (gal)." };
-  if (!(bucket_seconds > 0)) return { error: "Seconds to fill the bucket must be positive." };
-  if (!(hoses >= 1) || !Number.isInteger(hoses) || hoses > 20) return { error: "Number of hoses must be a whole number from 1 to 20." };
+  // A flow already known ("fill it at 10 gpm", a meter or a pump rating)
+  // replaces the bucket test (2026-12-08).
+  if (!(known_gpm >= 0)) return { error: "Known flow cannot be negative (gpm; 0 to skip and use the bucket test)." };
+  const known = known_gpm > 0;
+  if (!known && !(bucket_gal > 0)) return { error: "Bucket size must be positive (gal)." };
+  if (!known && !(bucket_seconds > 0)) return { error: "Seconds to fill the bucket must be positive." };
+  if (!known && (!(hoses >= 1) || !Number.isInteger(hoses) || hoses > 20)) return { error: "Number of hoses must be a whole number from 1 to 20." };
   if (!(water_cost_per_1000_gal >= 0)) return { error: "Water cost cannot be negative ($ per 1,000 gal; 0 to skip)." };
-  const flow_gpm = (bucket_gal / bucket_seconds) * 60 * hoses;
-  if (flow_gpm > 500) return { error: "That is over 500 gpm; check the bucket size and seconds." };
+  const flow_gpm = known ? known_gpm : (bucket_gal / bucket_seconds) * 60 * hoses;
+  if (flow_gpm > 500) return { error: known ? "That is over 500 gpm; check the known flow." : "That is over 500 gpm; check the bucket size and seconds." };
   const minutes = volume_gal / flow_gpm;
   const hours = minutes / 60;
   const water_cost = (volume_gal / 1000) * water_cost_per_1000_gal;
   if (![flow_gpm, minutes, water_cost].every(Number.isFinite)) return { error: "Fill-time math is not a finite value." };
   return {
     flow_gpm, minutes, hours, water_cost,
-    note: "Flow = " + fmt(bucket_gal, 1) + " gal in " + fmt(bucket_seconds, 1) + " s x 60" + (hoses > 1 ? " x " + hoses + " hoses" : "") + " = " + fmt(flow_gpm, 2) + " gpm, so " + fmt(volume_gal, 0) + " gal takes " + fmt(hours, 1) + " hours. "
-      + "Time the bucket at the end of the hose you will use, fully open, with anything else on the same service shut off. "
-      + (hoses > 1 ? "Hoses on separate spigots share one service, so a second hose rarely doubles the flow; bucket-test both running together. " : "")
+    note: (known
+      ? fmt(volume_gal, 0) + " gal at the known " + fmt(flow_gpm, 2) + " gpm takes " + fmt(hours, 1) + " hours. A hose bib rarely delivers its rated flow; a bucket test at the hose end measures what it really does. "
+      : "Flow = " + fmt(bucket_gal, 1) + " gal in " + fmt(bucket_seconds, 1) + " s x 60" + (hoses > 1 ? " x " + hoses + " hoses" : "") + " = " + fmt(flow_gpm, 2) + " gpm, so " + fmt(volume_gal, 0) + " gal takes " + fmt(hours, 1) + " hours. "
+      + "Time the bucket at the end of the hose you will use, fully open, with anything else on the same service shut off. ")
+      + (!known && hoses > 1 ? "Hoses on separate spigots share one service, so a second hose rarely doubles the flow; bucket-test both running together. " : "")
       + "Water cost uses your utility's rate per 1,000 gallons (some bill per CCF: 1 CCF = 748 gal); a sewer charge may also apply unless the utility credits pool fills.",
   };
 }
-export const hoseFillTimeExample = { inputs: { volume_gal: 20000, bucket_gal: 5, bucket_seconds: 30, hoses: 1, water_cost_per_1000_gal: 0 } };
+export const hoseFillTimeExample = { inputs: { volume_gal: 20000, bucket_gal: 5, bucket_seconds: 30, hoses: 1, known_gpm: 0, water_cost_per_1000_gal: 0 } };
 CROSS_RENDERERS["hose-fill-time"] = _simpleRendererG({
   citation: "Citation: bucket-test flow, gpm = gallons / seconds x 60, and fill time = volume / flow (volumetric flow measurement by timed collection, the method AWWA and irrigation audits use for small flows, by name).",
   example: hoseFillTimeExample.inputs,
@@ -3496,6 +3502,7 @@ CROSS_RENDERERS["hose-fill-time"] = _simpleRendererG({
     { key: "bucket_gal", label: "Bucket size (gal)", kind: "number", default: 5, attrs: { step: "any", min: "0" } },
     { key: "bucket_seconds", label: "Seconds to fill the bucket", kind: "number", default: 30, attrs: { step: "any", min: "0" } },
     { key: "hoses", label: "Number of hoses", kind: "number", default: 1, attrs: { step: "1", min: "1", max: "20" } },
+    { key: "known_gpm", label: "Known flow (gpm; 0 to skip and use the bucket test)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
     { key: "water_cost_per_1000_gal", label: "Water cost per 1,000 gal ($; 0 to skip)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
   ],
   outputs: [

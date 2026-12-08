@@ -455,9 +455,9 @@ export function queryFill(query, rows, opts) {
   }
   // "loan payment 25000 at 7%", "mortgage payment on 300000": on a tile with
   // one loan/principal dollar box, a bare sum of 1,000 or more followed by
-  // "at", "for", "mortgage" or "loan" is that sum (2026-12-08).
+  // "at", "for", "mortgage", "loan", a kind of loan ("car loan") or a money verb ("grow", "invested") is that sum (2026-12-08).
   if (numberRows.filter((r) => rowUnit(r) === "usd" && (/\b(loan|principal)\b/i.test(r.l || "") || r.d === "principal")).length === 1) {
-    query = String(query).replace(/(^|[^$\d.,])(\d{1,3}(?:,\d{3})+|\d{4,})(?=\s+(?:at|for|mortgage|loan)\b)/gi, (m, pre, n) => pre + "$" + n);
+    query = String(query).replace(/(^|[^$\d.,])(\d{1,3}(?:,\d{3})+|\d{4,})(?=\s+(?:at|for|mortgage|loan|grow|grows|invested|saved|deposited|deposit|investment|(?:car|auto|truck|student|personal|home|house|boat)\s+loan)\b)/gi, (m, pre, n) => pre + "$" + n);
   }
   // "pay off 5000 credit card at 20 percent paying 200 a month": on a tile
   // with one dollar Balance box and one dollar payment box, the sum before
@@ -485,6 +485,22 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:deck|floor|room|porch|addition)\b)/i,
       (m, a, b) => `run ${Math.max(a, b)} ft, span ${Math.min(a, b)} ft`)
       .replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')\s+wide(?=\s+(?:deck|floor|room|porch|addition)\b)/i, (m, n) => `run ${n} ft`);
+  }
+  // "a 500 gallon tank", "a 5 gallon bucket": on a tile with two gallon boxes,
+  // the container a number describes names its box -- the Volume one for a
+  // pool or tank, the Bucket one for a bucket (2026-12-08: hose-fill-time).
+  const galRows = numberRows.filter((r) => rowUnit(r) === "gal");
+  if (galRows.length > 1) {
+    const vol = galRows.filter((r) => /^volume\b/i.test(r.l || ""));
+    const bucket = galRows.filter((r) => /\bbucket\b/i.test(r.l || ""));
+    if (vol.length === 1) query = String(query).replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:-\s*)?(?:gal|gals|gallons?)\s+(?=(?:above[-\s]ground\s+|in[-\s]ground\s+|swimming\s+|hot\s+)?(?:pool|tank|tub|spa|pond|cistern|aquarium)\b)/i, (m, n) => `${vol[0].l} ${n} gal `);
+    if (bucket.length === 1) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:-\s*)?(?:gal|gals|gallons?)\s+(?=bucket\b)/i, (m, n) => `${bucket[0].l} ${n} gal `);
+  }
+  // "a 12x14 room with 8 ft ceilings": a room's ceiling height is its wall
+  // height on a tile with a Wall height box and no ceiling box (2026-12-08:
+  // paint-coverage left the 8 ft unread).
+  if (ftRow(/^wall height\b/i) && !numberRows.some((r) => /\bceiling\b/i.test(r.l || ""))) {
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s+(?:high\s+)?ceilings?\b|\bceilings?\s+(?:height\s+)?(?:of\s+|is\s+|are\s+)?(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')/i, (m, a, b) => `wall height ${a || b} ft`);
   }
   // "a pool 5 ft deep" names no shallow end: both ends are that depth
   // (2026-12-08: pool-volume asked for the shallow end).

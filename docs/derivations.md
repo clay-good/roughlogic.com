@@ -1931,7 +1931,7 @@ cross-check.
 | calc-cross.js | `computeGeometry` | `{ shape, ...args }` | _ | _ | _ |
 | calc-cross.js | `computeHaversineDistance` | `{ lat1, lon1, lat2, lon2 }` | _ | _ | _ |
 | calc-cross.js | `computeHeatStress` | `{ T_F = 0, RH_percent = 0, solar = false }` | _ | _ | _ |
-| calc-cross.js | `computeHoseFillTime` | `{ volume_gal = 20000, bucket_gal = 5, bucket_seconds = 30, hoses = 1, water_c...` | _ | _ | _ |
+| calc-cross.js | `computeHoseFillTime` | `{ volume_gal = 20000, bucket_gal = 5, bucket_seconds = 30, hoses = 1, known_g...` | _ | _ | _ |
 | calc-cross.js | `computeHourlyToSalary` | `{ hourly_rate = 25, hours_per_week = 40, weeks_per_year = 52, annual_salary =...` | _ | _ | _ |
 | calc-cross.js | `computeHydraulicCylinder` | `{ bore_in = 0, rod_in = 0, pressure_psi = 0, flow_gpm = 0, direction = "exten...` | _ | _ | _ |
 | calc-cross.js | `computeLaborHoursEstimate` | `{ quantity = 2000, units_per_worker_hour = 25, crew_size = 2, shift_hours = 8...` | _ | _ | _ |

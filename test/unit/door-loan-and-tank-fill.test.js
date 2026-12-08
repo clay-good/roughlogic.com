@@ -16,7 +16,9 @@ test("a bare loan sum before 'at' or 'mortgage' is the principal", async () => {
 });
 
 test("a flow fills the required flow, not the optional resupply", async () => {
-  const r = await answerQuery({ query: "how long to fill a 1000 gallon tank at 10 gpm" });
+  // "fill a tank at 10 gpm" is Hose Fill Time's known flow since 2026-12-08;
+  // a tanker lasting at a flow is still the water-supply tile.
+  const r = await answerQuery({ query: "how long will a 1000 gallon tanker last at 10 gpm" });
   assert.equal(r.status, "OK");
   assert.equal(r.id, "water-supply-duration");
   assert.equal(r.inputs.flow_gpm, 10);
