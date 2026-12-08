@@ -294,10 +294,7 @@ export function normalizeQuery(query) {
   // "20% of $85", "30 percent off 80": a percent of a number (spec-v2050).
   // So is a tip on a bill: "18% tip on $85", "tip on 85 dollars at 18 percent".
   const percentOf = /\d\s*(?:%|percent|pct)\s+(?:of|off)\s+\$?\d|\d\s*(?:%|percent)\s+tip\s+(?:on|for)\b|\btip\s+(?:on|for)\s+(?:an?\s+)?\$?\d/.test(raw) ? " percent of a number" : "";
-  // A nominal size with its length, "2x4x8", is one token no alias holds;
-  // split it into the size and the length so "2x4" ranks (2026-12-08).
-  // "12 by 15" is written "12x15" too; one form, so "square feet in a 12 by
-  // 15 room" reaches the alias "12x15" already did (2026-12-08).
+  // "12 by 15" as "12x15"; "2x4x8" as "2x4 8 ft" (2026-12-08).
   const sized = raw.replace(/\b(\d+(?:\.\d+)?)\s+by\s+(\d+(?:\.\d+)?)\b/g, "$1x$2")
     .replace(/\b(\d{1,2}x\d{1,2})x(\d{1,2})\b/g, "$1 $2 ft");
   for (const tok of tokenize(sized.replace(/(\d)\s*(?:percent|pct)\b/g, "$1%") + lumberWeight + percentOf, false)) {
@@ -551,7 +548,13 @@ export function rankTools(tokens, tools, aliases, opts) {
   // globally unique, so at most one tile carries the bonus; coverage
   // still ranks first, so a tile matching MORE content words can still
   // outrank it.
-  const verbatimTarget = aliasEntry ? aliasEntry.byNormalizedTerm.get(joined) : undefined;
+  // ...or around one quantity: "what size beam for a 12 ft span" (2026-12-08).
+  const valueless = tokens.filter((t, i) => !/^\d/.test(t) && !(i > 0 && /^\d/.test(tokens[i - 1]) && canonicalUnit(t) !== null)).join(" ");
+  const verbatimTarget = aliasEntry
+    ? aliasEntry.byNormalizedTerm.get(joined) ??
+      // One quantity, two words left ("amp" alone is another tile's alias).
+      (tokens.filter((t) => /^\d/.test(t)).length === 1 && valueless.includes(" ") ? aliasEntry.byNormalizedTerm.get(valueless) : undefined)
+    : undefined;
 
   // Pass 1: exact / prefix / plural scoring. Track which query tokens
   // matched at least one tool anywhere (typo eligibility is global).

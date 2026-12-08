@@ -8929,6 +8929,36 @@
    "kind": "question"
   },
   {
+   "term": "how many hours until a propane tank runs out",
+   "target": "propane-run-time",
+   "kind": "question"
+  },
+  {
+   "term": "propane tank runs out",
+   "target": "propane-run-time",
+   "kind": "question"
+  },
+  {
+   "term": "how much concrete for 10 fence posts",
+   "target": "post-hole-concrete",
+   "kind": "question"
+  },
+  {
+   "term": "concrete for fence posts",
+   "target": "post-hole-concrete",
+   "kind": "question"
+  },
+  {
+   "term": "how long will a propane tank last on a heater",
+   "target": "propane-run-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long does a propane tank last",
+   "target": "propane-run-time",
+   "kind": "question"
+  },
+  {
    "term": "what size beam for a span",
    "target": "header-sizing",
    "kind": "question"

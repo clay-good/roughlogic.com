@@ -43,6 +43,9 @@ import { verifyShard } from "./integrity.js";
 const REWRITES = [
   // "100 linear feet" is 100 ft (2026-12-08: board feet left the length empty).
   [/\b(\d+(?:\.\d+)?)\s*(?:linear|lineal|running)\s+(?:feet|foot|ft)\b/gi, (m, n) => `${n} ft long`],
+  // "10 fence posts" are 10 posts: the kind of post is not their count's
+  // noun (2026-12-08: post-hole-concrete read "fence" as the unit).
+  [/\b(\d+)\s+(?:fence|deck|mailbox|gate|corner|line|end|pergola)\s+(posts?)\b/gi, (m, n, p) => `${n} ${p}`],
   // "a yard of concrete" is one cubic yard: bulk material is sold by the
   // cubic yard and called a yard (2026-12-08: concrete-weight read nothing).
   [/\b(?:a|one)\s+(?:cubic\s+)?yard\s+of\s+(?=(?:concrete|gravel|dirt|topsoil|soil|mulch|sand|stone|rock|fill|compost)\b)/gi, () => "1 cubic yard of "],
@@ -129,6 +132,11 @@ const REWRITES = [
   // 100 into a field measured in degrees F.
   [/(-?\d+(?:\.\d+)?)\s*(?:°|deg(?:rees)?)\s*c\b/g, (m, n) => `${n} degc`],
   [/(-?\d+(?:\.\d+)?)\s*(?:°|deg(?:rees)?)\s*f\b/g, (m, n) => `${n} degf`],
+  // "a 10x10 paver patio": the material word sits between the plan and its
+  // surface; moved after it, the plan reads as feet (2026-12-08: the 10s
+  // filled the paver's own size in inches).
+  [/\b(\d+(?:\.\d+)?\s*(?:x|by)\s*\d+(?:\.\d+)?)\s+(paver|brick|stone|flagstone|concrete|gravel|tile|wood|composite)\s+(patio|walkway|path|driveway|deck|slab|floor)\b/gi,
+    (m, plan, mat, surf) => `${plan} ${surf} of ${mat}`],
   // A stick with its length, "2x4x8" or "2x6x16": thickness, width, then
   // feet. Read as the size and a length so the size rule below still sees
   // "2x4" (2026-12-08). Only lumber shapes (thickness to 6 in, length 4 to

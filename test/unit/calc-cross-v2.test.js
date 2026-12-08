@@ -163,9 +163,11 @@ test("Mileage: zero mpg returns error", () => {
   assert.ok(r.error);
 });
 
-test("Mileage: zero price returns error", () => {
-  const r = computeMileageCost({ round_trip_miles: 100, mpg: 25, fuel_price_per_gallon: 0 });
-  assert.ok(r.error);
+test("Mileage: no price still gives the gallons, and leaves the cost out", () => {
+  const r = computeMileageCost({ round_trip_miles: 500, mpg: 25, fuel_price_per_gallon: 0 });
+  assert.equal(r.gallons, 20);
+  assert.equal(r.fuel_cost, null);
+  assert.ok(computeMileageCost({ round_trip_miles: 100, mpg: 25, fuel_price_per_gallon: -1 }).error);
 });
 
 test("Mileage: doubled miles doubles fuel cost", () => {

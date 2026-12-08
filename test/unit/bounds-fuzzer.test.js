@@ -6867,7 +6867,9 @@ test("bounds: calc-cross computeMileageCost pins gallons = miles/mpg + fuel_cost
   // Rejections.
   assert.ok("error" in computeMileageCost({ round_trip_miles: 0, mpg: 25, fuel_price_per_gallon: 4 }));
   assert.ok("error" in computeMileageCost({ round_trip_miles: 100, mpg: 0, fuel_price_per_gallon: 4 }));
-  assert.ok("error" in computeMileageCost({ round_trip_miles: 100, mpg: 25, fuel_price_per_gallon: 0 }));
+  assert.ok("error" in computeMileageCost({ round_trip_miles: 100, mpg: 25, fuel_price_per_gallon: -1 }));
+  // No price still answers the gallons, with no cost (2026-12-08).
+  assert.strictEqual(computeMileageCost({ round_trip_miles: 100, mpg: 25, fuel_price_per_gallon: 0 }).fuel_cost, null);
 });
 
 test("bounds: calc-cross computeOvertime pins the 40 / 40-60 / 60+ regular / OT / DT split on the spec 50 hr @ $30 + 1.5x / 2.0x example", () => {

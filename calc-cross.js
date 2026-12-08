@@ -713,9 +713,13 @@ export function computeMileageCost({ round_trip_miles, mpg, fuel_price_per_gallo
   const miles = Number(round_trip_miles) || 0;
   const mpg_val = Number(mpg) || 0;
   const price = Number(fuel_price_per_gallon) || 0;
-  if (miles <= 0 || mpg_val <= 0 || price <= 0) return { error: "Provide positive miles, mpg, and fuel price." };
+  if (miles <= 0 || mpg_val <= 0) return { error: "Provide positive miles and mpg." };
+  if (price < 0) return { error: "Fuel price cannot be negative ($/gal)." };
+  // The gallons need no price: "how much gas for a 500 mile trip at 25 mpg"
+  // was refused for the price it never asked about (2026-12-08). A blank or
+  // zero price leaves the cost out.
   const gallons = miles / mpg_val;
-  const fuel_cost = gallons * price;
+  const fuel_cost = price > 0 ? gallons * price : null;
   const reimbursement = miles * irs_rate_per_mile;
   return { gallons, fuel_cost, reimbursement, irs_rate_per_mile };
 }
@@ -1040,7 +1044,7 @@ export function renderMileageCost(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: gallons = miles / mpg; cost = gallons * price; reimbursement = miles * IRS standard rate.";
   const m = makeNumber("Round-trip distance (mi)", "mc-m", { step: "any", min: "0" });
   const mpg = makeNumber("MPG", "mc-mpg", { step: "any", min: "0" });
-  const p = makeNumber("Fuel price per gallon ($)", "mc-p", { step: "any", min: "0" });
+  const p = makeNumber("Fuel price per gallon ($, optional)", "mc-p", { step: "any", min: "0" });
   const irs = makeNumber("IRS rate ($/mi)", "mc-irs", { step: "any", min: "0", value: String(IRS_STANDARD_MILEAGE_RATE) });
   irs.input.value = String(IRS_STANDARD_MILEAGE_RATE);
   for (const f of [m, mpg, p, irs]) inputRegion.appendChild(f.wrap);
@@ -1057,7 +1061,7 @@ export function renderMileageCost(inputRegion, outputRegion, citationEl) {
     }); stepsFor(outputRegion, inputRegion, ["round_trip_miles", "mpg", "fuel_price_per_gallon", "irs_rate_per_mile"], r);
     if (r.error) { oG.textContent = r.error; oC.textContent = "-"; oR.textContent = "-"; return; }
     oG.textContent = fmt(r.gallons, 3) + " gal";
-    oC.textContent = "$" + fmt(r.fuel_cost, 2);
+    oC.textContent = r.fuel_cost == null ? "- (enter a fuel price)" : "$" + fmt(r.fuel_cost, 2);
     oR.textContent = "$" + fmt(r.reimbursement, 2);
   }, DEBOUNCE_MS);
   for (const el of [m.input, mpg.input, p.input, irs.input]) el.addEventListener("input", update);

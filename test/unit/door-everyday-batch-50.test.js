@@ -4,7 +4,7 @@
 // a bathroom floor's area, a household's head count, and an EV charger.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { answerQuery } from "../../mcp/catalog.mjs";
+import { answerQuery, run } from "../../mcp/catalog.mjs";
 
 test("door: 2x4x8 is a 2x4 eight feet long, for its weight and its board feet", async () => {
   const w = await answerQuery({ query: "weight of 20 2x4x8 studs" });
@@ -49,14 +49,18 @@ test("door: a pool filled by a garden hose", async () => {
   assert.equal(Number(r.inputs.volume_gal), 10000);
 });
 
-test("door: deck boards for a 12x16 deck run the long way, joists at the 16 in default", async () => {
+test("door: deck boards for a 12x16 deck run the long way; the blank joist spacing is asked, not assumed", async () => {
   const r = await answerQuery({ query: "how many deck boards for a 12x16 deck" });
-  assert.equal(r.status, "OK");
   assert.equal(r.id, "deck-board-takeoff");
   assert.deepEqual([r.inputs.deck_width_ft, r.inputs.deck_length_ft].map(Number), [12, 16]);
+  // The page's 16 in is a whenBlank the door does not report as a default
+  // (check-blank-defaults.mjs), so the door asks rather than assume it.
+  assert.equal(r.status, "MISSING_INPUTS");
+  assert.ok(r.missing.some((m) => m.key === "joist_spacing_in"));
+  const s = await run({ id: "deck-board-takeoff", inputs: { ...r.inputs, joist_spacing_in: 16 } });
   // ceil((144 + 0.25) / 5.75) = 26 boards; ceil(16 x 12 / 16) + 1 = 13 joists.
-  assert.equal(r.result.boards, 26);
-  assert.equal(r.result.joists, 13);
+  assert.equal(s.result.boards, 26);
+  assert.equal(s.result.joists, 13);
 });
 
 test("door: tile for a bathroom floor takes the floor's area", async () => {
