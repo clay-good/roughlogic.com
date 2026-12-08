@@ -8929,6 +8929,26 @@
    "kind": "question"
   },
   {
+   "term": "watt generator run on",
+   "target": "generator-fuel-runtime",
+   "kind": "question"
+  },
+  {
+   "term": "how long will a generator run on",
+   "target": "generator-fuel-runtime",
+   "kind": "question"
+  },
+  {
+   "term": "will my generator run on",
+   "target": "generator-fuel-runtime",
+   "kind": "question"
+  },
+  {
+   "term": "generator run on a tank",
+   "target": "generator-fuel-runtime",
+   "kind": "question"
+  },
+  {
    "term": "gallon pool with a hose",
    "target": "hose-fill-time",
    "kind": "question"

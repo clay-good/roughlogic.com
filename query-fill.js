@@ -43,6 +43,9 @@ import { verifyShard } from "./integrity.js";
 const REWRITES = [
   // "100 linear feet" is 100 ft (2026-12-08: board feet left the length empty).
   [/\b(\d+(?:\.\d+)?)\s*(?:linear|lineal|running)\s+(?:feet|foot|ft)\b/gi, (m, n) => `${n} ft long`],
+  // "0.75 gallons an hour", "gal/hr" is a gph rate (2026-12-08: generator
+  // fuel runtime filled the tank capacity with it).
+  [/\b(\d+(?:\.\d+)?)\s*(?:gallons?|gals?)\s*(?:per|an|a|each|every|\/)\s*(?:hour|hr|h)\b/gi, (m, n) => `${n} gph`],
   // Scientific notation, written out. `extractQuantities` stops the number at
   // the "e" and reads the exponent as a unit, so a Steinhart-Hart coefficient
   // of 8.5663516e-8 filled as 8.5663516 -- a value eight orders of magnitude
