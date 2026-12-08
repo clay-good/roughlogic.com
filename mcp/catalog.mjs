@@ -291,6 +291,19 @@ function selectValues(field) {
 // Advisory, never fatal: the compute functions are total, and a deliberate
 // sensitivity sweep past a nominal bound is legitimate; the warning just tells
 // the agent where a person would see the field flag red.
+// The renderer schema reads one branch of a mode select, so a box built inside
+// another branch (square-footage's length, geometry's radius) reaches run() with
+// no field to check. CONDITIONAL_ATTRS holds the bounds those boxes carry on the
+// page, each measured to be refused by the compute; add them as number fields so
+// the range warning reaches them too. A field the schema already has keeps its own.
+function withConditionalAttrs(id, schema) {
+  const extra = CONDITIONAL_ATTRS[id];
+  if (!extra) return schema;
+  const inputs = schema && Array.isArray(schema.inputs) ? schema.inputs : [];
+  const known = new Set(inputs.map((f) => f.key));
+  const add = Object.keys(extra).filter((k) => !known.has(k)).map((k) => ({ key: k, kind: "number", attrs: { ...extra[k] } }));
+  return add.length ? { ...(schema || {}), inputs: [...inputs, ...add] } : schema;
+}
 function validateNumbers(schema, inputs) {
   const warnings = [];
   if (!schema || !inputs) return warnings;
@@ -925,7 +938,7 @@ function pageCaption(id, key) {
   return typeof l === "string" && l.trim() ? l.trim() : null;
 }
 
-const { CONDITIONAL_KINDS } = await import(new URL("../test/fixtures/conditional-kinds.js", import.meta.url).href);
+const { CONDITIONAL_KINDS, CONDITIONAL_ATTRS = {} } = await import(new URL("../test/fixtures/conditional-kinds.js", import.meta.url).href);
 
 export async function describe({ id } = {}) {
   const { COMPUTE_MAP, RENDERER_MAP, examples, byId, modCache } = await load();
@@ -1017,6 +1030,17 @@ export async function describe({ id } = {}) {
         const key = f && (f.key ?? f.name);
         if (!f || f.kind || !key || !(key in extra)) return f;
         return { ...f, kind: extra[key] };
+      });
+    }
+    // The min/max of those same mode-branch controls, published by the same
+    // script only where the compute was measured to refuse a value past them.
+    // Merged only where describe() carries no attrs, so a declared bound never moves.
+    if (Array.isArray(out.inputs) && CONDITIONAL_ATTRS[id] && !process.env.ROUGHLOGIC_RAW_KINDS) {
+      const extra = CONDITIONAL_ATTRS[id];
+      out.inputs = out.inputs.map((f) => {
+        const key = f && (f.key ?? f.name);
+        if (!f || f.attrs || !key || !(key in extra)) return f;
+        return { ...f, attrs: { ...extra[key] } };
       });
     }
     // One name for the key, on every descriptor. Two shapes reach this point:
@@ -1397,7 +1421,7 @@ export async function run({ id, inputs } = {}) {
   // caller-supplied inputs are checked.
   out.warnings = usedExample
     ? []
-    : unbounded.map((key) => ({ key, rule: "unbounded", message: `"${key}" is infinite (unlimited, or a division by zero); JSON prints it as null. Read the result's flags and verdict text for which.` })).concat(missing.map((key) => ({ key, rule: "missing", message: `"${key}" was not supplied and has no default, so the calculator read it as blank. Call describe_calculator for the inputs it takes.` }))).concat(validateNumbers(schema, args)).concat(
+    : unbounded.map((key) => ({ key, rule: "unbounded", message: `"${key}" is infinite (unlimited, or a division by zero); JSON prints it as null. Read the result's flags and verdict text for which.` })).concat(missing.map((key) => ({ key, rule: "missing", message: `"${key}" was not supplied and has no default, so the calculator read it as blank. Call describe_calculator for the inputs it takes.` }))).concat(validateNumbers(withConditionalAttrs(id, schema), args)).concat(
       validateKnownKeys(
         fn,
         args,

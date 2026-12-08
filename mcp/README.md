@@ -341,7 +341,7 @@ out of "30 percent", and the tile answered `OK` on a 3000% dip. It now returns
 `run_calculator` directly if it was intended. Swept over all 2,040 curated terms
 carrying a digit (100 of which answer `OK`), that is the only one it refuses.
 
-**How far that reaches.** It fires only where a bound is *declared*, and **47
+**How far that reaches.** It fires only where a bound is *declared*, and **42
 of the 2,267 calculators with numeric inputs declare none at all** --
 `ohms-law` has four unbounded numeric fields. This paragraph read "1,165 of the
 2,053 (56.7%)" until 2026-11-26, which was the state before the bounds campaign

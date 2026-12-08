@@ -55,3 +55,23 @@ export const CONDITIONAL_KINDS = {
   "tolerance-stack-rss": {"tolerances":"text"},
   "water-service-pressure-check": {"min_fixture_pressure_psi":"number"},
 };
+
+// The min/max those same controls carry, published only where replaying the
+// spied call with the key just past the bound made the compute return an
+// error. mcp/catalog.mjs merges these ONLY where describe() has no attrs.
+export const CONDITIONAL_ATTRS = {
+  "concrete": { "diameter_in": {"min":"0"}, "footing_thickness_in": {"min":"0"}, "footing_width_ft": {"min":"0"}, "height_ft": {"min":"0"}, "length_ft": {"min":"0"}, "stem_height_ft": {"min":"0"}, "stem_thickness_in": {"min":"0"}, "thickness_in": {"min":"0"}, "width_ft": {"min":"0"} },
+  "egress-capacity": { "min_door_in": {"min":"0"}, "occupant_load": {"min":"0"} },
+  "exterior-opening-protection": { "actual_opening": {"min":"0"}, "fsd_ft": {"min":"0"}, "wall_area": {"min":"0"} },
+  "fall-protection-clearance": { "harness_stretch_ft": {"min":"0"}, "safety_factor_ft": {"min":"0"}, "worker_height_ft": {"min":"0"} },
+  "geometry": { "radius": {"min":"0"}, "sector_deg": {"min":"0","max":"360"} },
+  "hydronic-fill-pressure": { "margin_psi": {"min":"0"} },
+  "layout-squaring": { "diag1": {"min":"0"}, "diag2": {"min":"0"}, "sym_left": {"min":"0"}, "sym_right": {"min":"0"}, "tolerance": {"min":"0"} },
+  "metal-weight": { "dia_in": {"min":"0"}, "height_in": {"min":"0"}, "id_in": {"min":"0"}, "leg1_in": {"min":"0"}, "leg2_in": {"min":"0"}, "side_in": {"min":"0"}, "thickness_in": {"min":"0"}, "wall_in": {"min":"0"}, "width_in": {"min":"0"} },
+  "nfpa-1142-water-supply": { "volume_ft3": {"min":"0"} },
+  "pipe-filled-support-load": { "fluid_density": {"min":"0"}, "pipe_density": {"min":"0"} },
+  "rental-worksheet": { "advertising": {"min":"0"}, "auto_travel": {"min":"0"}, "cleaning_maintenance": {"min":"0"}, "commissions": {"min":"0"}, "hoa_fees": {"min":"0"}, "insurance": {"min":"0"}, "legal_professional": {"min":"0"}, "management_fees": {"min":"0"}, "mortgage_interest": {"min":"0"}, "other_expenses": {"min":"0"}, "other_interest": {"min":"0"}, "property_taxes": {"min":"0"}, "repairs": {"min":"0"}, "supplies": {"min":"0"}, "utilities": {"min":"0"} },
+  "service-load-standard": { "laundry_circuit": {"min":"0"}, "small_appliance_circuits": {"min":"0"} },
+  "square-footage": { "length_ft": {"min":"0"}, "width_ft": {"min":"0"} },
+  "water-service-pressure-check": { "min_fixture_pressure_psi": {"min":"0"} },
+};
