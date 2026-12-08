@@ -2211,6 +2211,7 @@ export async function answerQuery({ query } = {}) {
   // unit no empty box declares is chatter; one with no unit at all is a value
   // whenever a unitless box is empty, which is where every count that went
   // wrong lived (4 dryers, 3 cassettes, 30 turbines, a 2026 date).
+  const fu = await import(new URL("../field-units.js", import.meta.url).href);
   const emptyBoxes = () => rows.filter((r) => !(r.d in filled) &&
     (r.k === "number" || r.k === undefined || r.k === "text" || (r.k === "select" && !(r.o || []).length)));
   const ignoredValue = () => {
@@ -2224,7 +2225,10 @@ export async function answerQuery({ query } = {}) {
       // read seven of them without their amps, so requiring a UNITLESS empty
       // box let the question through and the generator balanced no load at
       // all (2026-11-23). A unit no empty box declares is still chatter.
-      return tail ? units.has(tail) : true;
+      // A unit of the same family is the box's unit too: "10 kw" beside an
+      // empty Watts box answered for the 5,000 W default (2026-12-08).
+      const c = tail ? fu.canonicalUnit(tail) : null;
+      return tail ? units.has(tail) || (c !== null && [...units].some((x) => fu.unitsCompatible(c, fu.canonicalUnit(x) || x))) : true;
     });
   };
   const unreadRefusal = (left) => ({

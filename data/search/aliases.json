@@ -8929,6 +8929,31 @@
    "kind": "question"
   },
   {
+   "term": "phase amps for",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
+   "term": "three phase amps for",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
+   "term": "single phase amps for",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
+   "term": "kw single phase at",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
+   "term": "kw three phase at",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
    "term": "how many conductors in a",
    "target": "conduit-fill",
    "kind": "question"

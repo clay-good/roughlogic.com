@@ -570,6 +570,14 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:,|and|by|x)?\s*(\d+(?:\.\d+)?)\s+(?:right\s+)?triangle\b/i,
       (m, a, b) => `find-diagonal side a ${a}, side b ${b}`);
   }
+  // "3-phase" on a tile whose phase dropdown says "three" or "three_phase"
+  // (2026-12-08: amps-watts-kva left the phase unread).
+  for (const r of selectRows.filter((x) => /phase/i.test(x.d))) {
+    for (const [digit, word] of [["3", "three"], ["1", "single"]]) {
+      const opt = r.o.find((o) => o === word || o === `${word}_phase`);
+      if (opt && !r.o.includes(digit)) query = String(query).replace(new RegExp(`\\b${digit}[\\s-]*(?:phase|ph)\\b`, "gi"), opt === word ? `${word} phase` : opt);
+    }
+  }
   // "a 2 ton system" on a tile whose one Tons box carries no unit: a cooling
   // ton, written before its name (2026-12-08: cfm-per-ton read nothing).
   const tonRows = numberRows.filter((r) => !rowUnit(r) && /\btons?\b/i.test(r.l || ""));
@@ -1981,7 +1989,8 @@ export function queryFill(query, rows, opts) {
       const t = termsByRow.get(candidates[0].d);
       // A question's own words name nothing: "how much does 1 cu ft of water
       // weigh" was vetoed on "does" (2026-12-08).
-      const foreign = (w) => w && !TERM_STOPWORDS.has(w) && !NON_UNIT_WORDS.has(w) && !ASKING.has(w) && canonicalUnit(w) === null &&
+      // ...nor does another dropdown's option: "10 kw single phase" (2026-12-08).
+      const foreign = (w) => w && !TERM_STOPWORDS.has(w) && !NON_UNIT_WORDS.has(w) && !ASKING.has(w) && !optionWordsInText.has(w) && canonicalUnit(w) === null &&
         !t.has(w) && !t.has(w.replace(/s$/, ""));
       if (foreign(before && before[1]) || foreign(after && after[1])) return;
       // Feet into an inch diameter or thickness box needs that measure said:
