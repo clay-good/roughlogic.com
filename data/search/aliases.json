@@ -8929,6 +8929,31 @@
    "kind": "question"
   },
   {
+   "term": "how deep should a fence post be",
+   "target": "pole-embedment-depth",
+   "kind": "question"
+  },
+  {
+   "term": "propane does a generator use",
+   "target": "generator-fuel-runtime",
+   "kind": "question"
+  },
+  {
+   "term": "solar panels to run a house",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size mini split for a",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
+   "term": "watts to run a well pump",
+   "target": "generator-sizing",
+   "kind": "question"
+  },
+  {
    "term": "propane tank last",
    "target": "propane-run-time",
    "kind": "question"
