@@ -8929,6 +8929,36 @@
    "kind": "question"
   },
   {
+   "term": "how fast can i drive to get there on time",
+   "target": "trip-time-speed",
+   "kind": "question"
+  },
+  {
+   "term": "how long will my drive take",
+   "target": "trip-time-speed",
+   "kind": "question"
+  },
+  {
+   "term": "how long to drive 300 miles",
+   "target": "trip-time-speed",
+   "kind": "question"
+  },
+  {
+   "term": "travel time calculator",
+   "target": "trip-time-speed",
+   "kind": "question"
+  },
+  {
+   "term": "what speed do i need to average",
+   "target": "trip-time-speed",
+   "kind": "question"
+  },
+  {
+   "term": "distance speed time",
+   "target": "trip-time-speed",
+   "kind": "question"
+  },
+  {
    "term": "how much does a leaky faucet waste",
    "target": "faucet-drip-waste",
    "kind": "question"

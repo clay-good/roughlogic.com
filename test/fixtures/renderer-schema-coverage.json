@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2329,
-  "covered_count": 2278,
+  "total_tiles": 2330,
+  "covered_count": 2279,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -2092,6 +2092,7 @@
     "triangle-ssa",
     "triangle-sss",
     "trim-linear-footage",
+    "trip-time-speed",
     "truck-off-tracking",
     "truck-startability",
     "truck-swept-path-width",

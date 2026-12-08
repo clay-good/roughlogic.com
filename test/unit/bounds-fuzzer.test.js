@@ -63120,3 +63120,11 @@ test("bounds: spec-v2039 computeFaucetDripWaste pins 347 gal a year and the erro
     assert.ok("error" in _fdw2039(bad), JSON.stringify(bad));
   }
 });
+
+import { computeTripTimeSpeed as _tts2040 } from "../../calc-cross.js";
+test("bounds: spec-v2040 computeTripTimeSpeed pins 135 minutes and the error seams", () => {
+  assert.equal(_tts2040({}).total_min, 135);
+  for (const bad of [{ distance_mi: 0 }, { speed_mph: 0 }, { speed_mph: 1001 }, { stop_min: -1 }, { available_min: -1 }, { available_min: 15 }, { available_min: 10 }]) {
+    assert.ok("error" in _tts2040(bad), JSON.stringify(bad));
+  }
+});

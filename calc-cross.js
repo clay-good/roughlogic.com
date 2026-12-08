@@ -3638,3 +3638,46 @@ CROSS_RENDERERS["labor-hours-estimate"] = _simpleRendererG({
   ],
   compute: computeLaborHoursEstimate,
 });
+
+// spec-v2040: trip time from distance and speed, and the average speed a trip
+// needs to arrive on time. time = distance / speed + stops; required speed =
+// distance / (time available - stops).
+// dims: in { distance_mi: L, speed_mph: L T^-1, stop_min: T, available_min: T } out: { drive_min: T, total_min: T, required_speed_mph: L T^-1 }
+export function computeTripTimeSpeed({ distance_mi = 120, speed_mph = 60, stop_min = 15, available_min = 0 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const d = Number(distance_mi), v = Number(speed_mph), s = Number(stop_min), a = Number(available_min);
+  if (!(d > 0 && d <= 100000)) return { error: "Distance must be more than 0 and at most 100,000 miles." };
+  if (!(v > 0 && v <= 1000)) return { error: "Average speed must be more than 0 and at most 1,000 mph." };
+  if (!(s >= 0 && s <= 100000)) return { error: "Stopped minutes cannot be negative." };
+  if (!(a >= 0 && a <= 1000000)) return { error: "Minutes available cannot be negative (0 to skip)." };
+  if (a > 0 && !(a > s)) return { error: "Minutes available must be more than the stopped minutes." };
+  const drive_min = d / v * 60;
+  const total_min = drive_min + s;
+  const required_speed_mph = a > 0 ? d / ((a - s) / 60) : null;
+  const hm = (m) => { const h = Math.floor((m + 1e-9) / 60); const r = Math.round(m - h * 60); return r === 60 ? (h + 1) + " h 0 min" : h + " h " + r + " min"; };
+  return {
+    drive_min, total_min, required_speed_mph,
+    total_text: hm(total_min),
+    verdict: a > 0
+      ? (required_speed_mph <= v + 1e-9 ? "On time at " + fmt(v, 0) + " mph, with " + fmt(a - total_min, 0) + " " + (fmt(a - total_min, 0) === "1" ? "minute" : "minutes") + " to spare" : "Late at " + fmt(v, 0) + " mph by " + fmt(total_min - a, 0) + " " + (fmt(total_min - a, 0) === "1" ? "minute" : "minutes") + "; you would need to average " + fmt(required_speed_mph, 1) + " mph")
+      : "No arrival deadline entered",
+    note: "Time = distance / average speed, plus the minutes spent stopped for fuel, food and traffic lights. The average speed is what you cover per hour of driving, not the speed limit: highway trips often average 5 to 10 mph under the posted limit once slowdowns are counted, and city driving far less. To arrive by a deadline, the average you need is the distance over the driving time left after stops. Going faster saves less than it seems on short trips: 60 miles at 70 mph instead of 60 mph saves under 9 minutes. Drive within the posted limit and conditions.",
+  };
+}
+export const tripTimeSpeedExample = { inputs: { distance_mi: 120, speed_mph: 60, stop_min: 15, available_min: 120 } };
+CROSS_RENDERERS["trip-time-speed"] = _simpleRendererG({
+  citation: "Citation: distance, speed and time (first principles): drive time = distance / average speed; total = drive time + stops; speed needed = distance / (time available - stops).",
+  example: tripTimeSpeedExample.inputs,
+  fields: [
+    { key: "distance_mi", label: "Distance (miles)", kind: "number", default: 120, attrs: { step: "any", min: "0" } },
+    { key: "speed_mph", label: "Average speed while moving (mph)", kind: "number", default: 60, attrs: { step: "any", min: "0" } },
+    { key: "stop_min", label: "Minutes stopped (fuel, food, lights)", kind: "number", default: 15, attrs: { step: "any", min: "0" } },
+    { key: "available_min", label: "Minutes until you must arrive (0 to skip)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "t", id: "tts-out-t", label: "Trip time", value: (r) => r.total_text + " (" + fmt(r.drive_min, 0) + " min driving)" },
+    { key: "v", id: "tts-out-v", label: "Arrival", value: (r) => r.verdict },
+    { key: "n", id: "tts-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeTripTimeSpeed,
+});

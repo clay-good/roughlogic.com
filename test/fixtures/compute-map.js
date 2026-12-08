@@ -235,6 +235,7 @@ export const COMPUTE_MAP = {
   "markup": { module: "../../calc-cross.js", fn: "computeMarkup" },
   "labor-hours-estimate": { module: "../../calc-cross.js", fn: "computeLaborHoursEstimate" },
   "mileage-cost": { module: "../../calc-cross.js", fn: "computeMileageCost" },
+  "trip-time-speed": { module: "../../calc-cross.js", fn: "computeTripTimeSpeed" },
   "heat-stress": { module: "../../calc-cross.js", fn: "computeHeatStress" },
   "ladder-angle": { module: "../../calc-cross.js", fn: "computeLadderAngle" },
   "extension-ladder-overlap": { module: "../../calc-cross.js", fn: "computeExtensionLadderOverlap" },

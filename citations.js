@@ -16492,6 +16492,17 @@ export const CITATIONS = {
       { name: "Not checked", value: "clear width, floor slope, opening force, threshold, hardware, doors in series, the route", source: "stated scope limit" },
     ],
   },
+  "trip-time-speed": {
+    formula: "drive minutes = distance / average speed x 60; total = drive + stopped minutes; speed needed = distance / ((minutes available - stopped minutes) / 60).",
+    edition: "Distance, speed and time (the project's own arithmetic); distance, average speed, stops and the deadline are entered.",
+    freeAccess: "The arithmetic is public.",
+    governance: GOVERNANCE.general,
+    editionNote: "Average speed while moving runs below the posted limit once slowdowns count; the posted limit and conditions govern how fast to drive.",
+    assumptions: [
+      { name: "Average speed", value: "60 mph while moving, entered", source: "entered" },
+      { name: "Stops", value: "15 minutes, entered", source: "entered" },
+    ],
+  },
   "faucet-drip-waste": {
     formula: "gal/day = drips per minute x mL per drip x 1,440 / 3,785.41 x leaks; per month = day x 365 / 12; per year = day x 365; cost = gal/year / 1,000 x water-and-sewer price.",
     edition: "USGS Water Science School drip calculator (1/4 mL per drip, 15,140 drips per gallon).",

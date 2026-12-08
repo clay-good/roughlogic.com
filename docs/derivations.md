@@ -1959,6 +1959,7 @@ cross-check.
 | calc-cross.js | `computeTimesheet` | `{ jobs = [], regular_rate = 0, weekly_overtime_threshold_hr = 40, irs_rate_pe...` | _ | _ | _ |
 | calc-cross.js | `computeTipOut` | `{ total_amount, members }` | _ | _ | _ |
 | calc-cross.js | `computeTrenchSlope` | `{ depth_ft = 0, soil_class = "B", surcharge = false }` | _ | _ | _ |
+| calc-cross.js | `computeTripTimeSpeed` | `{ distance_mi = 120, speed_mph = 60, stop_min = 15, available_min = 0 } = {}` | _ | _ | _ |
 | calc-cross.js | `computeUpgradeROI` | `{ incremental_cost, annual_savings, discount_rate_percent = 0, years = 10 }` | _ | _ | _ |
 | calc-cross.js | `computeVbeltDrive` | `{ driver_rpm = 0, driven_rpm = 0, driver_hp = 0, driver_pitch_diameter_in = 0...` | _ | _ | _ |
 | calc-cross.js | `computeVehicleLoad` | `{ wheelbase_in = 0, payload_lb = 0, payload_position_from_cab_in = 0, gvwr_lb...` | _ | _ | _ |
@@ -4000,7 +4001,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2584.
+Row count: 2585.
 
 <!-- END function-corpus-v14 -->
 
@@ -5524,7 +5525,7 @@ per spec-v14 §13.1 second paragraph.
 | `vacuum-lift-reading` | Vacuum Gauge to Drafting Lift Readout | IFSTA / NWCG fire-pump drafting practice; 10 in Hg at sea level -> 11.3 ft of head, 50% of the ~22.... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `water-supply-duration` | Water-Supply Duration | Volume/flow continuity + NFPA 1142 co...; 3000 gal, 250 GPM, no resupply -> 12 min | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
-### Group G Cross-trade (173 tiles)
+### Group G Cross-trade (174 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5693,6 +5694,7 @@ per spec-v14 §13.1 second paragraph.
 | `triangle-sas` | Triangle Solver (Two Sides and the Included Angle) | Project (first-principles); law of cosines | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+8 more) |
 | `triangle-ssa` | Triangle Solver (Two Sides and a Non-Included Angle, the Ambiguous Case) | Project (first-principles); law of sines, ambiguous case | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `triangle-sss` | Triangle Solver (Three Sides) | Project (first-principles); law of cosines / Heron | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+6 more) |
+| `trip-time-speed` | Trip Time and Speed Needed to Arrive on Time | first-principles (distance = speed x ...; 120 mi at 60 mph + 15 min stopped = 135 min; in 120 min a... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `umbilical-air-supply` | Surface-Supplied Diver Air Supply Rate and Reserve | Project (first-principles); CORRECTED 2026-10-10: the reserve is for every diver on t... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `unit-converter` | Unit Converter | NIST SI/customary unit conversion fac...; 100 ft -> meters: 30.48 m; pure unit conversion identity | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `upgrade-roi` | Upgrade ROI / Payback | Project (first-principles); NPV = -C + sum(S / (1+d)^i) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
@@ -6502,6 +6504,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2329. Fixture-covered or reference-cadence: 2329 / 2329.
+Tile count: 2330. Fixture-covered or reference-cadence: 2330 / 2330.
 
 <!-- END tile-index-v14 -->
