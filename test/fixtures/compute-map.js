@@ -2377,6 +2377,7 @@ export const COMPUTE_MAP = {
   "mppt-controller-output-current": { module: "../../calc-reliefpower.js", fn: "computeMpptControllerOutputCurrent" },
   "radio-site-duty-cycle-battery": { module: "../../calc-reliefpower.js", fn: "computeRadioSiteDutyCycleBattery" },
   "generator-battery-hybrid-fuel": { module: "../../calc-reliefpower.js", fn: "computeGeneratorBatteryHybridFuel" },
+  "inverter-sizing": { module: "../../calc-reliefpower.js", fn: "computeInverterSizing" },
   "collapse-floor-load": { module: "../../calc-usar.js", fn: "computeCollapseFloorLoad" },
   "usr-vertical-shore-capacity": { module: "../../calc-usar.js", fn: "computeUsrVerticalShoreCapacity" },
   "usr-crib-capacity": { module: "../../calc-usar.js", fn: "computeUsrCribCapacity" },

@@ -1483,6 +1483,7 @@ const _TILES = [
   ["mppt-controller-output-current", "A"],
   ["radio-site-duty-cycle-battery", "A"],
   ["generator-battery-hybrid-fuel", "A"],
+  ["inverter-sizing", "A"],
   // spec-v1897..v1903 disaster response collapse shoring and rescue support band.
   ["collapse-floor-load", "E"],
   ["usr-vertical-shore-capacity", "E"],

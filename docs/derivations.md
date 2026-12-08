@@ -3390,6 +3390,7 @@ cross-check.
 | calc-reliefpower.js | `computeGeneratorDroopLoadShare` | `{ unit1_kw = 0, unit1_droop_pct = 0, unit1_no_load_hz = 0, unit2_kw = 0, unit...` | _ | _ | _ |
 | calc-reliefpower.js | `computeGeneratorFleetFuelResupply` | `{ size1_count = 0, size1_kw = 0, size1_tank_gal = 0, size1_burn_gph = 0, size...` | _ | _ | _ |
 | calc-reliefpower.js | `computeGeneratorPartLoadFuel` | `{ standby_kw = 0, rating_kw = 0, fuel_quarter_gph = 0, fuel_half_gph = 0, fue...` | _ | _ | _ |
+| calc-reliefpower.js | `computeInverterSizing` | `{ running_load_w = 1350, largest_running_w = 150, largest_starting_w = 600, h...` | _ | _ | _ |
 | calc-reliefpower.js | `computeMpptControllerOutputCurrent` | `{ array_w = 0, battery_v = 0, chosen_controller_a = 0 } = {}` | _ | _ | _ |
 | calc-reliefpower.js | `computeRadioSiteDutyCycleBattery` | `{ transmit_a = 0, receive_a = 0, standby_a = 0, transmit_duty_pct = 5, receiv...` | _ | _ | _ |
 | calc-reliefpower.js | `computeSplitPhaseLegBalance` | `{ rated_w = 0, per_leg_rating_a = 0, load_240_a = 0, l1_load1_a = 0, l1_load2...` | _ | _ | _ |
@@ -3998,7 +3999,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2582.
+Row count: 2583.
 
 <!-- END function-corpus-v14 -->
 
@@ -4066,7 +4067,7 @@ spec-v14 §12.1) record the v6 source-stamp recheck row in
 [docs/v6-audit.md](v6-audit.md) rather than a formula derivation,
 per spec-v14 §13.1 second paragraph.
 
-### Group A Electrical (271 tiles)
+### Group A Electrical (272 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -4180,6 +4181,7 @@ per spec-v14 §13.1 second paragraph.
 | `guy-anchor-holding-capacity` | Guy Anchor Holding Capacity in Soil | Project (first-principles); the anchor manufacturer data and a geotechnical evaluatio... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 | `harmonic-resonance` | Harmonic Parallel-Resonance Order | parallel-resonance order of a PF capa...; spec-v523 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `insulation-resistance-pi` | Insulation Resistance PI / DAR (Megger Test) | Insulation resistance PI / DAR (IEEE ...; DAR = 1040/800 = 1.30; PI = 4160/1040 = 4.0 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
+| `inverter-sizing` | Inverter Size and Battery Current (RV, Van, Off-Grid) | first-principles (power balance; DC c...; 1,350 W running, largest load 150 W running / 600 W start... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `lighting-density` | Lighting Power Density | ICC / ASHRAE; 1000 ft^2 office @ 0.64 W/ft^2 -> 640 W interior lighting... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `lighting-light-loss-factor` | Lighting Light-Loss Factor (Maintained/Initial) | IES Lighting Handbook; spec-v365 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `lighting-retrofit-savings` | LED Lighting Retrofit Savings and Payback | Energy-and-demand lighting-savings me...; spec-v231 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
@@ -6498,6 +6500,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2327. Fixture-covered or reference-cadence: 2327 / 2327.
+Tile count: 2328. Fixture-covered or reference-cadence: 2328 / 2328.
 
 <!-- END tile-index-v14 -->

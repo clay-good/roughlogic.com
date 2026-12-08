@@ -697,3 +697,47 @@ RELIEFPOWER_RENDERERS["generator-battery-hybrid-fuel"] = _simpleRenderer({
   ],
   compute: computeGeneratorBatteryHybridFuel,
 });
+
+// ===================== spec-v2038: battery inverter size and DC input current =====================
+
+// dims: in { running_load_w: M L^2 T^-3, largest_running_w: M L^2 T^-3, largest_starting_w: M L^2 T^-3, headroom_pct: dimensionless, battery_v: M L^2 T^-3 I^-1, inverter_efficiency_pct: dimensionless } out: { min_continuous_w: M L^2 T^-3, peak_w: M L^2 T^-3, dc_current_a: I, dc_peak_current_a: I }
+export function computeInverterSizing({ running_load_w = 1350, largest_running_w = 150, largest_starting_w = 600, headroom_pct = 25, battery_v = 12, inverter_efficiency_pct = 90 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(running_load_w > 0 && running_load_w <= 1000000)) return { error: "Running load must be more than 0 watts." };
+  if (!(largest_running_w >= 0)) return { error: "Largest load's running watts cannot be negative." };
+  if (largest_running_w > running_load_w) return { error: "Largest load's running watts cannot exceed the total running load." };
+  if (!(largest_starting_w >= largest_running_w)) return { error: "Starting watts of the largest load must be at least its running watts." };
+  if (!(headroom_pct >= 0 && headroom_pct <= 100)) return { error: "Headroom must be from 0 to 100%." };
+  if (!(battery_v > 0 && battery_v <= 1500)) return { error: "Battery voltage must be more than 0 volts." };
+  if (!(inverter_efficiency_pct > 1 && inverter_efficiency_pct <= 100)) return { error: "Inverter efficiency must be a percent above 1 and at most 100." };
+  const peak_w = running_load_w - largest_running_w + largest_starting_w;
+  const min_continuous_w = running_load_w * (1 + headroom_pct / 100);
+  const dc_w_per_a = battery_v * inverter_efficiency_pct / 100;
+  const dc_current_a = running_load_w / dc_w_per_a;
+  const dc_peak_current_a = peak_w / dc_w_per_a;
+  return {
+    min_continuous_w, peak_w, dc_current_a, dc_peak_current_a,
+    note: "Add the watts of everything that runs at the same time, not everything you own. An inverter has two ratings: continuous watts, which should cover that running load with some headroom so it is not worked at its limit for hours (25% is a common margin), and surge watts, which must cover the moment the largest motor starts: the running load, less that motor's running watts, plus its starting watts. Refrigerators, pumps, compressors and air conditioners draw 2 to 7 times their running watts for a second or two at start; the label or a clamp meter gives the real figure. On the battery side, every AC watt costs DC watts divided by the inverter efficiency, so DC amps = AC watts / (battery volts x efficiency): about 125 A from a 12 V bank for 1,350 W, a quarter of that at 48 V. That current sizes the battery cable and fuse (the battery-to-inverter conductor calculator) and tells you how fast the bank drains (battery runtime). Inverter surge ratings vary by make and by how long they hold; the inverter and appliance manufacturers' data govern.",
+  };
+}
+
+export const inverterSizingExample = { inputs: { running_load_w: 1350, largest_running_w: 150, largest_starting_w: 600, headroom_pct: 25, battery_v: 12, inverter_efficiency_pct: 90 } };
+RELIEFPOWER_RENDERERS["inverter-sizing"] = _simpleRenderer({
+  citation: "Citation: first-principles power balance: continuous rating = running load x (1 + headroom); surge = running load - largest running watts + its starting watts; DC current = AC watts / (battery volts x inverter efficiency). The inverter and appliance manufacturers' ratings govern.",
+  example: inverterSizingExample.inputs,
+  fields: [
+    { key: "running_load_w", label: "Watts of everything running at once (W)", default: 1350, attrs: { step: "any", min: "0" } },
+    { key: "largest_running_w", label: "Largest motor load, running watts (W)", default: 150, attrs: { step: "any", min: "0" } },
+    { key: "largest_starting_w", label: "Largest motor load, starting watts (W)", default: 600, attrs: { step: "any", min: "0" } },
+    { key: "headroom_pct", label: "Continuous headroom (%)", default: 25, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "battery_v", label: "Battery bank voltage (V)", default: 12, attrs: { step: "any", min: "0" } },
+    { key: "inverter_efficiency_pct", label: "Inverter efficiency (%)", default: 90, attrs: { step: "any", min: "1", max: "100" } },
+  ],
+  outputs: [
+    { key: "min_continuous_w", id: "inv-out-c", label: "Minimum continuous rating", unit: "W", value: (r) => fmt(r.min_continuous_w, 0) + " W" },
+    { key: "peak_w", id: "inv-out-s", label: "Minimum surge rating", unit: "W", value: (r) => fmt(r.peak_w, 0) + " W" },
+    { key: "dc_current_a", id: "inv-out-a", label: "Battery current", value: (r) => fmt(r.dc_current_a, 1) + " A running, " + fmt(r.dc_peak_current_a, 1) + " A at the start surge" },
+    { key: "note", id: "inv-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeInverterSizing,
+});

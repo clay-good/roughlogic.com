@@ -1919,6 +1919,7 @@ export const TOOL_MODULES = (() => {
     "generator-droop-load-share", "split-phase-leg-balance", "critical-load-shed-tiers",
     "mppt-controller-output-current", "radio-site-duty-cycle-battery",
     "generator-battery-hybrid-fuel",
+    "inverter-sizing",
   ]);
   // spec-v1897..v1903: disaster response collapse shoring and rescue support band.
   declare("./calc-usar.js", "USAR_RENDERERS", [

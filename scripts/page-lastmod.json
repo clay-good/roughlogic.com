@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "0bf16ea54145646a",
+      "sha": "1226a3779c15aa8e",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "bf97c4cf57fc114d",
+      "sha": "561a78d80f46e24a",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "7ab70596be905b58",
+      "sha": "31942cf9c8c70aef",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "e842cb5c6b86dec0",
+      "sha": "b4c5c6271e21371c",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "a34d16b7b87c9152",
+      "sha": "d17a38df5447a43c",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "cae9962b428ca47b",
+      "sha": "0ff75f58e6872284",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "7fd50418c42a1e5b",
+      "sha": "48bf4b63c119ead4",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "6199db013f95a93c",
+      "sha": "74b1900d77a9d41b",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "6cedb87977367bf0",
+      "sha": "3b79928ba4ce2e48",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "4172b5dd13b9c791",
+      "sha": "cb62616388f3ad11",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "36ccfc13337c82b1",
+      "sha": "5853653e6c1d69be",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "43f4cc910e02b97a",
+      "sha": "231389dcfa0b09a0",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "1cbf98c0fa0f2bc0",
+      "sha": "6ff10c99ab51930f",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "d1cf4735e6f49b0e",
+      "sha": "f47e04de57abed63",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "6685057dbacdcae2",
+      "sha": "f8e7c7e1bc9eaf2f",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "14517c6d465d7153",
+      "sha": "683faa4a7fa5a10f",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "cbd3a7fbe3620fed",
+      "sha": "ea54f8d3f013c9e6",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "62fec803fcf2db59",
+      "sha": "945806ea0c2811bf",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "1e2a0d530857b278",
+      "sha": "ffc993ce9e051b55",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "7face27545467854",
+      "sha": "505c5ee2a8bf81d7",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "9885922ca342a587",
+      "sha": "7f9f9fc44cf94e6a",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "1b90f6138b8ca456",
+      "sha": "493bb458c24f3c54",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "601a53d9d7997256",
+      "sha": "8ca515ba87beae7f",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "f153d145eb23ea45",
+      "sha": "6e60330505fcfc86",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -4221,6 +4221,10 @@
       "sha": "103bae71dc15f86b",
       "date": "2026-10-17"
     },
+    "/tools/inverter-sizing/": {
+      "sha": "2ce1b7e2947c8e3f",
+      "date": "2026-12-08"
+    },
     "/tools/invoice-factoring-cost/": {
       "sha": "c0546635c5e41310",
       "date": "2026-10-17"
@@ -5266,8 +5270,8 @@
       "date": "2026-10-17"
     },
     "/tools/off-grid-battery/": {
-      "sha": "ae15872dbd1bb8ef",
-      "date": "2026-10-17"
+      "sha": "5ba3cfd18b9892d2",
+      "date": "2026-12-08"
     },
     "/tools/ohms-law/": {
       "sha": "70e1adc2ff108582",
@@ -6094,8 +6098,8 @@
       "date": "2026-10-17"
     },
     "/tools/pv-ac-output-circuit/": {
-      "sha": "1609a48e5b0190a1",
-      "date": "2026-10-17"
+      "sha": "82122e1667c087e3",
+      "date": "2026-12-08"
     },
     "/tools/pv-array-sizing/": {
       "sha": "bd7d97b1b9b20338",

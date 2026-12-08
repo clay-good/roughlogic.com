@@ -8929,6 +8929,41 @@
    "kind": "question"
   },
   {
+   "term": "what size inverter for my rv",
+   "target": "inverter-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "how many amps does an inverter draw from the battery",
+   "target": "inverter-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "inverter size for a refrigerator",
+   "target": "inverter-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "how big an inverter to run a microwave",
+   "target": "inverter-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size furnace for my house",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "furnace size for my house",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "heating load for my house",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
    "term": "how many hours to install flooring",
    "target": "labor-hours-estimate",
    "kind": "question"
@@ -9385,7 +9420,7 @@
   },
   {
    "term": "what size inverter do i need",
-   "target": "generator-sizing",
+   "target": "inverter-sizing",
    "kind": "question"
   },
   {
@@ -19865,7 +19900,7 @@
   },
   {
    "term": "inverter sizing",
-   "target": "pv-inverter-ratio",
+   "target": "inverter-sizing",
    "kind": "adjacent"
   },
   {

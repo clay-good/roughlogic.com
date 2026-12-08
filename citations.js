@@ -16492,6 +16492,17 @@ export const CITATIONS = {
       { name: "Not checked", value: "clear width, floor slope, opening force, threshold, hardware, doors in series, the route", source: "stated scope limit" },
     ],
   },
+  "inverter-sizing": {
+    formula: "surge W = running W - largest running W + largest starting W; continuous W >= running W x (1 + headroom % / 100); DC A = AC W / (battery V x efficiency % / 100), at the running load and at the surge.",
+    edition: "First-principles power balance (the project's own arithmetic); loads, headroom, battery voltage and efficiency are entered.",
+    freeAccess: "The arithmetic is public; appliance running and starting watts come from the nameplate or a clamp meter.",
+    governance: GOVERNANCE.general,
+    editionNote: "Inverter surge ratings differ by make and by how many seconds they hold; motor starting watts vary 2 to 7 times running. The manufacturers' data govern.",
+    assumptions: [
+      { name: "Continuous headroom", value: "25%, entered", source: "common sizing margin; entered" },
+      { name: "Inverter efficiency", value: "90%, entered", source: "typical full-load efficiency; entered" },
+    ],
+  },
   "labor-hours-estimate": {
     formula: "worker-hours = quantity / (units per worker-hour x productive % / 100); crew-hours = worker-hours / crew; working days = crew-hours / shift hours, booked = ceil; labor cost = worker-hours x burdened rate; per unit = cost / quantity.",
     edition: "Production-rate labor estimating (the project's own arithmetic); the production rate, productive share and labor rate are entered.",

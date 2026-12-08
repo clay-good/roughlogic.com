@@ -63104,3 +63104,11 @@ test("bounds: spec-v2037 computeLaborHoursEstimate pins 6 days and the error sea
     assert.ok("error" in _lhe2037(bad), JSON.stringify(bad));
   }
 });
+
+import { computeInverterSizing as _inv2038 } from "../../calc-reliefpower.js";
+test("bounds: spec-v2038 computeInverterSizing pins 1,800 W surge and the error seams", () => {
+  assert.equal(_inv2038({}).peak_w, 1800);
+  for (const bad of [{ running_load_w: 0 }, { largest_running_w: -1 }, { largest_running_w: 2000 }, { largest_starting_w: 100 }, { headroom_pct: -1 }, { headroom_pct: 101 }, { battery_v: 0 }, { inverter_efficiency_pct: 0.9 }, { inverter_efficiency_pct: 101 }]) {
+    assert.ok("error" in _inv2038(bad), JSON.stringify(bad));
+  }
+});

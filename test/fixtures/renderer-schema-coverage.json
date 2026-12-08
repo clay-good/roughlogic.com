@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2327,
-  "covered_count": 2276,
+  "total_tiles": 2328,
+  "covered_count": 2277,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -1013,6 +1013,7 @@
     "interpass-temperature-control",
     "intersection-sight-triangle",
     "inventory-turnover",
+    "inverter-sizing",
     "invoice-factoring-cost",
     "iowa-rate-of-flow",
     "iron-manganese-chlorine-dose",
