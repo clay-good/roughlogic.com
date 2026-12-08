@@ -650,6 +650,7 @@ const _TILES = [
   ["circuit-capacity-watts", "A"],
   ["conductor-size-for-amps", "A"],
   ["amps-watts-kva", "A"],
+  ["wire-weight", "A"],
   // spec-v1425..v1434: the 2026-08-26 trade-expansion specialty-trades band.
   ["elevator-handling-capacity", "E"],
   ["glass-thickness-wind", "E"],

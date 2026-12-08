@@ -1348,6 +1348,7 @@ export const COMPUTE_MAP = {
   "circuit-capacity-watts": { module: "../../calc-elecdesign.js", fn: "computeCircuitCapacityWatts" },
   "conductor-size-for-amps": { module: "../../calc-elecdesign.js", fn: "computeConductorSizeForAmps" },
   "amps-watts-kva": { module: "../../calc-elecdesign.js", fn: "computeAmpsWattsKva" },
+  "wire-weight": { module: "../../calc-elecdesign.js", fn: "computeWireWeight" },
   "fuse-let-through": { module: "../../calc-elecdesign.js", fn: "computeFuseLetThrough" },
   // spec-v1425..v1434: the 2026-08-26 trade-expansion specialty-trades band.
   "elevator-handling-capacity": { module: "../../calc-specialtytrades.js", fn: "computeElevatorHandlingCapacity" },

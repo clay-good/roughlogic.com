@@ -8929,6 +8929,61 @@
    "kind": "question"
   },
   {
+   "term": "how much does copper wire weigh",
+   "target": "wire-weight",
+   "kind": "question"
+  },
+  {
+   "term": "copper wire weight per foot",
+   "target": "wire-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does aluminum wire weigh",
+   "target": "wire-weight",
+   "kind": "question"
+  },
+  {
+   "term": "scrap copper wire weight",
+   "target": "wire-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much argon gas does a tank hold",
+   "target": "shielding-gas-runtime",
+   "kind": "question"
+  },
+  {
+   "term": "how long does an argon tank last",
+   "target": "shielding-gas-runtime",
+   "kind": "question"
+  },
+  {
+   "term": "how many amps does a well pump draw",
+   "target": "motor-fla",
+   "kind": "question"
+  },
+  {
+   "term": "what size breaker for a dryer",
+   "target": "breaker-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size wire for a hot tub",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "how much concrete for a sidewalk",
+   "target": "concrete",
+   "kind": "question"
+  },
+  {
+   "term": "how many sheets of osb for a floor",
+   "target": "sheathing-takeoff",
+   "kind": "question"
+  },
+  {
    "term": "how much firewood do i need for winter",
    "target": "firewood-for-heating",
    "kind": "question"

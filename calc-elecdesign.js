@@ -1174,3 +1174,52 @@ ELECDESIGN_RENDERERS["amps-watts-kva"] = _simpleRenderer({
   ],
   compute: computeAmpsWattsKva,
 });
+
+// ===================== spec-v2024: bare conductor weight =====================
+// Weight = cross-section x length x density. NBS Handbook 100 "Copper Wire Tables"
+// (International Annealed Copper Standard): copper 8.89 g/cm^3 at 20 C, so solid
+// 10 AWG (10,380 cmil) is 31.43 lb per 1,000 ft (Table 5); its Table 17 puts Class B
+// concentric-lay stranding about 2% heavier (1/0: 326 against 319.5 solid). ASTM
+// B231/B400: aluminum 1350 is 2,705 kg/m^3 (0.0975 lb/in^3) at 20 C.
+const _WW_CMIL = { "18": 1620, "16": 2580, "14": 4110, "12": 6530, "10": 10380, "8": 16510, "6": 26240, "4": 41740, "3": 52620, "2": 66360, "1": 83690, "1/0": 105600, "2/0": 133100, "3/0": 167800, "4/0": 211600, "250": 250000, "300": 300000, "350": 350000, "400": 400000, "500": 500000, "600": 600000, "750": 750000, "1000": 1000000 };
+const _WW_DENS = { copper: 8.89, aluminum: 2.705 };
+// dims: in { size: dimensionless, material: dimensionless, construction: dimensionless, length_ft: L, conductors: dimensionless } out: { area_cmil: L^2, lb_per_1000ft: dimensionless, weight_lb: M }
+export function computeWireWeight({ size = "10", material = "copper", construction = "solid", length_ft = 1000, conductors = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const cm = _WW_CMIL[String(size)];
+  if (cm === undefined) return { error: "Size must be a standard AWG (18 to 4/0) or kcmil (250 to 1000) conductor." };
+  const rho = _WW_DENS[String(material)];
+  if (rho === undefined) return { error: "Material must be copper or aluminum." };
+  if (construction !== "solid" && construction !== "stranded") return { error: "Construction must be solid or stranded." };
+  const L = Number(length_ft), n = Number(conductors);
+  if (!(L > 0) || L > 1000000) return { error: "Length must be above 0 and at most 1,000,000 ft." };
+  if (!Number.isInteger(n) || n < 1 || n > 100) return { error: "Conductors must be a whole number from 1 to 100." };
+  // cmil -> in^2 is pi/4 x 1e-6; 1,000 ft is 12,000 in; g/cm^3 -> lb/in^3 is x 0.0361273.
+  const solid = cm * Math.PI / 4 * 1e-6 * 12000 * rho * 0.0361273;
+  const lb_per_1000ft = construction === "stranded" ? solid * 1.02 : solid;
+  const weight_lb = lb_per_1000ft * L / 1000 * n;
+  if (![lb_per_1000ft, weight_lb].every(Number.isFinite)) return { error: "Wire weight math is not a finite value." };
+  return {
+    area_cmil: cm, lb_per_1000ft, weight_lb,
+    note: "Bare metal only: weight = area x length x density. Copper is 8.89 g/cm^3 (NBS Handbook 100, International Annealed Copper Standard), so solid 10 AWG is 31.43 lb per 1,000 ft; aluminum 1350 is 2,705 kg/m^3 (ASTM B231/B400). Class B stranding is about 2% heavier than solid of the same area (NBS Table 17; its note gives 2 to 5% across constructions). Insulation and jacket add weight by product; for building wire or cable, the manufacturer's spec sheet gives the finished weight.",
+  };
+}
+export const wireWeightExample = { inputs: { size: "10", material: "copper", construction: "solid", length_ft: 1000, conductors: 1 } };
+
+ELECDESIGN_RENDERERS["wire-weight"] = _simpleRenderer({
+  citation: "Citation: NBS Handbook 100, \"Copper Wire Tables\" (1966), Table 5 (standard annealed copper, 8.89 g/cm^3 at 20 C: 10 AWG 10,380 cmil, 31.43 lb per 1,000 ft) and Table 17 (Class B concentric-lay stranding about 2% heavier); free at nvlpubs.nist.gov. Aluminum 1350 density 2,705 kg/m^3 per ASTM B231/B400. Bare conductor; insulation by product.",
+  example: wireWeightExample.inputs,
+  fields: [
+    { key: "size", label: "Conductor size (AWG or kcmil)", kind: "select", default: "10", options: Object.keys(_WW_CMIL).map((k) => ({ value: k, label: Number(k) >= 250 ? k + " kcmil" : k + " AWG" })) },
+    { key: "material", label: "Metal", kind: "select", default: "copper", options: [{ value: "copper", label: "Copper" }, { value: "aluminum", label: "Aluminum (1350)" }] },
+    { key: "construction", label: "Construction", kind: "select", default: "solid", options: [{ value: "solid", label: "Solid" }, { value: "stranded", label: "Stranded (Class B)" }] },
+    { key: "length_ft", label: "Length (ft)", kind: "number", default: 1000, attrs: { step: "any", min: "0", max: "1000000" } },
+    { key: "conductors", label: "Conductors", kind: "number", default: 1, attrs: { step: "1", min: "1", max: "100" } },
+  ],
+  outputs: [
+    { key: "w", id: "ww-out-w", label: "Bare metal weight", value: (r) => fmt(r.weight_lb, 1) + " lb" },
+    { key: "r", id: "ww-out-r", label: "Per 1,000 ft", value: (r) => fmt(r.lb_per_1000ft, 2) + " lb per 1,000 ft (" + fmt(r.area_cmil, 0) + " cmil)" },
+    { key: "n", id: "ww-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeWireWeight,
+});

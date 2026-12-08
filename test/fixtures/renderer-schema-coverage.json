@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2313,
-  "covered_count": 2259,
+  "total_tiles": 2314,
+  "covered_count": 2260,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -2230,6 +2230,7 @@
     "wire-rope-diameter-for-wll",
     "wire-rope-strength",
     "wire-rope-stretch",
+    "wire-weight",
     "wireless-fspl",
     "wireless-intermod",
     "wireless-link-budget",

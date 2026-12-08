@@ -62991,3 +62991,11 @@ test("bounds: air enthalpy outside -35..200 Btu/lb is refused by the economizer 
   assert.strictEqual(_ecoH({ h_outdoor: 25, h_return: 28 }).enable, true);
   assert.ok(!("error" in _ervH({ cfm: 1000, effectiveness: 0.7, h_outdoor: -30, h_return: 28 })));
 });
+
+import { computeWireWeight as _ww2024 } from "../../calc-elecdesign.js";
+test("bounds: spec-v2024 computeWireWeight pins 10 AWG copper and the error seams", () => {
+  assert.ok(Math.abs(_ww2024({}).weight_lb - 31.42) < 0.01);
+  for (const bad of [{ size: "5" }, { size: "2000" }, { material: "steel" }, { construction: "litz" }, { length_ft: 0 }, { length_ft: 2e6 }, { conductors: 0 }, { conductors: 1.5 }, { conductors: 101 }]) {
+    assert.ok("error" in _ww2024(bad), JSON.stringify(bad));
+  }
+});

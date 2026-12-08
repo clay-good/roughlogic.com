@@ -684,6 +684,7 @@ export const TOOL_MODULES = (() => {
     "circuit-capacity-watts",
     "conductor-size-for-amps",
     "amps-watts-kva",
+    "wire-weight",
     "pull-box-sizing", "lumen-method",
     "room-cavity-ratio",
     "luminaire-spacing-mh-ratio",

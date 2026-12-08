@@ -2144,6 +2144,7 @@ cross-check.
 | calc-elecdesign.js | `computeSccrCombination` | `{ component_sccrs_ka = [], feeder_ir_ka = 0, available_fault_ka = 0 } = {}` | _ | _ | _ |
 | calc-elecdesign.js | `computeSelectiveCoordinationScreen` | `{ device_type = "fuse", upstream_rating_a = 0, downstream_rating_a = 0, publi...` | _ | _ | _ |
 | calc-elecdesign.js | `computeStepTouchVoltage` | `{ clearing_time_s = 0, surface_resistivity = 0, native_resistivity = 0, layer...` | _ | _ | _ |
+| calc-elecdesign.js | `computeWireWeight` | `{ size = "10", material = "copper", construction = "solid", length_ft = 1000,...` | _ | _ | _ |
 | calc-electrical.js | `computeAmbientAmpacityAdjust` | `{ base_ampacity_a = 0, temp_column = 75, ambient_c = 30, conductor_count = 3,...` | _ | _ | _ |
 | calc-electrical.js | `computeArcFlashScreen` | `{ voltage_V = 0, bolted_fault_A = 0, clearing_time_s = 0, working_distance_in...` | _ | _ | _ |
 | calc-electrical.js | `computeBendRadius` | `{ cable_type, cable_od_in }` | _ | _ | _ |
@@ -3984,7 +3985,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2568.
+Row count: 2569.
 
 <!-- END function-corpus-v14 -->
 
@@ -4052,7 +4053,7 @@ spec-v14 §12.1) record the v6 source-stamp recheck row in
 [docs/v6-audit.md](v6-audit.md) rather than a formula derivation,
 per spec-v14 §13.1 second paragraph.
 
-### Group A Electrical (270 tiles)
+### Group A Electrical (271 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -4321,6 +4322,7 @@ per spec-v14 §13.1 second paragraph.
 | `wind-shear-hub-height` | Wind Shear Power-Law Speed at Hub Height | Project (first-principles); IEC 61400-12 and an independent energy assessor govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-ampacity` | Wire Ampacity | NFPA; 12 AWG copper THWN/THHN at 30 C ambient, single conductor... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `wire-pulling-lubricant` | Cable-Pulling Lubricant Quantity | Film-coating lubricant estimate (rule...; gallons = 0.0015*400*3*1.0 = 1.8 gal (Polywater Q = k L D) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+5 more) |
+| `wire-weight` | Wire Weight (Bare Copper or Aluminum) | National Bureau of Standards; Table 5: 10 AWG, 10,380 cmil, 31.43 lb per 1,000 ft (8.89... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `wireless-fspl` | Free-Space Path Loss (Wireless Bridge) | Friis transmission equation / ITU-R P...; FSPL = 32.44 + 20 log10(1) + 20 log10(2400) = 32.44 + 0 +... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `wireless-link-budget` | Wireless Link Budget (EIRP and Fade Margin) | Friis transmission equation / ITU-R P...; EIRP = 20+12-1 = 31 dBm; FSPL = 100.04 dB; Prx = 31 - 100... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `wireway-fill` | Wireway / Auxiliary Gutter 20% Fill (NEC 376.22) | NEC 2023 (NFPA 70); 4x4 in interior 16 in^2, allowed 0.20 x 16 = 3.2 in^2; 2.... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
@@ -6470,6 +6472,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2313. Fixture-covered or reference-cadence: 2313 / 2313.
+Tile count: 2314. Fixture-covered or reference-cadence: 2314 / 2314.
 
 <!-- END tile-index-v14 -->

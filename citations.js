@@ -9318,6 +9318,18 @@ export const CITATIONS = {
       { name: "Table conditions", value: "30 C ambient, not more than three current-carrying conductors", source: "NEC 2023 Table 310.16" },
     ],
   },
+  "wire-weight": {
+    formula: "lb per 1,000 ft = cmil x pi/4 x 1e-6 (in^2) x 12,000 in x density (copper 8.89 g/cm^3 = 0.3212 lb/in^3; aluminum 1350 2.705 g/cm^3 = 0.0977 lb/in^3); stranded (Class B) x 1.02; weight = rate x length / 1,000 x conductors.",
+    edition: "NBS Handbook 100, \"Copper Wire Tables\" (National Bureau of Standards, 1966), read 2026-12-07: density 8.89 g/cm^3 at 20 C (International Annealed Copper Standard); Table 5 AWG wire table (10 AWG 10,380 cmil 31.43 lb/1,000 ft; 1/0 319.5; 4/0 640.5); Table 17 Class B concentric-lay stranded (8 AWG 51.0; 1/0 326; 4/0 653; 500 kcmil 1,542; 1,000 kcmil 3,086), note 2: stranded weights 2% to 5% above solid of equal area. ASTM B231/B400: aluminum 1350 density 2,705 kg/m^3 (0.0975 lb/in^3) at 20 C, read 2026-12-07.",
+    freeAccess: "NBS Handbook 100 is free at nvlpubs.nist.gov; the ASTM density clause is quoted in the free preview of ASTM B400.",
+    governance: GOVERNANCE.general,
+    editionNote: "The 2% stranding allowance matches NBS Table 17 within 0.1% from 8 AWG to 2,000 kcmil; NBS notes 2% to 5% across constructions, so Class C and finer flexible strandings run heavier. Areas are the standard AWG/kcmil circular mils; NBS computes from diameters to more digits, so its 10 AWG row is 31.43 where this returns 31.42.",
+    assumptions: [
+      { name: "Copper density", value: "8.89 g/cm^3 at 20 C", source: "NBS Handbook 100 (IACS)" },
+      { name: "Aluminum density", value: "2,705 kg/m^3 at 20 C", source: "ASTM B231/B400" },
+      { name: "Stranding increment", value: "2% (Class B)", source: "NBS Handbook 100 Table 17" },
+    ],
+  },
   "amps-watts-kva": {
     formula: "VA = k x V x I with k = 1 single-phase, sqrt(3) three-phase (V line to line); W = VA x pf; kVA = VA / 1,000; kVAR = kVA x sqrt(1 - pf^2). From watts: VA = W / pf; from kVA: VA = kVA x 1,000; then I = VA / (k x V).",
     edition: "The power triangle (apparent, real, and reactive power for sinusoidal circuits), as defined in IEEE Std 1459, by name; first-principles arithmetic.",
