@@ -247,6 +247,7 @@ export const COMPUTE_MAP = {
   "debt-payoff-time": { module: "../../calc-cross.js", fn: "computeDebtPayoffTime" },
   "hose-fill-time": { module: "../../calc-cross.js", fn: "computeHoseFillTime" },
   "epoxy-pour-volume": { module: "../../calc-cross.js", fn: "computeEpoxyPourVolume" },
+  "fuel-economy-fillup": { module: "../../calc-cross.js", fn: "computeFuelEconomyFillup" },
   "upgrade-roi": { module: "../../calc-cross.js", fn: "computeUpgradeROI" },
   "trench-slope": { module: "../../calc-cross.js", fn: "computeTrenchSlope" },
   "rainwater-yield": { module: "../../calc-cross.js", fn: "computeRainwaterYield" },

@@ -62999,3 +62999,11 @@ test("bounds: spec-v2024 computeWireWeight pins 10 AWG copper and the error seam
     assert.ok("error" in _ww2024(bad), JSON.stringify(bad));
   }
 });
+
+import { computeFuelEconomyFillup as _fef2025 } from "../../calc-cross.js";
+test("bounds: spec-v2025 computeFuelEconomyFillup pins 25 mpg and the error seams", () => {
+  assert.strictEqual(_fef2025({}).mpg, 25);
+  for (const bad of [{ miles: 0 }, { miles: 10001 }, { gallons: 0 }, { gallons: 501 }, { price_per_gallon: 0 }, { price_per_gallon: 51 }]) {
+    assert.ok("error" in _fef2025(bad), JSON.stringify(bad));
+  }
+});

@@ -324,6 +324,8 @@
     {"term":"percent thread","target":"tap-drill-size","kind":"adjacent"},
     {"term":"tapping drill","target":"tap-drill-size","kind":"adjacent"},
     {"term":"drill for tap","target":"tap-drill-size","kind":"adjacent"},
+    {"term":"how fast will my car go at rpm","target":"gear-mph-rpm","kind":"question"},
+    {"term":"how far can i drive on a tank","target":"fuel-range","kind":"question"},
     {"term":"how much fuel does a boat use","target":"engine-fuel-burn-gph","kind":"question"},
     {"term":"anchor rope length","target":"anchor-rode-scope","kind":"question"},
     {"term":"spray gun cfm requirement","target":"air-compressor-cfm-sizing","kind":"question"},

@@ -3547,3 +3547,47 @@ CROSS_RENDERERS["epoxy-pour-volume"] = _simpleRendererG({
   ],
   compute: computeEpoxyPourVolume,
 });
+
+// ===================== spec-v2025: fuel economy from a fill-up =====================
+// The full-tank method fueleconomy.gov (U.S. DOE / EPA, "My MPG") uses: fill the
+// tank, drive, fill it again; mpg = miles driven / gallons the second fill took.
+// L/100 km = 100 x 3.785411784 L/gal / (1.609344 km/mi) / mpg = 235.2146 / mpg
+// (the gallon and mile are exact by definition, NIST Handbook 44 Appendix C).
+// dims: in { miles: L, gallons: L^3, price_per_gallon: dimensionless } out: { mpg: L^-2, l_per_100km: L^2, km_per_l: L^-2, cost_per_mile: dimensionless, fuel_cost: dimensionless }
+export function computeFuelEconomyFillup({ miles = 300, gallons = 12, price_per_gallon = null } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const M = Number(miles), G = Number(gallons);
+  const hasPrice = !(price_per_gallon === null || price_per_gallon === undefined || price_per_gallon === "");
+  const P = hasPrice ? Number(price_per_gallon) : NaN;
+  if (!(M > 0)) return { error: "Miles driven since the last full fill-up must be positive." };
+  if (M > 10000) return { error: "More than 10,000 miles on one tank is outside this calculator; check the odometer readings." };
+  if (!(G > 0)) return { error: "Gallons to refill must be positive." };
+  if (G > 500) return { error: "More than 500 gallons in one fill-up is outside a road vehicle's tank." };
+  if (hasPrice && !(P > 0 && P <= 50)) return { error: "Fuel price must be above $0 and at most $50 a gallon (leave it blank to skip cost)." };
+  const mpg = M / G;
+  const l_per_100km = 100 * 3.785411784 / 1.609344 / mpg;
+  const km_per_l = mpg * 1.609344 / 3.785411784;
+  const fuel_cost = hasPrice ? G * P : null;
+  const cost_per_mile = hasPrice ? P / mpg : null;
+  if (![mpg, l_per_100km, km_per_l].every(Number.isFinite)) return { error: "Fuel economy math is not a finite value." };
+  return {
+    mpg, l_per_100km, km_per_l, fuel_cost, cost_per_mile,
+    note: "Miles per gallon = miles driven between two full fill-ups / the gallons the second fill took (fueleconomy.gov's full-tank method; a partial fill skews the tank it lands on, so average several tanks). 235.21 / mpg is liters per 100 km, from the exact gallon (3.785411784 L) and mile (1.609344 km). Mileage below the EPA label is normal in cold weather, short trips, towing, and at highway speeds above about 50 mph.",
+  };
+}
+export const fuelEconomyFillupExample = { inputs: { miles: 300, gallons: 12, price_per_gallon: null } };
+CROSS_RENDERERS["fuel-economy-fillup"] = _simpleRendererG({
+  citation: "Citation: fueleconomy.gov (U.S. Department of Energy and EPA), \"My MPG\": the full-tank method, miles driven between full fill-ups divided by the gallons to refill; liters per 100 km = 235.2146 / mpg from the exact U.S. gallon (3.785411784 L) and mile (1.609344 km), NIST Handbook 44 Appendix C.",
+  example: fuelEconomyFillupExample.inputs,
+  fields: [
+    { key: "miles", label: "Miles since the last full fill-up", kind: "number", default: 300, attrs: { step: "any", min: "0", max: "10000" } },
+    { key: "gallons", label: "Gallons to fill the tank again", kind: "number", default: 12, attrs: { step: "any", min: "0", max: "500" } },
+    { key: "price_per_gallon", label: "Fuel price ($ per gallon, optional)", kind: "number", attrs: { step: "any", min: "0", max: "50" } },
+  ],
+  outputs: [
+    { key: "mpg", id: "fef-out-m", label: "Fuel economy", value: (r) => fmt(r.mpg, 1) + " mpg (" + fmt(r.l_per_100km, 1) + " L/100 km, " + fmt(r.km_per_l, 2) + " km/L)" },
+    { key: "c", id: "fef-out-c", label: "Fuel cost", value: (r) => (r.fuel_cost === null ? "- (enter a price to see cost)" : "$" + fmt(r.fuel_cost, 2) + " for the tank, $" + fmt(r.cost_per_mile, 3) + " a mile") },
+    { key: "n", id: "fef-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeFuelEconomyFillup,
+});

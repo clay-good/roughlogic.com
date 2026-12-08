@@ -8929,6 +8929,41 @@
    "kind": "question"
   },
   {
+   "term": "what mpg am i getting",
+   "target": "fuel-economy-fillup",
+   "kind": "question"
+  },
+  {
+   "term": "how to calculate gas mileage",
+   "target": "fuel-economy-fillup",
+   "kind": "question"
+  },
+  {
+   "term": "miles per gallon from a fill up",
+   "target": "fuel-economy-fillup",
+   "kind": "question"
+  },
+  {
+   "term": "mpg to l/100km",
+   "target": "fuel-economy-fillup",
+   "kind": "question"
+  },
+  {
+   "term": "how fast will my car go at rpm",
+   "target": "gear-mph-rpm",
+   "kind": "question"
+  },
+  {
+   "term": "how far can i drive on a tank",
+   "target": "fuel-range",
+   "kind": "question"
+  },
+  {
+   "term": "what is my subcooling",
+   "target": "superheat-subcool",
+   "kind": "question"
+  },
+  {
    "term": "how much does copper wire weigh",
    "target": "wire-weight",
    "kind": "question"

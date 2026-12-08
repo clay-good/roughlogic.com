@@ -1923,6 +1923,7 @@ cross-check.
 | calc-cross.js | `computeEpoxyPourVolume` | `{ length_in = 72, width_in = 12, depth_in = 1, waste_pct = 10, ratio_resin = ...` | _ | _ | _ |
 | calc-cross.js | `computeExtensionLadderOverlap` | `{ nominal_length_ft = 0, sections = 2, overlap_override_ft = 0 } = {}` | _ | _ | _ |
 | calc-cross.js | `computeFallProtectionClearance` | `{ connector = "shock-absorbing-lanyard-6ft", free_fall_ft_override = null, de...` | _ | _ | _ |
+| calc-cross.js | `computeFuelEconomyFillup` | `{ miles = 300, gallons = 12, price_per_gallon = null } = {}` | _ | _ | _ |
 | calc-cross.js | `computeGearCascade` | `{ stages = [], input_rpm = 0, input_torque = 0, efficiency = 0.97, } = {}` | _ | _ | _ |
 | calc-cross.js | `computeGeometry` | `{ shape, ...args }` | _ | _ | _ |
 | calc-cross.js | `computeHaversineDistance` | `{ lat1, lon1, lat2, lon2 }` | _ | _ | _ |
@@ -3985,7 +3986,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2569.
+Row count: 2570.
 
 <!-- END function-corpus-v14 -->
 
@@ -5501,7 +5502,7 @@ per spec-v14 §13.1 second paragraph.
 | `vacuum-lift-reading` | Vacuum Gauge to Drafting Lift Readout | IFSTA / NWCG fire-pump drafting practice; 10 in Hg at sea level -> 11.3 ft of head, 50% of the ~22.... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `water-supply-duration` | Water-Supply Duration | Volume/flow continuity + NFPA 1142 co...; 3000 gal, 250 GPM, no resupply -> 12 min | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
-### Group G Cross-trade (172 tiles)
+### Group G Cross-trade (173 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5550,6 +5551,7 @@ per spec-v14 §13.1 second paragraph.
 | `fixed-ladder-fall-protection` | Fixed Ladder Fall Protection and Rest Platforms | Project (first-principles); the standards named in the tile citation govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `flange-bolt-torque` | Flange Bolt-Up Torque | ASME PCC-1 / B16.5 (by name); 3/4 in B7 bolt (A_t 0.334 in^2) at 50% of 105 ksi yield, ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `frustum-volume` | Frustum (Truncated Cone) Volume and Surface | Project (first-principles); V=(pi h/12)(D^2+Dd+d^2) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
+| `fuel-economy-fillup` | Gas Mileage (MPG) from a Fill-Up | first-principles (fueleconomy.gov ful...; 300 miles on 12 gallons = 25 mpg = 9.41 L/100 km | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `galvanic-area-ratio` | Galvanic Corrosion and Area Ratio | Project (first-principles); the materials engineer governs | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `galvanize-coating-weight` | Hot-Dip Galvanized Coating Weight and Thickness | Project (first-principles); the standards named in the tile citation govern; recomput... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `galvanize-kettle-throughput` | Galvanizing Kettle Cycle Throughput and Heat Limit | Project (first-principles); the standards named in the tile citation govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
@@ -6472,6 +6474,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2314. Fixture-covered or reference-cadence: 2314 / 2314.
+Tile count: 2315. Fixture-covered or reference-cadence: 2315 / 2315.
 
 <!-- END tile-index-v14 -->

@@ -6641,6 +6641,17 @@ export const CITATIONS = {
       { name: "Water rate", value: "per 1,000 gallons, entered", source: "entered" },
     ],
   },
+  "fuel-economy-fillup": {
+    formula: "mpg = miles / gallons; L/100 km = 100 x 3.785411784 / 1.609344 / mpg = 235.2146 / mpg; km/L = mpg x 1.609344 / 3.785411784; cost per mile = price / mpg.",
+    edition: "fueleconomy.gov (U.S. Department of Energy and EPA), \"My MPG\" help, read 2026-12-07: MPG is computed from consecutive fuel purchases where the tank is filled completely. U.S. gallon 3.785411784 L and international mile 1.609344 km, exact by definition (NIST Handbook 44 Appendix C).",
+    freeAccess: "Free at fueleconomy.gov and nist.gov.",
+    governance: GOVERNANCE.general,
+    editionNote: "The arithmetic is exact; the measurement is only as good as the two fills. A partial fill, a different pump shutoff, or a missed fill-up moves fuel between tanks, so several tanks averaged give the steady figure.",
+    assumptions: [
+      { name: "Full-tank method", value: "both fill-ups to the pump's automatic shutoff", source: "fueleconomy.gov My MPG" },
+      { name: "Units", value: "U.S. gallon and statute mile", source: "NIST Handbook 44 Appendix C" },
+    ],
+  },
   "epoxy-pour-volume": {
     formula: "in^3 = length x width x depth x (1 + waste / 100); gallons = in^3 / 231; liters = gallons x 3.785411784; resin = gallons x A / (A + B); hardener = gallons - resin.",
     edition: "The US liquid gallon is 231 cubic inches by definition (NIST Handbook 44, Appendix C, by name); rectangular volume arithmetic.",

@@ -63,6 +63,7 @@
     {"term":"how many tons do i need per square foot","target":"manual-j-cooling","kind":"question"},
     {"term":"how big should my return air be","target":"grille-face-velocity","kind":"question"},
     {"term":"return air grille size","target":"grille-face-velocity","kind":"question"},
+    {"term":"what is my subcooling","target":"superheat-subcool","kind":"question"},
     {"term":"what size air purifier for my room","target":"air-purifier-cadr","kind":"question"},
     {"term":"air purifier cadr","target":"air-purifier-cadr","kind":"question"},
     {"term":"air purifier room size","target":"air-purifier-cadr","kind":"question"},
