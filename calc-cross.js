@@ -48,6 +48,9 @@ export const UNITS = {
       qt_us: { factor: 0.946352946 },
       pt_us: { factor: 0.473176473 },
       fl_oz_us: { factor: 0.0295735295625 },
+      cup_us: { factor: 0.2365882365 },
+      tbsp_us: { factor: 0.01478676478125 },
+      tsp_us: { factor: 0.00492892159375 },
     },
   },
   mass: {

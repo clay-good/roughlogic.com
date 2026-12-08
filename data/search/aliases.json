@@ -8929,6 +8929,16 @@
    "kind": "question"
   },
   {
+   "term": "how long to drive",
+   "target": "trip-time-speed",
+   "kind": "question"
+  },
+  {
+   "term": "how long will it take to drive",
+   "target": "trip-time-speed",
+   "kind": "question"
+  },
+  {
    "term": "cubic feet of a cylinder",
    "target": "cylinder-volume",
    "kind": "question"

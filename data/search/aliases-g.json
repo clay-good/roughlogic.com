@@ -143,6 +143,8 @@
     {"term":"btu to tons","target":"unit-converter","kind":"question"},
     {"term":"what size well pump","target":"pump-tdh","kind":"question"},
     {"term":"hourly to salary","target":"hourly-to-salary","kind":"question"},
+    {"term":"how long to drive","target":"trip-time-speed","kind":"question"},
+    {"term":"how long will it take to drive","target":"trip-time-speed","kind":"question"},
     {"term":"cubic feet of a cylinder","target":"cylinder-volume","kind":"question"},
     {"term":"volume of a cylinder","target":"cylinder-volume","kind":"question"},
     {"term":"gallons in a round tank","target":"cylinder-volume","kind":"question"},

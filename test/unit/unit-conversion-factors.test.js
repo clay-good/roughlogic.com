@@ -36,6 +36,7 @@ const EXACT = {
   volume: {
     L: 1, mL: 0.001, "m^3": 1000, "ft^3": FT * FT * FT * 1000, "in^3": IN * IN * IN * 1000,
     gal_us: GAL_US, gal_uk: 4.54609, qt_us: GAL_US / 4, pt_us: GAL_US / 8, fl_oz_us: GAL_US / 128,
+    cup_us: GAL_US / 16, tbsp_us: GAL_US / 256, tsp_us: GAL_US / 768,
   },
   mass: { kg: 1, g: 0.001, lb: LB, oz: LB / 16, ton_short: 2000 * LB, tonne_metric: 1000 },
   force: { N: 1, kN: 1000, lbf: LBF, kip: 1000 * LBF },

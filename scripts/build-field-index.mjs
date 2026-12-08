@@ -177,7 +177,7 @@ async function requiredKeys(id, rows, blank = 0, labels = {}) {
       // for none)") is answered by zero: the output it feeds going to zero is
       // the answer, as with a checkbox. Compound interest asked "$5,000 at 5%
       // for 10 years" for a monthly addition (2026-12-08).
-      const zeroIsNone = /\b0\s*(?:for|=|if|means)\s*(?:none|no\b)/i.test(String(labels[row.d] || ""));
+      const zeroIsNone = /\b0\s*(?:(?:for|=|if|means)\s*(?:none|no\b)|to skip\b)/i.test(String(labels[row.d] || ""));
       const bad = row.k === "checkbox" || zeroIsNone
         ? (!result.result || typeof result.result !== "object" || Boolean(result.result.error))
         : cannotAnswer(base.result, result.result);

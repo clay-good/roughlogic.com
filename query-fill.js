@@ -41,6 +41,8 @@ import { verifyShard } from "./integrity.js";
 // Each entry is a real spelling people type. Order matters: the more specific
 // patterns run first so `8'6"` is not first mangled by the `3/4"` rule.
 const REWRITES = [
+  // "100 linear feet" is 100 ft (2026-12-08: board feet left the length empty).
+  [/\b(\d+(?:\.\d+)?)\s*(?:linear|lineal|running)\s+(?:feet|foot|ft)\b/gi, (m, n) => `${n} ft long`],
   // Scientific notation, written out. `extractQuantities` stops the number at
   // the "e" and reads the exponent as a unit, so a Steinhart-Hart coefficient
   // of 8.5663516e-8 filled as 8.5663516 -- a value eight orders of magnitude
@@ -90,7 +92,7 @@ const REWRITES = [
   // A bare tick pair is inches: 3/4" and 12".
   [/(\d+)\s*\/\s*(\d+)\s*"/g, (m, n, d) => `${Number(n) / Number(d)} in`],
   [/(\d+(?:\.\d+)?)\s*"/g, (m, n) => `${n} in`],
-  [/(\d+(?:\.\d+)?)\s*'/g, (m, n) => `${n} ft`],
+  [/(\d+(?:\.\d+)?)\s*'/g, (m, n) => `${n} ft long`],
   // "sq ft" / "cubic yards" and friends. extractQuantities reads the next word
   // as the unit, so "2400 sq ft" hands back a unit of `sq`, which is not a
   // unit at all -- and an unreadable unit now correctly REFUSES to fill an
@@ -132,7 +134,7 @@ const REWRITES = [
   // Slab thickness field and the reader's four inches went unused. A slab, a
   // room and a floor are written in feet; only the lumber is in inches.
   // ...and not when a surface follows: "a 4x4 slab" is four feet by four.
-  [/\b(\d+)\s*x\s*(\d+)\b(?!\s+(?:slab|patio|pad|deck|floor|room|area|shed|porch|landing|paver|tile|brick)s?\b)/g, (m, w, d) =>
+  [/\b(\d+)\s*x\s*(\d+)\b(?!\s+(?:slab|patio|pad|deck|floor|room|area|shed|porch|landing|paver|tile|brick|bathroom|kitchen|bedroom|garage|basement|yard|lawn|garden|driveway)s?\b)/g, (m, w, d) =>
     (Number(w) <= NOMINAL_LUMBER_MAX_IN && Number(d) <= NOMINAL_LUMBER_MAX_IN
       ? `nominal width ${w} in nominal depth ${d} in`
       : m)],
@@ -454,7 +456,7 @@ export function queryFill(query, rows, opts) {
   // "loan payment 25000 at 7%", "mortgage payment on 300000": on a tile with
   // one loan/principal dollar box, a bare sum of 1,000 or more followed by
   // "at", "for", "mortgage" or "loan" is that sum (2026-12-08).
-  if (numberRows.filter((r) => rowUnit(r) === "usd" && /\b(loan|principal)\b/i.test(r.l || "")).length === 1) {
+  if (numberRows.filter((r) => rowUnit(r) === "usd" && (/\b(loan|principal)\b/i.test(r.l || "") || r.d === "principal")).length === 1) {
     query = String(query).replace(/(^|[^$\d.,])(\d{1,3}(?:,\d{3})+|\d{4,})(?=\s+(?:at|for|mortgage|loan)\b)/gi, (m, pre, n) => pre + "$" + n);
   }
   // "a pool 5 ft deep" names no shallow end: both ends are that depth
@@ -1018,10 +1020,12 @@ export function queryFill(query, rows, opts) {
     {
       // The extractor hands back "per" as the unit of "3.50 per gallon".
       const said = /^per$/i.test(String(qty.unit || "")) ? text.slice(qty.end).match(/^\s+([a-z]+)\b/i)
-        : text.slice(qty.end).match(/^\s*per\s+([a-z]+)\b/i);
+        : text.slice(qty.end).match(/^\s*per\s+([a-z]+)\b/i) || text.slice(qty.end).match(/^\s*an?\s+(hour|day|week|month|year)\b/i);
       if (said) {
         const w = said[1].toLowerCase().replace(/s$/, "");
-        const hit = numberRows.filter((r) => new RegExp("\\bper " + w + "s?\\b").test(String(r.l || "").toLowerCase()));
+        // ...and "25 dollars an hour" names "Hourly rate" (2026-12-08).
+        const adj = { hour: "hourly", day: "daily", week: "weekly", month: "monthly", year: "yearly|annual" }[w];
+        const hit = numberRows.filter((r) => new RegExp("\\bper " + w + "s?\\b" + (adj ? "|\\b(?:" + adj + ")\\b" : "")).test(String(r.l || "").toLowerCase()));
         if (hit.length === 1) { backOf.set(qi, { cut: 0, keys: [hit[0].d], dimension: false }); return; }
       }
     }
