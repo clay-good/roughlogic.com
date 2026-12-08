@@ -99,6 +99,10 @@ const REWRITES = [
     (m, n, u) => `${n} sq ${u.replace(/^(foot|feet)$/, "ft").replace(/^inch(es)?$/, "in").replace(/^yards?$/, "yd").replace(/^meters?$/, "m")}`],
   [/\b(\d+(?:\.\d+)?)\s*(?:cu|cubic)\s*(ft|foot|feet|in|inch(?:es)?|yd|yards?)\b/g,
     (m, n, u) => `${n} cu ${u.replace(/^(foot|feet)$/, "ft").replace(/^inch(es)?$/, "in").replace(/^yards?$/, "yd")}`],
+  // A yard of concrete, gravel or mulch is a cubic yard: the trades drop the
+  // "cubic" (2026-12-08: "3 yards of concrete" was read as a length).
+  [/\b(\d+(?:\.\d+)?)\s*(?:yards?|yds?)\s+(?=(?:of\s+)?(?:concrete|gravel|mulch|topsoil|soil|dirt|fill|sand|stone|rock|compost|asphalt|base)\b)/g,
+    (m, n) => `${n} cu yd `],
   // Wire gauge, in all three spellings people use. The `#12` rule deliberately
   // emits only `12 awg` and lets the rule below add the name, so a query
   // containing `#12` does not come out as `wire size wire size 12 awg`.
@@ -320,6 +324,13 @@ function isNegated(text, termIndex) {
 
 function rowUnit(row) {
   return row && typeof row.u === "string" ? row.u : null;
+}
+
+// Two spellings of one unit: "cu yd" reads as yd3 and a label's "cubic yards"
+// as cy, at the same factor. Not a conversion, so none of the vetoes a
+// conversion earns apply (2026-12-08: "1 cubic yard of concrete" filled nothing).
+function sameUnit(a, b) {
+  return a === b || (!!a && !!b && unitsCompatible(a, b) && convertUnit(1, a, b) === 1);
 }
 
 // Does this quantity's unit permit it to fill this field? Returns the value to
@@ -1488,7 +1499,7 @@ export function queryFill(query, rows, opts) {
     // holding both a depth in inches and a width in feet is not genuinely
     // ambiguous: the reader wrote inches. Only when no field matches the unit
     // exactly do same-family fields compete, and then one must win alone.
-    const exact = compatible.filter((r) => rowUnit(r) === qtyUnit);
+    const exact = compatible.filter((r) => sameUnit(rowUnit(r), qtyUnit));
     let candidates = exact.length ? exact : compatible;
     // An unnamed area beside several area fields is the floor's, when exactly
     // one field says floor and the question names no other surface: "tons of
@@ -1524,7 +1535,7 @@ export function queryFill(query, rows, opts) {
       const t = termsByRow.get(candidates[0].d);
       if (act && !t.has(act[1]) && !TERM_STOPWORDS.has(act[1]) && !String(candidates[0].l || "").toLowerCase().includes(act[1].slice(0, -3))) return;
     }
-    if (rowUnit(candidates[0]) !== qtyUnit) {
+    if (!sameUnit(rowUnit(candidates[0]), qtyUnit)) {
       const before = text.slice(0, qty.index).toLowerCase().match(/([a-z]{3,})[^a-z0-9]*$/);
       const after = text.slice(qty.end).toLowerCase().match(/^[^a-z0-9]*([a-z]{3,})/);
       const t = termsByRow.get(candidates[0].d);
@@ -1535,7 +1546,7 @@ export function queryFill(query, rows, opts) {
     const value = valueFor(qty, candidates[0], text, labelWords);
     if (value === null) return;
     filled[candidates[0].d] = value;
-    if (rowUnit(candidates[0]) !== qtyUnit) converted.add(candidates[0].d);
+    if (!sameUnit(rowUnit(candidates[0]), qtyUnit)) converted.add(candidates[0].d);
     claimed.add(qi);
   });
 
