@@ -74,6 +74,7 @@
     {"term":"how long should a drain field be","target":"septic-drainfield","kind":"question"},
     {"term":"how long should a leach field be","target":"septic-drainfield","kind":"question"},
     {"term":"how many gpm does a house need","target":"wsfu-demand","kind":"question"},
+    {"term":"how far can a drain pipe go without a vent","target":"trap-arm","kind":"question"},
     {"term":"how much does a leaky faucet waste","target":"faucet-drip-waste","kind":"question"},
     {"term":"dripping faucet water waste","target":"faucet-drip-waste","kind":"question"},
     {"term":"how much water does a dripping faucet waste","target":"faucet-drip-waste","kind":"question"},

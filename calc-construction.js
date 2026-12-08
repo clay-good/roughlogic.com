@@ -14504,3 +14504,53 @@ CONSTRUCTION_RENDERERS["joist-count"] = _simpleRenderer({
   ],
   compute: computeJoistCount,
 });
+
+// spec-v2041: a heavy object on a floor or deck (hot tub, aquarium, waterbed,
+// piano). Total = object + water x 8.34 lb/gal + people; spread over the
+// footprint it is a pressure to set beside the IRC Table R301.5 uniform live
+// load the floor or deck was framed for (40 psf decks and living areas, 30
+// psf sleeping rooms).
+// dims: in { object_weight_lb: M L T^-2, water_gal: L^3, people_count: dimensionless, person_weight_lb: M L T^-2, footprint_length_ft: L, footprint_width_ft: L, live_load_psf: M L^-1 T^-2 } out: { water_load_lb: M L T^-2, total_load_lb: M L T^-2, footprint_sqft: L^2, footprint_psf: M L^-1 T^-2, load_ratio: dimensionless }
+export function computeHeavyObjectFloorLoad({ object_weight_lb = 800, water_gal = 400, people_count = 4, person_weight_lb = 175, footprint_length_ft = 7, footprint_width_ft = 7, live_load_psf = 40 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const w = Number(object_weight_lb), g = Number(water_gal), n = Number(people_count), pw = Number(person_weight_lb), L = Number(footprint_length_ft), W = Number(footprint_width_ft), q = Number(live_load_psf);
+  if (!(w >= 0 && w <= 200000)) return { error: "Object weight must be from 0 to 200,000 lb." };
+  if (!(g >= 0 && g <= 20000)) return { error: "Water volume must be from 0 to 20,000 gal." };
+  if (!(Number.isInteger(n) && n >= 0 && n <= 100)) return { error: "People count must be a whole number from 0 to 100." };
+  if (!(pw >= 0 && pw <= 1000)) return { error: "Person weight must be from 0 to 1,000 lb." };
+  if (!(L > 0 && L <= 200 && W > 0 && W <= 200)) return { error: "Footprint length and width must each be more than 0 and at most 200 ft." };
+  if (!(q > 0 && q <= 1000)) return { error: "Design floor load must be more than 0 and at most 1,000 psf." };
+  const water_load_lb = g * 8.34;
+  const total_load_lb = w + water_load_lb + n * pw;
+  if (!(total_load_lb > 0)) return { error: "Total weight must be more than 0: enter the object, its water or the people on it." };
+  const footprint_sqft = L * W;
+  const footprint_psf = total_load_lb / footprint_sqft;
+  const load_ratio = footprint_psf / q;
+  const within = footprint_psf <= q + 1e-9 * q;
+  return {
+    water_load_lb, total_load_lb, footprint_sqft, footprint_psf, load_ratio, within,
+    verdict: within ? "Within the " + fmt(q, 0) + " psf the floor was framed for (" + fmt(load_ratio * 100, 0) + "%)" : "OVER: " + fmt(load_ratio, 2) + " times the " + fmt(q, 0) + " psf design load on its footprint; have the framing checked, and for a hot tub plan on a slab or framing designed for it",
+    note: "Water weighs 8.34 lb per gallon, so the water usually outweighs the tub or tank itself. Spreading the full weight over the footprint gives pounds per square foot to compare with the uniform live load the floor or deck was framed for: IRC Table R301.5 uses 40 psf for decks and living areas and 30 psf for sleeping rooms. A filled hot tub runs 80 to 150 psf, far over a deck's 40, which is why tubs sit on a slab or on framing designed for them. This is a screen, not a structural check: the code load is spread over the whole room, while this weight is concentrated on one spot, so a result near the limit can still overstress a joist, beam or footing. A tank set across joists near a bearing wall fares better than one at midspan. The building code and a structural engineer govern.",
+  };
+}
+export const heavyObjectFloorLoadExample = { inputs: { object_weight_lb: 800, water_gal: 400, people_count: 4, person_weight_lb: 175, footprint_length_ft: 7, footprint_width_ft: 7, live_load_psf: 40 } };
+CONSTRUCTION_RENDERERS["heavy-object-floor-load"] = _simpleRenderer({
+  citation: "Citation: IRC 2024 Table R301.5 (minimum uniformly distributed live loads: 40 psf decks and rooms other than sleeping rooms, 30 psf sleeping rooms); water at 8.34 lb per US gallon; psf = (object + water + people) / footprint.",
+  example: heavyObjectFloorLoadExample.inputs,
+  fields: [
+    { key: "object_weight_lb", label: "Empty weight of the tub, tank, stand or piano (lb)", kind: "number", default: 800, attrs: { step: "any", min: "0" } },
+    { key: "water_gal", label: "Water it holds (gal, 0 if none)", kind: "number", default: 400, attrs: { step: "any", min: "0" } },
+    { key: "people_count", label: "People in or on it", kind: "number", default: 4, attrs: { step: "1", min: "0", max: "100" } },
+    { key: "person_weight_lb", label: "Weight per person (lb)", kind: "number", default: 175, attrs: { step: "any", min: "0" } },
+    { key: "footprint_length_ft", label: "Footprint length (ft)", kind: "number", default: 7, attrs: { step: "any", min: "0", max: "200" } },
+    { key: "footprint_width_ft", label: "Footprint width (ft)", kind: "number", default: 7, attrs: { step: "any", min: "0", max: "200" } },
+    { key: "live_load_psf", label: "Design floor load (psf; IRC 40 decks, 30 bedrooms)", kind: "number", default: 40, attrs: { step: "any", min: "0", max: "1000" } },
+  ],
+  outputs: [
+    { key: "v", id: "hofl-out-v", label: "Verdict", value: (r) => r.verdict },
+    { key: "p", id: "hofl-out-p", label: "Load on the footprint", value: (r) => fmt(r.footprint_psf, 1) + " psf over " + fmt(r.footprint_sqft, 1) + " sq ft" },
+    { key: "w", id: "hofl-out-w", label: "Total weight", value: (r) => fmt(r.total_load_lb, 0) + " lb (water " + fmt(r.water_load_lb, 0) + " lb)" },
+    { key: "n", id: "hofl-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeHeavyObjectFloorLoad,
+});

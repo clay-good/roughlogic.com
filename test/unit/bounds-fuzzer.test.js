@@ -63128,3 +63128,11 @@ test("bounds: spec-v2040 computeTripTimeSpeed pins 135 minutes and the error sea
     assert.ok("error" in _tts2040(bad), JSON.stringify(bad));
   }
 });
+
+import { computeHeavyObjectFloorLoad as _hofl2041 } from "../../calc-construction.js";
+test("bounds: spec-v2041 computeHeavyObjectFloorLoad pins 4,836 lb and the error seams", () => {
+  assert.equal(_hofl2041({}).total_load_lb, 4836);
+  for (const bad of [{ object_weight_lb: -1 }, { water_gal: -1 }, { people_count: 1.5 }, { person_weight_lb: -1 }, { footprint_length_ft: 0 }, { footprint_width_ft: 201 }, { live_load_psf: 0 }, { object_weight_lb: 0, water_gal: 0, people_count: 0 }]) {
+    assert.ok("error" in _hofl2041(bad), JSON.stringify(bad));
+  }
+});

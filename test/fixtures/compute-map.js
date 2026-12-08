@@ -1744,6 +1744,7 @@ export const COMPUTE_MAP = {
   "egress-window-check": { module: "../../calc-construction.js", fn: "computeEgressWindowCheck" },
   "landing-check": { module: "../../calc-construction.js", fn: "computeLandingCheck" },
   "room-size-check": { module: "../../calc-construction.js", fn: "computeRoomSizeCheck" },
+  "heavy-object-floor-load": { module: "../../calc-construction.js", fn: "computeHeavyObjectFloorLoad" },
   "door-maneuvering-clearance": { module: "../../calc-construction.js", fn: "computeDoorManeuveringClearance" },
   "dryer-duct-length": { module: "../../calc-construction.js", fn: "computeDryerDuctLength" },
   "smoke-alarm-placement": { module: "../../calc-construction.js", fn: "computeSmokeAlarmPlacement" },

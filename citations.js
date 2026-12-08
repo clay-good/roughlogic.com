@@ -16492,6 +16492,17 @@ export const CITATIONS = {
       { name: "Not checked", value: "clear width, floor slope, opening force, threshold, hardware, doors in series, the route", source: "stated scope limit" },
     ],
   },
+  "heavy-object-floor-load": {
+    formula: "water lb = gal x 8.34; total = object + water + people x person weight; psf = total / (length x width); ratio = psf / design live load; within when psf <= design.",
+    edition: "IRC 2024 Table R301.5 (minimum uniformly distributed live loads), the same values as IRC 2021.",
+    freeAccess: "ICC publishes the IRC for free online viewing; Table R301.5 live loads are repeated in deck and framing guides.",
+    governance: GOVERNANCE.general,
+    editionNote: "Table R301.5: decks 40 psf, rooms other than sleeping rooms 40 psf, sleeping rooms 30 psf. A concentrated load is a screen against a uniform design load, not a framing check.",
+    assumptions: [
+      { name: "Water weight", value: "8.34 lb per US gallon", source: "water at about 60 F" },
+      { name: "Person weight", value: "175 lb, entered", source: "entered" },
+    ],
+  },
   "trip-time-speed": {
     formula: "drive minutes = distance / average speed x 60; total = drive + stopped minutes; speed needed = distance / ((minutes available - stopped minutes) / 60).",
     edition: "Distance, speed and time (the project's own arithmetic); distance, average speed, stops and the deadline are entered.",

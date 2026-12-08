@@ -8929,6 +8929,61 @@
    "kind": "question"
   },
   {
+   "term": "how much does a hot tub weigh on a deck",
+   "target": "heavy-object-floor-load",
+   "kind": "question"
+  },
+  {
+   "term": "can my deck hold a hot tub",
+   "target": "heavy-object-floor-load",
+   "kind": "question"
+  },
+  {
+   "term": "can my floor hold a fish tank",
+   "target": "heavy-object-floor-load",
+   "kind": "question"
+  },
+  {
+   "term": "can my floor hold an aquarium",
+   "target": "heavy-object-floor-load",
+   "kind": "question"
+  },
+  {
+   "term": "can my floor hold a waterbed",
+   "target": "heavy-object-floor-load",
+   "kind": "question"
+  },
+  {
+   "term": "hot tub deck load",
+   "target": "heavy-object-floor-load",
+   "kind": "question"
+  },
+  {
+   "term": "how many people can stand on my deck",
+   "target": "heavy-object-floor-load",
+   "kind": "question"
+  },
+  {
+   "term": "how many baseboards do i need",
+   "target": "trim-linear-footage",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons of primer",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a gallon of paint weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how far can a drain pipe go without a vent",
+   "target": "trap-arm",
+   "kind": "question"
+  },
+  {
    "term": "how fast can i drive to get there on time",
    "target": "trip-time-speed",
    "kind": "question"

@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "45b498afee12d801",
+      "sha": "734bd21de528da7a",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "5c73cdd8042818c5",
+      "sha": "af8205fbcd4898d9",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "eee3c0ec3beca14a",
+      "sha": "32f77b5fd7bef017",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "62f69f7e9ea261c4",
+      "sha": "eae16358de58a01b",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "2286e75dfb1b6394",
+      "sha": "e5c58138f4cd5420",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "e93800ab5e9aa440",
+      "sha": "9025b064b2a08d92",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "6bf2c389b9eecfbb",
+      "sha": "4b05cc3fc1f4e0f3",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "8e33c37d53f28069",
+      "sha": "3895a72ad78719f0",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "9d6491112f5bb4b0",
+      "sha": "c9e3865e22636237",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "ef814bb6d199d8b5",
+      "sha": "afb69bfea074f6ec",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "5c62e47775755d64",
+      "sha": "9bef0ab4345158f4",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "0b2e1f780429619f",
+      "sha": "c2e99dd04cb7f63f",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "5fe33a7027e0faa2",
+      "sha": "3cfa02d4ec37e9c9",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "f6e2f7997203e5ad",
+      "sha": "418fe9e4a054729d",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "98ef48b05e8af8df",
+      "sha": "4d168cc05a5a25be",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "7bf024a403fd6dbb",
+      "sha": "1b84045f20e20112",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "c53be1852db2d53c",
+      "sha": "8d98e28fbe310dbf",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "40d6cfe6fe344990",
+      "sha": "1b1212300c0233e5",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "73aa04efc8b5300c",
+      "sha": "86c88d03412af292",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "e690d6f8ce1245aa",
+      "sha": "40de1be8d7e088dc",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "eab9fd528236805d",
+      "sha": "fc5b8ff90cb871f1",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "44928ccaa69c5b46",
+      "sha": "46798adcb1583222",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "1fec142f3bb981a4",
+      "sha": "f40e0a6129ec1100",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "26596149dd7cc415",
+      "sha": "2a156e24f3191f1d",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -1438,7 +1438,7 @@
       "date": "2026-10-17"
     },
     "/tools/collapse-floor-load/": {
-      "sha": "3700f46eb8dc8432",
+      "sha": "1b82b8dd9ee63f40",
       "date": "2026-12-08"
     },
     "/tools/collection-route-productivity/": {
@@ -3877,6 +3877,10 @@
       "sha": "ef9db903283b2efa",
       "date": "2026-10-17"
     },
+    "/tools/heavy-object-floor-load/": {
+      "sha": "f51bc2ad7d051fbb",
+      "date": "2026-12-08"
+    },
     "/tools/helical-pile/": {
       "sha": "a884dd7d78290537",
       "date": "2026-10-17"
@@ -4282,7 +4286,7 @@
       "date": "2026-10-18"
     },
     "/tools/joist-hanger-count/": {
-      "sha": "2eb693b457973da7",
+      "sha": "079ef22b1afe5d75",
       "date": "2026-12-08"
     },
     "/tools/joist-notch-bore-limit/": {
