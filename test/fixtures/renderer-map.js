@@ -856,6 +856,7 @@ export const RENDERER_MAP = {
   "fuse-let-through": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "circuit-capacity-watts": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "conductor-size-for-amps": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
+  "amps-watts-kva": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "pull-box-sizing": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "lumen-method": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "room-cavity-ratio": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },

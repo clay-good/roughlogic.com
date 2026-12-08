@@ -1125,3 +1125,52 @@ ELECDESIGN_RENDERERS["conductor-size-for-amps"] = _simpleRenderer({
   ],
   compute: computeConductorSizeForAmps,
 });
+
+// spec-v2018 amps-watts-kva: amps, watts, and kVA from any one of them, the
+// voltage, the power factor, and the phase. Apparent power S = k x V x I with
+// k = 1 single-phase and sqrt(3) three-phase (V line-to-line); real power
+// P = S x pf; reactive Q = S x sqrt(1 - pf^2).
+// dims: in { phase: dimensionless, volts: M L^2 T^-3 I^-1, power_factor: dimensionless, amps: I, watts: M L^2 T^-3, kva: M L^2 T^-3 } out: { amps: I, watts: M L^2 T^-3, kva: M L^2 T^-3, kvar: M L^2 T^-3 }
+export function computeAmpsWattsKva({ phase = "single", volts = 240, power_factor = 1, amps = 0, watts = 5000, kva = 0 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (phase !== "single" && phase !== "three") return { error: "Phase must be single or three." };
+  if (!(volts > 0) || volts > 50000) return { error: "Voltage must be above 0 and at most 50,000 V." };
+  if (!(power_factor > 0) || power_factor > 1) return { error: "Power factor must be above 0 and at most 1." };
+  if ([amps, watts, kva].some((v) => v < 0)) return { error: "Amps, watts, and kVA cannot be negative." };
+  const given = [amps, watts, kva].filter((v) => v > 0).length;
+  if (given !== 1) return { error: "Enter exactly one of amps, watts, or kVA (leave the other two at 0)." };
+  const k = phase === "three" ? Math.sqrt(3) : 1;
+  const va = amps > 0 ? k * volts * amps : watts > 0 ? watts / power_factor : kva * 1000;
+  const out_amps = va / (k * volts);
+  const out_watts = va * power_factor;
+  const out_kva = va / 1000;
+  const kvar = out_kva * Math.sqrt(Math.max(0, 1 - power_factor * power_factor));
+  if (![out_amps, out_watts, out_kva, kvar].every(Number.isFinite)) return { error: "Power math is not a finite value." };
+  return {
+    amps: out_amps, watts: out_watts, kva: out_kva, kvar,
+    note: (phase === "three" ? "Three-phase: VA = 1.732 x " + fmt(volts, 0) + " V (line to line) x amps" : "Single-phase: VA = " + fmt(volts, 0) + " V x amps")
+      + ", and watts = VA x power factor " + fmt(power_factor, 2) + ". "
+      + "A resistive load (heater, incandescent) runs at a power factor of 1; motors and drives run lower, so they draw more amps for the same watts. "
+      + "This is the running current; size the circuit from the nameplate or the NEC article for the equipment, at 125% for a continuous load.",
+  };
+}
+export const ampsWattsKvaExample = { inputs: { phase: "single", volts: 240, power_factor: 1, amps: 0, watts: 5000, kva: 0 } };
+ELECDESIGN_RENDERERS["amps-watts-kva"] = _simpleRenderer({
+  citation: "Citation: apparent power S = V x I (single-phase) or sqrt(3) x V(line-to-line) x I (three-phase); real power P = S x power factor; reactive Q = S x sqrt(1 - pf^2) (the power triangle, as in IEEE Std 1459 definitions, by name).",
+  example: ampsWattsKvaExample.inputs,
+  fields: [
+    { key: "phase", label: "Phase", kind: "select", options: [{ value: "single", label: "Single-phase" }, { value: "three", label: "Three-phase" }], default: "single" },
+    { key: "volts", label: "Voltage (V; line to line for three-phase)", kind: "number", default: 240, attrs: { step: "any", min: "0", max: "50000" } },
+    { key: "power_factor", label: "Power factor (1 for resistive loads)", kind: "number", default: 1, attrs: { step: "any", min: "0", max: "1" } },
+    { key: "amps", label: "Amps (A; 0 if unknown)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
+    { key: "watts", label: "Watts (W; 0 if unknown)", kind: "number", default: 5000, attrs: { step: "any", min: "0" } },
+    { key: "kva", label: "kVA (0 if unknown)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "amps", id: "awk-out-a", label: "Current", value: (r) => fmt(r.amps, 2) + " A" },
+    { key: "watts", id: "awk-out-w", label: "Real power", value: (r) => fmt(r.watts, 0) + " W (" + fmt(r.watts / 1000, 2) + " kW)" },
+    { key: "kva", id: "awk-out-s", label: "Apparent power", value: (r) => fmt(r.kva, 2) + " kVA (" + fmt(r.kvar, 2) + " kVAR reactive)" },
+    { key: "note", id: "awk-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeAmpsWattsKva,
+});

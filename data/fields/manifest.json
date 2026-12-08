@@ -9,7 +9,7 @@
     {
       "file": "a.json",
       "name": "Field descriptors, a runtime shard (generated)",
-      "gzip_size_bytes": 22253
+      "gzip_size_bytes": 22304
     },
     {
       "file": "b.json",
@@ -128,7 +128,7 @@
     }
   ],
   "hashes": {
-    "a.json": "ebd5504c384543b925fdd2bfd8748da7c889c0007e7c83c5477eccbd9f27e5a7",
+    "a.json": "bcd0c65ae1561c7b3dd99d78f881e637ea5c1694e810caa8977ea7314d2aa767",
     "b.json": "5439fca679bdc868febeb4493a7470ed08ed92f4ac80c8e16006c244df03e662",
     "c.json": "1dbeece2a83247f7d5082a11f214c270ec3ac8cf7c94f443e5e8b4d32f5a77d2",
     "d.json": "084e0675dc455cdc9a7f013e5f9b371eb7997eda4a3a5c903bc3140252683dee",

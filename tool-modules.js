@@ -683,6 +683,7 @@ export const TOOL_MODULES = (() => {
     "fuse-let-through",
     "circuit-capacity-watts",
     "conductor-size-for-amps",
+    "amps-watts-kva",
     "pull-box-sizing", "lumen-method",
     "room-cavity-ratio",
     "luminaire-spacing-mh-ratio",

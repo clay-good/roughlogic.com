@@ -9294,6 +9294,18 @@ export const CITATIONS = {
       { name: "Table conditions", value: "30 C ambient, not more than three current-carrying conductors", source: "NEC 2023 Table 310.16" },
     ],
   },
+  "amps-watts-kva": {
+    formula: "VA = k x V x I with k = 1 single-phase, sqrt(3) three-phase (V line to line); W = VA x pf; kVA = VA / 1,000; kVAR = kVA x sqrt(1 - pf^2). From watts: VA = W / pf; from kVA: VA = kVA x 1,000; then I = VA / (k x V).",
+    edition: "The power triangle (apparent, real, and reactive power for sinusoidal circuits), as defined in IEEE Std 1459, by name; first-principles arithmetic.",
+    freeAccess: "The relations are standard circuit theory; no paywalled source is needed to check them.",
+    governance: GOVERNANCE.general,
+    editionNote: "Balanced three-phase loads and sinusoidal current; harmonic-rich loads (drives, LED drivers) draw more RMS current than this predicts. Running current only: circuit sizing follows the equipment nameplate and the NEC article for it.",
+    assumptions: [
+      { name: "Three-phase voltage", value: "line to line", source: "convention" },
+      { name: "Power factor", value: "1 for resistive loads; entered otherwise", source: "entered" },
+      { name: "Load", value: "balanced, sinusoidal", source: "assumed" },
+    ],
+  },
   "fuse-let-through": {
     formula: "withstand_a = conductor_cmil x sqrt(0.0297 x log10((damage_temp_c + 234) / (initial_temp_c + 234)) / duration_s) (ICEA P-32-382; 0.0297 inside the root since 2026-09-19); withstand_i2t = withstand_a^2 x duration_s; margin = withstand_i2t / device let-through I2t; and separately, device peak let-through against equipment peak withstand.",
     edition: "Conductor thermal withstand by the public-domain ICEA / Onderdonk adiabatic relation (copper constants 0.0297 and 234), compared against the current-limiting device's published let-through I-squared-t and peak current, by name. The let-through values are read off the manufacturer's curve and entered. A series rating is a TESTED, listed, marked combination per NEC 240.86 and cannot be calculated from a let-through curve. The manufacturer's curves, the equipment's marked ratings, and the engineer of record govern.",

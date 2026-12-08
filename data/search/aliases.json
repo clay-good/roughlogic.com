@@ -8929,6 +8929,56 @@
    "kind": "question"
   },
   {
+   "term": "amps to watts",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
+   "term": "watts to amps",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
+   "term": "kva to amps",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
+   "term": "amps to kva",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
+   "term": "convert watts to amps",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
+   "term": "how many amps is 1500 watts",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
+   "term": "what size conduit for wires",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "how many wires in a 1/2 emt",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "how many fixture units for a bathroom",
+   "target": "sanitary-dfu",
+   "kind": "question"
+  },
+  {
+   "term": "what size pump for irrigation",
+   "target": "pump-sizing",
+   "kind": "question"
+  },
+  {
    "term": "what gauge wire for 40 amp",
    "target": "conductor-size-for-amps",
    "kind": "question"

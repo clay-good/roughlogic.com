@@ -62916,3 +62916,11 @@ test("bounds: spec-v2017 computeConductorSizeForAmps pins the 40 A / 8 AWG examp
     assert.ok("error" in _csa2017(bad), JSON.stringify(bad));
   }
 });
+
+import { computeAmpsWattsKva as _awk2018 } from "../../calc-elecdesign.js";
+test("bounds: spec-v2018 computeAmpsWattsKva pins 5,000 W at 240 V and the error seams", () => {
+  assert.ok(Math.abs(_awk2018({}).amps - 5000 / 240) < 1e-12);
+  for (const bad of [{ phase: "two" }, { volts: 0 }, { power_factor: 0 }, { power_factor: 1.1 }, { watts: -1 }, { watts: 0 }, { amps: 10 }]) {
+    assert.ok("error" in _awk2018(bad), JSON.stringify(bad));
+  }
+});
