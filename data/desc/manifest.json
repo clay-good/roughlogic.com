@@ -14,7 +14,7 @@
     {
       "file": "b.json",
       "name": "Tile descriptions after the opening sentence, b runtime shard (generated)",
-      "gzip_size_bytes": 33194
+      "gzip_size_bytes": 33249
     },
     {
       "file": "c.json",
@@ -134,7 +134,7 @@
   ],
   "hashes": {
     "a.json": "f9ba8a85ce6da4135e84faa7c76618996918363fcca0c1c13b2ec0cf1ac3d85e",
-    "b.json": "c3abc99803b711b2162df896d923d84082a2193d40658f89628d76b4ab6618fe",
+    "b.json": "afac7718934b6b3b5f7a223f565c5bc13d071d156a6a3cc3d0e10693359b6018",
     "c.json": "01b533ce556a131bd26445f9c40b3fe1823fa119af729e60c34247752f440d8f",
     "d.json": "0a50ff0db42a4e80f11b7da38c8f0a01cf6f943a66bff8c4ebbc717027156aa7",
     "e.json": "3a18d3747a5859f504ba41f10fd6209d4617ddb70a2aa6081d81ddf512173fc0",

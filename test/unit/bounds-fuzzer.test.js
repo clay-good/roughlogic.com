@@ -63159,3 +63159,11 @@ test("bounds: spec-v2044 computePondLinerSize pins 16 x 14 ft and the error seam
     assert.ok("error" in _pls2044(bad), JSON.stringify(bad));
   }
 });
+
+import { computeBoatPersonsCapacity as _bpc2045 } from "../../calc-mechanic.js";
+test("bounds: spec-v2045 computeBoatPersonsCapacity pins 6 persons and the error seams", () => {
+  assert.equal(_bpc2045({}).persons, 6);
+  for (const bad of [{ max_weight_capacity_lb: 0 }, { max_weight_capacity_lb: 20001 }, { motor_weight_lb: -1 }, { battery_weight_lb: -1 }, { fuel_tank_lb: -1 }, { motor_weight_lb: 1100, battery_weight_lb: 0 }]) {
+    assert.ok("error" in _bpc2045(bad), JSON.stringify(bad));
+  }
+});

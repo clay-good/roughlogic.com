@@ -6,6 +6,7 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **New calculator: How Many People a Boat Can Carry (`boat-persons-capacity`, spec-v2045, 2,335th).** The Coast Guard persons capacity of an outboard boat under 20 ft, 33 CFR 183.41: the plate's maximum weight capacity less motor and controls, dry battery and a full portable tank, then (lb + 32) / 141 rounded to the nearest person. 1,100 lb less 300 lb of machinery is 800 lb: 6 people.
 - **New calculator: Aquarium Gallons and Filled Weight (`aquarium-volume`, spec-v2043, 2,333rd).** What a tank really holds from its outside dimensions, inside length x width x water depth / 231 cu in per gallon, and its filled weight (water at 8.34 lb/gal plus the glass). A 48 x 13 x 21 in tank sold as 55 gal holds about 50.8 gal and weighs about 494 lb full.
 - **New calculator: Pond Liner Size (`pond-liner-size`, spec-v2044, 2,334th).** Liner side = pond side + 2 x deepest depth + 2 x edge overlap. A 10 x 8 ft pond 2 ft deep with 1 ft overlap takes a 16 x 14 ft liner.
 - **New calculator: Home Solar Savings and Payback (`solar-payback`, spec-v2042, 2,332nd).** What rooftop solar saves and when it pays for itself: year-one kWh = kW x peak sun hours x 365 x performance ratio at your electric rate, with 0.5% yearly panel loss and rising rates, against the installed cost after incentives. A 7 kW system at $3 a watt, 4.5 sun hours and $0.16 per kWh pays back in about 13 years and saves about $45,300 over 25.

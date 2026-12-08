@@ -4664,3 +4664,38 @@ MECHANIC_RENDERERS["adhesive-bond-area"] = _simpleRenderer({
   ],
   compute: computeAdhesiveBondArea,
 });
+
+// spec-v2045: how many people an outboard boat may carry, 33 CFR 183.41.
+// Persons capacity (lb) = the maximum weight capacity (183.35, on the capacity
+// plate) - motor and controls - battery (dry) - full portable fuel tank; the
+// persons count = (that + 32) / 141, rounded half up.
+// dims: in { max_weight_capacity_lb: M, motor_weight_lb: M, battery_weight_lb: M, fuel_tank_lb: M } out: { persons_capacity_lb: M, persons: dimensionless }
+export function computeBoatPersonsCapacity({ max_weight_capacity_lb = 1100, motor_weight_lb = 250, battery_weight_lb = 50, fuel_tank_lb = 0 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const W = Number(max_weight_capacity_lb), m = Number(motor_weight_lb), b = Number(battery_weight_lb), t = Number(fuel_tank_lb);
+  if (!(W > 0 && W <= 20000)) return { error: "Maximum weight capacity must be more than 0 and at most 20,000 lb (it is on the capacity plate)." };
+  if (!(m >= 0 && b >= 0 && t >= 0)) return { error: "Motor, battery and fuel tank weights cannot be negative." };
+  const persons_capacity_lb = W - m - b - t;
+  if (!(persons_capacity_lb > 0)) return { error: "Motor, battery and fuel tank weigh as much as the boat's whole weight capacity: no capacity is left for people." };
+  const persons = Math.floor((persons_capacity_lb + 32) / 141 + 0.5 + 1e-9);
+  return {
+    persons_capacity_lb, persons,
+    note: "The capacity plate on a monohull boat under 20 ft states three limits, and all three apply at once: the number of persons, the persons weight, and the maximum weight of persons, motor and gear together. Under 33 CFR 183.41 the persons weight is the maximum weight capacity less the motor and its controls, the dry battery and a full portable fuel tank, and the number of persons is that weight plus 32 lb, divided by 141 lb and rounded to the nearest whole person. The 141 lb is a regulatory average, not a typical adult, so a boat full of adults and gear can be over the weight limit while under the head count: add up the real weights. The maximum weight capacity itself comes from a float test (one-fifth of the margin between maximum displacement and boat weight, 183.35), so read it off the plate rather than estimating it. Rough water, cold water and an uneven load all call for fewer people.",
+  };
+}
+export const boatPersonsCapacityExample = { inputs: { max_weight_capacity_lb: 1100, motor_weight_lb: 250, battery_weight_lb: 50, fuel_tank_lb: 0 } };
+MECHANIC_RENDERERS["boat-persons-capacity"] = _simpleRenderer({
+  citation: "Citation: 33 CFR 183.41 (persons capacity, outboard boats): persons capacity = maximum weight capacity (183.35) - motor and control weight - dry battery weight - full portable fuel tank weight; persons = (persons capacity + 32) / 141, rounded to the nearest whole number (one-half rounds up).",
+  example: boatPersonsCapacityExample.inputs,
+  fields: [
+    { key: "max_weight_capacity_lb", label: "Maximum weight capacity on the plate (lb)", kind: "number", default: 1100, attrs: { min: "0", max: "20000", step: "any" } },
+    { key: "motor_weight_lb", label: "Motor and controls weight (lb)", kind: "number", default: 250, attrs: { min: "0", step: "any" } },
+    { key: "battery_weight_lb", label: "Battery weight, dry (lb)", kind: "number", default: 50, attrs: { min: "0", step: "any" } },
+    { key: "fuel_tank_lb", label: "Full portable fuel tank (lb, 0 if built in)", kind: "number", default: 0, attrs: { min: "0", step: "any" } },
+  ],
+  outputs: [
+    { key: "p", id: "bpc-out-p", label: "Persons", value: (r) => r.persons + (r.persons === 1 ? " person" : " people") + " (" + fmt(r.persons_capacity_lb, 0) + " lb of persons)" },
+    { key: "n", id: "bpc-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeBoatPersonsCapacity,
+});

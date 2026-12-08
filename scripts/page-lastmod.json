@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "27bd3b3ebc33dde9",
+      "sha": "4eef976e2a6702d0",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "f32f5448182fd67a",
+      "sha": "28e1154f77312a73",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "e75c68a9f116b439",
+      "sha": "397a7f445eb9810e",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "0fb52834955bd66f",
+      "sha": "d4471674d572d0c4",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "1c65ffd68621fb58",
+      "sha": "ee626874f1f2b2d3",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "d53cf076c7994840",
+      "sha": "744862d7cd853a1a",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "97a38404a5afdea8",
+      "sha": "46bc189760996983",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "5a9aa531c92b93a9",
+      "sha": "fef9af82aad1a7bc",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "9a548b7e6b623d20",
+      "sha": "2d8730a5e23967c3",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "249775f86be22855",
+      "sha": "12322c1c897e0fc1",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "a48bb1937d171a20",
+      "sha": "566763b16e93ba1c",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "b4ccc32149fd3d8e",
+      "sha": "7faa2c967ed4d216",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "b344cbef2d9ca64b",
+      "sha": "7edeb08ed1198294",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "911c0fd11b207e5f",
+      "sha": "648737894e719d4b",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "dd86ced2d7f12536",
+      "sha": "3a57f3ca017503cb",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "ddf3f55198cc1114",
+      "sha": "7d4b5c9c502e4f9e",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "21ae47f532bec002",
+      "sha": "3fa2206b09aa450b",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "7d0771935449c7f4",
+      "sha": "e352dec27dada129",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "ea53ac95601b50c8",
+      "sha": "f69f6a63fd4aa310",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "ca5a09c0ba7bac4b",
+      "sha": "3e8882c1fa5c61aa",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "6df9a24c6cc3b07d",
+      "sha": "2c442f4235e70233",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "d8a66c8a67107e7d",
+      "sha": "2d585e3397c2bbc8",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "ebdf6df512d38da8",
+      "sha": "3a1fb9fe1fb8f42f",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "d0ab467fa0fa9c73",
+      "sha": "e1f47c5123626668",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -214,8 +214,8 @@
       "date": "2026-10-17"
     },
     "/tools/air-compressor-cfm-sizing/": {
-      "sha": "2a548dfa716ed7c3",
-      "date": "2026-10-17"
+      "sha": "8bdf03b64cac68ab",
+      "date": "2026-12-08"
     },
     "/tools/air-density-correction/": {
       "sha": "783e8890786d1641",
@@ -740,6 +740,10 @@
     "/tools/board-footage/": {
       "sha": "fddee97962d1977c",
       "date": "2026-10-17"
+    },
+    "/tools/boat-persons-capacity/": {
+      "sha": "69a57792b845b9f2",
+      "date": "2026-12-08"
     },
     "/tools/bod-tss-loading-removal/": {
       "sha": "e9321a99586ff033",

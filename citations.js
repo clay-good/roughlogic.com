@@ -16492,6 +16492,16 @@ export const CITATIONS = {
       { name: "Not checked", value: "clear width, floor slope, opening force, threshold, hardware, doors in series, the route", source: "stated scope limit" },
     ],
   },
+  "boat-persons-capacity": {
+    formula: "persons capacity lb = maximum weight capacity - motor and control weight - dry battery weight - full portable fuel tank weight; persons = round((lb + 32) / 141), one-half rounding up.",
+    edition: "33 CFR 183.41 (Persons capacity: Outboard boats) and 183.35 (Maximum weight capacity: Outboard boats), as read on eCFR 2026-12-08.",
+    freeAccess: "Free on ecfr.gov (Title 33, Part 183, Subpart D).",
+    governance: GOVERNANCE.general,
+    editionNote: "Part 183 capacity rules apply to monohull boats less than 20 ft. The 183.41(a)(2) float-test limit for boats under 550 lb of persons capacity, and the maximum weight capacity itself, come from the builder's test and the capacity plate.",
+    assumptions: [
+      { name: "Average person", value: "141 lb with a 32 lb allowance, per 183.41(b)", source: "33 CFR 183.41(b)" },
+    ],
+  },
   "aquarium-volume": {
     formula: "gallons = (L - 2t) x (W - 2t) x (H - t - gap) / 231; nominal = L x W x H / 231; liters = gal x 3.78541; water lb = gal x 8.34; glass cu in = L x W x t + 2 x L x (H - t) x t + 2 x (W - 2t) x (H - t) x t; glass lb = cu in x 156 / 1,728; filled = water + glass.",
     edition: "Volume and weight arithmetic (the project's own); 231 cubic inches per US gallon is the statutory definition, and soda-lime glass is about 2.5 g/cc (156 lb per cubic foot).",

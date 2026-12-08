@@ -62,6 +62,7 @@
     {"term":"truck rollover speed","target":"static-rollover-threshold","kind":"industry"},
     {"term":"rollover g","target":"static-rollover-threshold","kind":"adjacent"},
     {"term":"tanker rollover","target":"static-rollover-threshold","kind":"adjacent"},
+    {"term":"how long can my car idle on a tank","target":"idle-fuel-cost","kind":"question"},
     {"term":"how much is my truck costing per mile","target":"cost-per-mile","kind":"question"},
     {"term":"how much weight can my truck carry","target":"tow-payload-check","kind":"question"},
     {"term":"truck payload","target":"tow-payload-check","kind":"question"},

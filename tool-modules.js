@@ -1268,7 +1268,7 @@ export const TOOL_MODULES = (() => {
     // spec-v501 crosswind and headwind component
     "crosswind-component",
     // spec-v502 displacement hull speed and speed/length ratio
-    "hull-speed", "waterline-for-hull-speed",
+    "hull-speed", "boat-persons-capacity", "waterline-for-hull-speed",
     "hull-displacement",
     "sailboat-performance-ratios",
     "flywheel-energy",

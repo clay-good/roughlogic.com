@@ -153,6 +153,7 @@
     {"term":"what size wire for 60 amp subpanel","target":"conductor-size-for-amps","kind":"question"},
     {"term":"nec ampacity chart","target":"conductor-size-for-amps","kind":"question"},
     {"term":"table 310.16","target":"conductor-size-for-amps","kind":"question"},
+    {"term":"what size battery cable for my car","target":"lv-dc-drop","kind":"question"},
     {"term":"how long to pay back solar panels","target":"solar-payback","kind":"question"},
     {"term":"how much can i save with solar","target":"solar-payback","kind":"question"},
     {"term":"solar panel payback","target":"solar-payback","kind":"question"},

@@ -1282,6 +1282,7 @@ export const COMPUTE_MAP = {
   "true-airspeed": { module: "../../calc-mechanic.js", fn: "computeTrueAirspeed" },
   "crosswind-component": { module: "../../calc-mechanic.js", fn: "computeCrosswindComponent" },
   "hull-speed": { module: "../../calc-mechanic.js", fn: "computeHullSpeed" },
+  "boat-persons-capacity": { module: "../../calc-mechanic.js", fn: "computeBoatPersonsCapacity" },
   "hull-displacement": { module: "../../calc-mechanic.js", fn: "computeHullDisplacement" },
   "sailboat-performance-ratios": { module: "../../calc-mechanic.js", fn: "computeSailboatPerformanceRatios" },
   "flywheel-energy": { module: "../../calc-mechanic.js", fn: "computeFlywheelEnergy" },

@@ -1599,6 +1599,7 @@ export const RENDERER_MAP = {
   "true-airspeed": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "crosswind-component": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "hull-speed": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
+  "boat-persons-capacity": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "waterline-for-hull-speed": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "hull-displacement": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "sailboat-performance-ratios": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },

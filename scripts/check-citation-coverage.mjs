@@ -205,6 +205,7 @@ const SOURCE_PATTERNS = [
   { re: /\b49\s*CFR\b|\bFMVSS\b/i, name: "49 CFR / FMVSS" },
   { re: /\b24\s*CFR\b/i, name: "24 CFR (HUD)" },
   { re: /\b29\s*CFR\b/i, name: "29 CFR (Labor)" },
+  { re: /\b33\s*CFR\b/i, name: "33 CFR (Navigation and Navigable Waters; Coast Guard boating safety)" },
   { re: /\bACCA\s*Manual\s*S\b/i, name: "ACCA Manual S" },
   { re: /\bNational Fire Academy\b|\bNFA\s+(training|hose|tactical)/i, name: "NFA (National Fire Academy)" },
   { re: /\bIFSTA\b/i, name: "IFSTA" },

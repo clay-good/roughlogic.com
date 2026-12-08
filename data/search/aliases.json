@@ -8929,6 +8929,56 @@
    "kind": "question"
   },
   {
+   "term": "how many people can my boat hold",
+   "target": "boat-persons-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "boat capacity",
+   "target": "boat-persons-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "how much weight can my boat carry",
+   "target": "boat-persons-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "boat capacity plate",
+   "target": "boat-persons-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "how much gas will i use on a road trip",
+   "target": "mileage-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a road trip cost",
+   "target": "mileage-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how much is my car worth after 5 years",
+   "target": "declining-balance-depreciation",
+   "kind": "question"
+  },
+  {
+   "term": "what is my tire diameter",
+   "target": "tire-gearing",
+   "kind": "question"
+  },
+  {
+   "term": "how long can my car idle on a tank",
+   "target": "idle-fuel-cost",
+   "kind": "question"
+  },
+  {
+   "term": "what size battery cable for my car",
+   "target": "lv-dc-drop",
+   "kind": "question"
+  },
+  {
    "term": "how many gallons in my fish tank",
    "target": "aquarium-volume",
    "kind": "question"
