@@ -977,7 +977,7 @@ function _renderFlangeRating(inputRegion, outputRegion, citationEl) {
     { value: "600", label: "Class 600" }, { value: "900", label: "Class 900" },
     { value: "1500", label: "Class 1500" }, { value: "2500", label: "Class 2500" },
   ]);
-  const t = makeNumber("Service temperature (°F)", "fr-t", { step: "any", value: "100" });
+  const t = makeNumber("Service temperature (°F)", "fr-t", { step: "any", value: "100", min: "-459.67" });
   for (const f of [cls, t]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { cls.select.value = "150"; t.input.value = "400"; update(); });
   const oRate = makeOutputLine(outputRegion, "Max allowable working pressure", "fr-out-rate");

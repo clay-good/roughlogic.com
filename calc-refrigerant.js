@@ -788,8 +788,8 @@ function _v321renderRefrigerationCop(inputRegion, outputRegion, citationEl) {
   const h1 = makeNumber("Suction enthalpy h1 (Btu/lb)", "rc-h1", { step: "any" });
   const h2 = makeNumber("Discharge enthalpy h2 (Btu/lb)", "rc-h2", { step: "any" });
   const h4 = makeNumber("Evaporator-inlet enthalpy h4 (Btu/lb)", "rc-h4", { step: "any" });
-  const te = makeNumber("Evaporator saturation temp (°F)", "rc-te", { step: "any" });
-  const tc = makeNumber("Condenser saturation temp (°F)", "rc-tc", { step: "any" });
+  const te = makeNumber("Evaporator saturation temp (°F)", "rc-te", { step: "any", min: "-459.67" });
+  const tc = makeNumber("Condenser saturation temp (°F)", "rc-tc", { step: "any", min: "-459.67" });
   for (const f of [h1, h2, h4, te, tc]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { h1.input.value = "180"; h2.input.value = "205"; h4.input.value = "120"; te.input.value = "40"; tc.input.value = "120"; update(); });
   const oCop = makeOutputLine(outputRegion, "Cycle COP (EER)", "rc-out-cop");

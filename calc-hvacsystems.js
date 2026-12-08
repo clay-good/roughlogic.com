@@ -1536,11 +1536,11 @@ export const outdoorResetRatioExample = { inputs: { supply_design_f: 180, supply
 
 function _v915renderOutdoorResetRatio(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: outdoor reset curve by name. reset ratio = (design supply - min supply) / (no-heat OA - design OA); supply target = min supply + ratio x (no-heat OA - current OA), clamped to the min/design supply. The control manual and the building heat loss govern.";
-  const sd = makeNumber("Design supply temp (F, at design OA)", "orr-sd", { step: "any" });
-  const sm = makeNumber("Minimum supply temp (F, at no-heat OA)", "orr-sm", { step: "any" });
-  const od = makeNumber("Design outdoor temp (°F)", "orr-od", { step: "any" });
-  const on = makeNumber("No-heat outdoor temp (°F)", "orr-on", { step: "any" });
-  const oc = makeNumber("Current outdoor temp (°F)", "orr-oc", { step: "any" });
+  const sd = makeNumber("Design supply temp (F, at design OA)", "orr-sd", { step: "any", min: "-459.67" });
+  const sm = makeNumber("Minimum supply temp (F, at no-heat OA)", "orr-sm", { step: "any", min: "-459.67" });
+  const od = makeNumber("Design outdoor temp (°F)", "orr-od", { step: "any", min: "-459.67" });
+  const on = makeNumber("No-heat outdoor temp (°F)", "orr-on", { step: "any", min: "-459.67" });
+  const oc = makeNumber("Current outdoor temp (°F)", "orr-oc", { step: "any", min: "-459.67" });
   for (const f of [sd, sm, od, on, oc]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { sd.input.value = "180"; sm.input.value = "80"; od.input.value = "0"; on.input.value = "65"; oc.input.value = "30"; update(); });
   const oRatio = makeOutputLine(outputRegion, "Reset ratio", "orr-out-r");

@@ -547,9 +547,9 @@ HVACAIRSIDE_RENDERERS["coil-bypass-factor"] = _rEnv({
   citation: "Citation: Coil bypass / contact factor (ASHRAE Handbook - Fundamentals): BF = (t_lvg - t_adp) / (t_ent - t_adp), CF = 1 - BF, with the apparatus dew point (ADP) the effective coil-surface temperature. BF is the fraction of air bypassing the coil unconditioned; a lower BF dehumidifies better. Leaving air lies between the ADP and the entering temperature. A design aid; the coil rating governs.",
   example: coilBypassFactorExample.inputs,
   fields: [
-    { key: "t_ent_f", label: "Entering-air dry-bulb (°F)", kind: "number" },
-    { key: "t_lvg_f", label: "Leaving-air dry-bulb (°F)", kind: "number" },
-    { key: "t_adp_f", label: "Apparatus dew point ADP (°F)", kind: "number", required: true },
+    { key: "t_ent_f", label: "Entering-air dry-bulb (°F)", kind: "number", attrs: { step: "any", min: "-459.67" } },
+    { key: "t_lvg_f", label: "Leaving-air dry-bulb (°F)", kind: "number", attrs: { step: "any", min: "-459.67" } },
+    { key: "t_adp_f", label: "Apparatus dew point ADP (°F)", kind: "number", attrs: { step: "any", min: "-459.67" }, required: true },
   ],
   outputs: [
     { key: "bf", id: "cbf-out-bf", label: "Bypass factor BF", value: (r) => fmt(r.bf, 3) },

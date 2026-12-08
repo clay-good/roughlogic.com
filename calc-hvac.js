@@ -906,10 +906,10 @@ function renderIndirectEvaporativeCooling(inputRegion, outputRegion, citationEl)
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 export function renderApproachDeltaT(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: Approach = T_sat_cond - T_outdoor; delta-T = T_return - T_supply. Bands from public engineering practice.";
-  const od = makeNumber("Outdoor air (°F)", "ad-od", { step: "any" });
-  const sat = makeNumber("Condenser saturation (°F)", "ad-sat", { step: "any" });
-  const supply = makeNumber("Supply air (°F)", "ad-supply", { step: "any" });
-  const ret = makeNumber("Return air (°F)", "ad-return", { step: "any" });
+  const od = makeNumber("Outdoor air (°F)", "ad-od", { step: "any", min: "-459.67" });
+  const sat = makeNumber("Condenser saturation (°F)", "ad-sat", { step: "any", min: "-459.67" });
+  const supply = makeNumber("Supply air (°F)", "ad-supply", { step: "any", min: "-459.67" });
+  const ret = makeNumber("Return air (°F)", "ad-return", { step: "any", min: "-459.67" });
   // The compute took the "normal" bands; the page fixed 5-20 F approach and 16-22 F
   // delta-T until 2026-11-15. A high-efficiency condenser's own normal approach is tighter.
   const aLo = makeNumber("Normal approach, low (°F; 5 default, from the equipment data)", "ad-alo", { step: "any", value: "5" });
@@ -1008,8 +1008,8 @@ export function renderEquivalentLength(inputRegion, outputRegion, citationEl) {
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 export function renderWetBulbPsychrometer(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: Standard psychrometric wet-bulb relation e = e_s(Tw) - A * P * (Td - Tw); A ~ 0.000662 1/C at sea level.";
-  const td = makeNumber("Dry-bulb (°F)", "wb-td", { step: "any" });
-  const tw = makeNumber("Wet-bulb (°F)", "wb-tw", { step: "any" });
+  const td = makeNumber("Dry-bulb (°F)", "wb-td", { step: "any", min: "-459.67" });
+  const tw = makeNumber("Wet-bulb (°F)", "wb-tw", { step: "any", min: "-459.67" });
   for (const f of [td, tw]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { td.input.value = "80"; tw.input.value = "67"; update(); });
   const oRH = makeOutputLine(outputRegion, "Relative humidity", "wb-out-rh");
@@ -3640,8 +3640,8 @@ export function computeFixedOrificeTargetSuperheat({ indoor_wetbulb_f = 0, outdo
 export const fixedOrificeTargetSuperheatExample = { inputs: { indoor_wetbulb_f: 63, outdoor_drybulb_f: 95 } };
 function _renderFixedOrificeTargetSuperheat(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: fixed-orifice target-superheat charging method, Target SH = (3 x IDWB - 80 - ODT)/2 (IDWB = indoor return wet-bulb F, ODT = outdoor dry-bulb F), the standard EPA 608 / manufacturer charging-chart field regression (AC Service Tech and equivalent field references), by name; empirical, not first-principles. Valid roughly for outdoor >= 55 F; below that or at/below a zero target, do not charge by superheat. A field aid; the equipment charging chart and the manufacturer govern.";
-  const idwb = _v27hMakeNumber("Indoor return-air WET-bulb (F)", "tsh-idwb", { step: "any" });
-  const odt = _v27hMakeNumber("Outdoor dry-bulb (F)", "tsh-odt", { step: "any" });
+  const idwb = _v27hMakeNumber("Indoor return-air WET-bulb (F)", "tsh-idwb", { step: "any", min: "-459.67" });
+  const odt = _v27hMakeNumber("Outdoor dry-bulb (F)", "tsh-odt", { step: "any", min: "-459.67" });
   for (const f of [idwb, odt]) inputRegion.appendChild(f.wrap);
   _v27hAttachEx(inputRegion, () => { idwb.input.value = "63"; odt.input.value = "95"; update(); });
   const oT = _v27hMakeOut(outputRegion, "Target superheat", "tsh-out-t");
@@ -4764,8 +4764,8 @@ function _v443renderEconomizerEnthalpyChangeover(inputRegion, outputRegion, cita
   inputRegion.appendChild(mode.wrap);
   const hoa = makeNumber("Outdoor-air enthalpy (Btu/lb)", "eco-hoa", { step: "any", min: "-35", max: "200" });
   const hra = makeNumber("Return-air enthalpy (Btu/lb)", "eco-hra", { step: "any", min: "-35", max: "200" });
-  const toa = makeNumber("Outdoor dry-bulb (°F)", "eco-toa", { step: "any" });
-  const sp = makeNumber("Fixed high-limit setpoint (°F)", "eco-sp", { step: "any" });
+  const toa = makeNumber("Outdoor dry-bulb (°F)", "eco-toa", { step: "any", min: "-459.67" });
+  const sp = makeNumber("Fixed high-limit setpoint (°F)", "eco-sp", { step: "any", min: "-459.67" });
   for (const f of [hoa, hra, toa, sp]) inputRegion.appendChild(f.wrap);
   const oE = makeOutputLine(outputRegion, "Economizer", "eco-out-e");
   const oM = makeOutputLine(outputRegion, "Margin to changeover", "eco-out-m");
