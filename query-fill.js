@@ -959,9 +959,13 @@ export function queryFill(query, rows, opts) {
   }
   // "70 degree rise" is a temperature DIFFERENCE: it fills only a field that
   // is one, never a setpoint or outlet temperature (2026-11-23).
+  // ...and so is "heat it BY 20 degrees", where the word that says so comes
+  // BEFORE the number instead of after it. That question put its 20 into an
+  // outdoor design temperature until 2026-12-08.
   for (const q of quantities) {
     if (unitFamily(canonicalUnit(rawUnitOf(q, text)) || "") === "temperature" &&
-        /^\s+(?:rise|difference|delta|split|increase|differential|dt)\b/.test(text.slice(q.end))) q.delta = true;
+        (/^\s+(?:rise|difference|delta|split|increase|differential|dt)\b/.test(text.slice(q.end)) ||
+         /\bby\s*$/.test(text.slice(0, q.index)))) q.delta = true;
   }
   for (const q of quantities) {
     const per = text.slice(q.end).match(/^\s*(?:per|\/|a)\s*(month|mo|year|yr|day|week|wk|hour|hr|h|minute|min|second|sec)\b/);
@@ -2003,6 +2007,31 @@ export function queryFill(query, rows, opts) {
     if (candidates.length > 1 && /^(w|kw|hp|va|kva)$/.test(qtyUnit) && !SURGE.test(text)) {
       const total = candidates.filter((r) => !SURGE.test(r.l || ""));
       if (total.length === 1 && total[0].r === 1) candidates = total;
+    }
+    // Among boxes measured the same way, the one the tile cannot answer
+    // without is what a LONE figure means; the rest refine an answer it can
+    // already give. "The superheat at 118 psig and 55 degrees" left the line
+    // temperature empty, because three optional degF boxes sat beside it and
+    // the four-way tie filled none of them (2026-12-08). The test is the
+    // door's own, so a field query-fill reads is a field the door asks for.
+    //
+    // Only for a lone figure. Two figures in one unit are a PAIR -- a suction
+    // and a discharge, an indoor and an outdoor, a start and a target -- and
+    // they must be matched in the order they were written. Preferring the
+    // required box would hand it the first figure and leave the second in the
+    // wrong box: that swapped 111 values across the corpus when this rule
+    // first ran without the guard.
+    // Every other figure in the unit counts, claimed or not. A question that
+    // named two percentages had one of them taken by an earlier pass without
+    // filling its box, so an "only" figure that was nothing of the kind took
+    // the required box and the named value was dropped.
+    if (candidates.length > 1) {
+      const alsoFits = quantities.some((other, oi) => oi !== qi &&
+        unitsCompatible(canonicalUnit(rawUnitOf(other, text)) || "", qtyUnit));
+      if (!alsoFits) {
+        const needed = candidates.filter((r) => (r.n !== undefined ? r.n === 1 : r.r === 1));
+        if (needed.length === 1) candidates = needed;
+      }
     }
     if (candidates.length !== 1) return;
     // A box measured "per" something holds a share, not a whole: "2000 sq ft
