@@ -8929,6 +8929,56 @@
    "kind": "question"
   },
   {
+   "term": "what size pool pump do i need",
+   "target": "pool-turnover",
+   "kind": "question"
+  },
+  {
+   "term": "what r value do i need",
+   "target": "attic-insulation-r-value",
+   "kind": "question"
+  },
+  {
+   "term": "what size solar system do i need",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "how many batteries for solar",
+   "target": "off-grid-battery",
+   "kind": "question"
+  },
+  {
+   "term": "what is my trucks payload",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "how many miles per gallon does my truck get",
+   "target": "fuel-economy-fillup",
+   "kind": "question"
+  },
+  {
+   "term": "how long to drive 500 miles",
+   "target": "trip-time-speed",
+   "kind": "question"
+  },
+  {
+   "term": "what is my hourly rate if i make 50000 a year",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "how many btus is a ton",
+   "target": "unit-converter",
+   "kind": "question"
+  },
+  {
+   "term": "tons to btu",
+   "target": "unit-converter",
+   "kind": "question"
+  },
+  {
    "term": "how many tiedowns do i need",
    "target": "tiedown-count",
    "kind": "question"

@@ -84,6 +84,7 @@
     {"term":"how many gallons in a pond","target":"pool-volume","kind":"question"},
     {"term":"how many gallons is my pond","target":"pool-volume","kind":"question"},
     {"term":"pond volume in gallons","target":"pool-volume","kind":"question"},
+    {"term":"what size pool pump do i need","target":"pool-turnover","kind":"question"},
     {"term":"how many gallons in my fish tank","target":"aquarium-volume","kind":"question"},
     {"term":"how many gallons is my aquarium","target":"aquarium-volume","kind":"question"},
     {"term":"aquarium gallons calculator","target":"aquarium-volume","kind":"question"},

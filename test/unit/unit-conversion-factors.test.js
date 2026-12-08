@@ -15,7 +15,7 @@
 //   btu = 1055.05585262 J (IT); cal = 4.184 J (thermochemical); ft_lb = lbf x ft;
 //   psi = lbf / in^2; hp = 550 ft_lb/s; mph = mi/h; knot = 1852 m/h.
 // The temperature-dependent column units (in_h2o, mm_hg, ...) and the factors
-// the code stores pre-rounded (flow, btu_h, ton_refrigeration) are conventions
+// the code stores pre-rounded (flow) are conventions
 // or approximations, not exact definitions, so they are not asserted here.
 
 import { test } from "node:test";
@@ -61,4 +61,12 @@ test("UNITS: derived pressure and power factors follow their definitions", () =>
   assert.equal(factor("pressure", "bar"), 100000, "bar");
   // hp (mechanical) = 550 ft-lbf per second.
   assert.ok(near(factor("power", "hp"), 550 * LBF * FT), "hp");
+});
+
+test("UNITS: BTU/h is the IT Btu per hour and a ton of refrigeration is exactly 12,000 BTU/h", () => {
+  // Until 2026-12-08 both were stored pre-rounded (0.29307107 W and 3,516.85 W),
+  // so 36,000 BTU/h converted to 3.0000024 tons and 1 ton to 11,999.99 BTU/h.
+  assert.ok(near(factor("power", "btu_h"), 1055.05585262 / 3600), "btu_h");
+  assert.ok(near(factor("power", "ton_refrigeration"), 12000 * 1055.05585262 / 3600), "ton_refrigeration");
+  assert.equal(convertUnit({ category: "power", value: 36000, from: "btu_h", to: "ton_refrigeration" }).value, 3);
 });

@@ -153,6 +153,8 @@
     {"term":"what size wire for 60 amp subpanel","target":"conductor-size-for-amps","kind":"question"},
     {"term":"nec ampacity chart","target":"conductor-size-for-amps","kind":"question"},
     {"term":"table 310.16","target":"conductor-size-for-amps","kind":"question"},
+    {"term":"what size solar system do i need","target":"pv-array-sizing","kind":"question"},
+    {"term":"how many batteries for solar","target":"off-grid-battery","kind":"question"},
     {"term":"what size breaker for a mini split","target":"breaker-sizing","kind":"question"},
     {"term":"how many amps is a 240 volt outlet","target":"amps-watts-kva","kind":"question"},
     {"term":"how much does a spool of wire weigh","target":"wire-weight","kind":"question"},

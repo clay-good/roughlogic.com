@@ -104,8 +104,8 @@ export const UNITS = {
       W: { factor: 1 },
       kW: { factor: 1000 },
       hp: { factor: 745.6998715822702 },
-      btu_h: { factor: 0.29307107 },
-      ton_refrigeration: { factor: 3516.85 },
+      btu_h: { factor: 1055.05585262 / 3600 }, // IT Btu per hour
+      ton_refrigeration: { factor: 12000 * 1055.05585262 / 3600 }, // 12,000 BTU/h by definition
     },
   },
   flow: {

@@ -63,6 +63,7 @@
     {"term":"how many tons do i need per square foot","target":"manual-j-cooling","kind":"question"},
     {"term":"how big should my return air be","target":"grille-face-velocity","kind":"question"},
     {"term":"return air grille size","target":"grille-face-velocity","kind":"question"},
+    {"term":"what r value do i need","target":"attic-insulation-r-value","kind":"question"},
     {"term":"what size space heater for a garage","target":"manual-j-heating","kind":"question"},
     {"term":"how big an exhaust fan for my shop","target":"air-changes-hour","kind":"question"},
     {"term":"how much gas does my furnace use","target":"degree-day-energy","kind":"question"},
