@@ -27126,6 +27126,17 @@ export const CITATIONS = {
       { name: "Waste", value: "10% on studs and plates", source: "estimating practice" },
     ],
   },
+  "firewood-for-heating": {
+    formula: "season heat (Btu) = annual fuel x heat value (oil 140,000 Btu/gal, propane 92,000, gas 100,000 per therm, electricity 3,400 per kWh) x current efficiency (75%, electric 100%); usable Btu per cord = solid cu ft x density x Btu per lb x stove efficiency; cords = season heat / usable per cord.",
+    edition: "University of Missouri Extension G5450, \"Wood Fuel for Heating\" (Hank Stelzer; September 2017, reviewed August 2025), read 2026-12-07: Table 1 -- one cord (80 solid cu ft, 40 lb per cu ft, 20% moisture, 7,100 Btu per lb, 50% unit efficiency; 11.4 million available Btu) equals 108 gal No. 2 oil, 165 gal propane, 150 therms natural gas, 3,341 kWh; footnotes give 140,000 Btu/gal oil, 92,000 propane, 100,000 per therm, all at 75%, and 3,400 Btu/kWh at 100%.",
+    freeAccess: "Free at extension.missouri.edu.",
+    governance: GOVERNANCE.general,
+    editionNote: "G5450 prints 150 therms for natural gas; its own footnote values give 152 (11.36 million / 75,000), which this calculator returns. G5450's stove efficiencies: open fireplace about 10%, convective fireplace 40%, airtight stove 55%, advanced-combustion 60 to 72%, masonry heater about 90% combustion efficiency. Species, moisture and how tightly the cord is stacked move the solid wood and the heat value; the inputs carry them.",
+    assumptions: [
+      { name: "Cord basis", value: "80 solid cu ft, 40 lb per cu ft, 7,100 Btu per lb (20% moisture)", source: "MU Extension G5450" },
+      { name: "Efficiencies", value: "wood 50%; oil, propane and gas 75%; electricity 100%", source: "MU Extension G5450 Table 1" },
+    ],
+  },
   "lime-rate": {
     formula: "product tons/acre = recommendation (tons/acre at 100% neutralizing value) / (neutralizing value % / 100); lb per 1,000 sq ft = tons/acre x 2,000 / 43.56; lb = rate x area / 1,000; bags = ceil(lb / bag weight).",
     edition: "Cornell University NRCCA Study Resources, Competency Area 5 (Soil pH and Liming), PO 42 \"Calculate lime application rates to meet lime requirements\", read 2026-12-07: lime rate = 100 x rate for 100% ENV / ENV of material; 1.5 tons/acre at ENV 70.3 = 2.1 tons/acre. Mississippi State University Extension P3762, \"Agricultural Limestone's Neutralizing Value\" (Oldham and Jones; reviewed by Bryant), read 2026-12-07: 2 tons / 0.75 = 2.67 tons/acre at RNV 75; 2 tons / 0.66 = 3.03 at RNV 66.",

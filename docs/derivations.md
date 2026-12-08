@@ -2307,6 +2307,7 @@ cross-check.
 | calc-farmproduction.js | `computeCornYieldEstimate` | `{ ears_per_thousandth_acre = 32, kernel_rows_around = 16, kernels_per_row = 3...` | _ | _ | _ |
 | calc-farmproduction.js | `computeDressingPercentage` | `{ live_weight_lb = 1200, hot_carcass_weight_lb = 744, cutting_yield_pct = 67,...` | _ | _ | _ |
 | calc-farmproduction.js | `computeFertigationInjectionRate` | `{ product_rate_gal_per_acre = 5, area_acres = 40, set_time_hours = 6 } = {}` | _ | _ | _ |
+| calc-farmproduction.js | `computeFirewoodForHeating` | `{ fuel = "oil", annual_fuel = 800, current_eff_pct = null, cord_ft3 = 80, den...` | _ | _ | _ |
 | calc-farmproduction.js | `computeGrainAerationAirflow` | `{ bin_capacity_bu = 0, airflow_rate = 0 } = {}` | _ | _ | _ |
 | calc-farmproduction.js | `computeGrainDryingEnergy` | `{ bushels = 0, lb_per_bushel = 56, mi_percent = 0, mf_percent = 0, btu_per_lb...` | _ | _ | _ |
 | calc-farmproduction.js | `computeLawnFertilizerRate` | `{ area_ft2 = 0, n_lb_per_1000 = 1, n_pct = 0, p_pct = 0, k_pct = 0, bag_weigh...` | _ | _ | _ |
@@ -3983,7 +3984,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2567.
+Row count: 2568.
 
 <!-- END function-corpus-v14 -->
 
@@ -5938,7 +5939,7 @@ per spec-v14 §13.1 second paragraph.
 | `wheel-offset-backspacing` | Wheel Offset and Backspacing | wheel offset / backspacing conversion...; spec-v510 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `worm-gear-geometry` | Worm and Worm-Wheel Geometry | Machinery's Handbook (worm gearing); lead = 0.5 x 1 = 0.5 in; lead angle = atan(0.5/(pi x 2)) ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 
-### Group L Agriculture (102 tiles)
+### Group L Agriculture (103 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5966,6 +5967,7 @@ per spec-v14 §13.1 second paragraph.
 | `felling-notch-hinge` | Felling Notch and Hinge Geometry | ANSI Z133-2017 open-face felling; 20 in cut, 22% notch, 70 deg -> 4.4 in notch, 2.0 in hing... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `fertigation-injection-rate` | Fertigation / Chemigation Injection Rate | Fertigation / chemigation injection rate; total = 5*40 = 200; injection = 200/6 = 33.333 gph = 0.55... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `firewood-cord` | Firewood Cord Volume | NIST Handbook 130 (Method of Sale); cords = 8 x 4 x 4 / 128 = 128/128 = 1.00 cord | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
+| `firewood-for-heating` | Firewood to Heat a House for a Season | University of Missouri Extension; Table 1: one cord (80 solid cu ft, 40 lb/cu ft, 7,100 Btu... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `gpa-rate` | Chemical Application Rate (GPA) | Project (first-principles); Standard agricultural-sprayer calibration identity | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `grain-aeration-airflow` | Stored-Grain Aeration Fan Airflow | MWPS / university extension (Shedd ai...; 20000 bu at 0.15 cfm/bu -> 3000 cfm, ~100 hr per cooling ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `grain-bin-capacity` | Grain Bin Capacity (Bushels) | USDA FGIS; area = pi*15^2 = 706.86; cyl = 14,137.2 ft^3; cone = (1/3... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
@@ -6468,6 +6470,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2312. Fixture-covered or reference-cadence: 2312 / 2312.
+Tile count: 2313. Fixture-covered or reference-cadence: 2313 / 2313.
 
 <!-- END tile-index-v14 -->

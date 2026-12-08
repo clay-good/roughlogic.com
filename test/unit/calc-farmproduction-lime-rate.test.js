@@ -23,3 +23,27 @@ test("lime-rate: the neutralizing value spread equals the recommendation", () =>
   assert.ok(Math.abs(acre.product_lb - 2000) < 1e-9);
   assert.equal(acre.bags, 40);
 });
+
+// spec-v2023 firewood-for-heating, authored from MU Extension G5450 Table 1, not the code.
+import { computeFirewoodForHeating } from "../../calc-farmproduction.js";
+test("firewood-for-heating: MU G5450 Table 1 -- one cord per replacement-fuel row", () => {
+  // 108 gal oil, 165 gal propane, 3,341 kWh each come back as one cord within 1%;
+  // G5450 prints 150 therms where its footnotes give 152, so gas is held to 2%.
+  for (const [fuel, q, tol] of [["oil", 108, 0.01], ["propane", 165, 0.01], ["electric", 3341, 0.01], ["gas", 150, 0.02]]) {
+    const r = computeFirewoodForHeating({ fuel, annual_fuel: q });
+    assert.ok(Math.abs(r.cords_exact - 1) < tol, `${fuel} ${r.cords_exact}`);
+  }
+  // The cord's usable heat is 80 x 40 x 7,100 x 0.5 = 11.36 million Btu (G5450: 11.4).
+  assert.ok(Math.abs(computeFirewoodForHeating({}).cord_usable_mmbtu - 11.36) < 1e-9);
+});
+
+test("firewood-for-heating: heat is conserved and efficiency trades one-for-one", () => {
+  // Doubling the stove efficiency halves the cords; the usable heat burned equals the heat delivered now.
+  const a = computeFirewoodForHeating({ fuel: "propane", annual_fuel: 600, stove_eff_pct: 30 });
+  const b = computeFirewoodForHeating({ fuel: "propane", annual_fuel: 600, stove_eff_pct: 60 });
+  assert.ok(Math.abs(a.cords_exact - 2 * b.cords_exact) < 1e-9);
+  assert.ok(Math.abs(b.cords_exact * b.cord_usable_mmbtu - 600 * 92000 * 0.75 / 1e6) < 1e-9);
+  // An entered efficiency overrides the 75% default; electric defaults to 100%.
+  assert.ok(Math.abs(computeFirewoodForHeating({ fuel: "gas", annual_fuel: 1000, current_eff_pct: 95 }).heat_mmbtu - 95) < 1e-9);
+  assert.ok(Math.abs(computeFirewoodForHeating({ fuel: "electric", annual_fuel: 10000 }).heat_mmbtu - 34) < 1e-9);
+});

@@ -1067,3 +1067,59 @@ FARMPRODUCTION_RENDERERS["lime-rate"] = _r({
   ],
   compute: computeLimeRate,
 });
+
+// ===================== spec-v2023: firewood to heat a house for a season =====================
+// MU Extension G5450 "Wood Fuel for Heating" (Stelzer), Table 1: a cord of 80 solid
+// cubic feet of hardwood at 40 lb/ft^3, air-dried to 20% moisture (7,100 Btu/lb),
+// burned at 50% efficiency, replaces 108 gal of No. 2 oil, 165 gal of propane,
+// 150 therms of natural gas, or 3,341 kWh -- oil 140,000 Btu/gal, propane 92,000,
+// gas 100,000 per therm, all at 75%, electricity 3,400 Btu/kWh at 100%. The
+// season's heat is the fuel now bought x its heat value x its efficiency.
+const _FW_FUEL = { oil: [140000, 75, "gal"], propane: [92000, 75, "gal"], gas: [100000, 75, "therms"], electric: [3400, 100, "kWh"] };
+// dims: in { fuel: dimensionless, annual_fuel: dimensionless, current_eff_pct: dimensionless, cord_ft3: L^3, density_pcf: M L^-3, btu_per_lb: dimensionless, stove_eff_pct: dimensionless } out: { heat_mmbtu: dimensionless, cord_usable_mmbtu: dimensionless, cords_exact: dimensionless, cords: dimensionless, fuel_per_cord: dimensionless }
+export function computeFirewoodForHeating({ fuel = "oil", annual_fuel = 800, current_eff_pct = null, cord_ft3 = 80, density_pcf = 40, btu_per_lb = 7100, stove_eff_pct = 50 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const f = _FW_FUEL[String(fuel)];
+  if (!f) return { error: "Fuel must be oil, propane, gas or electric." };
+  const blank = (v) => v === null || v === undefined || v === "";
+  const Q = Number(annual_fuel), E = blank(current_eff_pct) ? f[1] : Number(current_eff_pct);
+  const V = Number(cord_ft3), D = Number(density_pcf), B = Number(btu_per_lb), W = Number(stove_eff_pct);
+  if (!(Q > 0)) return { error: "Enter the fuel the house uses in a heating season (positive)." };
+  if (Q > 1000000) return { error: "That much fuel is outside a house's heating season." };
+  if (!(E > 0) || E > 100) return { error: "The current heater's efficiency must be above 0 and at most 100%." };
+  if (!(V > 0) || V > 128) return { error: "Solid wood in a cord must be above 0 and at most 128 cu ft (the full stacked cord; about 80 is solid wood)." };
+  if (!(D > 0) || D > 70) return { error: "Wood density must be above 0 and at most 70 lb per cu ft." };
+  if (!(B > 0) || B > 9500) return { error: "Heat value must be above 0 and at most 9,500 Btu per lb (oven-dry resinous softwood is about 9,050)." };
+  if (!(W > 0) || W > 100) return { error: "Stove efficiency must be above 0 and at most 100%." };
+  const heat_btu = Q * f[0] * E / 100;
+  const cord_usable_btu = V * D * B * W / 100;
+  const cords_exact = heat_btu / cord_usable_btu;
+  const cords = Math.ceil(cords_exact - 1e-9);
+  const fuel_per_cord = cord_usable_btu / (f[0] * E / 100);
+  if (![heat_btu, cord_usable_btu, cords_exact, fuel_per_cord].every(Number.isFinite)) return { error: "Firewood math is not a finite value." };
+  return {
+    heat_mmbtu: heat_btu / 1e6, cord_usable_mmbtu: cord_usable_btu / 1e6, cords_exact, cords, fuel_per_cord, fuel_unit: f[2],
+    note: "Cords = the season's delivered heat (the fuel now bought x its heat value x the heater's efficiency) / the usable heat in a cord (solid wood x density x heat value x the stove's efficiency). MU Extension G5450's basis: 80 solid cu ft of hardwood at 40 lb per cu ft, air-dried to 20% moisture at 7,100 Btu per lb, at 50% efficiency, so one cord replaces 108 gal of oil, 165 gal of propane, 150 therms or 3,341 kWh. Stove efficiency is the largest lever: G5450 puts an open fireplace near 10%, an airtight stove near 55%, advanced-combustion stoves at 60 to 72%. Green wood carries far less heat (4,900 Btu per lb at 75% moisture).",
+  };
+}
+export const firewoodForHeatingExample = { inputs: { fuel: "oil", annual_fuel: 108, current_eff_pct: null, cord_ft3: 80, density_pcf: 40, btu_per_lb: 7100, stove_eff_pct: 50 } };
+FARMPRODUCTION_RENDERERS["firewood-for-heating"] = _r({
+  citation: "Citation: University of Missouri Extension G5450, \"Wood Fuel for Heating\" (Stelzer; reviewed August 2025), Table 1: a cord of 80 solid cu ft of hardwood at 40 lb per cu ft, 20% moisture (7,100 Btu per lb), at 50% efficiency, equals 108 gal of No. 2 oil, 165 gal of propane, 150 therms of natural gas or 3,341 kWh (oil 140,000 Btu per gal, propane 92,000, gas 100,000 per therm, at 75%; electricity 3,400 Btu per kWh at 100%).",
+  example: firewoodForHeatingExample.inputs,
+  fields: [
+    { key: "fuel", label: "Fuel the house heats with now", kind: "select", default: "oil", options: [{ value: "oil", label: "No. 2 heating oil (gal)" }, { value: "propane", label: "Propane (gal)" }, { value: "gas", label: "Natural gas (therms)" }, { value: "electric", label: "Electricity (kWh)" }] },
+    { key: "annual_fuel", label: "Fuel used in a heating season (gal, therms or kWh)", kind: "number", default: 800, attrs: { step: "any", min: "0" } },
+    { key: "current_eff_pct", label: "Current heater efficiency (%, blank = 75, electric 100)", kind: "number", attrs: { step: "any", min: "0", max: "100" } },
+    { key: "cord_ft3", label: "Solid wood in a cord (cu ft, about 80)", kind: "number", default: 80, attrs: { step: "any", min: "0", max: "128" } },
+    { key: "density_pcf", label: "Wood density (lb per cu ft, oak or hickory about 40)", kind: "number", default: 40, attrs: { step: "any", min: "0", max: "70" } },
+    { key: "btu_per_lb", label: "Heat value (Btu per lb, 7,100 air-dried hardwood)", kind: "number", default: 7100, attrs: { step: "any", min: "0", max: "9500" } },
+    { key: "stove_eff_pct", label: "Stove efficiency (%, airtight stove about 55)", kind: "number", default: 50, attrs: { step: "any", min: "0", max: "100" } },
+  ],
+  outputs: [
+    { key: "c", id: "ffh-out-c", label: "Firewood for the season", value: (r) => fmt(r.cords_exact, 2) + " cords (buy " + r.cords + ")" },
+    { key: "h", id: "ffh-out-h", label: "Heat the house uses", value: (r) => fmt(r.heat_mmbtu, 1) + " million Btu delivered a season" },
+    { key: "p", id: "ffh-out-p", label: "One cord", value: (r) => fmt(r.cord_usable_mmbtu, 2) + " million Btu usable, worth " + fmt(r.fuel_per_cord, 0) + " " + r.fuel_unit + " of the current fuel" },
+    { key: "n", id: "ffh-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeFirewoodForHeating,
+});

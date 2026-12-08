@@ -62958,3 +62958,12 @@ test("bounds: spec-v2022 computeAirPurifierCadr pins 195 cfm and the error seams
     assert.ok("error" in _apc2022(bad), JSON.stringify(bad));
   }
 });
+
+import { computeFirewoodForHeating as _ffh2023 } from "../../calc-farmproduction.js";
+test("bounds: spec-v2023 computeFirewoodForHeating pins 11.36 million Btu a cord and the error seams", () => {
+  assert.ok(Math.abs(_ffh2023({}).cord_usable_mmbtu - 11.36) < 1e-9);
+  assert.strictEqual(_ffh2023({}).cords, 8);
+  for (const bad of [{ fuel: "coal" }, { annual_fuel: 0 }, { annual_fuel: 2e6 }, { current_eff_pct: 0 }, { current_eff_pct: 101 }, { cord_ft3: 0 }, { cord_ft3: 129 }, { density_pcf: 0 }, { density_pcf: 71 }, { btu_per_lb: 0 }, { btu_per_lb: 9501 }, { stove_eff_pct: 0 }, { stove_eff_pct: 101 }]) {
+    assert.ok("error" in _ffh2023(bad), JSON.stringify(bad));
+  }
+});

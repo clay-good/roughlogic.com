@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2312,
-  "covered_count": 2258,
+  "total_tiles": 2313,
+  "covered_count": 2259,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -737,6 +737,7 @@
     "fireplace-clearance-check",
     "fireplace-flue-area",
     "firewood-cord",
+    "firewood-for-heating",
     "first-flush-diverter",
     "fix-flip-profit",
     "fixed-ladder-fall-protection",
