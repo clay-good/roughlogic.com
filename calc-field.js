@@ -5,7 +5,7 @@ import { verifyShard } from "./integrity.js";
 import { aFig,
   DEBOUNCE_MS, debounce, makeNumber, makeSelect, makeText, makeTextarea,
   makeOutputLine, attachExampleButton, fmt,
-  stepsFor,
+  stepsFor, usDateToIso,
 } from "./ui-fields.js";
 import { renderLimitationBanner, getLimitationCopy } from "./limitation-banner.js";
 
@@ -326,6 +326,7 @@ function fractionalYear(date) {
 //  offset, day-length, and equation-of-time intervals all carry
 //  the §7.1 base-token `T`.)
 export function computeSolarTimes({ lat_deg = null, lon_deg = null, date_iso = "", tz_offset_hours = null }) {
+  date_iso = usDateToIso(date_iso);
   // A blank latitude is not the equator, a blank longitude Greenwich, nor a blank offset UTC; the page passes them as null.
   if ([lat_deg, lon_deg, tz_offset_hours].some((x) => x === null || x === undefined || x === "")) return { error: "Enter the latitude, the longitude and the time-zone offset." };
   { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(date_iso || "")); if (m) { const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); if (d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return { error: "Invalid date." }; } else if (date_iso) return { error: "Invalid date; use YYYY-MM-DD." }; }
@@ -611,7 +612,7 @@ const renderSolar = _r({
   fields: [
     { key: "lat_deg", label: "Latitude (deg)", kind: "number", attrs: { step: "any", min: "-89.5", max: "89.5" }, required: true },
     { key: "lon_deg", label: "Longitude (deg)", kind: "number", attrs: { step: "any", min: "-180", max: "180" }, required: true },
-    { key: "date_iso", label: "Date (YYYY-MM-DD)", kind: "text" },
+    { key: "date_iso", label: "Date (YYYY-MM-DD or MM/DD/YYYY)", kind: "text" },
     { key: "tz_offset_hours", label: "Timezone offset (hr)", kind: "number", attrs: { step: "any", min: "-24", max: "24" }, required: true },
   ],
   outputs: [

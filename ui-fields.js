@@ -18,6 +18,15 @@ export function debounce(fn, ms = DEBOUNCE_MS) {
   };
 }
 
+// A US-order date typed as M/D/YYYY, rewritten to YYYY-MM-DD for the date
+// computes (added 2026-12-08). Anything else, including an ISO date, a
+// two-digit year or a non-string, passes through untouched for the caller's
+// own validation.
+export function usDateToIso(v) {
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(typeof v === "string" ? v.trim() : "");
+  return m ? m[3] + "-" + m[1].padStart(2, "0") + "-" + m[2].padStart(2, "0") : v;
+}
+
 export function fmt(n, digits = 2) {
   if (n === null || n === undefined || !Number.isFinite(Number(n))) return "-";
   // toFixed gives up at 1e21 and prints every digit it has ("3.6537540933272573e+49 %"

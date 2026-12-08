@@ -13,7 +13,7 @@
 // underwriting; appraiser governs final value") in citations.js.
 
 import { verifyShard } from "./integrity.js";
-import { DEBOUNCE_MS, debounce, makeNumber, makeText, makeSelect, makeOutputLine, attachExampleButton, fmt, stepsFor } from "./ui-fields.js";
+import { DEBOUNCE_MS, debounce, makeNumber, makeText, makeSelect, makeOutputLine, attachExampleButton, fmt, stepsFor, usDateToIso } from "./ui-fields.js";
 
 // v18 §7 contract guard: reject a non-finite numeric input. A renderer
 // coerces an empty number field to 0 (Number("") === 0), so a NaN or
@@ -392,10 +392,11 @@ function dayOfWeekIso(isoDate) {
 //  of-week tokens and the April-15 caveat are categorical
 //  (dimensionless).)
 export function compute1031Timeline({ sale_close_iso }) {
+  sale_close_iso = usDateToIso(sale_close_iso);
   // Date.UTC rolls an impossible date forward (Feb 30 becomes Mar 2), which moved both deadlines late.
   { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(sale_close_iso || "")); if (m) { const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); if (+m[1] < 1900 || d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return { error: "That is not a real calendar date; enter the closing date as YYYY-MM-DD." }; } }
   if (typeof sale_close_iso !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(sale_close_iso)) {
-    return { error: "Enter a sale-close date in YYYY-MM-DD format." };
+    return { error: "Enter a sale-close date as YYYY-MM-DD or MM/DD/YYYY." };
   }
   const id45 = addDaysIso(sale_close_iso, 45);
   const ex180 = addDaysIso(sale_close_iso, 180);
@@ -434,7 +435,7 @@ export const exchangeTimelineExample = {
 export function render1031Timeline(inputRegion, outputRegion, citationEl) {
   citationEl.textContent =
     "Citation: Treas. Reg. §1.1031(k)-1(b). The 45-day identification and 180-day exchange-close deadlines are calendar days (no business-day or federal-holiday rollover, in contrast to Fed.R.Civ.P. 6(a)). The replacement-property acquisition deadline is the earlier of 180 days or the taxpayer's federal return due date for the year of the sale. A qualified intermediary is required; attorney and tax professional govern.";
-  const D = makeText("Sale-close date of relinquished property (YYYY-MM-DD)", "ex1031-d", { placeholder: "2026-03-01" });
+  const D = makeText("Sale-close date of relinquished property (YYYY-MM-DD or MM/DD/YYYY)", "ex1031-d", { placeholder: "2026-03-01" });
   inputRegion.appendChild(D.wrap);
   attachExampleButton(inputRegion, () => {
     D.input.value = exchangeTimelineExample.inputs.sale_close_iso; update();
@@ -1950,12 +1951,13 @@ export function renderMortgagePointBreakeven(inputRegion, outputRegion, citation
 //  closing date and day-count convention are categorical; the day
 //  count to end-of-month carries time dimension T.)
 export function computePerDiemInterest({ loan_amount, annual_rate_pct, closing_date_iso, day_count }) {
+  closing_date_iso = usDateToIso(closing_date_iso);
   const P = Number(loan_amount);
   const rate = Number(annual_rate_pct);
   if (!Number.isFinite(P) || P <= 0) return { error: "Enter a positive loan amount." };
   if (!Number.isFinite(rate) || rate < 0) return { error: "Enter a non-negative annual rate." };
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(closing_date_iso || ""));
-  if (!m) return { error: "Enter a closing date in YYYY-MM-DD format." };
+  if (!m) return { error: "Enter a closing date as YYYY-MM-DD or MM/DD/YYYY." };
   const year = +m[1], month = +m[2], day = +m[3];
   if (month < 1 || month > 12 || day < 1 || day > 31) return { error: "Closing date is not a valid calendar date." };
   const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
@@ -1995,7 +1997,7 @@ export function renderPerDiemInterest(inputRegion, outputRegion, citationEl) {
     "Citation: CFPB Closing Disclosure prepaid-interest line (12 CFR 1026.38, Appendix H). Daily interest = loan * annual rate / day-count basis; prepaid interest covers the closing day through the last day of the month (the first regular payment, due the 1st of the following month, pays in arrears). Day-count convention varies by lender; Actual/365 is typical for owner-occupied conventional loans. Lender governs the actual figure.";
   const P = makeNumber("Loan amount ($)", "pdi-p", { step: "any", min: "0" });
   const rate = makeNumber("Annual interest rate (percent)", "pdi-r", { step: "any", min: "0", max: "30" });
-  const D = makeText("Closing date (YYYY-MM-DD)", "pdi-d", { placeholder: "2026-06-15" });
+  const D = makeText("Closing date (YYYY-MM-DD or MM/DD/YYYY)", "pdi-d", { placeholder: "2026-06-15" });
   const C = makeSelect("Day-count convention", "pdi-c", DAYCOUNT_OPTS);
   for (const f of [P, rate, D, C]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => {

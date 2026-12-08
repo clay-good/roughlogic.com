@@ -11,7 +11,7 @@
 import {
   DEBOUNCE_MS, debounce, makeNumber, makeText, makeSelect, makeTextarea, makeCheckbox,
   makeOutputLine, attachExampleButton, fmt,
-  stepsFor,
+  stepsFor, usDateToIso,
 } from "./ui-fields.js";
 import { attachCsvExport, attachGlossaryTooltip } from "./v5-platform.js";
 
@@ -489,6 +489,7 @@ export function computeAmortization({
   principal = 0, annual_rate_pct = 0, term_months = 0, extra_principal = 0,
   first_payment_date = null,
 }) {
+  first_payment_date = usDateToIso(first_payment_date);
   if (Number(arguments[0]?.extra_principal) < 0) return { error: "Extra principal cannot be negative." };
   if (!(principal > 0) || !Number.isFinite(principal)) return { error: "Principal must be a finite positive amount." };
   if (!(annual_rate_pct >= 0) || !Number.isFinite(annual_rate_pct)) return { error: "Rate must be a finite non-negative percent." };
@@ -1053,7 +1054,7 @@ function renderAmortization(inputRegion, outputRegion, citationEl) {
   const rate = makeNumber("Annual rate (percent)", "am-r", { step: "any", min: "0" });
   const term = makeNumber("Term (months)", "am-t", { step: "1", min: "1" });
   const extra = makeNumber("Extra principal per month (USD, optional)", "am-x", { step: "any", min: "0" });
-  const first = makeText("First payment date (YYYY-MM-DD, optional; dates the schedule)", "am-d", { placeholder: "2026-01-01" });
+  const first = makeText("First payment date (YYYY-MM-DD or MM/DD/YYYY, optional; dates the schedule)", "am-d", { placeholder: "2026-01-01" });
   for (const f of [principal, rate, term, extra, first]) inputRegion.appendChild(f.wrap);
   const pmt = makeOutputLine(outputRegion, "Payment", "am-out-pmt");
   const ti = makeOutputLine(outputRegion, "Total interest", "am-out-ti");

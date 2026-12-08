@@ -459,8 +459,23 @@ export function renderQuadratic(inputRegion, outputRegion, citationEl) {
 // notation in the form `m * 10^n` where 1 <= |m| < 10. Also reports a
 // significant-figure count for the input.
 
+// Number text as people type it, rewritten to the decimal / e-notation form the
+// parsers read (added 2026-12-08): "1,200" (comma thousands grouping only, so
+// "1,20" stays refused) and a written-out power of ten, "1.2 x 10^3" with
+// x, X, the times sign, * or the middle dot. The digits are kept as typed, so
+// significant figures still count from them.
+function _normalizeNumberText(raw) {
+  let s = String(raw == null ? "" : raw).trim();
+  const pow = s.match(/^([+-]?(?:\d[\d,]*\.?\d*|\.\d+))\s*[xX\u00d7*\u00b7]\s*10\s*\^\s*([+-]?\d+)$/);
+  if (pow) s = pow[1] + "e" + pow[2];
+  const m = s.match(/^([+-]?)(\d{1,3}(?:,\d{3})+)(\.\d*)?([eE][+-]?\d+)?$/);
+  if (m) s = m[1] + m[2].replace(/,/g, "") + (m[3] || "") + (m[4] || "");
+  return s;
+}
+
 // dims: in { value: dimensionless } out: { mantissa: dimensionless, exponent: dimensionless, sig_figs: dimensionless, value: dimensionless }
 export function computeScientificNotation({ value }) {
+  value = _normalizeNumberText(value);
   // Until 2026-10-14 "0x1F" read as 31 and a blank read as 0; only decimal or
   // e-notation is accepted now.
   if (!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(String(value == null ? "" : value).trim())) {
@@ -603,7 +618,7 @@ export function roundToSigFigs(value, n) {
 
 // dims: in { value: dimensionless, target_sig_figs: dimensionless } out: { rounded: dimensionless, input_sig_figs: dimensionless, input_value: dimensionless, rounded_value: dimensionless, target_sig_figs: dimensionless }
 export function computeSigFigs({ value, target_sig_figs }) {
-  const raw = String(value == null ? "" : value).trim();
+  const raw = _normalizeNumberText(value);
   if (raw.length === 0) return { error: "Enter a number." };
   const x = Number(raw);
   if (!Number.isFinite(x)) return { error: "Input must be a finite number." };

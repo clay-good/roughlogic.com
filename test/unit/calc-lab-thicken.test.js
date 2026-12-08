@@ -107,3 +107,9 @@ test("Hemo: 4 squares, dilution=10, 50 cells/sq -> 5e6 cells/mL", () => { const 
 test("Hemo: viability 50% from 100 total / 50 dead", () => { const r = computeHemocytometer({ total_cells_counted: 100, squares_counted: 4, dilution_factor: 1, dead_cells: 50 }); assert.equal(r.viability_pct, 50); });
 test("Hemo: dead > total is an error (viability cannot go negative)", () => { const r = computeHemocytometer({ total_cells_counted: 100, squares_counted: 4, dilution_factor: 1, dead_cells: 150 }); assert.ok("error" in r); });
 test("Hemo: zero counts -> zero cells/mL", () => { const r = computeHemocytometer({ total_cells_counted: 0, squares_counted: 4, dilution_factor: 1 }); assert.equal(r.cells_per_mL, 0); });
+test("MW: a hydrate typed with * or the bullet reads like the middle dot (CuSO4*5H2O)", () => {
+  // Until 2026-12-08 "*" stopped at "Unrecognized character", though it is how
+  // a keyboard without the middle dot writes CuSO4·5H2O.
+  const dot = computeMolecularWeight({ formula: "CuSO4·5H2O" }).molecular_weight;
+  for (const f of ["CuSO4*5H2O", "CuSO4•5H2O", "CuSO4 * 5H2O"]) assert.ok(close(computeMolecularWeight({ formula: f }).molecular_weight, dot, 1e-9), f);
+});

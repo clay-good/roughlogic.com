@@ -11718,7 +11718,10 @@ test("monotonicity: compute1031Timeline identification_deadline_iso (+45 calenda
   assert.equal(late.april_15_governs, true);
   assert.equal(late.earliest_replacement_deadline_iso, "2027-04-15");
   // Bounds pins.
-  assert.ok(compute1031Timeline({ sale_close_iso: "03/01/2026" }).error, "expected error for non-ISO date");
+  // US order (03/01/2026) is accepted since 2026-12-08; day-first and two-digit years are not.
+  assert.ok(compute1031Timeline({ sale_close_iso: "31/03/2026" }).error, "expected error for a day-first date");
+  assert.ok(compute1031Timeline({ sale_close_iso: "03/01/26" }).error, "expected error for a two-digit year");
+  assert.equal(compute1031Timeline({ sale_close_iso: "03/01/2026" }).identification_deadline_iso, "2026-04-15");
   assert.ok(compute1031Timeline({}).error, "expected error for missing date");
 });
 

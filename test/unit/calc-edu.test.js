@@ -710,3 +710,25 @@ test("all fifteen Group Y renderers exposed in EDU_RENDERERS after Y.2 / Y.12", 
     assert.ok(typeof EDU_RENDERERS[key] === "function", key + " must be registered");
   }
 });
+
+test("number text: thousands separators and written-out powers of ten read as numbers (scientific notation, sig figs)", async () => {
+  // Until 2026-12-08 both tiles refused "1,200" and "1.2 x 10^3" -- the latter
+  // being the scientific-notation tile's own printed form.
+  const { computeScientificNotation, computeSigFigs } = await import("../../calc-edu.js");
+  for (const v of ["1,200", "1.2 x 10^3", "1.2 X 10^3", "1.2×10^3", "1.2 * 10^3", "1.2·10^3", "1.2 x 10^+3"]) {
+    const r = computeScientificNotation({ value: v });
+    assert.equal(r.value, 1200, v);
+    assert.equal(r.exponent, 3, v);
+  }
+  assert.equal(computeScientificNotation({ value: "-4.5 x 10^-4" }).value, -0.00045);
+  assert.equal(computeScientificNotation({ value: "1,234,567.5" }).value, 1234567.5);
+  // Sig figs follow the digits typed: "1,200" is 1200 (2 figures), "1.20 x 10^3" keeps 3.
+  assert.equal(computeSigFigs({ value: "1,200" }).input_sig_figs, 2);
+  assert.equal(computeSigFigs({ value: "1.20 x 10^3" }).input_sig_figs, 3);
+  assert.equal(computeSigFigs({ value: "1.20 x 10^3" }).input_value, 1200);
+  // A comma that is not a thousands grouping is still refused, and so is hex.
+  for (const bad of ["1,20", "12,00,000", "1.2 x 10", "x 10^3", "0x1F", "1.2 x 10^3.5"]) {
+    assert.ok("error" in computeScientificNotation({ value: bad }), bad);
+  }
+  assert.ok("error" in computeSigFigs({ value: "1,20" }));
+});

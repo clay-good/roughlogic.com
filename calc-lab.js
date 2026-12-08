@@ -218,7 +218,7 @@ function parseFormula(s) {
       while (i < s.length && /[0-9]/.test(s[i])) { num += s[i]; i++; }
       tokens.push({ kind: "num", count: Number(num) });
     }
-    else if (c === "·" || c === ".") {
+    else if (c === "·" || c === "." || c === "*" || c === "•") {
       // Hydrate notation; treat as new molecule, return as separate tally.
       tokens.push({ kind: "·" });
       i++;

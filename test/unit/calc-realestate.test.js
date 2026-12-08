@@ -812,7 +812,9 @@ test("computePerDiemInterest: defaults to Actual/365 when no convention given", 
 });
 
 test("computePerDiemInterest: rejects malformed and out-of-range dates and non-positive loan", () => {
-  assert.ok(computePerDiemInterest({ loan_amount: 300000, annual_rate_pct: 6, closing_date_iso: "06/15/2026" }).error);
+  // US order (06/15/2026) is accepted since 2026-12-08; a day-first date is an impossible month, and a two-digit year is not guessed.
+  assert.ok(computePerDiemInterest({ loan_amount: 300000, annual_rate_pct: 6, closing_date_iso: "15/06/2026" }).error);
+  assert.ok(computePerDiemInterest({ loan_amount: 300000, annual_rate_pct: 6, closing_date_iso: "06/15/26" }).error);
   assert.ok(computePerDiemInterest({ loan_amount: 300000, annual_rate_pct: 6, closing_date_iso: "2026-02-30" }).error);
   assert.ok(computePerDiemInterest({ loan_amount: 0, annual_rate_pct: 6, closing_date_iso: "2026-06-15" }).error);
 });
