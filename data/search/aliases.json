@@ -8929,6 +8929,66 @@
    "kind": "question"
   },
   {
+   "term": "how many hours to install flooring",
+   "target": "labor-hours-estimate",
+   "kind": "question"
+  },
+  {
+   "term": "how much labor to hang drywall",
+   "target": "labor-hours-estimate",
+   "kind": "question"
+  },
+  {
+   "term": "how many man hours to frame a house",
+   "target": "labor-hours-estimate",
+   "kind": "question"
+  },
+  {
+   "term": "how long will a job take",
+   "target": "labor-hours-estimate",
+   "kind": "question"
+  },
+  {
+   "term": "man hours estimate",
+   "target": "labor-hours-estimate",
+   "kind": "question"
+  },
+  {
+   "term": "labor hours calculator",
+   "target": "labor-hours-estimate",
+   "kind": "question"
+  },
+  {
+   "term": "how many workers do i need",
+   "target": "labor-hours-estimate",
+   "kind": "question"
+  },
+  {
+   "term": "how long to tile a bathroom",
+   "target": "labor-hours-estimate",
+   "kind": "question"
+  },
+  {
+   "term": "how much should i bid on a job",
+   "target": "change-order-markup",
+   "kind": "question"
+  },
+  {
+   "term": "what is my break even",
+   "target": "breakeven",
+   "kind": "question"
+  },
+  {
+   "term": "how much to charge for mileage",
+   "target": "mileage-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how much is my truck costing per mile",
+   "target": "cost-per-mile",
+   "kind": "question"
+  },
+  {
    "term": "how big should a bedroom be",
    "target": "room-size-check",
    "kind": "question"

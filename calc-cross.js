@@ -3591,3 +3591,50 @@ CROSS_RENDERERS["fuel-economy-fillup"] = _simpleRendererG({
   ],
   compute: computeFuelEconomyFillup,
 });
+
+// spec-v2037: labor hours for a job from a production rate. Worker-hours =
+// quantity / (units per worker-hour x productive share); the crew splits them,
+// the shift length turns crew-hours into working days, and the burdened rate
+// prices them.
+// dims: in { quantity: dimensionless, units_per_worker_hour: T^-1, crew_size: dimensionless, shift_hours: T, productive_pct: dimensionless, labor_rate: dimensionless } out: { worker_hours: T, crew_hours: T, work_days: T, full_days: T, labor_cost: dimensionless, unit_labor_cost: dimensionless }
+export function computeLaborHoursEstimate({ quantity = 2000, units_per_worker_hour = 25, crew_size = 2, shift_hours = 8, productive_pct = 85, labor_rate = 45 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const q = Number(quantity), rate = Number(units_per_worker_hour), crew = Number(crew_size), shift = Number(shift_hours), prod = Number(productive_pct), wage = Number(labor_rate);
+  if (!(q > 0 && q <= 100000000)) return { error: "Quantity of work must be more than 0 (sq ft, sheets, linear ft or other units)." };
+  if (!(rate > 0 && rate <= 1000000)) return { error: "Production rate must be more than 0 units per worker-hour." };
+  if (!(Number.isInteger(crew) && crew >= 1 && crew <= 1000)) return { error: "Crew size must be a whole number from 1 to 1,000." };
+  if (!(shift > 0 && shift <= 24)) return { error: "Shift length must be more than 0 and at most 24 hours." };
+  if (!(prod > 1 && prod <= 100)) return { error: "Productive share must be a percent above 1 and at most 100 (85 for 85%)." };
+  if (!(wage >= 0 && wage <= 10000)) return { error: "Labor rate must be from 0 to 10,000 dollars per hour." };
+  const worker_hours = q / (rate * prod / 100);
+  const crew_hours = worker_hours / crew;
+  const work_days = crew_hours / shift;
+  const full_days = Math.ceil(work_days - 1e-9);
+  const labor_cost = worker_hours * wage;
+  const unit_labor_cost = labor_cost / q;
+  if (![worker_hours, work_days, labor_cost].every(Number.isFinite)) return { error: "Labor math is not a finite value." };
+  return {
+    worker_hours, crew_hours, work_days, full_days, labor_cost, unit_labor_cost,
+    note: "Worker-hours = quantity / (production rate x productive share): the rate is what one worker installs in an hour of actual work, and the productive share takes out setup, material handling, breaks and cleanup (75 to 90% is common). A crew splits the hours, so crew-hours = worker-hours / crew size, and working days = crew-hours / shift length, rounded up to whole days to book. Labor cost = worker-hours x the burdened rate (wage plus taxes, insurance and benefits; the labor burden calculator builds it). Your own past jobs are the best production rates; published estimating guides list typical ones. Adding workers shortens the days but not the hours, until the crew gets in each other's way.",
+  };
+}
+export const laborHoursEstimateExample = { inputs: { quantity: 2000, units_per_worker_hour: 25, crew_size: 2, shift_hours: 8, productive_pct: 85, labor_rate: 45 } };
+CROSS_RENDERERS["labor-hours-estimate"] = _simpleRendererG({
+  citation: "Citation: production-rate labor estimating (first principles): worker-hours = quantity / (units per worker-hour x productive share); crew-hours = worker-hours / crew; days = crew-hours / shift; cost = worker-hours x burdened rate. The production rate is entered from your records or an estimating guide.",
+  example: laborHoursEstimateExample.inputs,
+  fields: [
+    { key: "quantity", label: "Quantity of work (sq ft, sheets, linear ft...)", kind: "number", default: 2000, attrs: { step: "any", min: "0" } },
+    { key: "units_per_worker_hour", label: "Production per worker-hour (same units)", kind: "number", default: 25, attrs: { step: "any", min: "0" } },
+    { key: "crew_size", label: "Workers on the crew", kind: "number", default: 2, attrs: { step: "1", min: "1", max: "1000" } },
+    { key: "shift_hours", label: "Hours per shift", kind: "number", default: 8, attrs: { step: "any", min: "0", max: "24" } },
+    { key: "productive_pct", label: "Productive share of the shift (%, 75 to 90)", kind: "number", default: 85, attrs: { step: "any", min: "1", max: "100" } },
+    { key: "labor_rate", label: "Burdened labor rate ($ per hour)", kind: "number", default: 45, attrs: { step: "any", min: "0", max: "10000" } },
+  ],
+  outputs: [
+    { key: "h", id: "lhe-out-h", label: "Labor", value: (r) => fmt(r.worker_hours, 1) + " worker-hours (" + fmt(r.crew_hours, 1) + " crew-hours)" },
+    { key: "d", id: "lhe-out-d", label: "Working days", value: (r) => fmt(r.work_days, 2) + " (book " + r.full_days + (r.full_days === 1 ? " day" : " days") + ")" },
+    { key: "c", id: "lhe-out-c", label: "Labor cost", value: (r) => "$" + fmt(r.labor_cost, 2) + " ($" + fmt(r.unit_labor_cost, 2) + " per unit)" },
+    { key: "n", id: "lhe-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeLaborHoursEstimate,
+});

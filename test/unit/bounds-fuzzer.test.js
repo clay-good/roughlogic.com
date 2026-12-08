@@ -63096,3 +63096,11 @@ test("bounds: spec-v2036 computeRoomSizeCheck pins a pass and the error seams", 
     assert.ok("error" in _rsz2036(bad), JSON.stringify(bad));
   }
 });
+
+import { computeLaborHoursEstimate as _lhe2037 } from "../../calc-cross.js";
+test("bounds: spec-v2037 computeLaborHoursEstimate pins 6 days and the error seams", () => {
+  assert.equal(_lhe2037({}).full_days, 6);
+  for (const bad of [{ quantity: 0 }, { units_per_worker_hour: 0 }, { crew_size: 0 }, { crew_size: 1.5 }, { shift_hours: 0 }, { shift_hours: 25 }, { productive_pct: 0.85 }, { productive_pct: 101 }, { labor_rate: -1 }]) {
+    assert.ok("error" in _lhe2037(bad), JSON.stringify(bad));
+  }
+});

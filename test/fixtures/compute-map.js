@@ -232,6 +232,7 @@ export const COMPUTE_MAP = {
   "sanitary-dfu": { module: "../../calc-plumbing.js", fn: "computeSanitaryDfu" },
   "trap-primer": { module: "../../calc-plumbing.js", fn: "computeTrapPrimer" },
   "markup": { module: "../../calc-cross.js", fn: "computeMarkup" },
+  "labor-hours-estimate": { module: "../../calc-cross.js", fn: "computeLaborHoursEstimate" },
   "mileage-cost": { module: "../../calc-cross.js", fn: "computeMileageCost" },
   "heat-stress": { module: "../../calc-cross.js", fn: "computeHeatStress" },
   "ladder-angle": { module: "../../calc-cross.js", fn: "computeLadderAngle" },

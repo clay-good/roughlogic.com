@@ -87,7 +87,7 @@ const _TILES = [
   ["sum-of-years-digits-depreciation", "R"], ["future-value-of-annuity", "R"], ["effective-annual-rate", "R"], ["compound-interest", "R"],
   ["markup-vs-margin", "R"],
   ["employer-payroll-tax", "R"],
-  ["labor-burden-rate", "R"], ["equipment-hourly-rate", "R"], ["overhead-recovery-rate", "R"],
+  ["labor-burden-rate", "R"], ["equipment-hourly-rate", "R"], ["overhead-recovery-rate", "R"], ["labor-hours-estimate", "R"],
   ["wip-percent-complete", "R"], ["change-order-markup", "R"], ["retainage-tracker", "R"],
   ["surety-bond-premium", "R"], ["workers-comp-emr-premium", "R"], ["prevailing-wage-fringe", "R"],
   // spec-v529 economic order quantity (Wilson EOQ)

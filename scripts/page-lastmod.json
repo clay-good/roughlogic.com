@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "5cceda5d3f71d918",
+      "sha": "0bf16ea54145646a",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "90f6d504ad6ef9f2",
+      "sha": "bf97c4cf57fc114d",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "4f785f99a7fff010",
+      "sha": "7ab70596be905b58",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "e2cad669235edb02",
+      "sha": "e842cb5c6b86dec0",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "3a4a4f3ce31f933a",
+      "sha": "a34d16b7b87c9152",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "f5bbe63d6e4b2d52",
+      "sha": "cae9962b428ca47b",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "ee89557dcc2cb9e5",
+      "sha": "7fd50418c42a1e5b",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "c57dc41ef6076fce",
+      "sha": "6199db013f95a93c",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "8bedb90aac82cc85",
+      "sha": "6cedb87977367bf0",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "d294558bd1652647",
+      "sha": "4172b5dd13b9c791",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "e879705daf4fdbb2",
+      "sha": "36ccfc13337c82b1",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "2005774cd018f2f9",
+      "sha": "43f4cc910e02b97a",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "ba54ee26b8aa09ac",
+      "sha": "1cbf98c0fa0f2bc0",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "98bf2df384ebb531",
+      "sha": "d1cf4735e6f49b0e",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "55eb0ad347236e21",
+      "sha": "6685057dbacdcae2",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "0b27103c4a06db10",
+      "sha": "14517c6d465d7153",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "47f951c7ba7e906d",
+      "sha": "cbd3a7fbe3620fed",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "bc383af39bf79eee",
+      "sha": "62fec803fcf2db59",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "e20c24038baddf27",
+      "sha": "1e2a0d530857b278",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "1e02ec8e78773958",
+      "sha": "7face27545467854",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "55f4b7a6f11ab7d3",
+      "sha": "9885922ca342a587",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "cec65da672d3c572",
+      "sha": "1b90f6138b8ca456",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "7ed6a24f11fb25b9",
+      "sha": "601a53d9d7997256",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "e143c6f4dc790cf9",
+      "sha": "f153d145eb23ea45",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -2670,7 +2670,7 @@
       "date": "2026-10-17"
     },
     "/tools/effective-annual-rate/": {
-      "sha": "f688dd11affdaefd",
+      "sha": "25f2281c45114cac",
       "date": "2026-12-08"
     },
     "/tools/effective-leakage-area/": {
@@ -4356,6 +4356,10 @@
     "/tools/labor-burden-rate/": {
       "sha": "ac7e7309032ae024",
       "date": "2026-10-17"
+    },
+    "/tools/labor-hours-estimate/": {
+      "sha": "eedf8235598dfadf",
+      "date": "2026-12-08"
     },
     "/tools/ladder-angle/": {
       "sha": "1c04461416d070e3",
@@ -6850,8 +6854,8 @@
       "date": "2026-12-08"
     },
     "/tools/sales-tax-compound/": {
-      "sha": "765a2c7b96ffa3a4",
-      "date": "2026-10-17"
+      "sha": "a788a2818648ae30",
+      "date": "2026-12-08"
     },
     "/tools/sales-tax-nexus/": {
       "sha": "1b7b4bcf60c10d72",

@@ -16492,6 +16492,17 @@ export const CITATIONS = {
       { name: "Not checked", value: "clear width, floor slope, opening force, threshold, hardware, doors in series, the route", source: "stated scope limit" },
     ],
   },
+  "labor-hours-estimate": {
+    formula: "worker-hours = quantity / (units per worker-hour x productive % / 100); crew-hours = worker-hours / crew; working days = crew-hours / shift hours, booked = ceil; labor cost = worker-hours x burdened rate; per unit = cost / quantity.",
+    edition: "Production-rate labor estimating (the project's own arithmetic); the production rate, productive share and labor rate are entered.",
+    freeAccess: "The arithmetic is public; production rates come from the contractor's own job records or a published estimating guide.",
+    governance: GOVERNANCE.general,
+    editionNote: "Production rates vary with the crew, the site and the material; a contractor's own past jobs are the best source. More workers shorten the days, not the hours.",
+    assumptions: [
+      { name: "Productive share", value: "85% of the shift, entered (75 to 90% common)", source: "estimating practice; entered" },
+      { name: "Labor rate", value: "$45 per hour burdened, entered", source: "entered (see the labor burden calculator)" },
+    ],
+  },
   "room-size-check": {
     formula: "countable area = L x W - floor under a 5 ft ceiling; habitable (not kitchen): countable >= 70 sq ft and min(L, W) >= 7 ft; ceiling >= 7 ft (habitable, hallway, kitchen) or 6 ft 8 in (bathroom, toilet room, laundry); sloped: floor at 7 ft or more >= half the required area.",
     edition: "IRC 2024 R304 (minimum room areas) and R305 (ceiling height); the same section numbers as IRC 2021.",

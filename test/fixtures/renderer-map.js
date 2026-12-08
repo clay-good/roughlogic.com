@@ -1339,6 +1339,7 @@ export const RENDERER_MAP = {
   "hose-fill-time": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "epoxy-pour-volume": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "fuel-economy-fillup": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
+  "labor-hours-estimate": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "per-diem": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "geometry": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "dilution": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
