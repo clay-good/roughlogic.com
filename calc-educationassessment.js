@@ -193,20 +193,26 @@ function renderTwoSampleTTest(inputRegion, outputRegion, citationEl) {
   const s2 = makeNumber("Group 2 SD", "tt-s2", { step: "any", min: "0" });
   const n2 = makeNumber("Group 2 n", "tt-n2", { step: "1", min: "2" });
   const tail = makeSelect("Tail", "tt-tail", [{ value: "two", label: "Two-sided", selected: true }, { value: "one", label: "One-sided, in the observed direction" }]);
-  for (const f of [m1, s1, n1, m2, s2, n2, tail]) inputRegion.appendChild(f.wrap);
-  attachExampleButton(inputRegion, () => { m1.input.value = "82"; s1.input.value = "6"; n1.input.value = "25"; m2.input.value = "78"; s2.input.value = "7"; n2.input.value = "22"; tail.select.value = "two"; update(); });
+  // Until 2026-12-07 the page fixed alpha at 0.05 and printed "at alpha"; only the agent door could set it.
+  const A = makeSelect("Significance level (alpha)", "tt-a", [
+    { value: "0.10", label: "0.10" },
+    { value: "0.05", label: "0.05", selected: true },
+    { value: "0.01", label: "0.01" },
+  ]);
+  for (const f of [m1, s1, n1, m2, s2, n2, tail, A]) inputRegion.appendChild(f.wrap);
+  attachExampleButton(inputRegion, () => { m1.input.value = "82"; s1.input.value = "6"; n1.input.value = "25"; m2.input.value = "78"; s2.input.value = "7"; n2.input.value = "22"; tail.select.value = "two"; A.select.value = "0.05"; update(); });
   const oT = makeOutputLine(outputRegion, "t-statistic / df", "tt-out-t");
   const oP = makeOutputLine(outputRegion, "p-value / significance", "tt-out-p");
   const oNote = makeOutputLine(outputRegion, "Note", "tt-out-note");
   function readNum(i) { if (i.value === "") return NaN; const n = Number(i.value); return Number.isFinite(n) ? n : NaN; }
   const update = debounce(() => {
-    const r = computeTwoSampleTTest({ mean1: readNum(m1.input), sd1: readNum(s1.input), n1: readNum(n1.input), mean2: readNum(m2.input), sd2: readNum(s2.input), n2: readNum(n2.input), tail: tail.select.value }); stepsFor(outputRegion, inputRegion, ["mean1", "sd1", "n1", "mean2", "sd2", "n2", "tail"], r);
+    const r = computeTwoSampleTTest({ mean1: readNum(m1.input), sd1: readNum(s1.input), n1: readNum(n1.input), mean2: readNum(m2.input), sd2: readNum(s2.input), n2: readNum(n2.input), tail: tail.select.value, alpha: Number(A.select.value) }); stepsFor(outputRegion, inputRegion, ["mean1", "sd1", "n1", "mean2", "sd2", "n2", "tail", "alpha"], r);
     if (r.error) { oT.textContent = r.error; oP.textContent = ""; oNote.textContent = ""; return; }
     oT.textContent = "t = " + fmt(r.t_stat, 3) + ", df = " + fmt(r.df, 1);
-    oP.textContent = "p = " + fmt(r.p_value, 4) + " (" + (r.significant ? "significant" : "not significant") + " at alpha)";
+    oP.textContent = "p = " + fmt(r.p_value, 4) + " (" + (r.significant ? "significant" : "not significant") + " at " + A.select.value + ")";
     oNote.textContent = r.note;
   }, DEBOUNCE_MS);
-  for (const f of [m1.input, s1.input, n1.input, m2.input, s2.input, n2.input, tail.select]) f.addEventListener("input", update);
+  for (const f of [m1.input, s1.input, n1.input, m2.input, s2.input, n2.input, tail.select, A.select]) f.addEventListener("input", update);
 }
 EDUCATIONASSESSMENT_RENDERERS["two-sample-t-test"] = renderTwoSampleTTest;
 
@@ -249,20 +255,26 @@ function renderPairedTTest(inputRegion, outputRegion, citationEl) {
   const sd = makeNumber("SD of the differences s_d", "ptt-sd", { step: "any", min: "0" });
   const n = makeNumber("Number of pairs n", "ptt-n", { step: "1", min: "2" });
   const tail = makeSelect("Tail", "ptt-tail", [{ value: "two", label: "Two-sided", selected: true }, { value: "one", label: "One-sided, in the observed direction" }]);
-  for (const f of [md, sd, n, tail]) inputRegion.appendChild(f.wrap);
-  attachExampleButton(inputRegion, () => { md.input.value = "2.5"; sd.input.value = "3"; n.input.value = "20"; tail.select.value = "two"; update(); });
+  // Until 2026-12-07 the page fixed alpha at 0.05 and printed "at alpha"; only the agent door could set it.
+  const A = makeSelect("Significance level (alpha)", "ptt-a", [
+    { value: "0.10", label: "0.10" },
+    { value: "0.05", label: "0.05", selected: true },
+    { value: "0.01", label: "0.01" },
+  ]);
+  for (const f of [md, sd, n, tail, A]) inputRegion.appendChild(f.wrap);
+  attachExampleButton(inputRegion, () => { md.input.value = "2.5"; sd.input.value = "3"; n.input.value = "20"; tail.select.value = "two"; A.select.value = "0.05"; update(); });
   const oT = makeOutputLine(outputRegion, "t-statistic / df", "ptt-out-t");
   const oP = makeOutputLine(outputRegion, "p-value / significance", "ptt-out-p");
   const oNote = makeOutputLine(outputRegion, "Note", "ptt-out-note");
   function readNum(i) { if (i.value === "") return NaN; const v = Number(i.value); return Number.isFinite(v) ? v : NaN; }
   const update = debounce(() => {
-    const r = computePairedTTest({ mean_diff: readNum(md.input), sd_diff: readNum(sd.input), n_pairs: readNum(n.input), tail: tail.select.value }); stepsFor(outputRegion, inputRegion, ["mean_diff", "sd_diff", "n_pairs", "tail"], r);
+    const r = computePairedTTest({ mean_diff: readNum(md.input), sd_diff: readNum(sd.input), n_pairs: readNum(n.input), tail: tail.select.value, alpha: Number(A.select.value) }); stepsFor(outputRegion, inputRegion, ["mean_diff", "sd_diff", "n_pairs", "tail", "alpha"], r);
     if (r.error) { oT.textContent = r.error; oP.textContent = ""; oNote.textContent = ""; return; }
     oT.textContent = "t = " + fmt(r.t_stat, 3) + ", df = " + r.df;
-    oP.textContent = "p = " + fmt(r.p_value, 4) + " (" + (r.significant ? "significant" : "not significant") + " at alpha)";
+    oP.textContent = "p = " + fmt(r.p_value, 4) + " (" + (r.significant ? "significant" : "not significant") + " at " + A.select.value + ")";
     oNote.textContent = r.note;
   }, DEBOUNCE_MS);
-  for (const f of [md.input, sd.input, n.input, tail.select]) f.addEventListener("input", update);
+  for (const f of [md.input, sd.input, n.input, tail.select, A.select]) f.addEventListener("input", update);
 }
 EDUCATIONASSESSMENT_RENDERERS["paired-t-test"] = renderPairedTTest;
 
@@ -305,20 +317,26 @@ function renderOneSampleTTest(inputRegion, outputRegion, citationEl) {
   const n = makeNumber("Sample size n", "ostt-n", { step: "1", min: "2" });
   const mu0 = makeNumber("Hypothesized / target mean mu0", "ostt-mu", { step: "any" });
   const tail = makeSelect("Tail", "ostt-tail", [{ value: "two", label: "Two-sided", selected: true }, { value: "one", label: "One-sided, in the observed direction" }]);
-  for (const f of [xb, sd, n, mu0, tail]) inputRegion.appendChild(f.wrap);
-  attachExampleButton(inputRegion, () => { xb.input.value = "16.1"; sd.input.value = "0.3"; n.input.value = "25"; mu0.input.value = "16.0"; tail.select.value = "two"; update(); });
+  // Until 2026-12-07 the page fixed alpha at 0.05 and printed "at alpha"; only the agent door could set it.
+  const A = makeSelect("Significance level (alpha)", "ostt-a", [
+    { value: "0.10", label: "0.10" },
+    { value: "0.05", label: "0.05", selected: true },
+    { value: "0.01", label: "0.01" },
+  ]);
+  for (const f of [xb, sd, n, mu0, tail, A]) inputRegion.appendChild(f.wrap);
+  attachExampleButton(inputRegion, () => { xb.input.value = "16.1"; sd.input.value = "0.3"; n.input.value = "25"; mu0.input.value = "16.0"; tail.select.value = "two"; A.select.value = "0.05"; update(); });
   const oT = makeOutputLine(outputRegion, "t-statistic / df", "ostt-out-t");
   const oP = makeOutputLine(outputRegion, "p-value / significance", "ostt-out-p");
   const oNote = makeOutputLine(outputRegion, "Note", "ostt-out-note");
   function readNum(i) { if (i.value === "") return NaN; const v = Number(i.value); return Number.isFinite(v) ? v : NaN; }
   const update = debounce(() => {
-    const r = computeOneSampleTTest({ sample_mean: readNum(xb.input), sample_sd: readNum(sd.input), n: readNum(n.input), hypothesized_mean: readNum(mu0.input), tail: tail.select.value }); stepsFor(outputRegion, inputRegion, ["sample_mean", "sample_sd", "n", "hypothesized_mean", "tail"], r);
+    const r = computeOneSampleTTest({ sample_mean: readNum(xb.input), sample_sd: readNum(sd.input), n: readNum(n.input), hypothesized_mean: readNum(mu0.input), tail: tail.select.value, alpha: Number(A.select.value) }); stepsFor(outputRegion, inputRegion, ["sample_mean", "sample_sd", "n", "hypothesized_mean", "tail", "alpha"], r);
     if (r.error) { oT.textContent = r.error; oP.textContent = ""; oNote.textContent = ""; return; }
     oT.textContent = "t = " + fmt(r.t_stat, 3) + ", df = " + r.df;
-    oP.textContent = "p = " + fmt(r.p_value, 4) + " (" + (r.significant ? "significant" : "not significant") + " at alpha)";
+    oP.textContent = "p = " + fmt(r.p_value, 4) + " (" + (r.significant ? "significant" : "not significant") + " at " + A.select.value + ")";
     oNote.textContent = r.note;
   }, DEBOUNCE_MS);
-  for (const f of [xb.input, sd.input, n.input, mu0.input, tail.select]) f.addEventListener("input", update);
+  for (const f of [xb.input, sd.input, n.input, mu0.input, tail.select, A.select]) f.addEventListener("input", update);
 }
 EDUCATIONASSESSMENT_RENDERERS["one-sample-t-test"] = renderOneSampleTTest;
 
@@ -595,8 +613,14 @@ function renderTwoProportionZTest(inputRegion, outputRegion, citationEl) {
   const x2 = makeNumber("Group 2 successes x2", "tp-x2", { step: "1", min: "0" });
   const n2 = makeNumber("Group 2 total n2", "tp-n2", { step: "1", min: "1" });
   const tail = makeSelect("Tail", "tp-tail", [{ value: "two", label: "Two-sided", selected: true }, { value: "one", label: "One-sided, in the observed direction" }]);
-  for (const f of [x1, n1, x2, n2, tail]) inputRegion.appendChild(f.wrap);
-  attachExampleButton(inputRegion, () => { x1.input.value = "45"; n1.input.value = "100"; x2.input.value = "30"; n2.input.value = "100"; tail.select.value = "two"; update(); });
+  // Until 2026-12-07 the page fixed alpha at 0.05 and printed "at alpha"; only the agent door could set it.
+  const A = makeSelect("Significance level (alpha)", "tp-a", [
+    { value: "0.10", label: "0.10" },
+    { value: "0.05", label: "0.05", selected: true },
+    { value: "0.01", label: "0.01" },
+  ]);
+  for (const f of [x1, n1, x2, n2, tail, A]) inputRegion.appendChild(f.wrap);
+  attachExampleButton(inputRegion, () => { x1.input.value = "45"; n1.input.value = "100"; x2.input.value = "30"; n2.input.value = "100"; tail.select.value = "two"; A.select.value = "0.05"; update(); });
   const oP = makeOutputLine(outputRegion, "Proportions p1 / p2 / difference", "tp-out-p");
   const oZ = makeOutputLine(outputRegion, "z-statistic / p-value", "tp-out-z");
   const oCI = makeOutputLine(outputRegion, "Difference CI (unpooled; 95% two-sided, 90% when one-sided is chosen)", "tp-out-ci");
@@ -604,14 +628,14 @@ function renderTwoProportionZTest(inputRegion, outputRegion, citationEl) {
   const oNote = makeOutputLine(outputRegion, "Note", "tp-out-note");
   function readNum(i) { if (i.value === "") return NaN; const n = Number(i.value); return Number.isFinite(n) ? n : NaN; }
   const update = debounce(() => {
-    const r = computeTwoProportionZTest({ x1: readNum(x1.input), n1: readNum(n1.input), x2: readNum(x2.input), n2: readNum(n2.input), tail: tail.select.value }); stepsFor(outputRegion, inputRegion, ["x1", "n1", "x2", "n2", "tail"], r);
+    const r = computeTwoProportionZTest({ x1: readNum(x1.input), n1: readNum(n1.input), x2: readNum(x2.input), n2: readNum(n2.input), tail: tail.select.value, alpha: Number(A.select.value) }); stepsFor(outputRegion, inputRegion, ["x1", "n1", "x2", "n2", "tail", "alpha"], r);
     if (r.error) { oP.textContent = r.error; oZ.textContent = ""; oCI.textContent = ""; oW.textContent = ""; oNote.textContent = ""; return; }
     oP.textContent = fmt(r.p1, 4) + " / " + fmt(r.p2, 4) + " / " + fmt(r.diff, 4);
-    oZ.textContent = "z = " + fmt(r.z_stat, 3) + ", p = " + fmt(r.p_value, 4) + " (" + (r.significant ? "significant" : "not significant") + " at alpha)";
+    oZ.textContent = "z = " + fmt(r.z_stat, 3) + ", p = " + fmt(r.p_value, 4) + " (" + (r.significant ? "significant" : "not significant") + " at " + A.select.value + ")";
     oCI.textContent = "[" + fmt(r.ci_low, 4) + ", " + fmt(r.ci_high, 4) + "]";
     oW.textContent = r.warnings.length ? r.warnings.join(" ") : "none";
     oNote.textContent = r.note;
   }, DEBOUNCE_MS);
-  for (const f of [x1.input, n1.input, x2.input, n2.input, tail.select]) f.addEventListener("input", update);
+  for (const f of [x1.input, n1.input, x2.input, n2.input, tail.select, A.select]) f.addEventListener("input", update);
 }
 EDUCATIONASSESSMENT_RENDERERS["two-proportion-z-test"] = renderTwoProportionZTest;

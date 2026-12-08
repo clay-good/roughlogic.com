@@ -5262,8 +5262,8 @@
       "date": "2026-10-17"
     },
     "/tools/one-sample-t-test/": {
-      "sha": "4cd1877918719e6f",
-      "date": "2026-10-17"
+      "sha": "45353d53443cf4e0",
+      "date": "2026-12-08"
     },
     "/tools/one-way-anova/": {
       "sha": "ad9dcb1f68c42e1b",
@@ -5398,8 +5398,8 @@
       "date": "2026-10-17"
     },
     "/tools/paired-t-test/": {
-      "sha": "34fc4705d995c977",
-      "date": "2026-10-17"
+      "sha": "2771b0e5d18ad9e6",
+      "date": "2026-12-08"
     },
     "/tools/pallet-loadout/": {
       "sha": "93b5e17dcbb1fe7e",
@@ -8674,12 +8674,12 @@
       "date": "2026-10-17"
     },
     "/tools/two-proportion-z-test/": {
-      "sha": "362a26f3bd82124a",
-      "date": "2026-10-17"
+      "sha": "b85832c04c6c3522",
+      "date": "2026-12-08"
     },
     "/tools/two-sample-t-test/": {
-      "sha": "7efbaecee7bb58b5",
-      "date": "2026-10-17"
+      "sha": "c5cf9f0d7af1b807",
+      "date": "2026-12-08"
     },
     "/tools/two-source-blend/": {
       "sha": "38c49b007350bdcb",
