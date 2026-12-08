@@ -63064,3 +63064,11 @@ test("bounds: spec-v2032 computeTowPayloadCheck pins 580 lb left and the error s
     assert.ok("error" in _tpc2032(bad), JSON.stringify(bad));
   }
 });
+
+import { computeEnvelopeUpgradeSavings as _eus2033 } from "../../calc-hvacsystems.js";
+test("bounds: spec-v2033 computeEnvelopeUpgradeSavings pins 180 therms and the error seams", () => {
+  assert.ok(Math.abs(_eus2033({}).fuel_units_saved - 180) < 1e-9);
+  for (const bad of [{ area_ft2: 0 }, { u_factor_old: 0 }, { u_factor_old: 6 }, { u_factor_new: 0 }, { u_factor_new: 1.1 }, { hdd: -1 }, { cdd: -1 }, { heating_eff: 0 }, { heating_eff: 7 }, { fuel_price: -1 }, { btu_per_unit: 0 }, { seer: 0 }, { rate_kwh: -1 }, { project_cost: -1 }]) {
+    assert.ok("error" in _eus2033(bad), JSON.stringify(bad));
+  }
+});

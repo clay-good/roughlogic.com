@@ -463,6 +463,7 @@ export const RENDERER_MAP = {
   "cryogenic-boiloff": { module: "../../calc-hvacsystems.js", exportName: "HVACSYSTEMS_RENDERERS" },
   "flat-surface-heat-loss": { module: "../../calc-hvacsystems.js", exportName: "HVACSYSTEMS_RENDERERS" },
   "glycol-fluid-factor": { module: "../../calc-hvacsystems.js", exportName: "HVACSYSTEMS_RENDERERS" },
+  "envelope-upgrade-savings": { module: "../../calc-hvacsystems.js", exportName: "HVACSYSTEMS_RENDERERS" },
   "flow-hood-correction": { module: "../../calc-hvacsystems.js", exportName: "HVACSYSTEMS_RENDERERS" },
   "fan-system-effect": { module: "../../calc-hvacsystems.js", exportName: "HVACSYSTEMS_RENDERERS" },
   "proportional-balance-ratio": { module: "../../calc-hvacsystems.js", exportName: "HVACSYSTEMS_RENDERERS" },

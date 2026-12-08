@@ -1323,6 +1323,18 @@ export const CITATIONS = {
     ],
   },
 
+  "envelope-upgrade-savings": {
+    formula: "heat saved = area x (U old - U new) x HDD x 24 Btu; fuel = heat / (efficiency x Btu per unit), cost = fuel x price; cooling kWh = area x (U old - U new) x CDD x 24 / SEER / 1,000, cost = kWh x rate; payback = project cost / annual savings.",
+    edition: "Degree-day conduction method (ASHRAE Handbook -- Fundamentals, energy estimating chapter, by name); the project's own arithmetic on entered U-factors, degree-days, efficiencies and prices.",
+    freeAccess: "NFRC labels state a window's U-factor; NOAA and utilities publish degree-days free; the prices are entered.",
+    governance: GOVERNANCE.general,
+    editionNote: "Conduction only. Solar heat gain through glass and air leakage are not counted, and either can outweigh the U-factor change; the result is the conduction share of the savings.",
+    assumptions: [
+      { name: "Degree-days", value: "base 65 F, entered", source: "NOAA or the local utility" },
+      { name: "Efficiency", value: "0.8 for an 80% furnace or a COP for a heat pump, entered", source: "equipment rating" },
+      { name: "SEER", value: "Btu of cooling per Wh, entered", source: "equipment rating" },
+    ],
+  },
   "tow-payload-check": {
     formula: "tongue = trailer x tongue%; payload = GVWR - curb; used = occupants + cargo + tongue; combined = curb + occupants + cargo + trailer, against GCWR; heaviest trailer = min(GCWR - (curb + occupants + cargo), (payload - occupants - cargo) / tongue%).",
     edition: "49 CFR 567.4 (certification label: GVWR and GAWR) and 49 CFR 571.110 (FMVSS 110 tire and loading placard), read on eCFR 2026-12-07; GCWR is the manufacturer's rating.",

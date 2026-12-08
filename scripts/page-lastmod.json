@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "a0dcc0048b25e1ad",
+      "sha": "03264ea70d441d27",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "91572ebb9157cfb0",
+      "sha": "ea8131c28a09b84b",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "5c467e0cf71e141f",
+      "sha": "7cf68f25f7c25f3c",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "36eb64431aa7de1c",
+      "sha": "b35f70e71176cf7b",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "fcf286cea6fb335c",
+      "sha": "0b00e4b9c480e79f",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "c5937a8eb889bcb4",
+      "sha": "348f847724fd3180",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "d659f8bc4eb7cf31",
+      "sha": "74b1b954fa47b5d2",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "12b56a4c8d752f92",
+      "sha": "bd5eae5ec4f4f0b8",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "b578a1fecb153753",
+      "sha": "e69d76817210c22a",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "dd37b2cb11b21562",
+      "sha": "b53906bc27ee0786",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "1965a23c4db4ee43",
+      "sha": "68065e24664f5930",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "b6735b68c9667519",
+      "sha": "ed8ca127fe43791f",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "f0062a43f3577c2b",
+      "sha": "98480090eb1281c8",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "ba578ff2414c0dbc",
+      "sha": "ba8e440168060d3a",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "b07795f2b9f4fde1",
+      "sha": "4ed5b5bb1744cdfc",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "77ce7b176eb8e00d",
+      "sha": "fb59fe30b07e3cba",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "787002665482f149",
+      "sha": "8f57fbcb1f0fa67b",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "a78b83103effda21",
+      "sha": "28f43deb03403fec",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "ecf779790dfb2d74",
+      "sha": "3c6ee2dcea60d6a0",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "f0298f1375bd6f3c",
+      "sha": "35dced6941a79b7c",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "d682295e68ceb0fb",
+      "sha": "76b71d792d488ba2",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "78ac37d1324bd576",
+      "sha": "1a067112f1876348",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "716daba2dbd18674",
+      "sha": "783ce11833425617",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "f050d847bb144d76",
+      "sha": "0dc4daa08c13035a",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -934,8 +934,8 @@
       "date": "2026-10-17"
     },
     "/tools/building-ua/": {
-      "sha": "2ca40d23fae637a9",
-      "date": "2026-11-26"
+      "sha": "b37fbb1ce19180c8",
+      "date": "2026-12-08"
     },
     "/tools/bulk-density/": {
       "sha": "05bb8f95100d297c",
@@ -2764,6 +2764,10 @@
     "/tools/envelope-conduction-load/": {
       "sha": "9d05a622bf4dd4a6",
       "date": "2026-10-17"
+    },
+    "/tools/envelope-upgrade-savings/": {
+      "sha": "572968dbb99be183",
+      "date": "2026-12-08"
     },
     "/tools/eoq-order-quantity/": {
       "sha": "7894c9260e6f6c3a",

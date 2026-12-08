@@ -1527,6 +1527,7 @@ export const COMPUTE_MAP = {
   // spec-v329..v331 building-energy batch (3 tiles)
   "building-ua": { module: "../../calc-hvac.js", fn: "computeBuildingUa" },
   "degree-day-energy": { module: "../../calc-hvac.js", fn: "computeDegreeDayEnergy" },
+  "envelope-upgrade-savings": { module: "../../calc-hvacsystems.js", fn: "computeEnvelopeUpgradeSavings" },
   "wall-condensation-gradient": { module: "../../calc-hvac.js", fn: "computeWallCondensationGradient" },
   "duct-heat-gain": { module: "../../calc-hvacairside.js", fn: "computeDuctHeatGain" },
   "grille-face-velocity": { module: "../../calc-hvacairside.js", fn: "computeGrilleFaceVelocity" },

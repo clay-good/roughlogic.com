@@ -756,7 +756,7 @@ const _TILES = [
   // spec-v326..v328 soil characterization / QC batch (calc-earthwork.js Group E)
   ["relative-compaction", "E"], ["soil-relative-density", "E"], ["water-for-compaction", "E"], ["soil-phase-relations", "E"], ["soil-permeability", "E"], ["atterberg-indices", "E"], ["soil-activity", "E"],
   // spec-v329..v331 building-energy batch (calc-hvac.js Group C)
-  ["building-ua", "C"], ["degree-day-energy", "C"], ["wall-condensation-gradient", "C"],
+  ["building-ua", "C"], ["degree-day-energy", "C"], ["envelope-upgrade-savings", "C"], ["wall-condensation-gradient", "C"],
   ["duct-heat-gain", "C"], ["grille-face-velocity", "C"], ["air-density-correction", "C"],
   ["adpi-diffuser-selection", "C"],
   ["vibration-isolation", "C"], ["isolator-deflection", "C"],

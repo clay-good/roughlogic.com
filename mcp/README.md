@@ -1,7 +1,7 @@
 # roughlogic MCP server
 
 A local, zero-dependency [Model Context Protocol](https://modelcontextprotocol.io)
-server that exposes the roughlogic catalog of **2,322 trades calculators**
+server that exposes the roughlogic catalog of **2,323 trades calculators**
 (electrical, plumbing, HVAC, construction, restoration, and more) to any MCP
 client — Claude Code, Claude Desktop, Cursor, and the like.
 
@@ -147,7 +147,7 @@ element — the keys of the publisher-verified worked example fill the gap, so
 returning an empty list. `scripts/check-both-doors.mjs` holds the door to that
 contract: every advertised name must be a key a caller can actually send, every
 key the tile's own example sets must be advertised, and that example must run
-clean through `run_calculator`. All three are checked for all 2,322 tiles on
+clean through `run_calculator`. All three are checked for all 2,323 tiles on
 every build.
 
 All four warnings are swept over the whole catalog by the unit suite, which is
@@ -246,7 +246,7 @@ each number**, keyed by the compute's own result key: `outputs_source` is
 way, a key is named only where the calculator is observed to produce it -- the
 worked example's result for `describe_calculator`, the caller's own result for
 `run_calculator` -- so the door never names an answer that is not there.
-`check-both-doors.mjs` holds that. **2,322 of 2,322 calculators name their
+`check-both-doors.mjs` holds that. **2,323 of 2,323 calculators name their
 answers.** The remaining 0 return them unlabelled.
 
 That was 1,768 until 2026-09-02, and the 36 were a gap between the two doors
@@ -274,7 +274,7 @@ also `"eta^2 = "` -- and calling that a unit would be a guess. `outputUnits(id)`
 in `catalog.mjs` exposes them as what they are.
 
 `answer_query` reads the `data/fields/` descriptors the website reads, which
-exist for 2,290 calculators. For the other 32 it projects the descriptors from
+exist for 2,291 calculators. For the other 32 it projects the descriptors from
 `describe_calculator` instead, naming each input with the caption the
 calculator itself prints. A field whose verified
 example holds something a numeric extractor must not guess at -- a list, a
@@ -342,7 +342,7 @@ out of "30 percent", and the tile answered `OK` on a 3000% dip. It now returns
 carrying a digit (100 of which answer `OK`), that is the only one it refuses.
 
 **How far that reaches.** It fires only where a bound is *declared*, and **40
-of the 2,272 calculators with numeric inputs declare none at all** --
+of the 2,273 calculators with numeric inputs declare none at all** --
 `ohms-law` has four unbounded numeric fields. This paragraph read "1,165 of the
 2,053 (56.7%)" until 2026-11-26, which was the state before the bounds campaign
 and fourteen times the live figure, in the one passage whose whole job is to
@@ -488,7 +488,7 @@ is named "Fan Affinity Laws"). Spaced queries are still decided by ranking.
 What the corpus cannot see, a standing test now does: **no tile answers a
 question that is only its own name.** A tile's name is what an agent sends when
 it has just read the catalog, and it carries no values, so `OK` is the wrong
-status for all 2,302 tiles that take inputs. One did. `awg-wire-geometry` is
+status for all 2,303 tiles that take inputs. One did. `awg-wire-geometry` is
 named "AWG Conductor Geometry (Diameter, Circular Mils, mm^2)", and the
 extractor read the exponent in `mm^2` as a quantity and returned the geometry of
 **AWG 2**. An exponent is part of a unit; it is no longer read as a value, and
@@ -543,7 +543,7 @@ a pipe size in inches is still a length among lengths and the case the phase
 was written for keeps filling, while `wire-ampacity` measures amps, degrees
 and counts and has no home for a distance. Same dimension, not same unit --
 narrowing it to the unit would have broken `pipe-volume`, whose size dropdown
-declares no unit in its label at all. Recovery across all 2,290 tiles is
+declares no unit in its label at all. Recovery across all 2,291 tiles is
 unchanged by that one.
 
 The two that remain are not fixed, and both are traced rather than mysterious.

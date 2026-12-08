@@ -3009,3 +3009,66 @@ HVACSYSTEMS_RENDERERS["glycol-fluid-factor"] = _simpleRenderer({
     { key: "note", label: "Note", value: (r) => r.note },
   ],
 });
+
+// spec-v2033: what a window or insulation upgrade saves a year, and when it
+// pays back. Degree-day conduction method on the changed surface only:
+// heat saved = area x (U old - U new) x HDD x 24, cooling saved = the same over
+// CDD; heating priced through efficiency (or COP) and the fuel's Btu per unit,
+// cooling through SEER (Btu per Wh) at the electric rate.
+// dims: in { area_ft2: L^2, u_factor_old: M T^-4, u_factor_new: M T^-4, hdd: T, cdd: T, heating_eff: dimensionless, fuel_price: dimensionless, btu_per_unit: M L^2 T^-2, seer: dimensionless, rate_kwh: dimensionless, project_cost: dimensionless } out: { heat_saved_mmbtu: M L^2 T^-2, fuel_units_saved: dimensionless, heating_savings: dimensionless, cooling_kwh_saved: M L^2 T^-2, cooling_savings: dimensionless, annual_savings: dimensionless, payback_years: T }
+export function computeEnvelopeUpgradeSavings({ area_ft2 = 150, u_factor_old = 1.1, u_factor_new = 0.3, hdd = 5000, cdd = 1000, heating_eff = 0.8, fuel_price = 1.4, btu_per_unit = 100000, seer = 14, rate_kwh = 0.16, project_cost = 9000 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const A = Number(area_ft2), uo = Number(u_factor_old), un = Number(u_factor_new), H = Number(hdd), C = Number(cdd), eff = Number(heating_eff), fp = Number(fuel_price), bpu = Number(btu_per_unit), s = Number(seer), rate = Number(rate_kwh), cost = Number(project_cost);
+  if (!(A > 0 && A <= 1000000)) return { error: "Upgraded area must be more than 0 and at most 1,000,000 sq ft." };
+  if (!(uo > 0 && uo <= 5)) return { error: "Old U-factor must be more than 0 and at most 5 Btu/h-sq ft-F (U = 1 / R)." };
+  if (!(un > 0 && un < uo)) return { error: "New U-factor must be more than 0 and less than the old one (a lower U loses less heat)." };
+  if (!(H >= 0 && H <= 20000)) return { error: "Heating degree-days must be from 0 to 20,000." };
+  if (!(C >= 0 && C <= 10000)) return { error: "Cooling degree-days must be from 0 to 10,000." };
+  if (!(eff > 0 && eff <= 6)) return { error: "Heating efficiency must be more than 0 and at most 6 (0.8 for an 80% furnace, a COP like 2.5 for a heat pump)." };
+  if (!(fp >= 0 && fp <= 1000)) return { error: "Fuel price must be from 0 to 1,000 per unit." };
+  if (!(bpu > 0 && bpu <= 10000000)) return { error: "Btu per fuel unit must be more than 0 (100,000 per therm, 91,500 per gallon of propane, 3,412 per kWh)." };
+  if (!(s > 0 && s <= 40)) return { error: "SEER must be more than 0 and at most 40." };
+  if (!(rate >= 0 && rate <= 10)) return { error: "Electric rate must be from 0 to 10 per kWh." };
+  if (!(cost >= 0 && cost <= 100000000)) return { error: "Project cost must be from 0 to 100,000,000 (0 to skip the payback)." };
+  const dU = uo - un;
+  const heat_btu = A * dU * H * 24;
+  const heat_saved_mmbtu = heat_btu / 1e6;
+  const fuel_units_saved = heat_btu / (eff * bpu);
+  const heating_savings = fuel_units_saved * fp;
+  const cooling_kwh_saved = A * dU * C * 24 / s / 1000;
+  const cooling_savings = cooling_kwh_saved * rate;
+  const annual_savings = heating_savings + cooling_savings;
+  const payback_years = cost > 0 && annual_savings > 0 ? cost / annual_savings : null;
+  if (![fuel_units_saved, cooling_kwh_saved, annual_savings].every(Number.isFinite)) return { error: "Savings math is not a finite value." };
+  return {
+    heat_saved_mmbtu, fuel_units_saved, heating_savings, cooling_kwh_saved, cooling_savings, annual_savings, payback_years,
+    payback_verdict: payback_years === null ? (cost > 0 ? "no payback: nothing is saved at these prices" : "no project cost entered") : fmt(payback_years, 1) + " years to pay back $" + fmt(cost, 0),
+    note: "Conduction only, by the degree-day method: the heat a surface loses each year is area x U x HDD x 24, so lowering U saves area x (U old - U new) x HDD x 24 Btu. Heating fuel = that / (efficiency x Btu per unit); cooling kWh = area x (U old - U new) x CDD x 24 / SEER / 1,000. U = 1 / R: a single-pane window is about U 1.1, double-pane low-e about 0.30, an uninsulated wall about 0.25, R-13 about 0.08. Not counted: solar gain through glass (a new window's lower SHGC can cut cooling further), air leakage (sealing a leaky old window often saves more than the U change), and comfort. Degree-days are on base 65 F; your utility or NOAA publishes them for your area.",
+  };
+}
+export const envelopeUpgradeSavingsExample = { inputs: { area_ft2: 150, u_factor_old: 1.1, u_factor_new: 0.3, hdd: 5000, cdd: 1000, heating_eff: 0.8, fuel_price: 1.4, btu_per_unit: 100000, seer: 14, rate_kwh: 0.16, project_cost: 9000 } };
+HVACSYSTEMS_RENDERERS["envelope-upgrade-savings"] = _simpleRenderer({
+  compute: computeEnvelopeUpgradeSavings,
+  example: envelopeUpgradeSavingsExample.inputs,
+  citation: "Citation: degree-day conduction method (ASHRAE Handbook -- Fundamentals, energy estimating, by name): annual heat = area x U x HDD x 24 Btu, so an upgrade saves area x (U old - U new) x HDD x 24; heating fuel = Btu / (efficiency x Btu per unit), cooling kWh = area x dU x CDD x 24 / SEER / 1,000. Conduction only; solar gain and air leakage are not counted.",
+  fields: [
+    { key: "area_ft2", label: "Area upgraded (sq ft of window, wall or ceiling)", default: 150, attrs: { step: "any", min: "0", max: "1000000" } },
+    { key: "u_factor_old", label: "Old U-factor (1 / R; single-pane window about 1.1)", default: 1.1, attrs: { step: "any", min: "0", max: "5" } },
+    { key: "u_factor_new", label: "New U-factor (double-pane low-e about 0.30)", default: 0.3, attrs: { step: "any", min: "0", max: "5" } },
+    { key: "hdd", label: "Heating degree-days per year (base 65 F)", default: 5000, attrs: { step: "any", min: "0", max: "20000" } },
+    { key: "cdd", label: "Cooling degree-days per year (base 65 F)", default: 1000, attrs: { step: "any", min: "0", max: "10000" } },
+    { key: "heating_eff", label: "Heating efficiency (0.8 furnace, COP 2.5 heat pump)", default: 0.8, attrs: { step: "any", min: "0", max: "6" } },
+    { key: "fuel_price", label: "Fuel price per unit ($ per therm, gallon or kWh)", default: 1.4, attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "btu_per_unit", label: "Btu per fuel unit (100,000 therm, 91,500 propane gal, 3,412 kWh)", default: 100000, attrs: { step: "any", min: "0", max: "10000000" } },
+    { key: "seer", label: "Air conditioner SEER", default: 14, attrs: { step: "any", min: "0", max: "40" } },
+    { key: "rate_kwh", label: "Electric rate ($ per kWh)", default: 0.16, attrs: { step: "any", min: "0", max: "10" } },
+    { key: "project_cost", label: "Project cost ($, 0 to skip the payback)", default: 9000, attrs: { step: "any", min: "0", max: "100000000" } },
+  ],
+  outputs: [
+    { key: "annual_savings", label: "Saved per year", value: (r) => "$" + fmt(r.annual_savings, 2) + " ($" + fmt(r.heating_savings, 2) + " heating, $" + fmt(r.cooling_savings, 2) + " cooling)" },
+    { key: "fuel_units_saved", label: "Heating fuel saved", value: (r) => fmt(r.fuel_units_saved, 1) + " units (" + fmt(r.heat_saved_mmbtu, 2) + " MMBtu of heat)" },
+    { key: "cooling_kwh_saved", label: "Cooling electricity saved", unit: "kWh", value: (r) => fmt(r.cooling_kwh_saved, 1) + " kWh" },
+    { key: "payback_years", label: "Simple payback", value: (r) => r.payback_verdict },
+    { key: "note", label: "Note", value: (r) => r.note },
+  ],
+});
