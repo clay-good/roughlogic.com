@@ -1814,3 +1814,46 @@ HVACSERVICE_RENDERERS["attic-insulation-r-value"] = _simpleRenderer({
   ],
   compute: computeAtticInsulationRValue,
 });
+
+// ===================== spec-v2053: air conditioner energy use =====================
+// The electricity a central air conditioner uses: SEER2 is the seasonal cooling
+// delivered per watt-hour (Btu/Wh), so average input kW = tons x 12,000 / (SEER2 x
+// 1,000), and kWh a day = that x the hours the compressor runs. Federal minimum
+// for a split system made since 2023: 13.4 SEER2, 14.3 SEER2 in the Southeast and
+// Southwest (10 CFR 430.32(c)).
+// dims: in { tons: M L^2 T^-3, seer2: dimensionless, hours_per_day: T, rate_cents_per_kwh: dimensionless } out: { kw: M L^2 T^-3, kwh_per_day: M L^2 T^-2, kwh_per_month: M L^2 T^-2, cost_per_day: dimensionless, cost_per_month: dimensionless }
+export function computeAcEnergyUse({ tons, seer2 = 13.4, hours_per_day = 8, rate_cents_per_kwh = 0 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (tons == null || tons === "") return { error: "Enter the air conditioner's size (tons)." };
+  if (!(tons > 0 && tons <= 25)) return { error: "Air conditioner size must be over 0 and up to 25 tons." };
+  if (!(seer2 >= 5 && seer2 <= 40)) return { error: "SEER2 must be between 5 and 40." };
+  if (!(hours_per_day > 0 && hours_per_day <= 24)) return { error: "Run hours must be over 0 and up to 24 a day." };
+  if (!(rate_cents_per_kwh >= 0)) return { error: "Electricity rate must be 0 (skip the cost) or positive." };
+  const kw = tons * 12000 / (seer2 * 1000);
+  const kwh_per_day = kw * hours_per_day;
+  const kwh_per_month = kwh_per_day * 30;
+  const cost_per_day = rate_cents_per_kwh > 0 ? kwh_per_day * rate_cents_per_kwh / 100 : null;
+  const cost_per_month = rate_cents_per_kwh > 0 ? kwh_per_month * rate_cents_per_kwh / 100 : null;
+  return {
+    kw, kwh_per_day, kwh_per_month, cost_per_day, cost_per_month,
+    note: "A ton of cooling is 12,000 Btu/hr and SEER2 is the seasonal Btu of cooling per watt-hour, so this unit draws about " + fmt(kw, 2) + " kW while running and uses " + fmt(kwh_per_day, 1) + " kWh over " + fmt(hours_per_day, 1) + " hours of compressor run. The run time is the big unknown: a mild day may be 3 to 4 hours, a hot one 12 or more, and a thermostat or utility interval log gives the real figure. SEER2 is a seasonal average, so the draw on the hottest afternoon runs higher. The federal minimum for a split system made since 2023 is 13.4 SEER2, 14.3 in the Southeast and Southwest (10 CFR 430.32(c)).",
+  };
+}
+export const acEnergyUseExample = { inputs: { tons: 3, seer2: 13.4, hours_per_day: 8, rate_cents_per_kwh: 17 } };
+HVACSERVICE_RENDERERS["ac-energy-use"] = _simpleRenderer({
+  citation: "Citation: average input = capacity / SEER2, with 1 ton = 12,000 Btu/hr and SEER2 in Btu/Wh as defined in the DOE test procedure (10 CFR 430 Subpart B, Appendix M1), by name; federal minimums 13.4 SEER2 and 14.3 SEER2 (Southeast and Southwest) for split systems made since January 1, 2023, 10 CFR 430.32(c). The unit's AHRI rating and the meter govern.",
+  example: acEnergyUseExample.inputs,
+  fields: [
+    { key: "tons", label: "Air conditioner size (tons)", kind: "number", attrs: { step: "any", min: "0", max: "25" } },
+    { key: "seer2", label: "SEER2 rating (13.4 federal minimum)", kind: "number", default: 13.4, attrs: { step: "any", min: "5", max: "40" } },
+    { key: "hours_per_day", label: "Hours the compressor runs a day (hr)", kind: "number", default: 8, attrs: { step: "any", min: "0", max: "24" } },
+    { key: "rate_cents_per_kwh", label: "Electricity rate (cents per kWh, 0 to skip the cost)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "d", id: "ace-out-d", label: "Energy a day", value: (r) => fmt(r.kwh_per_day, 1) + " kWh" + (r.cost_per_day === null ? "" : " ($" + fmt(r.cost_per_day, 2) + ")") },
+    { key: "m", id: "ace-out-m", label: "Energy over 30 days", value: (r) => fmt(r.kwh_per_month, 0) + " kWh" + (r.cost_per_month === null ? "" : " ($" + fmt(r.cost_per_month, 2) + ")") },
+    { key: "k", id: "ace-out-k", label: "Average draw while running", value: (r) => fmt(r.kw, 2) + " kW" },
+    { key: "n", id: "ace-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeAcEnergyUse,
+});

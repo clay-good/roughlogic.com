@@ -2634,6 +2634,7 @@ cross-check.
 | calc-hvacairside.js | `computeMoistAirEnthalpy` | `{ t_db_f = null, w_lb_lb = 0 } = {}` | _ | _ | _ |
 | calc-hvacairside.js | `computeSensibleHeatAirflow` | `{ q_btuh = null, cfm = null, dt_f = null, factor = 1.08 } = {}` | _ | _ | _ |
 | calc-hvacairside.js | `computeVibrationIsolation` | `{ equipment_rpm = 0, static_deflection_in = 0 } = {}` | _ | _ | _ |
+| calc-hvacservice.js | `computeAcEnergyUse` | `{ tons, seer2 = 13.4, hours_per_day = 8, rate_cents_per_kwh = 0 } = {}` | _ | _ | _ |
 | calc-hvacservice.js | `computeAirPurifierCadr` | `{ area_ft2 = 300, ceiling_ft = 8, unit_cadr_cfm = null } = {}` | _ | _ | _ |
 | calc-hvacservice.js | `computeAshrae622Ventilation` | `{ floor_area_ft2 = 0, bedrooms = 0, infil_credit_cfm = 0, system_type = "unba...` | _ | _ | _ |
 | calc-hvacservice.js | `computeAtticInsulationRValue` | `{ zone = "4AB", existing = "none", r_per_inch = null, area_ft2 = null } = {}` | _ | _ | _ |
@@ -4013,7 +4014,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2597.
+Row count: 2598.
 
 <!-- END function-corpus-v14 -->
 
@@ -4523,10 +4524,11 @@ per spec-v14 §13.1 second paragraph.
 | `wobbe-index` | Wobbe Index (Fuel-Gas Interchangeability) | Wobbe index (fuel-gas interchangeabil...; WI = 1000 / sqrt(0.60) = 1000 / 0.77460 = 1290.99 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wsfu-demand` | Probable Peak Demand (WSFU to GPM) | Hunter's curve (NBS BMS65) / IPC 2021...; 120 WSFU flush-valve -> 73.0 GPM, a printed row of Table ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
-### Group C HVAC (228 tiles)
+### Group C HVAC (229 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
+| `ac-energy-use` | Air Conditioner Energy Use (kWh per Day) | U.S. Department of Energy; 3 tons x 12,000 Btu/hr = 36,000 Btu/hr; / 13.4 Btu/Wh = 2... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `adpi-diffuser-selection` | ADPI Room Air Diffusion Selection (ASHRAE) | ASHRAE Handbook -- Fundamentals, Spac...; spec-v482 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `affinity-laws` | Fan Affinity Laws | ASHRAE; ratio = 1500/1750 = 0.857; CFM = 5000 * r = 4285.7; SP = ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `air-changes-hour` | Air Changes per Hour (ACH) | ASHRAE; ACH = 1000*60/10000 = 6.0, within the 4-6 classroom target | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
@@ -6528,6 +6530,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2342. Fixture-covered or reference-cadence: 2342 / 2342.
+Tile count: 2343. Fixture-covered or reference-cadence: 2343 / 2343.
 
 <!-- END tile-index-v14 -->

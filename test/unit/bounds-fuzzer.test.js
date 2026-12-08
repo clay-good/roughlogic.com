@@ -63239,3 +63239,13 @@ test("bounds: spec-v2052 computeSolarPanelsForBattery pins 100 Ah at 12 V and th
     assert.ok("error" in _spb2052({ amp_hours: 100, ...bad }), JSON.stringify(bad));
   }
 });
+
+import { computeAcEnergyUse as _ace2053 } from "../../calc-hvacservice.js";
+test("bounds: spec-v2053 computeAcEnergyUse pins 3 tons at 13.4 SEER2 for 8 hours and the error seams", () => {
+  const r = _ace2053({ tons: 3 });
+  assert.ok(Math.abs(r.kwh_per_day - 36000 / 13400 * 8) < 1e-12 && r.cost_per_day === null);
+  assert.ok("error" in _ace2053({}), "a missing size is refused, never defaulted");
+  for (const bad of [{ tons: 0 }, { tons: 26 }, { seer2: 4 }, { seer2: 41 }, { hours_per_day: 0 }, { hours_per_day: 25 }, { rate_cents_per_kwh: -1 }]) {
+    assert.ok("error" in _ace2053({ tons: 3, ...bad }), JSON.stringify(bad));
+  }
+});

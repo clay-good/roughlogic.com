@@ -2429,6 +2429,7 @@ export const COMPUTE_MAP = {
   "range-hood-cfm": { module: "../../calc-hvacservice.js", fn: "computeRangeHoodCfm" },
   "air-purifier-cadr": { module: "../../calc-hvacservice.js", fn: "computeAirPurifierCadr" },
   "attic-insulation-r-value": { module: "../../calc-hvacservice.js", fn: "computeAtticInsulationRValue" },
+  "ac-energy-use": { module: "../../calc-hvacservice.js", fn: "computeAcEnergyUse" },
   "safety-glazing-check": { module: "../../calc-construction.js", fn: "computeSafetyGlazingCheck" },
   "hearth-extension-check": { module: "../../calc-masonry.js", fn: "computeHearthExtensionCheck" },
   "chimney-termination-height": { module: "../../calc-masonry.js", fn: "computeChimneyTerminationHeight" },

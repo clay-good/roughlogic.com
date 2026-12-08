@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2342,
-  "covered_count": 2291,
+  "total_tiles": 2343,
+  "covered_count": 2292,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -9,6 +9,7 @@
     "abrasive-blast",
     "abv-from-gravity",
     "abyc-dc-wire",
+    "ac-energy-use",
     "ac-induced-voltage-pipeline",
     "access-control-power-supply",
     "accessible-parking-count",

@@ -27256,6 +27256,18 @@ export const CITATIONS = {
       { name: "Centerline layout", value: "bender take-up and springback are not included", source: "stated assumption" },
     ],
   },
+  "ac-energy-use": {
+    formula: "kw = tons x 12000 / (seer2 x 1000); kwh_per_day = kw x hours_per_day; kwh_per_month = kwh_per_day x 30; cost = kWh x rate_cents_per_kwh / 100.",
+    edition: "SEER2 as defined by the DOE test procedure (10 CFR 430 Subpart B, Appendix M1), by name; federal minimum efficiencies for split-system central air conditioners made on or after January 1, 2023, 10 CFR 430.32(c).",
+    freeAccess: "10 CFR 430 is free on eCFR; the ton (12,000 Btu/hr) is a definition. The size, rating, run hours and rate are the user's.",
+    governance: GOVERNANCE.mechanical,
+    editionNote: "SEER2 is a seasonal average, so the draw on the hottest afternoon is higher and a mild day's lower; the run hours carry most of the uncertainty. The 2023 minimums are 13.4 SEER2 nationally and 14.3 SEER2 in the Southeast and Southwest (13.8 at 45,000 Btu/hr and up). Older units were rated in SEER, about 5% higher than the SEER2 of the same unit.",
+    assumptions: [
+      { name: "Ton of cooling", value: "12,000 Btu/hr", source: "definition" },
+      { name: "SEER2 default", value: "13.4, the federal minimum for a split system made since 2023", source: "10 CFR 430.32(c)" },
+      { name: "Run hours", value: "8 a day default; a thermostat or utility interval log governs", source: "user value" },
+    ],
+  },
   "attic-insulation-r-value": {
     formula: "add R = ENERGY STAR retrofit level for the zone (uninsulated or over 3-4 in); inches = add R / R per inch; settled cu ft = area x inches / 12.",
     edition: "ENERGY STAR, \"Recommended Home Insulation R-Values\" (retrofit levels for existing wood-framed buildings), read 2026-12-07, stated as based on the 2021 IECC Residential Provisions Chapter 4 Table R402.1.3: zone 1 R30 / R25 / floor R13; 2 R49 / R38 / R13; 3 R49 / R38 / R19; 4A and 4B R60 / R49 / R19; 6, 5 and 4C R60 / R49 / R30; 7 and 8 R60 / R49 / R38 (attic if uninsulated / attic over 3-4 inches / floor).",

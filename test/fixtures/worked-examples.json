@@ -1,8 +1,8 @@
 {
- "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2342 of 2342 tiles.",
+ "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2343 of 2343 tiles.",
  "_updated": "2026-09-18",
  "_schema": "Each row: { tile_id, source_publisher, source_title, source_edition_or_year, source_section_or_page, verified_by, verified_on (ISO date), inputs (object), outputs (object: { name: { value, tolerance: { abs?, pct? } } }) }. Tolerance defaults per spec-v10 §5.3: code-table 1 percent or 1 unit-of-least-precision; first-principles 0.5 percent; standard-rounded sizes exact match.",
- "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2342 of 2342 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
+ "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2343 of 2343 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
  "rows": [
   {
    "tile_id": "ohms-law",
@@ -115200,6 +115200,22 @@
     "array_w": { "value": 229.1825821, "tolerance": { "abs": 1e-6 } },
     "panels": { "value": 3, "tolerance": { "abs": 1e-9 } },
     "controller_a": { "value": 25, "tolerance": { "abs": 1e-9 } }
+   }
+  },
+  {
+   "tile_id": "ac-energy-use",
+   "source_publisher": "U.S. Department of Energy",
+   "source_title": "10 CFR 430.32(c) and 10 CFR 430 Subpart B Appendix M1 (SEER2 in Btu/Wh)",
+   "source_edition_or_year": "2023",
+   "source_section_or_page": "3 tons x 12,000 Btu/hr = 36,000 Btu/hr; / 13.4 Btu/Wh = 2,686.57 W; x 8 hr = 21.493 kWh/day; x 30 = 644.78 kWh; at 17 cents = $3.654/day",
+   "verified_by": "rl",
+   "verified_on": "2026-12-08",
+   "inputs": { "tons": 3, "seer2": 13.4, "hours_per_day": 8, "rate_cents_per_kwh": 17 },
+   "outputs": {
+    "kw": { "value": 2.6865672, "tolerance": { "abs": 1e-6 } },
+    "kwh_per_day": { "value": 21.4925373, "tolerance": { "abs": 1e-6 } },
+    "kwh_per_month": { "value": 644.7761194, "tolerance": { "abs": 1e-6 } },
+    "cost_per_day": { "value": 3.6537313, "tolerance": { "abs": 1e-6 } }
    }
   },
   {

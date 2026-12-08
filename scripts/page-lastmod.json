@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "1ec51d6b889d086f",
+      "sha": "2e9a0ef05ebc1af0",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "1e0d2486eef11cfe",
+      "sha": "a9449b8b3729dbdd",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "0dc5448f0f87f161",
+      "sha": "c6d5b0474fc17c1e",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "a76412d4e86caa96",
+      "sha": "85b1d66597ecde19",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "3fcf942911127f7d",
+      "sha": "20cdac60cb628dcf",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "0be251f677c5a16c",
+      "sha": "61408cca10c1fc3e",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "813c11f685117ee8",
+      "sha": "69ef8dced2ba75fe",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "f50a42f2fe0e3d99",
+      "sha": "525a3ae71bb745e3",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "1cad1510a5988f13",
+      "sha": "77f92dfc2151a0ed",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "15c2696b1768843a",
+      "sha": "2a720ae5236a8ae3",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "bf608918b3643abc",
+      "sha": "162023d82d088342",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "31c98a8dcf308865",
+      "sha": "e9c1abd5a554baa2",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "e2fedaeaf7aa713c",
+      "sha": "b9c664857ccdb4f2",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "847b53905d8ec351",
+      "sha": "4733b62119964c85",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "97c8d9be83a953ab",
+      "sha": "0b08919a43508a6e",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "4a1c7dc51e3bc450",
+      "sha": "9ee4dbe775691e87",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "386d8753d4b2350d",
+      "sha": "bac26f001785a117",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "b9e81fcf865fa342",
+      "sha": "93c8ce954a76caa0",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "9e90639c508700ed",
+      "sha": "f54ad220e984293f",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "7f2c85ba80b85d7e",
+      "sha": "61127c93df22346e",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "0322b47064a53c92",
+      "sha": "102417d3bf9325ce",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "0d99e60abf4aab59",
+      "sha": "68497c4094577d5f",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "8be34ca6cf41f8b3",
+      "sha": "7bcbbe3bd82f58e1",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "5ec785b9384182da",
+      "sha": "4f8597ecb3adae3e",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -124,6 +124,10 @@
     "/tools/abyc-dc-wire/": {
       "sha": "1f5842c2f6e79a76",
       "date": "2026-10-17"
+    },
+    "/tools/ac-energy-use/": {
+      "sha": "718f94dd5af6614e",
+      "date": "2026-12-08"
     },
     "/tools/ac-induced-voltage-pipeline/": {
       "sha": "287fd72771f1e14b",
@@ -178,7 +182,7 @@
       "date": "2026-10-17"
     },
     "/tools/adpi-diffuser-selection/": {
-      "sha": "bd21a11e39052031",
+      "sha": "37b4689f5c3f4042",
       "date": "2026-12-08"
     },
     "/tools/advance-warning-sign-spacing/": {
@@ -942,7 +946,7 @@
       "date": "2026-10-17"
     },
     "/tools/building-ua/": {
-      "sha": "b37fbb1ce19180c8",
+      "sha": "2ca40d23fae637a9",
       "date": "2026-12-08"
     },
     "/tools/bulk-density/": {
@@ -2230,8 +2234,8 @@
       "date": "2026-10-17"
     },
     "/tools/degree-day-energy/": {
-      "sha": "d97859c7fc4fd0de",
-      "date": "2026-10-17"
+      "sha": "016bf7464d5e97e4",
+      "date": "2026-12-08"
     },
     "/tools/degree-of-curve/": {
       "sha": "df2d9e1d046010e0",

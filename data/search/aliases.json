@@ -8929,6 +8929,46 @@
    "kind": "question"
   },
   {
+   "term": "cost to run a ton ac",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "ton ac use",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "ton air conditioner use",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "ac use per day",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "air conditioner use per day",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "ac kwh per day",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "air conditioner energy use",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "ton ac use per day",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
    "term": "how many solar panels to charge a",
    "target": "solar-panels-for-battery",
    "kind": "question"
