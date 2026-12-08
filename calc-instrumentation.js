@@ -36,6 +36,8 @@ export const INSTRUMENTATION_RENDERERS = {};
 export function computeLoopSignalScaling({ signal_ma = 12, range_low = 0, range_high = 100 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (range_high === range_low) return { error: "Range high and low must differ (the span cannot be zero)." };
+  if (signal_ma < 0) return { error: "Negative loop current: a negative meter reading usually means the test leads are reversed. Enter the reading as a positive mA." };
+  if (signal_ma > 50) return { error: "Loop current above 50 mA is outside any 4-20 mA loop (transmitters saturate near 21 to 23 mA); check for a typo." };
   // Linear live-zero scaling: 4 mA = range_low (0% of span), 20 mA = range_high (100% of span).
   const percent_of_span = (signal_ma - 4) / 16 * 100;
   const engineering_value = range_low + (percent_of_span / 100) * (range_high - range_low);
@@ -61,7 +63,7 @@ export const loopSignalScalingExample = { inputs: { signal_ma: 12, range_low: 0,
 
 function _v946renderLoopSignalScaling(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: 4-20 mA current-loop (live-zero) signal scaling, by name; ANSI/ISA-50.00.01 analog signal ranges and NAMUR NE43 fault levels. percent = (mA - 4)/16 x 100; value = range_low + percent/100 x (range_high - range_low). Linear scaling only (a DP-flow transmitter is square-root); the transmitter's range and calibration govern.";
-  const ma = makeNumber("Loop signal (mA)", "lss-ma", { step: "any" });
+  const ma = makeNumber("Loop signal (mA)", "lss-ma", { step: "any", min: "0", max: "50" });
   const lo = makeNumber("Range low (value at 4 mA)", "lss-lo", { step: "any" });
   const hi = makeNumber("Range high (value at 20 mA)", "lss-hi", { step: "any" });
   for (const f of [ma, lo, hi]) inputRegion.appendChild(f.wrap);
@@ -97,6 +99,8 @@ export function computeDpFlowSignalScaling({ signal_ma = 12, flow_low = 0, flow_
   const qHi = Number(flow_high) || 0;
   const cutoff = Number(low_flow_cutoff_pct) || 0;
   if (!Number.isFinite(I)) return { error: "Loop signal must be a number (mA)." };
+  if (I < 0) return { error: "Negative loop current: a negative meter reading usually means the test leads are reversed. Enter the reading as a positive mA." };
+  if (I > 50) return { error: "Loop current above 50 mA is outside any 4-20 mA loop (transmitters saturate near 21 to 23 mA); check for a typo." };
   if (!(qHi > 0)) return { error: "Flow at 20 mA must be positive." };
   if (qHi === qLo) return { error: "Flow at 20 mA and at 4 mA must differ (the span cannot be zero)." };
   if (!(cutoff >= 0 && cutoff < 100)) return { error: "Low-flow cutoff must be between 0 and 100% (exclusive of 100)." };
@@ -122,7 +126,7 @@ export function computeDpFlowSignalScaling({ signal_ma = 12, flow_low = 0, flow_
 export const dpFlowSignalScalingExample = { inputs: { signal_ma: 12, flow_low: 0, flow_high: 500, low_flow_cutoff_pct: 0 } };
 function renderDpFlowSignalScaling(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: differential-pressure flow transmitter square-root extraction on a 4-20 mA loop, by name (ISA / instrumentation practice; NAMUR NE43 fault levels). flow% = sqrt((mA - 4)/16), value = flow_low + flow% x (flow_high - flow_low); a low-flow cutoff zeroes the noisy square root near 4 mA. Loop linearization only (the flow element's Cd is in the transmitter calibration). The transmitter range and calibration govern.";
-  const ma = makeNumber("Loop signal (mA)", "dfs-ma", { step: "any" });
+  const ma = makeNumber("Loop signal (mA)", "dfs-ma", { step: "any", min: "0", max: "50" });
   const lo = makeNumber("Flow at 4 mA (usually 0)", "dfs-lo", { step: "any" });
   const hi = makeNumber("Flow at 20 mA (full scale)", "dfs-hi", { step: "any" });
   const cut = makeNumber("Low-flow cutoff (% of flow, e.g. 5)", "dfs-cut", { step: "any", min: "0", max: "100" });

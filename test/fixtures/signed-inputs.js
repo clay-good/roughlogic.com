@@ -145,8 +145,6 @@ export const SIGNED_INPUTS = [
   "thermistor-steinhart-hart::coeff_a",
   "thermistor-steinhart-hart::coeff_c",
   "thermistor-beta-temp::ref_temp_c",
-  "dp-flow-signal-scaling::signal_ma",
-  "loop-signal-scaling::signal_ma",
   "loop-signal-scaling::range_high",
   "hydronic-injection-mixing::secondary_return_f",
   "outdoor-reset-ratio::supply_min_f",

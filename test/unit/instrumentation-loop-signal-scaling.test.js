@@ -30,3 +30,10 @@ test("NE43 fault bands below 3.6 and at/above 21 mA", () => {
 test("Guard: zero span", () => {
   assert.ok(compute({ signal_ma: 12, range_low: 50, range_high: 50 }).error, "span cannot be zero");
 });
+
+test("Guard: a negative reading (reversed meter leads) and an impossible current are refused", () => {
+  assert.match(compute({ signal_ma: -12 }).error, /reversed/);
+  assert.ok(compute({ signal_ma: 51 }).error, "no 4-20 mA loop carries 51 mA");
+  assert.ok(!compute({ signal_ma: 0 }).error, "0 mA is an open circuit: a fault status, not an error");
+  assert.match(compute({ signal_ma: 0 }).status, /fault-low/);
+});
