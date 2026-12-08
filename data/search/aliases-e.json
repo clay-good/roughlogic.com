@@ -500,6 +500,8 @@
     {"term":"how much snow can my roof hold","target":"roof-snow-ice-weight","kind":"question"},
     {"term":"how many yards of dirt in a dump truck","target":"dump-truck-loads","kind":"question"},
     {"term":"how long before i can drive on new concrete","target":"concrete-strength-gain","kind":"question"},
+    {"term":"how many roof vents do i need","target":"attic-ventilation","kind":"question"},
+    {"term":"how many gable vents do i need","target":"attic-ventilation","kind":"question"},
     {"term":"how much does a hot tub weigh on a deck","target":"heavy-object-floor-load","kind":"question"},
     {"term":"can my deck hold a hot tub","target":"heavy-object-floor-load","kind":"question"},
     {"term":"can my floor hold a fish tank","target":"heavy-object-floor-load","kind":"question"},

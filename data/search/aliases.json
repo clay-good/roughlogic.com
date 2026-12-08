@@ -8929,6 +8929,51 @@
    "kind": "question"
   },
   {
+   "term": "how cold before pipes freeze",
+   "target": "pipe-freeze-time",
+   "kind": "question"
+  },
+  {
+   "term": "what size space heater for a garage",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "how big an exhaust fan for my shop",
+   "target": "air-changes-hour",
+   "kind": "question"
+  },
+  {
+   "term": "what is the dew point in my house",
+   "target": "psychrometric",
+   "kind": "question"
+  },
+  {
+   "term": "dew point in my house",
+   "target": "psychrometric",
+   "kind": "question"
+  },
+  {
+   "term": "how many roof vents do i need",
+   "target": "attic-ventilation",
+   "kind": "question"
+  },
+  {
+   "term": "how many gable vents do i need",
+   "target": "attic-ventilation",
+   "kind": "question"
+  },
+  {
+   "term": "what mix of antifreeze for my car",
+   "target": "glycol-mix",
+   "kind": "question"
+  },
+  {
+   "term": "antifreeze mix ratio",
+   "target": "glycol-mix",
+   "kind": "question"
+  },
+  {
    "term": "how long to pay back solar panels",
    "target": "solar-payback",
    "kind": "question"
