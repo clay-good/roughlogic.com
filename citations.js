@@ -14793,6 +14793,17 @@ export const CITATIONS = {
       { name: "Ampacity floor", value: "the ABYC ampacity table with engine-space and bundling derates sets a separate floor", source: "ABYC E-11" },
     ],
   },
+  "battery-charge-time": {
+    formula: "Ah to replace = capacity x (target% - start%) / 100; Ah from charger = that / (efficiency / 100); hours = Ah from charger / charger amps.",
+    edition: "Battery University BU-808c, \"Coulombic and Energy Efficiency with the Battery\" (lead acid coulombic efficiency about 85 to 90%, lithium-ion better than 99%), and BU-403, \"Charging Lead Acid\" (constant-current then absorption taper), read 2026-12-07.",
+    freeAccess: "Free at batteryuniversity.com.",
+    governance: GOVERNANCE.general,
+    editionNote: "The time assumes the charger holds its rated current; lead acid tapers above about 80% state of charge, so a full charge runs longer than the bulk figure. The charger and battery makers' instructions govern.",
+    assumptions: [
+      { name: "Charge efficiency", value: "85% default (lead acid); about 99% lithium, entered", source: "Battery University BU-808c" },
+      { name: "Constant current", value: "the charger's rated amps throughout", source: "first principles" },
+    ],
+  },
   "reserve-capacity-amp-hours": {
     formula: "amp_hours = 25 x reserve_capacity_minutes / 60.",
     edition: "BCI / SAE J537 reserve capacity, by name; the battery's published rating and a load test govern.",

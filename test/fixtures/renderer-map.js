@@ -1602,6 +1602,7 @@ export const RENDERER_MAP = {
   "aircraft-weight-balance": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "abyc-dc-wire": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "reserve-capacity-amp-hours": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
+  "battery-charge-time": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "sacrificial-anode-life": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "engine-bmep": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "glidepath-descent-rate": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },

@@ -576,7 +576,7 @@ const _TILES = [
   ["kitchen-sanitizer-ppm", "O"],
   ["drink-abv-dilution", "O"], ["abv-from-gravity", "O"],
   ["overrun-percent", "O"],
-  ["reserve-capacity-amp-hours", "K"],
+  ["reserve-capacity-amp-hours", "K"], ["battery-charge-time", "K"],
   ["floor-area-ratio", "X"],
   ["winch-fleet-angle", "N"],
   ["sacrificial-anode-life", "K"],

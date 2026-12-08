@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2318,
-  "covered_count": 2267,
+  "total_tiles": 2319,
+  "covered_count": 2268,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -111,6 +111,7 @@
     "baseplate-grout-volume",
     "bath-exhaust-fan-sizing",
     "battery-c-rate",
+    "battery-charge-time",
     "battery-hydrogen-vent",
     "battery-inverter-dc-conductor",
     "battery-peak-shaving",

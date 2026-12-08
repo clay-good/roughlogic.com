@@ -1288,7 +1288,7 @@ export const TOOL_MODULES = (() => {
     "aircraft-weight-balance",
     // spec-v517 ABYC E-11 marine DC wire sizing
     "abyc-dc-wire",
-    "reserve-capacity-amp-hours",
+    "reserve-capacity-amp-hours", "battery-charge-time",
     "sacrificial-anode-life",
     "engine-bmep",
     "glidepath-descent-rate",

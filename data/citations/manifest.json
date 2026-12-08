@@ -39,7 +39,7 @@
     {
       "file": "06.json",
       "name": "Tile citations, runtime shard 06 of 64 (generated)",
-      "gzip_size_bytes": 21413
+      "gzip_size_bytes": 21770
     },
     {
       "file": "07.json",
@@ -334,7 +334,7 @@
     "03.json": "52be691576bf7fa53bd54c2dae32f93ee7fb4d42ae473898d30a8901a45d15b1",
     "04.json": "4cd411d3b276bbee40c305aaa4cd96d344dd1712fad35da75625845d87103a49",
     "05.json": "593e908604d00d7c2445f7606a6fae7242db10e8e53f0cb9eb758e2beb91704e",
-    "06.json": "e8d8c903229055fb5933055b25fa5504ef94c27450d7ba24e85b66d0f207d96f",
+    "06.json": "9ffb571dc8ca0d7f56cade5f78c298f70dc84db122c291756310a00796710505",
     "07.json": "83e37646d2dae2a731ad7443c3c3d9dfebf294ef1e2e27f62d99323e308a2498",
     "08.json": "c3cd4645b165fbacffa378643683edc82d77feebfbeecadf7b14dd3ee22687de",
     "09.json": "d82818f4f2eaaf77d15e91311519f11bfa58f5766208448d94eb1ad857068032",

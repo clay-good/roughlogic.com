@@ -8929,6 +8929,26 @@
    "kind": "question"
   },
   {
+   "term": "how long to charge a car battery",
+   "target": "battery-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to charge a 12v battery with a 10 amp charger",
+   "target": "battery-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to charge a deep cycle battery",
+   "target": "battery-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "what size battery for my boat trolling motor",
+   "target": "battery-runtime",
+   "kind": "question"
+  },
+  {
    "term": "how much water does a shower use",
    "target": "household-water-use",
    "kind": "question"

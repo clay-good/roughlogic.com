@@ -63032,3 +63032,11 @@ test("bounds: spec-v2028 computeHouseholdWaterUse pins 134 gal a day and the err
     assert.ok("error" in _hwu2028(bad), JSON.stringify(bad));
   }
 });
+
+import { computeBatteryChargeTime as _bct2029 } from "../../calc-mechanic.js";
+test("bounds: spec-v2029 computeBatteryChargeTime pins 50 Ah back and the error seams", () => {
+  assert.equal(_bct2029({}).ah_to_replace, 50);
+  for (const bad of [{ battery_ah: 0 }, { battery_ah: 10001 }, { start_soc_pct: -1 }, { start_soc_pct: 101 }, { target_soc_pct: 50 }, { target_soc_pct: 101 }, { charger_amps: 0 }, { charger_amps: 1001 }, { efficiency_pct: 0 }, { efficiency_pct: 101 }]) {
+    assert.ok("error" in _bct2029(bad), JSON.stringify(bad));
+  }
+});

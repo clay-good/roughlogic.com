@@ -153,6 +153,7 @@
     {"term":"what size wire for 60 amp subpanel","target":"conductor-size-for-amps","kind":"question"},
     {"term":"nec ampacity chart","target":"conductor-size-for-amps","kind":"question"},
     {"term":"table 310.16","target":"conductor-size-for-amps","kind":"question"},
+    {"term":"what size battery for my boat trolling motor","target":"battery-runtime","kind":"question"},
     {"term":"how many watts does a window ac use","target":"appliance-energy-cost","kind":"question"},
     {"term":"how many lumens do i need for a kitchen","target":"lumen-method","kind":"question"},
     {"term":"how many light fixtures for a room footcandles","target":"lumen-method","kind":"question"},

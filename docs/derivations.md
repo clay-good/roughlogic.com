@@ -2935,6 +2935,7 @@ cross-check.
 | calc-mechanic.js | `computeAlternatorChargingLoad` | `{ total_load_a = 0, alternator_a = 0, idle_frac = 0.5, cruise_frac = 0.9 } = {}` | _ | _ | _ |
 | calc-mechanic.js | `computeAnchorRodeScope` | `{ water_depth_ft = 0, bow_height_ft = 0, scope_ratio = 7, boat_loa_ft = 0 } = {}` | _ | _ | _ |
 | calc-mechanic.js | `computeBandBrakeTorque` | `{ slack_tension_lbf = 0, wrap_angle_deg = 0, friction_coefficient = 0, drum_r...` | _ | _ | _ |
+| calc-mechanic.js | `computeBatteryChargeTime` | `{ battery_ah = 100, start_soc_pct = 50, target_soc_pct = 100, charger_amps = ...` | _ | _ | _ |
 | calc-mechanic.js | `computeBeltDeflectionTension` | `{ center_distance_in = 0, large_sheave_dia_in = 0, small_sheave_dia_in = 0, m...` | _ | _ | _ |
 | calc-mechanic.js | `computeBoltStretch` | `{ diameter_in = 0, grip_length_in = 0, stretch_thou = 0, material = "steel", ...` | _ | _ | _ |
 | calc-mechanic.js | `computeBrakePadLife` | `{ vehicle_weight_lb = 0, speed_delta_mph = 0, stops_per_mile = 0.4, pad_thick...` | _ | _ | _ |
@@ -3989,7 +3990,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2573.
+Row count: 2574.
 
 <!-- END function-corpus-v14 -->
 
@@ -5767,7 +5768,7 @@ per spec-v14 §13.1 second paragraph.
 | `truck-swept-path-width` | Swept-Path Width (Turn Lane Occupancy) | AASHTO Green Book (swept-path width =...; OT = 50 - sqrt(2500 - (400 + 1600)) = 50 - sqrt(500) = 50... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `warehouse-cube-utilization` | Storage Position Count and Cube Utilisation | Project (first-principles); layout drawings and the slotting policy govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 
-### Group K Mechanic (176 tiles)
+### Group K Mechanic (177 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5787,6 +5788,7 @@ per spec-v14 §13.1 second paragraph.
 | `band-brake-torque` | Band Brake / Capstan Torque | Project (first-principles); T1 = T2 e^(mu theta) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 | `band-saw-blade-pitch` | Band Saw Blade Pitch, Speed, and Cut Time | Project (first-principles); three to twenty-four teeth in the cut | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `barge-draft-displacement` | Barge Draft, Displacement, and Deck Load | Project (first-principles); the barge's capacity plan and load line govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
+| `battery-charge-time` | Battery Charge Time | Battery University; lead acid coulombic efficiency about 85%; 100 Ah, 50% to ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `bearing-defect-frequencies` | Rolling-Element Bearing Defect Frequencies | Project (first-principles); the bearing manufacturer published frequencies and a qual... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `bearing-equivalent-load` | Rolling-Bearing Dynamic Equivalent Load P (ISO 281) | Project (first-principles); P = X Fr + Y Fa | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `bearing-l10-life` | Rolling-Bearing L10 Rating Life (ISO 281) | ISO 281 basic rating life; spec-v504 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
@@ -6480,6 +6482,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2318. Fixture-covered or reference-cadence: 2318 / 2318.
+Tile count: 2319. Fixture-covered or reference-cadence: 2319 / 2319.
 
 <!-- END tile-index-v14 -->

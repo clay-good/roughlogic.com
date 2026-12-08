@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "a909359dfe711851",
+      "sha": "3c7a96929569a4d1",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "3204229620d5ba1f",
+      "sha": "6648b2134c36b888",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "f34a54f96bcc8b55",
+      "sha": "d228d2c629d8fb29",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "c23926087e552d47",
+      "sha": "b9bb869bfa0c589e",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "1c0cdf1c34376db4",
+      "sha": "da0de4552cdf8db5",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "62c43b003a9e798a",
+      "sha": "97516289214a2ff0",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "5c05c71b6f8f83d7",
+      "sha": "987fede4ba0b4661",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "f52831f0f3399aa9",
+      "sha": "9026ca326b373153",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "c85d60a1fcd3ee77",
+      "sha": "4e2b66d756cfedc2",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "4edb3b060accfe73",
+      "sha": "39807c7c37f70292",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "b44e7962caeb5cf1",
+      "sha": "42eddd73a954d096",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "fa831c77b48cab61",
+      "sha": "e02bf5ad6b49d526",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "7ec96b0018c47446",
+      "sha": "3ef31fbb25f582e8",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "7f1d7a06255501b7",
+      "sha": "81a0418ea6dc0bb5",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "8856d6220089757a",
+      "sha": "2a346660ea00b072",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "8186d85a914f562c",
+      "sha": "5c0e2d87a4cd298f",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "d9f999f45f55a851",
+      "sha": "c35c794651adff35",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "d177d387c9a1f6d8",
+      "sha": "f40907c9001f4687",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "4f07e0b32729f4bf",
+      "sha": "557b148d3e88ed16",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "8cb80a2df064888c",
+      "sha": "31c78a69c1c2e443",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "7054ce2e619044ae",
+      "sha": "d4c4affac395002d",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "ba108e47681622c5",
+      "sha": "fd63f21469224361",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "21fe466207d52e9b",
+      "sha": "a3b4f58a564d81d3",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "aa3601c8df490f15",
+      "sha": "53ca14e945ecd4a5",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -474,8 +474,8 @@
       "date": "2026-10-17"
     },
     "/tools/ballnose-scallop-height/": {
-      "sha": "b15e99261ad4e943",
-      "date": "2026-10-17"
+      "sha": "15d7f117c1087af3",
+      "date": "2026-12-08"
     },
     "/tools/baluster-picket-count/": {
       "sha": "419ddbe51bb10b96",
@@ -544,6 +544,10 @@
     "/tools/battery-c-rate/": {
       "sha": "9d58482f7dc8e24f",
       "date": "2026-10-17"
+    },
+    "/tools/battery-charge-time/": {
+      "sha": "2217edae8e5f1d7f",
+      "date": "2026-12-08"
     },
     "/tools/battery-hydrogen-vent/": {
       "sha": "4aed4543bff57272",
@@ -5958,8 +5962,8 @@
       "date": "2026-10-17"
     },
     "/tools/projectile-range/": {
-      "sha": "f3aaf152eca886da",
-      "date": "2026-10-17"
+      "sha": "7154adcef7eee0c7",
+      "date": "2026-12-08"
     },
     "/tools/projector-brightness/": {
       "sha": "bc06e1ae469029a8",
@@ -8658,8 +8662,8 @@
       "date": "2026-10-17"
     },
     "/tools/turbo-pressure-ratio/": {
-      "sha": "27a41747e99bda8b",
-      "date": "2026-10-17"
+      "sha": "6594102a72c08395",
+      "date": "2026-12-08"
     },
     "/tools/turn-radius-bank/": {
       "sha": "9872394c9d35210f",

@@ -3606,6 +3606,51 @@ MECHANIC_RENDERERS["reserve-capacity-amp-hours"] = _simpleRenderer({
   compute: computeReserveCapacityAmpHours,
  attrs: { min: "0" } });
 
+// ===================== spec-v2029: battery charge time from a charger's amps =====================
+// Amp-hours to put back = capacity x (target - start state of charge); time = that /
+// (charger amps x charge efficiency). Coulombic (charge) efficiency per Battery University
+// BU-808c: lead acid about 85 to 90%, lithium-ion better than 99%. The last 15 to 20% of a
+// lead-acid charge is the absorption stage, where the current tapers, so a full charge runs longer.
+// dims: in { battery_ah: I T, start_soc_pct: dimensionless, target_soc_pct: dimensionless, charger_amps: I, efficiency_pct: dimensionless } out: { ah_to_replace: I T, ah_from_charger: I T, charge_hours: T }
+export function computeBatteryChargeTime({ battery_ah = 100, start_soc_pct = 50, target_soc_pct = 100, charger_amps = 10, efficiency_pct = 85 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const C = Number(battery_ah), S0 = Number(start_soc_pct), S1 = Number(target_soc_pct), A = Number(charger_amps), E = Number(efficiency_pct);
+  if (!(C > 0 && C <= 10000)) return { error: "Battery capacity must be above 0 and at most 10,000 Ah." };
+  if (!(S0 >= 0 && S0 <= 100)) return { error: "Starting state of charge must be from 0 to 100%." };
+  if (!(S1 > S0 && S1 <= 100)) return { error: "Target state of charge must be above the starting charge and at most 100%." };
+  if (!(A > 0 && A <= 1000)) return { error: "Charger current must be above 0 and at most 1,000 A." };
+  if (!(E > 0 && E <= 100)) return { error: "Charge efficiency must be above 0 and at most 100% (about 85 lead acid, 99 lithium)." };
+  const ah_to_replace = C * (S1 - S0) / 100;
+  const ah_from_charger = ah_to_replace / (E / 100);
+  const charge_hours = ah_from_charger / A;
+  if (![ah_to_replace, ah_from_charger, charge_hours].every(Number.isFinite)) return { error: "Charge-time math is not a finite value." };
+  return {
+    ah_to_replace, ah_from_charger, charge_hours,
+    note: "Putting back " + fmt(ah_to_replace, 1) + " Ah at " + fmt(E, 0) + "% charge efficiency takes " + fmt(ah_from_charger, 1) + " Ah from the charger, " + fmt(charge_hours, 1) + " hours at " + fmt(A, 1) + " A. "
+      + "That assumes the charger holds its rated current the whole way. A lead-acid battery accepts full current only to about 80%; the absorption stage above that tapers, so the last 20% can take as long as the first 80, and lead acid should not be charged much faster than about C/10 to C/5. "
+      + "Lithium (LiFePO4) holds a constant current nearly to full at better than 99% efficiency. The charger and battery makers' instructions govern.",
+  };
+}
+export const batteryChargeTimeExample = { inputs: { battery_ah: 100, start_soc_pct: 50, target_soc_pct: 100, charger_amps: 10, efficiency_pct: 85 } };
+
+MECHANIC_RENDERERS["battery-charge-time"] = _simpleRenderer({
+  citation: "Citation: amp-hours to replace = capacity x (target - start) state of charge; time = amp-hours / (charger amps x charge efficiency). Coulombic efficiency per Battery University BU-808c (lead acid about 85 to 90%, lithium-ion better than 99%); lead-acid absorption taper per BU-403.",
+  example: batteryChargeTimeExample.inputs,
+  fields: [
+    { key: "battery_ah", label: "Battery capacity (Ah)", kind: "number", default: 100, attrs: { step: "any", min: "0", max: "10000" } },
+    { key: "start_soc_pct", label: "Starting state of charge (%)", kind: "number", default: 50, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "target_soc_pct", label: "Target state of charge (%)", kind: "number", default: 100, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "charger_amps", label: "Charger output (A)", kind: "number", default: 10, attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "efficiency_pct", label: "Charge efficiency (%; about 85 lead acid, 99 lithium)", kind: "number", default: 85, attrs: { step: "any", min: "0", max: "100" } },
+  ],
+  outputs: [
+    { key: "h", id: "bct-out-h", label: "Charge time", value: (r) => fmt(r.charge_hours, 1) + " hours" },
+    { key: "a", id: "bct-out-a", label: "Amp-hours", value: (r) => fmt(r.ah_to_replace, 1) + " Ah to replace, " + fmt(r.ah_from_charger, 1) + " Ah from the charger" },
+    { key: "n", id: "bct-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeBatteryChargeTime,
+});
+
 // ===================== spec-v786: sacrificial (galvanic) anode service life =====================
 // Faraday's law: an anode's life = the charge it can deliver / the charge it consumes per year.
 // Q (electrochemical capacity, A-h per lb): DNV-RP-B401 Table 10-6 design

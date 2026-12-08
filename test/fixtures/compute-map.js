@@ -1151,6 +1151,7 @@ export const COMPUTE_MAP = {
   "abv-from-gravity": { module: "../../calc-kitchen.js", fn: "computeAbvFromGravity" },
   "overrun-percent": { module: "../../calc-kitchen.js", fn: "computeOverrunPercent" },
   "reserve-capacity-amp-hours": { module: "../../calc-mechanic.js", fn: "computeReserveCapacityAmpHours" },
+  "battery-charge-time": { module: "../../calc-mechanic.js", fn: "computeBatteryChargeTime" },
   "floor-area-ratio": { module: "../../calc-realestate.js", fn: "computeFloorAreaRatio" },
   "winch-fleet-angle": { module: "../../calc-stage.js", fn: "computeWinchFleetAngle" },
   "sacrificial-anode-life": { module: "../../calc-mechanic.js", fn: "computeSacrificialAnodeLife" },
