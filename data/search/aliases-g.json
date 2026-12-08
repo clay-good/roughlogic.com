@@ -143,6 +143,7 @@
     {"term":"btu to tons","target":"unit-converter","kind":"question"},
     {"term":"what size well pump","target":"pump-tdh","kind":"question"},
     {"term":"hourly to salary","target":"hourly-to-salary","kind":"question"},
+    {"term":"how many stepping stones for a path","target":"equal-spacing","kind":"question"},
     {"term":"how many gallons per minute does my well produce","target":"hose-fill-time","kind":"question"},
     {"term":"well flow rate bucket test gpm","target":"hose-fill-time","kind":"question"},
     {"term":"how much rain fell on my roof","target":"rainwater-yield","kind":"question"},

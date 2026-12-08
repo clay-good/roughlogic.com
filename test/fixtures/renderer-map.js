@@ -1725,6 +1725,7 @@ export const RENDERER_MAP = {
   "reference-et0": { module: "../../calc-farmproduction.js", exportName: "FARMPRODUCTION_RENDERERS" },
   "lawn-fertilizer-rate": { module: "../../calc-farmproduction.js", exportName: "FARMPRODUCTION_RENDERERS" },
   "lawn-seed-rate": { module: "../../calc-farmproduction.js", exportName: "FARMPRODUCTION_RENDERERS" },
+  "weed-fabric-edging": { module: "../../calc-farmproduction.js", exportName: "FARMPRODUCTION_RENDERERS" },
   "lime-rate": { module: "../../calc-farmproduction.js", exportName: "FARMPRODUCTION_RENDERERS" },
   "firewood-for-heating": { module: "../../calc-farmproduction.js", exportName: "FARMPRODUCTION_RENDERERS" },
   "gaussian-dispersion-screen": { module: "../../calc-airquality.js", exportName: "AIRQUALITY_RENDERERS" },

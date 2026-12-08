@@ -1553,7 +1553,7 @@ const _TILES = [
   ["wood-stud-wall-takeoff", "E"],
   // spec-v1995: lawn fertilizer product rate (calc-farmproduction.js).
   ["lawn-fertilizer-rate", "L"],
-  ["lawn-seed-rate", "L"],
+  ["lawn-seed-rate", "L"], ["weed-fabric-edging", "L"],
   ["lime-rate", "L"],
   ["firewood-for-heating", "L"],
   // spec-v1996: sensible heat of an airstream (calc-hvacairside.js).

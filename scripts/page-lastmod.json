@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "3c7a96929569a4d1",
+      "sha": "1f00ccb29b08d853",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "6648b2134c36b888",
+      "sha": "c87656fe2d92bd3a",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "d228d2c629d8fb29",
+      "sha": "54e8c261b229cbc8",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "b9bb869bfa0c589e",
+      "sha": "0ce385955d6bd38c",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "da0de4552cdf8db5",
+      "sha": "ff928e38e20321a9",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "97516289214a2ff0",
+      "sha": "b5f5c7e8551fd7e2",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "987fede4ba0b4661",
+      "sha": "d74a879754983f1e",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "9026ca326b373153",
+      "sha": "0580d7f6bae30525",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "4e2b66d756cfedc2",
+      "sha": "092a2749f307a9d2",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "39807c7c37f70292",
+      "sha": "97655269470339fa",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "42eddd73a954d096",
+      "sha": "6604b241c4de53f0",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "e02bf5ad6b49d526",
+      "sha": "645cc71073199adf",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "3ef31fbb25f582e8",
+      "sha": "d9b267bbcf7a3b35",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "81a0418ea6dc0bb5",
+      "sha": "c6fe224d693398bc",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "2a346660ea00b072",
+      "sha": "41dfeb73656a4a18",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "5c0e2d87a4cd298f",
+      "sha": "33f0b261b64cde50",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "c35c794651adff35",
+      "sha": "b8fe3d92da118d0e",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "f40907c9001f4687",
+      "sha": "cf525836008de0a2",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "557b148d3e88ed16",
+      "sha": "26a79483bd334aed",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "31c78a69c1c2e443",
+      "sha": "caa2cfd758bab917",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "d4c4affac395002d",
+      "sha": "d2491d75d3ab3f32",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "fd63f21469224361",
+      "sha": "853434ed1d85a174",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "a3b4f58a564d81d3",
+      "sha": "78e84739bf395185",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "53ca14e945ecd4a5",
+      "sha": "3bb90efeca752338",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -490,8 +490,8 @@
       "date": "2026-10-17"
     },
     "/tools/bandmill-speed-bite/": {
-      "sha": "5bbf695103a723ea",
-      "date": "2026-10-17"
+      "sha": "7c2b63f61adbcb64",
+      "date": "2026-12-08"
     },
     "/tools/bar-nesting/": {
       "sha": "10c4746e035b1b96",
@@ -4402,7 +4402,7 @@
       "date": "2026-10-17"
     },
     "/tools/lawn-fertilizer-rate/": {
-      "sha": "29ada30674d0ad31",
+      "sha": "0204a33c5542b52c",
       "date": "2026-12-08"
     },
     "/tools/lawn-seed-rate/": {
@@ -9012,6 +9012,10 @@
     "/tools/wedge-force/": {
       "sha": "7eeb532de2a6c984",
       "date": "2026-10-17"
+    },
+    "/tools/weed-fabric-edging/": {
+      "sha": "97c41353b6579fc4",
+      "date": "2026-12-08"
     },
     "/tools/weibull-capacity-factor/": {
       "sha": "1cbab61f9541604d",

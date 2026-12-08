@@ -27216,6 +27216,17 @@ export const CITATIONS = {
       { name: "Bag weight", value: "50 lb unless entered", source: "common bag size" },
     ],
   },
+  "weed-fabric-edging": {
+    formula: "strips = 1 if W <= roll width, else ceil((W - overlap) / (roll width - overlap)); fabric = strips x L; rolls = ceil(strips / floor(roll length / L)), or ceil(fabric / roll length) when a strip is longer than a roll; staples = ceil(2(L + W) / spacing) + (strips - 1)(ceil(L / spacing) + 1); edging = 2(L + W), pieces = ceil(edging / piece length).",
+    edition: "Rectangular layout arithmetic (the project's own derivation); overlap and staple spacing are entered from the fabric maker's instructions, no edition cycle.",
+    freeAccess: "The arithmetic is public; overlap, staple spacing, roll size and edging length are entered.",
+    governance: GOVERNANCE.general,
+    editionNote: "A rectangle's perimeter; a curved bed's edge is longer, so measure the curve. The fabric maker's overlap and staple instructions govern.",
+    assumptions: [
+      { name: "Overlap", value: "6 in at seams, entered (6 to 12 typical)", source: "entered" },
+      { name: "Staple spacing", value: "2 ft around the edge and along seams, entered", source: "entered" },
+    ],
+  },
   "lawn-seed-rate": {
     formula: "seed (lb) = area_ft2 / 1,000 x seeding rate (lb per 1,000 sq ft) x share of the full rate / 100; lb per acre = applied rate x 43.56; bags = ceil(seed / bag weight).",
     edition: "Extension new-lawn seeding rates by name: Purdue Turfgrass Science AY-25-W; Penn State Extension, Turfgrass Seed and Seed Mixtures; Ohio State Buckeye Turf; University of Maryland Extension. Overseeding at about half rate: University of Nebraska-Lincoln Extension; Missouri Botanical Garden.",

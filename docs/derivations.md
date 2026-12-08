@@ -2325,6 +2325,7 @@ cross-check.
 | calc-farmproduction.js | `computePivotTimerDepth` | `{ system_flow_gpm = 0, area_acres = 0, revolution_100_hr = 0, timer_pct = 0 }...` | _ | _ | _ |
 | calc-farmproduction.js | `computeReferenceEt0` | `{ latitude_deg = 0, month = "jul", tmax_f = 0, tmin_f = 0 } = {}` | _ | _ | _ |
 | calc-farmproduction.js | `computeTractorBallast` | `{ power_hp = 180, weight_to_power_ratio = 125, current_weight_lb = 18000 } = {}` | _ | _ | _ |
+| calc-farmproduction.js | `computeWeedFabricEdging` | `{ length_ft = 20, width_ft = 6, roll_width_ft = 3, roll_length_ft = 50, overl...` | _ | _ | _ |
 | calc-feeder.js | `computeContinuousLoadOcpd` | `{ l_cont_A = 0, l_noncont_A = 0, rated_100 = false } = {}` | _ | _ | _ |
 | calc-feeder.js | `computeEvChargerThrottle` | `{ aggregate_limit_a = 0, charger_max_a = 0, active_chargers = 0 } = {}` | _ | _ | _ |
 | calc-feeder.js | `computeEvLoadManagementEms` | `{ charger_count = 0, per_charger_a = 0, evems_limit_a = 0, apply_125_setpoint...` | _ | _ | _ |
@@ -3990,7 +3991,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2574.
+Row count: 2575.
 
 <!-- END function-corpus-v14 -->
 
@@ -5950,7 +5951,7 @@ per spec-v14 §13.1 second paragraph.
 | `wheel-offset-backspacing` | Wheel Offset and Backspacing | wheel offset / backspacing conversion...; spec-v510 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `worm-gear-geometry` | Worm and Worm-Wheel Geometry | Machinery's Handbook (worm gearing); lead = 0.5 x 1 = 0.5 in; lead angle = atan(0.5/(pi x 2)) ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 
-### Group L Agriculture (104 tiles)
+### Group L Agriculture (105 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -6058,6 +6059,7 @@ per spec-v14 §13.1 second paragraph.
 | `two-stroke-mix` | Two-Stroke Fuel Mix | First-principles volume arithmetic (s...; 50:1, 1 US gallon -> 2.56 fl oz (75.71 mL) of oil | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `two-stroke-mix-ratio-check` | Two-Stroke Mix Ratio Check | First-principles volume arithmetic (i...; spec-v653 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+5 more) |
 | `vapor-pressure-deficit` | Vapor Pressure Deficit at the Leaf | Project (first-principles); the crop's published VPD band governs | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
+| `weed-fabric-edging` | Weed Barrier Fabric, Staples and Edging | first-principles (rectangular layout ...; 20 x 6 ft bed, 3 x 50 ft fabric, 6 in overlap, 2 ft stapl... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
 ### Group M Water and wastewater (91 tiles)
 
@@ -6482,6 +6484,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2319. Fixture-covered or reference-cadence: 2319 / 2319.
+Tile count: 2320. Fixture-covered or reference-cadence: 2320 / 2320.
 
 <!-- END tile-index-v14 -->

@@ -63040,3 +63040,11 @@ test("bounds: spec-v2029 computeBatteryChargeTime pins 50 Ah back and the error 
     assert.ok("error" in _bct2029(bad), JSON.stringify(bad));
   }
 });
+
+import { computeWeedFabricEdging as _wfe2030 } from "../../calc-farmproduction.js";
+test("bounds: spec-v2030 computeWeedFabricEdging pins 3 strips and the error seams", () => {
+  assert.equal(_wfe2030({}).strips, 3);
+  for (const bad of [{ length_ft: 0 }, { length_ft: 1001 }, { width_ft: 0 }, { roll_width_ft: 0 }, { roll_length_ft: 0 }, { overlap_in: -1 }, { overlap_in: 36 }, { staple_spacing_ft: 0 }, { edging_piece_ft: 0 }]) {
+    assert.ok("error" in _wfe2030(bad), JSON.stringify(bad));
+  }
+});

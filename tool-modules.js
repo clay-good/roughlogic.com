@@ -1371,7 +1371,7 @@ export const TOOL_MODULES = (() => {
     "fertigation-injection-rate", "cattle-heart-girth-weight", "corn-yield-estimate",
     "dressing-percentage", "reference-et0",
     "lawn-fertilizer-rate",
-    "lawn-seed-rate",
+    "lawn-seed-rate", "weed-fabric-edging",
     "lime-rate",
     "firewood-for-heating",
   ]);

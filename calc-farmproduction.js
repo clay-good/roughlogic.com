@@ -1021,6 +1021,66 @@ FARMPRODUCTION_RENDERERS["lawn-seed-rate"] = _r({
   compute: computeLawnSeedRate,
 });
 
+// ===================== spec-v2030: garden bed weed fabric, staples and edging =====================
+// A rectangular bed L x W. Fabric strips run the bed's length, side by side, each
+// overlapping the next: strips = ceil((W - o) / (R - o)) for roll width R and overlap o
+// (1 strip when W <= R). Rolls: whole strips cut from each roll when a strip fits on one,
+// else the strip footage over the roll length. Staples on the perimeter and along each
+// seam at the entered spacing; edging = the perimeter in the entered piece length.
+// dims: in { length_ft: L, width_ft: L, roll_width_ft: L, roll_length_ft: L, overlap_in: L, staple_spacing_ft: L, edging_piece_ft: L } out: { strips: dimensionless, covered_width_ft: L, trim_width_ft: L, fabric_length_ft: L, fabric_area_ft2: L^2, rolls: dimensionless, staples: dimensionless, perimeter_ft: L, edging_pieces: dimensionless }
+export function computeWeedFabricEdging({ length_ft = 20, width_ft = 6, roll_width_ft = 3, roll_length_ft = 50, overlap_in = 6, staple_spacing_ft = 2, edging_piece_ft = 20 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const L = Number(length_ft), W = Number(width_ft), R = Number(roll_width_ft), RL = Number(roll_length_ft), o = Number(overlap_in) / 12, s = Number(staple_spacing_ft), E = Number(edging_piece_ft);
+  if (!(L > 0 && L <= 1000)) return { error: "Bed length must be above 0 and at most 1,000 ft." };
+  if (!(W > 0 && W <= 1000)) return { error: "Bed width must be above 0 and at most 1,000 ft." };
+  if (!(R > 0 && R <= 50)) return { error: "Fabric roll width must be above 0 and at most 50 ft." };
+  if (!(RL > 0 && RL <= 5000)) return { error: "Fabric roll length must be above 0 and at most 5,000 ft." };
+  if (!(o >= 0 && o < R)) return { error: "Overlap must be at least 0 and less than the roll width (6 to 12 in typical)." };
+  if (!(s > 0 && s <= 20)) return { error: "Staple spacing must be above 0 and at most 20 ft." };
+  if (!(E > 0 && E <= 1000)) return { error: "Edging piece length must be above 0 and at most 1,000 ft." };
+  const strips = W <= R + 1e-9 ? 1 : Math.ceil((W - o) / (R - o) - 1e-9);
+  // The lapped strips cover strips x R - (strips - 1) x overlap; the excess over the bed width is trimmed or tucked.
+  const covered_width_ft = strips * R - (strips - 1) * o;
+  const trim_width_ft = covered_width_ft - W;
+  const fabric_length_ft = strips * L;
+  const fabric_area_ft2 = fabric_length_ft * R;
+  const per_roll = Math.floor(RL / L + 1e-9);
+  const rolls = per_roll >= 1 ? Math.ceil(strips / per_roll - 1e-9) : Math.ceil(fabric_length_ft / RL - 1e-9);
+  const perimeter_ft = 2 * (L + W);
+  const staples = Math.ceil(perimeter_ft / s - 1e-9) + (strips - 1) * (Math.ceil(L / s - 1e-9) + 1);
+  const edging_pieces = Math.ceil(perimeter_ft / E - 1e-9);
+  if (![strips, covered_width_ft, trim_width_ft, fabric_length_ft, fabric_area_ft2, rolls, staples, perimeter_ft, edging_pieces].every(Number.isFinite)) return { error: "Bed takeoff math is not a finite value." };
+  return {
+    strips, covered_width_ft, trim_width_ft, fabric_length_ft, fabric_area_ft2, rolls, staples, perimeter_ft, edging_pieces,
+    note: strips + (strips === 1 ? " strip" : " strips") + " of " + fmt(R, 1) + " ft fabric run the " + fmt(L, 1) + " ft length" + (strips > 1 ? ", each lapping the next by " + fmt(o * 12, 0) + " in" : "") + "; "
+      + (per_roll >= 1 ? per_roll + " whole " + (per_roll === 1 ? "strip comes" : "strips come") + " off each " + fmt(RL, 0) + " ft roll. " : "each strip is longer than a roll, so strips are spliced with the same overlap. ")
+      + "Staples go every " + fmt(s, 1) + " ft around the edge and along each seam. Edging follows the " + fmt(perimeter_ft, 1) + " ft perimeter; a curved bed's edge is longer than its rectangle, so measure the curve with a hose or string. "
+      + "Overlap and staple spacing are the fabric maker's instructions; 6 to 12 in and 1 to 3 ft are typical.",
+  };
+}
+export const weedFabricEdgingExample = { inputs: { length_ft: 20, width_ft: 6, roll_width_ft: 3, roll_length_ft: 50, overlap_in: 6, staple_spacing_ft: 2, edging_piece_ft: 20 } };
+FARMPRODUCTION_RENDERERS["weed-fabric-edging"] = _r({
+  citation: "Citation: rectangular layout arithmetic -- strips = ceil((W - overlap) / (roll width - overlap)); rolls from whole strips per roll; staples = perimeter / spacing + seams x (L / spacing + 1); edging pieces = perimeter / piece length. Overlap and staple spacing are entered from the fabric maker's instructions.",
+  example: weedFabricEdgingExample.inputs,
+  fields: [
+    { key: "length_ft", label: "Bed length (ft)", kind: "number", default: 20, attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "width_ft", label: "Bed width (ft)", kind: "number", default: 6, attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "roll_width_ft", label: "Fabric roll width (ft)", kind: "number", default: 3, attrs: { step: "any", min: "0", max: "50" } },
+    { key: "roll_length_ft", label: "Fabric roll length (ft)", kind: "number", default: 50, attrs: { step: "any", min: "0", max: "5000" } },
+    { key: "overlap_in", label: "Overlap at seams (in; 6 to 12 typical)", kind: "number", default: 6, attrs: { step: "any", min: "0", max: "600" } },
+    { key: "staple_spacing_ft", label: "Staple spacing (ft; 1 to 3 typical)", kind: "number", default: 2, attrs: { step: "any", min: "0", max: "20" } },
+    { key: "edging_piece_ft", label: "Edging length per piece or roll (ft)", kind: "number", default: 20, attrs: { step: "any", min: "0", max: "1000" } },
+  ],
+  outputs: [
+    { key: "f", id: "wfe-out-f", label: "Fabric", value: (r) => r.rolls + (r.rolls === 1 ? " roll" : " rolls") + " (" + r.strips + (r.strips === 1 ? " strip, " : " strips, ") + fmt(r.fabric_length_ft, 0) + " ft, " + fmt(r.fabric_area_ft2, 0) + " sq ft)" },
+    { key: "w", id: "wfe-out-w", label: "Width covered", value: (r) => fmt(r.covered_width_ft, 2) + " ft lapped (" + fmt(r.trim_width_ft, 2) + " ft to trim or tuck)" },
+    { key: "s", id: "wfe-out-s", label: "Landscape staples", value: (r) => String(r.staples) },
+    { key: "e", id: "wfe-out-e", label: "Edging", value: (r) => fmt(r.perimeter_ft, 1) + " ft (" + r.edging_pieces + (r.edging_pieces === 1 ? " piece" : " pieces") + ")" },
+    { key: "n", id: "wfe-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeWeedFabricEdging,
+});
+
 // ===================== spec-v2021: lime product rate from a soil test =====================
 // A soil-test lime recommendation is stated for a 100% neutralizing value (CCE,
 // ECCE, ENV or RNV, depending on the lab), so the product rate is the

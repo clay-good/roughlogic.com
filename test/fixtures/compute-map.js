@@ -2421,6 +2421,7 @@ export const COMPUTE_MAP = {
   "work-zone-buffer-space": { module: "../../calc-construction.js", fn: "computeWorkZoneBufferSpace" },
   "wood-stud-wall-takeoff": { module: "../../calc-construction.js", fn: "computeWoodStudWallTakeoff" },
   "lawn-seed-rate": { module: "../../calc-farmproduction.js", fn: "computeLawnSeedRate" },
+  "weed-fabric-edging": { module: "../../calc-farmproduction.js", fn: "computeWeedFabricEdging" },
   "lime-rate": { module: "../../calc-farmproduction.js", fn: "computeLimeRate" },
   "firewood-for-heating": { module: "../../calc-farmproduction.js", fn: "computeFirewoodForHeating" },
   "lawn-fertilizer-rate": { module: "../../calc-farmproduction.js", fn: "computeLawnFertilizerRate" },

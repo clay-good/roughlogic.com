@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2319,
-  "covered_count": 2268,
+  "total_tiles": 2320,
+  "covered_count": 2269,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -2180,6 +2180,7 @@
     "waterline-for-hull-speed",
     "wave-height-fetch",
     "wedge-force",
+    "weed-fabric-edging",
     "weibull-capacity-factor",
     "weir-flow",
     "weir-head-from-flow",
