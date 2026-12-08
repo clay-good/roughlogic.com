@@ -1732,13 +1732,18 @@ function queryIsCuratedAliasFor(query, id, aliases) {
   // meets the phrase "bags of concrete for posts" (2026-12-08). Only a count
   // before a plural; "a 12x14 room" keeps its size.
   const bare = q.replace(/\b\d+(?:\.\d+)?(?:x\d+)?(?:\s+\d+x\d+)?\s+(?=(?:[a-z]+\s+)?[a-z]+s\b)/g, "");
+  // And with a figure out before a unit ABBREVIATION, which the plural rule
+  // above cannot see: "what size pipe for 10 gpm" meets the phrase "what size
+  // pipe for gpm" (2026-12-08). Abbreviations only, never a word that also
+  // reads as a noun, so no curated phrase loses its subject.
+  const bareUnit = q.replace(/\b\d+(?:\.\d+)?\s+(?=(?:gpm|gph|gpd|cfm|cfh|fpm|psi|psig|kw|kwh|mw|mbh|btu|btuh|hp|rpm|mph|va|kva|kvar|ah|awg|seer|ppm|kv)\b)/g, "");
   for (const row of aliases) {
     if (!row || row.target !== id || typeof row.term !== "string") continue;
     const term = row.term.toLowerCase().trim();
     // Containment only for a multi-word phrase: a single curated word is a
     // search term, not a reader's phrasing ("amps" -> breaker-sizing took "how
     // many amps is 3000 watts at 240 volts" from amps-watts-kva, 2026-12-08).
-    if (term && (q === term || (/\s/.test(term) && (q.includes(term) || bare.includes(term))))) return true;
+    if (term && (q === term || (/\s/.test(term) && (q.includes(term) || bare.includes(term) || bareUnit.includes(term))))) return true;
   }
   return false;
 }

@@ -8929,6 +8929,16 @@
    "kind": "question"
   },
   {
+   "term": "what size pipe for gpm",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "what size water line for gpm",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
    "term": "cost to run a ton ac",
    "target": "ac-energy-use",
    "kind": "question"

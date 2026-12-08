@@ -74,6 +74,8 @@
     {"term":"how long should a drain field be","target":"septic-drainfield","kind":"question"},
     {"term":"how long should a leach field be","target":"septic-drainfield","kind":"question"},
     {"term":"how many gpm does a house need","target":"wsfu-demand","kind":"question"},
+    {"term":"what size pipe for gpm","target":"pipe-velocity","kind":"question"},
+    {"term":"what size water line for gpm","target":"pipe-velocity","kind":"question"},
     {"term":"what size pump for","target":"pump-sizing","kind":"question"},
     {"term":"pump size for gpm at feet","target":"pump-sizing","kind":"question"},
     {"term":"how long to heat a water heater","target":"water-heater-recovery","kind":"question"},
