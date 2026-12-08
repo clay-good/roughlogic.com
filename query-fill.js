@@ -41,6 +41,9 @@ import { verifyShard } from "./integrity.js";
 // Each entry is a real spelling people type. Order matters: the more specific
 // patterns run first so `8'6"` is not first mangled by the `3/4"` rule.
 const REWRITES = [
+  // "a 3-ton heat pump", "a 12-foot ladder": a hyphen joins the number to its
+  // unit, and the unit was lost, so the 3 filled a cfm box (2026-12-08).
+  [/\b(\d+(?:\.\d+)?)-([a-z]+)\b/gi, (m, n, u) => (canonicalUnit(u) ? `${n} ${u}` : m)],
   // "100 linear feet" is 100 ft (2026-12-08: board feet left the length empty).
   [/\b(\d+(?:\.\d+)?)\s*(?:linear|lineal|running)\s+(?:feet|foot|ft)\b/gi, (m, n) => `${n} ft long`],
   // A post's nominal size is not a measure: "10 6x6 posts" are 10 posts ("a
@@ -1938,6 +1941,15 @@ export function queryFill(query, rows, opts) {
       if (plain.length === 1 && plain[0].r === 1 && candidates.every((r) => r === plain[0] || r.r !== 1)) candidates = plain;
     }
     if (candidates.length !== 1) return;
+    // A box measured "per" something holds a share, not a whole: "2000 sq ft
+    // lawn" is not the area per sprinkler head (2026-12-08). Not when the word
+    // after the number names some other thing and per, each or every is unsaid.
+    {
+      const nw = text.slice(qty.end).toLowerCase().match(/^\s+([a-z]{3,})\b/);
+      const t = termsByRow.get(candidates[0].d);
+      if (/\bper\b/i.test(candidates[0].l || "") && !/\b(per|each|every|apiece)\b|\//i.test(text) && nw &&
+          !TERM_STOPWORDS.has(nw[1]) && canonicalUnit(nw[1]) === null && !t.has(nw[1]) && !t.has(nw[1].replace(/s$/, ""))) return;
+    }
     // A conversion is the weakest fill there is, so the words right beside the
     // number may veto it: "40 ft wall" is not a mortar joint and "span 12 ft"
     // is not a tributary width (2026-11-16). A neighbouring content word that
