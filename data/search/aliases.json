@@ -8929,6 +8929,51 @@
    "kind": "question"
   },
   {
+   "term": "what is my tire size in inches",
+   "target": "tire-gearing",
+   "kind": "question"
+  },
+  {
+   "term": "how tall is a 285/75r17 tire",
+   "target": "tire-gearing",
+   "kind": "question"
+  },
+  {
+   "term": "what size prop do i need",
+   "target": "prop-pitch-selection",
+   "kind": "question"
+  },
+  {
+   "term": "how much does avgas weigh",
+   "target": "aviation-fuel-weight",
+   "kind": "question"
+  },
+  {
+   "term": "what size wire for a trolling motor",
+   "target": "abyc-dc-wire",
+   "kind": "question"
+  },
+  {
+   "term": "how much air does an impact wrench use",
+   "target": "air-compressor-cfm-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size air hose do i need",
+   "target": "compressed-air-pressure-drop",
+   "kind": "question"
+  },
+  {
+   "term": "how many amp hours do i need for an rv",
+   "target": "off-grid-battery",
+   "kind": "question"
+  },
+  {
+   "term": "how much fuel does a plane burn per hour",
+   "target": "engine-fuel-burn-gph",
+   "kind": "question"
+  },
+  {
    "term": "how many screws for decking",
    "target": "deck-board-takeoff",
    "kind": "question"

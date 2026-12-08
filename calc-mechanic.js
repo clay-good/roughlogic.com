@@ -330,9 +330,13 @@ export const fuelRangeExample = { inputs: { fuel: "gasoline_E10", tank_gal: 18, 
 // diameter in inches; the string is categorical / dimensionless.)
 export function parseTireSize(str) {
   if (typeof str !== "string") return NaN;
-  const s = str.trim().toUpperCase();
-  // Metric: WIDTH/RATIO R RIM (e.g. 285/75R17). Imperial: OD x WIDTH R RIM (33x12.50R17).
-  const metric = s.match(/^P?(\d{2,3})\/(\d{2,3})R(\d{1,2})$/);
+  // Drop a trailing load index and speed rating ("113T", "121/118S"), then
+  // spaces, so "LT265/70 R17 121/118S" reads as LT265/70R17 (added 2026-12-08:
+  // until then only an optional P prefix parsed, so LT, ST and ZR sizes failed).
+  const s = str.trim().toUpperCase().replace(/\s+\d{2,3}(?:\/\d{2,3})?[A-Z]$/, "").replace(/\s+/g, "");
+  // Metric: [P|LT|ST|T] WIDTH/RATIO [Z]R|D|B|- RIM (285/75R17, LT265/70R17).
+  // Imperial: OD x WIDTH R RIM [LT] (33x12.50R17, 35x12.50R20LT).
+  const metric = s.match(/^(?:P|LT|ST|T)?(\d{2,3})\/(\d{2,3})(?:Z?R|D|B|-)(\d{1,2}(?:\.5)?)$/);
   if (metric) {
     const width_mm = parseFloat(metric[1]);
     const ratio = parseFloat(metric[2]);
@@ -340,7 +344,7 @@ export function parseTireSize(str) {
     const sidewall_in = (width_mm * (ratio / 100)) / 25.4;
     return rim_in + 2 * sidewall_in;
   }
-  const imperial = s.match(/^(\d{2}(?:\.\d+)?)X(\d{1,2}(?:\.\d+)?)R(\d{1,2})$/);
+  const imperial = s.match(/^(\d{2}(?:\.\d+)?)X(\d{1,2}(?:\.\d+)?)(?:Z?R|D|B|-)(\d{1,2}(?:\.5)?)(?:LT)?$/);
   if (imperial) {
     return parseFloat(imperial[1]);
   }
@@ -357,8 +361,8 @@ export function computeTireGearing({ original_size = "", new_size = "", axle_rat
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   const od_orig = parseTireSize(original_size);
   const od_new = parseTireSize(new_size);
-  if (!Number.isFinite(od_orig) || od_orig <= 0) return { error: "Original tire size unparseable." };
-  if (!Number.isFinite(od_new) || od_new <= 0) return { error: "New tire size unparseable." };
+  if (!Number.isFinite(od_orig) || od_orig <= 0) return { error: "Original tire size must read like 265/70R17, LT265/70R17 or 33x12.50R17." };
+  if (!Number.isFinite(od_new) || od_new <= 0) return { error: "New tire size must read like 265/70R17, LT265/70R17 or 33x12.50R17." };
   if (!(axle_ratio > 0)) return { error: "Axle ratio must be positive." };
   if (!(top_gear_ratio > 0)) return { error: "Top gear ratio must be positive." };
   if (!(target_rpm > 0)) return { error: "Target RPM must be positive." };

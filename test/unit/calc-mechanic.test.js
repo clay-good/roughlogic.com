@@ -85,6 +85,19 @@ test("Fuel range: every fuel has density", () => { for (const k of Object.keys(F
 test("Tire size: parses metric 285/75R17", () => { assert.ok(close(parseTireSize("285/75R17"), 17 + 2 * (285 * 0.75 / 25.4), 0.01)); });
 test("Tire size: parses imperial 33x12.50R17", () => { assert.equal(parseTireSize("33x12.50R17"), 33); });
 test("Tire size: returns NaN for garbage", () => { assert.ok(Number.isNaN(parseTireSize("hello"))); });
+test("Tire size: reads the sidewall forms people actually type (LT/ST prefix, ZR, a space, a load index, an LT suffix)", () => {
+  // Until 2026-12-08 only an optional P prefix parsed, so every light-truck
+  // (LT), trailer (ST) and Z-rated size was refused as unparseable.
+  const d26570r17 = 17 + 2 * (265 * 0.70 / 25.4); // 31.61 in
+  for (const s of ["LT265/70R17", "265/70ZR17", "265/70 R17", "265/70R17 113T", "lt265/70r17", "T265/70R17", "265/70-17"]) {
+    assert.ok(close(parseTireSize(s), d26570r17, 1e-9), s);
+  }
+  assert.ok(close(parseTireSize("ST225/75R15"), 15 + 2 * (225 * 0.75 / 25.4), 1e-9), "trailer tire");
+  assert.equal(parseTireSize("35x12.50R20LT"), 35);
+  assert.equal(parseTireSize("35X12.50-20"), 35);
+  assert.equal(parseTireSize("31x10.50R15LT 109Q"), 31);
+  for (const bad of ["265/70", "70/265R17x", "LT/70R17", "35x12.50", ""]) assert.ok(Number.isNaN(parseTireSize(bad)), bad);
+});
 test("Tire gearing: example finite", () => { const r = computeTireGearing(tireGearingExample.inputs); assert.ok(r.cruise_mph > 0); assert.ok(r.recommended_axle_ratio > 0); });
 test("Tire gearing: bigger new tire lowers effective ratio", () => { const r = computeTireGearing({ original_size: "265/70R17", new_size: "315/75R17", axle_ratio: 3.55, top_gear_ratio: 0.69, target_rpm: 1800 }); assert.ok(r.effective_new < r.effective_orig); });
 test("Tire gearing: bad original size errors", () => { const r = computeTireGearing({ original_size: "spam", new_size: "285/75R17", axle_ratio: 3.55, top_gear_ratio: 0.69, target_rpm: 1800 }); assert.ok(r.error); });
