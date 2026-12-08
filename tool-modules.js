@@ -1223,7 +1223,7 @@ export const TOOL_MODULES = (() => {
     // spec-v508 diesel exhaust fluid (DEF) consumption and range
     "def-consumption",
     // spec-v913 static rollover threshold
-    "static-rollover-threshold", "truck-startability", "hydroplaning-speed", "tow-payload-check",
+    "static-rollover-threshold", "truck-startability", "hydroplaning-speed", "tow-payload-check", "lease-vs-buy",
   ]);
   // spec-v1874 cap-relief split: the spec-v1377..v1385 trucking field-operations
   // band moved intact from calc-trucking.js.

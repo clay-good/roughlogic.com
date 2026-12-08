@@ -63167,3 +63167,11 @@ test("bounds: spec-v2045 computeBoatPersonsCapacity pins 6 persons and the error
     assert.ok("error" in _bpc2045(bad), JSON.stringify(bad));
   }
 });
+
+import { computeLeaseVsBuy as _lvb2046 } from "../../calc-trucking.js";
+test("bounds: spec-v2046 computeLeaseVsBuy pins the $19,600 lease and the error seams", () => {
+  assert.equal(_lvb2046({}).lease_cost, 19600);
+  for (const bad of [{ vehicle_price: 0 }, { down_payment: -1 }, { down_payment: 35000 }, { apr_pct: -1 }, { apr_pct: 51 }, { loan_months: 0 }, { loan_months: 12.5 }, { lease_monthly: -1 }, { lease_months: 0 }, { lease_months: 121 }, { resale_pct: -1 }, { resale_pct: 151 }]) {
+    assert.ok("error" in _lvb2046(bad), JSON.stringify(bad));
+  }
+});

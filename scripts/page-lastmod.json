@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "4eef976e2a6702d0",
+      "sha": "36120398093c9b4d",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "28e1154f77312a73",
+      "sha": "d0be9e83c630b1d8",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "397a7f445eb9810e",
+      "sha": "0f558e2450ac68ba",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "d4471674d572d0c4",
+      "sha": "96ee43fef65dc1f7",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "ee626874f1f2b2d3",
+      "sha": "8448dca11d991cf0",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "744862d7cd853a1a",
+      "sha": "9c6b3b8f07ad20dd",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "46bc189760996983",
+      "sha": "b205d6b99a086e58",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "fef9af82aad1a7bc",
+      "sha": "98d40e5fa5c6c3a5",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "2d8730a5e23967c3",
+      "sha": "a4addfcc3085e8e7",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "12322c1c897e0fc1",
+      "sha": "b33c69bea41e61c4",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "566763b16e93ba1c",
+      "sha": "3df87777cd45b7de",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "7faa2c967ed4d216",
+      "sha": "b92d6f8cae842779",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "7edeb08ed1198294",
+      "sha": "51d5a5e98e2728e2",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "648737894e719d4b",
+      "sha": "6fc4937e32f07a7a",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "3a57f3ca017503cb",
+      "sha": "cd699c669c941039",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "7d4b5c9c502e4f9e",
+      "sha": "787edacf4117d0cc",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "3fa2206b09aa450b",
+      "sha": "24259d5966d5a8bb",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "e352dec27dada129",
+      "sha": "8743d8f412b4460a",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "f69f6a63fd4aa310",
+      "sha": "9114f1d660f0e821",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "3e8882c1fa5c61aa",
+      "sha": "4bcdcf422129ca75",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "2c442f4235e70233",
+      "sha": "1240c2d4461c5f02",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "2d585e3397c2bbc8",
+      "sha": "01a7439bf50aafd2",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "3a1fb9fe1fb8f42f",
+      "sha": "7dfe27970366f554",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "e1f47c5123626668",
+      "sha": "698ca7ff3aa9e58a",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -4457,6 +4457,10 @@
       "sha": "fae93cf3aa2373a2",
       "date": "2026-11-15"
     },
+    "/tools/lease-vs-buy/": {
+      "sha": "0ec0909ce2636feb",
+      "date": "2026-12-08"
+    },
     "/tools/led-resistor/": {
       "sha": "bb09a734d0ce6747",
       "date": "2026-12-08"
@@ -4606,8 +4610,8 @@
       "date": "2026-11-26"
     },
     "/tools/loan-payment/": {
-      "sha": "ebe62481e4075bea",
-      "date": "2026-10-17"
+      "sha": "113f15df7c5c083c",
+      "date": "2026-12-08"
     },
     "/tools/locate-depth-offset/": {
       "sha": "eae02e39e5f2155b",

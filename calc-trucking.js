@@ -2149,3 +2149,58 @@ TRUCKING_RENDERERS["tow-payload-check"] = _simpleRenderer({
   ],
   compute: computeTowPayloadCheck,
 });
+
+// spec-v2046: lease or buy a vehicle, compared over the lease term. Lease =
+// due at signing + monthly x months + end-of-lease fees. Buy = down payment +
+// the loan payments made during those months + the loan balance still owed -
+// what the vehicle is worth at the end (it is yours to sell or keep).
+// dims: in { vehicle_price: dimensionless, down_payment: dimensionless, apr_pct: dimensionless, loan_months: T, lease_monthly: dimensionless, lease_due_at_signing: dimensionless, lease_months: T, lease_end_fees: dimensionless, resale_pct: dimensionless } out: { loan_payment: dimensionless, loan_balance_at_end: dimensionless, value_at_end: dimensionless, buy_cost: dimensionless, lease_cost: dimensionless, lease_minus_buy: dimensionless }
+export function computeLeaseVsBuy({ vehicle_price = 35000, down_payment = 4000, apr_pct = 6.5, loan_months = 60, lease_monthly = 450, lease_due_at_signing = 3000, lease_months = 36, lease_end_fees = 400, resale_pct = 55 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const price = Number(vehicle_price), down = Number(down_payment), apr = Number(apr_pct), n = Number(loan_months), lm = Number(lease_monthly), sign = Number(lease_due_at_signing), k = Number(lease_months), fees = Number(lease_end_fees), resale = Number(resale_pct);
+  if (!(price > 0 && price <= 10000000)) return { error: "Vehicle price must be more than 0 dollars." };
+  if (!(down >= 0 && down < price)) return { error: "Down payment must be from 0 to less than the price." };
+  if (!(apr >= 0 && apr <= 50)) return { error: "Loan APR must be from 0 to 50%." };
+  if (!(Number.isInteger(n) && n >= 1 && n <= 120)) return { error: "Loan length must be a whole number of months from 1 to 120." };
+  if (!(lm >= 0 && sign >= 0 && fees >= 0)) return { error: "Lease payment, amount due at signing and end fees cannot be negative." };
+  if (!(Number.isInteger(k) && k >= 1 && k <= 120)) return { error: "Lease length must be a whole number of months from 1 to 120." };
+  if (!(resale >= 0 && resale <= 150)) return { error: "Resale value at the end must be from 0 to 150% of the price." };
+  const P = price - down, r = apr / 1200;
+  const loan_payment = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+  const paid = Math.min(k, n);
+  const loan_balance_at_end = paid >= n ? 0 : (r === 0 ? P - loan_payment * paid : P * Math.pow(1 + r, paid) - loan_payment * (Math.pow(1 + r, paid) - 1) / r);
+  const value_at_end = price * resale / 100;
+  const buy_cost = down + loan_payment * paid + loan_balance_at_end - value_at_end;
+  const lease_cost = sign + lm * k + fees;
+  const lease_minus_buy = lease_cost - buy_cost;
+  if (![loan_payment, buy_cost, lease_cost].every(Number.isFinite)) return { error: "Lease and loan math is not a finite value." };
+  const cheaper = Math.abs(lease_minus_buy) < 0.005 ? "the same" : lease_minus_buy > 1e-9 ? "buying" : "leasing";
+  return {
+    loan_payment, loan_balance_at_end, value_at_end, buy_cost, lease_cost, lease_minus_buy,
+    verdict: cheaper === "the same" ? "Leasing and buying cost the same over " + k + " months" : "Over " + k + " months " + cheaper + " costs $" + fmt(Math.abs(lease_minus_buy), 0) + " less",
+    note: "Both sides are counted over the same months, the length of the lease. Leasing costs what you hand over: the amount due at signing, every monthly payment, and the end-of-lease fees (disposition, plus any excess-mileage or wear charges). Buying costs the down payment and the loan payments over those months, plus what you still owe, minus what the vehicle is worth then, since you can sell it or keep driving it. Resale value is the swing factor: many vehicles keep 50 to 60% of their price after three years, but check used prices for the model. Not counted: sales tax (charged on the whole price when buying, on the payments in most states when leasing), insurance, maintenance, what the down payment would have earned elsewhere, and the cost of a lease's mileage cap if you drive more.",
+  };
+}
+export const leaseVsBuyExample = { inputs: { vehicle_price: 35000, down_payment: 4000, apr_pct: 6.5, loan_months: 60, lease_monthly: 450, lease_due_at_signing: 3000, lease_months: 36, lease_end_fees: 400, resale_pct: 55 } };
+TRUCKING_RENDERERS["lease-vs-buy"] = _simpleRenderer({
+  citation: "Citation: loan amortization (payment = P x r / (1 - (1 + r)^-n), balance after k payments = P(1 + r)^k - payment x ((1 + r)^k - 1) / r) and a same-term cost comparison; prices, rates and resale value are entered.",
+  example: leaseVsBuyExample.inputs,
+  fields: [
+    { key: "vehicle_price", label: "Vehicle price ($)", kind: "number", default: 35000, attrs: { step: "any", min: "0" } },
+    { key: "down_payment", label: "Down payment if buying ($)", kind: "number", default: 4000, attrs: { step: "any", min: "0" } },
+    { key: "apr_pct", label: "Loan APR (%)", kind: "number", default: 6.5, attrs: { step: "any", min: "0", max: "50" } },
+    { key: "loan_months", label: "Loan length (months)", kind: "number", default: 60, attrs: { step: "1", min: "1", max: "120" } },
+    { key: "lease_monthly", label: "Lease payment ($ per month)", kind: "number", default: 450, attrs: { step: "any", min: "0" } },
+    { key: "lease_due_at_signing", label: "Lease due at signing ($)", kind: "number", default: 3000, attrs: { step: "any", min: "0" } },
+    { key: "lease_months", label: "Lease length (months)", kind: "number", default: 36, attrs: { step: "1", min: "1", max: "120" } },
+    { key: "lease_end_fees", label: "End-of-lease fees ($)", kind: "number", default: 400, attrs: { step: "any", min: "0" } },
+    { key: "resale_pct", label: "Value at the end of the lease term (% of price)", kind: "number", default: 55, attrs: { step: "any", min: "0", max: "150" } },
+  ],
+  outputs: [
+    { key: "v", id: "lvb-out-v", label: "Cheaper", value: (r) => r.verdict },
+    { key: "l", id: "lvb-out-l", label: "Lease cost", value: (r) => "$" + fmt(r.lease_cost, 0) },
+    { key: "b", id: "lvb-out-b", label: "Buy cost, net of resale", value: (r) => "$" + fmt(r.buy_cost, 0) + " (loan $" + fmt(r.loan_payment, 2) + "/mo; still owed $" + fmt(r.loan_balance_at_end, 0) + "; worth $" + fmt(r.value_at_end, 0) + ")" },
+    { key: "n", id: "lvb-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeLeaseVsBuy,
+});

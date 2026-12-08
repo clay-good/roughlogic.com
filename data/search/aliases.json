@@ -8929,6 +8929,26 @@
    "kind": "question"
   },
   {
+   "term": "should i lease or buy a car",
+   "target": "lease-vs-buy",
+   "kind": "question"
+  },
+  {
+   "term": "lease vs buy",
+   "target": "lease-vs-buy",
+   "kind": "question"
+  },
+  {
+   "term": "is it better to lease or buy",
+   "target": "lease-vs-buy",
+   "kind": "question"
+  },
+  {
+   "term": "lease or buy a truck",
+   "target": "lease-vs-buy",
+   "kind": "question"
+  },
+  {
    "term": "how many people can my boat hold",
    "target": "boat-persons-capacity",
    "kind": "question"

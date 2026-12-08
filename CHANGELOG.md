@@ -6,6 +6,7 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **New calculator: Lease or Buy a Vehicle (`lease-vs-buy`, spec-v2046, 2,336th).** Leasing against buying over the lease term: lease = due at signing + payments + end fees; buy = down payment + loan payments over those months + the balance still owed - the vehicle's value then. A $35,000 vehicle, $4,000 down at 6.5% for 60 months, against a $450, 36-month lease with $3,000 down: leasing is about $600 cheaper at 55% resale, buying wins at 60%.
 - **New calculator: How Many People a Boat Can Carry (`boat-persons-capacity`, spec-v2045, 2,335th).** The Coast Guard persons capacity of an outboard boat under 20 ft, 33 CFR 183.41: the plate's maximum weight capacity less motor and controls, dry battery and a full portable tank, then (lb + 32) / 141 rounded to the nearest person. 1,100 lb less 300 lb of machinery is 800 lb: 6 people.
 - **New calculator: Aquarium Gallons and Filled Weight (`aquarium-volume`, spec-v2043, 2,333rd).** What a tank really holds from its outside dimensions, inside length x width x water depth / 231 cu in per gallon, and its filled weight (water at 8.34 lb/gal plus the glass). A 48 x 13 x 21 in tank sold as 55 gal holds about 50.8 gal and weighs about 494 lb full.
 - **New calculator: Pond Liner Size (`pond-liner-size`, spec-v2044, 2,334th).** Liner side = pond side + 2 x deepest depth + 2 x edge overlap. A 10 x 8 ft pond 2 ft deep with 1 ft overlap takes a 16 x 14 ft liner.

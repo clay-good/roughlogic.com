@@ -1765,6 +1765,7 @@ export const COMPUTE_MAP = {
   "smooth-bore-diameter-for-flow": { module: "../../calc-fire.js", fn: "computeSmoothBoreDiameterForFlow" },
   "gcwr-check": { module: "../../calc-trucking.js", fn: "computeGcwrCheck" },
   "tow-payload-check": { module: "../../calc-trucking.js", fn: "computeTowPayloadCheck" },
+  "lease-vs-buy": { module: "../../calc-trucking.js", fn: "computeLeaseVsBuy" },
   "tire-load-check": { module: "../../calc-trucking.js", fn: "computeTireLoadCheck" },
   "chlorine-demand": { module: "../../calc-water.js", fn: "computeChlorineDemand" },
   "dechlorination-dose": { module: "../../calc-water.js", fn: "computeDechlorinationDose" },

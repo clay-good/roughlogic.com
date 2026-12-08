@@ -16492,6 +16492,17 @@ export const CITATIONS = {
       { name: "Not checked", value: "clear width, floor slope, opening force, threshold, hardware, doors in series, the route", source: "stated scope limit" },
     ],
   },
+  "lease-vs-buy": {
+    formula: "loan payment = P r / (1 - (1 + r)^-n), P = price - down, r = APR / 1,200; balance after k = min(lease months, n) payments = P (1 + r)^k - payment ((1 + r)^k - 1) / r; buy = down + payment x k + balance - price x resale %; lease = due at signing + monthly x lease months + end fees.",
+    edition: "Standard loan amortization with the project's own same-term comparison; every price, rate, term and resale value is entered.",
+    freeAccess: "The amortization formula is public (CFPB and Federal Reserve consumer guides explain leasing versus buying).",
+    governance: GOVERNANCE.general,
+    editionNote: "Sales tax, insurance, maintenance, the down payment's opportunity cost and mileage-cap charges are not counted; resale value drives the answer.",
+    assumptions: [
+      { name: "Resale value", value: "55% of price at 36 months, entered", source: "entered (check used prices for the model)" },
+      { name: "End-of-lease fees", value: "$400, entered", source: "entered (disposition fee plus any excess-mileage or wear charges)" },
+    ],
+  },
   "boat-persons-capacity": {
     formula: "persons capacity lb = maximum weight capacity - motor and control weight - dry battery weight - full portable fuel tank weight; persons = round((lb + 32) / 141), one-half rounding up.",
     edition: "33 CFR 183.41 (Persons capacity: Outboard boats) and 183.35 (Maximum weight capacity: Outboard boats), as read on eCFR 2026-12-08.",

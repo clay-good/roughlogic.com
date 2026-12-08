@@ -3847,6 +3847,7 @@ cross-check.
 | calc-trucking.js | `computeHydroplaningSpeed` | `{ tire_pressure_psi = 0 } = {}` | _ | _ | _ |
 | calc-trucking.js | `computeIncoterm` | `{ term = "FOB" }` | _ | _ | _ |
 | calc-trucking.js | `computeInvoiceFactoringCost` | `{ invoice_usd = 0, advance_pct = 90, fee_pct = 3, days_to_pay = 30 } = {}` | _ | _ | _ |
+| calc-trucking.js | `computeLeaseVsBuy` | `{ vehicle_price = 35000, down_payment = 4000, apr_pct = 6.5, loan_months = 60...` | _ | _ | _ |
 | calc-trucking.js | `computeLoadProfitability` | `{ linehaul_revenue = 0, loaded_miles = 0, deadhead_miles = 0, fuel_price = 0,...` | _ | _ | _ |
 | calc-trucking.js | `computeMaintenanceReserve` | `{ tire_set_cost = 0, tire_life_mi = 0, pm_cost = 0, pm_interval_mi = 0, major...` | _ | _ | _ |
 | calc-trucking.js | `computePalletLoadout` | `{ case_length_in = 0, case_width_in = 0, case_height_in = 0, case_weight_lb =...` | _ | _ | _ |
@@ -4006,7 +4007,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2590.
+Row count: 2591.
 
 <!-- END function-corpus-v14 -->
 
@@ -5532,7 +5533,7 @@ per spec-v14 §13.1 second paragraph.
 | `vacuum-lift-reading` | Vacuum Gauge to Drafting Lift Readout | IFSTA / NWCG fire-pump drafting practice; 10 in Hg at sea level -> 11.3 ft of head, 50% of the ~22.... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `water-supply-duration` | Water-Supply Duration | Volume/flow continuity + NFPA 1142 co...; 3000 gal, 250 GPM, no resupply -> 12 min | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
-### Group G Cross-trade (174 tiles)
+### Group G Cross-trade (175 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5605,6 +5606,7 @@ per spec-v14 §13.1 second paragraph.
 | `laundry-cost-per-pound` | Laundry Water, Sewer, and Energy Cost per Pound | Project (first-principles); the utility tariffs, the chemical supplier, and the equip... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `laundry-dryer-evaporation` | Tumble Dryer Evaporation Load and Makeup Air | Project (first-principles); the dryer manufacturer, the adopted mechanical code, and ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `laundry-washer-turns` | Commercial Laundry Washer Capacity and Turns per Day | Project (first-principles); the equipment manufacturer and the applicable laundry sta... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
+| `lease-vs-buy` | Lease or Buy a Vehicle | first-principles (loan amortization; ...; $31,000 at 6.5%/60 mo = $606.55/mo; balance after 36 = $1... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `lfg-flare-capacity` | Landfill Gas Flare Capacity and Destruction | Project (first-principles); the air permit and manufacturer govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `lifeline-tension` | Horizontal Lifeline Tension and Anchorage (OSHA 1926.502) | roughlogic; At midspan, 2 T sin(theta) = W with sin(theta) = s / sqrt... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `lift-bag-sizing` | Underwater Lift Bag Sizing | Project (first-principles); in-water weight = 1,000 (1 - 64/490) = 869.4 lb; bag volu... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
@@ -6514,6 +6516,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2335. Fixture-covered or reference-cadence: 2335 / 2335.
+Tile count: 2336. Fixture-covered or reference-cadence: 2336 / 2336.
 
 <!-- END tile-index-v14 -->
