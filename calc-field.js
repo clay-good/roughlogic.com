@@ -1098,14 +1098,14 @@ export const magneticDeclinationExample = {
 function renderMagneticDeclination(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: Per NOAA / NCEI World Magnetic Model 2025 (WMM 2025), valid 2025-2030. Public domain. Free at ncei.noaa.gov/products/world-magnetic-model. Solar storms, local geological anomalies, and ferrous gear can shift the local field by several degrees beyond the model. The model is not a substitute for a recent compass calibration.";
   attachExampleButton(inputRegion, () => fillExample());
-  const lat = makeNumber("Latitude (deg, -90 to 90)", "md-lat", { step: "any" });
-  const lon = makeNumber("Longitude (deg, -180 to 180)", "md-lon", { step: "any" });
+  const lat = makeNumber("Latitude (deg, -90 to 90)", "md-lat", { step: "any", min: "-90", max: "90" });
+  const lon = makeNumber("Longitude (deg, -180 to 180)", "md-lon", { step: "any", min: "-180", max: "180" });
   const alt = makeNumber("Altitude (km above WGS84 ellipsoid, optional)", "md-alt", { step: "any" });
   const dateWrap = document.createElement("div"); dateWrap.className = "field";
   const dateLab = document.createElement("label"); dateLab.htmlFor = "md-date"; dateLab.textContent = "Date (YYYY-MM-DD)";
   const dateInput = document.createElement("input"); dateInput.type = "text"; dateInput.id = "md-date"; dateInput.autocomplete = "off";
   dateWrap.appendChild(dateLab); dateWrap.appendChild(dateInput);
-  const bearing = makeNumber("Bearing (deg, 0-360, optional)", "md-bearing", { step: "any" });
+  const bearing = makeNumber("Bearing (deg, 0-360, optional)", "md-bearing", { step: "any", min: "0", max: "360" });
   const dir = makeSelect("Bearing direction", "md-dir", [
     { value: "magnetic_to_true", label: "Magnetic -> True" },
     { value: "true_to_magnetic", label: "True -> Magnetic" },

@@ -39,3 +39,19 @@ test("conditional attrs: run() warns past a published bound", async () => {
   const g = await run({ id: "geometry", inputs: { shape: "circle", radius: 2, sector_deg: 400 } });
   assert.ok(g.warnings.some((w) => w.key === "sector_deg" && w.rule === "max"), JSON.stringify(g.warnings));
 });
+
+test("shard attrs: magnetic-declination publishes the bounds its engine enforces", async () => {
+  const { SHARD_ATTRS } = await import("../../mcp/catalog.mjs");
+  const d = await describe({ id: "magnetic-declination" });
+  const byKey = new Map(d.inputs.map((f) => [f.key, f]));
+  for (const [key, at] of Object.entries(SHARD_ATTRS["magnetic-declination"])) {
+    assert.deepEqual(byKey.get(key).attrs, at, key);
+    for (const [lim, past] of [["min", -1], ["max", 1]]) {
+      const inputs = { lat_deg: 39.74, lon_deg: -104.99, date: "2026-06-01", bearing_deg: 90, [key]: Number(at[lim]) + past };
+      const r = await run({ id: "magnetic-declination", inputs });
+      const refused = key === "bearing_deg" ? r.result.bearing_error : r.result.error;
+      assert.ok(refused, key + " past " + lim + " must be refused: " + JSON.stringify(r.result));
+      assert.ok(r.warnings.some((w) => w.key === key && w.rule === lim), key + " " + lim + ": " + JSON.stringify(r.warnings));
+    }
+  }
+});

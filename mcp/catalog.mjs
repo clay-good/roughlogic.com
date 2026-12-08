@@ -297,7 +297,7 @@ function selectValues(field) {
 // page, each measured to be refused by the compute; add them as number fields so
 // the range warning reaches them too. A field the schema already has keeps its own.
 function withConditionalAttrs(id, schema) {
-  const extra = CONDITIONAL_ATTRS[id];
+  const extra = DOOR_ATTRS[id];
   if (!extra) return schema;
   const inputs = schema && Array.isArray(schema.inputs) ? schema.inputs : [];
   const known = new Set(inputs.map((f) => f.key));
@@ -694,7 +694,10 @@ function wrapMagneticDeclination(stub) {
     const bearing = Number(bearing_deg);
     if (bearing_deg !== null && bearing_deg !== undefined && bearing_deg !== "" && Number.isFinite(bearing)) {
       const conv = computeBearingConversion({ declination_deg: r.D, bearing_deg: bearing, direction });
+      // A bearing past 0-360 is refused by the conversion; name the refusal
+      // beside the declination (still valid) rather than drop the bearing silently.
       if (!conv.error) out.converted_bearing_deg = conv.result_deg;
+      else out.bearing_error = conv.error;
     }
     return out;
   };
@@ -939,6 +942,19 @@ function pageCaption(id, key) {
 }
 
 const { CONDITIONAL_KINDS, CONDITIONAL_ATTRS = {} } = await import(new URL("../test/fixtures/conditional-kinds.js", import.meta.url).href);
+// The shard-backed tiles (SHARD_COMPUTES above) are invisible to that
+// generator too: it spies the compute-map entry, and magnetic-declination's is
+// a wiring stub the page never calls. Their page bounds are written here by
+// hand, and test/unit/conditional-attrs.test.js replays each one past its limit
+// against the real engine and expects a refusal.
+export const SHARD_ATTRS = {
+  "magnetic-declination": {
+    lat_deg: { min: "-90", max: "90" },
+    lon_deg: { min: "-180", max: "180" },
+    bearing_deg: { min: "0", max: "360" },
+  },
+};
+const DOOR_ATTRS = { ...CONDITIONAL_ATTRS, ...SHARD_ATTRS };
 
 export async function describe({ id } = {}) {
   const { COMPUTE_MAP, RENDERER_MAP, examples, byId, modCache } = await load();
@@ -1035,8 +1051,8 @@ export async function describe({ id } = {}) {
     // The min/max of those same mode-branch controls, published by the same
     // script only where the compute was measured to refuse a value past them.
     // Merged only where describe() carries no attrs, so a declared bound never moves.
-    if (Array.isArray(out.inputs) && CONDITIONAL_ATTRS[id] && !process.env.ROUGHLOGIC_RAW_KINDS) {
-      const extra = CONDITIONAL_ATTRS[id];
+    if (Array.isArray(out.inputs) && DOOR_ATTRS[id] && !process.env.ROUGHLOGIC_RAW_KINDS) {
+      const extra = DOOR_ATTRS[id];
       out.inputs = out.inputs.map((f) => {
         const key = f && (f.key ?? f.name);
         if (!f || f.attrs || !key || !(key in extra)) return f;
