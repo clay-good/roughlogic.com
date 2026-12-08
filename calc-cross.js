@@ -216,10 +216,7 @@ export const materialCostExample = {
 // dims: in { cost: dimensionless, mode: dimensionless, value: dimensionless } out: { price: dimensionless, margin: dimensionless, margin_percent: dimensionless, markup_percent: dimensionless, profit: dimensionless, selling_price: dimensionless }
 export function computeMarkup({ cost, mode = "markup_percent", value }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
-  // The page's own Mode select opens on "Markup percent", so a caller that
-  // names no mode gets the answer the tile shows first (2026-12-08). Before
-  // this, "cost is 100 and markup is 25 percent" was refused for a mode word
-  // nobody writes.
+  // Mode defaults to the option the page's own select opens on (2026-12-08).
   value = Number(value);
   if (cost <= 0) return { error: "Cost must be positive." };
   if (mode === "markup_percent") {
