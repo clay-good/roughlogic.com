@@ -29,3 +29,12 @@ test("a non-numeric token in a group is rejected", () => {
   const r = compute({ groups_text: "1 2 3\n4 5 6\n7 8 9O" });
   assert.ok(r.error, "9O is not a number");
 });
+
+test("one-way ANOVA: alpha sets the significance cut (2026-12-07)", () => {
+  const base = compute({ groups_text: "1 2 3\n2 3 4\n3 4 5" });
+  // Means 2, 3, 4; SSB = 3 x (1 + 0 + 1) = 6, SSW = 6 x 1 = 6 -> F = (6/2) / (6/6) = 3 on (2, 6) df, p = 0.125.
+  assert.ok(Math.abs(base.f_stat - 3) < 1e-12);
+  assert.equal(base.significant, false);
+  assert.equal(compute({ groups_text: "1 2 3\n2 3 4\n3 4 5", alpha: 0.2 }).significant, true);
+  for (const bad of [0, 1, 2]) assert.ok("error" in compute({ groups_text: "1 2 3\n2 3 4\n3 4 5", alpha: bad }), String(bad));
+});

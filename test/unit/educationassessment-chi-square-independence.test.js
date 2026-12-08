@@ -28,3 +28,13 @@ test("ragged rows are rejected", () => {
   const r = compute({ table_text: "20 30\n30" });
   assert.ok(r.error, "every row needs the same number of columns");
 });
+
+test("chi-square independence: alpha sets the significance cut (2026-12-07)", () => {
+  // 2x2 [[20, 30], [30, 20]]: every expected cell is 25, chi2 = 4 x 25/25 = 4 on 1 df, p = 0.0455.
+  const r = compute({ table_text: "20 30\n30 20" });
+  assert.ok(Math.abs(r.chi_square - 4) < 1e-12);
+  assert.equal(r.alpha, 0.05);
+  assert.equal(r.significant, true);
+  assert.equal(compute({ table_text: "20 30\n30 20", alpha: 0.01 }).significant, false);
+  for (const bad of [0, 1, 1.5, -0.1]) assert.ok("error" in compute({ table_text: "20 30\n30 20", alpha: bad }), String(bad));
+});

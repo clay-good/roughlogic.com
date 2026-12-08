@@ -2116,10 +2116,10 @@ cross-check.
 | calc-edu.js | `renderStatistics` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `roundToSigFigs` | `value, n` | _ | _ | _ |
 | calc-educationassessment.js | `computeCategoryWeightedGrade` | `{ categories = [] } = {}` | _ | _ | _ |
-| calc-educationassessment.js | `computeChiSquareIndependence` | `{ table_text = "" } = {}` | _ | _ | _ |
+| calc-educationassessment.js | `computeChiSquareIndependence` | `{ table_text = "", alpha = 0.05 } = {}` | _ | _ | _ |
 | calc-educationassessment.js | `computeFinalGradeNeeded` | `{ current_pct = 0, final_weight_pct = 0, target_pct = 0 } = {}` | _ | _ | _ |
 | calc-educationassessment.js | `computeOneSampleTTest` | `{ sample_mean = 0, sample_sd = 0, n = 0, hypothesized_mean = 0, tail = "two",...` | _ | _ | _ |
-| calc-educationassessment.js | `computeOneWayAnova` | `{ groups_text = "" } = {}` | _ | _ | _ |
+| calc-educationassessment.js | `computeOneWayAnova` | `{ groups_text = "", alpha = 0.05 } = {}` | _ | _ | _ |
 | calc-educationassessment.js | `computePairedTTest` | `{ mean_diff = 0, sd_diff = 0, n_pairs = 0, tail = "two", alpha = 0.05 } = {}` | _ | _ | _ |
 | calc-educationassessment.js | `computeSpearman` | `{ x_values, y_values, alpha = 0.05 } = {}` | _ | _ | _ |
 | calc-educationassessment.js | `computeTwoProportionZTest` | `{ x1 = 0, n1 = 0, x2 = 0, n2 = 0, tail = "two", alpha = 0.05 } = {}` | _ | _ | _ |

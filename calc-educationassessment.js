@@ -347,8 +347,9 @@ EDUCATIONASSESSMENT_RENDERERS["one-sample-t-test"] = renderOneSampleTTest;
 // within-groups SSW = sum sum (x - mean_i)^2 (df = N-k); F = (SSB/df_b)/(SSW/df_w). The upper-tail p-value
 // comes from the F distribution via the bundled regularized incomplete beta: p = I_{df_w/(df_w+df_b F)}(df_w/2, df_b/2).
 // eta^2 = SSB/SST is the effect size. Verified against scipy.stats.f_oneway.
-// dims: in { groups_text: dimensionless } out: { f_stat: dimensionless, df_between: dimensionless, df_within: dimensionless, p_value: dimensionless, ss_between: dimensionless, ss_within: dimensionless, ms_between: dimensionless, ms_within: dimensionless, eta_squared: dimensionless, groups: dimensionless, n_total: dimensionless }
-export function computeOneWayAnova({ groups_text = "" } = {}) {
+// dims: in { groups_text: dimensionless, alpha: dimensionless } out: { alpha: dimensionless, f_stat: dimensionless, df_between: dimensionless, df_within: dimensionless, p_value: dimensionless, ss_between: dimensionless, ss_within: dimensionless, ms_between: dimensionless, ms_within: dimensionless, eta_squared: dimensionless, groups: dimensionless, n_total: dimensionless }
+export function computeOneWayAnova({ groups_text = "", alpha = 0.05 } = {}) {
+  if (alpha != null && alpha !== "" && !(Number(alpha) > 0 && Number(alpha) < 1)) return { error: "Significance level alpha must be above 0 and below 1 (0.05 typical)." };
   if (typeof groups_text !== "string") return { error: "Provide the group data as text, one group per line." };
   // A token that is not a number ("9O" for 90) was dropped from its group without a word,
   // and a line of nothing but such tokens vanished, until 2026-11-15.
@@ -385,7 +386,8 @@ export function computeOneWayAnova({ groups_text = "" } = {}) {
     f_stat: F, df_between: dfb, df_within: dfw, p_value: p,
     ss_between: ssb, ss_within: ssw, ms_between: msb, ms_within: msw,
     eta_squared: eta2, groups: k, n_total: N,
-    significant: p < 0.05,
+    alpha: alpha === null || alpha === undefined || alpha === "" ? 0.05 : Number(alpha),
+    significant: p < (alpha === null || alpha === undefined || alpha === "" ? 0.05 : Number(alpha)),
     note: "One-way ANOVA, the member the t-test family was missing: it tests whether three or more group means differ by more than chance, the way the two-sample t-test does for two. The total spread is split into between-group variation SSB = sum n_i (mean_i - grand)^2 and within-group variation SSW = sum (x - group mean)^2; F = (SSB/(k-1)) / (SSW/(N-k)) is the ratio of the two, and a large F (small p) says at least one group mean stands out. The p-value is the upper tail of the F distribution with k-1 and N-k degrees of freedom, from the bundled special-function helper. eta^2 = SSB/SST is the share of variance explained (0.01 small, 0.06 medium, 0.14 large). ANOVA assumes roughly normal groups with similar variances and only flags THAT a difference exists, not which pair -- a post-hoc test (Tukey HSD) locates it. A first-principles statistics aid; the study design governs.",
   };
 }
@@ -394,20 +396,28 @@ function renderOneWayAnova(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: one-way ANOVA per OpenIntro Statistics Chapter 7 (comparing many means), by name: F = MSB/MSW with df k-1 and N-k; the F-distribution p-value reuses the bundled regularized-incomplete-beta helper. Verified against scipy.stats.f_oneway. Free at openintro.org.";
   const t = makeTextarea("Groups (one group per line; values separated by spaces or commas)", "anova-t", { placeholder: "88 90 92 85 91\n79 82 80 78 84\n93 95 91 90 94", rows: "5" });
   inputRegion.appendChild(t.wrap);
-  attachExampleButton(inputRegion, () => { t.input.value = "88 90 92 85 91\n79 82 80 78 84\n93 95 91 90 94"; update(); });
+  // Until 2026-12-07 alpha was fixed at 0.05 in the compute itself.
+  const A = makeSelect("Significance level (alpha)", "anova-a", [
+    { value: "0.10", label: "0.10" },
+    { value: "0.05", label: "0.05", selected: true },
+    { value: "0.01", label: "0.01" },
+  ]);
+  inputRegion.appendChild(A.wrap);
+  attachExampleButton(inputRegion, () => { t.input.value = "88 90 92 85 91\n79 82 80 78 84\n93 95 91 90 94"; A.select.value = "0.05"; update(); });
   const oF = makeOutputLine(outputRegion, "F-statistic / df", "anova-out-f");
   const oP = makeOutputLine(outputRegion, "p-value / significance", "anova-out-p");
   const oE = makeOutputLine(outputRegion, "Effect size (eta squared)", "anova-out-e");
   const oNote = makeOutputLine(outputRegion, "Note", "anova-out-note");
   const update = debounce(() => {
-    const r = computeOneWayAnova({ groups_text: t.input.value }); stepsFor(outputRegion, inputRegion, ["groups_text"], r);
+    const r = computeOneWayAnova({ groups_text: t.input.value, alpha: Number(A.select.value) }); stepsFor(outputRegion, inputRegion, ["groups_text", "alpha"], r);
     if (r.error) { oF.textContent = r.error; oP.textContent = ""; oE.textContent = ""; oNote.textContent = ""; return; }
     oF.textContent = "F = " + fmt(r.f_stat, 3) + " (df " + r.df_between + ", " + r.df_within + "); " + r.groups + " " + (r.groups === 1 ? "group" : "groups") + ", N = " + r.n_total;
-    oP.textContent = "p = " + fmt(r.p_value, 4) + " (" + (r.significant ? "significant" : "not significant") + " at 0.05)";
+    oP.textContent = "p = " + fmt(r.p_value, 4) + " (" + (r.significant ? "significant" : "not significant") + " at " + A.select.value + ")";
     oE.textContent = "eta^2 = " + fmt(r.eta_squared, 3);
     oNote.textContent = r.note;
   }, DEBOUNCE_MS);
   t.input.addEventListener("input", update);
+  A.select.addEventListener("change", update);
 }
 EDUCATIONASSESSMENT_RENDERERS["one-way-anova"] = renderOneWayAnova;
 
@@ -418,8 +428,9 @@ EDUCATIONASSESSMENT_RENDERERS["one-way-anova"] = renderOneWayAnova;
 // E[i][j] = row_total_i * col_total_j / N -- so it is a distinct calculation, not the GOF tile: chi2 = sum
 // (O - E)^2/E on df = (r-1)(c-1); p from the bundled chi-square CDF. Cramer's V = sqrt(chi2/(N min(r-1,c-1)))
 // is the effect size. Verified against scipy.stats.chi2_contingency (correction=False for non-2x2 tables).
-// dims: in { table_text: dimensionless } out: { chi_square: dimensionless, df: dimensionless, p_value: dimensionless, cramers_v: dimensionless, rows: dimensionless, cols: dimensionless, n_total: dimensionless, min_expected: dimensionless }
-export function computeChiSquareIndependence({ table_text = "" } = {}) {
+// dims: in { table_text: dimensionless, alpha: dimensionless } out: { alpha: dimensionless, chi_square: dimensionless, df: dimensionless, p_value: dimensionless, cramers_v: dimensionless, rows: dimensionless, cols: dimensionless, n_total: dimensionless, min_expected: dimensionless }
+export function computeChiSquareIndependence({ table_text = "", alpha = 0.05 } = {}) {
+  if (alpha != null && alpha !== "" && !(Number(alpha) > 0 && Number(alpha) < 1)) return { error: "Significance level alpha must be above 0 and below 1 (0.05 typical)." };
   if (typeof table_text !== "string") return { error: "Provide the contingency table as text, one row per line." };
   const rows = table_text.split("\n").map((l) => l.trim()).filter((l) => l.length > 0)
     .map((l) => l.split(/[\s,]+/).map(Number));
@@ -450,7 +461,8 @@ export function computeChiSquareIndependence({ table_text = "" } = {}) {
   return {
     chi_square: chi2, df, p_value: p, cramers_v,
     rows: r, cols: c, n_total: N, min_expected: minExp,
-    significant: p < 0.05, warnings,
+    alpha: alpha === null || alpha === undefined || alpha === "" ? 0.05 : Number(alpha),
+    significant: p < (alpha === null || alpha === undefined || alpha === "" ? 0.05 : Number(alpha)), warnings,
     note: "The chi-square test of independence, the contingency-table member the goodness-of-fit tile is not: it cross-tabulates TWO categorical variables (rows x columns) and tests whether they are related or independent. Unlike goodness-of-fit, which compares one row against an expected distribution you supply, this builds its own expected counts from the margins -- E = row total x column total / grand total, the counts you would see if the variables were unrelated -- then chi2 = sum (observed - expected)^2 / expected on (r-1)(c-1) degrees of freedom. A small p says the two variables ARE associated. Cramer's V = sqrt(chi2/(N min(r-1,c-1))) rates the strength from 0 (no association) to 1. The approximation weakens when an expected cell drops below 5, flagged as a warning. A statistics aid; the study design governs.",
   };
 }
@@ -459,22 +471,30 @@ function renderChiSquareIndependence(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: chi-square test of independence per OpenIntro Statistics Chapter 6 (contingency tables), by name: expected E = row total x col total / N, chi2 = sum (O-E)^2/E on (r-1)(c-1) df; the chi-square CDF reuses the bundled special-function helper. Cramer's V effect size. Verified against scipy.stats.chi2_contingency. Free at openintro.org.";
   const t = makeTextarea("Contingency table (one row per line; cells separated by spaces or commas)", "chi2i-t", { placeholder: "10 20 30\n30 20 10", rows: "4" });
   inputRegion.appendChild(t.wrap);
-  attachExampleButton(inputRegion, () => { t.input.value = "10 20 30\n30 20 10"; update(); });
+  // Until 2026-12-07 alpha was fixed at 0.05 in the compute itself.
+  const A = makeSelect("Significance level (alpha)", "chi2i-a", [
+    { value: "0.10", label: "0.10" },
+    { value: "0.05", label: "0.05", selected: true },
+    { value: "0.01", label: "0.01" },
+  ]);
+  inputRegion.appendChild(A.wrap);
+  attachExampleButton(inputRegion, () => { t.input.value = "10 20 30\n30 20 10"; A.select.value = "0.05"; update(); });
   const oC = makeOutputLine(outputRegion, "Chi-square / df", "chi2i-out-c");
   const oP = makeOutputLine(outputRegion, "p-value / significance", "chi2i-out-p");
   const oV = makeOutputLine(outputRegion, "Cramer's V (effect size)", "chi2i-out-v");
   const oW = makeOutputLine(outputRegion, "Warnings", "chi2i-out-w");
   const oNote = makeOutputLine(outputRegion, "Note", "chi2i-out-note");
   const update = debounce(() => {
-    const rr = computeChiSquareIndependence({ table_text: t.input.value }); stepsFor(outputRegion, inputRegion, ["table_text"], rr);
+    const rr = computeChiSquareIndependence({ table_text: t.input.value, alpha: Number(A.select.value) }); stepsFor(outputRegion, inputRegion, ["table_text", "alpha"], rr);
     if (rr.error) { oC.textContent = rr.error; oP.textContent = ""; oV.textContent = ""; oW.textContent = ""; oNote.textContent = ""; return; }
     oC.textContent = "chi2 = " + fmt(rr.chi_square, 3) + " (df " + rr.df + "); " + rr.rows + "x" + rr.cols + " table, N = " + rr.n_total;
-    oP.textContent = "p = " + fmt(rr.p_value, 4) + " (" + (rr.significant ? "significant" : "not significant") + " at 0.05)";
+    oP.textContent = "p = " + fmt(rr.p_value, 4) + " (" + (rr.significant ? "significant" : "not significant") + " at " + A.select.value + ")";
     oV.textContent = "V = " + fmt(rr.cramers_v, 3);
     oW.textContent = rr.warnings.length ? rr.warnings.join(" ") : "none";
     oNote.textContent = rr.note;
   }, DEBOUNCE_MS);
   t.input.addEventListener("input", update);
+  A.select.addEventListener("change", update);
 }
 EDUCATIONASSESSMENT_RENDERERS["chi-square-independence"] = renderChiSquareIndependence;
 
