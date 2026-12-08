@@ -62967,3 +62967,27 @@ test("bounds: spec-v2023 computeFirewoodForHeating pins 11.36 million Btu a cord
     assert.ok("error" in _ffh2023(bad), JSON.stringify(bad));
   }
 });
+
+// 2026-12-07 impossible-value probe of the tiles that declare no input bound: five
+// statistics computes swapped an out-of-range alpha (1.5) for 0.05 without saying so,
+// and the economizer and ERV computes ran an air enthalpy of -600 Btu/lb.
+import { computeLinearRegression as _lrA, computePearson as _pcA, computeChiSquareGof as _cgA } from "../../calc-edu.js";
+import { computeSpearman as _spA, computeTwoProportionZTest as _tpA } from "../../calc-educationassessment.js";
+import { computeEconomizerEnthalpyChangeover as _ecoH, computeErvTotalEnthalpyRecovery as _ervH } from "../../calc-hvac.js";
+test("bounds: an alpha outside (0, 1) is refused, a blank alpha still means 0.05", () => {
+  const xy = { x_values: "1, 2, 3, 4, 5", y_values: "2, 4, 5, 4, 5" };
+  const cases = [[_lrA, xy], [_pcA, xy], [_spA, xy], [_cgA, { observed: "10, 20, 30", expected: "20, 20, 20" }], [_tpA, { x1: 45, n1: 100, x2: 30, n2: 100 }]];
+  for (const [fn, base] of cases) {
+    for (const a of [1.5, 1, 0, -0.05]) assert.ok("error" in fn({ ...base, alpha: a }), fn.name + " " + a);
+    assert.strictEqual(fn({ ...base, alpha: null }).alpha, 0.05, fn.name);
+    assert.strictEqual(fn({ ...base, alpha: 0.1 }).alpha, 0.1, fn.name);
+  }
+});
+test("bounds: air enthalpy outside -35..200 Btu/lb is refused by the economizer and ERV", () => {
+  for (const h of [-600, -36, 201]) {
+    assert.ok("error" in _ecoH({ h_outdoor: h, h_return: 28 }), String(h));
+    assert.ok("error" in _ervH({ cfm: 1000, effectiveness: 0.7, h_outdoor: h, h_return: 28 }), String(h));
+  }
+  assert.strictEqual(_ecoH({ h_outdoor: 25, h_return: 28 }).enable, true);
+  assert.ok(!("error" in _ervH({ cfm: 1000, effectiveness: 0.7, h_outdoor: -30, h_return: 28 })));
+});

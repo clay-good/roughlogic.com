@@ -210,7 +210,6 @@ export const SIGNED_INPUTS = [
   "product-pull-down-load::t_storage_f",
   "product-pull-down-time::t_storage_f",
   "evaporator-td-dtd::sst_f",
-  "erv-total-enthalpy-recovery::h_outdoor",
   "erv-total-enthalpy-recovery::h_return",
   "density-altitude::field_elevation_ft",
   "density-altitude::oat_f",

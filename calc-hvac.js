@@ -4567,6 +4567,8 @@ export function computeErvTotalEnthalpyRecovery({ cfm = 0, effectiveness = 0, h_
   if (!(q > 0)) return { error: "Ventilation airflow must be positive (cfm)." };
   if (!(eff > 0 && eff <= 1)) return { error: "Effectiveness must be between 0 and 1." };
   if (!Number.isFinite(hoa) || !Number.isFinite(hra)) return { error: "Enter valid enthalpies (Btu/lb)." };
+  // Moist-air enthalpy (0 Btu/lb at 0 F dry air) is about -31 for the coldest air ever recorded and about 120 for saturated air at 120 F.
+  if ([hoa, hra].some((h) => h < -35 || h > 200)) return { error: "Air enthalpy must be from -35 to 200 Btu/lb (moist air, 0 at 0 F dry air); check the units (kJ/kg is about 2.3 times Btu/lb)." };
   const q_total_btuh = 4.5 * q * eff * (hoa - hra);
   const h_supply = hoa - eff * (hoa - hra);
   return {
@@ -4581,8 +4583,8 @@ HVAC_RENDERERS["erv-total-enthalpy-recovery"] = _rEnv({
   fields: [
     { key: "cfm", label: "Ventilation airflow through the ERV (cfm)", kind: "number" , attrs: { min: "0" } },
     { key: "effectiveness", label: "Enthalpy (total-energy) effectiveness (0-1)", kind: "number" , attrs: { min: "0" } },
-    { key: "h_outdoor", label: "Outdoor-air enthalpy (Btu/lb)", kind: "number" },
-    { key: "h_return", label: "Return/exhaust-air enthalpy (Btu/lb)", kind: "number" },
+    { key: "h_outdoor", label: "Outdoor-air enthalpy (Btu/lb)", kind: "number", attrs: { step: "any", min: "-35", max: "200" } },
+    { key: "h_return", label: "Return/exhaust-air enthalpy (Btu/lb)", kind: "number", attrs: { step: "any", min: "-35", max: "200" } },
   ],
   outputs: [
     { key: "q", id: "erv-out-q", label: "Total energy recovered", value: (r) => (r.cooling ? "" : "heating: ") + fmt(Math.abs(r.q_total_btuh), 0) + " Btu/hr" + (r.cooling ? " (cooling recovery)" : "") },
@@ -4729,6 +4731,8 @@ export function computeEconomizerEnthalpyChangeover({ mode = "differential_entha
   const hoa = Number(h_outdoor);
   const hra = Number(h_return);
   if (!Number.isFinite(hoa) || !Number.isFinite(hra)) return { error: "Enter valid enthalpies (Btu/lb)." };
+  // Moist-air enthalpy (0 Btu/lb at 0 F dry air) is about -31 for the coldest air ever recorded and about 120 for saturated air at 120 F.
+  if ([hoa, hra].some((h) => h < -35 || h > 200)) return { error: "Air enthalpy must be from -35 to 200 Btu/lb (moist air, 0 at 0 F dry air); check the units (kJ/kg is about 2.3 times Btu/lb)." };
   if (mode === "differential_enthalpy_drybulb") {
     // ASHRAE 90.1-2013+ Table 6.5.1.1.3: "differential enthalpy with fixed dry-bulb" shuts off when
     // hOA > hRA OR TOA > 75 F (all zones). Added 2026-09-26 (Trane EN 44-2, Table 1).
@@ -4758,8 +4762,8 @@ function _v443renderEconomizerEnthalpyChangeover(inputRegion, outputRegion, cita
     { value: "differential_enthalpy_drybulb", label: "Differential enthalpy + fixed dry-bulb (90.1-2013+)" },
   ]);
   inputRegion.appendChild(mode.wrap);
-  const hoa = makeNumber("Outdoor-air enthalpy (Btu/lb)", "eco-hoa", { step: "any" });
-  const hra = makeNumber("Return-air enthalpy (Btu/lb)", "eco-hra", { step: "any" });
+  const hoa = makeNumber("Outdoor-air enthalpy (Btu/lb)", "eco-hoa", { step: "any", min: "-35", max: "200" });
+  const hra = makeNumber("Return-air enthalpy (Btu/lb)", "eco-hra", { step: "any", min: "-35", max: "200" });
   const toa = makeNumber("Outdoor dry-bulb (°F)", "eco-toa", { step: "any" });
   const sp = makeNumber("Fixed high-limit setpoint (°F)", "eco-sp", { step: "any" });
   for (const f of [hoa, hra, toa, sp]) inputRegion.appendChild(f.wrap);

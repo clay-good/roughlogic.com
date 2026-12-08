@@ -480,6 +480,7 @@ function _averageRanks(arr) {
 }
 // dims: in { x_values: dimensionless, y_values: dimensionless, alpha: dimensionless } out: { n: dimensionless, rho: dimensionless, rho_squared: dimensionless, df: dimensionless, t: dimensionless, p_value: dimensionless, alpha: dimensionless }
 export function computeSpearman({ x_values, y_values, alpha = 0.05 } = {}) {
+  if (alpha != null && alpha !== "" && !(Number(alpha) > 0 && Number(alpha) < 1)) return { error: "Significance level alpha must be above 0 and below 1 (0.05 typical)." };
   { const bad = (raw) => Array.isArray(raw) ? raw.some((v) => !Number.isFinite(v)) : typeof raw === "string" && raw.split(/[\s,]+/).some((tok) => tok !== "" && !Number.isFinite(Number(tok)));
     if (bad(x_values) || bad(y_values)) return { error: "Every entry must be a number; a non-numeric entry would be dropped from one series and shift the pairing." }; }
   const xs = Array.isArray(x_values) ? x_values.filter(Number.isFinite) : parseNumberList(x_values);
@@ -549,6 +550,7 @@ EDUCATIONASSESSMENT_RENDERERS["spearman-rank-correlation"] = renderSpearman;
 // statsmodels.stats.proportion.proportions_ztest (pooled).
 // dims: in { x1: dimensionless, n1: dimensionless, x2: dimensionless, n2: dimensionless, tail: dimensionless, alpha: dimensionless } out: { p1: dimensionless, p2: dimensionless, diff: dimensionless, z_stat: dimensionless, p_value: dimensionless, alpha: dimensionless, ci_high: dimensionless, ci_low: dimensionless, pooled_p: dimensionless }
 export function computeTwoProportionZTest({ x1 = 0, n1 = 0, x2 = 0, n2 = 0, tail = "two", alpha = 0.05 } = {}) {
+  if (alpha != null && alpha !== "" && !(Number(alpha) > 0 && Number(alpha) < 1)) return { error: "Significance level alpha must be above 0 and below 1 (0.05 typical)." };
   const s1 = Number(x1), t1 = Number(n1), s2 = Number(x2), t2 = Number(n2);
   if (![s1, t1, s2, t2].every(Number.isFinite)) return { error: "Successes and totals must be finite numbers." };
   if (!(t1 > 0) || !(t2 > 0)) return { error: "Each group total n must be positive." };

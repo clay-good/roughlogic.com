@@ -1712,6 +1712,7 @@ export function renderPeriodicElement(inputRegion, outputRegion, citationEl) {
 
 // dims: in { x_values: dimensionless, y_values: dimensionless, predict_x: dimensionless, alpha: dimensionless } out: { slope: dimensionless, intercept: dimensionless, r2: dimensionless, rse: dimensionless, alpha: dimensionless, df: dimensionless, p_value: dimensionless, n: dimensionless, predict_x: dimensionless, predicted_y: dimensionless, r: dimensionless, rss: dimensionless, slope_se: dimensionless, t: dimensionless }
 export function computeLinearRegression({ x_values, y_values, predict_x = null, alpha = 0.05 }) {
+  if (alpha != null && alpha !== "" && !(Number(alpha) > 0 && Number(alpha) < 1)) return { error: "Significance level alpha must be above 0 and below 1 (0.05 typical)." };
   if (_hasBadToken(x_values) || _hasBadToken(y_values)) return { error: _BAD_TOKEN_ERROR };
   const xs = Array.isArray(x_values) ? x_values.filter(Number.isFinite) : parseNumberList(x_values);
   const ys = Array.isArray(y_values) ? y_values.filter(Number.isFinite) : parseNumberList(y_values);
@@ -1849,6 +1850,7 @@ function _pearsonStrength(absr) {
 
 // dims: in { x_values: dimensionless, y_values: dimensionless, alpha: dimensionless } out: { r: dimensionless, r2: dimensionless, t: dimensionless, p_value: dimensionless, alpha: dimensionless, df: dimensionless, n: dimensionless }
 export function computePearson({ x_values, y_values, alpha = 0.05 }) {
+  if (alpha != null && alpha !== "" && !(Number(alpha) > 0 && Number(alpha) < 1)) return { error: "Significance level alpha must be above 0 and below 1 (0.05 typical)." };
   if (_hasBadToken(x_values) || _hasBadToken(y_values)) return { error: _BAD_TOKEN_ERROR };
   const xs = Array.isArray(x_values) ? x_values.filter(Number.isFinite) : parseNumberList(x_values);
   const ys = Array.isArray(y_values) ? y_values.filter(Number.isFinite) : parseNumberList(y_values);
@@ -1951,6 +1953,7 @@ export function renderPearson(inputRegion, outputRegion, citationEl) {
 
 // dims: in { observed: dimensionless, expected_type: dimensionless, alpha: dimensionless } out: { chi_square: dimensionless, df: dimensionless, p_value: dimensionless, alpha: dimensionless, k: dimensionless, min_expected: dimensionless, total_observed: dimensionless }
 export function computeChiSquareGof({ observed, expected, expected_type = "counts", alpha = 0.05 }) {
+  if (alpha != null && alpha !== "" && !(Number(alpha) > 0 && Number(alpha) < 1)) return { error: "Significance level alpha must be above 0 and below 1 (0.05 typical)." };
   if (_hasBadToken(observed) || _hasBadToken(expected)) return { error: _BAD_TOKEN_ERROR };
   if (expected_type !== "counts" && expected_type !== "proportions") return { error: "Expected values are counts or proportions." };
   const obs = Array.isArray(observed) ? observed.filter(Number.isFinite) : parseNumberList(observed);
