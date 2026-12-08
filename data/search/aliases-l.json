@@ -117,6 +117,8 @@
     {"term":"how much water does a lawn need","target":"irrigation-zone-runtime","kind":"question"},
     {"term":"how many tomato plants per square foot","target":"plant-spacing-count","kind":"question"},
     {"term":"how many plants fit in a garden bed","target":"plant-spacing-count","kind":"question"},
+    {"term":"trees per acre spacing","target":"plant-spacing-count","kind":"question"},
+    {"term":"how many trees per acre","target":"plant-spacing-count","kind":"question"},
     {"term":"water for a garden per day","target":"irrigation-requirement","kind":"question"},
     {"term":"how much weed barrier fabric do i need","target":"weed-fabric-edging","kind":"question"},
     {"term":"how much landscape fabric for a garden bed","target":"weed-fabric-edging","kind":"question"},

@@ -1,8 +1,8 @@
 {
- "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2321 of 2321 tiles.",
+ "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2322 of 2322 tiles.",
  "_updated": "2026-09-18",
  "_schema": "Each row: { tile_id, source_publisher, source_title, source_edition_or_year, source_section_or_page, verified_by, verified_on (ISO date), inputs (object), outputs (object: { name: { value, tolerance: { abs?, pct? } } }) }. Tolerance defaults per spec-v10 §5.3: code-table 1 percent or 1 unit-of-least-precision; first-principles 0.5 percent; standard-rounded sizes exact match.",
- "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2321 of 2321 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
+ "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2322 of 2322 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
  "rows": [
   {
    "tile_id": "ohms-law",
@@ -115079,6 +115079,22 @@
    "outputs": {
     "add_r": { "value": 60, "tolerance": { "abs": 0 } },
     "floor_r": { "value": 19, "tolerance": { "abs": 0 } }
+   }
+  },
+  {
+   "tile_id": "tow-payload-check",
+   "source_publisher": "first-principles (weight bookkeeping against the 49 CFR 567.4 GVWR and the manufacturer's GCWR)",
+   "source_title": "payload = GVWR - curb; used = occupants + cargo + tongue; combined = curb + occupants + cargo + trailer",
+   "source_edition_or_year": "49 CFR 567.4 / 571.110 read 2026-12-07",
+   "source_section_or_page": "GVWR 7,000, curb 5,000, GCWR 13,000, 400 + 300 lb, 6,000 lb trailer at 12% = 720 lb tongue, 580 lb payload left, 1,300 lb GCWR left, 7,300 lb max trailer",
+   "verified_by": "rl",
+   "verified_on": "2026-12-07",
+   "inputs": { "gvwr_lb": 7000, "curb_weight_lb": 5000, "gcwr_lb": 13000, "occupants_lb": 400, "cargo_lb": 300, "trailer_weight_lb": 6000, "tongue_pct": 12 },
+   "outputs": {
+    "tongue_lb": { "value": 720, "tolerance": { "abs": 0.001 } },
+    "payload_left_lb": { "value": 580, "tolerance": { "abs": 0.001 } },
+    "gcwr_left_lb": { "value": 1300, "tolerance": { "abs": 0.001 } },
+    "max_trailer_lb": { "value": 7300, "tolerance": { "abs": 0.001 } }
    }
   },
   {

@@ -8929,6 +8929,71 @@
    "kind": "question"
   },
   {
+   "term": "how much weight can my truck carry",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "truck payload",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "payload capacity",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "how much can my truck tow",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "towing capacity",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "how much towing capacity do i need",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "gvwr",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "can my truck pull this trailer",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "suv towing capacity",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "what size inverter do i need",
+   "target": "generator-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "inverter size",
+   "target": "generator-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "trees per acre spacing",
+   "target": "plant-spacing-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many trees per acre",
+   "target": "plant-spacing-count",
+   "kind": "question"
+  },
+  {
    "term": "how much weight can a shelf hold",
    "target": "shelf-load-capacity",
    "kind": "question"

@@ -2090,3 +2090,62 @@ TRUCKING_RENDERERS["hydroplaning-speed"] = _simpleRenderer({
   ],
   compute: computeHydroplaningSpeed,
 });
+
+// spec-v2032 J: pickup / SUV payload and towing check against the door-label
+// ratings (tow-payload-check). The tongue rides on the tow vehicle, so it is
+// payload; the whole trailer counts toward the combined rating.
+// dims: in { gvwr_lb: M, curb_weight_lb: M, gcwr_lb: M, occupants_lb: M, cargo_lb: M, trailer_weight_lb: M, tongue_pct: dimensionless } out: { tongue_lb: M, payload_capacity_lb: M, payload_used_lb: M, payload_left_lb: M, loaded_vehicle_lb: M, combined_lb: M, gcwr_left_lb: M, max_trailer_lb: M, max_trailer_limit: dimensionless, over_gvwr: dimensionless, over_gcwr: dimensionless, verdict: dimensionless }
+export function computeTowPayloadCheck({ gvwr_lb = 7000, curb_weight_lb = 5000, gcwr_lb = 13000, occupants_lb = 400, cargo_lb = 300, trailer_weight_lb = 6000, tongue_pct = 12 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const gvwr = Number(gvwr_lb), curb = Number(curb_weight_lb), gcwr = Number(gcwr_lb), occ = Number(occupants_lb), cargo = Number(cargo_lb), trailer = Number(trailer_weight_lb), pct = Number(tongue_pct);
+  if (!(gvwr > 0 && gvwr <= 30000)) return { error: "GVWR must be more than 0 and at most 30,000 lb (the door-jamb label)." };
+  if (!(curb > 0 && curb < gvwr)) return { error: "Curb weight must be more than 0 and less than the GVWR (lb)." };
+  if (!(gcwr >= gvwr && gcwr <= 80000)) return { error: "GCWR must be at least the GVWR and at most 80,000 lb (the owner's manual or towing guide)." };
+  if (!(occ >= 0 && occ <= 10000)) return { error: "Occupant weight must be from 0 to 10,000 lb." };
+  if (!(cargo >= 0 && cargo <= 30000)) return { error: "Cargo weight must be from 0 to 30,000 lb." };
+  if (!(trailer >= 0 && trailer <= 80000)) return { error: "Trailer weight must be from 0 to 80,000 lb (0 when not towing)." };
+  if (!(pct >= 0 && pct <= 30)) return { error: "Tongue weight must be from 0% to 30% of the trailer." };
+  const tongue_lb = trailer * pct / 100;
+  const payload_capacity_lb = gvwr - curb;
+  const payload_used_lb = occ + cargo + tongue_lb;
+  const payload_left_lb = payload_capacity_lb - payload_used_lb;
+  const loaded_vehicle_lb = curb + payload_used_lb;
+  const combined_lb = curb + occ + cargo + trailer;
+  const gcwr_left_lb = gcwr - combined_lb;
+  const by_gcwr = gcwr - (curb + occ + cargo);
+  const by_payload = pct > 0 ? (payload_capacity_lb - occ - cargo) / (pct / 100) : Infinity;
+  const max_trailer_lb = Math.max(0, Math.min(by_gcwr, by_payload));
+  const max_trailer_limit = by_payload < by_gcwr ? "payload (tongue weight)" : "GCWR";
+  const over_gvwr = loaded_vehicle_lb > gvwr + 1e-9 * Math.abs(gvwr);
+  const over_gcwr = combined_lb > gcwr + 1e-9 * Math.abs(gcwr);
+  if (![payload_left_lb, gcwr_left_lb, max_trailer_lb].every(Number.isFinite)) return { error: "Payload math is not a finite value." };
+  const verdict = over_gvwr || over_gcwr
+    ? "OVER: " + [over_gvwr ? "the loaded truck is " + fmt(-payload_left_lb, 0) + " lb over its GVWR" : "", over_gcwr ? "the rig is " + fmt(-gcwr_left_lb, 0) + " lb over its GCWR" : ""].filter(Boolean).join("; ")
+    : "WITHIN both ratings: " + fmt(payload_left_lb, 0) + " lb of payload and " + fmt(gcwr_left_lb, 0) + " lb of combined rating left";
+  return {
+    tongue_lb, payload_capacity_lb, payload_used_lb, payload_left_lb, loaded_vehicle_lb, combined_lb, gcwr_left_lb, max_trailer_lb, max_trailer_limit, over_gvwr, over_gcwr, verdict,
+    note: "Payload is GVWR minus curb weight, and everything the truck carries uses it: the people, the cargo in the bed or cabin, and the trailer's tongue weight, which rides on the hitch. The combined weight (truck plus the whole trailer) is held to the GCWR. The heaviest trailer is the smaller of the GCWR left after the loaded truck and the trailer whose tongue would use up the remaining payload. GVWR, the axle ratings (GAWR) and the payload placard are on the door-jamb labels; GCWR and the maximum tow rating are in the owner's manual or towing guide. The tow rating, the hitch and receiver ratings and the rear axle rating can each be lower than this answer, and the lowest governs. Weigh the loaded rig at a truck scale to be sure.",
+  };
+}
+export const towPayloadCheckExample = { inputs: { gvwr_lb: 7000, curb_weight_lb: 5000, gcwr_lb: 13000, occupants_lb: 400, cargo_lb: 300, trailer_weight_lb: 6000, tongue_pct: 12 } };
+TRUCKING_RENDERERS["tow-payload-check"] = _simpleRenderer({
+  citation: "Citation: 49 CFR 567.4 (the certification label states GVWR and each GAWR) and 49 CFR 571.110 (FMVSS 110 tire and loading placard: the combined weight of occupants and cargo should never exceed the stated value). Payload = GVWR - curb weight; used = occupants + cargo + tongue weight; combined = curb + occupants + cargo + trailer against the manufacturer's GCWR.",
+  example: towPayloadCheckExample.inputs,
+  fields: [
+    { key: "gvwr_lb", label: "GVWR from the door-jamb label (lb)", kind: "number", default: 7000, attrs: { step: "any", min: "0", max: "30000" } },
+    { key: "curb_weight_lb", label: "Curb weight, empty with full fuel (lb)", kind: "number", default: 5000, attrs: { step: "any", min: "0", max: "30000" } },
+    { key: "gcwr_lb", label: "GCWR from the owner's manual (lb)", kind: "number", default: 13000, attrs: { step: "any", min: "0", max: "80000" } },
+    { key: "occupants_lb", label: "Driver and passengers (lb)", kind: "number", default: 400, attrs: { step: "any", min: "0", max: "10000" } },
+    { key: "cargo_lb", label: "Cargo in the bed and cabin (lb)", kind: "number", default: 300, attrs: { step: "any", min: "0", max: "30000" } },
+    { key: "trailer_weight_lb", label: "Loaded trailer weight (lb, 0 if not towing)", kind: "number", default: 6000, attrs: { step: "any", min: "0", max: "80000" } },
+    { key: "tongue_pct", label: "Tongue weight (% of trailer, 10-15 bumper-pull, 15-25 fifth wheel)", kind: "number", default: 12, attrs: { step: "any", min: "0", max: "30" } },
+  ],
+  outputs: [
+    { key: "v", id: "tpc-out-v", label: "Verdict", value: (r) => r.verdict },
+    { key: "p", id: "tpc-out-p", label: "Payload", value: (r) => fmt(r.payload_used_lb, 0) + " lb used of " + fmt(r.payload_capacity_lb, 0) + " lb (tongue " + fmt(r.tongue_lb, 0) + " lb)" },
+    { key: "c", id: "tpc-out-c", label: "Combined weight", value: (r) => fmt(r.combined_lb, 0) + " lb (" + fmt(Math.abs(r.gcwr_left_lb), 0) + (r.gcwr_left_lb >= 0 ? " lb under" : " lb over") + " the GCWR)" },
+    { key: "m", id: "tpc-out-m", label: "Heaviest trailer with this load", value: (r) => fmt(r.max_trailer_lb, 0) + " lb, limited by the " + r.max_trailer_limit },
+    { key: "n", id: "tpc-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeTowPayloadCheck,
+});

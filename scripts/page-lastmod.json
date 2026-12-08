@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "cd9fb34a29f582c1",
+      "sha": "a0dcc0048b25e1ad",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "a91eb1e62307a928",
+      "sha": "91572ebb9157cfb0",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "bab8223b3c89ed7a",
+      "sha": "5c467e0cf71e141f",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "1f436c3aad522f00",
+      "sha": "36eb64431aa7de1c",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "3de56cd7d9c8dca4",
+      "sha": "fcf286cea6fb335c",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "dfc5d4471085f809",
+      "sha": "c5937a8eb889bcb4",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "b5e5d1dd624d1624",
+      "sha": "d659f8bc4eb7cf31",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "382198a675e3b9c3",
+      "sha": "12b56a4c8d752f92",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "543ac28027ffde60",
+      "sha": "b578a1fecb153753",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "9bf9f1d50438be24",
+      "sha": "dd37b2cb11b21562",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "88a66ae6b9b92fd8",
+      "sha": "1965a23c4db4ee43",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "55f8c7eefd0369ce",
+      "sha": "b6735b68c9667519",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "8d34f7e07f96811b",
+      "sha": "f0062a43f3577c2b",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "2810e11344a01306",
+      "sha": "ba578ff2414c0dbc",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "393c9a1cf51f77a1",
+      "sha": "b07795f2b9f4fde1",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "d7fbe50f46676815",
+      "sha": "77ce7b176eb8e00d",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "0b5421e7358dbfbf",
+      "sha": "787002665482f149",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "11f3076332b9e70d",
+      "sha": "a78b83103effda21",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "0b4a8167126ade1e",
+      "sha": "ecf779790dfb2d74",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "c1e70647131c77b0",
+      "sha": "f0298f1375bd6f3c",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "23da20c25425a442",
+      "sha": "d682295e68ceb0fb",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "5c23616cca843509",
+      "sha": "78ac37d1324bd576",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "9046e1e4eb928ccc",
+      "sha": "716daba2dbd18674",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "9abd877b468f2a5e",
+      "sha": "f050d847bb144d76",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -3470,8 +3470,8 @@
       "date": "2026-10-17"
     },
     "/tools/gcwr-check/": {
-      "sha": "f2436544f2606370",
-      "date": "2026-10-17"
+      "sha": "de59159e10082580",
+      "date": "2026-12-08"
     },
     "/tools/gear-cascade/": {
       "sha": "711458b1ff6a4a2a",
@@ -8432,6 +8432,10 @@
     "/tools/torus-volume/": {
       "sha": "5438027c46d7a7da",
       "date": "2026-10-17"
+    },
+    "/tools/tow-payload-check/": {
+      "sha": "579620b2c8a86d8f",
+      "date": "2026-12-08"
     },
     "/tools/tphc-window/": {
       "sha": "465d87a560eb52ec",

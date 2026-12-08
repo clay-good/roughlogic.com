@@ -153,6 +153,8 @@
     {"term":"what size wire for 60 amp subpanel","target":"conductor-size-for-amps","kind":"question"},
     {"term":"nec ampacity chart","target":"conductor-size-for-amps","kind":"question"},
     {"term":"table 310.16","target":"conductor-size-for-amps","kind":"question"},
+    {"term":"what size inverter do i need","target":"generator-sizing","kind":"question"},
+    {"term":"inverter size","target":"generator-sizing","kind":"question"},
     {"term":"cost to run a fridge","target":"appliance-energy-cost","kind":"question"},
     {"term":"cost to run a space heater","target":"appliance-energy-cost","kind":"question"},
     {"term":"how many amps does my house use","target":"service-load","kind":"question"},

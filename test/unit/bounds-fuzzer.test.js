@@ -63056,3 +63056,11 @@ test("bounds: spec-v2031 computeShelfLoadCapacity pins sag governing and the err
     assert.ok("error" in _slc2031(bad), JSON.stringify(bad));
   }
 });
+
+import { computeTowPayloadCheck as _tpc2032 } from "../../calc-trucking.js";
+test("bounds: spec-v2032 computeTowPayloadCheck pins 580 lb left and the error seams", () => {
+  assert.equal(_tpc2032({}).payload_left_lb, 580);
+  for (const bad of [{ gvwr_lb: 0 }, { gvwr_lb: 30001 }, { curb_weight_lb: 0 }, { curb_weight_lb: 7000 }, { gcwr_lb: 6999 }, { gcwr_lb: 80001 }, { occupants_lb: -1 }, { cargo_lb: -1 }, { trailer_weight_lb: -1 }, { tongue_pct: -1 }, { tongue_pct: 31 }]) {
+    assert.ok("error" in _tpc2032(bad), JSON.stringify(bad));
+  }
+});

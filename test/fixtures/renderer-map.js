@@ -1512,6 +1512,7 @@ export const RENDERER_MAP = {
   "static-rollover-threshold": { module: "../../calc-trucking.js", exportName: "TRUCKING_RENDERERS" },
   "truck-startability": { module: "../../calc-trucking.js", exportName: "TRUCKING_RENDERERS" },
   "hydroplaning-speed": { module: "../../calc-trucking.js", exportName: "TRUCKING_RENDERERS" },
+  "tow-payload-check": { module: "../../calc-trucking.js", exportName: "TRUCKING_RENDERERS" },
   "tiedown-count": { module: "../../calc-truckingfield.js", exportName: "TRUCKINGFIELD_RENDERERS" },
   "kingpin-to-axle": { module: "../../calc-truckingfield.js", exportName: "TRUCKINGFIELD_RENDERERS" },
   "safe-descent-speed": { module: "../../calc-truckingfield.js", exportName: "TRUCKINGFIELD_RENDERERS" },

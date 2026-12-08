@@ -1323,6 +1323,17 @@ export const CITATIONS = {
     ],
   },
 
+  "tow-payload-check": {
+    formula: "tongue = trailer x tongue%; payload = GVWR - curb; used = occupants + cargo + tongue; combined = curb + occupants + cargo + trailer, against GCWR; heaviest trailer = min(GCWR - (curb + occupants + cargo), (payload - occupants - cargo) / tongue%).",
+    edition: "49 CFR 567.4 (certification label: GVWR and GAWR) and 49 CFR 571.110 (FMVSS 110 tire and loading placard), read on eCFR 2026-12-07; GCWR is the manufacturer's rating.",
+    freeAccess: "eCFR publishes both sections free; GCWR and the tow rating are in the owner's manual or the maker's towing guide.",
+    governance: GOVERNANCE.general,
+    editionNote: "The tow rating, hitch and receiver ratings and the rear axle rating (GAWR) can each be lower than this answer; the lowest governs. A truck scale settles what the rig actually weighs.",
+    assumptions: [
+      { name: "Tongue weight", value: "12% of the trailer, entered (10-15% bumper-pull, 15-25% fifth wheel or gooseneck)", source: "common towing guidance; entered" },
+      { name: "Ratings", value: "GVWR, curb weight and GCWR entered from the vehicle's labels and manual", source: "entered" },
+    ],
+  },
   "trailer-tongue-weight": {
     formula: "tongue% = tongue_weight / trailer_gross x 100; target band = 10-15% (conventional) or 15-25% (gooseneck / fifth wheel); target_lb window = gross x band; over_rating when tongue > hitch rating.",
     edition: "Standard towing tongue-weight guidance (NHTSA / SAE J2807; the hitch and vehicle manufacturer ratings), by name.",
