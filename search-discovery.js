@@ -287,7 +287,11 @@ export function normalizeQuery(query) {
   // "6.5 percent" is the number's unit, the same as "6.5%", whose sign the
   // tokenizer drops; left in, "percent" ranked a loan question as debt-to-
   // income (2026-12-08). A "percent" with no number before it stays a word.
-  for (const tok of tokenize(raw.replace(/(\d)\s*(?:percent|pct)\b/g, "$1%"), false)) {
+  // The weight of a nominal size is lumber's weight: "weight of 50 2x6"
+  // ranked rebar first, the size being a digit-led token with no coverage
+  // (2026-12-08). Only beside a weight word: "2x4 studs" stays a wall.
+  const lumberWeight = /\b(?:2x(?:4|6|8|10|12)|4x4)s?\b/.test(raw) && /\b(?:weigh|weighs|weight|heavy)\b/.test(raw) ? " lumber" : "";
+  for (const tok of tokenize(raw.replace(/(\d)\s*(?:percent|pct)\b/g, "$1%") + lumberWeight, false)) {
     const mapped = TOKEN_SYNONYMS.get(tok);
     const expanded = mapped == null ? [tok] : Array.isArray(mapped) ? mapped : [mapped];
     for (const t of expanded) {

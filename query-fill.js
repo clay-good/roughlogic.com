@@ -836,17 +836,20 @@ export function queryFill(query, rows, opts) {
     const inRow = (w) => numberRows.filter((r) => rowUnit(r) === "in" && termsByRow.get(r.d).has(w) &&
       !/\b(dressed|actual)\b/i.test(String(r.l || "")));
     const thick = inRow("thickness"), wide = inRow("width");
-    if (lumber.length === 2 && thick.length === 1 && wide.length === 1 && !inRow("depth").length && thick[0].d !== wide[0].d) {
-      filled[thick[0].d] = String(quantities[lumber[0]].value);
-      filled[wide[0].d] = String(quantities[lumber[1]].value);
-      for (const i of lumber) { suppressed.add(i); claimed.add(i); }
-      // "100 2x4": the number before the size is how many sticks (2026-11-23).
+    // "100 2x4": the number before the size is how many sticks (2026-11-23).
+    const countBefore = () => {
       const before = lumber[0] - 1;
       const counts = numberRows.filter((r) => ["count", "quantity", "pieces"].some((w) => termsByRow.get(r.d).has(w)));
       if (before >= 0 && rawUnitOf(quantities[before], text) === "nominal" && counts.length === 1 && Number.isInteger(Number(quantities[before].value))) {
         filled[counts[0].d] = String(quantities[before].value);
         suppressed.add(before); claimed.add(before);
       }
+    };
+    if (lumber.length === 2 && thick.length === 1 && wide.length === 1 && !inRow("depth").length && thick[0].d !== wide[0].d) {
+      filled[thick[0].d] = String(quantities[lumber[0]].value);
+      filled[wide[0].d] = String(quantities[lumber[1]].value);
+      for (const i of lumber) { suppressed.add(i); claimed.add(i); }
+      countBefore();
     } else if (lumber.length === 2) {
       // A box that asks for the DRESSED size gets the dressed size: PS 20 dry
       // dimension lumber (nominal 2 to 4 thick), 2x12 = 1.5 x 11.25 in
@@ -859,6 +862,7 @@ export function queryFill(query, rows, opts) {
         filled[dt[0].d] = String(DRESSED[t]);
         filled[dw[0].d] = String(DRESSED[w]);
         for (const i of lumber) { suppressed.add(i); claimed.add(i); }
+        countBefore();
       }
     }
   }
@@ -910,7 +914,9 @@ export function queryFill(query, rows, opts) {
     namesAfter = Boolean(tail) && namesRow(tail[1], last).length === 1 && !lead.some((w) => namesRow(w, first).length);
   }
   quantities.forEach((qty, qi) => {
-    if (suppressed.has(qi)) return;
+    // A lumber size is not described by the word after it: "4x4 post" is no
+    // post spacing (2026-12-08).
+    if (suppressed.has(qi) || qty.lumber) return;
     // "3.50 per gallon" fills the one field whose label says "per gallon"
     // (2026-11-23), with or without a unit on the number.
     {
@@ -1111,7 +1117,9 @@ export function queryFill(query, rows, opts) {
       if (!matched) continue;
       // A number the lumber rewrite wrote only fills a field about the stick's size,
       // and never one that asks for the DRESSED size (see the block below).
-      if (qty.lumber && (/\b(dressed|actual)\b/i.test(String(row.l || "")) ||
+      // A stick's size is inches: "4x4 post" never fills a span in feet that
+      // only says "depth" (2026-12-08: deck-beam-post took a 0.33 ft joist span).
+      if (qty.lumber && (/\b(dressed|actual)\b/i.test(String(row.l || "")) || (rowUnit(row) && rowUnit(row) !== "in") ||
           ![...termsByRow.get(row.d)].some((t) => ["nominal", "width", "depth", "thickness", "lumber"].includes(t)))) continue;
       if (valueFor(qty, row, text, labelWords) === null) continue;   // unit disagreement
       // The same in the other direction: "a 40 ft wall 16 on center" names the
