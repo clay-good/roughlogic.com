@@ -8929,6 +8929,36 @@
    "kind": "question"
   },
   {
+   "term": "miles per hour to feet per second",
+   "target": "unit-converter",
+   "kind": "question"
+  },
+  {
+   "term": "mph to kph",
+   "target": "unit-converter",
+   "kind": "question"
+  },
+  {
+   "term": "knots to mph",
+   "target": "unit-converter",
+   "kind": "question"
+  },
+  {
+   "term": "feet per minute to mph",
+   "target": "unit-converter",
+   "kind": "question"
+  },
+  {
+   "term": "km/h to mph",
+   "target": "unit-converter",
+   "kind": "question"
+  },
+  {
+   "term": "convert speed",
+   "target": "unit-converter",
+   "kind": "question"
+  },
+  {
    "term": "how long to fill a pool with a hose",
    "target": "hose-fill-time",
    "kind": "question"

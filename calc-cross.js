@@ -119,6 +119,17 @@ export const UNITS = {
       "ft^3/s": { factor: 28.3168466 },
     },
   },
+  speed: {
+    base: "m/s",
+    units: {
+      "m/s": { factor: 1 },
+      "km/h": { factor: 1000 / 3600 },
+      mph: { factor: 0.44704 },
+      "ft/s": { factor: 0.3048 },
+      "ft/min": { factor: 0.00508 },
+      knot: { factor: 1852 / 3600 },
+    },
+  },
   electrical_voltage: {
     base: "V",
     units: { V: { factor: 1 }, mV: { factor: 0.001 }, kV: { factor: 1000 } },

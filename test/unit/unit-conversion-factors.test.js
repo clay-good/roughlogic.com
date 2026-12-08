@@ -13,7 +13,7 @@
 //   lb = 0.45359237 kg (exact); oz = lb/16; short ton = 2000 lb;
 //   lbf = lb x 9.80665 (standard gravity); kip = 1000 lbf;
 //   btu = 1055.05585262 J (IT); cal = 4.184 J (thermochemical); ft_lb = lbf x ft;
-//   psi = lbf / in^2; hp = 550 ft_lb/s.
+//   psi = lbf / in^2; hp = 550 ft_lb/s; mph = mi/h; knot = 1852 m/h.
 // The temperature-dependent column units (in_h2o, mm_hg, ...) and the factors
 // the code stores pre-rounded (flow, btu_h, ton_refrigeration) are conventions
 // or approximations, not exact definitions, so they are not asserted here.
@@ -40,6 +40,8 @@ const EXACT = {
   mass: { kg: 1, g: 0.001, lb: LB, oz: LB / 16, ton_short: 2000 * LB, tonne_metric: 1000 },
   force: { N: 1, kN: 1000, lbf: LBF, kip: 1000 * LBF },
   energy: { J: 1, kJ: 1000, kWh: 3600000, Wh: 3600, btu: 1055.05585262, cal: 4.184, kcal: 4184, ft_lb: LBF * FT },
+  // mph = mi / 3600 s; ft/min (fpm, duct velocity) = ft / 60 s; knot = 1,852 m / h (international nautical mile).
+  speed: { "m/s": 1, "km/h": 1000 / 3600, mph: MI / 3600, "ft/s": FT, "ft/min": FT / 60, knot: 1852 / 3600 },
 };
 
 const near = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
