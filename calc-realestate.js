@@ -298,8 +298,8 @@ export function renderPITI(inputRegion, outputRegion, citationEl) {
   const P = makeNumber("Loan amount, principal ($)", "piti-p", { step: "any", min: "0" });
   const apr = makeNumber("APR (percent)", "piti-apr", { step: "any", min: "0", max: "30" });
   const yrs = makeNumber("Term (years)", "piti-yrs", { step: "1", min: "1", max: "50", value: "30" });
-  const tax = makeNumber("Annual property tax ($)", "piti-tax", { step: "any", min: "0", value: "0" });
-  const ins = makeNumber("Annual insurance premium ($)", "piti-ins", { step: "any", min: "0", value: "0" });
+  const tax = makeNumber("Annual property tax ($, 0 if none)", "piti-tax", { step: "any", min: "0", value: "0" });
+  const ins = makeNumber("Annual insurance premium ($, 0 if none)", "piti-ins", { step: "any", min: "0", value: "0" });
   const hoa = makeNumber("Monthly HOA ($)", "piti-hoa", { step: "any", min: "0", value: "0" });
   const pmi = makeNumber("Monthly PMI ($)", "piti-pmi", { step: "any", min: "0", value: "0" });
   for (const f of [P, apr, yrs, tax, ins, hoa, pmi]) inputRegion.appendChild(f.wrap);
