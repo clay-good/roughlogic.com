@@ -524,21 +524,28 @@ function renderSpearman(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: Spearman's rank correlation per OpenIntro Statistics (nonparametric association), by name: rho is Pearson's r on the average-tied ranks; two-sided p from t = rho sqrt((n-2)/(1-rho^2)) on n-2 df, reusing the bundled Student-t CDF. Verified against scipy.stats.spearmanr. Free at openintro.org.";
   const X = makeTextarea("X series (values separated by commas, spaces, or new lines)", "spr-x", { placeholder: "1, 2, 3, 4, 5, 6, 7, 8, 9, 10", rows: "3" });
   const Y = makeTextarea("Y series (same count as X)", "spr-y", { placeholder: "3, 1, 4, 1, 5, 9, 2, 6, 5, 8", rows: "3" });
-  for (const f of [X, Y]) inputRegion.appendChild(f.wrap);
-  attachExampleButton(inputRegion, () => { X.input.value = "1, 2, 3, 4, 5, 6, 7, 8, 9, 10"; Y.input.value = "3, 1, 4, 1, 5, 9, 2, 6, 5, 8"; update(); });
+  // Until 2026-12-07 the page fixed alpha at 0.05 and only the agent door could set it.
+  const A = makeSelect("Significance level (alpha)", "spr-a", [
+    { value: "0.10", label: "0.10" },
+    { value: "0.05", label: "0.05", selected: true },
+    { value: "0.01", label: "0.01" },
+  ]);
+  for (const f of [X, Y, A]) inputRegion.appendChild(f.wrap);
+  attachExampleButton(inputRegion, () => { X.input.value = "1, 2, 3, 4, 5, 6, 7, 8, 9, 10"; Y.input.value = "3, 1, 4, 1, 5, 9, 2, 6, 5, 8"; A.select.value = "0.05"; update(); });
   const oR = makeOutputLine(outputRegion, "Spearman rho / strength", "spr-out-r");
   const oP = makeOutputLine(outputRegion, "p-value / significance", "spr-out-p");
   const oW = makeOutputLine(outputRegion, "Warnings", "spr-out-w");
   const oNote = makeOutputLine(outputRegion, "Note", "spr-out-note");
   const update = debounce(() => {
-    const rr = computeSpearman({ x_values: X.input.value || "", y_values: Y.input.value || "" }); stepsFor(outputRegion, inputRegion, ["x_values", "y_values"], rr);
+    const rr = computeSpearman({ x_values: X.input.value || "", y_values: Y.input.value || "", alpha: Number(A.select.value) }); stepsFor(outputRegion, inputRegion, ["x_values", "y_values", "alpha"], rr);
     if (rr.error) { oR.textContent = rr.error; oP.textContent = ""; oW.textContent = ""; oNote.textContent = ""; return; }
     oR.textContent = "rho = " + fmt(rr.rho, 4) + " (" + rr.direction + ", " + rr.strength + "); n = " + rr.n;
-    oP.textContent = rr.perfect_fit ? "p = 0 (perfect monotonic fit)" : "p = " + fmt(rr.p_value, 4) + " (" + (rr.significant ? "significant" : "not significant") + " at 0.05)";
+    oP.textContent = rr.perfect_fit ? "p = 0 (perfect monotonic fit)" : "p = " + fmt(rr.p_value, 4) + " (" + (rr.significant ? "significant" : "not significant") + " at " + A.select.value + ")";
     oW.textContent = rr.warnings.length ? rr.warnings.join(" ") : "none";
     oNote.textContent = rr.note;
   }, DEBOUNCE_MS);
   for (const f of [X.input, Y.input]) f.addEventListener("input", update);
+  A.select.addEventListener("change", update);
 }
 EDUCATIONASSESSMENT_RENDERERS["spearman-rank-correlation"] = renderSpearman;
 

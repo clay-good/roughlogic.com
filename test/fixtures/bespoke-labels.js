@@ -863,7 +863,7 @@ export const BESPOKE_LABELS = {
   "spanline-sag-tension": {"span_ft":"Horizontal span (ft)","load_lb_per_ft":"Uniform load along span (lb/ft)","sag_ft":"Sag at midspan (ft)","point_load_lb":"Point load at midspan (lb, e.g. a litter; 0 if none)"},
   "speaker-70v-line": {"amp_rated_w":"Amplifier rated power (W)","headroom_percent":"Headroom (%)","tap_watts":"Watts per tap (W)","tap_count":"Number of taps","line_voltage_v":"Line voltage","run_length_ft":"Run length (ft, optional)","wire_ohms_per_1000ft":"Wire ohms / 1000 ft (optional)"},
   "speaker-impedance": {"topology":"Wiring topology","z_ohm":"Per-driver nominal impedance (Ohm)","count":"Driver count (series or parallel)","series_per_branch":"Drivers per series branch (series-parallel)","branches":"Parallel branches (series-parallel)","amp_min_ohm":"Amplifier minimum rated load (Ohm; optional)","power_w":"Total amplifier power for split (W; optional)"},
-  "spearman-rank-correlation": {"x_values":"X series (values separated by commas, spaces, or new lines)","y_values":"Y series (same count as X)"},
+  "spearman-rank-correlation": {"x_values":"X series (values separated by commas, spaces, or new lines)","y_values":"Y series (same count as X)","alpha":"Significance level (alpha)"},
   "specific-energy": {"b_ft":"Channel width b (ft)","q_cfs":"Discharge Q (cfs)","y_ft":"Flow depth y (ft)"},
   "spherical-cap-volume": {"sphere_diameter_ft":"Sphere diameter D (ft)","fill_depth_ft":"Fill depth / cap height h (ft)"},
   "spherical-zone-volume": {"base_radius_1_ft":"Lower base radius r1 (ft)","base_radius_2_ft":"Upper base radius r2 (ft)","zone_height_ft":"Zone height h, between the planes (ft)"},
