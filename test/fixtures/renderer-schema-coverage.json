@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2325,
-  "covered_count": 2274,
+  "total_tiles": 2326,
+  "covered_count": 2275,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -1623,6 +1623,7 @@
     "room-absorption-target",
     "room-acoustics",
     "room-cavity-ratio",
+    "room-size-check",
     "root-ball-size-weight",
     "rope-ma",
     "rope-safety-factor",

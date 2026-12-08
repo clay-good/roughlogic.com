@@ -1777,6 +1777,7 @@ cross-check.
 | calc-construction.js | `computeRoofPitch` | `{ rise = null, run = 12, mode = "rise_run" }` | _ | _ | _ |
 | calc-construction.js | `computeRoofUnderlaymentRolls` | `{ roof_area_sf = 2500, roll_coverage_sf = 1000, lap_waste_pct = 10 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeRoofingSquares` | `{ roof_area_ft2 = 0, pitch_rise = 0, shingle_product = "architectural", perim...` | _ | _ | _ |
+| calc-construction.js | `computeRoomSizeCheck` | `{ room_type = "habitable", length_ft = 10, width_ft = 9, ceiling_height_ft = ...` | _ | _ | _ |
 | calc-construction.js | `computeSafetyGlazingCheck` | `{ location = "window", area_sqft, bottom_in, top_in, distance_in, door_relati...` | _ | _ | _ |
 | calc-construction.js | `computeScaffoldGuardrailCheck` | `{ top_rail_height_in = 0, midrail_height_in = 0, toeboard_height_in = 0, topr...` | _ | _ | _ |
 | calc-construction.js | `computeScaffoldLegLoad` | `{ platform_dead_lb = 100, num_workers = 2, worker_lb = 250, material_lb = 500...` | _ | _ | _ |
@@ -3996,7 +3997,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2580.
+Row count: 2581.
 
 <!-- END function-corpus-v14 -->
 
@@ -4797,7 +4798,7 @@ per spec-v14 §13.1 second paragraph.
 | `water-extraction-rate` | Water Extraction Volume, Time, and Waste-Tank Dumps | Project (first-principles); standing + absorbed; wand time = total / gpm | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `wood-emc` | Equilibrium Moisture Content of Wood | USDA Forest Products Laboratory Wood ...; spec-v119 section 2.1 pinned example (textbook ~9.1%) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 
-### Group E Construction (652 tiles)
+### Group E Construction (653 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5226,6 +5227,7 @@ per spec-v14 §13.1 second paragraph.
 | `roof-snow-ice-weight` | Existing Roof Snow and Ice Weight Against Design Load | Project (first-principles); spec-v1910 worked example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `roof-underlayment-rolls` | Roof Underlayment Roll Count | Roofing underlayment roll-count ident...; rolls = ceil(2500*1.10/1000) = ceil(2.75) = 3 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `roofing-squares` | Roofing Squares and Bundles | Project (industry rule of thumb); 2200 ft^2 roof / 6:12 pitch (12% waste) / architectural s... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
+| `room-size-check` | Minimum Room Size and Ceiling Height (IRC R304 / R305) | International Code Council; R304: 70 sq ft and 7 ft for a habitable room other than a... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `rope-safety-factor` | Elevator Suspension Rope Factor of Safety | Project (first-principles); ASME A17.1 speed-dependent minimums named; the minimum is... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `rough-opening-size` | Window / Door Rough Opening Size | US framing convention; slab + 2 in wide / + 2.5 in tall -> 38 x 82.5 RO; header ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `rt-exposure-time` | Radiographic Exposure Time, Unsharpness, and Source Decay | Project (first-principles); the standards named in the tile citation govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
@@ -6494,6 +6496,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2325. Fixture-covered or reference-cadence: 2325 / 2325.
+Tile count: 2326. Fixture-covered or reference-cadence: 2326 / 2326.
 
 <!-- END tile-index-v14 -->

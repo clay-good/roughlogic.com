@@ -8929,6 +8929,51 @@
    "kind": "question"
   },
   {
+   "term": "how big should a bedroom be",
+   "target": "room-size-check",
+   "kind": "question"
+  },
+  {
+   "term": "minimum bedroom size",
+   "target": "room-size-check",
+   "kind": "question"
+  },
+  {
+   "term": "minimum room size",
+   "target": "room-size-check",
+   "kind": "question"
+  },
+  {
+   "term": "minimum ceiling height",
+   "target": "room-size-check",
+   "kind": "question"
+  },
+  {
+   "term": "how tall should a ceiling be",
+   "target": "room-size-check",
+   "kind": "question"
+  },
+  {
+   "term": "attic bedroom ceiling height",
+   "target": "room-size-check",
+   "kind": "question"
+  },
+  {
+   "term": "how fast will a room dry out",
+   "target": "drying-goal",
+   "kind": "question"
+  },
+  {
+   "term": "how big a walk in shower",
+   "target": "shower-compartment-check",
+   "kind": "question"
+  },
+  {
+   "term": "how tall should a deck railing be",
+   "target": "guard-handrail-check",
+   "kind": "question"
+  },
+  {
    "term": "what resistor do i need for an led",
    "target": "led-resistor",
    "kind": "question"

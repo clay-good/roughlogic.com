@@ -652,6 +652,7 @@ export const RENDERER_MAP = {
   "guard-post-load": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "egress-window-check": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "landing-check": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
+  "room-size-check": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "door-maneuvering-clearance": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "dryer-duct-length": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "smoke-alarm-placement": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },

@@ -63088,3 +63088,11 @@ test("bounds: spec-v2035 computeLedResistor pins 560 ohms and the error seams", 
     assert.ok("error" in _ledr2035(bad), JSON.stringify(bad));
   }
 });
+
+import { computeRoomSizeCheck as _rsz2036 } from "../../calc-construction.js";
+test("bounds: spec-v2036 computeRoomSizeCheck pins a pass and the error seams", () => {
+  assert.equal(_rsz2036({}).passes, true);
+  for (const bad of [{ room_type: "attic" }, { length_ft: 0 }, { length_ft: 201 }, { width_ft: 0 }, { ceiling_height_ft: 0 }, { area_below_5ft_sqft: -1 }, { area_below_5ft_sqft: 90 }, { full_height_area_sqft: -1 }, { full_height_area_sqft: 91 }, { min_area_sqft: 0 }, { min_dim_ft: 0 }]) {
+    assert.ok("error" in _rsz2036(bad), JSON.stringify(bad));
+  }
+});

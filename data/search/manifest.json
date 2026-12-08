@@ -9,7 +9,7 @@
     {
       "file": "aliases.json",
       "name": "Search aliases master (authoring source; runtime loads the per-group aliases-<letter>.json shards)",
-      "gzip_size_bytes": 345085
+      "gzip_size_bytes": 345208
     },
     {
       "file": "aliases-a.json",
@@ -19,7 +19,7 @@
     {
       "file": "aliases-b.json",
       "name": "Search aliases, group B runtime shard (generated from aliases.json)",
-      "gzip_size_bytes": 25166
+      "gzip_size_bytes": 25179
     },
     {
       "file": "aliases-c.json",
@@ -29,12 +29,12 @@
     {
       "file": "aliases-d.json",
       "name": "Search aliases, group D runtime shard (generated from aliases.json)",
-      "gzip_size_bytes": 11324
+      "gzip_size_bytes": 11342
     },
     {
       "file": "aliases-e.json",
       "name": "Search aliases, group E runtime shard (generated from aliases.json)",
-      "gzip_size_bytes": 90151
+      "gzip_size_bytes": 90211
     },
     {
       "file": "aliases-f.json",
@@ -128,12 +128,12 @@
     }
   ],
   "hashes": {
-    "aliases.json": "ae8498ea1b2d1285a2b2f6aedaf07f611e5e2e87a6b63cb55c36b50c4858c99b",
+    "aliases.json": "030fe0b48b09748f7aabf7b9feb184183133ca3c8a7d1c905512286f5dc060b6",
     "aliases-a.json": "095285fb5ef9710778c1fcbb5cd9076b9219fefe601e7df58d80a0f796de514c",
-    "aliases-b.json": "c14c3de5bf8e03dda6088579c6f4e9f2e1ecea3131b8d2c79586b44d147d80ea",
+    "aliases-b.json": "c480c2adf1a9e4a1aba12ef9c47e76c6cca5f5a2fd8ca6a67e2844f9728304fe",
     "aliases-c.json": "7297d2dc74582e8538335216b42838db698c5af733916efe5e54152c8c9f37e4",
-    "aliases-d.json": "97900f11ede7effad9cd701feb8e631ee72b62339a74ca5c160197b0c462029c",
-    "aliases-e.json": "187b5d3b53e17897712428101a9ced1d99e706ecb53af9be6303eb8c46d4fa77",
+    "aliases-d.json": "610e70a6a131905f31ef4aa6034a17c8d380ea6a4741022bf77f07fb12f17252",
+    "aliases-e.json": "66a3376304a339c4c34812ccdde58bcb911fbed89b2d3ca5e91f33338b3763cd",
     "aliases-f.json": "55ff548618395776e95d546853ea3f332564c2e15467f65f1d91cf7c00d87539",
     "aliases-g.json": "a7402815cbcaad1415d485a5f7acc52f52f64c962453137c32c2e3decfbca318",
     "aliases-h.json": "524289408a182bcf2c84dc9c2a279946a114495d11410e363cfd891e6844d812",

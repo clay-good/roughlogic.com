@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "7d6137a40cea41a2",
+      "sha": "5cceda5d3f71d918",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "f0018387b8a984a0",
+      "sha": "90f6d504ad6ef9f2",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "1542eb44fc62534f",
+      "sha": "4f785f99a7fff010",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "ec4b32cbc2e79997",
+      "sha": "e2cad669235edb02",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "c64ab66cb1d10496",
+      "sha": "3a4a4f3ce31f933a",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "2ea2abda00995557",
+      "sha": "f5bbe63d6e4b2d52",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "f5a0338561233142",
+      "sha": "ee89557dcc2cb9e5",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "6fb66b925a014244",
+      "sha": "c57dc41ef6076fce",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "c55493f94ae26897",
+      "sha": "8bedb90aac82cc85",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "4b8e5fe691790f56",
+      "sha": "d294558bd1652647",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "01404a0e6623e688",
+      "sha": "e879705daf4fdbb2",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "6f0d053acbd36eae",
+      "sha": "2005774cd018f2f9",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "c65c376e73e8a148",
+      "sha": "ba54ee26b8aa09ac",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "135ece89361127b2",
+      "sha": "98bf2df384ebb531",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "bc5c3f700e8faa46",
+      "sha": "55eb0ad347236e21",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "e1479e646c941ffd",
+      "sha": "0b27103c4a06db10",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "09ecb44068fa5b18",
+      "sha": "47f951c7ba7e906d",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "f99a72d55b19184d",
+      "sha": "bc383af39bf79eee",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "49c145fefffe9dd0",
+      "sha": "e20c24038baddf27",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "cd4b49c8095d2b14",
+      "sha": "1e02ec8e78773958",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "e1ef8e3bf977af56",
+      "sha": "55f4b7a6f11ab7d3",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "e37d8df38bcde967",
+      "sha": "cec65da672d3c572",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "230b519dcec1618b",
+      "sha": "7ed6a24f11fb25b9",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "12ac3ee38b1a4217",
+      "sha": "e143c6f4dc790cf9",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -3078,8 +3078,8 @@
       "date": "2026-10-17"
     },
     "/tools/fire-door-clearance/": {
-      "sha": "373c367b24424c39",
-      "date": "2026-10-20"
+      "sha": "2e1b8b226d68d2d5",
+      "date": "2026-12-08"
     },
     "/tools/fire-friction/": {
       "sha": "79986176ecb75a2c",
@@ -6741,6 +6741,10 @@
       "sha": "e23581194c7e05a2",
       "date": "2026-10-17"
     },
+    "/tools/room-size-check/": {
+      "sha": "2e8a44a736a6ba69",
+      "date": "2026-12-08"
+    },
     "/tools/root-ball-size-weight/": {
       "sha": "815c8c87257d85cc",
       "date": "2026-10-17"
@@ -6818,8 +6822,8 @@
       "date": "2026-10-17"
     },
     "/tools/safety-glazing-check/": {
-      "sha": "0234f1932f54c9c4",
-      "date": "2026-10-20"
+      "sha": "d52f30fd6aab4685",
+      "date": "2026-12-08"
     },
     "/tools/safety-valve-capacity/": {
       "sha": "f01ee38e36a38118",
@@ -8250,8 +8254,8 @@
       "date": "2026-11-26"
     },
     "/tools/texture-material-takeoff/": {
-      "sha": "ae7c6da615577255",
-      "date": "2026-10-17"
+      "sha": "d8195af8de66b59d",
+      "date": "2026-12-08"
     },
     "/tools/thaw-time/": {
       "sha": "7528377213cd85ad",

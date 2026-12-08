@@ -12639,6 +12639,70 @@ CONSTRUCTION_RENDERERS["landing-check"] = _simpleRenderer({
   compute: computeLandingCheck,
 });
 
+// spec-v2036: minimum room size and ceiling height, IRC R304 / R305. A
+// habitable room other than a kitchen needs 70 sq ft and 7 ft in every
+// horizontal direction, not counting floor under a ceiling below 5 ft; the
+// ceiling is 7 ft for habitable rooms, hallways and kitchens, 6 ft 8 in for
+// bathrooms, toilet rooms and laundry rooms. Under a sloped ceiling at least
+// half the required floor area must have 7 ft.
+const _ROOM_CEILING_FT = { habitable: 7, kitchen: 7, hallway: 7, bath_laundry: 6 + 8 / 12 };
+// dims: in { room_type: dimensionless, length_ft: L, width_ft: L, ceiling_height_ft: L, area_below_5ft_sqft: L^2, full_height_area_sqft: L^2, min_area_sqft: L^2, min_dim_ft: L } out: { floor_area_sqft: L^2, countable_area_sqft: L^2, area_margin_sqft: L^2, dim_margin_ft: L, required_ceiling_ft: L, ceiling_margin_ft: L, area_ok: dimensionless, dim_ok: dimensionless, ceiling_ok: dimensionless, passes: dimensionless }
+export function computeRoomSizeCheck({ room_type = "habitable", length_ft = 10, width_ft = 9, ceiling_height_ft = 8, area_below_5ft_sqft = 0, full_height_area_sqft = null, min_area_sqft = 70, min_dim_ft = 7 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(room_type in _ROOM_CEILING_FT)) return { error: "Room type must be habitable, kitchen, hallway or bath_laundry." };
+  const L = Number(length_ft), W = Number(width_ft), H = Number(ceiling_height_ft), low = Number(area_below_5ft_sqft), minA = Number(min_area_sqft), minD = Number(min_dim_ft);
+  const sloped = full_height_area_sqft !== null && full_height_area_sqft !== undefined && full_height_area_sqft !== "";
+  const full = sloped ? Number(full_height_area_sqft) : null;
+  if (!(L > 0 && L <= 200)) return { error: "Room length must be more than 0 and at most 200 ft." };
+  if (!(W > 0 && W <= 200)) return { error: "Room width must be more than 0 and at most 200 ft." };
+  if (!(H > 0 && H <= 50)) return { error: "Ceiling height must be more than 0 and at most 50 ft (the highest point under a sloped ceiling)." };
+  const floor_area_sqft = L * W;
+  if (!(low >= 0 && low < floor_area_sqft)) return { error: "Floor area under a ceiling below 5 ft must be from 0 to less than the room's floor area." };
+  if (sloped && !(full >= 0 && full <= floor_area_sqft - low)) return { error: "Full-height floor area (7 ft or more) must be from 0 to the floor area with at least 5 ft of ceiling." };
+  if (!(minA > 0 && minA <= 1000)) return { error: "Minimum room area must be more than 0 and at most 1,000 sq ft (IRC 70)." };
+  if (!(minD > 0 && minD <= 50)) return { error: "Minimum room dimension must be more than 0 and at most 50 ft (IRC 7)." };
+  const habitable = room_type === "habitable";
+  const countable_area_sqft = floor_area_sqft - low;
+  const area_margin_sqft = countable_area_sqft - minA;
+  const dim_margin_ft = Math.min(L, W) - minD;
+  const required_ceiling_ft = _ROOM_CEILING_FT[room_type];
+  const ceiling_margin_ft = H - required_ceiling_ft;
+  const area_ok = habitable ? area_margin_sqft >= -1e-9 * minA : null;
+  const dim_ok = habitable ? dim_margin_ft >= -1e-9 * minD : null;
+  const ceiling_ok = sloped
+    ? ceiling_margin_ft >= -1e-9 && full >= 0.5 * Math.min(minA, countable_area_sqft) - 1e-9
+    : ceiling_margin_ft >= -1e-9;
+  const passes = area_ok !== false && dim_ok !== false && ceiling_ok;
+  return {
+    floor_area_sqft, countable_area_sqft, area_margin_sqft, dim_margin_ft, required_ceiling_ft, ceiling_margin_ft, area_ok, dim_ok, ceiling_ok, passes,
+    note: "IRC R304: every habitable room other than a kitchen has at least " + aFig(minA) + " sq ft of floor area and no horizontal dimension under " + aFig(minD) + " ft; floor under a ceiling lower than 5 ft does not count toward the area. IRC R305: the ceiling is at least 7 ft in habitable rooms, hallways and kitchens and 6 ft 8 in in bathrooms, toilet rooms and laundry rooms; beams, girders and ducts may hang to 6 ft 4 in, and a shower needs 6 ft 8 in over a 30 x 30 in area at the head. Under a sloped ceiling the required floor area needs at least 5 ft of height and half of it at least 7 ft. Kitchens, hallways and bathrooms have no minimum area in the IRC. Both minimums are editable because some jurisdictions amend them (Washington still requires one 120 sq ft room). The local building department's adopted code governs.",
+  };
+}
+export const roomSizeCheckExample = { inputs: { room_type: "habitable", length_ft: 10, width_ft: 9, ceiling_height_ft: 8, area_below_5ft_sqft: 0, full_height_area_sqft: null, min_area_sqft: 70, min_dim_ft: 7 } };
+
+CONSTRUCTION_RENDERERS["room-size-check"] = _simpleRenderer({
+  citation: "Citation: IRC 2024 R304 (minimum room areas: 70 sq ft and 7 ft for habitable rooms other than kitchens, floor under a 5 ft ceiling not counted) and R305 (ceiling height: 7 ft habitable rooms, hallways and kitchens; 6 ft 8 in bathrooms, toilet rooms and laundry rooms; sloped ceilings with half the required area at 7 ft). Same section numbers in IRC 2021.",
+  example: roomSizeCheckExample.inputs,
+  fields: [
+    { key: "room_type", label: "Room", kind: "select", options: [{ value: "habitable", label: "Bedroom, living or other habitable room", selected: true }, { value: "kitchen", label: "Kitchen (no minimum area)" }, { value: "hallway", label: "Hallway" }, { value: "bath_laundry", label: "Bathroom, toilet room or laundry" }] },
+    { key: "length_ft", label: "Room length (ft)", kind: "number", default: 10, attrs: { step: "any", min: "0", max: "200" } },
+    { key: "width_ft", label: "Room width (ft)", kind: "number", default: 9, attrs: { step: "any", min: "0", max: "200" } },
+    { key: "ceiling_height_ft", label: "Ceiling height (ft; highest point if sloped)", kind: "number", default: 8, attrs: { step: "any", min: "0", max: "50" } },
+    { key: "area_below_5ft_sqft", label: "Floor under a ceiling below 5 ft (sq ft, 0 if flat)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
+    { key: "full_height_area_sqft", label: "Floor with 7 ft or more of ceiling (sq ft; blank if the ceiling is flat)", kind: "number", attrs: { step: "any", min: "0" } },
+    { key: "min_area_sqft", label: "Minimum room area (sq ft; IRC 70)", kind: "number", default: 70, attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "min_dim_ft", label: "Minimum room dimension (ft; IRC 7)", kind: "number", default: 7, attrs: { step: "any", min: "0", max: "50" } },
+  ],
+  outputs: [
+    { key: "v", id: "rsz-out-v", label: "Verdict", value: (r) => r.passes ? "MEETS the minimum room size and ceiling height" : "FAILS: " + [r.area_ok === false ? "area " + fmt(-r.area_margin_sqft, 1) + " sq ft short" : null, r.dim_ok === false ? "narrowest side " + fmt(-r.dim_margin_ft, 2) + " ft short" : null, !r.ceiling_ok ? "ceiling height" : null].filter(Boolean).join("; ") },
+    { key: "a", id: "rsz-out-a", label: "Floor area that counts", value: (r) => fmt(r.countable_area_sqft, 1) + " sq ft of " + fmt(r.floor_area_sqft, 1) + (r.area_ok === null ? " (no minimum for this room)" : r.area_ok ? " (OK)" : " (short)") },
+    { key: "d", id: "rsz-out-d", label: "Narrowest side", value: (r) => r.dim_ok === null ? "- (no minimum for this room)" : r.dim_ok ? "OK by " + fmt(r.dim_margin_ft, 2) + " ft" : "SHORT by " + fmt(-r.dim_margin_ft, 2) + " ft" },
+    { key: "c", id: "rsz-out-c", label: "Ceiling height", value: (r) => (r.ceiling_ok ? "OK" : "FAILS") + " against " + fmt(r.required_ceiling_ft, 2) + " ft required" },
+    { key: "n", id: "rsz-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeRoomSizeCheck,
+});
+
 
 // --- spec-v1138: door maneuvering clearance, front approach (2010 ADA Standards 404.2.4.1) ---
 // The clearance that decides whether an accessible door works, and the one a plan set gets

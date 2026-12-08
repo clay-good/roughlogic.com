@@ -1740,6 +1740,7 @@ export const COMPUTE_MAP = {
   "guard-post-load": { module: "../../calc-construction.js", fn: "computeGuardPostLoad" },
   "egress-window-check": { module: "../../calc-construction.js", fn: "computeEgressWindowCheck" },
   "landing-check": { module: "../../calc-construction.js", fn: "computeLandingCheck" },
+  "room-size-check": { module: "../../calc-construction.js", fn: "computeRoomSizeCheck" },
   "door-maneuvering-clearance": { module: "../../calc-construction.js", fn: "computeDoorManeuveringClearance" },
   "dryer-duct-length": { module: "../../calc-construction.js", fn: "computeDryerDuctLength" },
   "smoke-alarm-placement": { module: "../../calc-construction.js", fn: "computeSmokeAlarmPlacement" },

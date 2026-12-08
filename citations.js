@@ -16492,6 +16492,18 @@ export const CITATIONS = {
       { name: "Not checked", value: "clear width, floor slope, opening force, threshold, hardware, doors in series, the route", source: "stated scope limit" },
     ],
   },
+  "room-size-check": {
+    formula: "countable area = L x W - floor under a 5 ft ceiling; habitable (not kitchen): countable >= 70 sq ft and min(L, W) >= 7 ft; ceiling >= 7 ft (habitable, hallway, kitchen) or 6 ft 8 in (bathroom, toilet room, laundry); sloped: floor at 7 ft or more >= half the required area.",
+    edition: "IRC 2024 R304 (minimum room areas) and R305 (ceiling height); the same section numbers as IRC 2021.",
+    freeAccess: "ICC publishes the IRC for free online viewing; the room-area and ceiling-height sentences are quoted in building-department handouts.",
+    governance: GOVERNANCE.general,
+    editionNote: "The 120 sq ft one-room rule left the base IRC in 2015; some states (Washington) keep it by amendment, so the minimums are editable. Beams, girders and ducts may project to 6 ft 4 in; a shower needs 6 ft 8 in over a 30 x 30 in area at the head.",
+    assumptions: [
+      { name: "Minimum area", value: "70 sq ft for a habitable room other than a kitchen, editable", source: "IRC R304" },
+      { name: "Minimum dimension", value: "7 ft in any horizontal direction, editable", source: "IRC R304" },
+      { name: "Ceiling height", value: "7 ft, or 6 ft 8 in for bathrooms, toilet rooms and laundries", source: "IRC R305" },
+    ],
+  },
   "landing-check": {
     formula: "depth ok when landing depth in the direction of travel >= 36 in; width ok when landing width >= the width of the flight or door served; at a door, threshold ok when the landing is not more than 1.5 in below the top of the threshold; smallest compliant landing = minimum depth x served width.",
     edition: "IRC R318.7.6 [R311.7.6 in IRC 2021] (a floor or landing at the top and bottom of each stairway, width perpendicular to the direction of travel not less than the width of the flight served, and on a straight run a depth in the direction of travel not less than 36 in) and IRC R318.3 [R311.3 in IRC 2021] (landings at exterior doors not less than 36 in measured in the direction of travel, with the floor or landing at the required exit door not more than 1.5 in lower than the top of the threshold).",
