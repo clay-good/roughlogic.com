@@ -391,7 +391,7 @@ arbitrates those.
 
 The same correction applies to the form a reader actually types. A question is a
 curated phrase plus the job's own numbers: *"how many joists"* is written against
-`joist-hanger-count`, and *"how many joists for a 16 ft wide floor at 16 in on
+`joist-count`, and *"how many joists for a 16 ft wide floor at 16 in on
 center"* is that phrase with the floor in it. Containment was still searched over
 the ranked top 3 only, so that question came back `NO_MATCH` with the mapped
 calculator at rank 5 -- as did *"how many bricks for a 200 sq ft wall"*, while

@@ -553,7 +553,8 @@ test("query-fill: a bare number does not take a field named just after a quantit
   ];
   const f = queryFill("how many studs for a 40 ft wall 16 on center", rows).filled;
   assert.equal(Number(f.wall_length_ft), 40);
-  assert.equal(f.stud_oc_in, undefined);
+  // "16 on center" names the inch spacing itself (2026-12-08), never the wall.
+  assert.equal(Number(f.stud_oc_in), 16);
   // Name-then-value still works when the number carries the unit.
   assert.equal(Number(queryFill("wall length 40 ft", rows).filled.wall_length_ft), 40);
 });

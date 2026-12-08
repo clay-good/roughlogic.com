@@ -459,6 +459,33 @@ export function queryFill(query, rows, opts) {
   if (numberRows.filter((r) => rowUnit(r) === "usd" && (/\b(loan|principal)\b/i.test(r.l || "") || r.d === "principal")).length === 1) {
     query = String(query).replace(/(^|[^$\d.,])(\d{1,3}(?:,\d{3})+|\d{4,})(?=\s+(?:at|for|mortgage|loan)\b)/gi, (m, pre, n) => pre + "$" + n);
   }
+  // "pay off 5000 credit card at 20 percent paying 200 a month": on a tile
+  // with one dollar Balance box and one dollar payment box, the sum before
+  // card/balance/debt is the balance and the sum paid a month is the payment
+  // (2026-12-08: debt-payoff-time read neither, and "paying" pulled the 20%).
+  const usdRow = (re) => numberRows.filter((r) => rowUnit(r) === "usd" && re.test(r.l || "")).length === 1;
+  if (usdRow(/\bbalance\b/i) && usdRow(/\bpayment\b/i)) {
+    const month = /\s*(?:(?:a|per|each|every)\s*month|monthly|\/\s*mo(?:nth)?)\b/.source;
+    query = String(query)
+      .replace(new RegExp(`\\bpay(?:ing)?\\s+\\$?(\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?)(?:${month})?`, "i"), (m, n) => "monthly payment $" + n)
+      .replace(new RegExp(`(?<![\\w$.,])(\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?)${month}`, "i"), (m, n) => "monthly payment $" + n)
+      .replace(/(?<![\w$.,])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s+(?=(?:credit\s+card|card|balance|debt)\b)/i, (m, n) => "balance $" + n + " ")
+      .replace(/\b(?:balance|debt)\s+of\s+\$?(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)/i, (m, n) => "balance $" + n);
+  }
+  // A bare "16 on center" is inches of spacing on a tile with an inch Spacing
+  // box (2026-12-08: joist-count put the 16 into Extra joists).
+  if (numberRows.some((r) => rowUnit(r) === "in" && /\bspacing\b/i.test(r.l || ""))) {
+    query = String(query).replace(/(?<![\d./])(\d+(?:\.\d+)?)\s+(?=(?:on\s+cent(?:er|re)|o\.?c\.?)(?![a-z]))/gi, "$1 in ");
+  }
+  // "a 12 by 20 deck" on a tile with a Run and a Span box: joists span the
+  // short side (spans are limited) and are spaced along the long one
+  // (2026-12-08: joist-count answered the 16 ft default run instead).
+  const ftRow = (re) => numberRows.some((r) => rowUnit(r) === "ft" && re.test(r.l || ""));
+  if (ftRow(/^run\b/i) && ftRow(/\bspan\b/i)) {
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:deck|floor|room|porch|addition)\b)/i,
+      (m, a, b) => `run ${Math.max(a, b)} ft, span ${Math.min(a, b)} ft`)
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')\s+wide(?=\s+(?:deck|floor|room|porch|addition)\b)/i, (m, n) => `run ${n} ft`);
+  }
   // "a pool 5 ft deep" names no shallow end: both ends are that depth
   // (2026-12-08: pool-volume asked for the shallow end).
   if (numberRows.some((r) => /^shallow/i.test(r.l || "")) && numberRows.some((r) => /^deep/i.test(r.l || ""))) {

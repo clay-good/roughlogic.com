@@ -819,8 +819,8 @@ test("answer_query: drywall for a room answers from its size", async () => {
 test("answer_query: joists for a deck and siding for a wall reach their calculators", async () => {
   const { answerQuery } = await import("../../mcp/catalog.mjs");
   const j = await answerQuery({ query: "how many joists for a 16 ft deck 16 inches on center" });
-  assert.equal(j.id, "joist-hanger-count");
-  assert.deepEqual([Number(j.inputs.run_width_ft), Number(j.inputs.spacing_in)], [16, 16]);
+  assert.equal(j.id, "joist-count");
+  assert.deepEqual([Number(j.inputs.run_ft), Number(j.inputs.spacing_in)], [16, 16]);
   const s = await answerQuery({ query: "how many square feet of siding 40 ft wall 10 ft tall" });
   assert.equal(s.id, "siding-takeoff");
   assert.equal(Number(s.inputs.wall_area_sf), 400);
@@ -867,7 +867,7 @@ test("answer_query: a curated phrase the question contains is resolved from the 
   // the mapped tile ranked below the top 3, so containment over the ranked
   // results could not reach it (2026-11-23: all four came back NO_MATCH or
   // named a different calculator).
-  assert.equal((await answerQuery({ query: "how many joists for a 16 ft wide floor at 16 in on center" })).id, "joist-hanger-count");
+  assert.equal((await answerQuery({ query: "how many joists for a 16 ft wide floor at 16 in on center" })).id, "joist-count");
   assert.equal((await answerQuery({ query: "how many bricks for a 200 sq ft wall" })).id, "masonry-count");
   const slab = await answerQuery({ query: "concrete for a 10 by 12 slab 4 in thick" });
   assert.equal(slab.id, "concrete");
