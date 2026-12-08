@@ -230,16 +230,16 @@
       "date": "2026-10-17"
     },
     "/tools/air-leak-cost/": {
-      "sha": "a83c4b1b36d9c3bf",
-      "date": "2026-10-17"
+      "sha": "35f7bbf6ce217fe0",
+      "date": "2026-12-08"
     },
     "/tools/air-movers/": {
       "sha": "a40c666bf3a76e63",
       "date": "2026-10-17"
     },
     "/tools/air-pressure-setpoint-savings/": {
-      "sha": "89b558e0a4162645",
-      "date": "2026-10-17"
+      "sha": "27f07db7cadfb661",
+      "date": "2026-12-08"
     },
     "/tools/air-purifier-cadr/": {
       "sha": "7db7315c194f9ba5",
@@ -1546,8 +1546,8 @@
       "date": "2026-10-17"
     },
     "/tools/compressed-air-power/": {
-      "sha": "ea7f02357bd26762",
-      "date": "2026-10-17"
+      "sha": "b582334a6ae0b3dc",
+      "date": "2026-12-08"
     },
     "/tools/compressed-air-pressure-drop/": {
       "sha": "3f137adc3a1ac058",
@@ -3878,8 +3878,8 @@
       "date": "2026-10-17"
     },
     "/tools/heat-pump-seasonal-energy/": {
-      "sha": "df9f7231eb7d98e5",
-      "date": "2026-10-17"
+      "sha": "59f47f18a2dabab0",
+      "date": "2026-12-08"
     },
     "/tools/heat-stress/": {
       "sha": "a02ee25e9ce609bd",
@@ -5090,8 +5090,8 @@
       "date": "2026-10-17"
     },
     "/tools/motor-efficiency-upgrade-savings/": {
-      "sha": "ba3cd0a2bad6c184",
-      "date": "2026-10-17"
+      "sha": "2dc74cc21dfb36f6",
+      "date": "2026-12-08"
     },
     "/tools/motor-fault-contribution/": {
       "sha": "25de43a47e1dd11d",
@@ -8958,7 +8958,7 @@
       "date": "2026-10-17"
     },
     "/tools/vfd-energy-savings/": {
-      "sha": "4e36446327708bcf",
+      "sha": "cc6751fc18c43e98",
       "date": "2026-12-08"
     },
     "/tools/vfd-reflected-wave/": {

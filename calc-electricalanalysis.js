@@ -122,7 +122,7 @@ export function computeMotorEfficiencyUpgradeSavings({ hp = 0, load = 0, eff_sta
   const kw_premium = h * 0.746 * ld / ep;
   const kw_saved = kw_standard - kw_premium;
   const annual_kwh_saved = kw_saved * hr;
-  const annual_saving = annual_kwh_saved * rate;
+  const annual_saving = rate > 0 ? annual_kwh_saved * rate : null;
   return {
     kw_standard, kw_premium, kw_saved, annual_kwh_saved, annual_saving,
     note: "Premium-motor upgrade energy saving: a motor's input power = HP x 0.746 x load / efficiency, so a more efficient motor draws less input for the same shaft work. The saving = (input at the old efficiency - input at the new) x annual run hours x the energy rate. Because the efficiency gap acts on the input power, the saving grows with load, run hours, and rate: a lightly loaded or seldom-run motor may never pay back the premium, while a fully loaded, always-on motor pays quickly. This is the energy charge only; the utility tariff (demand, time-of-use, power factor) and any utility rebate change the payback. A screening estimate, not a metered M&V.",
@@ -136,7 +136,7 @@ function _v471renderMotorEfficiencyUpgradeSavings(inputRegion, outputRegion, cit
   const es = makeNumber("Existing motor efficiency (0-1)", "meu-es", { step: "any", min: "0", max: "1" });
   const ep = makeNumber("Premium motor efficiency (0-1)", "meu-ep", { step: "any", min: "0", max: "1" });
   const hr = makeNumber("Annual run hours", "meu-hr", { step: "any", min: "0" });
-  const rate = makeNumber("Electricity rate ($/kWh)", "meu-rate", { step: "any", min: "0" });
+  const rate = makeNumber("Electricity rate ($/kWh, 0 = skip the cost)", "meu-rate", { step: "any", min: "0" });
   for (const f of [hp, ld, es, ep, hr, rate]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { hp.input.value = "50"; ld.input.value = "0.75"; es.input.value = "0.90"; ep.input.value = "0.945"; hr.input.value = "4000"; rate.input.value = "0.12"; update(); });
   const oKw = makeOutputLine(outputRegion, "Input kW standard / premium", "meu-out-kw");
@@ -147,7 +147,7 @@ function _v471renderMotorEfficiencyUpgradeSavings(inputRegion, outputRegion, cit
     const r = computeMotorEfficiencyUpgradeSavings({ hp: readNum(hp.input), load: readNum(ld.input), eff_standard: readNum(es.input), eff_premium: readNum(ep.input), hours: readNum(hr.input), rate_kwh: readNum(rate.input) }); stepsFor(outputRegion, inputRegion, ["hp", "load", "eff_standard", "eff_premium", "hours", "rate_kwh"], r);
     if (r.error) { oKw.textContent = r.error; oSave.textContent = "-"; oNote.textContent = ""; return; }
     oKw.textContent = fmt(r.kw_standard, 2) + " -> " + fmt(r.kw_premium, 2) + " kW (" + fmt(r.kw_saved, 2) + " kW saved)";
-    oSave.textContent = "$" + fmt(r.annual_saving, 0) + "/yr (" + fmt(r.annual_kwh_saved, 0) + " kWh)";
+    oSave.textContent = r.annual_saving === null ? fmt(r.annual_kwh_saved, 0) + " kWh/yr (enter electricity rate)" : "$" + fmt(r.annual_saving, 0) + "/yr (" + fmt(r.annual_kwh_saved, 0) + " kWh)";
     oNote.textContent = r.note;
   }, DEBOUNCE_MS);
   for (const f of [hp, ld, es, ep, hr, rate]) f.input.addEventListener("input", update);

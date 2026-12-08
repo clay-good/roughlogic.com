@@ -729,7 +729,7 @@ export function computeVfdEnergySavings({ full_load_kw = 0, frac_a = 1.0, hours_
   const vfd_kwh = full_load_kw * (frac_a ** 3 * hours_a + frac_b ** 3 * hours_b + frac_c ** 3 * hours_c);
   const full_kwh = full_load_kw * (hours_a + hours_b + hours_c);
   const saved_kwh = full_kwh - vfd_kwh;
-  const saved_usd = saved_kwh * rate_kwh;
+  const saved_usd = rate_kwh > 0 ? saved_kwh * rate_kwh : null;
   const saved_pct = full_kwh > 0 ? saved_kwh / full_kwh * 100 : 0;
   return {
     vfd_kwh, full_kwh, saved_kwh, saved_usd, saved_pct,
@@ -745,7 +745,7 @@ function renderVfdEnergySavings(inputRegion, outputRegion, citationEl) {
   const hb = makeNumber("Bin B hours/yr", "vfd-hb", { step: "any", min: "0" });
   const fc = makeNumber("Bin C flow fraction (0-1)", "vfd-fc", { step: "any", min: "0" });
   const hc = makeNumber("Bin C hours/yr", "vfd-hc", { step: "any", min: "0" });
-  const rate = makeNumber("Energy rate ($/kWh)", "vfd-rate", { step: "any", min: "0" });
+  const rate = makeNumber("Energy rate ($/kWh, 0 = skip the cost)", "vfd-rate", { step: "any", min: "0" });
   for (const f of [kw, fa, ha, fb, hb, fc, hc, rate]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { kw.input.value = "20"; fa.input.value = "1"; ha.input.value = "2000"; fb.input.value = "0.8"; hb.input.value = "3000"; fc.input.value = "0.6"; hc.input.value = "2000"; rate.input.value = "0.12"; update(); });
   const oFull = makeOutputLine(outputRegion, "Full-speed energy", "vfd-out-full");
@@ -759,7 +759,7 @@ function renderVfdEnergySavings(inputRegion, outputRegion, citationEl) {
     oFull.textContent = fmt(r.full_kwh, 0) + " kWh/yr";
     oVfd.textContent = fmt(r.vfd_kwh, 0) + " kWh/yr";
     oSaved.textContent = fmt(r.saved_kwh, 0) + " kWh/yr (" + fmt(r.saved_pct, 0) + "%)";
-    oUsd.textContent = "$" + fmt(r.saved_usd, 0) + "/yr";
+    oUsd.textContent = r.saved_usd === null ? "(enter energy rate)" : "$" + fmt(r.saved_usd, 0) + "/yr";
     oNote.textContent = r.note;
   }, DEBOUNCE_MS);
   for (const f of [kw, fa, ha, fb, hb, fc, hc, rate]) f.input.addEventListener("input", update);

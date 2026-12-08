@@ -3892,9 +3892,9 @@ export function computeHeatPumpSeasonalEnergy({ seasonal_load_mmbtu = 0, hspf = 
   if (!(afue > 0 && afue <= 1)) return { error: "AFUE must be over 0 and up to 1." };
   if (rate_kwh < 0 || rate_therm < 0) return { error: "Rates must be non-negative." };
   const hp_kwh = seasonal_load_mmbtu * 1000 / hspf; // HSPF is Btu/Wh = kBtu/kWh, 1 MMBtu = 1000 kBtu
-  const hp_cost = hp_kwh * rate_kwh;
+  const hp_cost = rate_kwh > 0 ? hp_kwh * rate_kwh : null;
   const resistance_kwh = seasonal_load_mmbtu * 1e6 / _BTU_PER_KWH;
-  const resistance_cost = resistance_kwh * rate_kwh;
+  const resistance_cost = rate_kwh > 0 ? resistance_kwh * rate_kwh : null;
   const gas_therms = rate_therm > 0 ? seasonal_load_mmbtu * _THERMS_PER_MMBTU / afue : null;
   const gas_cost = rate_therm > 0 ? gas_therms * rate_therm : null;
   return {
@@ -3909,13 +3909,13 @@ HVAC_RENDERERS["heat-pump-seasonal-energy"] = _rEnv({
   fields: [
     { key: "seasonal_load_mmbtu", label: "Seasonal heating load (MMBtu)", kind: "number" , attrs: { min: "0" } },
     { key: "hspf", label: "Heat-pump HSPF", kind: "number" , attrs: { min: "0" } },
-    { key: "rate_kwh", label: "Electric rate ($/kWh)", kind: "number" , attrs: { min: "0" } },
+    { key: "rate_kwh", label: "Electric rate ($/kWh, 0 = skip the cost)", kind: "number" , attrs: { min: "0" } },
     { key: "afue", label: "Furnace AFUE (0-1)", kind: "number", whenBlank: 0.95 , attrs: { min: "0" } },
     { key: "rate_therm", label: "Gas rate ($/therm, 0 = skip gas)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [
-    { key: "hp", id: "hpse-out-hp", label: "Heat pump", value: (r) => fmt(r.hp_kwh, 0) + " kWh = $" + fmt(r.hp_cost, 0) + "/season" },
-    { key: "res", id: "hpse-out-res", label: "Resistance heat", value: (r) => fmt(r.resistance_kwh, 0) + " kWh = $" + fmt(r.resistance_cost, 0) + "/season" },
+    { key: "hp", id: "hpse-out-hp", label: "Heat pump", value: (r) => fmt(r.hp_kwh, 0) + " kWh" + (r.hp_cost === null ? " (enter electric rate)" : " = $" + fmt(r.hp_cost, 0) + "/season") },
+    { key: "res", id: "hpse-out-res", label: "Resistance heat", value: (r) => fmt(r.resistance_kwh, 0) + " kWh" + (r.resistance_cost === null ? " (enter electric rate)" : " = $" + fmt(r.resistance_cost, 0) + "/season") },
     { key: "gas", id: "hpse-out-gas", label: "Gas furnace", value: (r) => r.gas_cost === null ? "(enter gas rate)" : fmt(r.gas_therms, 0) + " " + (fmt(r.gas_therms, 0) === "1" ? "therm" : "therms") + " = $" + fmt(r.gas_cost, 0) + "/season" },
     { key: "n", id: "hpse-out-n", label: "Note", value: (r) => r.note },
   ],
@@ -4024,7 +4024,7 @@ export function computeAirLeakCost({ compressor_cfm = 0, load_min = 0, unload_mi
   const leak_cfm = compressor_cfm * leak_fraction;
   const leak_kw = leak_cfm * specific_power / 100;
   const annual_kwh = leak_kw * run_hours;
-  const annual_cost = annual_kwh * rate_kwh;
+  const annual_cost = rate_kwh > 0 ? annual_kwh * rate_kwh : null;
   return {
     leak_fraction, leak_cfm, leak_kw, annual_kwh, annual_cost,
     note: "US DOE Compressed Air Challenge load/unload leak test: leak fraction = t_load / (t_load + t_unload), leak flow = fraction x compressor cfm, with the compressed-air specific-power convention (about 16-22 kW per 100 cfm at 100 psig (Compressed Air Challenge Sourcebook: 16-19 single-stage lubricant-injected screw, 15-17 two-stage, 17-22 lubricant-free; DOE Tip Sheet 3 uses 18)). The test is run with all production draw off so the only demand is the leaks; the loaded capacity is the compressor's actual delivered cfm at the operating pressure (not the nameplate); the specific power is the whole system's wire-to-air figure at its pressure; the run hours are the hours the compressor is energized. An estimate from a stopwatch test, not a metered audit.",
@@ -4040,13 +4040,13 @@ HVAC_RENDERERS["air-leak-cost"] = _rEnv({
     { key: "unload_min", label: "Unloaded time over test cycles (min)", kind: "number" , attrs: { min: "0" } },
     { key: "specific_power", label: "Specific power (kW/100cfm)", kind: "number", whenBlank: 22 , attrs: { min: "0" } },
     { key: "run_hours", label: "Run hours/yr (energized)", kind: "number", whenBlank: 8760 , attrs: { min: "0" } },
-    { key: "rate_kwh", label: "Energy rate ($/kWh)", kind: "number" , attrs: { min: "0" } },
+    { key: "rate_kwh", label: "Energy rate ($/kWh, 0 = skip the cost)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [
     { key: "frac", id: "alc-out-frac", label: "Leak fraction", value: (r) => fmt(r.leak_fraction * 100, 1) + "%" },
     { key: "cfm", id: "alc-out-cfm", label: "Leak flow", value: (r) => fmt(r.leak_cfm, 1) + " cfm = " + fmt(r.leak_kw, 1) + " kW" },
     { key: "kwh", id: "alc-out-kwh", label: "Annual leak energy", value: (r) => fmt(r.annual_kwh, 0) + " kWh/yr" },
-    { key: "cost", id: "alc-out-cost", label: "Annual leak cost", value: (r) => "$" + fmt(r.annual_cost, 0) + "/yr" },
+    { key: "cost", id: "alc-out-cost", label: "Annual leak cost", value: (r) => r.annual_cost === null ? "(enter energy rate)" : "$" + fmt(r.annual_cost, 0) + "/yr" },
     { key: "n", id: "alc-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computeAirLeakCost,
@@ -4068,7 +4068,7 @@ export function computeCompressedAirPower({ free_air_cfm = 0, inlet_psia = 14.7,
   const theo_hp = _HP_UNIT_CONST * inlet_psia * free_air_cfm * (_K_AIR / (_K_AIR - 1)) * ((p2_abs / inlet_psia) ** ((_K_AIR - 1) / _K_AIR) - 1);
   const input_kw = theo_hp * _KW_PER_HP / overall_eff;
   const annual_kwh = input_kw * run_hours;
-  const annual_cost = annual_kwh * rate_kwh;
+  const annual_cost = rate_kwh > 0 ? annual_kwh * rate_kwh : null;
   return {
     p2_abs, theo_hp, input_kw, annual_kwh, annual_cost,
     note: "Single-stage adiabatic (isentropic) compression power: hp = 0.004364 x P1 x Q x (k/(k-1)) x [(P2/P1)^((k-1)/k) - 1], with P in psia, Q in cfm free air, k = 1.4. This is the ideal single-stage isentropic work - a real compressor needs more, so the overall efficiency divides the ideal down to the wire, and multi-staging with intercooling beats single stage above roughly 100 psig. The free-air flow is referenced to intake conditions and the discharge is the absolute pressure at the compressor. A sizing and cost estimate, not a compressor selection.",
@@ -4084,13 +4084,13 @@ HVAC_RENDERERS["compressed-air-power"] = _rEnv({
     { key: "discharge_psig", label: "Discharge pressure (psig)", kind: "number" , attrs: { min: "0" } },
     { key: "overall_eff", label: "Overall wire-to-air efficiency (0-1)", kind: "number", whenBlank: 0.75 , attrs: { min: "0" } },
     { key: "run_hours", label: "Run hours/yr", kind: "number", whenBlank: 4000 , attrs: { min: "0" } },
-    { key: "rate_kwh", label: "Energy rate ($/kWh)", kind: "number" , attrs: { min: "0" } },
+    { key: "rate_kwh", label: "Energy rate ($/kWh, 0 = skip the cost)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [
     { key: "hp", id: "cap-out-hp", label: "Theoretical power", value: (r) => fmt(r.theo_hp, 1) + " hp" },
     { key: "kw", id: "cap-out-kw", label: "Input power (wire)", value: (r) => fmt(r.input_kw, 1) + " kW" },
     { key: "kwh", id: "cap-out-kwh", label: "Annual energy", value: (r) => fmt(r.annual_kwh, 0) + " kWh/yr" },
-    { key: "cost", id: "cap-out-cost", label: "Annual cost", value: (r) => "$" + fmt(r.annual_cost, 0) + "/yr" },
+    { key: "cost", id: "cap-out-cost", label: "Annual cost", value: (r) => r.annual_cost === null ? "(enter energy rate)" : "$" + fmt(r.annual_cost, 0) + "/yr" },
     { key: "n", id: "cap-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computeCompressedAirPower,
@@ -4116,7 +4116,7 @@ export function computeAirPressureSetpointSavings({ current_psig = 0, reduced_ps
   const pct_saved = saved_fraction * 100;
   const kw_saved = input_kw * saved_fraction;
   const annual_kwh = kw_saved * run_hours;
-  const annual_savings = annual_kwh * rate_kwh;
+  const annual_savings = rate_kwh > 0 ? annual_kwh * rate_kwh : null;
   return {
     pct_saved, kw_saved, annual_kwh, annual_savings,
     note: "Isentropic compression-power ratio: percent saved = 1 - [(P_reduced/P1)^((k-1)/k) - 1] / [(P_current/P1)^((k-1)/k) - 1], which reproduces the DOE rule of roughly 0.5 percent of compressor energy per psi of reduction. The reduced setpoint must still hold the minimum pressure the tools need after system pressure drop (the point of a leak and piping fix is to allow the drop). The saving is on the compression energy that actually falls with pressure (an unloaded or modulating compressor may not capture all of it), and the ratio assumes single-stage isentropic behavior. An energy-savings estimate, not a metered result.",
@@ -4132,13 +4132,13 @@ HVAC_RENDERERS["air-pressure-setpoint-savings"] = _rEnv({
     { key: "inlet_psia", label: "Inlet pressure (psia)", kind: "number", whenBlank: 14.7 , attrs: { min: "0" } },
     { key: "input_kw", label: "Current compressor input (kW)", kind: "number" , attrs: { min: "0" } },
     { key: "run_hours", label: "Run hours/yr", kind: "number", whenBlank: 6000 , attrs: { min: "0" } },
-    { key: "rate_kwh", label: "Energy rate ($/kWh)", kind: "number" , attrs: { min: "0" } },
+    { key: "rate_kwh", label: "Energy rate ($/kWh, 0 = skip the cost)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [
     { key: "pct", id: "apss-out-pct", label: "Percent energy saved", value: (r) => fmt(r.pct_saved, 2) + "%" },
     { key: "kw", id: "apss-out-kw", label: "Power saved", value: (r) => fmt(r.kw_saved, 2) + " kW" },
     { key: "kwh", id: "apss-out-kwh", label: "Annual energy saved", value: (r) => fmt(r.annual_kwh, 0) + " kWh/yr" },
-    { key: "save", id: "apss-out-save", label: "Annual savings", value: (r) => "$" + fmt(r.annual_savings, 0) + "/yr" },
+    { key: "save", id: "apss-out-save", label: "Annual savings", value: (r) => r.annual_savings === null ? "(enter energy rate)" : "$" + fmt(r.annual_savings, 0) + "/yr" },
     { key: "n", id: "apss-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computeAirPressureSetpointSavings,

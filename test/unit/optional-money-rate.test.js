@@ -27,6 +27,18 @@ const TILES = {
   "spray-transfer-efficiency": ["price_per_qt", ["material_cost_usd", "saving_per_job_usd", "annual_saving_usd"]],
   "laundry-dryer-evaporation": ["fuel_cost_per_mmbtu", ["daily_fuel_cost", "annual_fuel_cost", "extraction_saving_annual"]],
   "blowdown-heat-recovery": ["fuel_cost_per_mmbtu", ["annual_cost_of_blowdown", "annual_recovery_saving", "alt_cycles_annual_saving"]],
+  "air-leak-cost": ["rate_kwh", ["annual_cost"]],
+  "compressed-air-power": ["rate_kwh", ["annual_cost"]],
+  "air-pressure-setpoint-savings": ["rate_kwh", ["annual_savings"]],
+  "heat-pump-seasonal-energy": ["rate_kwh", ["hp_cost", "resistance_cost"]],
+};
+
+// The same pattern in the two tiles whose renderer is hand-written: the agent
+// door reads the compute, and the page's own render is covered by the fake-DOM
+// render sweep, so pin the compute and the label here.
+const BESPOKE = {
+  "motor-efficiency-upgrade-savings": ["rate_kwh", ["annual_saving"]],
+  "vfd-energy-savings": ["rate_kwh", ["saved_usd"]],
 };
 
 for (const [id, [rateKey, costKeys]] of Object.entries(TILES)) {
@@ -49,6 +61,21 @@ for (const [id, [rateKey, costKeys]] of Object.entries(TILES)) {
 
     // The label has to tell the asker the box is skippable, or they will guess a rate.
     const field = (d.inputs || []).find((f) => f.key === rateKey) || {};
-    assert.match(String(field.label || ""), /0 to skip the cost/, `${id}: ${rateKey}'s label must say the box can be skipped`);
+    assert.match(String(field.label || ""), /0 (?:to|=) skip the cost/, `${id}: ${rateKey}'s label must say the box can be skipped`);
+  });
+}
+
+for (const [id, [rateKey, costKeys]] of Object.entries(BESPOKE)) {
+  test(`${id}: a rate of 0 computes, with no dollar figure`, async () => {
+    const d = await describe({ id });
+    const example = d.example && d.example.inputs;
+    assert.ok(example && rateKey in example, `${id}'s example does not set ${rateKey}`);
+    const out = await run({ id, inputs: { ...example, [rateKey]: 0 } });
+    assert.equal(out.result.error, undefined, `${id} refused to answer without ${rateKey}`);
+    for (const key of costKeys) {
+      assert.equal(out.result[key], null, `${id}: ${key} must be null with no rate, not a figure`);
+    }
+    const field = (d.inputs || []).find((f) => f.key === rateKey) || {};
+    assert.match(String(field.label || ""), /0 = skip the cost/, `${id}: ${rateKey}'s label must say the box can be skipped`);
   });
 }

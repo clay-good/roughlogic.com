@@ -698,7 +698,7 @@ export const BESPOKE_OUTPUT_UNITS = {
   "velocity-head": {"h_v_ft":{"prefix":"","suffix":" ft of fluid","digits":2}},
   "vertical-curve-sight-distance": {"K_ft_per_pct":{"prefix":"","suffix":" ft/% (K = L/A)","digits":0}},
   "vessel-head-volume": {"total_volume_gal":{"prefix":"","suffix":" gal","digits":2},"head_depth_in":{"prefix":"","suffix":" in","digits":2}},
-  "vfd-energy-savings": {"full_kwh":{"prefix":"","suffix":" kWh/yr","digits":0},"vfd_kwh":{"prefix":"","suffix":" kWh/yr","digits":0},"saved_usd":{"prefix":"$","suffix":"/yr","digits":0}},
+  "vfd-energy-savings": {"full_kwh":{"prefix":"","suffix":" kWh/yr","digits":0},"vfd_kwh":{"prefix":"","suffix":" kWh/yr","digits":0}},
   "vibration-isolation": {"disturbing_hz":{"prefix":"","suffix":" Hz","digits":2}},
   "voltage-drop-reactance": {"drop_v":{"prefix":"","suffix":" V","digits":2},"drop_percent":{"prefix":"","suffix":" %","digits":2},"voltage_at_load_v":{"prefix":"","suffix":" V","digits":1}},
   "voltage-imbalance": {"average_V":{"prefix":"","suffix":" V","digits":2},"imbalance_percent":{"prefix":"","suffix":" %","digits":3}},
