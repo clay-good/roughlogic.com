@@ -8929,6 +8929,21 @@
    "kind": "question"
   },
   {
+   "term": "drain pipe fall",
+   "target": "drainage-invert",
+   "kind": "question"
+  },
+  {
+   "term": "how much fall in",
+   "target": "drainage-invert",
+   "kind": "question"
+  },
+  {
+   "term": "pipe slope for",
+   "target": "drainage-invert",
+   "kind": "question"
+  },
+  {
    "term": "percent off",
    "target": "percent-of",
    "kind": "question"

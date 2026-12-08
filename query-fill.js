@@ -535,6 +535,15 @@ export function queryFill(query, rows, opts) {
   // "compounded annually" names the option "annual" (2026-12-08: it was left
   // at the monthly default). Only where a select offers that option.
   const offers = (v) => rows.some((r) => r.k === "select" && Array.isArray(r.o) && r.o.includes(v));
+  // "1/4 inch per foot" on a tile with a unitless Slope and a units dropdown
+  // offering in_per_ft is that slope (2026-12-08: it filled the Pipe OD).
+  if (offers("in_per_ft") && numberRows.filter((r) => !rowUnit(r) && /^slope$/i.test(r.l || "")).length === 1) {
+    query = String(query)
+      .replace(/(?<![\d/.])(\d+(?:\.\d+)?)(?:\/(\d+))?\s*(?:inch|inches|in|")\s*(?:per|\/|a)\s*(?:foot|ft)\b/i, (m, n, d) => `slope ${d ? Number(n) / Number(d) : n}, in_per_ft`)
+      // ...and "40 ft of drain" is the run (the Pipe OD is never a length).
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot)\s+(?:of\s+)?(?:drain|pipe|sewer|line)\b|\b(?:drain|pipe|sewer|line)\s+(?:fall\s+|run\s+)?(?:for\s+|over\s+)?(\d+(?:\.\d+)?)\s*(?:ft|feet|foot)\b/i, (m, a, b) => (numberRows.some((r) => rowUnit(r) === "ft" && /\brun\b/i.test(r.l || "")) ? `run length ${a || b} ft` : m))
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:%|percent)\s*(?:slope|grade|fall)\b/i, (m, n) => (offers("percent") ? `slope ${n}, percent` : m));
+  }
   // "a round patio 16 ft diameter" is the circle a shape dropdown offers
   // (2026-12-08), unless another of its shapes is named.
   if (offers("circle") && /\b(round|circular|diameter|radius)\b/i.test(query) &&
@@ -1102,7 +1111,9 @@ export function queryFill(query, rows, opts) {
       return;
     }
     let keys = numberRows.filter((r) => rowUnit(r) && unitsCompatible(unit, rowUnit(r)) &&
-      [...termsByRow.get(r.d)].some((t) => terms.has(t))).map((r) => r.d);
+      [...termsByRow.get(r.d)].some((t) => terms.has(t)) &&
+      // "40 ft of pipe" is the pipe's length, never its OD (2026-12-08: 480 in).
+      !(/^\s+of\s/i.test(m[0]) && /\b(od|id|diameter|dia|thickness|wall)\b/i.test(r.l || ""))).map((r) => r.d);
     // "9 ft rise" names "Total rise", not "Preferred riser height", which only
     // shares the synonym: the label using the written word itself wins
     // (2026-11-23; the tie dropped the rise and the stair tile filled nothing).

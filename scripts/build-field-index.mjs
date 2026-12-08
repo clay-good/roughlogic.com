@@ -177,7 +177,12 @@ async function requiredKeys(id, rows, blank = 0, labels = {}) {
       // for none)") is answered by zero: the output it feeds going to zero is
       // the answer, as with a checkbox. Compound interest asked "$5,000 at 5%
       // for 10 years" for a monthly addition (2026-12-08).
-      const zeroIsNone = /\b0\s*(?:(?:for|=|if|means)\s*(?:none|no\b)|to skip\b)/i.test(String(labels[row.d] || ""));
+      // A field labelled "optional", left unfilled at the agent door (the null
+      // pass), is answered by any result that is not an error: drainage-invert
+      // asked "40 ft of drain at 1/4 in per ft" for a downstream surface
+      // elevation (2026-12-08). The browser-zero pass keeps the strict test.
+      const label = String(labels[row.d] || "");
+      const zeroIsNone = /\b0\s*(?:(?:for|=|if|means)\s*(?:none|no\b)|to skip\b)/i.test(label) || (blank === null && /\boptional\b/i.test(label));
       const bad = row.k === "checkbox" || zeroIsNone
         ? (!result.result || typeof result.result !== "object" || Boolean(result.result.error))
         : cannotAnswer(base.result, result.result);
