@@ -296,7 +296,7 @@ export const TOOLS = [
   {"id":"stair-stringer","name":"Stair Stringer Length","group":"E","trades":["carpentry"],"desc":"Diagonal stringer length and 2x12 board feet from rise and run."},
   {"id":"joist-deflection","name":"Joist Mid-Span Deflection","group":"E","trades":["carpentry"],"desc":"Mid-span deflection with L/360 and L/240 checks."},
   {"id":"footing-area","name":"Footing Area for Soil Bearing","group":"E","trades":["carpentry"],"desc":"Required footing area and side dimension by soil class."},
-  {"id":"tile-count","name":"Tile Count and Grout Volume","group":"E","trades":["carpentry"],"desc":"Tile count with waste and grout cubic-inch estimate."},
+  {"id":"tile-count","name":"Tile Count and Grout Volume","group":"E","trades":["carpentry"],"desc":"Tile count with waste, and how much grout to buy: joint volume = tiles x (w + h) x joint width x tile thickness, then pounds at the grout's density and 25 lb bags.","more":1},
   {"id":"paint-coverage","name":"Paint Coverage","group":"E","trades":["carpentry"],"desc":"Gallons per coat by surface porosity and coats."},
   {"id":"excavation","name":"Excavation Volume","group":"E","trades":["carpentry"],"desc":"Cubic yards of soil for a sloped excavation."},
   {"id":"masonry-count","name":"Brick and CMU Count","group":"E","trades":["carpentry"],"desc":"Unit count from wall area, unit size, and mortar joint."},

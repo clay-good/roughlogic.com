@@ -153,6 +153,8 @@
     {"term":"what size wire for 60 amp subpanel","target":"conductor-size-for-amps","kind":"question"},
     {"term":"nec ampacity chart","target":"conductor-size-for-amps","kind":"question"},
     {"term":"table 310.16","target":"conductor-size-for-amps","kind":"question"},
+    {"term":"how much does it cost to run a dehumidifier","target":"appliance-energy-cost","kind":"question"},
+    {"term":"cost to run a dehumidifier per month","target":"appliance-energy-cost","kind":"question"},
     {"term":"how much does copper wire weigh","target":"wire-weight","kind":"question"},
     {"term":"copper wire weight per foot","target":"wire-weight","kind":"question"},
     {"term":"how much does aluminum wire weigh","target":"wire-weight","kind":"question"},

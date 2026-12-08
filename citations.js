@@ -5006,13 +5006,14 @@ export const CITATIONS = {
     ],
   },
   "tile-count": {
-    formula: "Tile count = ceil(area x 144 / (w x h)) + ceil(base x 10%). Grout volume = tiles x (w + h) x joint width x tile thickness.",
+    formula: "Tile count = ceil(area x 144 / (w x h)) + ceil(base x 10%). Grout volume = tiles x (w + h) x joint width x tile thickness; grout lb = volume / 1728 x density; bags = ceil(lb / bag size).",
     edition: "TCNA Handbook by name; ANSI A108 / A118 setting standards by name.",
     freeAccess: "TCNA Handbook licensed; ANSI standards licensed; principles free in trade references.",
     governance: GOVERNANCE.general,
     editionNote: "Single-edition (TCNA / ANSI engineering practice).",
     assumptions: [
       { name: "Default waste factor", value: "10% (straight set; no diagonal option)", source: "TCNA Handbook typical" },
+      { name: "Grout density", value: "110 lb per ft^3 of filled joint, entered (reproduces a 25 lb bag of sanded grout covering 348 ft^2 of 12 x 12 x 3/8 in tile at a 1/8 in joint)", source: "Custom Building Products Polyblend Plus coverage, read 2026-12-07" },
     ],
   },
   "paint-coverage": {

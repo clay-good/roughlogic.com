@@ -8929,6 +8929,21 @@
    "kind": "question"
   },
   {
+   "term": "how much does it cost to run a dehumidifier",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "cost to run a dehumidifier per month",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how many amps does a space heater draw",
+   "target": "equipment-power-draw",
+   "kind": "question"
+  },
+  {
    "term": "what r value do i need in my attic",
    "target": "attic-insulation-r-value",
    "kind": "question"

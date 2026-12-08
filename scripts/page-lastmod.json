@@ -2,7 +2,7 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "652a93e58d9bc97a",
+      "sha": "a16fe42332e48dca",
       "date": "2026-12-08"
     },
     "/tools/": {
@@ -26,7 +26,7 @@
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "e78b9afe04b6070a",
+      "sha": "4307b6d6cdcde2a3",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
@@ -8330,8 +8330,8 @@
       "date": "2026-10-17"
     },
     "/tools/tile-count/": {
-      "sha": "21616bec7139fa9b",
-      "date": "2026-11-15"
+      "sha": "41a648007453a71c",
+      "date": "2026-12-08"
     },
     "/tools/tile-flatness-lippage-check/": {
       "sha": "d627bf3049bb4435",

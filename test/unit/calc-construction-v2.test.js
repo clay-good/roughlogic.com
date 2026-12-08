@@ -772,3 +772,17 @@ test("ASCE live-load reduction: every member type carries its Table 4.7-1 factor
     assert.match(prose, re, `the asce-live-load-reduction citation no longer states this group beside its factor (/${re.source}/)`);
   }
 });
+
+test("tile-count: grout pounds = joint volume x density, calibrated to a 25 lb bag covering 348 ft^2", () => {
+  // 348 tiles of 12 x 12 x 3/8 in at a 1/8 in joint: 348 x 24 x 0.125 x 0.375 = 391.5 in^3 of joint.
+  const r = computeTileCount({ area_ft2: 348, tile_width_in: 12, tile_height_in: 12, tile_thickness_in: 0.375, waste_pct: 0 });
+  assert.ok(Math.abs(r.grout_volume_in3 - 391.5) < 1e-9);
+  // 391.5 / 1728 ft^3 x 110 lb/ft^3 = 24.92 lb: one 25 lb bag, matching the manufacturer's 348 ft^2.
+  assert.ok(Math.abs(r.grout_lb - 391.5 / 1728 * 110) < 1e-9);
+  assert.equal(r.grout_bags, 1);
+  // Doubling the joint width doubles the grout: two bags.
+  assert.equal(computeTileCount({ area_ft2: 348, tile_width_in: 12, tile_height_in: 12, tile_thickness_in: 0.375, grout_joint_width_in: 0.25, waste_pct: 0 }).grout_bags, 2);
+  for (const bad of [{ density_pcf: 0 }, { density_pcf: 201 }, { bag_lb: 0 }, { bag_lb: 101 }]) {
+    assert.ok("error" in computeTileCount({ area_ft2: 100, tile_width_in: 12, tile_height_in: 12, ...bad }), JSON.stringify(bad));
+  }
+});

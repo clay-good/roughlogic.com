@@ -944,8 +944,8 @@ export const footingAreaExample = {
 
 // --- Utility 93: Tile Count and Grout Volume ---
 
-// dims: in { area_ft2: L^2, tile_width_in: L, tile_height_in: L, grout_joint_width_in: L, tile_thickness_in: L, waste_factor: dimensionless, waste_pct: dimensionless } out: { grout_volume_in3: L^3, tile_count: dimensionless, base_count: dimensionless, tile_face_in2: L^2 }
-export function computeTileCount({ area_ft2, tile_width_in, tile_height_in, grout_joint_width_in = 0.125, tile_thickness_in = 0.25, waste_factor = 0.10, waste_pct = null }) {
+// dims: in { area_ft2: L^2, tile_width_in: L, tile_height_in: L, grout_joint_width_in: L, tile_thickness_in: L, waste_factor: dimensionless, waste_pct: dimensionless, density_pcf: M*L^-3, bag_lb: M } out: { grout_volume_in3: L^3, tile_count: dimensionless, base_count: dimensionless, tile_face_in2: L^2, grout_lb: M, grout_bags: dimensionless }
+export function computeTileCount({ area_ft2, tile_width_in, tile_height_in, grout_joint_width_in = 0.125, tile_thickness_in = 0.25, waste_factor = 0.10, waste_pct = null, density_pcf = 110, bag_lb = 25 }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   // The page's waste box is a percent (2026-11-15); waste_pct takes it so an agent reading
   // that label is not handed a fraction key (10 there meant 1,000% waste).
@@ -970,7 +970,15 @@ export function computeTileCount({ area_ft2, tile_width_in, tile_height_in, grou
   const linear_in_per_tile = (tw + th);
   const total_linear_in = base_count * linear_in_per_tile;
   const grout_volume_in3 = total_linear_in * gw * tt;
-  return { tile_count, grout_volume_in3, base_count, tile_face_in2 };
+  // Pounds of grout powder: joint volume x the grout's yield density. 110 lb per ft^3 of
+  // filled joint reproduces Custom Building Products' 348 ft^2 per 25 lb bag of sanded grout
+  // on 12 x 12 x 3/8 in tile with a 1/8 in joint; the bag's own coverage chart governs.
+  const dens = Number(density_pcf), bag = Number(bag_lb);
+  if (!(dens > 0 && dens <= 200)) return { error: "Grout density must be above 0 and at most 200 lb/ft^3 (sanded grout fills about 100 to 110)." };
+  if (!(bag > 0 && bag <= 100)) return { error: "Bag size must be above 0 and at most 100 lb." };
+  const grout_lb = grout_volume_in3 / 1728 * dens;
+  const grout_bags = Math.ceil(grout_lb / bag - 1e-9);
+  return { tile_count, grout_volume_in3, base_count, tile_face_in2, grout_lb, grout_bags };
 }
 
 export const tileCountExample = {
@@ -1353,7 +1361,7 @@ export function renderFootingArea(inputRegion, outputRegion, citationEl) {
 
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 export function renderTileCount(inputRegion, outputRegion, citationEl) {
-  citationEl.textContent = "Citation: tile count = ceil(area_ft^2 * 144 / (w*h)) plus waste; grout volume estimated from joint perimeter * width * tile thickness.";
+  citationEl.textContent = "Citation: tile count = ceil(area_ft^2 * 144 / (w*h)) plus waste; grout volume estimated from joint perimeter * width * tile thickness; grout lb = volume / 1728 x density (110 lb/ft^3 reproduces a 25 lb bag of sanded grout covering 348 ft^2 of 12 x 12 x 3/8 in tile at a 1/8 in joint, Custom Building Products).";
   const a = makeNumber("Area (ft²)", "tc-a", { step: "any", min: "0" });
   const w = makeNumber("Tile width (in)", "tc-w", { step: "any", min: "0" });
   const h = makeNumber("Tile height (in)", "tc-h", { step: "any", min: "0" });
@@ -1365,10 +1373,15 @@ export function renderTileCount(inputRegion, outputRegion, citationEl) {
   // (a diagonal or herringbone layout commonly needs 15% or more).
   const wf = makeNumber("Waste allowance (%; 10 straight lay, 15 diagonal)", "tc-wf", { step: "any", min: "0", value: "10" });
   wf.input.value = "10";
-  for (const f of [a, w, h, j, t, wf]) inputRegion.appendChild(f.wrap);
-  attachExampleButton(inputRegion, () => { a.input.value = "100"; w.input.value = "12"; h.input.value = "12"; j.input.value = "0.125"; t.input.value = "0.25"; wf.input.value = "10"; update(); });
+  const gd = makeNumber("Grout density (lb per ft³ of joint; sanded about 110, check the bag's chart)", "tc-gd", { step: "any", min: "0", max: "200", value: "110" });
+  gd.input.value = "110";
+  const gb = makeNumber("Grout bag size (lb)", "tc-gb", { step: "any", min: "0", max: "100", value: "25" });
+  gb.input.value = "25";
+  for (const f of [a, w, h, j, t, wf, gd, gb]) inputRegion.appendChild(f.wrap);
+  attachExampleButton(inputRegion, () => { a.input.value = "100"; w.input.value = "12"; h.input.value = "12"; j.input.value = "0.125"; t.input.value = "0.25"; wf.input.value = "10"; gd.input.value = "110"; gb.input.value = "25"; update(); });
   const oC = makeOutputLine(outputRegion, "Tile count (with waste)", "tc-out-c");
   const oG = makeOutputLine(outputRegion, "Grout volume", "tc-out-g");
+  const oL = makeOutputLine(outputRegion, "Grout to buy", "tc-out-l");
   const update = debounce(() => {
     const r = computeTileCount({
       area_ft2: Number(a.input.value) || 0,
@@ -1377,13 +1390,16 @@ export function renderTileCount(inputRegion, outputRegion, citationEl) {
       grout_joint_width_in: Number(j.input.value) || 0,
       tile_thickness_in: Number(t.input.value) || 0,
       waste_pct: wf.input.value === "" ? undefined : Number(wf.input.value),
-    }); stepsFor(outputRegion, inputRegion, ["area_ft2", "tile_width_in", "tile_height_in", "grout_joint_width_in", "tile_thickness_in", "waste_pct"], r);
-    if (r.error) { oC.textContent = r.error; oG.textContent = "-"; return; }
+      density_pcf: gd.input.value === "" ? undefined : Number(gd.input.value),
+      bag_lb: gb.input.value === "" ? undefined : Number(gb.input.value),
+    }); stepsFor(outputRegion, inputRegion, ["area_ft2", "tile_width_in", "tile_height_in", "grout_joint_width_in", "tile_thickness_in", "waste_pct", "density_pcf", "bag_lb"], r);
+    if (r.error) { oC.textContent = r.error; oG.textContent = "-"; oL.textContent = "-"; return; }
     oC.textContent = String(r.tile_count);
     oC.textContent += " (" + fmt((wf.input.value === "" ? 10 : Number(wf.input.value)), 0) + "% waste)";
     oG.textContent = fmt(r.grout_volume_in3, 1) + " in^3";
+    oL.textContent = fmt(r.grout_lb, 1) + " lb (" + r.grout_bags + (r.grout_bags === 1 ? " bag" : " bags") + ")";
   }, DEBOUNCE_MS);
-  for (const el of [a.input, w.input, h.input, j.input, t.input, wf.input]) el.addEventListener("input", update);
+  for (const el of [a.input, w.input, h.input, j.input, t.input, wf.input, gd.input, gb.input]) el.addEventListener("input", update);
 }
 
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
