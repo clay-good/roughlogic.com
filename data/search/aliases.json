@@ -8929,6 +8929,16 @@
    "kind": "question"
   },
   {
+   "term": "studs for a",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "square feet is a",
+   "target": "square-footage",
+   "kind": "question"
+  },
+  {
    "term": "as a fraction",
    "target": "decimal-to-fraction",
    "kind": "question"

@@ -865,6 +865,12 @@ export function queryFill(query, rows, opts) {
         countBefore();
       }
     }
+    // On a tile with no box for a stick's size, "2x4 studs" only says what the
+    // studs are: not two unread values (2026-12-08: the stud count refused).
+    if (lumber.length === 2 && !numberRows.some((r) => rowUnit(r) === "in" &&
+        ["thickness", "width", "depth", "nominal", "lumber", "size"].some((w) => termsByRow.get(r.d).has(w)))) {
+      for (const i of lumber) suppressed.add(i);
+    }
   }
 
   // --- Phase A: name-then-value -------------------------------------------
