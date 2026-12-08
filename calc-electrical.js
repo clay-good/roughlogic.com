@@ -5047,7 +5047,7 @@ export const rooftopTempAdderExample = { inputs: { measured_ambient_f: 95, heigh
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 function _v174renderRooftopTempAdder(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: NEC 2023 310.15(B)(2) (raceways and cables exposed to sunlight on or above rooftops) - a 33 deg-C (60 deg-F) adder to the ambient where the raceway is less than 7/8 in above the roof, then the 90 C-column temperature correction. The AHJ-adopted NEC edition governs. Free at nfpa.org/freeaccess.";
-  const amb = makeNumber("Measured outdoor ambient (deg-F)", "rt-amb", { step: "any" });
+  const amb = makeNumber("Measured outdoor ambient (°F)", "rt-amb", { step: "any" });
   const ht = makeNumber("Height above roof (in)", "rt-ht", { step: "any", min: "0" });
   const base = makeNumber("Base ampacity (A, 90 C column)", "rt-base", { step: "any", min: "0" });
   for (const f of [amb, ht, base]) inputRegion.appendChild(f.wrap);

@@ -46,6 +46,8 @@ const REWRITES = [
   // "10 fence posts" are 10 posts: the kind of post is not their count's
   // noun (2026-12-08: post-hole-concrete read "fence" as the unit).
   [/\b(\d+)\s+(?:fence|deck|mailbox|gate|corner|line|end|pergola)\s+(posts?)\b/gi, (m, n, p) => `${n} ${p}`],
+  // "a cubic foot of water" is one (2026-12-08).
+  [/\b(?:a|one)\s+(cubic|square)\s+(foot|feet|yard|inch|meter)\b/gi, (m, k, u) => `1 ${k} ${u}`],
   // "a yard of concrete" is one cubic yard: bulk material is sold by the
   // cubic yard and called a yard (2026-12-08: concrete-weight read nothing).
   [/\b(?:a|one)\s+(?:cubic\s+)?yard\s+of\s+(?=(?:concrete|gravel|dirt|topsoil|soil|mulch|sand|stone|rock|fill|compost)\b)/gi, () => "1 cubic yard of "],
@@ -222,6 +224,7 @@ export function rewriteQuery(query, protect, skip) {
 
 // Words that carry no field identity. Matching on them would let one fragment
 // claim half the tile.
+const ASKING = new Set(["how", "much", "many", "does", "did", "are", "was", "will", "would", "can", "could", "should", "about", "roughly", "around", "approximately", "need", "weigh", "weighs", "hold", "holds"]);
 const TERM_STOPWORDS = new Set([
   "the", "and", "for", "from", "with", "into", "over", "per", "each", "your",
   "this", "that", "when", "what", "which", "only", "also", "any", "all",
@@ -567,6 +570,21 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:deck|floor|patio|porch|fence|driveway|slab)s?\b)/i,
       (m, a, b) => `area ${Math.round(a * b * 1e6) / 1e6} sq ft,`);
   }
+  // "a 5x8 shower wall", "a 10 ft by 8 ft wall": on a tile with one plain
+  // Area box and no wall-area box, the wall's two sides are that area
+  // (2026-12-08: tile-count read 5 in as a tile width, paint-coverage took
+  // only the 8 ft height).
+  if (!wallArea.length && numberRows.filter((r) => rowUnit(r) === "ft2" && /^area\b/i.test(r.l || "")).length === 1) {
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:(?:shower|tub|bathroom|kitchen|accent|feature|backsplash)\s+)?walls?\b)/i,
+      (m, a, b) => (Math.min(a, b) >= 3 ? `area ${Math.round(a * b * 1e6) / 1e6} sq ft,` : m));
+  }
+  // "water in a 4 inch pipe per foot": one foot of a tile's one Length box.
+  if (numberRows.filter((r) => rowUnit(r) === "ft").length === 1 && numberRows.some((r) => rowUnit(r) === "ft" && /^length\b/i.test(r.l || ""))) {
+    query = String(query).replace(/\b(?:per|a|each)\s+(?:foot|ft)\b(?![\s-]+(?:of|per)\b)/i, "length 1 ft");
+  }
+  // "a gallon of water" is one (2026-12-08). Water only: other liquids take
+  // their own specific gravity, which the reader must give.
+  query = String(query).replace(/\b(?:a|one)\s+gallon\s+of\s+water\b/gi, "1 gallon of water");
   // "a 4 person family" is the People box's count (2026-12-08:
   // household-water-use read nothing from it).
   if (numberRows.filter((r) => /\bpeople\b/i.test(r.l || "")).length === 1) {
@@ -1888,7 +1906,9 @@ export function queryFill(query, rows, opts) {
       const before = text.slice(0, qty.index).toLowerCase().match(/([a-z]{3,})[^a-z0-9]*$/);
       const after = text.slice(qty.end).toLowerCase().match(/^[^a-z0-9]*([a-z]{3,})/);
       const t = termsByRow.get(candidates[0].d);
-      const foreign = (w) => w && !TERM_STOPWORDS.has(w) && !NON_UNIT_WORDS.has(w) && canonicalUnit(w) === null &&
+      // A question's own words name nothing: "how much does 1 cu ft of water
+      // weigh" was vetoed on "does" (2026-12-08).
+      const foreign = (w) => w && !TERM_STOPWORDS.has(w) && !NON_UNIT_WORDS.has(w) && !ASKING.has(w) && canonicalUnit(w) === null &&
         !t.has(w) && !t.has(w.replace(/s$/, ""));
       if (foreign(before && before[1]) || foreign(after && after[1])) return;
     }

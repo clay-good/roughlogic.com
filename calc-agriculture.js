@@ -1987,7 +1987,7 @@ function renderGrowingDegreeDays(inputRegion, outputRegion, citationEl) {
   const data = makeText("Daily Tmax/Tmin pairs (e.g. 92/64, 90/62)", "gdd-data", { value: "92/64" });
   data.input.value = "92/64";
   const base = makeNumber("Base temperature (°F)", "gdd-base", { step: "any" });
-  const cutoff = makeNumber("Upper cutoff (F, 0 = none)", "gdd-cut", { step: "any", min: "0" });
+  const cutoff = makeNumber("Upper cutoff (°F, 0 = none)", "gdd-cut", { step: "any", min: "0" });
   const method = makeSelect("Method", "gdd-method", [{ value: "standard", label: "Standard" }, { value: "modified", label: "Modified (cap/floor)", selected: true }]);
   for (const f of [data, base, cutoff, method]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { data.input.value = "92/64"; base.input.value = "50"; cutoff.input.value = "86"; method.select.value = "modified"; update(); });

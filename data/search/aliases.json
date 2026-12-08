@@ -8929,6 +8929,16 @@
    "kind": "question"
   },
   {
+   "term": "cubic feet of water weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "cubic foot of water weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
    "term": "how many hours until a propane tank runs out",
    "target": "propane-run-time",
    "kind": "question"

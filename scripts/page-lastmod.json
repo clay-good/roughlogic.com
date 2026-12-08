@@ -3330,8 +3330,8 @@
       "date": "2026-10-17"
     },
     "/tools/freezing-time-plank/": {
-      "sha": "b7f0152e6da879c1",
-      "date": "2026-10-17"
+      "sha": "d96676cee6f8c397",
+      "date": "2026-12-08"
     },
     "/tools/freight-density/": {
       "sha": "2329c0e89ca95625",
@@ -3738,8 +3738,8 @@
       "date": "2026-10-17"
     },
     "/tools/growing-degree-days/": {
-      "sha": "cb1e2fc545774fd3",
-      "date": "2026-10-17"
+      "sha": "118bb5f529a84fff",
+      "date": "2026-12-08"
     },
     "/tools/growth-projected-count/": {
       "sha": "54940dfe8b8cc37c",
@@ -4230,8 +4230,8 @@
       "date": "2026-10-17"
     },
     "/tools/interpass-temperature-control/": {
-      "sha": "2d76578d3656131f",
-      "date": "2026-10-17"
+      "sha": "8bb6e338dc5aca72",
+      "date": "2026-12-08"
     },
     "/tools/intersection-sight-triangle/": {
       "sha": "02219d546af8fb5e",
@@ -6766,8 +6766,8 @@
       "date": "2026-10-17"
     },
     "/tools/rooftop-temp-adder/": {
-      "sha": "5cbb23d47a432fa8",
-      "date": "2026-10-20"
+      "sha": "576e335db3549290",
+      "date": "2026-12-08"
     },
     "/tools/room-absorption-target/": {
       "sha": "89f72b6da163a6d5",
@@ -8306,8 +8306,8 @@
       "date": "2026-12-08"
     },
     "/tools/thaw-time/": {
-      "sha": "7528377213cd85ad",
-      "date": "2026-10-17"
+      "sha": "e0a11f04e77af2b1",
+      "date": "2026-12-08"
     },
     "/tools/thermal-delta-t/": {
       "sha": "7efbe23692492eb7",

@@ -1016,7 +1016,7 @@ export function renderTanklessGPM(inputRegion, outputRegion, citationEl) {
   const kbtu = makeNumber("Burner input (kBTU/hr)", "tl-k", { step: "any", min: "0" });
   const tgpm = makeNumber("Target flow (gpm, for inverse)", "tl-tg", { step: "any", min: "0" });
   const zone = makeSelect("Climate zone", "tl-z", Object.keys(TANKLESS_INLET_F_BY_ZONE).map((z) => ({ value: z, label: z.replace(/_/g, " ") })));
-  const ovr = makeNumber("Inlet override (F, winter worst-case; blank = zone)", "tl-ov", { step: "any", min: "0" });
+  const ovr = makeNumber("Inlet override (°F, winter worst-case; blank = zone)", "tl-ov", { step: "any", min: "0" });
   const out = makeNumber("Target outlet (°F)", "tl-o", { step: "any", min: "0", value: "110" });
   const eff = makeNumber("Thermal efficiency (0.82 non-condensing, 0.95 condensing)", "tl-eff", { step: "any", min: "0", max: "1", value: "0.82" });
   eff.input.value = "0.82";

@@ -2170,8 +2170,8 @@ FAB_RENDERERS["interpass-temperature-control"] = _simpleRenderer({
   fields: [
     { key: "tau_min", label: "Measured joint time constant tau (min)", kind: "number" },
     { key: "ambient_f", label: "Ambient temperature (F)", kind: "number", default: 70, required: true, attrs: { step: "any" } },
-    { key: "preheat_min_f", label: "Preheat minimum from the WPS (F)", kind: "number" },
-    { key: "interpass_max_f", label: "Interpass maximum from the WPS (F)", kind: "number" },
+    { key: "preheat_min_f", label: "Preheat minimum from the WPS (°F)", kind: "number" },
+    { key: "interpass_max_f", label: "Interpass maximum from the WPS (°F)", kind: "number" },
     { key: "current_temp_f", label: "Current or post-pass joint temperature (F)", kind: "number" },
     { key: "restart_temp_f", label: "Restart temperature to wait down to (F, between the preheat minimum and the interpass maximum)", kind: "number" },
     { key: "elapsed_min", label: "Elapsed time to project (min, 0 to skip)", kind: "number" },

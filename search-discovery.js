@@ -296,7 +296,7 @@ export function normalizeQuery(query) {
   const percentOf = /\d\s*(?:%|percent|pct)\s+(?:of|off)\s+\$?\d|\d\s*(?:%|percent)\s+tip\s+(?:on|for)\b|\btip\s+(?:on|for)\s+(?:an?\s+)?\$?\d/.test(raw) ? " percent of a number" : "";
   // "12 by 15" as "12x15"; "2x4x8" as "2x4 8 ft" (2026-12-08).
   const sized = raw.replace(/\b(\d+(?:\.\d+)?)\s+by\s+(\d+(?:\.\d+)?)\b/g, "$1x$2")
-    .replace(/\b(\d{1,2}x\d{1,2})x(\d{1,2})\b/g, "$1 $2 ft");
+    .replace(/\b([1-6]x\d{1,2})x(\d{1,2})\b/g, "$1 $2 ft");
   for (const tok of tokenize(sized.replace(/(\d)\s*(?:percent|pct)\b/g, "$1%") + lumberWeight + percentOf, false)) {
     const mapped = TOKEN_SYNONYMS.get(tok);
     const expanded = mapped == null ? [tok] : Array.isArray(mapped) ? mapped : [mapped];

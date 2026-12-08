@@ -1005,7 +1005,7 @@ function _v433renderProductPullDownLoad(inputRegion, outputRegion, citationEl) {
   const cpa = makeNumber("Specific heat above freezing (Btu/lb-F)", "ppd-cpa", { step: "any", min: "0" });
   const tEnter = makeNumber("Entering temperature (°F)", "ppd-te", { step: "any" });
   const tStore = makeNumber("Storage (target) temperature (°F)", "ppd-ts", { step: "any" });
-  const tFreeze = makeNumber("Freezing point (F, optional for freezers)", "ppd-tf", { step: "any" });
+  const tFreeze = makeNumber("Freezing point (°F, optional for freezers)", "ppd-tf", { step: "any" });
   const hif = makeNumber("Latent heat of fusion (Btu/lb, optional)", "ppd-hif", { step: "any", min: "0" });
   const cpb = makeNumber("Specific heat below freezing (Btu/lb-F, optional)", "ppd-cpb", { step: "any", min: "0" });
   const hrs = makeNumber("Pull-down time (hr)", "ppd-h", { step: "any", min: "0" });
@@ -1051,7 +1051,7 @@ function _v698renderProductPullDownTime(inputRegion, outputRegion, citationEl) {
   const cpa = makeNumber("Specific heat above freezing (Btu/lb-F)", "ppt-cpa", { step: "any", min: "0" });
   const tEnter = makeNumber("Entering temperature (°F)", "ppt-te", { step: "any" });
   const tStore = makeNumber("Storage (target) temperature (°F)", "ppt-ts", { step: "any" });
-  const tFreeze = makeNumber("Freezing point (F, optional for freezers)", "ppt-tf", { step: "any" });
+  const tFreeze = makeNumber("Freezing point (°F, optional for freezers)", "ppt-tf", { step: "any" });
   const hif = makeNumber("Latent heat of fusion (Btu/lb, optional)", "ppt-hif", { step: "any", min: "0" });
   const cpb = makeNumber("Specific heat below freezing (Btu/lb-F, optional)", "ppt-cpb", { step: "any", min: "0" });
   const cap = makeNumber("Refrigeration capacity for product (Btu/hr)", "ppt-cap", { step: "any", min: "0" });
