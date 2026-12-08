@@ -8974,11 +8974,6 @@
    "kind": "question"
   },
   {
-   "term": "how many cubic feet of air in my room",
-   "target": "air-changes-hour",
-   "kind": "question"
-  },
-  {
    "term": "should i lease or buy a car",
    "target": "lease-vs-buy",
    "kind": "question"
