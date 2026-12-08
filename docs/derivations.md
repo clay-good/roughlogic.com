@@ -3872,6 +3872,7 @@ cross-check.
 | calc-truckingfield.js | `computeOversizePermitScreen` | `{ width_ft = 0, height_ft = 0, length_ft = 0, weight_lb = 0, width_limit_ft =...` | _ | _ | _ |
 | calc-truckingfield.js | `computeSafeDescentSpeed` | `{ gcw_lb = 0, grade_pct = 0, descent_speed_mph = 0, engine_brake_hp = 0 } = {}` | _ | _ | _ |
 | calc-truckingfield.js | `computeTiedownCount` | `{ length_ft = 0, weight_lb = 0, tiedowns = 0, wll_per_tiedown_lb = 0, tiedown...` | _ | _ | _ |
+| calc-truckingfield.js | `computeTiedownWLL` | `{ material = "chain_g70", size = "3/8", cargo_weight_lb = 0 } = {}` | _ | _ | _ |
 | calc-usar.js | `computeCollapseFloorLoad` | `{ floor_type = "concrete", slab_thickness_in = 6, floor_self_weight_psf = 0, ...` | _ | _ | _ |
 | calc-usar.js | `computeOshaTimberTrenchShoring` | `{ soil_type = "A", depth_ft = 13, width_ft = 5, table_set = "oak", crossbrace...` | _ | _ | _ |
 | calc-usar.js | `computePicketAnchorSoil` | `{ required_force_lb = 1520, picket_dia = "1", soil = "cohesive_average", embe...` | _ | _ | _ |
@@ -4007,7 +4008,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2591.
+Row count: 2592.
 
 <!-- END function-corpus-v14 -->
 
@@ -5733,7 +5734,7 @@ per spec-v14 §13.1 second paragraph.
 | `tool-maintenance` | Tool Maintenance Intervals | Project bundled tool maintenance sche...; Reference compute returns the per-attribute table; runner... | [docs/v6-audit.md](v6-audit.md) (reference cadence) |
 | `triage-quickread` | Field First Aid Triage Quick-Read | START / SALT triage protocols (projec...; Returns 4 categories + notice + citation; tested on the n... | [docs/v6-audit.md](v6-audit.md) (reference cadence) |
 
-### Group J Trucking (58 tiles)
+### Group J Trucking (59 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5784,6 +5785,7 @@ per spec-v14 §13.1 second paragraph.
 | `static-rollover-threshold` | Static Rollover Threshold | static stability factor (NHTSA); srt = (72/2)/80 = 0.45; speed = sqrt(0.45*32.174*200)*0.6... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `stopping-sight-distance` | Stopping Sight Distance (AASHTO) | Illinois DOT (AASHTO Green Book values); 55 mph, t 2.5 s, a 11.2 ft/s2 (f = 11.2/32.2 = 0.348): br... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `tiedown-count` | Minimum Tiedown Count and Aggregate WLL | FMCSA; 393.110 count rule and 393.106 aggregate WLL | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
+| `tiedown-wll` | Tiedown Working Load Limit (Chain, Strap, Rope) | FMCSA (eCFR); 393.108 Table 1, Grade 70 chain 3/8 in = 6,600 lb; 393.10... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `tire-load-check` | Tire Load-Rating Check (per Axle) | 49 CFR 393.75 + DOT sidewall marking; spec-v115 section 2.2 pinned example (capacity 12,350, ut... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `tonnage-rating-grade` | Locomotive Tonnage Rating on a Ruling Grade | Project (first-principles); the standards named in the tile citation govern; recomput... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `tow-payload-check` | Pickup Payload and Towing Check (GVWR and GCWR) | first-principles (weight bookkeeping ...; GVWR 7,000, curb 5,000, GCWR 13,000, 400 + 300 lb, 6,000 ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
@@ -6516,6 +6518,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2336. Fixture-covered or reference-cadence: 2336 / 2336.
+Tile count: 2337. Fixture-covered or reference-cadence: 2337 / 2337.
 
 <!-- END tile-index-v14 -->

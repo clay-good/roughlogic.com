@@ -1231,7 +1231,7 @@ export const TOOL_MODULES = (() => {
     "tiedown-count", "kingpin-to-axle", "safe-descent-speed",
     "air-brake-pushrod-stroke", "oversize-permit-screen",
     "hazmat-placard-threshold", "idle-fuel-cost", "flatbed-tarp-size",
-    "deck-point-load-dunnage",
+    "deck-point-load-dunnage", "tiedown-wll",
   ]);
   // v4 Group K: Mechanic - Auto, Marine, Aviation.
   declare("./calc-mechanic.js", "MECHANIC_RENDERERS", [

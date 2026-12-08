@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "36120398093c9b4d",
+      "sha": "7d968cb6abe022e6",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "d0be9e83c630b1d8",
+      "sha": "d23cf8fb79a1322d",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "0f558e2450ac68ba",
+      "sha": "eafbf5134724c598",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "96ee43fef65dc1f7",
+      "sha": "1704a365a108aee0",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "8448dca11d991cf0",
+      "sha": "a9a5da44a5eafb5f",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "9c6b3b8f07ad20dd",
+      "sha": "7f9825c889e6930b",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "b205d6b99a086e58",
+      "sha": "ee4552a548b72212",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "98d40e5fa5c6c3a5",
+      "sha": "676f0bd49fe32063",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "a4addfcc3085e8e7",
+      "sha": "a1ecd8f2c9cdfdfe",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "b33c69bea41e61c4",
+      "sha": "e3d3544e2b38e56d",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "3df87777cd45b7de",
+      "sha": "f103b17b787d6af5",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "b92d6f8cae842779",
+      "sha": "7f143ca9901a0eab",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "51d5a5e98e2728e2",
+      "sha": "6b1f7f330ab76ad6",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "6fc4937e32f07a7a",
+      "sha": "4422286e60152375",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "cd699c669c941039",
+      "sha": "6c1b86b633f0333d",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "787edacf4117d0cc",
+      "sha": "fcaafc69eabbcc2e",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "24259d5966d5a8bb",
+      "sha": "7e84c486fe93baaa",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "8743d8f412b4460a",
+      "sha": "83ec910bdf115c19",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "9114f1d660f0e821",
+      "sha": "0edb22d3353454c8",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "4bcdcf422129ca75",
+      "sha": "7656bbbdc7ef9cf5",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "1240c2d4461c5f02",
+      "sha": "cd56e762fafb1df3",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "01a7439bf50aafd2",
+      "sha": "ca0d6b0db874ca1f",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "7dfe27970366f554",
+      "sha": "20241b1cfeb12948",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "698ca7ff3aa9e58a",
+      "sha": "4e28a61c87c2334d",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -8397,6 +8397,10 @@
       "sha": "bff572fbb6a78525",
       "date": "2026-10-17"
     },
+    "/tools/tiedown-wll/": {
+      "sha": "4513f04223c374b9",
+      "date": "2026-12-08"
+    },
     "/tools/tile-count/": {
       "sha": "41a648007453a71c",
       "date": "2026-12-08"
@@ -8686,8 +8690,8 @@
       "date": "2026-10-17"
     },
     "/tools/truck-startability/": {
-      "sha": "ed34aa0c414d40f2",
-      "date": "2026-10-17"
+      "sha": "51bc37d30f00960d",
+      "date": "2026-12-08"
     },
     "/tools/truck-swept-path-width/": {
       "sha": "c6778b36cea71cf2",

@@ -63175,3 +63175,12 @@ test("bounds: spec-v2046 computeLeaseVsBuy pins the $19,600 lease and the error 
     assert.ok("error" in _lvb2046(bad), JSON.stringify(bad));
   }
 });
+
+import { computeTiedownWLL as _tdw2047 } from "../../calc-truckingfield.js";
+test("bounds: spec-v2047 computeTiedownWLL pins the 6,600 lb grade 70 chain and the error seams", () => {
+  assert.equal(_tdw2047({}).wll_lb, 6600);
+  assert.equal(_tdw2047({}).tiedowns_needed, undefined);
+  for (const bad of [{ material: "rope" }, { size: "7/8" }, { material: "chain_g80", size: "7/16" }, { material: "webbing", size: "1" }, { cargo_weight_lb: -1 }, { cargo_weight_lb: 200001 }, { cargo_weight_lb: "abc" }]) {
+    assert.ok("error" in _tdw2047(bad), JSON.stringify(bad));
+  }
+});

@@ -699,3 +699,65 @@ TRUCKINGFIELD_RENDERERS["deck-point-load-dunnage"] = _simpleRenderer({
   ],
   compute: computeDeckPointLoadDunnage,
 });
+
+// spec-v2047: working load limit of one tiedown from the 49 CFR 393.108
+// default tables (chain by grade, synthetic webbing by width, wire rope and
+// cordage by diameter), used when the hardware is not marked by its maker.
+// With a cargo weight, 393.106(d) needs an aggregate WLL of at least half
+// that weight, so the count of these tiedowns run over the cargo is
+// ceil(weight / 2 / WLL).
+const TIEDOWN_WLL_LB = {
+  chain_g30: { "1/4": 1300, "5/16": 1900, "3/8": 2650, "7/16": 3700, "1/2": 4500, "5/8": 6900 },
+  chain_g43: { "1/4": 2600, "5/16": 3900, "3/8": 5400, "7/16": 7200, "1/2": 9200, "5/8": 13000 },
+  chain_g70: { "1/4": 3150, "5/16": 4700, "3/8": 6600, "7/16": 8750, "1/2": 11300, "5/8": 15800 },
+  chain_g80: { "1/4": 3500, "5/16": 4500, "3/8": 7100, "1/2": 12000, "5/8": 18100 },
+  chain_g100: { "1/4": 4300, "5/16": 5700, "3/8": 8800, "1/2": 15000, "5/8": 22600 },
+  webbing: { "1-3/4": 1750, "2": 2000, "3": 3000, "4": 4000 },
+  wire_rope: { "1/4": 1400, "5/16": 2100, "3/8": 3000, "7/16": 4100, "1/2": 5300, "5/8": 8300, "3/4": 10900, "7/8": 16100, "1": 20900 },
+  manila: { "3/8": 205, "7/16": 265, "1/2": 315, "5/8": 465, "3/4": 640, "1": 1050 },
+  polypropylene: { "3/8": 400, "7/16": 525, "1/2": 625, "5/8": 925, "3/4": 1275, "1": 2100 },
+  polyester: { "3/8": 555, "7/16": 750, "1/2": 960, "5/8": 1500, "3/4": 1880, "1": 3300 },
+  nylon: { "3/8": 278, "7/16": 410, "1/2": 525, "5/8": 935, "3/4": 1420, "1": 2520 },
+  nylon_double_braid: { "3/8": 336, "7/16": 502, "1/2": 655, "5/8": 1130, "3/4": 1840, "1": 3250 },
+};
+const TIEDOWN_MATERIAL_LABELS = {
+  chain_g30: "Chain, grade 30 (proof coil; also any unmarked chain)", chain_g43: "Chain, grade 43 (high test)", chain_g70: "Chain, grade 70 (transport)", chain_g80: "Chain, grade 80 (alloy)", chain_g100: "Chain, grade 100 (alloy)",
+  webbing: "Synthetic webbing strap", wire_rope: "Wire rope (6 x 37, fiber core)", manila: "Manila rope", polypropylene: "Polypropylene rope (also any unmarked rope)", polyester: "Polyester rope", nylon: "Nylon rope", nylon_double_braid: "Double-braided nylon rope",
+};
+// dims: in { material: dimensionless, size: dimensionless, cargo_weight_lb: M } out: { wll_lb: M, required_wll_lb: M, tiedowns_needed: dimensionless }
+export function computeTiedownWLL({ material = "chain_g70", size = "3/8", cargo_weight_lb = 0 } = {}) {
+  const row = Object.hasOwn(TIEDOWN_WLL_LB, material) ? TIEDOWN_WLL_LB[material] : undefined;
+  if (!row) return { error: "Tiedown material must be one of: " + Object.keys(TIEDOWN_WLL_LB).join(", ") + "." };
+  const s = String(size).trim();
+  if (!Object.hasOwn(row, s)) return { error: "The 49 CFR 393.108 table lists " + material.replace(/_/g, " ") + " only in these sizes (in): " + Object.keys(row).join(", ") + "." };
+  const W = Number(cargo_weight_lb);
+  if (!(Number.isFinite(W) && W >= 0 && W <= 200000)) return { error: "Cargo weight must be from 0 to 200,000 lb (0 to skip the count)." };
+  const wll_lb = row[s];
+  const kind = material.startsWith("chain") ? "chain" : material === "webbing" ? "webbing" : "rope";
+  const out = { wll_lb, material, size: s };
+  let count = "";
+  if (W > 0) {
+    out.required_wll_lb = W / 2;
+    out.tiedowns_needed = Math.max(1, Math.ceil(W / 2 / wll_lb - 1e-9));
+    count = " For " + fmt(W, 0) + " lb of cargo the tiedowns together need at least " + fmt(W / 2, 0) + " lb of WLL: " + out.tiedowns_needed + " of these run over the cargo to the other side (a direct or same-side tiedown counts half, 393.106(d)), and 393.110 can require more by article length.";
+  }
+  out.verdict = "One " + s + (kind === "webbing" ? " in strap" : " in " + kind) + " holds a working load of " + fmt(wll_lb, 0) + " lb";
+  out.note = "These are the 393.108 default values, for hardware with no maker's rating. A strap, chain or binder marked with its own WLL uses the marked number instead, and the whole tiedown is only as strong as its weakest part: a 3,300 lb strap on a 1,000 lb ratchet is a 1,000 lb tiedown. The WLL is a working limit, not the breaking strength, which is about 3 times higher for most webbing and chain." + count;
+  return out;
+}
+export const tiedownWllExample = { inputs: { material: "chain_g70", size: "3/8", cargo_weight_lb: 20000 } };
+TRUCKINGFIELD_RENDERERS["tiedown-wll"] = _simpleRenderer({
+  citation: "Citation: 49 CFR 393.108 (default working load limits for chain, synthetic webbing, wire rope and cordage; unmarked chain is grade 30 and unmarked cordage is polypropylene; a tiedown's WLL is that of its weakest component) and 393.106(d) (aggregate WLL at least half the cargo weight). FMCSA enforces. Free at ecfr.gov.",
+  example: tiedownWllExample.inputs,
+  fields: [
+    { key: "material", label: "Tiedown material", kind: "select", options: Object.keys(TIEDOWN_WLL_LB).map((k) => ({ value: k, label: TIEDOWN_MATERIAL_LABELS[k], selected: k === "chain_g70" })) },
+    { key: "size", label: "Chain or rope diameter, or strap width (in)", kind: "select", options: ["1/4", "5/16", "3/8", "7/16", "1/2", "5/8", "3/4", "7/8", "1", "1-3/4", "2", "3", "4"].map((v) => ({ value: v, label: v + " in", selected: v === "3/8" })) },
+    { key: "cargo_weight_lb", label: "Cargo weight (lb, optional, blank to skip the count)", kind: "number", attrs: { step: "any", min: "0", max: "200000" } },
+  ],
+  outputs: [
+    { key: "v", id: "tdw-out-v", label: "Working load limit", value: (r) => r.verdict },
+    { key: "c", id: "tdw-out-c", label: "Tiedowns needed", value: (r) => r.tiedowns_needed ? r.tiedowns_needed + " (need " + fmt(r.required_wll_lb, 0) + " lb of WLL in all)" : "Enter a cargo weight" },
+    { key: "n", id: "tdw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeTiedownWLL,
+});

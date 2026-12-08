@@ -74,6 +74,7 @@
     {"term":"how long should a drain field be","target":"septic-drainfield","kind":"question"},
     {"term":"how long should a leach field be","target":"septic-drainfield","kind":"question"},
     {"term":"how many gpm does a house need","target":"wsfu-demand","kind":"question"},
+    {"term":"what pressure should my boiler be","target":"hydronic-fill-pressure","kind":"question"},
     {"term":"how cold before pipes freeze","target":"pipe-freeze-time","kind":"question"},
     {"term":"what mix of antifreeze for my car","target":"glycol-mix","kind":"question"},
     {"term":"antifreeze mix ratio","target":"glycol-mix","kind":"question"},

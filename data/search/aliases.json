@@ -8929,6 +8929,66 @@
    "kind": "question"
   },
   {
+   "term": "how many tiedowns do i need",
+   "target": "tiedown-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many straps do i need for my load",
+   "target": "tiedown-count",
+   "kind": "question"
+  },
+  {
+   "term": "how much weight can a chain hold",
+   "target": "tiedown-wll",
+   "kind": "question"
+  },
+  {
+   "term": "how much weight can a strap hold",
+   "target": "tiedown-wll",
+   "kind": "question"
+  },
+  {
+   "term": "ratchet strap weight rating",
+   "target": "tiedown-wll",
+   "kind": "question"
+  },
+  {
+   "term": "chain working load limit",
+   "target": "tiedown-wll",
+   "kind": "question"
+  },
+  {
+   "term": "grade 70 chain working load limit",
+   "target": "tiedown-wll",
+   "kind": "question"
+  },
+  {
+   "term": "what pressure should my boiler be",
+   "target": "hydronic-fill-pressure",
+   "kind": "question"
+  },
+  {
+   "term": "how much gas does a welding tank hold",
+   "target": "shielding-gas-runtime",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a steel beam weigh",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much torque on a 1/2 bolt",
+   "target": "bolt-torque",
+   "kind": "question"
+  },
+  {
+   "term": "how far apart should scaffold ties be",
+   "target": "scaffold-tie-spacing",
+   "kind": "question"
+  },
+  {
    "term": "how many square feet is my house",
    "target": "square-footage",
    "kind": "question"
@@ -13730,7 +13790,7 @@
   },
   {
    "term": "tiedown wll",
-   "target": "cargo-securement-wll",
+   "target": "tiedown-wll",
    "kind": "industry"
   },
   {

@@ -1533,6 +1533,7 @@ export const RENDERER_MAP = {
   "idle-fuel-cost": { module: "../../calc-truckingfield.js", exportName: "TRUCKINGFIELD_RENDERERS" },
   "flatbed-tarp-size": { module: "../../calc-truckingfield.js", exportName: "TRUCKINGFIELD_RENDERERS" },
   "deck-point-load-dunnage": { module: "../../calc-truckingfield.js", exportName: "TRUCKINGFIELD_RENDERERS" },
+  "tiedown-wll": { module: "../../calc-truckingfield.js", exportName: "TRUCKINGFIELD_RENDERERS" },
   "spray-transfer-efficiency": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "adhesive-bond-area": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },
   "carburetor-altitude-jetting": { module: "../../calc-mechanic.js", exportName: "MECHANIC_RENDERERS" },

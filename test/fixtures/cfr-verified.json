@@ -1,5 +1,5 @@
 {
- "_comment": "Every N CFR section or part cited in citations.js, tools-data.js or calc-*.js, with its heading as read from the eCFR API (ecfr.gov/api/versioner) on 2026-10-17 (40 CFR 141.74 on 2026-11-30; 10 CFR 430.32 on 2026-12-07; 49 CFR 571.110 on 2026-12-07; 33 CFR 183.35 and 183.41 on 2026-12-08). test/unit/cfr-citations-verified.test.js fails on a citation that is not listed here, so a new CFR pointer has to be read before it lands. Refresh a heading by re-reading it; do not edit it from memory.",
+ "_comment": "Every N CFR section or part cited in citations.js, tools-data.js or calc-*.js, with its heading as read from the eCFR API (ecfr.gov/api/versioner) on 2026-10-17 (40 CFR 141.74 on 2026-11-30; 10 CFR 430.32 on 2026-12-07; 49 CFR 571.110 on 2026-12-07; 33 CFR 183.35 and 183.41 on 2026-12-08; 49 CFR 393.108 on 2026-12-08). test/unit/cfr-citations-verified.test.js fails on a citation that is not listed here, so a new CFR pointer has to be read before it lands. Refresh a heading by re-reading it; do not edit it from memory.",
  "verified_on": "2026-10-17",
  "headings": {
   "16 CFR 1201": "PART 1201—SAFETY STANDARD FOR ARCHITECTURAL GLAZING MATERIALS",
@@ -120,6 +120,7 @@
   "49 CFR 395.5": "§ 395.5 Maximum driving time for passenger-carrying vehicles.",
   "49 CFR 567.4": "§ 567.4 Requirements for manufacturers of motor vehicles.",
   "33 CFR 183.41": "§ 183.41 Persons capacity: Outboard boats.",
-  "33 CFR 183.35": "§ 183.35 Maximum weight capacity: Outboard boats."
+  "33 CFR 183.35": "§ 183.35 Maximum weight capacity: Outboard boats.",
+  "49 CFR 393.108": "§ 393.108 Determining the working load limit of a tiedown or the load restraining value of a friction mat."
  }
 }

@@ -16492,6 +16492,17 @@ export const CITATIONS = {
       { name: "Not checked", value: "clear width, floor slope, opening force, threshold, hardware, doors in series, the route", source: "stated scope limit" },
     ],
   },
+  "tiedown-wll": {
+    formula: "WLL = the 49 CFR 393.108 table value for the material, grade and size; tiedowns needed = ceil(cargo weight / 2 / WLL), from 393.106(d).",
+    edition: "49 CFR 393.108 (Determining the working load limit of a tiedown) and 393.106(d), as read on eCFR 2026-12-08.",
+    freeAccess: "Free on ecfr.gov (Title 49, Part 393, Subpart I).",
+    governance: GOVERNANCE.general,
+    editionNote: "The tables are defaults for unmarked hardware; a manufacturer's marked WLL governs, and the tiedown's WLL is that of its weakest component. The count assumes each tiedown runs over the cargo to the other side; 393.110 adds a minimum count by article length.",
+    assumptions: [
+      { name: "Unmarked chain", value: "grade 30 (proof coil)", source: "49 CFR 393.108(c)" },
+      { name: "Unmarked cordage", value: "polypropylene", source: "49 CFR 393.108(d)" },
+    ],
+  },
   "lease-vs-buy": {
     formula: "loan payment = P r / (1 - (1 + r)^-n), P = price - down, r = APR / 1,200; balance after k = min(lease months, n) payments = P (1 + r)^k - payment ((1 + r)^k - 1) / r; buy = down + payment x k + balance - price x resale %; lease = due at signing + monthly x lease months + end fees.",
     edition: "Standard loan amortization with the project's own same-term comparison; every price, rate, term and resale value is entered.",
