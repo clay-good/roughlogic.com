@@ -892,8 +892,13 @@ export function queryFill(query, rows, opts) {
     // "base 10 height 6": the bare 10 took "height" as its unit and its span,
     // leaving the 6 nameless (2026-12-08). A measured field's name is not a
     // unit, so the span stops at the number.
-    if (u && !canonicalUnit(u) && /^\s*\d/.test(text.slice(q.end)) && numberRows.some((r) => rowUnit(r) && String(r.l || "").toLowerCase() === u)) {
+    // ...and "side a 7 side b 9": the 7 took "side", and the next label began
+    // with it, so the 9 was left with "b" (2026-12-08).
+    const nx = u && !canonicalUnit(u) && text.slice(q.end).match(/^\s+([a-z]+)\s+\d/i);
+    const nextLabel = nx && numberRows.some((r) => String(r.l || "").toLowerCase() === `${u} ${nx[1].toLowerCase()}`);
+    if (u && !canonicalUnit(u) && (/^\s*\d/.test(text.slice(q.end)) && numberRows.some((r) => rowUnit(r) && String(r.l || "").toLowerCase() === u) || nextLabel)) {
       q.end = q.index + text.slice(q.index).match(/^[\d.,]+/)[0].length;
+      if (nextLabel) q.unit = null;
     }
   }
   for (const q of quantities) {

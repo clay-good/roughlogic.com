@@ -8929,6 +8929,16 @@
    "kind": "question"
   },
   {
+   "term": "and included angle",
+   "target": "triangle-sas",
+   "kind": "question"
+  },
+  {
+   "term": "and the included angle",
+   "target": "triangle-sas",
+   "kind": "question"
+  },
+  {
    "term": "how many bags of concrete for posts",
    "target": "post-hole-concrete",
    "kind": "question"
