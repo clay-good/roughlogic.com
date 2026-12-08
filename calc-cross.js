@@ -1129,10 +1129,10 @@ export function renderGeometry(inputRegion, outputRegion, citationEl) {
     { value: "hexagon", label: "Regular hexagon" },
     { value: "sphere", label: "Sphere" },
   ]);
-  const a = makeNumber("a (radius / semi-major / side)", "g-a", { step: "any", min: "0" });
+  const a = makeNumber("Radius a (or semi-major, or side)", "g-a", { step: "any", min: "0" });
   const b = makeNumber("b (semi-minor, ellipse only)", "g-b", { step: "any", min: "0", value: "0" });
   b.input.value = "0";
-  const sec = makeNumber("Sector degrees (circle only)", "g-sec", { step: "any", min: "0", max: "360", value: "0" });
+  const sec = makeNumber("Sector degrees (circle only; 0 for none)", "g-sec", { step: "any", min: "0", max: "360", value: "0" });
   sec.input.value = "0";
   for (const f of [shape, a, b, sec]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { shape.select.value = "circle"; a.input.value = "10"; sec.input.value = "90"; update(); });

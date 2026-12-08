@@ -8929,6 +8929,16 @@
    "kind": "question"
   },
   {
+   "term": "diameter circle",
+   "target": "square-footage",
+   "kind": "question"
+  },
+  {
+   "term": "area of a circle across",
+   "target": "square-footage",
+   "kind": "question"
+  },
+  {
    "term": "what size pipe for gpm",
    "target": "pipe-velocity",
    "kind": "question"

@@ -785,7 +785,10 @@ export function queryFill(query, rows, opts) {
   // A diameter on a tile that asks for a radius is half of it: "a 10 foot
   // diameter circle" is a 5 ft radius (2026-12-08: the circle area went unread).
   {
-    const rad = numberRows.filter((r) => ["ft", "in", "m"].includes(rowUnit(r)) && /\bradius\b/i.test(r.l || ""));
+    // A unitless radius box counts too: the Geometry Pack measures its radius
+    // in whatever unit the reader is using, so "a 20 foot diameter circle" is
+    // a radius of 10 there as much as on a tile that names the feet (2026-12-08).
+    const rad = numberRows.filter((r) => ["ft", "in", "m", ""].includes(rowUnit(r) || "") && /\bradius\b/i.test(r.l || ""));
     if (rad.length === 1 && !numberRows.some((r) => /\bdiameter\b/i.test(r.l || ""))) {
       const U = "(ft|feet|foot|in|inch|inches|m|meters?|'|\")";
       const half = (n, u) => `radius ${Number(n) / 2} ${/^(in|inch|inches|")$/i.test(u) ? "in" : /^m/i.test(u) ? "m" : "ft"}`;
@@ -818,7 +821,7 @@ export function queryFill(query, rows, opts) {
   // "a round patio 16 ft diameter" is the circle a shape dropdown offers
   // (2026-12-08), unless another of its shapes is named.
   if (offers("circle") && /\b(round|circular|diameter|radius)\b/i.test(query) &&
-      !/\b(rectangle|rectangular|square|triangle|triangular|trapezoid|oval|ellipse)\b/i.test(query) && !/\bcircle\b/i.test(query)) {
+      !/\b(rectangle|rectangular|square|triangle|triangular|trapezoid|oval|ellipse|sphere|spherical|hemisphere|hexagon|hexagonal|cylinder|cylindrical)\b/i.test(query) && !/\bcircle\b/i.test(query)) {
     query = String(query) + " circle";
   }
   if (offers("annual")) query = String(query).replace(/\b(semi-?)?(?:annually|yearly)\b/gi, (m, semi) => (semi && offers("semiannual") ? "semiannual" : "annual"));

@@ -92,7 +92,7 @@ export const CONDITIONAL_LABELS = {
   "exchange-1031-timeline": {"sale_close_iso":"Sale-close date of relinquished property (YYYY-MM-DD or MM/DD/YYYY)"},
   "exterior-opening-protection": {"actual_opening":"Proposed opening area (ft^2)","fsd_ft":"Fire separation distance (ft)","wall_area":"Exterior wall area (ft^2)"},
   "fall-protection-clearance": {"harness_stretch_ft":"Harness stretch (ft)","safety_factor_ft":"Safety factor (ft)","worker_height_ft":"Worker height (D-ring to feet, ft)"},
-  "geometry": {"radius":"a (radius / semi-major / side)","sector_deg":"Sector degrees (circle only)"},
+  "geometry": {"radius":"Radius a (or semi-major, or side)","sector_deg":"Sector degrees (circle only; 0 for none)"},
   "gpa-calculator": {"courses":"Courses (one per line: letter credits [regular|honors|ap])"},
   "hos-math": {"current_time_iso":"Current time (ISO, optional)"},
   "hydronic-fill-pressure": {"margin_psi":"Top-of-system margin (psi, default 4)"},
