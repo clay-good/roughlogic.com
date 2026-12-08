@@ -20709,7 +20709,13 @@ test("bounds: spec-v354 computePoolHeaterBtu pins the energy and time, and error
   // Error seams.
   assert.ok("error" in _v354({ gallons: 0, dT_F: 10, output: 400000 }));
   assert.ok("error" in _v354({ gallons: 20000, dT_F: 0, output: 400000 }));
-  assert.ok("error" in _v354({ gallons: 20000, dT_F: 10, output: 0 }));
+  // A blank heater rating is no longer an error: the energy still answers, and
+  // only the heat-up time goes away (2026-12-08).
+  const noHeater = _v354({ gallons: 20000, dT_F: 10, output: 0 });
+  assert.strictEqual(noHeater.error, undefined);
+  assert.strictEqual(noHeater.Q_btu, 1668000);
+  assert.strictEqual(noHeater.delivered, null);
+  assert.strictEqual(noHeater.hours, null);
   assert.ok("error" in _v354({ gallons: 20000, dT_F: 10, output: 400000, eff: 0 }));
   assert.ok("error" in _v354({ gallons: NaN, dT_F: 10, output: 400000 }));
 });

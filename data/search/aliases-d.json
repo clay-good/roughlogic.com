@@ -5,7 +5,6 @@
     {"term":"what is the dew point in my house","target":"psychrometric","kind":"question"},
     {"term":"dew point in my house","target":"psychrometric","kind":"question"},
     {"term":"how fast will a room dry out","target":"drying-goal","kind":"question"},
-    {"term":"how many amps does a space heater draw","target":"equipment-power-draw","kind":"question"},
     {"term":"how much moisture in air","target":"psychrometric","kind":"question"},
     {"term":"grain depression","target":"grains-removed","kind":"industry"},
     {"term":"water removed dehu","target":"grains-removed","kind":"redirect"},

@@ -8929,6 +8929,21 @@
    "kind": "question"
   },
   {
+   "term": "propane tank last",
+   "target": "propane-run-time",
+   "kind": "question"
+  },
+  {
+   "term": "watts does a heat pump",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "kw does a heat pump",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
    "term": "diameter circle",
    "target": "square-footage",
    "kind": "question"
@@ -11100,7 +11115,7 @@
   },
   {
    "term": "how many amps does a space heater draw",
-   "target": "equipment-power-draw",
+   "target": "ohms-law",
    "kind": "question"
   },
   {

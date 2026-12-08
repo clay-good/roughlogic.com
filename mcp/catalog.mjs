@@ -1737,13 +1737,19 @@ function queryIsCuratedAliasFor(query, id, aliases) {
   // pipe for gpm" (2026-12-08). Abbreviations only, never a word that also
   // reads as a noun, so no curated phrase loses its subject.
   const bareUnit = q.replace(/\b\d+(?:\.\d+)?\s+(?=(?:gpm|gph|gpd|cfm|cfh|fpm|psi|psig|kw|kwh|mw|mbh|btu|btuh|hp|rpm|mph|va|kva|kvar|ah|awg|seer|ppm|kv)\b)/g, "");
+  // And with a figure AND the unit word out when the unit is used as an
+  // adjective on a following noun: "a 1500 watt space heater" meets the phrase
+  // "space heater", "a 3 ton heat pump" meets "heat pump", "a 20 lb propane
+  // tank" meets "propane tank" (2026-12-08). A closed list of unit words, and
+  // only when a word follows, so "how many amps is a 1500 watt" keeps its watt.
+  const bareSized = q.replace(/\b\d+(?:\.\d+)?\s+(?:watts?|kilowatts?|volts?|amps?|amperes?|tons?|lbs?|pounds?|gallons?|quarts?|inch(?:es)?|foot|feet|degrees?|horsepower)\s+(?=[a-z])/g, "");
   for (const row of aliases) {
     if (!row || row.target !== id || typeof row.term !== "string") continue;
     const term = row.term.toLowerCase().trim();
     // Containment only for a multi-word phrase: a single curated word is a
     // search term, not a reader's phrasing ("amps" -> breaker-sizing took "how
     // many amps is 3000 watts at 240 volts" from amps-watts-kva, 2026-12-08).
-    if (term && (q === term || (/\s/.test(term) && (q.includes(term) || bare.includes(term) || bareUnit.includes(term))))) return true;
+    if (term && (q === term || (/\s/.test(term) && (q.includes(term) || bare.includes(term) || bareUnit.includes(term) || bareSized.includes(term))))) return true;
   }
   return false;
 }

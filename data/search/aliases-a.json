@@ -216,6 +216,7 @@
     {"term":"how many light fixtures for a room footcandles","target":"lumen-method","kind":"question"},
     {"term":"how much does it cost to run a dehumidifier","target":"appliance-energy-cost","kind":"question"},
     {"term":"cost to run a dehumidifier per month","target":"appliance-energy-cost","kind":"question"},
+    {"term":"how many amps does a space heater draw","target":"ohms-law","kind":"question"},
     {"term":"how much does copper wire weigh","target":"wire-weight","kind":"question"},
     {"term":"copper wire weight per foot","target":"wire-weight","kind":"question"},
     {"term":"how much does aluminum wire weigh","target":"wire-weight","kind":"question"},

@@ -387,14 +387,16 @@ export function computePoolHeaterBtu({ gallons = 0, dT_F = 0, output = 0, eff = 
   const e = Number(eff) || 0;
   if (!(gal > 0)) return { error: "Pool volume must be positive (gallons)." };
   if (!(dT > 0)) return { error: "Temperature rise must be positive (F)." };
-  if (!(out > 0)) return { error: "Heater input must be positive (Btu/h)." };
   if (!(e > 0)) return { error: "Efficiency must be positive (a fraction, 0.80 gas; 1.0 for a heat pump entered at its heat output)." };
   // A fraction, not a percent or a COP: 80 used to give a 0.05 h heat-up, and a heat pump's COP 5 cut the time 5x.
   // No fuel or heat-output efficiency exceeds 1; 1.0 to 1.2 used to pass (until 2026-10-03) and skewed the result by up to 17%.
   if (e > 1 + 1e-9) return { error: "Enter efficiency as a fraction (0.80), at most 1.0; for a heat pump enter its heat output and 1.0, not its COP." };
+  // The energy needed is the answer the question usually asks for; the heater
+  // rating only buys the heat-up time, so a blank one no longer refuses the
+  // whole tile (2026-12-08).
   const Q_btu = gal * 8.34 * dT;
-  const delivered = out * e;
-  const hours = Q_btu / delivered;
+  const delivered = out > 0 ? out * e : null;
+  const hours = delivered === null ? null : Q_btu / delivered;
   return {
     Q_btu, delivered, hours,
     note: "Pool heat-up: energy Btu = gallons x 8.34 lb/gal x temperature rise (1 Btu warms 1 lb of water 1 F), and the heat-up time = energy / (heater nameplate input x efficiency). A gas heater at ~80% warms fast; a heat pump (enter its heat OUTPUT in Btu/h with efficiency 1.0, not its COP) is far slower but cheaper to run, which is why a heat pump is left on to hold temperature rather than for a quick warm-up. Ignores cover, evaporation, and standby losses, so real heat-up runs longer. A sizing estimate; the equipment ratings and site conditions govern.",
@@ -407,12 +409,12 @@ TREATMENT_RENDERERS["pool-heater-btu"] = _rPool({
   fields: [
     { key: "gallons", label: "Pool volume (gallons)" },
     { key: "dT_F", label: "Temperature rise (°F)" },
-    { key: "output", label: "Heater nameplate INPUT (Btu/h; a heat pump: its heat output, with efficiency 1.0)" },
+    { key: "output", label: "Heater nameplate INPUT (Btu/h, 0 to skip the heat-up time; a heat pump: its heat output, with efficiency 1.0)" },
     { key: "eff", label: "Efficiency as a fraction (0.80 gas; 1.0 for a heat pump entered at its heat output)", default: 0.8 },
   ],
   outputs: [
     { key: "q", id: "phb-out-q", label: "Heat-up energy", value: (r) => fmt(r.Q_btu, 0) + " Btu" },
-    { key: "h", id: "phb-out-h", label: "Heat-up time", value: (r) => fmt(r.hours, 1) + " h (" + fmt(r.delivered, 0) + " Btu/h delivered)" },
+    { key: "h", id: "phb-out-h", label: "Heat-up time", value: (r) => r.hours === null ? "(enter the heater input)" : fmt(r.hours, 1) + " h (" + fmt(r.delivered, 0) + " Btu/h delivered)" },
     { key: "n", id: "phb-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computePoolHeaterBtu,
