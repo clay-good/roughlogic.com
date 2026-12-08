@@ -8929,6 +8929,56 @@
    "kind": "question"
   },
   {
+   "term": "how many square feet is my house",
+   "target": "square-footage",
+   "kind": "question"
+  },
+  {
+   "term": "how much paint for kitchen cabinets",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons of deck sealer",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "deck stain coverage",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "what size breaker for a mini split",
+   "target": "breaker-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "how many amps is a 240 volt outlet",
+   "target": "amps-watts-kva",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a spool of wire weigh",
+   "target": "wire-weight",
+   "kind": "question"
+  },
+  {
+   "term": "what size conduit for 3 wires",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "how many wires in a conduit",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "how many cubic feet of air in my room",
+   "target": "air-changes-hour",
+   "kind": "question"
+  },
+  {
    "term": "should i lease or buy a car",
    "target": "lease-vs-buy",
    "kind": "question"
