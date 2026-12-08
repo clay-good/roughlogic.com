@@ -3503,3 +3503,47 @@ CROSS_RENDERERS["hose-fill-time"] = _simpleRendererG({
   ],
   compute: computeHoseFillTime,
 });
+
+// spec-v2020 epoxy-pour-volume: the mixed epoxy a river table, tabletop flood
+// coat, or cast needs, split into resin and hardener at the kit's mix ratio
+// by volume. Volume = length x width x depth (in^3) x (1 + waste) / 231 in^3
+// per US gallon; resin share = A / (A + B).
+// dims: in { length_in: L, width_in: L, depth_in: L, waste_pct: dimensionless, ratio_resin: dimensionless, ratio_hardener: dimensionless } out: { volume_in3: L^3, gallons: L^3, liters: L^3, resin_gal: L^3, hardener_gal: L^3 }
+export function computeEpoxyPourVolume({ length_in = 72, width_in = 12, depth_in = 1, waste_pct = 10, ratio_resin = 1, ratio_hardener = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(length_in > 0) || !(width_in > 0) || !(depth_in > 0)) return { error: "Length, width, and depth must be positive (in)." };
+  if (!(waste_pct >= 0) || waste_pct > 100) return { error: "Waste allowance must be from 0 to 100%." };
+  if (!(ratio_resin > 0) || !(ratio_hardener > 0)) return { error: "Both parts of the mix ratio must be positive (resin : hardener by volume)." };
+  const volume_in3 = length_in * width_in * depth_in * (1 + waste_pct / 100);
+  const gallons = volume_in3 / 231;
+  const liters = gallons * 3.785411784;
+  const resin_gal = (gallons * ratio_resin) / (ratio_resin + ratio_hardener);
+  const hardener_gal = gallons - resin_gal;
+  if (![volume_in3, gallons, resin_gal].every(Number.isFinite)) return { error: "Pour math is not a finite value." };
+  return {
+    volume_in3, gallons, liters, resin_gal, hardener_gal,
+    note: fmt(length_in, 1) + " x " + fmt(width_in, 1) + " x " + fmt(depth_in, 2) + " in" + (waste_pct > 0 ? " plus " + fmt(waste_pct, 0) + "% for the cup, the brush, and seepage" : "") + " = " + fmt(volume_in3, 0) + " in^3, or " + fmt(gallons, 2) + " gal (231 in^3 per gallon). "
+      + "At " + fmt(ratio_resin, 2) + " : " + fmt(ratio_hardener, 2) + " by volume, that is " + fmt(resin_gal, 2) + " gal resin and " + fmt(hardener_gal, 2) + " gal hardener; a kit mixed by weight needs its weight ratio instead. "
+      + "Average an uneven gap's width. A deep pour must stay within the product's maximum depth per pour, so pour in layers past it and divide the total by layer.",
+  };
+}
+export const epoxyPourVolumeExample = { inputs: { length_in: 72, width_in: 12, depth_in: 1, waste_pct: 10, ratio_resin: 1, ratio_hardener: 1 } };
+CROSS_RENDERERS["epoxy-pour-volume"] = _simpleRendererG({
+  citation: "Citation: rectangular pour volume, length x width x depth, at 231 in^3 per US gallon (the gallon's statutory definition, NIST Handbook 44 Appendix C, by name), split by the kit's resin : hardener ratio by volume.",
+  example: epoxyPourVolumeExample.inputs,
+  fields: [
+    { key: "length_in", label: "Pour length (in)", kind: "number", default: 72, attrs: { step: "any", min: "0" } },
+    { key: "width_in", label: "Average pour width (in)", kind: "number", default: 12, attrs: { step: "any", min: "0" } },
+    { key: "depth_in", label: "Pour depth (in)", kind: "number", default: 1, attrs: { step: "any", min: "0" } },
+    { key: "waste_pct", label: "Waste allowance (%)", kind: "number", default: 10, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "ratio_resin", label: "Mix ratio, resin part (by volume)", kind: "number", default: 1, attrs: { step: "any", min: "0" } },
+    { key: "ratio_hardener", label: "Mix ratio, hardener part (by volume)", kind: "number", default: 1, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "gallons", id: "epv-out-g", label: "Mixed epoxy", value: (r) => fmt(r.gallons, 2) + " gal (" + fmt(r.liters, 2) + " L, " + fmt(r.volume_in3, 0) + " in^3)" },
+    { key: "resin_gal", id: "epv-out-r", label: "Resin (part A)", value: (r) => fmt(r.resin_gal, 2) + " gal" },
+    { key: "hardener_gal", id: "epv-out-h", label: "Hardener (part B)", value: (r) => fmt(r.hardener_gal, 2) + " gal" },
+    { key: "note", id: "epv-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeEpoxyPourVolume,
+});

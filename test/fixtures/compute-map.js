@@ -246,6 +246,7 @@ export const COMPUTE_MAP = {
   "hourly-to-salary": { module: "../../calc-cross.js", fn: "computeHourlyToSalary" },
   "debt-payoff-time": { module: "../../calc-cross.js", fn: "computeDebtPayoffTime" },
   "hose-fill-time": { module: "../../calc-cross.js", fn: "computeHoseFillTime" },
+  "epoxy-pour-volume": { module: "../../calc-cross.js", fn: "computeEpoxyPourVolume" },
   "upgrade-roi": { module: "../../calc-cross.js", fn: "computeUpgradeROI" },
   "trench-slope": { module: "../../calc-cross.js", fn: "computeTrenchSlope" },
   "rainwater-yield": { module: "../../calc-cross.js", fn: "computeRainwaterYield" },

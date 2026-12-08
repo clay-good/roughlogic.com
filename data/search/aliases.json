@@ -8929,6 +8929,51 @@
    "kind": "question"
   },
   {
+   "term": "how much resin for a river table",
+   "target": "epoxy-pour-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how much epoxy do i need",
+   "target": "epoxy-pour-volume",
+   "kind": "question"
+  },
+  {
+   "term": "epoxy calculator",
+   "target": "epoxy-pour-volume",
+   "kind": "question"
+  },
+  {
+   "term": "river table epoxy",
+   "target": "epoxy-pour-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how many hours can a truck driver drive",
+   "target": "hos-math",
+   "kind": "question"
+  },
+  {
+   "term": "how much argon do i need",
+   "target": "shielding-gas-runtime",
+   "kind": "question"
+  },
+  {
+   "term": "spray gun cfm requirement",
+   "target": "air-compressor-cfm-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "how long will a scuba tank last",
+   "target": "surface-air-consumption",
+   "kind": "question"
+  },
+  {
+   "term": "scuba air consumption at depth",
+   "target": "surface-air-consumption",
+   "kind": "question"
+  },
+  {
    "term": "miles per hour to feet per second",
    "target": "unit-converter",
    "kind": "question"

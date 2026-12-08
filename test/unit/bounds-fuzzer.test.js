@@ -62932,3 +62932,11 @@ test("bounds: spec-v2019 computeHoseFillTime pins 10 gpm / 2,000 min and the err
     assert.ok("error" in _hft2019(bad), JSON.stringify(bad));
   }
 });
+
+import { computeEpoxyPourVolume as _epv2020 } from "../../calc-cross.js";
+test("bounds: spec-v2020 computeEpoxyPourVolume pins 950.4 in^3 and the error seams", () => {
+  assert.ok(Math.abs(_epv2020({}).volume_in3 - 950.4) < 1e-9);
+  for (const bad of [{ length_in: 0 }, { width_in: -1 }, { depth_in: 0 }, { waste_pct: -1 }, { waste_pct: 101 }, { ratio_resin: 0 }, { ratio_hardener: -1 }]) {
+    assert.ok("error" in _epv2020(bad), JSON.stringify(bad));
+  }
+});

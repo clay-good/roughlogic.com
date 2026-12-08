@@ -1078,7 +1078,7 @@ export const TOOL_MODULES = (() => {
     "unit-converter", "material-cost", "markup", "time-and-materials",
     "sales-tax", "tip-out",
     // v2
-    "loan-payment", "upgrade-roi", "mileage-cost", "overtime", "hourly-to-salary", "debt-payoff-time", "hose-fill-time", "per-diem",
+    "loan-payment", "upgrade-roi", "mileage-cost", "overtime", "hourly-to-salary", "debt-payoff-time", "hose-fill-time", "epoxy-pour-volume", "per-diem",
     "geometry", "dilution", "slope-from-level", "haversine",
     // v3 (meta-utilities 170 and 172 are registered separately below; the rest live here)
     "trench-slope", "niosh-lifting", "heat-stress", "wind-chill", "wind-chill-wind-speed", "ladder-angle", "extension-ladder-overlap", "swing-fall-geometry",

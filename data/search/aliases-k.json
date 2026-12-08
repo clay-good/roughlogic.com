@@ -324,6 +324,7 @@
     {"term":"percent thread","target":"tap-drill-size","kind":"adjacent"},
     {"term":"tapping drill","target":"tap-drill-size","kind":"adjacent"},
     {"term":"drill for tap","target":"tap-drill-size","kind":"adjacent"},
+    {"term":"spray gun cfm requirement","target":"air-compressor-cfm-sizing","kind":"question"},
     {"term":"how far can i see to the horizon","target":"horizon-distance","kind":"question"},
     {"term":"distance to the horizon","target":"horizon-distance","kind":"industry"},
     {"term":"how far away is the horizon","target":"horizon-distance","kind":"question"},

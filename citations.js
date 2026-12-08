@@ -6641,6 +6641,18 @@ export const CITATIONS = {
       { name: "Water rate", value: "per 1,000 gallons, entered", source: "entered" },
     ],
   },
+  "epoxy-pour-volume": {
+    formula: "in^3 = length x width x depth x (1 + waste / 100); gallons = in^3 / 231; liters = gallons x 3.785411784; resin = gallons x A / (A + B); hardener = gallons - resin.",
+    edition: "The US liquid gallon is 231 cubic inches by definition (NIST Handbook 44, Appendix C, by name); rectangular volume arithmetic.",
+    freeAccess: "NIST Handbook 44 is free at nist.gov.",
+    governance: GOVERNANCE.general,
+    editionNote: "Mix ratio by volume, as the kit states it; a kit specified by weight needs its weight ratio. An irregular river gap is entered at its average width. Deep-pour epoxies have a maximum depth per pour; the total is split into layers past it.",
+    assumptions: [
+      { name: "Gallon", value: "231 in^3 (US liquid)", source: "NIST Handbook 44 App. C" },
+      { name: "Waste", value: "10% default for the mixing cup, brush, and seepage (entered)", source: "entered" },
+      { name: "Mix ratio", value: "1 : 1 by volume default (entered from the kit)", source: "entered" },
+    ],
+  },
 
   "per-diem": {
     formula: "Lodging + M&IE looked up by state. GSA publishes per-diem by LOCALITY (county or city), not by state: there is one standard CONUS rate plus several hundred non-standard localities set above it. The bundled per-state values approximate standard CONUS, raised where a state is broadly above it (DC, NY, MA, HI and similar).",

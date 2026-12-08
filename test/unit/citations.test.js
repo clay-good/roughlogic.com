@@ -114,7 +114,7 @@ test("Group G audit coverage: every cross-trade tile has a CITATIONS entry", asy
   const ids = await _groupIds("// Group G: Cross-Trade", "// Group H:");
   // 41 + the Group G flare of the spec-v1789..v1799 solid waste band + the
   // 2 Group G tiles of the spec-v1763..v1775 corrosion band.
-  assert.ok(ids.length === 47, "expected 47 Group G tile ids, got " + ids.length);
+  assert.ok(ids.length === 48, "expected 48 Group G tile ids, got " + ids.length);
   for (const id of ids) assert.ok(CITATIONS[id], "Group G tile '" + id + "' missing CITATIONS entry");
 });
 
