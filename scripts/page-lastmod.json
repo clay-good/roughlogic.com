@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "0fa66e9ccaa5927b",
+      "sha": "a909359dfe711851",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "a98c294b096ccc08",
+      "sha": "3204229620d5ba1f",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "e0cac244225e6fe0",
+      "sha": "f34a54f96bcc8b55",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "1b3c7e6e9bcb5bba",
+      "sha": "c23926087e552d47",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "bc127708b225f5fc",
+      "sha": "1c0cdf1c34376db4",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "733c3ebd157c1694",
+      "sha": "62c43b003a9e798a",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "3780afe1462aee3f",
+      "sha": "5c05c71b6f8f83d7",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "009d32495a76fb5c",
+      "sha": "f52831f0f3399aa9",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "9fcdf81532e48e68",
+      "sha": "c85d60a1fcd3ee77",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "cb6c34e10a497d28",
+      "sha": "4edb3b060accfe73",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "42cb2e1b1a687eb2",
+      "sha": "b44e7962caeb5cf1",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "105cfdca10ddf69b",
+      "sha": "fa831c77b48cab61",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "cb4f3229208cf601",
+      "sha": "7ec96b0018c47446",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "d1c7a92335b3f4f8",
+      "sha": "7f1d7a06255501b7",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "f1ea7adf29945375",
+      "sha": "8856d6220089757a",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "2acce0d725172dcb",
+      "sha": "8186d85a914f562c",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "3c40f60b172204c8",
+      "sha": "d9f999f45f55a851",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "2edc0ef52eb43180",
+      "sha": "d177d387c9a1f6d8",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "24626ccbf54c0e30",
+      "sha": "4f07e0b32729f4bf",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "593611630063ae21",
+      "sha": "8cb80a2df064888c",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "c3b3f4149caa6933",
+      "sha": "7054ce2e619044ae",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "905c08a173d811bb",
+      "sha": "ba108e47681622c5",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "f479747e3834f358",
+      "sha": "21fe466207d52e9b",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "9304b16a384ed223",
+      "sha": "aa3601c8df490f15",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -3968,6 +3968,10 @@
     "/tools/house-battery-alternator/": {
       "sha": "262919ed2dc38814",
       "date": "2026-10-17"
+    },
+    "/tools/household-water-use/": {
+      "sha": "9048bcf5eb299182",
+      "date": "2026-12-08"
     },
     "/tools/housewrap-rolls/": {
       "sha": "7a3e0f47b70fe708",
@@ -8958,8 +8962,8 @@
       "date": "2026-10-17"
     },
     "/tools/water-hammer-arrestor/": {
-      "sha": "53bffa7d2c2d4d81",
-      "date": "2026-10-17"
+      "sha": "785eea6cc7fb2934",
+      "date": "2026-12-08"
     },
     "/tools/water-hammer-surge/": {
       "sha": "1e0324e049faaaad",

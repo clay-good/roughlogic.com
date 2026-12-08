@@ -3301,6 +3301,72 @@ const renderWaterMeterSizing = _v23SimpleRenderer({
  attrs: { min: "0" } });
 PLUMBING_RENDERERS["water-meter-sizing"] = renderWaterMeterSizing;
 
+// =====================================================================
+// spec-v2028: household water use from fixture ratings
+// =====================================================================
+// gallons a day = people x (showers x minutes x shower gpm + flushes x gpf
+// + faucet minutes x faucet gpm) + laundry loads a week x gallons a load / 7.
+// Federal maximums (EPAct 1992 / 10 CFR 430.32): showerhead 2.5 gpm, toilet
+// 1.6 gpf, faucet 2.2 gpm; WaterSense labels 2.0 gpm, 1.28 gpf, 1.5 gpm.
+// EPA's 2016 indoor-use breakdown (WaterSense Homes v2.0 supporting statement):
+// toilets 14.2, showers 11.1, faucets 11.1 gal per person per day.
+// dims: in { people: dimensionless, shower_gpm: L^3 T^-1, shower_min: T, showers_per_day: T^-1, gpf: L^3, flushes_per_day: T^-1, faucet_gpm: L^3 T^-1, faucet_min: T, loads_per_week: T^-1, gal_per_load: L^3, water_rate_per_kgal: dimensionless } out: { shower_gal_day: L^3 T^-1, toilet_gal_day: L^3 T^-1, faucet_gal_day: L^3 T^-1, laundry_gal_day: L^3 T^-1, total_gal_day: L^3 T^-1, gal_per_person_day: L^3 T^-1, total_gal_month: L^3 T^-1, cost_month: T^-1 }
+export function computeHouseholdWaterUse({ people = 3, shower_gpm = 2.5, shower_min = 8, showers_per_day = 1, gpf = 1.6, flushes_per_day = 5, faucet_gpm = 2.2, faucet_min = 5, loads_per_week = 6, gal_per_load = 20, water_rate_per_kgal = null } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const P = Number(people);
+  if (!(P > 0 && P <= 100 && Number.isInteger(P))) return { error: "People must be a whole number from 1 to 100." };
+  const v = { shower_gpm, shower_min, showers_per_day, gpf, flushes_per_day, faucet_gpm, faucet_min, loads_per_week, gal_per_load };
+  const lim = { shower_gpm: 10, shower_min: 120, showers_per_day: 10, gpf: 7, flushes_per_day: 50, faucet_gpm: 10, faucet_min: 240, loads_per_week: 100, gal_per_load: 60 };
+  for (const k of Object.keys(v)) {
+    const x = Number(v[k]);
+    if (!(x >= 0 && x <= lim[k])) return { error: k.replace(/_/g, " ") + " must be from 0 to " + lim[k] + "." };
+  }
+  const hasRate = !(water_rate_per_kgal === null || water_rate_per_kgal === undefined || water_rate_per_kgal === "");
+  const R = hasRate ? Number(water_rate_per_kgal) : NaN;
+  if (hasRate && !(R >= 0 && R <= 100)) return { error: "Water rate must be from $0 to $100 per 1,000 gallons (leave it blank to skip cost)." };
+  const shower_gal_day = P * Number(showers_per_day) * Number(shower_min) * Number(shower_gpm);
+  const toilet_gal_day = P * Number(flushes_per_day) * Number(gpf);
+  const faucet_gal_day = P * Number(faucet_min) * Number(faucet_gpm);
+  const laundry_gal_day = Number(loads_per_week) * Number(gal_per_load) / 7;
+  const total_gal_day = shower_gal_day + toilet_gal_day + faucet_gal_day + laundry_gal_day;
+  const gal_per_person_day = total_gal_day / P;
+  const total_gal_month = total_gal_day * 365 / 12;
+  const cost_month = hasRate ? total_gal_month / 1000 * R : null;
+  if (![total_gal_day, total_gal_month].every(Number.isFinite)) return { error: "Water use math is not a finite value." };
+  return {
+    shower_gal_day, toilet_gal_day, faucet_gal_day, laundry_gal_day, total_gal_day, gal_per_person_day, total_gal_month, cost_month,
+    note: "Each use is its fixture's rating times how much it runs: showers " + fmt(shower_gal_day, 1) + ", toilets " + fmt(toilet_gal_day, 1) + ", faucets " + fmt(faucet_gal_day, 1) + ", laundry " + fmt(laundry_gal_day, 1) + " gal a day. "
+      + "The federal maximums are 2.5 gpm for a showerhead, 1.6 gal per flush and 2.2 gpm for a faucet; WaterSense fixtures are 2.0, 1.28 and 1.5, and older homes often run 3+ gpm and 3.5 gpf. "
+      + "EPA puts typical indoor use near 59 gal per person a day. Leaks, dishwashers, baths and outdoor watering are not in this total; the water meter read a day apart is the real figure.",
+  };
+}
+export const householdWaterUseExample = { inputs: { people: 3, shower_gpm: 2.5, shower_min: 8, showers_per_day: 1, gpf: 1.6, flushes_per_day: 5, faucet_gpm: 2.2, faucet_min: 5, loads_per_week: 6, gal_per_load: 20, water_rate_per_kgal: null } };
+const renderHouseholdWaterUse = _v23SimpleRenderer({
+  citation: "Citation: fixture ratings x use. Federal maximums (EPAct 1992, 10 CFR 430.32): showerhead 2.5 gpm, toilet 1.6 gal/flush, faucet 2.2 gpm; WaterSense 2.0 gpm, 1.28 gpf, 1.5 gpm. EPA WaterSense Homes v2.0 supporting statement: indoor use about 58.6 gal per person a day (toilets 14.2, showers 11.1, faucets 11.1).",
+  example: householdWaterUseExample.inputs,
+  fields: [
+    { key: "people", label: "People in the household", kind: "number", default: 3, attrs: { step: "1", min: "1", max: "100" } },
+    { key: "shower_gpm", label: "Showerhead flow (gpm; 2.5 federal max, 2.0 WaterSense)", kind: "number", default: 2.5, attrs: { step: "any", min: "0", max: "10" } },
+    { key: "shower_min", label: "Minutes per shower", kind: "number", default: 8, attrs: { step: "any", min: "0", max: "120" } },
+    { key: "showers_per_day", label: "Showers per person a day", kind: "number", default: 1, attrs: { step: "any", min: "0", max: "10" } },
+    { key: "gpf", label: "Toilet gallons per flush (1.6 federal max, 1.28 WaterSense)", kind: "number", default: 1.6, attrs: { step: "any", min: "0", max: "7" } },
+    { key: "flushes_per_day", label: "Flushes per person a day", kind: "number", default: 5, attrs: { step: "any", min: "0", max: "50" } },
+    { key: "faucet_gpm", label: "Faucet flow (gpm; 2.2 federal max, 1.5 WaterSense bath)", kind: "number", default: 2.2, attrs: { step: "any", min: "0", max: "10" } },
+    { key: "faucet_min", label: "Faucet minutes per person a day", kind: "number", default: 5, attrs: { step: "any", min: "0", max: "240" } },
+    { key: "loads_per_week", label: "Laundry loads a week", kind: "number", default: 6, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "gal_per_load", label: "Gallons per laundry load (about 14 to 20 high-efficiency, 30+ top-load)", kind: "number", default: 20, attrs: { step: "any", min: "0", max: "60" } },
+    { key: "water_rate_per_kgal", label: "Water and sewer rate ($ per 1,000 gal, optional)", kind: "number", attrs: { step: "any", min: "0", max: "100" } },
+  ],
+  outputs: [
+    { key: "t", id: "hwu-out-t", label: "Water use", value: (r) => fmt(r.total_gal_day, 0) + " gal a day (" + fmt(r.gal_per_person_day, 0) + " per person), " + fmt(r.total_gal_month, 0) + " gal a month" },
+    { key: "b", id: "hwu-out-b", label: "By use (gal a day)", value: (r) => "showers " + fmt(r.shower_gal_day, 1) + ", toilets " + fmt(r.toilet_gal_day, 1) + ", faucets " + fmt(r.faucet_gal_day, 1) + ", laundry " + fmt(r.laundry_gal_day, 1) },
+    { key: "c", id: "hwu-out-c", label: "Monthly cost", value: (r) => (r.cost_month === null ? "- (enter a rate to see cost)" : "$" + fmt(r.cost_month, 2) + " a month") },
+    { key: "n", id: "hwu-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeHouseholdWaterUse,
+});
+PLUMBING_RENDERERS["household-water-use"] = renderHouseholdWaterUse;
+
 // ===========================================================================
 // spec-v20 Phase B - three new plumbing/gas tiles (v18/v21 tile contract:
 // no non-finite numeric output field, ever).

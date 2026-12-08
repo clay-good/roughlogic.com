@@ -3414,6 +3414,17 @@ export const CITATIONS = {
     ],
   },
 
+  "household-water-use": {
+    formula: "gal/day = people x (showers x min x shower gpm + flushes x gpf + faucet min x faucet gpm) + loads/week x gal/load / 7; month = day x 365 / 12; cost = month / 1,000 x rate.",
+    edition: "Federal fixture maximums, Energy Policy Act of 1992 as codified at 10 CFR 430.32 (showerhead 2.5 gpm at 80 psi, water closet 1.6 gpf, faucet 2.2 gpm); EPA WaterSense specifications (showerhead 2.0 gpm, toilet 1.28 gpf, lavatory faucet 1.5 gpm); EPA WaterSense Homes v2.0 supporting statement, indoor use 58.6 gal per capita per day (toilets 14.2, showers 11.1, faucets 11.1), read 2026-12-07.",
+    freeAccess: "Free at ecfr.gov and epa.gov/watersense.",
+    governance: GOVERNANCE.general,
+    editionNote: "Use is entered; the ratings are a fixture's maximum flow, and a throttled valve, a leak, or an older fixture moves the real figure. A water meter read a day apart measures it.",
+    assumptions: [
+      { name: "Fixture ratings", value: "2.5 gpm shower, 1.6 gpf toilet, 2.2 gpm faucet (federal maximums), entered", source: "10 CFR 430.32" },
+      { name: "Use", value: "8-minute showers, 5 flushes and 5 faucet minutes per person a day, 6 loads a week at 20 gal, entered", source: "entered" },
+    ],
+  },
   "water-meter-sizing": {
     formula: "Adequate if peak demand <= the meter's normal-flow rating at the available pressure loss; percent used = peak / normal x 100; headroom = normal - peak; flag if peak exceeds the peak-flow rating.",
     edition: "AWWA M22 (Sizing Water Service Lines and Meters) and the AWWA C700-series meter standards, by name.",

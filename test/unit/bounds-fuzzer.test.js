@@ -63024,3 +63024,11 @@ test("bounds: spec-v2027 computeRoundBaleWeight pins the 4 x 5 bale and the erro
     assert.ok("error" in _rbw2027(bad), JSON.stringify(bad));
   }
 });
+
+import { computeHouseholdWaterUse as _hwu2028 } from "../../calc-plumbing.js";
+test("bounds: spec-v2028 computeHouseholdWaterUse pins 134 gal a day and the error seams", () => {
+  assert.ok(Math.abs(_hwu2028({}).total_gal_day - (117 + 120 / 7)) < 1e-9);
+  for (const bad of [{ people: 0 }, { people: 1.5 }, { people: 101 }, { shower_gpm: -1 }, { shower_gpm: 11 }, { gpf: 8 }, { flushes_per_day: -1 }, { gal_per_load: 61 }, { water_rate_per_kgal: -1 }, { water_rate_per_kgal: 101 }]) {
+    assert.ok("error" in _hwu2028(bad), JSON.stringify(bad));
+  }
+});

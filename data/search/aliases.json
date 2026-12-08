@@ -8929,6 +8929,51 @@
    "kind": "question"
   },
   {
+   "term": "how much water does a shower use",
+   "target": "household-water-use",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons per flush toilet water use",
+   "target": "household-water-use",
+   "kind": "question"
+  },
+  {
+   "term": "how much water does a family use per day",
+   "target": "household-water-use",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons of water does a household use per month",
+   "target": "household-water-use",
+   "kind": "question"
+  },
+  {
+   "term": "what size drain pipe for a shower",
+   "target": "sanitary-dfu",
+   "kind": "question"
+  },
+  {
+   "term": "what size drain for a bathtub",
+   "target": "sanitary-dfu",
+   "kind": "question"
+  },
+  {
+   "term": "how many watts does a window ac use",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how long does a water heater take to heat up",
+   "target": "water-heater-recovery",
+   "kind": "question"
+  },
+  {
+   "term": "how long for a 50 gallon water heater to recover",
+   "target": "water-heater-recovery",
+   "kind": "question"
+  },
+  {
    "term": "how much does a bale of hay weigh",
    "target": "round-bale-weight",
    "kind": "question"
