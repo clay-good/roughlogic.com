@@ -63184,3 +63184,13 @@ test("bounds: spec-v2047 computeTiedownWLL pins the 6,600 lb grade 70 chain and 
     assert.ok("error" in _tdw2047(bad), JSON.stringify(bad));
   }
 });
+
+import { computeRoomVolume as _rv2048 } from "../../calc-restoration.js";
+test("bounds: spec-v2048 computeRoomVolume pins 12 x 10 x 8 ft = 960 cubic ft and the error seams", () => {
+  const ok = { length_ft: 12, width_ft: 10, height_ft: 8 };
+  assert.equal(_rv2048(ok).cubic_feet, 960);
+  assert.ok("error" in _rv2048({}), "a missing side is refused, never defaulted");
+  for (const bad of [{ length_ft: 0 }, { width_ft: -1 }, { height_ft: 0 }, { height_ft: 1001 }, { length_ft: 10001 }, { width_ft: "abc" }]) {
+    assert.ok("error" in _rv2048({ ...ok, ...bad }), JSON.stringify(bad));
+  }
+});

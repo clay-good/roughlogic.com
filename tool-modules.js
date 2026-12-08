@@ -467,6 +467,8 @@ export const TOOL_MODULES = (() => {
     "duct-velocity-pressure", "refrigerant-velocity", "refrigerant-line-size", "pitot-traverse-cfm", "pitot-traverse-average", "dp-flow-meter", "gas-dp-flow-meter", "orifice-pressure-loss", "orifice-discharge-coefficient",
   ]);
   declare("./calc-restoration.js", "RESTORATION_RENDERERS", [
+    // spec-v2048
+    "room-volume",
     // trade expansion v1445-v1448
     "water-extraction-rate",
     "sewage-loss-disposal",

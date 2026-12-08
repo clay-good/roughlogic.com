@@ -3273,3 +3273,44 @@ RESTORATION_RENDERERS["sewage-loss-disposal"] = _simpleRenderer({
   ],
   compute: computeSewageLossDisposal,
 });
+
+// ===================== spec-v2048: room or box volume =====================
+// The volume of a rectangular room, container or box from its three sides:
+// cubic feet = length x width x height, then cubic yards (27 cu ft), US
+// gallons (7.48052 per cu ft), liters (28.3168 per cu ft) and cubic meters.
+// dims: in { length_ft: L, width_ft: L, height_ft: L } out: { cubic_feet: L^3, cubic_yards: L^3, gallons: L^3, liters: L^3, cubic_meters: L^3, floor_area_ft2: L^2 }
+export function computeRoomVolume({ length_ft, width_ft, height_ft } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const L = Number(length_ft), W = Number(width_ft), H = Number(height_ft);
+  if (!(L > 0 && L <= 10000 && W > 0 && W <= 10000)) return { error: "Length and width must each be more than 0 and at most 10,000 ft." };
+  if (!(H > 0 && H <= 1000)) return { error: "Height must be more than 0 and at most 1,000 ft." };
+  const cubic_feet = L * W * H;
+  return {
+    cubic_feet,
+    cubic_yards: cubic_feet / 27,
+    gallons: cubic_feet * 1728 / 231,
+    liters: cubic_feet * 28.316846592,
+    cubic_meters: cubic_feet * 0.028316846592,
+    floor_area_ft2: L * W,
+    note: "Volume = length x width x height, measured inside. A 12 x 10 ft room with an 8 ft ceiling holds 960 cubic ft. That figure sizes air changes (CFM x 60 / volume), air scrubbers and purifiers, foggers and ozone treatments, and the air a dehumidifier works on; in yards it orders fill or debris space, and in gallons it is what the space would hold as water. For a room that is not one rectangle, split it into rectangles and add them; a vaulted or sloped ceiling uses the average height.",
+  };
+}
+
+export const roomVolumeExample = { inputs: { length_ft: 12, width_ft: 10, height_ft: 8 } };
+
+RESTORATION_RENDERERS["room-volume"] = _simpleRenderer({
+  citation: "Citation: volume arithmetic (first principles): cubic feet = length x width x height; 27 cubic ft per cubic yard; 1,728 / 231 = 7.48052 US gallons per cubic ft; 28.316846592 liters per cubic ft (NIST SP 811).",
+  example: roomVolumeExample.inputs,
+  fields: [
+    { key: "length_ft", label: "Length (ft)", kind: "number", attrs: { step: "any", min: "0", max: "10000" } },
+    { key: "width_ft", label: "Width (ft)", kind: "number", attrs: { step: "any", min: "0", max: "10000" } },
+    { key: "height_ft", label: "Height or ceiling height (ft)", kind: "number", attrs: { step: "any", min: "0", max: "1000" } },
+  ],
+  outputs: [
+    { key: "v", id: "rvol-out-v", label: "Volume", value: (r) => fmt(r.cubic_feet, 1) + " cubic ft = " + fmt(r.cubic_yards, 2) + " cubic yd" },
+    { key: "g", id: "rvol-out-g", label: "As liquid", value: (r) => fmt(r.gallons, 0) + " US gal = " + fmt(r.liters, 0) + " L (" + fmt(r.cubic_meters, 2) + " m³)" },
+    { key: "a", id: "rvol-out-a", label: "Floor area", value: (r) => fmt(r.floor_area_ft2, 1) + " sq ft" },
+    { key: "n", id: "rvol-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeRoomVolume,
+});

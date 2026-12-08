@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "7d968cb6abe022e6",
+      "sha": "788db264045ce048",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "d23cf8fb79a1322d",
+      "sha": "4c39e5398c7657e4",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "eafbf5134724c598",
+      "sha": "ad1348bdf068ee4f",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "1704a365a108aee0",
+      "sha": "0bce11cf551edc67",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "a9a5da44a5eafb5f",
+      "sha": "d2e7e72a9bee0018",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "7f9825c889e6930b",
+      "sha": "3e70f97da6350499",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "ee4552a548b72212",
+      "sha": "3dfbdc60cc9c3210",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "676f0bd49fe32063",
+      "sha": "7f059b7f7f649f61",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "a1ecd8f2c9cdfdfe",
+      "sha": "4dbef9d2e2b7ebec",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "e3d3544e2b38e56d",
+      "sha": "f3b1149dd616e854",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "f103b17b787d6af5",
+      "sha": "e744e5df1520e86e",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "7f143ca9901a0eab",
+      "sha": "154dab226d343e51",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "6b1f7f330ab76ad6",
+      "sha": "52afcdaac20b404e",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "4422286e60152375",
+      "sha": "2b04f5f209e5b7ca",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "6c1b86b633f0333d",
+      "sha": "4033f00def9fc4f9",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "fcaafc69eabbcc2e",
+      "sha": "4001211a2b4e2385",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "7e84c486fe93baaa",
+      "sha": "7e16192262c402e1",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "83ec910bdf115c19",
+      "sha": "c446b947e22cb78a",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "0edb22d3353454c8",
+      "sha": "fc9d763065a57e66",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "7656bbbdc7ef9cf5",
+      "sha": "67a90dac6e308e73",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "cd56e762fafb1df3",
+      "sha": "5361500853e5c40e",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "ca0d6b0db874ca1f",
+      "sha": "64d9f6f5c14eecd4",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "20241b1cfeb12948",
+      "sha": "053d28604061fd9a",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "4e28a61c87c2334d",
+      "sha": "0ecfcd1267de4707",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -6777,6 +6777,10 @@
       "sha": "2e8a44a736a6ba69",
       "date": "2026-12-08"
     },
+    "/tools/room-volume/": {
+      "sha": "5c4ca457dfd0229f",
+      "date": "2026-12-08"
+    },
     "/tools/root-ball-size-weight/": {
       "sha": "815c8c87257d85cc",
       "date": "2026-10-17"
@@ -8202,8 +8206,8 @@
       "date": "2026-10-17"
     },
     "/tools/tank-volume/": {
-      "sha": "1222f086468349ff",
-      "date": "2026-10-17"
+      "sha": "1b80d7084c952657",
+      "date": "2026-12-08"
     },
     "/tools/tank-volume-dished-heads/": {
       "sha": "e0781687533dcf45",

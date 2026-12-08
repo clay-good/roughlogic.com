@@ -1,8 +1,8 @@
 {
- "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2337 of 2337 tiles.",
+ "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2338 of 2338 tiles.",
  "_updated": "2026-09-18",
  "_schema": "Each row: { tile_id, source_publisher, source_title, source_edition_or_year, source_section_or_page, verified_by, verified_on (ISO date), inputs (object), outputs (object: { name: { value, tolerance: { abs?, pct? } } }) }. Tolerance defaults per spec-v10 §5.3: code-table 1 percent or 1 unit-of-least-precision; first-principles 0.5 percent; standard-rounded sizes exact match.",
- "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2337 of 2337 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
+ "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2338 of 2338 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
  "rows": [
   {
    "tile_id": "ohms-law",
@@ -115095,6 +115095,22 @@
     "area_margin_sqft": { "value": 20, "tolerance": { "abs": 0 } },
     "dim_margin_ft": { "value": 2, "tolerance": { "abs": 0 } },
     "ceiling_margin_ft": { "value": 1, "tolerance": { "abs": 0 } }
+   }
+  },
+  {
+   "tile_id": "room-volume",
+   "source_publisher": "NIST",
+   "source_title": "NIST Handbook 44 Appendix C (231 cubic inches per US gallon) and SP 811 (1 ft = 0.3048 m)",
+   "source_edition_or_year": "current",
+   "source_section_or_page": "12 x 10 x 8 ft = 960 cubic ft; 960 / 27 = 35.56 cubic yd; 960 x 1,728 / 231 = 7,181.3 gal; 960 x 28.316846592 = 27,184.2 L",
+   "verified_by": "rl",
+   "verified_on": "2026-12-08",
+   "inputs": { "length_ft": 12, "width_ft": 10, "height_ft": 8 },
+   "outputs": {
+    "cubic_feet": { "value": 960, "tolerance": { "abs": 0 } },
+    "cubic_yards": { "value": 35.5556, "tolerance": { "abs": 0.0001 } },
+    "gallons": { "value": 7181.2987, "tolerance": { "abs": 0.001 } },
+    "liters": { "value": 27184.1727, "tolerance": { "abs": 0.001 } }
    }
   },
   {

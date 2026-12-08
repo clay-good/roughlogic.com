@@ -8929,6 +8929,41 @@
    "kind": "question"
   },
   {
+   "term": "room volume",
+   "target": "room-volume",
+   "kind": "question"
+  },
+  {
+   "term": "volume of a room",
+   "target": "room-volume",
+   "kind": "question"
+  },
+  {
+   "term": "cubic feet of a room",
+   "target": "room-volume",
+   "kind": "question"
+  },
+  {
+   "term": "cubic feet in a room",
+   "target": "room-volume",
+   "kind": "question"
+  },
+  {
+   "term": "volume of a box",
+   "target": "room-volume",
+   "kind": "question"
+  },
+  {
+   "term": "cubic feet of a box",
+   "target": "room-volume",
+   "kind": "question"
+  },
+  {
+   "term": "cubic feet in a box",
+   "target": "room-volume",
+   "kind": "question"
+  },
+  {
    "term": "studs for a",
    "target": "wood-stud-wall-takeoff",
    "kind": "question"

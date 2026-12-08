@@ -16524,6 +16524,16 @@ export const CITATIONS = {
       { name: "Average person", value: "141 lb with a 32 lb allowance, per 183.41(b)", source: "33 CFR 183.41(b)" },
     ],
   },
+  "room-volume": {
+    formula: "cubic feet = length x width x height; cubic yards = cubic feet / 27; US gallons = cubic feet x 1,728 / 231; liters = cubic feet x 28.316846592; cubic meters = cubic feet x 0.028316846592.",
+    edition: "Volume arithmetic (the project's own); 231 cubic inches per US gallon is the statutory definition, and the liter factor follows from the international foot (NIST SP 811).",
+    freeAccess: "The definitions are public (NIST Handbook 44 Appendix C; NIST SP 811).",
+    governance: GOVERNANCE.general,
+    editionNote: "A rectangular space measured inside. An irregular room is split into rectangles and summed; a sloped ceiling uses the average height.",
+    assumptions: [
+      { name: "US gallon", value: "231 cubic inches", source: "NIST Handbook 44 Appendix C" },
+    ],
+  },
   "aquarium-volume": {
     formula: "gallons = (L - 2t) x (W - 2t) x (H - t - gap) / 231; nominal = L x W x H / 231; liters = gal x 3.78541; water lb = gal x 8.34; glass cu in = L x W x t + 2 x L x (H - t) x t + 2 x (W - 2t) x (H - t) x t; glass lb = cu in x 156 / 1,728; filled = water + glass.",
     edition: "Volume and weight arithmetic (the project's own); 231 cubic inches per US gallon is the statutory definition, and soda-lime glass is about 2.5 g/cc (156 lb per cubic foot).",

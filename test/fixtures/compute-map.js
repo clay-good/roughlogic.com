@@ -1767,6 +1767,7 @@ export const COMPUTE_MAP = {
   "tow-payload-check": { module: "../../calc-trucking.js", fn: "computeTowPayloadCheck" },
   "lease-vs-buy": { module: "../../calc-trucking.js", fn: "computeLeaseVsBuy" },
   "tiedown-wll": { module: "../../calc-truckingfield.js", fn: "computeTiedownWLL" },
+  "room-volume": { module: "../../calc-restoration.js", fn: "computeRoomVolume" },
   "tire-load-check": { module: "../../calc-trucking.js", fn: "computeTireLoadCheck" },
   "chlorine-demand": { module: "../../calc-water.js", fn: "computeChlorineDemand" },
   "dechlorination-dose": { module: "../../calc-water.js", fn: "computeDechlorinationDose" },

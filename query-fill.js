@@ -452,6 +452,23 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')?\s+(?=(?:back\s*|front\s*|side\s*)?(?:yard|lot|property|field|pasture|garden|enclosure|pen|paddock|dog\s+run)\b)/gi,
       (m, a, b) => `${fenceRun[0].l.toLowerCase()} ${2 * (Number(a) + Number(b))} ft, the `);
   }
+  // "10x10x8", "3 ft by 2 ft by 2 ft": three sides on a tile that asks for a
+  // length, width and height (or depth) are those three, in that order
+  // (2026-12-08: room volume filled two of them or none).
+  {
+    const side = (w) => numberRows.filter((r) => ["ft", "in"].includes(rowUnit(r)) && new RegExp("\\b" + w + "\\b", "i").test(r.l || ""));
+    const [ls, ws] = [side("length"), side("width")];
+    const hs = side("height").length ? side("height") : side("depth");
+    if (ls.length === 1 && ws.length === 1 && hs.length === 1) {
+      const N = "(\\d+(?:\\.\\d+)?)\\s*(ft|feet|foot|in|inch|inches|'|\")?";
+      const re = new RegExp(`\\b${N}\\s*(?:x|by)\\s*${N}\\s*(?:x|by)\\s*${N}`, "gi");
+      query = String(query).replace(re, (m, a, ua, b, ub, c, uc) => {
+        const u = (x) => (x ? (/^(in|inch|inches|")$/i.test(x) ? "in" : "ft") : null);
+        const unit = u(uc) || u(ub) || u(ua) || rowUnit(ls[0]);
+        return `length ${a} ${u(ua) || unit}, width ${b} ${u(ub) || unit}, ${/height/i.test(hs[0].l) ? "height" : "depth"} ${c} ${u(uc) || unit} `;
+      });
+    }
+  }
   // "compounded annually" names the option "annual" (2026-12-08: it was left
   // at the monthly default). Only where a select offers that option.
   const offers = (v) => rows.some((r) => r.k === "select" && Array.isArray(r.o) && r.o.includes(v));
