@@ -28,6 +28,7 @@ import { humanizeKey } from "../key-labels.js";
 // spec-v1972: the website's "Show the steps" rows, built by the same pure function.
 import { stepRows } from "../steps-panel.js";
 import { COMMODITIES } from "../calc-historical.js";
+import { parseConversion } from "./conversion-query.mjs";
 // spec-v1185: the curated per-tile cross-links the browser shows as "related
 // tiles". Build-time data; a missing/unreadable module degrades to no related.
 let RELATED = {};
@@ -1864,6 +1865,15 @@ export async function answerQuery({ query } = {}) {
   if (!q) return { status: "NO_MATCH", query: q, message: "Pass a plain-language question." };
 
   const { byId, aliases: aliasRows, aliasExact, aliasPhrases } = await load();
+  // A question that is only a unit conversion goes straight to the Unit
+  // Converter, whose From and To no schema can carry (see conversion-query.mjs).
+  const conversion = parseConversion(q);
+  if (conversion && byId.get("unit-converter")) {
+    const out = await run({ id: "unit-converter", inputs: conversion });
+    if (out && out.result && !out.result.error) {
+      return { ...out, status: "OK", query: q, name: byId.get("unit-converter").name, via: "registry" };
+    }
+  }
   const ranked = await search({ query: q, limit: 3 });
   const results = (ranked && ranked.results) || [];
   // Corroboration is only ever asked of ONE tile, so which one it asks about
