@@ -8929,6 +8929,11 @@
    "kind": "question"
   },
   {
+   "term": "feet of gutter",
+   "target": "gutter-downspout-takeoff",
+   "kind": "question"
+  },
+  {
    "term": "post weigh",
    "target": "lumber-weight",
    "kind": "question"
@@ -8994,17 +8999,7 @@
    "kind": "question"
   },
   {
-   "term": "hypotenuse of a right triangle",
-   "target": "layout-squaring",
-   "kind": "question"
-  },
-  {
    "term": "downspouts for feet of gutter",
-   "target": "gutter-downspout-takeoff",
-   "kind": "question"
-  },
-  {
-   "term": "how many downspouts for",
    "target": "gutter-downspout-takeoff",
    "kind": "question"
   },
