@@ -244,8 +244,10 @@ function _v8shScDiagnostic(value, mode) {
 }
 
 // dims: in { refrigerant: dimensionless, system_pressure_psig: M L^-1 T^-2, line_temperature_F: T, mode: dimensionless, indoor_wet_bulb_F: T, outdoor_dry_bulb_F: T, deadband_F: T } out: { target_superheat_F: T, saturated_temperature_F: T, superheat_F: T }
-export function computeSuperheatSubcool({ refrigerant, system_pressure_psig, line_temperature_F, mode, indoor_wet_bulb_F = 0, outdoor_dry_bulb_F = null, deadband_F = 5, target_subcool_F = 0 }) {
+export function computeSuperheatSubcool({ refrigerant, system_pressure_psig, line_temperature_F, mode = "superheat", indoor_wet_bulb_F = 0, outdoor_dry_bulb_F = null, deadband_F = 5, target_subcool_F = 0 }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  // The page's own Mode select opens on "Superheat", so a caller that names
+  // no mode gets the answer the tile shows first (2026-12-08).
   const r = REFRIGERANTS[refrigerant];
   if (!r) return { error: "Unknown refrigerant." };
   // Subcooling reads the bubble point; superheat, the dew point.

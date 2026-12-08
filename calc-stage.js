@@ -934,8 +934,11 @@ STAGE_RENDERERS["speaker-impedance"] = renderSpeakerImpedance;
 // --- v24 N.2: Decibel converter (`decibel-converter`) ---
 // power 10*log10(p2/p1); voltage 20*log10(v2/v1); ref-level back-solve; combine 10*log10(sum 10^(Li/10)).
 // dims: in { mode: dimensionless, p1: M L^2 T^-3, p2: M L^2 T^-3, v1: M L^2 T^-3 I^-1, v2: M L^2 T^-3 I^-1, level_db: dimensionless, ref_type: dimensionless, levels: dimensionless } out: { db: dimensionless, linear_value: dimensionless }
-export function computeDecibelConverter({ mode, p1, p2, v1, v2, level_db, ref_type, levels }) {
+export function computeDecibelConverter({ mode = "power-ratio", p1, p2, v1, v2, level_db, ref_type, levels }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  // The page's own Mode select is marked selected on "Power ratio (10 log)",
+  // so a caller that names no mode gets the answer the tile shows first
+  // (2026-12-08). The four mode words are jargon nobody types.
   if (mode === "power-ratio") {
     if (!(p1 > 0)) return { error: "Reference power p1 must be greater than zero (log domain)." };
     if (!(p2 > 0)) return { error: "Power p2 must be greater than zero (log domain)." };

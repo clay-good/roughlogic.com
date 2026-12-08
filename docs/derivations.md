@@ -1938,7 +1938,7 @@ cross-check.
 | calc-cross.js | `computeLadderAngle` | `{ ladder_length_ft = 0, working_height_ft = 0 }` | _ | _ | _ |
 | calc-cross.js | `computeLinearInterpolation` | `{ x1 = 0, y1 = 0, x2 = 0, y2 = 0, x = 0 } = {}` | _ | _ | _ |
 | calc-cross.js | `computeLoanPayment` | `{ principal, apr_percent, term_months }` | _ | _ | _ |
-| calc-cross.js | `computeMarkup` | `{ cost, mode, value }` | _ | _ | _ |
+| calc-cross.js | `computeMarkup` | `{ cost, mode = "markup_percent", value }` | _ | _ | _ |
 | calc-cross.js | `computeMaterialCost` | `{ unit_price, quantity, tax_rate_percent = 0, delivery_fee = 0 }` | _ | _ | _ |
 | calc-cross.js | `computeMileageCost` | `{ round_trip_miles, mpg, fuel_price_per_gallon, irs_rate_per_mile = IRS_STAND...` | _ | _ | _ |
 | calc-cross.js | `computeNIOSHLifting` | `{ weight_lb = 0, H_in = 10, V_in = 30, D_in = 0, asymmetry_deg = 0, frequency...` | _ | _ | _ |
@@ -3372,7 +3372,7 @@ cross-check.
 | calc-refrigerant.js | `computeRefrigerantPT` | `{ refrigerant, pressure_psig = null, temperature_F = null, outdoor_F = null, ...` | _ | _ | _ |
 | calc-refrigerant.js | `computeRefrigerantRecoveryTime` | `{ total_charge_lb = 0, liquid_charge_lb = 0, liquid_rate_lb_min = 0, vapor_ra...` | _ | _ | _ |
 | calc-refrigerant.js | `computeRefrigerationCop` | `{ h1_btulb = 0, h2_btulb = 0, h4_btulb = 0, tevap_f = null, tcond_f = null } ...` | _ | _ | _ |
-| calc-refrigerant.js | `computeSuperheatSubcool` | `{ refrigerant, system_pressure_psig, line_temperature_F, mode, indoor_wet_bul...` | _ | _ | _ |
+| calc-refrigerant.js | `computeSuperheatSubcool` | `{ refrigerant, system_pressure_psig, line_temperature_F, mode = "superheat", ...` | _ | _ | _ |
 | calc-refrigerant.js | `computeTxvCapacityCheck` | `{ nominal_tons = 0, rated_dp_psi = 100, actual_dp_psi = 0, liquid_temp_factor...` | _ | _ | _ |
 | calc-refrigerant.js | `computeWalkInCoolerLoad` | `{ u_factor = 0, area_ft2 = 0, delta_t_f = 0, infiltration_btuh = 0, product_b...` | _ | _ | _ |
 | calc-refrigerant.js | `renderCompareRefrigerants` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
@@ -3686,7 +3686,7 @@ cross-check.
 | calc-stage.js | `computeAmpPowerSpl` | `{ sensitivity_db, power_w, distance_m, crest_db, target_spl_db, max_spl_db }` | _ | _ | _ |
 | calc-stage.js | `computeCounterweightArborLoad` | `{ batten_weight_lb = 0, attached_load_lb = 0, purchase_type = "single", brick...` | _ | _ | _ |
 | calc-stage.js | `computeDMX` | `{ fixtures = [] }` | _ | _ | _ |
-| calc-stage.js | `computeDecibelConverter` | `{ mode, p1, p2, v1, v2, level_db, ref_type, levels }` | _ | _ | _ |
+| calc-stage.js | `computeDecibelConverter` | `{ mode = "power-ratio", p1, p2, v1, v2, level_db, ref_type, levels }` | _ | _ | _ |
 | calc-stage.js | `computeEyringReverberation` | `{ volume_ft3 = 0, surface_area_ft2 = 0, avg_absorption = 0, sabine_coeff = 0....` | _ | _ | _ |
 | calc-stage.js | `computeLedResistor` | `{ supply_voltage_v = 12, forward_voltage_v = 2, current_ma = 20, leds_in_seri...` | _ | _ | _ |
 | calc-stage.js | `computeLedTapeMaxRun` | `{ power_per_ft_w = 0, supply_voltage_v = 0, resistance_per_ft = 0, drop_toler...` | _ | _ | _ |
