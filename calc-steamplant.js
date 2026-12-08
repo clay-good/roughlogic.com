@@ -312,13 +312,14 @@ export function computeLaundryDryerEvaporation({ dry_weight_lb_per_day = 0, reta
   const makeup_cfm = exhaust_cfm;
   const louver_free_area_ft2 = makeup_cfm / louver_face_velocity_fpm;
   const louver_gross_ft2 = louver_free_area_ft2 / louver_free_area_fraction;
-  const daily_fuel_cost = heat_btu_per_day * fuel_cost_per_mmbtu / 1e6;
-  const annual_fuel_cost = daily_fuel_cost * days_per_year;
+  const has_fuel_cost = fuel_cost_per_mmbtu > 0;
+  const daily_fuel_cost = has_fuel_cost ? heat_btu_per_day * fuel_cost_per_mmbtu / 1e6 : null;
+  const annual_fuel_cost = has_fuel_cost ? daily_fuel_cost * days_per_year : null;
   const improved_water_lb_per_day = dry_weight_lb_per_day * improved_retained_moisture_fraction;
   const improved_heat_btu_per_day = improved_water_lb_per_day * _BTU_PER_LB_EVAPORATED / dryer_efficiency;
   const heat_saved_btu_per_day = heat_btu_per_day - improved_heat_btu_per_day;
-  const extraction_saving_annual = heat_saved_btu_per_day * fuel_cost_per_mmbtu / 1e6 * days_per_year;
-  const outs = [water_lb_per_day, heat_btu_per_day, exhaust_cfm, louver_gross_ft2, extraction_saving_annual];
+  const extraction_saving_annual = has_fuel_cost ? heat_saved_btu_per_day * fuel_cost_per_mmbtu / 1e6 * days_per_year : null;
+  const outs = [water_lb_per_day, heat_btu_per_day, exhaust_cfm, louver_gross_ft2];
   if (!outs.every(Number.isFinite)) return { error: "Dryer evaporation math is not a finite value." };
   return {
     water_lb_per_day, heat_btu_per_day, heat_btuh, exhaust_cfm, makeup_cfm,
@@ -341,17 +342,17 @@ STEAMPLANT_RENDERERS["laundry-dryer-evaporation"] = _simpleRenderer({
     { key: "dryer_efficiency", label: "Dryer efficiency (0-1)", kind: "number", default: 0.7 },
     { key: "temp_rise_f", label: "Temperature rise across the dryer (F)", kind: "number", default: 100 },
     { key: "operating_hours_per_day", label: "Operating hours per day", kind: "number", default: 8 , attrs: { min: "0" } },
-    { key: "fuel_cost_per_mmbtu", label: "Fuel cost ($ per MMBTU)", kind: "number" },
+    { key: "fuel_cost_per_mmbtu", label: "Fuel cost ($ per MMBTU, 0 to skip the cost)", kind: "number" },
     { key: "days_per_year", label: "Operating days per year", kind: "number", default: 300 , attrs: { min: "0" } },
     { key: "louver_face_velocity_fpm", label: "Makeup louver face velocity (fpm)", kind: "number", default: 500 },
     { key: "louver_free_area_fraction", label: "Louver free-area fraction (0-1)", kind: "number", default: 0.5 },
   ],
   outputs: [
     { key: "w", id: "lde-out-w", label: "Water to evaporate", value: (r) => fmt(r.water_lb_per_day, 0) + " lb a day -- this, not the linen weight, is the dryer's load" },
-    { key: "h", id: "lde-out-h", label: "Heat required", value: (r) => fmt(r.heat_btu_per_day / 1e6, 2) + " MMBTU a day, " + fmt(r.heat_btuh, 0) + " BTU/hr while running -- $" + fmt(r.annual_fuel_cost, 0) + " a year" },
+    { key: "h", id: "lde-out-h", label: "Heat required", value: (r) => fmt(r.heat_btu_per_day / 1e6, 2) + " MMBTU a day, " + fmt(r.heat_btuh, 0) + " BTU/hr while running" + (r.annual_fuel_cost === null ? " (no fuel cost entered)" : " -- $" + fmt(r.annual_fuel_cost, 0) + " a year") },
     { key: "e", id: "lde-out-e", label: "Exhaust airflow", value: (r) => fmt(r.exhaust_cfm, 0) + " cfm continuous over the " + fmt(r.operating_hours_per_day, 0) + " hour run" },
     { key: "m", id: "lde-out-m", label: "Makeup air the room must admit", value: (r) => fmt(r.makeup_cfm, 0) + " cfm -- " + fmt(r.louver_free_area_ft2, 1) + " sq ft of free area, about " + fmt(r.louver_gross_ft2, 0) + " sq ft of gross louver, or the room runs negative" },
-    { key: "x", id: "lde-out-x", label: "Better extraction is worth", value: (r) => fmt(r.water_saved_lb_per_day, 0) + " lb of water a day and $" + fmt(r.extraction_saving_annual, 0) + " a year -- from the washer, not the dryer" },
+    { key: "x", id: "lde-out-x", label: "Better extraction is worth", value: (r) => fmt(r.water_saved_lb_per_day, 0) + " lb of water a day" + (r.extraction_saving_annual === null ? " (no fuel cost entered)" : " and $" + fmt(r.extraction_saving_annual, 0) + " a year") + " -- from the washer, not the dryer" },
     { key: "n", id: "lde-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computeLaundryDryerEvaporation,
@@ -359,7 +360,7 @@ STEAMPLANT_RENDERERS["laundry-dryer-evaporation"] = _simpleRenderer({
 
 // ============ spec-v1566: blowdown heat recovery ============
 
-// dims: in { steam_rate_lb_hr: M / T, cycles_of_concentration: dimensionless, alt_cycles_of_concentration: dimensionless, blowdown_liquid_enthalpy_btu_lb: L^2 T^-2, flash_liquid_enthalpy_btu_lb: L^2 T^-2, flash_latent_btu_lb: L^2 T^-2, makeup_temp_f: T, heat_exchanger_effectiveness: dimensionless, boiler_efficiency: dimensionless, fuel_cost_per_mmbtu: dimensionless, hours_per_year: T } out: { blowdown_lb_hr: M / T, blowdown_pct_of_steam: dimensionless, heat_in_blowdown_btuh: M L^2 T^-3, flash_steam_lb_hr: M / T, annual_recovery_saving: dimensionless, alt_cycles_annual_saving: dimensionless, cycles_of_concentration: dimensionless, exchanger_heat_btuh: M L^2 T^-3, flash_fraction: dimensionless, flash_heat_btuh: M L^2 T^-3, recovered_btuh: M L^2 T^-3, recovered_pct: dimensionless, alt_cycles_of_concentration: dimensionless, annual_cost_of_blowdown: dimensionless, alt_blowdown_lb_hr: M T^-1, blowdown_reduction_lb_hr: M T^-1, heat_per_lb_btu: L^2 T^-2, makeup_enthalpy_btu_lb: L^2 T^-2, residual_liquid_lb_hr: M T^-1,  }
+// dims: in { steam_rate_lb_hr: M / T, cycles_of_concentration: dimensionless, alt_cycles_of_concentration: dimensionless, blowdown_liquid_enthalpy_btu_lb: L^2 T^-2, flash_liquid_enthalpy_btu_lb: L^2 T^-2, flash_latent_btu_lb: L^2 T^-2, makeup_temp_f: T, heat_exchanger_effectiveness: dimensionless, boiler_efficiency: dimensionless, fuel_cost_per_mmbtu: dimensionless, hours_per_year: T } out: { blowdown_lb_hr: M / T, blowdown_pct_of_steam: dimensionless, heat_in_blowdown_btuh: M L^2 T^-3, flash_steam_lb_hr: M / T, annual_recovery_saving: dimensionless, alt_cycles_annual_saving: dimensionless, cycles_of_concentration: dimensionless, exchanger_heat_btuh: M L^2 T^-3, flash_fraction: dimensionless, flash_heat_btuh: M L^2 T^-3, recovered_btuh: M L^2 T^-3, alt_cycles_heat_btuh: M L^2 T^-3, recovered_pct: dimensionless, alt_cycles_of_concentration: dimensionless, annual_cost_of_blowdown: dimensionless, alt_blowdown_lb_hr: M T^-1, blowdown_reduction_lb_hr: M T^-1, heat_per_lb_btu: L^2 T^-2, makeup_enthalpy_btu_lb: L^2 T^-2, residual_liquid_lb_hr: M T^-1,  }
 export function computeBlowdownHeatRecovery({ steam_rate_lb_hr = 0, cycles_of_concentration = 0, alt_cycles_of_concentration = 0, blowdown_liquid_enthalpy_btu_lb = 338.5, flash_liquid_enthalpy_btu_lb = 196.2, flash_latent_btu_lb = 960.2, makeup_temp_f = 60, heat_exchanger_effectiveness = 0.85, boiler_efficiency = 0.8, fuel_cost_per_mmbtu = 0, hours_per_year = 8000 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(steam_rate_lb_hr > 0)) return { error: "Steam rate must be positive (lb/hr)." };
@@ -381,7 +382,8 @@ export function computeBlowdownHeatRecovery({ steam_rate_lb_hr = 0, cycles_of_co
   const blowdown_pct_of_steam = blowdown_lb_hr / steam_rate_lb_hr * 100;
   const heat_per_lb_btu = blowdown_liquid_enthalpy_btu_lb - makeup_enthalpy_btu_lb;
   const heat_in_blowdown_btuh = blowdown_lb_hr * heat_per_lb_btu;
-  const annual_cost_of_blowdown = heat_in_blowdown_btuh / boiler_efficiency * fuel_cost_per_mmbtu / 1e6 * hours_per_year;
+  const has_fuel_cost = fuel_cost_per_mmbtu > 0;
+  const annual_cost_of_blowdown = has_fuel_cost ? heat_in_blowdown_btuh / boiler_efficiency * fuel_cost_per_mmbtu / 1e6 * hours_per_year : null;
   // Stage one: let the blowdown down to the flash tank. Same relation as
   // `flash-steam-pct`: the fraction is the enthalpy drop over the low-side
   // latent heat.
@@ -398,12 +400,13 @@ export function computeBlowdownHeatRecovery({ steam_rate_lb_hr = 0, cycles_of_co
   const exchanger_heat_btuh = residual_liquid_lb_hr * (flash_liquid_enthalpy_btu_lb - makeup_enthalpy_btu_lb) * heat_exchanger_effectiveness;
   const recovered_btuh = flash_heat_btuh + exchanger_heat_btuh;
   const recovered_pct = heat_in_blowdown_btuh > 0 ? recovered_btuh / heat_in_blowdown_btuh * 100 : 0;
-  const annual_recovery_saving = recovered_btuh / boiler_efficiency * fuel_cost_per_mmbtu / 1e6 * hours_per_year;
+  const annual_recovery_saving = has_fuel_cost ? recovered_btuh / boiler_efficiency * fuel_cost_per_mmbtu / 1e6 * hours_per_year : null;
   // The chemistry lever, which comes first: fewer pounds blown down at all.
   const alt_blowdown_lb_hr = steam_rate_lb_hr / (alt_cycles_of_concentration - 1);
   const blowdown_reduction_lb_hr = blowdown_lb_hr - alt_blowdown_lb_hr;
-  const alt_cycles_annual_saving = blowdown_reduction_lb_hr * heat_per_lb_btu / boiler_efficiency * fuel_cost_per_mmbtu / 1e6 * hours_per_year;
-  const outs = [blowdown_lb_hr, heat_in_blowdown_btuh, flash_steam_lb_hr, recovered_btuh, annual_recovery_saving, alt_cycles_annual_saving];
+  const alt_cycles_heat_btuh = blowdown_reduction_lb_hr * heat_per_lb_btu;
+  const alt_cycles_annual_saving = has_fuel_cost ? alt_cycles_heat_btuh / boiler_efficiency * fuel_cost_per_mmbtu / 1e6 * hours_per_year : null;
+  const outs = [blowdown_lb_hr, heat_in_blowdown_btuh, flash_steam_lb_hr, recovered_btuh, alt_cycles_heat_btuh];
   if (!outs.every(Number.isFinite)) return { error: "Blowdown heat recovery math is not a finite value." };
   return {
     blowdown_lb_hr, blowdown_pct_of_steam, heat_per_lb_btu, heat_in_blowdown_btuh,
@@ -412,7 +415,8 @@ export function computeBlowdownHeatRecovery({ steam_rate_lb_hr = 0, cycles_of_co
     annual_recovery_saving, alt_blowdown_lb_hr, blowdown_reduction_lb_hr,
     alt_cycles_annual_saving, cycles_of_concentration, alt_cycles_of_concentration,
     makeup_enthalpy_btu_lb,
-    lever_verdict: alt_cycles_annual_saving > annual_recovery_saving
+    alt_cycles_heat_btuh,
+    lever_verdict: alt_cycles_heat_btuh > recovered_btuh
       ? "the treatment lever is worth MORE than the heat recovery here -- fewer pounds blown down beats recovering heat from the pounds you blow down"
       : "the heat recovery is worth more than this treatment change, but the treatment change costs no capital",
     note: "Blowdown volume is set by chemistry, not by a valve position. A boiler concentrates dissolved solids as it makes steam, and blowdown is what holds the concentration at the limit, so the blowdown rate is steam rate / (cycles - 1) -- the same TDS mass balance the blowdown-rate calculator uses, stated in cycles rather than in ppm. A plant running 5 cycles blows down 25% of its steam production; one running 10 blows down 11%. That is why water treatment and blowdown rate are one decision and not two. The heat is the part that goes down the drain. Blowdown leaves at saturation temperature, so 5,000 lb/hr at 150 psig carries about 310 BTU a pound above 60 degF makeup, which is 1.55 MMBTU an hour, and at 80% boiler efficiency, $9 per MMBTU and 8,000 hours that is roughly $140,000 a year of fuel. Recovery has two stages and both are worth taking. Let the blowdown down to a flash tank and about 15% of it flashes to steam that goes straight to the deaerator, displacing live steam; the liquid that remains is still near boiling and goes through a heat exchanger to preheat makeup water. Together they recover most of the stream's energy, with payback measured in months on a plant of any size. But treatment comes first, because it removes the pounds rather than chasing their heat: going from 5 cycles to 10 more than halves the blowdown and is worth tens of thousands a year on its own, before any heat exchanger is bought. The other reason to compute it is that continuous blowdown control is often mis-set -- a plant blowing down on a manual valve rather than on measured conductivity is usually blowing down too much, and this shows what that costs directly. The achievable cycles are set by the boiler water chemistry limits for the pressure and by the makeup water quality, and pushing cycles beyond what the treatment program supports causes scale and carryover, which costs far more than the blowdown saved. Those limits come from the water treatment specialist and the boiler manufacturer, not from an optimization. This does not size the flash tank, the heat exchanger, or the blowdown control valve, and it does not address the separate bottom blowdown that removes sludge and which is not continuous. It does not evaluate discharge temperature limits on blowdown to sewer, which are commonly regulated. Steam boiler operation is a licensed activity in many jurisdictions: the boiler manufacturer, the water treatment program, ASME, and the jurisdiction's boiler inspector govern.",
@@ -432,16 +436,16 @@ STEAMPLANT_RENDERERS["blowdown-heat-recovery"] = _simpleRenderer({
     { key: "makeup_temp_f", label: "Makeup water temperature (F)", kind: "number", default: 60 },
     { key: "heat_exchanger_effectiveness", label: "Blowdown heat exchanger effectiveness (0-1)", kind: "number", default: 0.85 },
     { key: "boiler_efficiency", label: "Boiler efficiency (0-1)", kind: "number", default: 0.8 },
-    { key: "fuel_cost_per_mmbtu", label: "Fuel cost ($ per MMBTU)", kind: "number" },
+    { key: "fuel_cost_per_mmbtu", label: "Fuel cost ($ per MMBTU, 0 to skip the cost)", kind: "number" },
     { key: "hours_per_year", label: "Operating hours per year", kind: "number", default: 8000 },
   ],
   outputs: [
     { key: "b", id: "bhr-out-b", label: "Blowdown rate", value: (r) => fmt(r.blowdown_lb_hr, 0) + " lb/hr, " + fmt(r.blowdown_pct_of_steam, 1) + "% of steam -- set by the cycles, not by the valve" },
-    { key: "h", id: "bhr-out-h", label: "Heat going down the drain", value: (r) => fmt(r.heat_in_blowdown_btuh / 1e6, 2) + " MMBTU/hr at " + fmt(r.heat_per_lb_btu, 0) + " BTU/lb above makeup -- $" + fmt(r.annual_cost_of_blowdown, 0) + " a year of fuel" },
+    { key: "h", id: "bhr-out-h", label: "Heat going down the drain", value: (r) => fmt(r.heat_in_blowdown_btuh / 1e6, 2) + " MMBTU/hr at " + fmt(r.heat_per_lb_btu, 0) + " BTU/lb above makeup" + (r.annual_cost_of_blowdown === null ? " (no fuel cost entered)" : " -- $" + fmt(r.annual_cost_of_blowdown, 0) + " a year of fuel") },
     { key: "f", id: "bhr-out-f", label: "Flash steam to the deaerator", value: (r) => fmt(r.flash_steam_lb_hr, 0) + " lb/hr, " + fmt(r.flash_fraction * 100, 1) + "% of the blowdown -- it displaces live steam" },
     { key: "x", id: "bhr-out-x", label: "Heat exchanger on the remaining liquid", value: (r) => fmt(r.exchanger_heat_btuh / 1e6, 2) + " MMBTU/hr from " + fmt(r.residual_liquid_lb_hr, 0) + " lb/hr still near boiling" },
-    { key: "r", id: "bhr-out-r", label: "Recovered, both stages", value: (r) => fmt(r.recovered_pct, 0) + "% of the stream, worth $" + fmt(r.annual_recovery_saving, 0) + " a year" },
-    { key: "c", id: "bhr-out-c", label: "Treatment first", value: (r) => "at " + fmt(r.alt_cycles_of_concentration, 0) + " " + (fmt(r.alt_cycles_of_concentration, 0) === "1" ? "cycle" : "cycles") + " blowdown falls to " + fmt(r.alt_blowdown_lb_hr, 0) + " lb/hr, worth $" + fmt(r.alt_cycles_annual_saving, 0) + " a year with no capital -- " + r.lever_verdict },
+    { key: "r", id: "bhr-out-r", label: "Recovered, both stages", value: (r) => fmt(r.recovered_pct, 0) + "% of the stream" + (r.annual_recovery_saving === null ? ", " + fmt(r.recovered_btuh / 1e6, 2) + " MMBTU/hr, no fuel cost entered" : ", worth $" + fmt(r.annual_recovery_saving, 0) + " a year") },
+    { key: "c", id: "bhr-out-c", label: "Treatment first", value: (r) => "at " + fmt(r.alt_cycles_of_concentration, 0) + " " + (fmt(r.alt_cycles_of_concentration, 0) === "1" ? "cycle" : "cycles") + " blowdown falls to " + fmt(r.alt_blowdown_lb_hr, 0) + " lb/hr" + (r.alt_cycles_annual_saving === null ? ", keeping " + fmt(r.alt_cycles_heat_btuh / 1e6, 2) + " MMBTU/hr, with no capital -- " : ", worth $" + fmt(r.alt_cycles_annual_saving, 0) + " a year with no capital -- ") + r.lever_verdict },
     { key: "n", id: "bhr-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computeBlowdownHeatRecovery,

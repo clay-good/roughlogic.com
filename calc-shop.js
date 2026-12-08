@@ -3285,13 +3285,14 @@ export function computePowderCoatingCoverage({ specific_gravity = 0, film_thickn
   const reclaim_coverage = theoretical_coverage_sqft_lb * utilization;
   const reclaim_powder_lb = part_area_sqft / reclaim_coverage;
   const saving_pct = (1 - reclaim_powder_lb / waste_powder_lb) * 100;
-  const waste_cost = waste_powder_lb * price_per_lb;
-  const reclaim_cost = reclaim_powder_lb * price_per_lb;
+  const has_price = price_per_lb > 0;
+  const waste_cost = has_price ? waste_powder_lb * price_per_lb : null;
+  const reclaim_cost = has_price ? reclaim_powder_lb * price_per_lb : null;
   if (![theoretical_coverage_sqft_lb, waste_coverage, waste_powder_lb, utilization, reclaim_powder_lb].every(Number.isFinite)) return { error: "Powder coating math is not a finite value." };
   return {
     theoretical_coverage_sqft_lb, waste_coverage, waste_powder_lb,
     utilization, reclaim_coverage, reclaim_powder_lb, saving_pct,
-    waste_cost, reclaim_cost, cost_saving: waste_cost - reclaim_cost,
+    waste_cost, reclaim_cost, cost_saving: has_price ? waste_cost - reclaim_cost : null,
     note: "How much powder a job takes, and the two factors that move the answer by a factor of two. Theoretical coverage is fixed by physics -- specific gravity and film thickness -- and no shop achieves it, because what leaves the gun is not all what lands on the part. TRANSFER EFFICIENCY is the first-pass share, typically 60% or so on manual equipment, and what misses becomes overspray. RECLAIM is the second factor and it is the one that decides the booth: a reclaim booth recovers the overspray and returns it to the hopper, so the utilisation is the first pass plus the recovered share of what missed, which pushes a 60% transfer efficiency to 98%. A powder of specific gravity 1.5 at 2.0 mils covers 64.1 sq ft per pound theoretically. Sprayed to waste at 60% transfer that is 38.5 sq ft per pound and a 500 sq ft job takes 13.0 lb; with 95% reclaim the effective coverage rises to 62.8 and the same job takes 8.0 lb. Thirteen pounds against eight is a 39% cut in material on one job, and at four to eight dollars a pound across a production year that difference is the reclaim booth's payback. Then check the thickness discipline, because it outweighs the transfer efficiency: running the same job at 3.0 mils instead of 2.0 pushes the no-reclaim requirement from 13.0 lb to 19.5 lb. Material only. Part surface area is the input this is most sensitive to and it is genuinely hard to estimate on a complex part, where the Faraday cage effect in inside corners and recesses both lowers transfer efficiency and leaves those areas thin. It does not address cure schedule, film build uniformity, pretreatment, color change losses in a reclaim system -- which are substantial and are why some shops spray to waste deliberately -- powder shelf life, or the contamination that ends a reclaim batch. The powder manufacturer's technical data sheet, the coating specification's film thickness range, and the booth manufacturer govern.",
   };
 }
@@ -3307,13 +3308,13 @@ SHOP_RENDERERS["powder-coating-coverage"] = _simpleRenderer({
     { key: "part_area_sqft", label: "Part surface area (sq ft)", kind: "number" },
     { key: "transfer_efficiency", label: "Transfer efficiency (0 to 1)", kind: "number", whenBlank: 0.6 },
     { key: "reclaim_efficiency", label: "Reclaim efficiency (0 to 1, 0 = spray to waste)", kind: "number" },
-    { key: "price_per_lb", label: "Powder price ($/lb)", kind: "number" },
+    { key: "price_per_lb", label: "Powder price ($/lb, 0 to skip the cost)", kind: "number" },
   ],
   outputs: [
     { key: "t", id: "pcc-out-t", label: "Theoretical coverage", value: (r) => fmt(r.theoretical_coverage_sqft_lb, 1) + " sq ft per lb at this SG and film build" },
-    { key: "w", id: "pcc-out-w", label: "Sprayed to waste", value: (r) => fmt(r.waste_coverage, 1) + " sq ft/lb effective, " + fmt(r.waste_powder_lb, 1) + " lb for the job ($" + fmt(r.waste_cost, 0) + ")" },
-    { key: "r", id: "pcc-out-r", label: "With reclaim", value: (r) => fmt(r.utilization * 100, 0) + "% utilisation, " + fmt(r.reclaim_coverage, 1) + " sq ft/lb, " + fmt(r.reclaim_powder_lb, 1) + " lb ($" + fmt(r.reclaim_cost, 0) + ")" },
-    { key: "s", id: "pcc-out-s", label: "What reclaim buys", value: (r) => fmt(r.saving_pct, 0) + "% less powder, $" + fmt(r.cost_saving, 0) + " on this job" },
+    { key: "w", id: "pcc-out-w", label: "Sprayed to waste", value: (r) => fmt(r.waste_coverage, 1) + " sq ft/lb effective, " + fmt(r.waste_powder_lb, 1) + " lb for the job" + (r.waste_cost === null ? "" : " ($" + fmt(r.waste_cost, 0) + ")") },
+    { key: "r", id: "pcc-out-r", label: "With reclaim", value: (r) => fmt(r.utilization * 100, 0) + "% utilisation, " + fmt(r.reclaim_coverage, 1) + " sq ft/lb, " + fmt(r.reclaim_powder_lb, 1) + " lb" + (r.reclaim_cost === null ? "" : " ($" + fmt(r.reclaim_cost, 0) + ")") },
+    { key: "s", id: "pcc-out-s", label: "What reclaim buys", value: (r) => fmt(r.saving_pct, 0) + "% less powder on this job" + (r.cost_saving === null ? ", no powder price entered" : ", $" + fmt(r.cost_saving, 0) + " at the entered price") },
     { key: "n", id: "pcc-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computePowderCoatingCoverage,

@@ -730,8 +730,8 @@
       "date": "2026-10-17"
     },
     "/tools/blowdown-heat-recovery/": {
-      "sha": "d82c98af163c521a",
-      "date": "2026-10-17"
+      "sha": "4268cbd33f8951e3",
+      "date": "2026-12-08"
     },
     "/tools/blower-door-ach50/": {
       "sha": "81b131e976310494",
@@ -1374,8 +1374,8 @@
       "date": "2026-10-20"
     },
     "/tools/co2-enrichment-rate/": {
-      "sha": "5048def123ce430a",
-      "date": "2026-10-17"
+      "sha": "fbd9f1661fb7a57d",
+      "date": "2026-12-08"
     },
     "/tools/co2-transcritical-pressure/": {
       "sha": "fe6cb6bb3aa2f7f3",
@@ -1750,8 +1750,8 @@
       "date": "2026-10-17"
     },
     "/tools/condenser-td-head-pressure/": {
-      "sha": "fe130df954659aa7",
-      "date": "2026-10-17"
+      "sha": "88c7c4450b3bfc62",
+      "date": "2026-12-08"
     },
     "/tools/condensing-flue-condensate/": {
       "sha": "167cbdea6f4a151d",
@@ -1990,8 +1990,8 @@
       "date": "2026-10-17"
     },
     "/tools/cp-rectifier-sizing/": {
-      "sha": "2ba35d528069c19e",
-      "date": "2026-10-17"
+      "sha": "65f31656c5408195",
+      "date": "2026-12-08"
     },
     "/tools/crac-sensible-derate/": {
       "sha": "fcab8414cd1e6cd0",
@@ -3022,7 +3022,7 @@
       "date": "2026-10-17"
     },
     "/tools/feeder-loss-load-factor/": {
-      "sha": "4c83e403e8db69b7",
+      "sha": "af214566dd9591ff",
       "date": "2026-12-08"
     },
     "/tools/feeder-tap-rule/": {
@@ -3330,8 +3330,8 @@
       "date": "2026-10-17"
     },
     "/tools/freezer-underfloor-heat/": {
-      "sha": "ca8e275290f400a3",
-      "date": "2026-10-17"
+      "sha": "b769aab6c36fe806",
+      "date": "2026-12-08"
     },
     "/tools/freezing-time-plank/": {
       "sha": "d96676cee6f8c397",
@@ -3738,8 +3738,8 @@
       "date": "2026-10-17"
     },
     "/tools/grow-light-fixture-count/": {
-      "sha": "b47689c12137ac6f",
-      "date": "2026-10-17"
+      "sha": "94486c3019950751",
+      "date": "2026-12-08"
     },
     "/tools/growing-degree-days/": {
       "sha": "118bb5f529a84fff",
@@ -4426,8 +4426,8 @@
       "date": "2026-10-17"
     },
     "/tools/laundry-dryer-evaporation/": {
-      "sha": "647871c31b1c2d05",
-      "date": "2026-10-17"
+      "sha": "2e6ed22d3866e06f",
+      "date": "2026-12-08"
     },
     "/tools/laundry-washer-turns/": {
       "sha": "fb6630908d591326",
@@ -5926,8 +5926,8 @@
       "date": "2026-10-17"
     },
     "/tools/powder-coating-coverage/": {
-      "sha": "492784bda35dcebc",
-      "date": "2026-10-17"
+      "sha": "d6b123ce07b7a791",
+      "date": "2026-12-08"
     },
     "/tools/power-distro/": {
       "sha": "6de6462eb3ea5513",
@@ -6102,8 +6102,8 @@
       "date": "2026-10-17"
     },
     "/tools/pump-impeller-trim/": {
-      "sha": "61331c1e10c5357b",
-      "date": "2026-10-17"
+      "sha": "2cd7ce42de45019b",
+      "date": "2026-12-08"
     },
     "/tools/pump-operating-point/": {
       "sha": "8e4d30da50fbc961",
@@ -6990,8 +6990,8 @@
       "date": "2026-10-17"
     },
     "/tools/scrubber-lg-ratio/": {
-      "sha": "20a632bc99b8c1b7",
-      "date": "2026-10-17"
+      "sha": "57aa60050297b32e",
+      "date": "2026-12-08"
     },
     "/tools/scupper-width-for-flow/": {
       "sha": "d0de7eac1d11aba6",
@@ -7022,8 +7022,8 @@
       "date": "2026-10-17"
     },
     "/tools/secondary-glycol-loop/": {
-      "sha": "429083877decd8d6",
-      "date": "2026-10-17"
+      "sha": "b41d681528254ebd",
+      "date": "2026-12-08"
     },
     "/tools/section-121-exclusion/": {
       "sha": "13926a761658c1dd",
@@ -7702,8 +7702,8 @@
       "date": "2026-10-17"
     },
     "/tools/spray-transfer-efficiency/": {
-      "sha": "e0e87c9e46e0f23d",
-      "date": "2026-10-17"
+      "sha": "c1fbac4c4f7cfd7d",
+      "date": "2026-12-08"
     },
     "/tools/sprayer-calibration/": {
       "sha": "ce2451173a847298",

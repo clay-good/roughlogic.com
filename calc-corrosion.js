@@ -220,7 +220,8 @@ export function computeCpRectifierSizing({ design_current_a = 0, bed_resistance_
     cable_share_pct: 100 * cable_drop_v / required_voltage_v,
     voltage_without_cable_v,
     dc_output_w, ac_input_w, annual_kwh,
-    annual_cost: annual_kwh * energy_rate_per_kwh,
+    // No rate and no cost line -- a $0 beside a real kWh reads as free to run (2026-12-08).
+    annual_cost: energy_rate_per_kwh > 0 ? annual_kwh * energy_rate_per_kwh : null,
     note: "The cable is not a rounding error -- it is a term many desk calculations leave out, and on a long header or a resistive bed it is the difference between a unit that works and one that does not. The AC bill is larger than the DC work and it is paid continuously forever, because a CP system that is switched off is not a CP system; every ohm removed from the circuit comes straight off the voltage and therefore off the bill. And the bill is going to RISE, because the current demand grows as the coating degrades -- a rectifier chosen with no headroom has nowhere to go. Select a standard rectifier above the design voltage and tap it down on commissioning; NACE SP0169, the manufacturer's rating, and the CP designer govern.",
   };
 }
@@ -239,7 +240,7 @@ CORROSION_RENDERERS["cp-rectifier-sizing"] = _simpleRenderer({
     { key: "structure_resistance_ohm", label: "Structure-to-electrolyte resistance (ohm; coated pipe or tank)", default: 0 },
     { key: "design_margin_pct", label: "Design margin (%)" },
     { key: "rectifier_efficiency_pct", label: "Rectifier efficiency (%)", attrs: { step: "any", min: "0", max: "100" } },
-    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh)" , attrs: { min: "0" } },
+    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh, 0 to skip the cost)" , attrs: { min: "0" } },
   ],
   outputs: [
     { key: "total_resistance_ohm", id: "crs-res", label: "Circuit resistance", unit: "ohms", value: (r) => fmt(r.total_resistance_ohm, 4) + " ohms, of which " + fmt(r.cable_resistance_ohm, 4) + " is cable" },
@@ -248,7 +249,7 @@ CORROSION_RENDERERS["cp-rectifier-sizing"] = _simpleRenderer({
     { key: "cable_drop_v", id: "crs-cable", label: "What the cable costs", unit: "V", value: (r) => fmt(r.cable_drop_v, 2) + " V, " + fmt(r.cable_share_pct, 0) + "% of the output; without it the unit would be specified at " + fmt(r.voltage_without_cable_v, 1) + " V" },
     { key: "dc_output_w", id: "crs-dc", label: "DC output", unit: "W", value: (r) => fmt(r.dc_output_w, 0) + " W" },
     { key: "ac_input_w", id: "crs-ac", label: "AC input", unit: "W", value: (r) => fmt(r.ac_input_w, 0) + " W at " + fmt(r.rectifier_efficiency_pct, 0) + "% efficiency" },
-    { key: "annual_kwh", id: "crs-yr", label: "Every year, continuously", value: (r) => fmt(r.annual_kwh, 0) + " kWh, $" + fmt(r.annual_cost, 0) },
+    { key: "annual_kwh", id: "crs-yr", label: "Every year, continuously", value: (r) => fmt(r.annual_kwh, 0) + " kWh" + (r.annual_cost === null ? " (no energy rate entered)" : ", $" + fmt(r.annual_cost, 0)) },
     { key: "note", id: "crs-note", label: "Use", value: (r) => r.note },
   ],
   compute: computeCpRectifierSizing,

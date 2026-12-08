@@ -1999,12 +1999,14 @@ export function computePumpImpellerTrim({
   const current_kwh = has_cost ? motor_hp * _HS_KW_PER_HP * annual_hours : 0;
   const trimmed_kwh = current_kwh * power_ratio;
   const annual_kwh_saved = current_kwh - trimmed_kwh;
-  const annual_cost_saved = annual_kwh_saved * energy_rate_per_kwh;
+  // No rate, no dollar figure: $0 saved beside a real kWh saving reads as
+  // "trimming is worth nothing", the opposite of the point (2026-12-08).
+  const annual_cost_saved = energy_rate_per_kwh > 0 ? annual_kwh_saved * energy_rate_per_kwh : null;
   const excess_head_ft = has_head_check ? current_head_ft - required_head_ft : 0;
   const cost_verdict = !has_cost
     ? "(no motor power and annual hours entered)"
-    : fmt(annual_kwh_saved, 0) + " kWh a year, $" + fmt(annual_cost_saved, 0) + " at the entered rate -- and it persists for the life of the pump with no control action, unlike throttling, which burns the excess head across a valve continuously";
-  if (![required_diameter_in, trim_in, trim_pct, head_at_trim_ft, power_ratio, annual_kwh_saved, annual_cost_saved].every(Number.isFinite)) return { error: "Impeller trim math is not a finite value." };
+    : fmt(annual_kwh_saved, 0) + " kWh a year" + (annual_cost_saved === null ? " (no energy rate entered)" : ", $" + fmt(annual_cost_saved, 0) + " at the entered rate") + " -- and it persists for the life of the pump with no control action, unlike throttling, which burns the excess head across a valve continuously";
+  if (![required_diameter_in, trim_in, trim_pct, head_at_trim_ft, power_ratio, annual_kwh_saved].every(Number.isFinite)) return { error: "Impeller trim math is not a finite value." };
   return {
     diameter_ratio, required_diameter_in, trim_in, trim_pct,
     head_at_trim_ft, power_ratio, power_reduction_pct,
@@ -2028,7 +2030,7 @@ HVACSYSTEMS_RENDERERS["pump-impeller-trim"] = _simpleRenderer({
     { key: "min_trim_fraction", label: "Minimum practical trim (fraction of maximum)", kind: "number", default: 0.75 },
     { key: "motor_hp", label: "Motor power (hp, 0 to skip the saving)", kind: "number" },
     { key: "annual_hours", label: "Annual operating hours", kind: "number" },
-    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh)", kind: "number" , attrs: { min: "0" } },
+    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh, 0 to skip the cost)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [
     { key: "d", id: "pit-out-d", label: "Required diameter", value: (r) => fmt(r.required_diameter_in, 2) + " in, " + aFig(fmt(r.trim_in, 2)) + " in trim (" + fmt(r.trim_pct, 1) + "%)" },

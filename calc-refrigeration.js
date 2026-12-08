@@ -426,13 +426,15 @@ export function computeFreezerUnderfloorHeat({
   const tube_length_ft = has_tube_basis ? heat_loss_btuh / tube_output_btuh_per_ft : 0;
   const spacing_in = has_tube_basis && tube_length_ft > 0 ? floor_area_ft2 / tube_length_ft * 12 : 0;
   const annual_kwh = watts / 1000 * hours_per_year;
-  const annual_cost = annual_kwh * energy_rate_per_kwh;
+  // No rate, no cost line: a zero dollar figure beside a real kWh reads as
+  // "this costs nothing to run", which is the opposite of true (2026-12-08).
+  const annual_cost = energy_rate_per_kwh > 0 ? annual_kwh * energy_rate_per_kwh : null;
   // The design constraint that matters: the soil has to stay above freezing.
   const soil_above_freezing = target_soil_temp_f > 32;
   const freezing_verdict = soil_above_freezing
     ? "the target holds the soil " + fmt(target_soil_temp_f - 32, 1) + " degF above freezing, so no ice lens forms"
     : "the target is at or BELOW 32 degF -- soil moisture in that zone can still freeze and heave, which is the failure this system exists to prevent";
-  if (![td_f, heat_loss_btuh, watts, watts_per_ft2, tube_length_ft, spacing_in, annual_kwh, annual_cost].every(Number.isFinite)) return { error: "Underfloor heat math is not a finite value." };
+  if (![td_f, heat_loss_btuh, watts, watts_per_ft2, tube_length_ft, spacing_in, annual_kwh].every(Number.isFinite)) return { error: "Underfloor heat math is not a finite value." };
   return {
     td_f, heat_loss_btuh, watts, watts_per_ft2,
     has_tube_basis, tube_length_ft, spacing_in,
@@ -450,7 +452,7 @@ REFRIGERATION_RENDERERS["freezer-underfloor-heat"] = _simpleRenderer({
     { key: "target_soil_temp_f", label: "Target soil temperature under the slab (°F)", kind: "number", attrs: { step: "any" } },
     { key: "u_factor", label: "Below-slab assembly U-factor (BTU/h per sq ft per °F)", kind: "number" },
     { key: "tube_output_btuh_per_ft", label: "Tube or cable output (BTU/h per ft, 0 to skip)", kind: "number" },
-    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh)", kind: "number" , attrs: { min: "0" } },
+    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh, 0 to skip the cost)", kind: "number" , attrs: { min: "0" } },
     { key: "hours_per_year", label: "Operating hours per year", kind: "number", default: 8760 },
   ],
   outputs: [
@@ -458,7 +460,7 @@ REFRIGERATION_RENDERERS["freezer-underfloor-heat"] = _simpleRenderer({
     { key: "q", id: "fuh-out-q", label: "Underfloor heat required", value: (r) => fmt(r.heat_loss_btuh, 0) + " BTU/h = " + fmt(r.watts, 0) + " W" },
     { key: "w", id: "fuh-out-w", label: "Intensity", value: (r) => fmt(r.watts_per_ft2, 2) + " W per sq ft" },
     { key: "g", id: "fuh-out-g", label: "Grid", value: (r) => r.has_tube_basis ? fmt(r.tube_length_ft, 0) + " ft of tube or cable, roughly " + fmt(r.spacing_in, 0) + " in on centre" : "(no tube or cable output entered)" },
-    { key: "e", id: "fuh-out-e", label: "Annual energy", value: (r) => fmt(r.annual_kwh, 0) + " kWh, $" + fmt(r.annual_cost, 0) + " at the entered rate" },
+    { key: "e", id: "fuh-out-e", label: "Annual energy", value: (r) => fmt(r.annual_kwh, 0) + " kWh" + (r.annual_cost === null ? " (no energy rate entered)" : ", $" + fmt(r.annual_cost, 0) + " at the entered rate") },
     { key: "f", id: "fuh-out-f", label: "Against freezing", value: (r) => r.freezing_verdict },
     { key: "n", id: "fuh-out-n", label: "Note", value: (r) => r.note },
   ],
@@ -505,7 +507,7 @@ export function computeCondenserTdHeadPressure({
   const has_cost_basis = compressor_hp > 0 && annual_hours > 0;
   const compressor_kw = compressor_hp * _REF_KW_PER_HP;
   const annual_kwh_change = has_cost_basis ? compressor_kw * (power_change_pct / 100) * annual_hours : 0;
-  const annual_cost_change = annual_kwh_change * energy_rate_per_kwh;
+  const annual_cost_change = has_cost_basis && energy_rate_per_kwh > 0 ? annual_kwh_change * energy_rate_per_kwh : null;
   const alternate_verdict = !has_alternate
     ? "(no alternative case entered)"
     : condensing_falls
@@ -515,12 +517,14 @@ export function computeCondenserTdHeadPressure({
         : "condensing is unchanged at " + fmt(alternate_condensing_f, 1) + " degF";
   const cost_verdict = !has_cost_basis
     ? "(no compressor power or annual hours entered)"
+    : annual_cost_change === null
+      ? fmt(Math.abs(annual_kwh_change), 0) + " kWh a year " + (annual_kwh_change < 0 ? "SAVED" : "MORE") + " (no energy rate entered)"
     : annual_kwh_change < 0
       ? "$" + fmt(-annual_cost_change, 0) + " a year SAVED, " + fmt(-annual_kwh_change, 0) + " kWh"
       : annual_kwh_change > 0
         ? "$" + fmt(annual_cost_change, 0) + " a year MORE, " + fmt(annual_kwh_change, 0) + " kWh"
         : "no change in annual energy";
-  if (![condensing_f, alternate_condensing_f, condensing_change_f, power_change_pct, annual_kwh_change, annual_cost_change].every(Number.isFinite)) return { error: "Condenser TD math is not a finite value." };
+  if (![condensing_f, alternate_condensing_f, condensing_change_f, power_change_pct, annual_kwh_change].every(Number.isFinite)) return { error: "Condenser TD math is not a finite value." };
   return {
     is_evaporative, basis_label, condensing_f, design_td_f,
     has_alternate, alternate_condensing_f, condensing_change_f, power_change_pct, condensing_falls,
@@ -542,7 +546,7 @@ REFRIGERATION_RENDERERS["condenser-td-head-pressure"] = _simpleRenderer({
     { key: "power_pct_per_deg_f", label: "Compressor power sensitivity (% per °F of condensing)", kind: "number", default: 1.75 },
     { key: "compressor_hp", label: "Compressor power (hp, 0 to skip the cost)", kind: "number" },
     { key: "annual_hours", label: "Annual operating hours", kind: "number" },
-    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh)", kind: "number" , attrs: { min: "0" } },
+    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh, 0 to skip the cost)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [
     { key: "b", id: "ctd-out-b", label: "TD basis", value: (r) => "measured from the " + r.basis_label },
@@ -659,7 +663,7 @@ export function computeSecondaryGlycolLoop({
   const pump_bhp = glycol_gpm * head_ft * glycol_sg / (_REF_PUMP_HP_CONST * pump_efficiency);
   const pump_kw = pump_bhp * _REF_KW_PER_HP;
   const annual_kwh = pump_kw * annual_hours;
-  const annual_cost = annual_kwh * energy_rate_per_kwh;
+  const annual_cost = energy_rate_per_kwh > 0 ? annual_kwh * energy_rate_per_kwh : null;
   // The temperature penalty: the secondary loop adds an approach at the
   // chiller AND at the coil, and the compressor pays for both.
   const total_approach_f = chiller_approach_f + coil_approach_f;
@@ -694,14 +698,14 @@ REFRIGERATION_RENDERERS["secondary-glycol-loop"] = _simpleRenderer({
     { key: "coil_approach_f", label: "Coil approach penalty (°F)", kind: "number" },
     { key: "compressor_pct_per_deg_f", label: "Compressor power sensitivity (% per °F of suction)", kind: "number", default: 2.2 },
     { key: "annual_hours", label: "Annual pump hours", kind: "number" },
-    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh)", kind: "number" , attrs: { min: "0" } },
+    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh, 0 to skip the cost)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [
     { key: "w", id: "sgl-out-w", label: "On a water basis", value: (r) => fmt(r.water_gpm, 0) + " gpm for " + fmt(r.tons, 0) + " " + (fmt(r.tons, 0) === "1" ? "ton" : "tons") + " at the entered delta-T" },
     { key: "g", id: "sgl-out-g", label: "Corrected for the glycol", value: (r) => fmt(r.glycol_gpm, 0) + " gpm, " + fmtDir(r.flow_increase_pct, 1, "%", "more", "less") },
     { key: "f", id: "sgl-out-f", label: "Fluid factor", value: (r) => fmt(r.fluid_factor, 0) + " (500 x SG x cp), the factor a hydronic flow calculation asks for" },
     { key: "p", id: "sgl-out-p", label: "Pump power", value: (r) => r.pump_verdict },
-    { key: "e", id: "sgl-out-e", label: "Annual pump energy", value: (r) => r.annual_kwh === 0 ? "(no head or hours entered)" : fmt(r.annual_kwh, 0) + " kWh, $" + fmt(r.annual_cost, 0) + " at the entered rate" },
+    { key: "e", id: "sgl-out-e", label: "Annual pump energy", value: (r) => r.annual_kwh === 0 ? "(no head or hours entered)" : fmt(r.annual_kwh, 0) + " kWh" + (r.annual_cost === null ? " (no energy rate entered)" : ", $" + fmt(r.annual_cost, 0) + " at the entered rate") },
     { key: "a", id: "sgl-out-a", label: "Temperature penalty", value: (r) => r.approach_verdict },
     { key: "n", id: "sgl-out-n", label: "Note", value: (r) => r.note },
   ],

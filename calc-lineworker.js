@@ -1291,14 +1291,15 @@ export function computeFeederLossLoadFactor({ peak_current_a = 0, resistance_ohm
   // (fixed at 0.3 until 2026-10-01).
   const loss_factor = loss_factor_k * load_factor + (1 - loss_factor_k) * load_factor * load_factor;
   const annual_loss_kwh = peak_loss_kw * loss_factor * HOURS_PER_YEAR;
-  const annual_cost = annual_loss_kwh * energy_cost_per_kwh;
+  // No rate, no cost line (2026-12-08).
+  const annual_cost = energy_cost_per_kwh > 0 ? annual_loss_kwh * energy_cost_per_kwh : null;
   const peak_all_year_kwh = peak_loss_kw * HOURS_PER_YEAR;
   const using_load_factor_kwh = peak_loss_kw * load_factor * HOURS_PER_YEAR;
   const peak_overstatement_x = annual_loss_kwh > 0 ? peak_all_year_kwh / annual_loss_kwh : null;
   const load_factor_overstatement_pct = annual_loss_kwh > 0 ? (using_load_factor_kwh / annual_loss_kwh - 1) * 100 : null;
   const delivered_kwh = peak_demand_kw > 0 ? peak_demand_kw * load_factor * HOURS_PER_YEAR : null;
   const loss_percent_of_delivered = delivered_kwh > 0 ? annual_loss_kwh / delivered_kwh * 100 : null;
-  const outs = [total_resistance_ohm, peak_loss_kw, loss_factor, annual_loss_kwh, annual_cost];
+  const outs = [total_resistance_ohm, peak_loss_kw, loss_factor, annual_loss_kwh];
   if (!outs.every(Number.isFinite)) return { error: "Feeder loss math is not a finite value." };
   return {
     peak_current_a, total_resistance_ohm, peak_loss_kw, load_factor, loss_factor,
@@ -1317,7 +1318,7 @@ LINEWORKER_RENDERERS["feeder-loss-load-factor"] = _simpleRenderer({
     { key: "resistance_ohm_per_mile", label: "Conductor resistance (ohm per mile)", kind: "number" },
     { key: "length_miles", label: "Feeder length (miles)", kind: "number" },
     { key: "load_factor", label: "Load factor (0 to 1)", kind: "number" },
-    { key: "energy_cost_per_kwh", label: "Energy cost per kWh", kind: "number" },
+    { key: "energy_cost_per_kwh", label: "Energy cost per kWh ($, 0 to skip the cost)", kind: "number" },
     { key: "peak_demand_kw", label: "Feeder peak demand (kW, 0 to skip the loss percentage)", kind: "number" },
     { key: "loss_factor_k", label: "Loss-factor weight k in k LF + (1 - k) LF^2 (0.3 common; RUS uses 0.2)", kind: "number", default: 0.3 },
   ],

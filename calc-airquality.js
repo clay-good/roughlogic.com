@@ -447,7 +447,8 @@ export function computeScrubberLgRatio({
   const fan_kw = fan_bhp * _AQ_KW_PER_HP;
   const total_kw = pump_kw + fan_kw;
   const annual_kwh = total_kw * annual_hours;
-  const annual_cost = annual_kwh * energy_rate_per_kwh;
+  // No rate, no cost line (2026-12-08).
+  const annual_cost = energy_rate_per_kwh > 0 ? annual_kwh * energy_rate_per_kwh : null;
   const is_venturi = scrubber_type === "venturi";
   const type_verdict = is_venturi
     ? "a VENTURI removing particulate is a pressure-drop machine: removal follows the energy of the gas past the throat, and the liquid-to-gas ratio supplies the liquid that pressure drop atomizes and works on. Fine particulate is where the energy cost becomes severe, because removal of submicron particles rises steeply with pressure drop and pressure drop is fan power spent continuously"
@@ -486,7 +487,7 @@ AIRQUALITY_RENDERERS["scrubber-lg-ratio"] = _simpleRenderer({
     { key: "pressure_drop_inwc", label: "Scrubber pressure drop (in wc, 0 to skip the fan)", kind: "number", attrs: { min: "0", step: "any" } },
     { key: "fan_efficiency", label: "Fan efficiency (0-1)", kind: "number", default: 0.65 },
     { key: "annual_hours", label: "Annual operating hours", kind: "number" },
-    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh)", kind: "number" , attrs: { min: "0" } },
+    { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh, 0 to skip the cost)", kind: "number" , attrs: { min: "0" } },
     { key: "alternate_lg_ratio", label: "Alternative L/G to compare (0 to skip)", kind: "number", attrs: { min: "0", step: "any" } },
   ],
   outputs: [

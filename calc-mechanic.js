@@ -4528,7 +4528,8 @@ export function computeSprayTransferEfficiency({ applied_material_qt = 0, transf
   const material_sprayed_qt = applied_material_qt / transfer_efficiency;
   const overspray_qt = material_sprayed_qt - applied_material_qt;
   const overspray_fraction = 1 - transfer_efficiency;
-  const material_cost_usd = material_sprayed_qt * price_per_qt;
+  const has_price = price_per_qt > 0;
+  const material_cost_usd = has_price ? material_sprayed_qt * price_per_qt : null;
   const usage_verdict = fmt(material_sprayed_qt, 2) + " quarts have to leave the gun for the " + fmt(applied_material_qt, 2)
     + " quarts the job needs, so " + fmt(overspray_qt, 2) + " quarts -- " + fmt(overspray_fraction * 100, 0)
     + "% of what was sprayed -- becomes overspray in the filters and the booth";
@@ -4536,8 +4537,8 @@ export function computeSprayTransferEfficiency({ applied_material_qt = 0, transf
   const has_alt = alt_transfer_efficiency > 0;
   const alt_material_sprayed_qt = has_alt ? applied_material_qt / alt_transfer_efficiency : 0;
   const saving_per_job_qt = has_alt ? material_sprayed_qt - alt_material_sprayed_qt : 0;
-  const saving_per_job_usd = saving_per_job_qt * price_per_qt;
-  const annual_saving_usd = saving_per_job_usd * jobs_per_year;
+  const saving_per_job_usd = has_price ? saving_per_job_qt * price_per_qt : null;
+  const annual_saving_usd = has_price ? saving_per_job_usd * jobs_per_year : null;
   // Report the direction in words: an alternative can be WORSE than the gun in hand.
   const better = saving_per_job_qt > 1e-9;
   const alt_verdict = !has_alt
@@ -4549,14 +4550,16 @@ export function computeSprayTransferEfficiency({ applied_material_qt = 0, transf
           + " quarts, SAVING " + fmt(saving_per_job_qt, 2) + " quarts per job"
         : "at " + fmt(alt_transfer_efficiency * 100, 0) + "% the same job takes " + fmt(alt_material_sprayed_qt, 2)
           + " quarts, COSTING " + fmt(-saving_per_job_qt, 2) + " quarts more per job -- the alternative is the worse gun";
-  const money_verdict = !has_alt || price_per_qt <= 0
-    ? "(no alternative efficiency and material price entered)"
+  const money_verdict = !has_alt || !has_price
+    ? (!has_alt && !has_price
+      ? "(no alternative efficiency and no material price entered)"
+      : !has_alt ? "(no alternative efficiency entered)" : "(no material price entered)")
     : better
       ? "$" + fmt(saving_per_job_usd, 2) + " a job at $" + fmt(price_per_qt, 2) + " a quart, and $" + fmt(annual_saving_usd, 0)
         + " across " + fmt(jobs_per_year, 0) + " " + (fmt(jobs_per_year, 0) === "1" ? "job" : "jobs") + " a year -- before the filter loading, booth cleaning, and emissions that scale with the overspray too"
       : "$" + fmt(-saving_per_job_usd, 2) + " a job MORE, and $" + fmt(-annual_saving_usd, 0)
         + " more across " + fmt(jobs_per_year, 0) + " " + (fmt(jobs_per_year, 0) === "1" ? "job" : "jobs") + " a year";
-  if (![material_sprayed_qt, overspray_qt, overspray_fraction, alt_material_sprayed_qt, saving_per_job_qt, annual_saving_usd].every(Number.isFinite)) return { error: "Transfer efficiency math is not a finite value." };
+  if (![material_sprayed_qt, overspray_qt, overspray_fraction, alt_material_sprayed_qt, saving_per_job_qt].every(Number.isFinite)) return { error: "Transfer efficiency math is not a finite value." };
   return {
     material_sprayed_qt, overspray_qt, overspray_fraction, material_cost_usd, usage_verdict,
     has_alt, alt_material_sprayed_qt, saving_per_job_qt, saving_per_job_usd, annual_saving_usd,
@@ -4572,7 +4575,7 @@ MECHANIC_RENDERERS["spray-transfer-efficiency"] = _simpleRenderer({
     { key: "applied_material_qt", label: "Applied material the job needs (qt)", kind: "number", attrs: { min: "0", step: "any" } },
     { key: "transfer_efficiency", label: "Transfer efficiency of the gun in hand (0 to 1)", kind: "number", attrs: { min: "0", step: "any" } },
     { key: "alt_transfer_efficiency", label: "Alternative equipment efficiency (0 to 1, 0 to skip)", kind: "number", attrs: { min: "0", step: "any" } },
-    { key: "price_per_qt", label: "Material price ($/qt)", kind: "number", attrs: { min: "0", step: "any" } },
+    { key: "price_per_qt", label: "Material price ($/qt, 0 to skip the cost)", kind: "number", attrs: { min: "0", step: "any" } },
     { key: "jobs_per_year", label: "Jobs per year", kind: "number", attrs: { min: "0", step: "any" } },
   ],
   outputs: [
