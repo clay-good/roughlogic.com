@@ -989,7 +989,7 @@ export const haversineExample = {
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 export function renderLoanPayment(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: payment = P*r / (1 - (1+r)^-n) with r = APR/12.";
-  const P = makeNumber("Principal", "lp-p", { step: "any", min: "0" });
+  const P = makeNumber("Principal ($)", "lp-p", { step: "any", min: "0" });
   const apr = makeNumber("APR (%)", "lp-a", { step: "any", min: "0" });
   const n = makeNumber("Term (months)", "lp-n", { step: "1", min: "1" });
   for (const f of [P, apr, n]) inputRegion.appendChild(f.wrap);
@@ -1008,7 +1008,7 @@ export function renderLoanPayment(inputRegion, outputRegion, citationEl) {
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 export function renderUpgradeROI(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: simple payback = cost / annual savings; NPV sums discounted savings minus cost.";
-  const c = makeNumber("Incremental cost", "ur-c", { step: "any", min: "0" });
+  const c = makeNumber("Incremental cost ($)", "ur-c", { step: "any", min: "0" });
   const s = makeNumber("Annual savings", "ur-s", { step: "any", min: "0" });
   const d = makeNumber("Discount rate (%)", "ur-d", { step: "any", min: "0", value: "4" });
   d.input.value = "4";

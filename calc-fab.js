@@ -755,7 +755,7 @@ function _v85renderShieldingGasRuntime(inputRegion, outputRegion, citationEl) {
   const arcOn = makeNumber("Arc-on time (min)", "sgr-arc", { step: "any", min: "0" });
   const cyl = makeNumber("Usable gas per cylinder (ft3)", "sgr-cyl", { step: "any", min: "0", value: "251" });
   cyl.input.value = "251";
-  const cost = makeNumber("Cost per cylinder (optional)", "sgr-cost", { step: "any", min: "0", value: "0" });
+  const cost = makeNumber("Cost per cylinder ($, optional)", "sgr-cost", { step: "any", min: "0", value: "0" });
   cost.input.value = "0";
   for (const f of [flow, arcOn, cyl, cost]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { flow.input.value = "35"; arcOn.input.value = "120"; cyl.input.value = "251"; cost.input.value = "60"; update(); });

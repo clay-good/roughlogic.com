@@ -295,7 +295,7 @@ export const pitiExample = {
 export function renderPITI(inputRegion, outputRegion, citationEl) {
   citationEl.textContent =
     "Citation: Standard mortgage amortization. Monthly P&I = (P * r) / (1 - (1 + r)^-n) where r = APR/12 and n = term months. Tax and insurance are annual line items spread monthly. HOA and PMI pass through from the user's line items. Lender governs final underwriting and the actual PMI rate.";
-  const P = makeNumber("Principal (loan amount, $)", "piti-p", { step: "any", min: "0" });
+  const P = makeNumber("Loan amount, principal ($)", "piti-p", { step: "any", min: "0" });
   const apr = makeNumber("APR (percent)", "piti-apr", { step: "any", min: "0", max: "30" });
   const yrs = makeNumber("Term (years)", "piti-yrs", { step: "1", min: "1", max: "50", value: "30" });
   const tax = makeNumber("Annual property tax ($)", "piti-tax", { step: "any", min: "0", value: "0" });
@@ -1073,7 +1073,7 @@ export const amortizationExample = {
 export function renderAmortizationSchedule(inputRegion, outputRegion, citationEl) {
   citationEl.textContent =
     "Citation: Standard mortgage amortization. Monthly P&I = (P * r) / (1 - (1 + r)^-n). Each row applies the interest first (i = balance * r), then the remaining payment to principal. Extra principal accelerates payoff and is subtracted before the next interest accrual. Lender governs the actual schedule (early-payment posting rules, escrow analysis cycles).";
-  const P = makeNumber("Principal (loan amount, $)", "amort-p", { step: "any", min: "0" });
+  const P = makeNumber("Loan amount, principal ($)", "amort-p", { step: "any", min: "0" });
   const apr = makeNumber("APR (percent)", "amort-apr", { step: "any", min: "0", max: "30" });
   const yrs = makeNumber("Term (years)", "amort-yrs", { step: "1", min: "1", max: "50", value: "30" });
   const ex = makeNumber("Extra monthly principal ($, optional)", "amort-ex", { step: "any", min: "0", value: "0" });
@@ -1174,7 +1174,7 @@ export const costOfWaitingExample = {
 export function renderCostOfWaiting(inputRegion, outputRegion, citationEl) {
   citationEl.textContent =
     "Citation: Standard mortgage amortization at two rates. No forecasting model; the user supplies both rates. The 'cost of waiting' framing is a sales tool; actual outcomes depend on future home prices, inflation, opportunity cost of down payment, and personal cash flow. This tile is a sanity check, not a recommendation.";
-  const P = makeNumber("Principal (loan amount, $)", "cow-p", { step: "any", min: "0" });
+  const P = makeNumber("Loan amount, principal ($)", "cow-p", { step: "any", min: "0" });
   const r1 = makeNumber("Current rate (percent)", "cow-r1", { step: "any", min: "0", max: "30" });
   const r2 = makeNumber("Future rate (percent)", "cow-r2", { step: "any", min: "0", max: "30" });
   const yrs = makeNumber("Term (years)", "cow-yrs", { step: "1", min: "1", max: "50", value: "30" });
@@ -2878,7 +2878,7 @@ function renderFixFlipProfit(inputRegion, outputRegion, citationEl) {
   const buy = makeNumber("Purchase price ($)", "ffp-buy", { step: "any", min: "0" });
   const rehab = makeNumber("Rehab budget ($)", "ffp-rehab", { step: "any", min: "0" });
   const hold = makeNumber("Holding costs ($)", "ffp-hold", { step: "any", min: "0" });
-  const fin = makeNumber("Financing (points + interest, $)", "ffp-fin", { step: "any", min: "0" });
+  const fin = makeNumber("Financing, points + interest ($)", "ffp-fin", { step: "any", min: "0" });
   const sell = makeNumber("Selling cost (% of ARV)", "ffp-sell", { step: "any", min: "0" });
   const cash = makeNumber("Cash invested ($)", "ffp-cash", { step: "any", min: "0" });
   const months = makeNumber("Hold period (months)", "ffp-mo", { step: "any", min: "0" });

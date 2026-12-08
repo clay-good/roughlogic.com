@@ -278,8 +278,8 @@
       "date": "2026-10-17"
     },
     "/tools/amortization-schedule/": {
-      "sha": "c68de7c9e4474091",
-      "date": "2026-10-17"
+      "sha": "83940a8f056ec889",
+      "date": "2026-12-08"
     },
     "/tools/amp-power-spl/": {
       "sha": "47ff556efba626d0",
@@ -1934,8 +1934,8 @@
       "date": "2026-10-17"
     },
     "/tools/cost-of-waiting/": {
-      "sha": "2610c0dbe361ee6a",
-      "date": "2026-10-17"
+      "sha": "1d371bab52daa3a5",
+      "date": "2026-12-08"
     },
     "/tools/cost-per-mile/": {
       "sha": "00691b2889979931",
@@ -3130,8 +3130,8 @@
       "date": "2026-10-17"
     },
     "/tools/fix-flip-profit/": {
-      "sha": "3b6dd0b288a0d86d",
-      "date": "2026-10-17"
+      "sha": "8cb355914cc1562c",
+      "date": "2026-12-08"
     },
     "/tools/fixed-ladder-fall-protection/": {
       "sha": "c92728c7297895e1",
@@ -4610,7 +4610,7 @@
       "date": "2026-11-26"
     },
     "/tools/loan-payment/": {
-      "sha": "113f15df7c5c083c",
+      "sha": "eb85334b8c1cafa1",
       "date": "2026-12-08"
     },
     "/tools/locate-depth-offset/": {
@@ -5698,8 +5698,8 @@
       "date": "2026-10-17"
     },
     "/tools/piti/": {
-      "sha": "47894ba5e1074cb2",
-      "date": "2026-10-17"
+      "sha": "ba65f950b967a279",
+      "date": "2026-12-08"
     },
     "/tools/pitot-traverse-average/": {
       "sha": "b1cb89fb1ee32814",
@@ -7234,8 +7234,8 @@
       "date": "2026-10-17"
     },
     "/tools/shielding-gas-runtime/": {
-      "sha": "37198f7c25dfec9f",
-      "date": "2026-10-17"
+      "sha": "a9a86bff85f22ef5",
+      "date": "2026-12-08"
     },
     "/tools/shingle-nails/": {
       "sha": "0215e3c22e6bf877",
@@ -8802,8 +8802,8 @@
       "date": "2026-10-17"
     },
     "/tools/upgrade-roi/": {
-      "sha": "0785b253c973a15f",
-      "date": "2026-10-17"
+      "sha": "a85e8c9c9e70a2cc",
+      "date": "2026-12-08"
     },
     "/tools/ups-module-redundancy/": {
       "sha": "fc7cc3da810479c5",
