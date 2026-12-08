@@ -656,7 +656,8 @@ export function queryFill(query, rows, opts) {
   // the rise and 12, and nothing else: read as a fraction it is 0.5, and read
   // as "4 in" it is a length (2026-11-16: neither rafter nor roof-pitch filled).
   if (/\b(pitch|roof|rafter|slope)\b/.test(text)) {
-    const pm = text.match(/(^|[^\d.])(\d+(?:\.\d+)?)\s*(?:\/|in|:|-in-)\s*12(?![\d.])/);
+    // "rises 6 inches in 12" and "5 inches per foot" too (2026-12-08: the run was left empty).
+    const pm = text.match(/(^|[^\d.])(\d+(?:\.\d+)?)\s*(?:(?:in|inch|inches)\s+(?:(?:in|per|for\s+every)\s*12(?:\s*(?:in|inch|inches))?|per\s+(?:foot|ft)\b)|(?:\/|in|:|-in-)\s*12)(?![\d.])/);
     if (pm) {
       const rise = Number(pm[2]);
       const start = pm.index + pm[1].length, end = pm.index + pm[0].length;
