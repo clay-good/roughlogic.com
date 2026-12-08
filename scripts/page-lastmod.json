@@ -2,104 +2,104 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "81c58e9c0c8e664b",
-      "date": "2026-11-30"
+      "sha": "652a93e58d9bc97a",
+      "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "a20855d7fd43946c",
-      "date": "2026-11-30"
+      "sha": "c33c1595babc0c4c",
+      "date": "2026-12-08"
     },
     "/errata/": {
-      "sha": "283ed27e415b7c2f",
-      "date": "2026-11-26"
+      "sha": "2a2a31d22e147736",
+      "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "31c7d0caa6317b1f",
-      "date": "2026-11-24"
+      "sha": "003d3c337f437676",
+      "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "dc066897aedd3ba1",
-      "date": "2026-11-24"
+      "sha": "52612809b3e4565e",
+      "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "6d65d3ad36344ccb",
-      "date": "2026-11-24"
+      "sha": "802454eef9722629",
+      "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "d62904f4f4681e42",
-      "date": "2026-11-30"
+      "sha": "e78b9afe04b6070a",
+      "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "5396616b07f22887",
-      "date": "2026-11-24"
+      "sha": "076ec9a6044db26e",
+      "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "9bd8ebc81e1918bd",
-      "date": "2026-11-24"
+      "sha": "005908aa9f0c9b01",
+      "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "930121ac019fb8d1",
-      "date": "2026-11-24"
+      "sha": "1054993afa6ba2f5",
+      "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "1fda5db1b56fb3a0",
-      "date": "2026-11-24"
+      "sha": "347ff8972c151cc0",
+      "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "5858098e4c336d5a",
-      "date": "2026-11-24"
+      "sha": "181a555ea5880db4",
+      "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "78e0748d7711c6b6",
-      "date": "2026-11-24"
+      "sha": "3c7624eab66667af",
+      "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "2e74edad7287b80c",
-      "date": "2026-11-24"
+      "sha": "82edccbc964810b6",
+      "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "6d9167739890c6d0",
-      "date": "2026-11-24"
+      "sha": "f6f92c9030be411b",
+      "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "caf3599d68396026",
-      "date": "2026-11-24"
+      "sha": "3ff3b753ecb58fb0",
+      "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "da1dc5cbba4100bd",
-      "date": "2026-11-24"
+      "sha": "a4bb1c05386e2b0b",
+      "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "8b7f0da11c2b4923",
-      "date": "2026-11-24"
+      "sha": "309903014fbae7b6",
+      "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "78040f34234878f3",
-      "date": "2026-11-26"
+      "sha": "17200160b2d36d8a",
+      "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "57b6f3b9743a4147",
-      "date": "2026-11-24"
+      "sha": "b03101c3f0e82d14",
+      "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "b4ee5dab3e31af0f",
-      "date": "2026-11-24"
+      "sha": "739b9c509018cf24",
+      "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "bc05a8e3836b6655",
-      "date": "2026-11-24"
+      "sha": "d266342887ad80e5",
+      "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "270d34c077ead7ad",
-      "date": "2026-11-24"
+      "sha": "d6420d9874f3caba",
+      "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "ca5a8643c4b2023d",
-      "date": "2026-11-24"
+      "sha": "b27cd66461de738b",
+      "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "e5b093bb8186c4d0",
-      "date": "2026-11-24"
+      "sha": "9b0fc293ae196474",
+      "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
       "sha": "e7fee2df40f2e807",
@@ -178,8 +178,8 @@
       "date": "2026-10-17"
     },
     "/tools/adpi-diffuser-selection/": {
-      "sha": "14c0244ceedc72bb",
-      "date": "2026-10-17"
+      "sha": "bd21a11e39052031",
+      "date": "2026-12-08"
     },
     "/tools/advance-warning-sign-spacing/": {
       "sha": "6c2fec5c15ffa2b5",
@@ -237,6 +237,10 @@
       "sha": "89b558e0a4162645",
       "date": "2026-10-17"
     },
+    "/tools/air-purifier-cadr/": {
+      "sha": "7db7315c194f9ba5",
+      "date": "2026-12-08"
+    },
     "/tools/air-receiver/": {
       "sha": "c6463c6aa148912a",
       "date": "2026-10-17"
@@ -280,6 +284,10 @@
     "/tools/amp-power-spl/": {
       "sha": "47ff556efba626d0",
       "date": "2026-10-17"
+    },
+    "/tools/amps-watts-kva/": {
+      "sha": "b9afd496f57246d9",
+      "date": "2026-12-08"
     },
     "/tools/anchor-embedment/": {
       "sha": "a545dcbfdfce148c",
@@ -397,6 +405,10 @@
       "sha": "bb7b6e796983e04a",
       "date": "2026-10-17"
     },
+    "/tools/attic-insulation-r-value/": {
+      "sha": "8fd0ab28a68f2f1b",
+      "date": "2026-12-08"
+    },
     "/tools/attic-ventilation/": {
       "sha": "fb71316b32980f1d",
       "date": "2026-10-20"
@@ -406,8 +418,8 @@
       "date": "2026-10-17"
     },
     "/tools/awg-wire-geometry/": {
-      "sha": "cb0b746012657c19",
-      "date": "2026-10-17"
+      "sha": "912fd6d4e7749fbc",
+      "date": "2026-12-08"
     },
     "/tools/awning-canopy-load/": {
       "sha": "5652bd03bc99659d",
@@ -646,8 +658,8 @@
       "date": "2026-10-17"
     },
     "/tools/bends-between-pulls/": {
-      "sha": "b313b7e53333f31d",
-      "date": "2026-10-20"
+      "sha": "ee97b4a3eebf64f8",
+      "date": "2026-12-08"
     },
     "/tools/bernoulli-head/": {
       "sha": "2bfc9c50af7ceb36",
@@ -842,8 +854,8 @@
       "date": "2026-11-26"
     },
     "/tools/breakeven/": {
-      "sha": "82bb44c24581506d",
-      "date": "2026-10-17"
+      "sha": "35dc0960bb7eeba6",
+      "date": "2026-12-08"
     },
     "/tools/breakpoint-chlorination/": {
       "sha": "7525be0ea23c39ae",
@@ -860,6 +872,10 @@
     "/tools/brick-veneer-weep-count/": {
       "sha": "bff5d0bf05d305de",
       "date": "2026-10-20"
+    },
+    "/tools/brick-weight/": {
+      "sha": "a7610db1bf518864",
+      "date": "2026-12-08"
     },
     "/tools/bridge-formula/": {
       "sha": "a087c3fb68272d48",
@@ -1062,8 +1078,8 @@
       "date": "2026-10-17"
     },
     "/tools/caz-depressurization-limit/": {
-      "sha": "67af8cde94914c4a",
-      "date": "2026-10-17"
+      "sha": "5ce7989fed65af5c",
+      "date": "2026-12-08"
     },
     "/tools/cctv-retention-days/": {
       "sha": "7de50c3bfa4ebe3a",
@@ -1086,8 +1102,8 @@
       "date": "2026-10-17"
     },
     "/tools/cement-board-takeoff/": {
-      "sha": "c97dc4a9b563fec6",
-      "date": "2026-10-20"
+      "sha": "9c3327b2a3691b9d",
+      "date": "2026-12-08"
     },
     "/tools/center-of-gravity-2point/": {
       "sha": "e5e225a94e6079cb",
@@ -1138,8 +1154,8 @@
       "date": "2026-10-17"
     },
     "/tools/change-order-markup/": {
-      "sha": "b677758c684f66dc",
-      "date": "2026-10-17"
+      "sha": "b8e169798aeaa39a",
+      "date": "2026-12-08"
     },
     "/tools/channel-froude-number/": {
       "sha": "7b0b856e433b4756",
@@ -1241,6 +1257,10 @@
       "sha": "a71b9c006d638d86",
       "date": "2026-10-17"
     },
+    "/tools/circuit-capacity-watts/": {
+      "sha": "531ed7eab199918f",
+      "date": "2026-12-08"
+    },
     "/tools/circular-arc/": {
       "sha": "b24234eaa59160d1",
       "date": "2026-10-17"
@@ -1308,6 +1328,10 @@
     "/tools/clutch-engagement-energy/": {
       "sha": "8fd67f3258555ca4",
       "date": "2026-10-17"
+    },
+    "/tools/cmu-block-weight/": {
+      "sha": "7958dcfcf22f71a3",
+      "date": "2026-12-08"
     },
     "/tools/cmu-grout-volume/": {
       "sha": "a9ddbd99d2069dff",
@@ -1410,8 +1434,8 @@
       "date": "2026-10-17"
     },
     "/tools/collapse-floor-load/": {
-      "sha": "85ee0ba1869c880f",
-      "date": "2026-10-17"
+      "sha": "3700f46eb8dc8432",
+      "date": "2026-12-08"
     },
     "/tools/collection-route-productivity/": {
       "sha": "a31e1acae24d2fb2",
@@ -1485,9 +1509,17 @@
       "sha": "5d00a566e498fa01",
       "date": "2026-10-17"
     },
+    "/tools/compost-cn-blend/": {
+      "sha": "c65daed3ec6101d0",
+      "date": "2026-12-08"
+    },
     "/tools/compound-curve/": {
       "sha": "7bb2a0c66b4985a6",
       "date": "2026-10-17"
+    },
+    "/tools/compound-interest/": {
+      "sha": "6cc2d4718baaecf8",
+      "date": "2026-12-08"
     },
     "/tools/compound-miter/": {
       "sha": "7477d1c931993379",
@@ -1522,8 +1554,8 @@
       "date": "2026-10-17"
     },
     "/tools/concrete/": {
-      "sha": "08a2d31cb63ebd95",
-      "date": "2026-10-20"
+      "sha": "18ff66d65aff72c3",
+      "date": "2026-12-08"
     },
     "/tools/concrete-anchor-blowout/": {
       "sha": "d7ccc0023b5801c5",
@@ -1669,6 +1701,10 @@
       "sha": "1a44b0ffbf045e8f",
       "date": "2026-10-17"
     },
+    "/tools/concrete-weight/": {
+      "sha": "a73150b6fbdd613c",
+      "date": "2026-12-08"
+    },
     "/tools/concrete-yield/": {
       "sha": "a606b83f59a12f7c",
       "date": "2026-10-17"
@@ -1725,6 +1761,10 @@
       "sha": "91e0076e85c1d550",
       "date": "2026-10-17"
     },
+    "/tools/conductor-size-for-amps/": {
+      "sha": "d5410cff0bc40694",
+      "date": "2026-12-08"
+    },
     "/tools/conductor-uplift-check/": {
       "sha": "ad70faf9bab0d472",
       "date": "2026-10-17"
@@ -1750,8 +1790,8 @@
       "date": "2026-10-17"
     },
     "/tools/conduit-nipple-60-fill/": {
-      "sha": "6381d89e18b3de5f",
-      "date": "2026-10-17"
+      "sha": "b7600478a07ecb0d",
+      "date": "2026-12-08"
     },
     "/tools/conduit-offset/": {
       "sha": "1395b127dfe4e352",
@@ -1762,8 +1802,8 @@
       "date": "2026-10-20"
     },
     "/tools/conduit-segment-bend/": {
-      "sha": "84489ccfa3636853",
-      "date": "2026-10-20"
+      "sha": "5c5ba3cf59d7d1d9",
+      "date": "2026-12-08"
     },
     "/tools/conduit-thermal-expansion/": {
       "sha": "c37755ebe14139fd",
@@ -2074,8 +2114,8 @@
       "date": "2026-10-17"
     },
     "/tools/cylindrical-wedge-volume/": {
-      "sha": "5806742cb94c1c8b",
-      "date": "2026-10-17"
+      "sha": "1a31901a5fa220dd",
+      "date": "2026-12-08"
     },
     "/tools/daily-cover-volume/": {
       "sha": "2eae171029c70337",
@@ -2121,6 +2161,10 @@
       "sha": "30620922c0e2ddaa",
       "date": "2026-11-15"
     },
+    "/tools/debt-payoff-time/": {
+      "sha": "a09cbabefea72438",
+      "date": "2026-12-08"
+    },
     "/tools/debt-yield/": {
       "sha": "1202425a8f37286d",
       "date": "2026-10-17"
@@ -2138,12 +2182,12 @@
       "date": "2026-10-17"
     },
     "/tools/deck-beam-post/": {
-      "sha": "a93956ee178b4774",
-      "date": "2026-10-20"
+      "sha": "0aee882505d73423",
+      "date": "2026-12-08"
     },
     "/tools/deck-board-takeoff/": {
-      "sha": "1c07e0790b2598e3",
-      "date": "2026-10-17"
+      "sha": "d227a60fb19b64a4",
+      "date": "2026-12-08"
     },
     "/tools/deck-ledger-fasteners/": {
       "sha": "c9df4b774433f25c",
@@ -2498,8 +2542,8 @@
       "date": "2026-10-17"
     },
     "/tools/dti/": {
-      "sha": "cd32e274aa5c9751",
-      "date": "2026-10-17"
+      "sha": "e3d0dc59100e290d",
+      "date": "2026-12-08"
     },
     "/tools/dual-fuel-balance-point/": {
       "sha": "00098d14f3ffd74f",
@@ -2530,8 +2574,8 @@
       "date": "2026-10-17"
     },
     "/tools/duct-leakage/": {
-      "sha": "7a10974ef9410f99",
-      "date": "2026-10-18"
+      "sha": "fb81a284e13e1c95",
+      "date": "2026-12-08"
     },
     "/tools/duct-leakage-cfm25/": {
       "sha": "c3642d9638af0508",
@@ -2622,8 +2666,8 @@
       "date": "2026-10-17"
     },
     "/tools/effective-annual-rate/": {
-      "sha": "3d8681326c752f31",
-      "date": "2026-10-17"
+      "sha": "f688dd11affdaefd",
+      "date": "2026-12-08"
     },
     "/tools/effective-leakage-area/": {
       "sha": "e5152a8b47dedec9",
@@ -2721,6 +2765,10 @@
       "sha": "7894c9260e6f6c3a",
       "date": "2026-10-17"
     },
+    "/tools/epoxy-pour-volume/": {
+      "sha": "5ab34abfe6c0307d",
+      "date": "2026-12-08"
+    },
     "/tools/equal-spacing/": {
       "sha": "dd54d81075c23619",
       "date": "2026-10-17"
@@ -2778,8 +2826,8 @@
       "date": "2026-10-17"
     },
     "/tools/ev-charge-cost/": {
-      "sha": "12e29817ad315382",
-      "date": "2026-11-23"
+      "sha": "d2265e0e8ad2b154",
+      "date": "2026-12-08"
     },
     "/tools/ev-charge-time/": {
       "sha": "395f2661919a3d35",
@@ -2970,8 +3018,8 @@
       "date": "2026-10-17"
     },
     "/tools/fertigation-injection-rate/": {
-      "sha": "68b7dc84663feff8",
-      "date": "2026-11-16"
+      "sha": "daa4d64f12179c22",
+      "date": "2026-12-08"
     },
     "/tools/fiber-loss-budget/": {
       "sha": "36e8c6ae23348b95",
@@ -3010,12 +3058,12 @@
       "date": "2026-10-17"
     },
     "/tools/fine-aggregate-grading/": {
-      "sha": "e5b973ca07901be6",
-      "date": "2026-10-17"
+      "sha": "843dd6e40e14023d",
+      "date": "2026-12-08"
     },
     "/tools/fineness-modulus/": {
-      "sha": "664a78b27eec8978",
-      "date": "2026-10-17"
+      "sha": "4cbcd8c2b02b04fe",
+      "date": "2026-12-08"
     },
     "/tools/fire-alarm-nac-voltage-drop/": {
       "sha": "003f4eb2e88788c3",
@@ -3050,8 +3098,12 @@
       "date": "2026-10-20"
     },
     "/tools/firewood-cord/": {
-      "sha": "1517c9168d58d96d",
-      "date": "2026-10-17"
+      "sha": "311ffdb46dfef657",
+      "date": "2026-12-08"
+    },
+    "/tools/firewood-for-heating/": {
+      "sha": "f477ce2996a40534",
+      "date": "2026-12-08"
     },
     "/tools/first-flush-diverter/": {
       "sha": "5c5bd910340cfb68",
@@ -3078,8 +3130,8 @@
       "date": "2026-10-17"
     },
     "/tools/flange-bolt-torque/": {
-      "sha": "176163c278cb7ec2",
-      "date": "2026-10-17"
+      "sha": "58a69cce60532a99",
+      "date": "2026-12-08"
     },
     "/tools/flange-coupling-torque/": {
       "sha": "2fa1c5048aff9b4e",
@@ -3288,6 +3340,10 @@
     "/tools/fryer-oil-turnover/": {
       "sha": "f22e05659631dbcb",
       "date": "2026-10-17"
+    },
+    "/tools/fuel-economy-fillup/": {
+      "sha": "ed87a0b1f7a07156",
+      "date": "2026-12-08"
     },
     "/tools/fuel-oil-atomizing-viscosity/": {
       "sha": "f66d031fdde4d652",
@@ -3638,8 +3694,8 @@
       "date": "2026-10-17"
     },
     "/tools/grounding-electrode/": {
-      "sha": "c3eebe54d70236dd",
-      "date": "2026-10-20"
+      "sha": "8a03ad0f506eb8df",
+      "date": "2026-12-08"
     },
     "/tools/grounding-electrode-conductor/": {
       "sha": "28909c2cdafca4c7",
@@ -3693,6 +3749,10 @@
       "sha": "797f5a254020729c",
       "date": "2026-10-17"
     },
+    "/tools/gypsum-board-weight/": {
+      "sha": "4090638ba5edf98e",
+      "date": "2026-12-08"
+    },
     "/tools/hand-signals/": {
       "sha": "cad398f37207dd25",
       "date": "2026-10-17"
@@ -3730,8 +3790,12 @@
       "date": "2026-10-17"
     },
     "/tools/hay-dry-matter/": {
-      "sha": "3fd456389f57d69d",
-      "date": "2026-10-17"
+      "sha": "72416c005757441e",
+      "date": "2026-12-08"
+    },
+    "/tools/hay-needed/": {
+      "sha": "48213f6b59e1bc04",
+      "date": "2026-12-08"
     },
     "/tools/hazard-tree-stump-screen/": {
       "sha": "b350345de98ef8cb",
@@ -3858,8 +3922,8 @@
       "date": "2026-10-17"
     },
     "/tools/hood-exhaust/": {
-      "sha": "bea09575dc113bf0",
-      "date": "2026-11-07"
+      "sha": "0394699c4899a0b7",
+      "date": "2026-12-08"
     },
     "/tools/hoop-stress-mawp/": {
       "sha": "6fbc8f83604af8b6",
@@ -3868,6 +3932,10 @@
     "/tools/hoop-stress-thin-wall/": {
       "sha": "a9c3187c7947704e",
       "date": "2026-10-17"
+    },
+    "/tools/horizon-distance/": {
+      "sha": "4573f7b3b36523de",
+      "date": "2026-12-08"
     },
     "/tools/horizontal-curve/": {
       "sha": "0750a6a02ab33226",
@@ -3881,6 +3949,10 @@
       "sha": "69e99ae6b24aab63",
       "date": "2026-10-17"
     },
+    "/tools/hose-fill-time/": {
+      "sha": "e9c1ef012012d463",
+      "date": "2026-12-08"
+    },
     "/tools/hose-lay-section-count/": {
       "sha": "2fd27f4dffd43fd9",
       "date": "2026-10-17"
@@ -3888,6 +3960,10 @@
     "/tools/hot-holding-energy/": {
       "sha": "6a6a819805c05184",
       "date": "2026-10-17"
+    },
+    "/tools/hourly-to-salary/": {
+      "sha": "cc795faa92cc02ba",
+      "date": "2026-12-08"
     },
     "/tools/house-battery-alternator/": {
       "sha": "262919ed2dc38814",
@@ -4177,13 +4253,17 @@
       "sha": "ffa039e045ccb9a6",
       "date": "2026-10-20"
     },
+    "/tools/joist-count/": {
+      "sha": "11914a8151b306b4",
+      "date": "2026-12-08"
+    },
     "/tools/joist-deflection/": {
       "sha": "5adc16dd76830e9b",
       "date": "2026-10-18"
     },
     "/tools/joist-hanger-count/": {
-      "sha": "079ef22b1afe5d75",
-      "date": "2026-10-17"
+      "sha": "2eb693b457973da7",
+      "date": "2026-12-08"
     },
     "/tools/joist-notch-bore-limit/": {
       "sha": "fa517b85dd904707",
@@ -4314,8 +4394,12 @@
       "date": "2026-10-17"
     },
     "/tools/lawn-fertilizer-rate/": {
-      "sha": "0204a33c5542b52c",
-      "date": "2026-11-16"
+      "sha": "29ada30674d0ad31",
+      "date": "2026-12-08"
+    },
+    "/tools/lawn-seed-rate/": {
+      "sha": "e8466b4ace6ae12c",
+      "date": "2026-12-08"
     },
     "/tools/layout-squaring/": {
       "sha": "d0a0f3aeb25e69f7",
@@ -4417,6 +4501,10 @@
       "sha": "a9da8fc4d6b2c247",
       "date": "2026-11-26"
     },
+    "/tools/lime-rate/": {
+      "sha": "1527ae59b84c85a6",
+      "date": "2026-12-08"
+    },
     "/tools/line-array-splay/": {
       "sha": "d4966e270568d91b",
       "date": "2026-10-17"
@@ -4444,6 +4532,10 @@
     "/tools/liquid-pipeline-station-spacing/": {
       "sha": "e1ee1145c979402c",
       "date": "2026-10-17"
+    },
+    "/tools/liquid-weight/": {
+      "sha": "a083c881009017e8",
+      "date": "2026-12-08"
     },
     "/tools/litter-carry-team/": {
       "sha": "851abbf9cdfce85d",
@@ -4646,8 +4738,8 @@
       "date": "2026-10-17"
     },
     "/tools/markup/": {
-      "sha": "37ed6d9d41b1ff23",
-      "date": "2026-10-17"
+      "sha": "122fa053ef6292b1",
+      "date": "2026-12-08"
     },
     "/tools/markup-vs-margin/": {
       "sha": "e0d759e2b2477a42",
@@ -4738,8 +4830,8 @@
       "date": "2026-10-17"
     },
     "/tools/material-cost/": {
-      "sha": "9f7689f454f244fc",
-      "date": "2026-10-17"
+      "sha": "acb8a6506f78eb6f",
+      "date": "2026-12-08"
     },
     "/tools/material-quantity/": {
       "sha": "71df911425a8e613",
@@ -4822,8 +4914,8 @@
       "date": "2026-10-17"
     },
     "/tools/metal-weight/": {
-      "sha": "a716d81e7f236b9b",
-      "date": "2026-10-17"
+      "sha": "c741a8461231befa",
+      "date": "2026-12-08"
     },
     "/tools/meter-ct-pt-multiplier/": {
       "sha": "b261df9780760355",
@@ -5026,8 +5118,8 @@
       "date": "2026-10-17"
     },
     "/tools/mulch-topsoil-volume/": {
-      "sha": "2e0716940c406591",
-      "date": "2026-10-17"
+      "sha": "3749fd6707a58627",
+      "date": "2026-12-08"
     },
     "/tools/multi-bend-flat-pattern/": {
       "sha": "29278743bcf00164",
@@ -5266,8 +5358,8 @@
       "date": "2026-10-20"
     },
     "/tools/overhead-recovery-rate/": {
-      "sha": "34b92fcd4a95ed51",
-      "date": "2026-10-17"
+      "sha": "4846c504ce8c44a4",
+      "date": "2026-12-08"
     },
     "/tools/overrun-percent/": {
       "sha": "934f755f36dcf8cb",
@@ -5338,8 +5430,8 @@
       "date": "2026-10-17"
     },
     "/tools/paraboloid-volume/": {
-      "sha": "376f031ed46a67c9",
-      "date": "2026-10-17"
+      "sha": "d5eaf8e61d5d9fb9",
+      "date": "2026-12-08"
     },
     "/tools/parallel-conductor-derate/": {
       "sha": "0475944510320887",
@@ -5386,8 +5478,8 @@
       "date": "2026-10-17"
     },
     "/tools/pearson-square-ration/": {
-      "sha": "7baa53df789f8e84",
-      "date": "2026-11-16"
+      "sha": "09fbbba8178022a1",
+      "date": "2026-12-08"
     },
     "/tools/per-diem/": {
       "sha": "af7ce773931042c8",
@@ -5502,8 +5594,8 @@
       "date": "2026-10-17"
     },
     "/tools/pipe-insulation-for-condensation/": {
-      "sha": "e7ee49ab80c8e49e",
-      "date": "2026-10-17"
+      "sha": "75bdd9450ecbe30d",
+      "date": "2026-12-08"
     },
     "/tools/pipe-insulation-takeoff/": {
       "sha": "03db303dc6598d59",
@@ -5598,8 +5690,8 @@
       "date": "2026-10-17"
     },
     "/tools/plate-cost/": {
-      "sha": "d1b39ae317dd2efe",
-      "date": "2026-10-17"
+      "sha": "fb455a46837db673",
+      "date": "2026-12-08"
     },
     "/tools/plating-tank-current/": {
       "sha": "b02b075d762c15b7",
@@ -5626,8 +5718,8 @@
       "date": "2026-10-17"
     },
     "/tools/plywood-span/": {
-      "sha": "21f89bb71b131439",
-      "date": "2026-10-18"
+      "sha": "8e5021c26c5ce1ce",
+      "date": "2026-12-08"
     },
     "/tools/pmi-cancellation-date/": {
       "sha": "09e4d305000094fe",
@@ -5986,8 +6078,8 @@
       "date": "2026-10-17"
     },
     "/tools/pv-array-sizing/": {
-      "sha": "d0c15be583795ded",
-      "date": "2026-10-17"
+      "sha": "bd7d97b1b9b20338",
+      "date": "2026-12-08"
     },
     "/tools/pv-ballast-weight/": {
       "sha": "80b41351a0d614ee",
@@ -6018,8 +6110,8 @@
       "date": "2026-10-17"
     },
     "/tools/pv-performance-ratio/": {
-      "sha": "1648bb2f8939cb3d",
-      "date": "2026-10-17"
+      "sha": "7d9c41e8537684fd",
+      "date": "2026-12-08"
     },
     "/tools/pv-rail-clamp-takeoff/": {
       "sha": "d46ab44c3116dd48",
@@ -6161,6 +6253,10 @@
       "sha": "dd35819fe030bf9a",
       "date": "2026-11-07"
     },
+    "/tools/range-hood-cfm/": {
+      "sha": "d75ab14cdfb9f562",
+      "date": "2026-12-08"
+    },
     "/tools/ras-flow-rate/": {
       "sha": "9cdd903a6d033b2c",
       "date": "2026-10-17"
@@ -6288,6 +6384,10 @@
     "/tools/receiver-pumpdown-capacity/": {
       "sha": "2337da800b7e9358",
       "date": "2026-10-17"
+    },
+    "/tools/recessed-light-layout/": {
+      "sha": "15d4c791eec2c081",
+      "date": "2026-12-08"
     },
     "/tools/recipe-scale/": {
       "sha": "90e66072441cda09",
@@ -6458,8 +6558,8 @@
       "date": "2026-10-17"
     },
     "/tools/responder-camp-sanitation/": {
-      "sha": "4e65a296dc9696d0",
-      "date": "2026-10-17"
+      "sha": "38dfe4756f3053e1",
+      "date": "2026-12-08"
     },
     "/tools/restrained-pipe-length/": {
       "sha": "f9e7c61f6bb7476f",
@@ -6522,8 +6622,8 @@
       "date": "2026-10-17"
     },
     "/tools/riprap-d50/": {
-      "sha": "3cfad33e47d99d3e",
-      "date": "2026-10-17"
+      "sha": "2a1a65cae66b93e1",
+      "date": "2026-12-08"
     },
     "/tools/riprap-tonnage/": {
       "sha": "ff5e9dbfa8fbecd9",
@@ -6594,8 +6694,8 @@
       "date": "2026-10-18"
     },
     "/tools/roof-snow-ice-weight/": {
-      "sha": "ca3c2dcf8487b2b5",
-      "date": "2026-10-17"
+      "sha": "c776a73191bc2462",
+      "date": "2026-12-08"
     },
     "/tools/roof-underlayment-rolls/": {
       "sha": "61444aec28853b9c",
@@ -6722,8 +6822,8 @@
       "date": "2026-10-17"
     },
     "/tools/sales-tax/": {
-      "sha": "acd522dc50bd1d45",
-      "date": "2026-10-17"
+      "sha": "c04cb7bcaba35137",
+      "date": "2026-12-08"
     },
     "/tools/sales-tax-compound/": {
       "sha": "765a2c7b96ffa3a4",
@@ -7022,8 +7122,8 @@
       "date": "2026-10-17"
     },
     "/tools/shaft-alignment-reverse-dial/": {
-      "sha": "0aac7f93190c8088",
-      "date": "2026-10-17"
+      "sha": "e14c2fb4913bbe4a",
+      "date": "2026-12-08"
     },
     "/tools/shaft-alignment-rim-face/": {
       "sha": "2d584ebc27b8396c",
@@ -7546,8 +7646,8 @@
       "date": "2026-10-17"
     },
     "/tools/sprinkler-gpm-for-precip/": {
-      "sha": "1522a5ccf5fca324",
-      "date": "2026-10-17"
+      "sha": "8c7e37613110776e",
+      "date": "2026-12-08"
     },
     "/tools/sprinkler-head-layout/": {
       "sha": "10222274a211f529",
@@ -7562,8 +7662,8 @@
       "date": "2026-10-17"
     },
     "/tools/sprinkler-precip-rate/": {
-      "sha": "c24fada7a8a39bb7",
-      "date": "2026-10-17"
+      "sha": "ac09107437438b10",
+      "date": "2026-12-08"
     },
     "/tools/sprinkler-pressure-demand/": {
       "sha": "fe0857fb8df33c3a",
@@ -7670,8 +7770,8 @@
       "date": "2026-10-17"
     },
     "/tools/standing-seam-takeoff/": {
-      "sha": "eab7257cda637b2b",
-      "date": "2026-10-17"
+      "sha": "a8196080bc4fca7f",
+      "date": "2026-12-08"
     },
     "/tools/standing-water/": {
       "sha": "498362c622b4c2c5",
@@ -7841,6 +7941,10 @@
       "sha": "d13c65c91433539b",
       "date": "2026-10-17"
     },
+    "/tools/stone-slab-weight/": {
+      "sha": "f2b196423258725c",
+      "date": "2026-12-08"
+    },
     "/tools/stopping-sight-distance/": {
       "sha": "db521755c4e56692",
       "date": "2026-10-17"
@@ -7954,8 +8058,8 @@
       "date": "2026-10-20"
     },
     "/tools/surety-bond-premium/": {
-      "sha": "147f3baf2bf2e64b",
-      "date": "2026-10-17"
+      "sha": "6c4f6fb3d94b7004",
+      "date": "2026-12-08"
     },
     "/tools/surface-air-consumption/": {
       "sha": "8e992d32cd92bd51",
@@ -8254,8 +8358,8 @@
       "date": "2026-10-17"
     },
     "/tools/time-and-materials/": {
-      "sha": "04d96a496b411182",
-      "date": "2026-10-17"
+      "sha": "ed199a0364605232",
+      "date": "2026-12-08"
     },
     "/tools/time-of-concentration/": {
       "sha": "32398a010040a983",
@@ -8266,8 +8370,8 @@
       "date": "2026-10-17"
     },
     "/tools/tip-out/": {
-      "sha": "c22e4c6beaf1392d",
-      "date": "2026-10-17"
+      "sha": "6000f37738cef2e9",
+      "date": "2026-12-08"
     },
     "/tools/tip-speed-ratio/": {
       "sha": "a8a87e7c864c8a13",
@@ -8382,8 +8486,8 @@
       "date": "2026-10-17"
     },
     "/tools/transformer-k-factor/": {
-      "sha": "6f5a4228adf8b341",
-      "date": "2026-10-17"
+      "sha": "0f73bd111e0137d1",
+      "date": "2026-12-08"
     },
     "/tools/transformer-kva-sizing/": {
       "sha": "db436626c0d5f29c",
@@ -9129,6 +9233,10 @@
       "sha": "b99c7ab1613d5470",
       "date": "2026-10-17"
     },
+    "/tools/wire-weight/": {
+      "sha": "05f9a964f72c9610",
+      "date": "2026-12-08"
+    },
     "/tools/wireless-fspl/": {
       "sha": "9677f2afb576a678",
       "date": "2026-10-17"
@@ -9189,6 +9297,10 @@
       "sha": "d8fe318e5a316afc",
       "date": "2026-10-17"
     },
+    "/tools/wood-panel-weight/": {
+      "sha": "6f29abac35a07f27",
+      "date": "2026-12-08"
+    },
     "/tools/wood-row-group-tearout/": {
       "sha": "ca320e1869d7e1ad",
       "date": "2026-10-17"
@@ -9246,12 +9358,12 @@
       "date": "2026-10-17"
     },
     "/tools/zonal-add-a-hole/": {
-      "sha": "b34b040027891e50",
-      "date": "2026-10-17"
+      "sha": "4f8aa3be4aeb2119",
+      "date": "2026-12-08"
     },
     "/tools/zonal-pressure-diagnostics/": {
-      "sha": "72ce851db556a8fc",
-      "date": "2026-10-17"
+      "sha": "0d7a10818c99d98f",
+      "date": "2026-12-08"
     }
   }
 }
