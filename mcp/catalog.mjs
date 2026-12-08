@@ -2075,13 +2075,47 @@ export async function answerQuery({ query } = {}) {
       }
       return { id: target };
     })();
-  const top = literalId
+  const evidenced = literalId
     || exactAlias
     || exactName
     || namedWithFields
     || results.find((r) => queryIsCuratedAliasFor(q, r.id, aliasRows))
-    || containedAliasTarget
-    || results[0];
+    || containedAliasTarget;
+  const chosen = evidenced || results[0];
+  // Picked by rank alone, a tile that cannot take the question's numbers
+  // yields to a runner-up that takes all of them and needs nothing else:
+  // "triangle side a 7 side b 9 angle a 40" ranked the two-angle solver first
+  // (2026-12-08). Strict: every number read, none by conversion, every
+  // required box filled, and more boxes filled than the first pick.
+  const top = !evidenced && chosen && results.length > 1 ? await (async () => {
+    const { queryFill, activeRows } = await import(new URL("../query-fill.js", import.meta.url).href);
+    const read = async (r) => {
+      const t = byId.get(r.id);
+      const rows = await fieldRowsFor(r.id, t ? t.group : "");
+      if (!rows || !rows.length) return null;
+      const f = queryFill(q, rows, { name: r.name || (t && t.name) });
+      const active = activeRows(rows, f.filled);
+      const missing = active.filter((x) => x.r === 1 && x.n !== 0 && !(x.d in f.filled));
+      const n = Object.keys(f.filled).length;
+      // One number fills one box: "12 awg" is not also a 12 V system.
+      const numeric = Object.values(f.filled).filter((v) => /^-?\d/.test(String(v))).length;
+      if (numeric > (q.match(/\d+(?:\.\d+)?/g) || []).length) return { n, unread: 0, complete: false };
+      return { n, unread: (f.unmatched || []).length, complete: n > 0 && !missing.length && !(f.unmatched || []).length && !(f.converted || []).length };
+    };
+    // Only when the first pick left a number unread: "12 awg ... 100 feet 15
+    // amps" is the voltage-drop tile asking for its voltage, not a 12 V system.
+    // ...and not a number the first pick's own name carries ("ACI 207",
+    // "NEC 220.61"): that question names the calculator.
+    const nameNums = new Set(String(results[0].name || (byId.get(results[0].id) || {}).name || "").match(/\d+(?:\.\d+)?/g) || []);
+    if ((q.match(/\d+(?:\.\d+)?/g) || []).some((x) => nameNums.has(x))) return chosen;
+    const first = await read(results[0]);
+    if (!first || first.complete || !first.unread) return chosen;
+    for (const r of results.slice(1, 3)) {
+      const other = await read(r);
+      if (other && other.complete && other.n > first.n) return r;
+    }
+    return chosen;
+  })() : chosen;
   if (!top) return { status: "NO_MATCH", query: q, message: "No calculator matched." };
 
   const tool = byId.get(top.id);
