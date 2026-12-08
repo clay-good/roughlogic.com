@@ -852,6 +852,7 @@ export const RENDERER_MAP = {
   "tile-flatness-lippage-check": { module: "../../calc-finish.js", exportName: "FINISH_RENDERERS" },
   "shower-pan-mortar-bed": { module: "../../calc-finish.js", exportName: "FINISH_RENDERERS" },
   "mver-calcium-chloride": { module: "../../calc-finish.js", exportName: "FINISH_RENDERERS" },
+  "shelf-load-capacity": { module: "../../calc-finish.js", exportName: "FINISH_RENDERERS" },
   "grounding-grid-conductor": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "selective-coordination-screen": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "fuse-let-through": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },

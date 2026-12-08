@@ -19871,6 +19871,18 @@ export const CITATIONS = {
       { name: "One run per category", value: "each hang category is treated as one continuous run for the end count; enter walls separately for multi-wall closets", source: "stated simplification" },
     ],
   },
+  "shelf-load-capacity": {
+    formula: "I = b t^3 / 12, S = b t^2 / 6; allowed sag = limit x L / 12; sag load W = allowed sag x 384 E I / (5 L^3 Kcr); bending load W = 8 Fb S / L; capacity = the smaller.",
+    edition: "Simply supported beam formulas (AWC Beam Design Formulas with Shear and Moment Diagrams, by name); long-term creep factor Kcr per AWC NDS 2018 section 3.5.2.",
+    freeAccess: "AWC publishes the beam design formulas and the NDS for free viewing; E, Fb, the creep factor and the sag limit are entered.",
+    governance: GOVERNANCE.general,
+    editionNote: "The load is spread evenly; a single heavy object at mid-span gives twice the moment and 1.6 times the sag. Sag, not strength, governs most shelves. The brackets, cleats and fasteners must carry the load too; this checks only the board.",
+    assumptions: [
+      { name: "Creep factor", value: "1.5 for seasoned lumber, 2.0 for wood structural panels or unseasoned lumber, entered", source: "AWC NDS 2018 section 3.5.2" },
+      { name: "Sag limit", value: "0.02 in per ft of span (L/600), entered", source: "common woodworking shelf threshold; L/360 is the floor limit" },
+      { name: "Material", value: "E 1,400,000 psi and Fb 875 psi for SPF No. 2, entered", source: "entered from the material's design values" },
+    ],
+  },
   "countertop-overhang-support": {
     formula: "unsupported limit = MIN(thickness rule: 10 in at 3 cm / 6 in at 2 cm, one-third of total depth); slab psf = density x (thickness_cm x 0.393701)/12; cantilevered weight = psf x overhang/12 per lineal ft; if over the limit, brackets = ceil(run/spacing) + 1 at 2/3 x overhang deep.",
     edition: "Stone-industry countertop support guidance, named as GUIDANCE and not a code section; published limits vary between fabricators and stone types.",

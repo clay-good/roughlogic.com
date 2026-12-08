@@ -63048,3 +63048,11 @@ test("bounds: spec-v2030 computeWeedFabricEdging pins 3 strips and the error sea
     assert.ok("error" in _wfe2030(bad), JSON.stringify(bad));
   }
 });
+
+import { computeShelfLoadCapacity as _slc2031 } from "../../calc-finish.js";
+test("bounds: spec-v2031 computeShelfLoadCapacity pins sag governing and the error seams", () => {
+  assert.equal(_slc2031({}).governs, "sag");
+  for (const bad of [{ span_in: 0 }, { span_in: 601 }, { width_in: 0 }, { thickness_in: 0 }, { E_psi: 0 }, { Fb_psi: 0 }, { creep_factor: 0.9 }, { creep_factor: 6 }, { sag_limit_in_per_ft: 0 }, { sag_limit_in_per_ft: 2 }]) {
+    assert.ok("error" in _slc2031(bad), JSON.stringify(bad));
+  }
+});

@@ -1546,7 +1546,7 @@ const _TILES = [
   // spec-v1989: shower pan mortar bed (calc-finish.js).
   ["shower-pan-mortar-bed", "E"],
   // spec-v1990: calcium chloride MVER (calc-finish.js).
-  ["mver-calcium-chloride", "E"],
+  ["mver-calcium-chloride", "E"], ["shelf-load-capacity", "E"],
   // spec-v1991: work zone buffer space (calc-construction.js).
   ["work-zone-buffer-space", "E"],
   // spec-v1994: wood stud wall takeoff (calc-construction.js).

@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "1f00ccb29b08d853",
+      "sha": "cd9fb34a29f582c1",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "c87656fe2d92bd3a",
+      "sha": "a91eb1e62307a928",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "54e8c261b229cbc8",
+      "sha": "bab8223b3c89ed7a",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "0ce385955d6bd38c",
+      "sha": "1f436c3aad522f00",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "ff928e38e20321a9",
+      "sha": "3de56cd7d9c8dca4",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "b5f5c7e8551fd7e2",
+      "sha": "dfc5d4471085f809",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "d74a879754983f1e",
+      "sha": "b5e5d1dd624d1624",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "0580d7f6bae30525",
+      "sha": "382198a675e3b9c3",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "092a2749f307a9d2",
+      "sha": "543ac28027ffde60",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "97655269470339fa",
+      "sha": "9bf9f1d50438be24",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "6604b241c4de53f0",
+      "sha": "88a66ae6b9b92fd8",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "645cc71073199adf",
+      "sha": "55f8c7eefd0369ce",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "d9b267bbcf7a3b35",
+      "sha": "8d34f7e07f96811b",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "c6fe224d693398bc",
+      "sha": "2810e11344a01306",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "41dfeb73656a4a18",
+      "sha": "393c9a1cf51f77a1",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "33f0b261b64cde50",
+      "sha": "d7fbe50f46676815",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "b8fe3d92da118d0e",
+      "sha": "0b5421e7358dbfbf",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "cf525836008de0a2",
+      "sha": "11f3076332b9e70d",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "26a79483bd334aed",
+      "sha": "0b4a8167126ade1e",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "caa2cfd758bab917",
+      "sha": "c1e70647131c77b0",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "d2491d75d3ab3f32",
+      "sha": "23da20c25425a442",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "853434ed1d85a174",
+      "sha": "5c23616cca843509",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "78e84739bf395185",
+      "sha": "9046e1e4eb928ccc",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "3bb90efeca752338",
+      "sha": "9abd877b468f2a5e",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -3754,7 +3754,7 @@
       "date": "2026-10-17"
     },
     "/tools/gypsum-board-weight/": {
-      "sha": "4090638ba5edf98e",
+      "sha": "1b08ac6be129196a",
       "date": "2026-12-08"
     },
     "/tools/hand-signals/": {
@@ -7181,6 +7181,10 @@
       "sha": "0dff83268bb4a086",
       "date": "2026-10-17"
     },
+    "/tools/shelf-load-capacity/": {
+      "sha": "5501c1564542644d",
+      "date": "2026-12-08"
+    },
     "/tools/shelter-capacity-sanitation/": {
       "sha": "7c8d1c5a844ba378",
       "date": "2026-10-17"
@@ -9294,8 +9298,8 @@
       "date": "2026-10-17"
     },
     "/tools/wood-combined-bending-axial/": {
-      "sha": "3c8336bc8eda4274",
-      "date": "2026-10-17"
+      "sha": "e5eeb1a14a07edb5",
+      "date": "2026-12-08"
     },
     "/tools/wood-emc/": {
       "sha": "353fb620833c131f",

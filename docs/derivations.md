@@ -2372,6 +2372,7 @@ cross-check.
 | calc-finish.js | `computePaverPatio` | `{ area_sqft = 0, paver_length_in = 0, paver_width_in = 0, base_depth_in = 6, ...` | _ | _ | _ |
 | calc-finish.js | `computeRetainingWallBlock` | `{ wall_length_ft = 0, exposed_height_ft = 0, block_length_in = 18, block_heig...` | _ | _ | _ |
 | calc-finish.js | `computeRoughOpeningSize` | `{ opening_type = "window", unit_width_in = 0, unit_height_in = 0, width_adder...` | _ | _ | _ |
+| calc-finish.js | `computeShelfLoadCapacity` | `{ span_in = 36, width_in = 11.25, thickness_in = 0.75, E_psi = 1400000, Fb_ps...` | _ | _ | _ |
 | calc-finish.js | `computeShowerPanMortarBed` | `{ length_ft = 0, width_ft = 0, drain_x_ft = null, drain_y_ft = null, drain_th...` | _ | _ | _ |
 | calc-finish.js | `computeSoffitRidgeVentCount` | `{ attic_area_sf = 1500, vent_ratio = 300, soffit_vent_nfa_in2 = 26, ridge_nfa...` | _ | _ | _ |
 | calc-finish.js | `computeSprayTipSelection` | `{ tip_number = 0, pressure_psi = 0, wet_film_mils = 0, ref_orifice_in = 0.015...` | _ | _ | _ |
@@ -3991,7 +3992,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2575.
+Row count: 2576.
 
 <!-- END function-corpus-v14 -->
 
@@ -4790,7 +4791,7 @@ per spec-v14 §13.1 second paragraph.
 | `water-extraction-rate` | Water Extraction Volume, Time, and Waste-Tank Dumps | Project (first-principles); standing + absorbed; wand time = total / gpm | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `wood-emc` | Equilibrium Moisture Content of Wood | USDA Forest Products Laboratory Wood ...; spec-v119 section 2.1 pinned example (textbook ~9.1%) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 
-### Group E Construction (651 tiles)
+### Group E Construction (652 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5263,6 +5264,7 @@ per spec-v14 §13.1 second paragraph.
 | `sheathing-takeoff` | Wall / Roof Sheathing Panel and Nail Takeoff | Sheathing takeoff identity (first-pri...; sheets = ceil(1600*1.08/32) = ceil(54.0) = 54; nails = 54... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `sheet-metal-gauge` | Sheet-Metal Gauge to Decimal Thickness | Manufacturers' Standard Gage (U.S. Ac...; Steel 16 ga MSG = 2.5 lb/ft2 / 41.82 = 0.0598 in; galvani... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `sheet-pile-penetration` | Cantilever Sheet Pile Wall Penetration Depth | Project (first-principles); the geotechnical report and design engineer govern; recom... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
+| `shelf-load-capacity` | Shelf and Board Load Capacity (Sag and Bending) | first-principles (simply supported be...; 36 in 1x12 (11.25 x 0.75), E 1,400,000, Fb 875, Kcr 1.5, ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `shielding-gas-runtime` | Shielding-Gas Cylinder Runtime and Cost | Torch / regulator maker's flow charts...; 35 cfh, 120 min arc-on, 251 ft3 cylinder, $60/cylinder ->... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `shingle-nails` | Roofing Nail Count by Wind Zone | Roofing fastener-count identity (firs...; nails = 30*80*6 = 14,400; weight = 14400/218 = 66.06 lb (... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `shore-post-load` | Formwork Shore Post Load and Spacing (ACI 347) | ACI 347 Guide to Formwork for Concrete; spec-v245 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
@@ -6484,6 +6486,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2320. Fixture-covered or reference-cadence: 2320 / 2320.
+Tile count: 2321. Fixture-covered or reference-cadence: 2321 / 2321.
 
 <!-- END tile-index-v14 -->

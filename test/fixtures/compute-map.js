@@ -2418,6 +2418,7 @@ export const COMPUTE_MAP = {
   "tile-flatness-lippage-check": { module: "../../calc-finish.js", fn: "computeTileFlatnessLippageCheck" },
   "shower-pan-mortar-bed": { module: "../../calc-finish.js", fn: "computeShowerPanMortarBed" },
   "mver-calcium-chloride": { module: "../../calc-finish.js", fn: "computeMverCalciumChloride" },
+  "shelf-load-capacity": { module: "../../calc-finish.js", fn: "computeShelfLoadCapacity" },
   "work-zone-buffer-space": { module: "../../calc-construction.js", fn: "computeWorkZoneBufferSpace" },
   "wood-stud-wall-takeoff": { module: "../../calc-construction.js", fn: "computeWoodStudWallTakeoff" },
   "lawn-seed-rate": { module: "../../calc-farmproduction.js", fn: "computeLawnSeedRate" },

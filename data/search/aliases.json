@@ -8929,6 +8929,81 @@
    "kind": "question"
   },
   {
+   "term": "how much weight can a shelf hold",
+   "target": "shelf-load-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "shelf weight capacity",
+   "target": "shelf-load-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "shelf sag",
+   "target": "shelf-load-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "bookshelf sag",
+   "target": "shelf-load-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "how much weight can a 2x6 hold",
+   "target": "shelf-load-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "how much weight can a board hold",
+   "target": "shelf-load-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "how much stain do i need",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "fence stain",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "deck stain",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "miles per gallon",
+   "target": "fuel-economy-fillup",
+   "kind": "question"
+  },
+  {
+   "term": "cost to run a fridge",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "cost to run a space heater",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how many amps does my house use",
+   "target": "service-load",
+   "kind": "question"
+  },
+  {
+   "term": "water for a garden per day",
+   "target": "irrigation-requirement",
+   "kind": "question"
+  },
+  {
+   "term": "how far apart fence posts",
+   "target": "fence-estimate",
+   "kind": "question"
+  },
+  {
    "term": "how much weed barrier fabric do i need",
    "target": "weed-fabric-edging",
    "kind": "question"

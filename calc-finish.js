@@ -1630,3 +1630,57 @@ FINISH_RENDERERS["mver-calcium-chloride"] = _simpleRenderer({
   ],
   compute: computeMverCalciumChloride,
 });
+
+// dims: in { span_in: L, width_in: L, thickness_in: L, E_psi: M L^-1 T^-2, Fb_psi: M L^-1 T^-2, creep_factor: dimensionless, sag_limit_in_per_ft: dimensionless } out: { max_load_lb: M L T^-2, load_per_ft_lb: M T^-2, sag_load_lb: M L T^-2, bending_load_lb: M L T^-2, governs: dimensionless, sag_at_max_in: L, allowed_sag_in: L, I_in4: L^4, S_in3: L^3 }
+// spec-v2031: how much a shelf (or any board on two supports) holds before it
+// visibly sags or overstresses. Simply supported, load spread evenly: long-term
+// sag = Kcr x 5 W L^3 / (384 E I) held to the per-foot sag limit, and the
+// mid-span moment W L / 8 held to Fb x S. The smaller load governs.
+export function computeShelfLoadCapacity({ span_in = 36, width_in = 11.25, thickness_in = 0.75, E_psi = 1400000, Fb_psi = 875, creep_factor = 1.5, sag_limit_in_per_ft = 0.02 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const L = Number(span_in), b = Number(width_in), t = Number(thickness_in), E = Number(E_psi), Fb = Number(Fb_psi), kcr = Number(creep_factor), lim = Number(sag_limit_in_per_ft);
+  if (!(L > 0 && L <= 600)) return { error: "Span must be more than 0 and at most 600 in." };
+  if (!(b > 0 && b <= 48)) return { error: "Board width must be more than 0 and at most 48 in." };
+  if (!(t > 0 && t <= 24)) return { error: "Board thickness must be more than 0 and at most 24 in." };
+  if (!(E > 0 && E <= 50000000)) return { error: "Modulus of elasticity must be more than 0 and at most 50,000,000 psi." };
+  if (!(Fb > 0 && Fb <= 100000)) return { error: "Allowable bending stress must be more than 0 and at most 100,000 psi." };
+  if (!(kcr >= 1 && kcr <= 5)) return { error: "Creep factor must be from 1 to 5 (1.5 for dry lumber, 2.0 for panels or green wood)." };
+  if (!(lim > 0 && lim <= 1)) return { error: "Sag limit must be more than 0 and at most 1 in per ft." };
+  const I_in4 = b * t ** 3 / 12;
+  const S_in3 = b * t ** 2 / 6;
+  const allowed_sag_in = lim * L / 12;
+  const sag_load_lb = allowed_sag_in * 384 * E * I_in4 / (5 * L ** 3 * kcr);
+  const bending_load_lb = 8 * Fb * S_in3 / L;
+  const max_load_lb = Math.min(sag_load_lb, bending_load_lb);
+  const governs = sag_load_lb <= bending_load_lb ? "sag" : "bending";
+  const sag_at_max_in = kcr * 5 * max_load_lb * L ** 3 / (384 * E * I_in4);
+  const load_per_ft_lb = max_load_lb / (L / 12);
+  if (![max_load_lb, sag_at_max_in, load_per_ft_lb].every(Number.isFinite)) return { error: "Shelf-capacity math is not a finite value." };
+  return {
+    max_load_lb, load_per_ft_lb, sag_load_lb, bending_load_lb, governs, sag_at_max_in, allowed_sag_in, I_in4, S_in3,
+    note: "A board on two supports with the load spread evenly along it (books, not one heavy object in the middle). Long-term sag = creep factor x 5 W L^3 / (384 E I), with I = width x thickness^3 / 12; the creep factor is the NDS long-term multiplier (1.5 for seasoned lumber, 2.0 for wood panels or green lumber), because a loaded shelf keeps sagging for months. The sag limit is per foot of span: 0.02 in per ft (L/600) is a common woodworking threshold for a shelf that does not look bowed; structural floors use L/360. Bending: mid-span moment W L / 8 against allowable stress x S, with S = width x thickness^2 / 6. Thickness is the dimension the load bends through: for a 2x6 on edge enter width 1.5 and thickness 5.5. E and Fb are the material's (SPF No. 2 lumber about 1,400,000 and 875 psi; plywood, MDF and particleboard are far less stiff, so check the maker's figures). The brackets, cleats and screws must carry the load too; this checks only the board.",
+  };
+}
+export const shelfLoadCapacityExample = { inputs: { span_in: 36, width_in: 11.25, thickness_in: 0.75, E_psi: 1400000, Fb_psi: 875, creep_factor: 1.5, sag_limit_in_per_ft: 0.02 } };
+
+FINISH_RENDERERS["shelf-load-capacity"] = _simpleRenderer({
+  citation: "Citation: simply supported beam under a uniform load (standard beam formulas, AWC Beam Design Formulas): deflection 5 W L^3 / (384 E I), moment W L / 8. Long-term creep factor Kcr from AWC NDS 2018 section 3.5.2 (1.5 seasoned lumber, 2.0 wood structural panels or unseasoned lumber). The sag limit per foot of span and the material's E and Fb are entered.",
+  example: shelfLoadCapacityExample.inputs,
+  fields: [
+    { key: "span_in", label: "Span between supports (in)", kind: "number", default: 36, attrs: { step: "any", min: "0", max: "600" } },
+    { key: "width_in", label: "Board width (in, front to back; 1.5 for a 2x on edge)", kind: "number", default: 11.25, attrs: { step: "any", min: "0", max: "48" } },
+    { key: "thickness_in", label: "Board thickness the load bends through (in, 0.75 for a 1x)", kind: "number", default: 0.75, attrs: { step: "any", min: "0", max: "24" } },
+    { key: "E_psi", label: "Modulus of elasticity E (psi, SPF No. 2 about 1,400,000)", kind: "number", default: 1400000, attrs: { step: "any", min: "0", max: "50000000" } },
+    { key: "Fb_psi", label: "Allowable bending stress Fb (psi, SPF No. 2 about 875)", kind: "number", default: 875, attrs: { step: "any", min: "0", max: "100000" } },
+    { key: "creep_factor", label: "Long-term creep factor (1.5 dry lumber, 2.0 panels or green wood)", kind: "number", default: 1.5, attrs: { step: "any", min: "1", max: "5" } },
+    { key: "sag_limit_in_per_ft", label: "Allowed sag (in per ft of span, 0.02 for a shelf)", kind: "number", default: 0.02, attrs: { step: "any", min: "0", max: "1" } },
+  ],
+  outputs: [
+    { key: "w", id: "slc-out-w", label: "Load it holds, spread evenly", value: (r) => fmt(r.max_load_lb, 1) + " lb (" + fmt(r.load_per_ft_lb, 1) + " lb per ft), limited by " + r.governs },
+    { key: "s", id: "slc-out-s", label: "Load at the sag limit", value: (r) => fmt(r.sag_load_lb, 1) + " lb (" + fmt(r.allowed_sag_in, 3) + " in of long-term sag)" },
+    { key: "b", id: "slc-out-b", label: "Load at the bending limit", value: (r) => fmt(r.bending_load_lb, 1) + " lb" },
+    { key: "d", id: "slc-out-d", label: "Long-term sag at that load", value: (r) => fmt(r.sag_at_max_in, 3) + " in" },
+    { key: "n", id: "slc-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeShelfLoadCapacity,
+});
