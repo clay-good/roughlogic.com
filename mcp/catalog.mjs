@@ -1530,6 +1530,7 @@ function isPlainNumber(v) {
 // coverage then rewarded whichever sibling matched more of the field words.
 // A leftover word that is NOT this tile's ("friction loss 200 ft of hose")
 // is the reader narrowing, and the ranker decides as before. Longest name wins.
+const NAME_QUESTION_WORDS = new Set(["how", "many", "much", "long", "what", "which", "when", "where", "why", "is", "can", "do", "does", "should", "a", "an", "the"]);
 const NAME_FIELD_CONNECTIVES = new Set(["a", "an", "and", "at", "by", "for", "in", "is", "of", "on", "or", "per", "the", "to", "with", "x"]);
 async function nameThenOwnFields(q, byId) {
   const toks = String(q).toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean);
@@ -1544,7 +1545,10 @@ async function nameThenOwnFields(q, byId) {
     let k = 0;
     while (k < nt.length && k < toks.length - 1 && nt[k] === toks[k]) k++;
     if (k === nt.length) whole.push({ tool, len: k });
-    else if (k >= 2) partial.push({ tool, len: k });
+    // A partial name must share two words that are not question words: "How
+    // Many People a Boat Can Carry" opens with "how many", and took "how many
+    // amps is 3000 watts at 240 volts" from amps-watts-kva (2026-12-08).
+    else if (nt.slice(0, k).filter((w) => !NAME_QUESTION_WORDS.has(w)).length >= 2) partial.push({ tool, len: k });
   }
   whole.sort((a, b) => b.len - a.len);
   const { canonicalUnit } = await import(new URL("../field-units.js", import.meta.url).href);
@@ -1725,7 +1729,10 @@ function queryIsCuratedAliasFor(query, id, aliases) {
   for (const row of aliases) {
     if (!row || row.target !== id || typeof row.term !== "string") continue;
     const term = row.term.toLowerCase().trim();
-    if (term && (q === term || q.includes(term))) return true;
+    // Containment only for a multi-word phrase: a single curated word is a
+    // search term, not a reader's phrasing ("amps" -> breaker-sizing took "how
+    // many amps is 3000 watts at 240 volts" from amps-watts-kva, 2026-12-08).
+    if (term && (q === term || (/\s/.test(term) && q.includes(term)))) return true;
   }
   return false;
 }

@@ -1470,7 +1470,15 @@ export function queryFill(query, rows, opts) {
     // ambiguous: the reader wrote inches. Only when no field matches the unit
     // exactly do same-family fields compete, and then one must win alone.
     const exact = compatible.filter((r) => rowUnit(r) === qtyUnit);
-    const candidates = exact.length ? exact : compatible;
+    let candidates = exact.length ? exact : compatible;
+    // An unnamed area beside several area fields is the floor's, when exactly
+    // one field says floor and the question names no other surface: "tons of
+    // ac for 2000 square feet" left Manual J's floor area empty (2026-12-08).
+    if (candidates.length > 1 && unitFamily(qtyUnit) === "area" &&
+        !/\b(walls?|ceilings?|windows?|glass|glazing|roofs?|doors?)\b/i.test(text)) {
+      const floor = candidates.filter((r) => termsByRow.get(r.d).has("floor"));
+      if (floor.length === 1) candidates = floor;
+    }
     if (candidates.length !== 1) return;
     // A conversion is the weakest fill there is, so the words right beside the
     // number may veto it: "40 ft wall" is not a mortar joint and "span 12 ft"

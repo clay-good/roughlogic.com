@@ -57,7 +57,7 @@ const UNIT_SPELLINGS = {
   ft3: ["ft³", "ft3", "ft^3", "cu ft", "cuft", "cubic feet", "cubic foot"],
   yd3: ["yd³", "yd3", "cu yd", "cubic yards"],
   cy: ["cy", "cubic yard", "cubic yards"],
-  gal: ["gal", "gallon", "gallons", "galon", "galones"],
+  gal: ["gal", "gallon", "gallons", "us gal", "us gallon", "us gallons", "galon", "galones"],
   l: ["l", "liter", "liters", "litre", "litres"],
   ml: ["ml", "milliliter", "milliliters"],
   floz: ["fl oz", "fl. oz", "floz", "fluid ounce", "fluid ounces"],
