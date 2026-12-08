@@ -1898,7 +1898,15 @@ export function queryFill(query, rows, opts) {
       const lead = String(o).toLowerCase().split(/[-_ ]+/)[0];
       return lead.length >= 4 && /[-_]/.test(String(o)) && words.has(lead);
     });
+    // "max-flow-for-velocity" leads with "max": a question asking for a most
+    // or a how-much of its quantity ("how much water does a 3/4 inch pipe
+    // flow", "max gpm for 1 inch pex") picks it (2026-12-08).
+    const most = /\b(max|maximum|most|how much|how many)\b/.test(text) && r.o.filter((o) => {
+      const [lead, what] = String(o).toLowerCase().split(/[-_ ]+/);
+      return /^(max|maximum)$/.test(lead) && (words.has(what) || (what === "flow" && /\b(gpm|water)\b/.test(text)));
+    });
     if (hits.length === 1) filled[r.d] = String(hits[0]);
+    else if (!hits.length && most && most.length === 1) filled[r.d] = String(most[0]);
   }
 
   // --- A "solve for" dropdown names the unknown ----------------------------

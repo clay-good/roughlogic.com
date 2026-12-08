@@ -8929,6 +8929,51 @@
    "kind": "question"
   },
   {
+   "term": "inch pipe flow",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "gpm through a",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "inch pex pipe carry",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "inch copper pipe carry",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "how much water does a pipe flow",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "max gpm for a pipe size",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "how many gpm through a pipe",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "max flow through a pipe",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "how much water can a pipe carry",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
    "term": "how much to tip on a bill",
    "target": "percent-of",
    "kind": "question"

@@ -442,6 +442,7 @@ export const BESPOKE_OUTPUT_UNITS = {
   "pipe-spacing-rack": {"center_to_center_in":{"prefix":"","suffix":" in","digits":3}},
   "pipe-support-spacing": {"hangers":{"prefix":"","suffix":" hangers"}},
   "pipe-template-wrap": {"circumference_in":{"prefix":"","suffix":" in","digits":3},"max_ordinate_in":{"prefix":"","suffix":" in","digits":3}},
+  "pipe-velocity": {"velocity_fps":{"prefix":"","suffix":" ft/s","digits":2}},
   "pipe-volume": {"gallons_per_ft":{"prefix":"","suffix":" gal/ft","digits":4}},
   "piti": {"monthly_principal_and_interest":{"prefix":"$","suffix":"","digits":2},"monthly_tax":{"prefix":"$","suffix":"","digits":2},"monthly_insurance":{"prefix":"$","suffix":"","digits":2},"monthly_hoa":{"prefix":"$","suffix":"","digits":2},"monthly_pmi":{"prefix":"$","suffix":"","digits":2},"piti":{"prefix":"$","suffix":"","digits":2},"piti_plus_hoa":{"prefix":"$","suffix":"","digits":2},"annual_total":{"prefix":"$","suffix":"","digits":2}},
   "pitot-traverse-average": {"cfm":{"prefix":"","suffix":" CFM","digits":0}},

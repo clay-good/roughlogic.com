@@ -3817,7 +3817,13 @@ export function computePipeVelocity({ mode = "velocity-from-flow", flow_gpm = 0,
     const useCeiling = !(vt > 0);
     const v = useCeiling ? ceiling : vt;
     const max_flow_gpm = v * d * d / K;
-    return { mode, material: mat, service: svc, diameter_in: d, ceiling_fps: ceiling, target_velocity_fps: v, max_flow_gpm, notes: [useCeiling ? "No target entered: used the material erosion-corrosion ceiling (" + ceiling + " ft/s)." : ""].filter(Boolean) };
+    // "a 3/4 inch pipe" is usually a NOMINAL size, whose bore differs: say what
+    // the nominal reading gives beside the inside-diameter one (2026-12-08).
+    const bore = _V26_PIPE_ID_IN[mat][String(d)];
+    const nominal = bore && Math.abs(bore - d) > 1e-9
+      ? "If " + d + " in is the nominal size, the " + mat + " bore is " + bore + " in: " + fmt(v * bore * bore / K, 2) + " gpm."
+      : "";
+    return { mode, material: mat, service: svc, diameter_in: d, ceiling_fps: ceiling, target_velocity_fps: v, max_flow_gpm, notes: [useCeiling ? "No target entered: used the material erosion-corrosion ceiling (" + ceiling + " ft/s)." : "", nominal].filter(Boolean) };
   }
 
   const q = Number(flow_gpm);
@@ -3864,7 +3870,10 @@ function _v26renderPipeVelocity(inputRegion, outputRegion, citationEl) {
   fillID();
   attachExampleButton(inputRegion, () => { mode.select.value = "velocity-from-flow"; mat.select.value = "copper"; svc.select.value = "hot"; size.select.value = "0.75"; fillID(); q.input.value = "10"; vt.input.value = ""; update(); });
 
-  const oV = makeOutputLine(outputRegion, "Velocity / max flow", "pv-out-v");
+  // One line per mode's answer, so each caption names the number under it.
+  const oV = makeOutputLine(outputRegion, "Velocity", "pv-out-v");
+  const oQ = makeOutputLine(outputRegion, "Max flow", "pv-out-q");
+  const oS = makeOutputLine(outputRegion, "Smallest size", "pv-out-s");
   const oVerdict = makeOutputLine(outputRegion, "Verdict", "pv-out-verdict");
   const oNote = makeOutputLine(outputRegion, "Notes", "pv-out-note");
 
@@ -3877,9 +3886,10 @@ function _v26renderPipeVelocity(inputRegion, outputRegion, citationEl) {
       service: svc.select.value,
       target_velocity_fps: Number(vt.input.value) || 0,
     }); stepsFor(outputRegion, inputRegion, ["mode", "flow_gpm", "diameter_in", "material", "service", "target_velocity_fps"], r);
+    oQ.textContent = "-"; oS.textContent = "-";
     if (r.error) { oV.textContent = r.error; oVerdict.textContent = "-"; oNote.textContent = ""; return; }
-    if (r.mode === "size-for-flow") { oV.textContent = r.nominal_size_in + " in nominal (" + fmt(r.diameter_in, 3) + " in bore): " + fmt(r.velocity_fps, 2) + " ft/s"; oVerdict.textContent = "limit " + fmt(r.target_velocity_fps, 2) + " ft/s (" + r.material + " " + r.service + ")"; }
-    else if (r.mode === "max-flow-for-velocity") { oV.textContent = fmt(r.max_flow_gpm, 2) + " gpm at " + fmt(r.target_velocity_fps, 2) + " ft/s"; oVerdict.textContent = "ceiling " + r.ceiling_fps + " ft/s (" + r.material + " " + r.service + ")"; }
+    if (r.mode === "size-for-flow") { oS.textContent = r.nominal_size_in + " in nominal (" + fmt(r.diameter_in, 3) + " in bore)"; oV.textContent = fmt(r.velocity_fps, 2) + " ft/s"; oVerdict.textContent = "limit " + fmt(r.target_velocity_fps, 2) + " ft/s (" + r.material + " " + r.service + ")"; }
+    else if (r.mode === "max-flow-for-velocity") { oV.textContent = "-"; oQ.textContent = fmt(r.max_flow_gpm, 2) + " gpm at " + fmt(r.target_velocity_fps, 2) + " ft/s"; oVerdict.textContent = "ceiling " + r.ceiling_fps + " ft/s (" + r.material + " " + r.service + ")"; }
     else { oV.textContent = fmt(r.velocity_fps, 2) + " ft/s (ceiling " + r.ceiling_fps + " ft/s)"; oVerdict.textContent = r.verdict; }
     oNote.textContent = r.notes.join(" ");
   }, DEBOUNCE_MS);

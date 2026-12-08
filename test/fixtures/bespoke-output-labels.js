@@ -655,7 +655,7 @@ export const BESPOKE_OUTPUT_LABELS = {
   "pipe-spacing-rack": {"center_to_center_in":"Center-to-center spacing","pipes_that_fit":"Fit on rack","notes":"Notes"},
   "pipe-support-spacing": {"max_spacing_ft":"Maximum support spacing","hangers":"Hangers for the run"},
   "pipe-template-wrap": {"circumference_in":"Circumference (in)","max_ordinate_in":"Max ordinate (in)","ordinates":"Ordinates (station: in)","notes":"Notes"},
-  "pipe-velocity": {"notes":"Notes"},
+  "pipe-velocity": {"nominal_size_in":"Smallest size","velocity_fps":"Velocity","max_flow_gpm":"Max flow","notes":"Notes"},
   "pipe-volume": {"gallons":"Volume","gallons_per_ft":"Per foot"},
   "piti": {"monthly_principal_and_interest":"Monthly P&I","monthly_tax":"Monthly tax","monthly_insurance":"Monthly insurance","monthly_hoa":"Monthly HOA","monthly_pmi":"Monthly PMI","piti":"PITI (P+I+T+I)","piti_plus_hoa":"Total monthly (PITI + HOA + PMI)","annual_total":"Annual total"},
   "pitot-traverse-average": {"v_avg_fpm":"Average velocity (velocity-averaged)","cfm":"Airflow","cfm_vp_average":"VP-average shortcut (over-reads)","note":"Note"},
