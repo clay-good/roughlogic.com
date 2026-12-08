@@ -21,6 +21,7 @@
     {"term":"employer payroll tax","target":"employer-payroll-tax","kind":"industry"},
     {"term":"futa suta","target":"employer-payroll-tax","kind":"redirect"},
     {"term":"fully loaded labor cost","target":"labor-burden-rate","kind":"industry"},
+    {"term":"what is my break even price","target":"breakeven","kind":"question"},
     {"term":"how much will my investment grow","target":"compound-interest","kind":"question"},
     {"term":"how many hours to install flooring","target":"labor-hours-estimate","kind":"question"},
     {"term":"how much labor to hang drywall","target":"labor-hours-estimate","kind":"question"},

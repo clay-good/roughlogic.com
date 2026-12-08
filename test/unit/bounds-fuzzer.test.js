@@ -63136,3 +63136,12 @@ test("bounds: spec-v2041 computeHeavyObjectFloorLoad pins 4,836 lb and the error
     assert.ok("error" in _hofl2041(bad), JSON.stringify(bad));
   }
 });
+
+import { computeSolarPayback as _spb2042 } from "../../calc-cross.js";
+test("bounds: spec-v2042 computeSolarPayback pins $21,000 net and the error seams", () => {
+  assert.equal(_spb2042({}).net_cost, 21000);
+  assert.equal(_spb2042({ years: 5 }).payback_years, null);
+  for (const bad of [{ dc_kw: 0 }, { psh: 0 }, { psh: 11 }, { perf_ratio: 0 }, { perf_ratio: 77 }, { cost_per_watt: 0 }, { incentive_pct: 100 }, { rate_kwh: 0 }, { rate_escalation_pct: -11 }, { degradation_pct: 6 }, { years: 0 }, { years: 2.5 }]) {
+    assert.ok("error" in _spb2042(bad), JSON.stringify(bad));
+  }
+});

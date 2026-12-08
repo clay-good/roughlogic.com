@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "734bd21de528da7a",
+      "sha": "87160a0cd3318394",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "af8205fbcd4898d9",
+      "sha": "bc2e691d39165175",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "32f77b5fd7bef017",
+      "sha": "f89b79b6a261b2d5",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "eae16358de58a01b",
+      "sha": "608f710f86db4a7e",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "e5c58138f4cd5420",
+      "sha": "fe6233c7885816a8",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "9025b064b2a08d92",
+      "sha": "5d624e0f84f2947a",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "4b05cc3fc1f4e0f3",
+      "sha": "e2dcef3dfb78de70",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "3895a72ad78719f0",
+      "sha": "091dbfd25df07255",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "c9e3865e22636237",
+      "sha": "af2a9562a7ef8191",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "afb69bfea074f6ec",
+      "sha": "7a2f965f573ae2e6",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "9bef0ab4345158f4",
+      "sha": "82ab1f9ad2cc5c30",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "c2e99dd04cb7f63f",
+      "sha": "4c7761aa466f7407",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "3cfa02d4ec37e9c9",
+      "sha": "1f425e4098641b6c",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "418fe9e4a054729d",
+      "sha": "605944178be486a2",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "4d168cc05a5a25be",
+      "sha": "1ed71a977ea42039",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "1b84045f20e20112",
+      "sha": "7999f40799b7d777",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "8d98e28fbe310dbf",
+      "sha": "c65fc6f3b95ad4c5",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "1b1212300c0233e5",
+      "sha": "e023f475f7b13a1a",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "86c88d03412af292",
+      "sha": "75fb581ac7b53d7d",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "40de1be8d7e088dc",
+      "sha": "ede318f99523c82f",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "fc5b8ff90cb871f1",
+      "sha": "6bbd0bf5fe9a7eaf",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "46798adcb1583222",
+      "sha": "4231311b68652dca",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "f40e0a6129ec1100",
+      "sha": "73cc926188d997c6",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "2a156e24f3191f1d",
+      "sha": "6afe7a808cfabf34",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -3006,8 +3006,8 @@
       "date": "2026-10-17"
     },
     "/tools/feeder-loss-load-factor/": {
-      "sha": "05381a29239b10c6",
-      "date": "2026-10-17"
+      "sha": "4c83e403e8db69b7",
+      "date": "2026-12-08"
     },
     "/tools/feeder-tap-rule/": {
       "sha": "86ac5580c43cd0f8",
@@ -7514,12 +7514,16 @@
       "date": "2026-10-17"
     },
     "/tools/solar-azimuth-angle/": {
-      "sha": "ca73da387020be5b",
-      "date": "2026-10-17"
+      "sha": "6ff5eb4b29378d94",
+      "date": "2026-12-08"
     },
     "/tools/solar-egc-690-45/": {
       "sha": "1ccb948e3e64ff6e",
       "date": "2026-10-20"
+    },
+    "/tools/solar-payback/": {
+      "sha": "41bf7aee14518c84",
+      "date": "2026-12-08"
     },
     "/tools/solar-thermal-collector/": {
       "sha": "0d6217f6b28e883a",
@@ -8910,8 +8914,8 @@
       "date": "2026-10-17"
     },
     "/tools/vfd-energy-savings/": {
-      "sha": "3368ab62fa2a991a",
-      "date": "2026-10-17"
+      "sha": "4e36446327708bcf",
+      "date": "2026-12-08"
     },
     "/tools/vfd-reflected-wave/": {
       "sha": "ac3129761e373bc4",

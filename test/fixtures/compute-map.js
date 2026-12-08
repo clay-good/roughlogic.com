@@ -254,6 +254,7 @@ export const COMPUTE_MAP = {
   "epoxy-pour-volume": { module: "../../calc-cross.js", fn: "computeEpoxyPourVolume" },
   "fuel-economy-fillup": { module: "../../calc-cross.js", fn: "computeFuelEconomyFillup" },
   "upgrade-roi": { module: "../../calc-cross.js", fn: "computeUpgradeROI" },
+  "solar-payback": { module: "../../calc-cross.js", fn: "computeSolarPayback" },
   "trench-slope": { module: "../../calc-cross.js", fn: "computeTrenchSlope" },
   "rainwater-yield": { module: "../../calc-cross.js", fn: "computeRainwaterYield" },
   "rainwater-catchment-area": { module: "../../calc-cross.js", fn: "computeRainwaterCatchmentArea" },

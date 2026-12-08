@@ -8929,6 +8929,66 @@
    "kind": "question"
   },
   {
+   "term": "how long to pay back solar panels",
+   "target": "solar-payback",
+   "kind": "question"
+  },
+  {
+   "term": "how much can i save with solar",
+   "target": "solar-payback",
+   "kind": "question"
+  },
+  {
+   "term": "solar panel payback",
+   "target": "solar-payback",
+   "kind": "question"
+  },
+  {
+   "term": "is solar worth it",
+   "target": "solar-payback",
+   "kind": "question"
+  },
+  {
+   "term": "what is my break even price",
+   "target": "breakeven",
+   "kind": "question"
+  },
+  {
+   "term": "how many hours did i work this week",
+   "target": "timesheet",
+   "kind": "question"
+  },
+  {
+   "term": "how much does my commute cost per year",
+   "target": "mileage-cost",
+   "kind": "question"
+  },
+  {
+   "term": "what size pump to lift water 50 feet",
+   "target": "pump-tdh",
+   "kind": "question"
+  },
+  {
+   "term": "how many watts does a solar panel produce per day",
+   "target": "pv-energy-yield",
+   "kind": "question"
+  },
+  {
+   "term": "what size battery for my solar system",
+   "target": "off-grid-battery",
+   "kind": "question"
+  },
+  {
+   "term": "how much gas does my furnace use",
+   "target": "degree-day-energy",
+   "kind": "question"
+  },
+  {
+   "term": "how many circuits can a 100 amp panel handle",
+   "target": "service-load",
+   "kind": "question"
+  },
+  {
    "term": "how much does a hot tub weigh on a deck",
    "target": "heavy-object-floor-load",
    "kind": "question"

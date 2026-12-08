@@ -3681,3 +3681,65 @@ CROSS_RENDERERS["trip-time-speed"] = _simpleRendererG({
   ],
   compute: computeTripTimeSpeed,
 });
+
+// spec-v2042: home solar savings and payback. Year-1 kWh = kW x peak sun hours
+// x 365 x performance ratio (the PVWatts-style estimate pv-energy-yield uses);
+// each year's savings = that year's kWh (after panel degradation) x that
+// year's rate (after escalation); payback is when the running total passes the
+// net installed cost.
+// dims: in { dc_kw: M L^2 T^-3, psh: T, perf_ratio: dimensionless, cost_per_watt: dimensionless, incentive_pct: dimensionless, rate_kwh: dimensionless, rate_escalation_pct: dimensionless, degradation_pct: dimensionless, years: T } out: { year1_kwh: M L^2 T^-2, net_cost: dimensionless, year1_savings: dimensionless, simple_payback_years: T, payback_years: T, lifetime_savings: dimensionless, net_gain: dimensionless }
+export function computeSolarPayback({ dc_kw = 7, psh = 4.5, perf_ratio = 0.77, cost_per_watt = 3, incentive_pct = 0, rate_kwh = 0.16, rate_escalation_pct = 2.5, degradation_pct = 0.5, years = 25 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const kw = Number(dc_kw), h = Number(psh), pr = Number(perf_ratio), cpw = Number(cost_per_watt), inc = Number(incentive_pct), rate = Number(rate_kwh), esc = Number(rate_escalation_pct), deg = Number(degradation_pct), n = Number(years);
+  if (!(kw > 0 && kw <= 1000)) return { error: "System size must be more than 0 and at most 1,000 kW." };
+  if (!(h > 0 && h <= 10)) return { error: "Peak sun hours must be more than 0 and at most 10 per day." };
+  if (!(pr > 0 && pr <= 1)) return { error: "Performance ratio must be more than 0 and at most 1 (about 0.77)." };
+  if (!(cpw > 0 && cpw <= 20)) return { error: "Installed cost must be more than 0 and at most 20 dollars per watt." };
+  if (!(inc >= 0 && inc < 100)) return { error: "Incentives must be from 0 to below 100% of the cost." };
+  if (!(rate > 0 && rate <= 2)) return { error: "Electric rate must be more than 0 and at most 2 dollars per kWh." };
+  if (!(esc >= -10 && esc <= 20)) return { error: "Yearly rate change must be from -10% to 20%." };
+  if (!(deg >= 0 && deg <= 5)) return { error: "Panel degradation must be from 0% to 5% a year." };
+  if (!(Number.isInteger(n) && n >= 1 && n <= 50)) return { error: "Years to count must be a whole number from 1 to 50." };
+  const year1_kwh = kw * h * 365 * pr;
+  const net_cost = kw * 1000 * cpw * (1 - inc / 100);
+  const year1_savings = year1_kwh * rate;
+  const simple_payback_years = net_cost / year1_savings;
+  let cum = 0, payback_years = null;
+  for (let y = 1; y <= n; y++) {
+    const s = year1_kwh * Math.pow(1 - deg / 100, y - 1) * rate * Math.pow(1 + esc / 100, y - 1);
+    if (payback_years === null && cum + s >= net_cost - 1e-9) payback_years = y - 1 + (net_cost - cum) / s;
+    cum += s;
+  }
+  const lifetime_savings = cum;
+  const net_gain = lifetime_savings - net_cost;
+  if (![year1_kwh, net_cost, lifetime_savings].every(Number.isFinite)) return { error: "Solar math is not a finite value." };
+  return {
+    year1_kwh, net_cost, year1_savings, simple_payback_years, payback_years, lifetime_savings, net_gain,
+    verdict: payback_years === null ? "Does not pay back within " + n + " years" : "Pays back in about " + fmt(payback_years, 1) + " years",
+    note: "Year-one energy is the system size x the site's peak sun hours x 365 x a performance ratio for wiring, heat, dust and inverter losses (about 0.77; the PV energy yield calculator explains it). Each kWh is valued at your retail rate, which assumes full net metering: where the utility credits exported power at a lower rate, only the power you use as it is made saves the retail price, so the payback runs longer. Panels lose about 0.5% of output a year, and rates have risen 2 to 3% a year on average, which is why the year-by-year payback comes in shorter than cost / first-year savings. Enter incentives you are sure of as a percent of cost (tax credits and rebates change by year and place). Panels usually carry 25-year warranties; an inverter replacement around year 10 to 15 is not included. The installer's production estimate and your utility tariff govern.",
+  };
+}
+export const solarPaybackExample = { inputs: { dc_kw: 7, psh: 4.5, perf_ratio: 0.77, cost_per_watt: 3, incentive_pct: 0, rate_kwh: 0.16, rate_escalation_pct: 2.5, degradation_pct: 0.5, years: 25 } };
+CROSS_RENDERERS["solar-payback"] = _simpleRendererG({
+  citation: "Citation: PVWatts-style energy estimate (NREL), annual kWh = kW x peak sun hours x 365 x performance ratio; savings = kWh x retail rate with yearly degradation and rate change; payback when cumulative savings reach the net installed cost.",
+  example: solarPaybackExample.inputs,
+  fields: [
+    { key: "dc_kw", label: "System size (kW DC)", kind: "number", default: 7, attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "psh", label: "Peak sun hours per day (about 4 to 6)", kind: "number", default: 4.5, attrs: { step: "any", min: "0", max: "10" } },
+    { key: "perf_ratio", label: "Performance ratio (about 0.77)", kind: "number", default: 0.77, attrs: { step: "any", min: "0", max: "1" } },
+    { key: "cost_per_watt", label: "Installed cost ($ per watt)", kind: "number", default: 3, attrs: { step: "any", min: "0", max: "20" } },
+    { key: "incentive_pct", label: "Incentives and rebates (% of cost)", kind: "number", default: 0, attrs: { step: "any", min: "0", max: "99" } },
+    { key: "rate_kwh", label: "Electric rate ($ per kWh)", kind: "number", default: 0.16, attrs: { step: "any", min: "0", max: "2" } },
+    { key: "rate_escalation_pct", label: "Yearly rate increase (%)", kind: "number", default: 2.5, attrs: { step: "any", min: "-10", max: "20" } },
+    { key: "degradation_pct", label: "Panel output loss per year (%)", kind: "number", default: 0.5, attrs: { step: "any", min: "0", max: "5" } },
+    { key: "years", label: "Years to count", kind: "number", default: 25, attrs: { step: "1", min: "1", max: "50" } },
+  ],
+  outputs: [
+    { key: "v", id: "spb-out-v", label: "Payback", value: (r) => r.verdict + " (cost / first-year savings: " + fmt(r.simple_payback_years, 1) + " years)" },
+    { key: "e", id: "spb-out-e", label: "First year", value: (r) => fmt(r.year1_kwh, 0) + " kWh, saving $" + fmt(r.year1_savings, 2) },
+    { key: "c", id: "spb-out-c", label: "Net cost", value: (r) => "$" + fmt(r.net_cost, 0) },
+    { key: "l", id: "spb-out-l", label: "Savings over the years counted", value: (r) => "$" + fmt(r.lifetime_savings, 0) + " (net " + (r.net_gain < 0 ? "-$" + fmt(-r.net_gain, 0) : "$" + fmt(r.net_gain, 0)) + ")" },
+    { key: "n", id: "spb-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeSolarPayback,
+});

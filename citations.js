@@ -16492,6 +16492,18 @@ export const CITATIONS = {
       { name: "Not checked", value: "clear width, floor slope, opening force, threshold, hardware, doors in series, the route", source: "stated scope limit" },
     ],
   },
+  "solar-payback": {
+    formula: "year-1 kWh = kW x peak sun hours x 365 x performance ratio; net cost = kW x 1,000 x $/W x (1 - incentive %); year-y savings = year-1 kWh x (1 - degradation)^(y-1) x rate x (1 + escalation)^(y-1); payback = the year (interpolated) the running total reaches net cost; simple payback = net cost / year-1 savings.",
+    edition: "NREL PVWatts-style energy estimate with the project's own cash-flow arithmetic; every price, rate and loss is entered.",
+    freeAccess: "NREL PVWatts and its documentation are free at pvwatts.nrel.gov; the arithmetic is public.",
+    governance: GOVERNANCE.general,
+    editionNote: "Values every kWh at the retail rate (full net metering). Where exports are credited below retail, or incentives change by year and place, the installer's estimate and the utility tariff govern.",
+    assumptions: [
+      { name: "Performance ratio", value: "0.77, entered", source: "PVWatts default system losses (about 14%) plus inverter efficiency" },
+      { name: "Degradation", value: "0.5% a year, entered", source: "NREL PV degradation studies (median about 0.5%/yr); entered" },
+      { name: "Rate escalation", value: "2.5% a year, entered", source: "entered" },
+    ],
+  },
   "heavy-object-floor-load": {
     formula: "water lb = gal x 8.34; total = object + water + people x person weight; psf = total / (length x width); ratio = psf / design live load; within when psf <= design.",
     edition: "IRC 2024 Table R301.5 (minimum uniformly distributed live loads), the same values as IRC 2021.",

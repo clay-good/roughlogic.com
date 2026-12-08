@@ -1334,6 +1334,7 @@ export const RENDERER_MAP = {
   "tip-out": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "loan-payment": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "upgrade-roi": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
+  "solar-payback": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "mileage-cost": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "trip-time-speed": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },
   "overtime": { module: "../../calc-cross.js", exportName: "CROSS_RENDERERS" },

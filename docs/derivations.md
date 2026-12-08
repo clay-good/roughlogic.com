@@ -1954,6 +1954,7 @@ cross-check.
 | calc-cross.js | `computeRollingOffset` | `{ rise_in, roll_in, angle_deg }` | _ | _ | _ |
 | calc-cross.js | `computeSalesTax` | `{ state, subtotal, custom_rate_percent = null, as_of = "" }` | _ | _ | _ |
 | calc-cross.js | `computeSlopeFromLevel` | `{ value, from }` | _ | _ | _ |
+| calc-cross.js | `computeSolarPayback` | `{ dc_kw = 7, psh = 4.5, perf_ratio = 0.77, cost_per_watt = 3, incentive_pct =...` | _ | _ | _ |
 | calc-cross.js | `computeSwingFallGeometry` | `{ horizontal_offset_ft = 0, anchor_height_ft = 0, base_required_clearance_ft ...` | _ | _ | _ |
 | calc-cross.js | `computeTankVolume` | `{ orientation = "horizontal", linear_unit = "in", diameter = 0, length = 0, d...` | _ | _ | _ |
 | calc-cross.js | `computeTimeAndMaterials` | `{ hours, labor_rate_per_hour, material_cost, overhead_percent = 0, profit_per...` | _ | _ | _ |
@@ -4002,7 +4003,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2586.
+Row count: 2587.
 
 <!-- END function-corpus-v14 -->
 
@@ -4070,7 +4071,7 @@ spec-v14 §12.1) record the v6 source-stamp recheck row in
 [docs/v6-audit.md](v6-audit.md) rather than a formula derivation,
 per spec-v14 §13.1 second paragraph.
 
-### Group A Electrical (272 tiles)
+### Group A Electrical (273 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -4298,6 +4299,7 @@ per spec-v14 §13.1 second paragraph.
 | `solar-altitude-angle` | Solar Altitude / Winter-Design Sun Elevation | NOAA/ASHRAE solar geometry (Cooper's ...; dec = 23.45 sin(360 (284+355)/365) = -23.45; at solar noo... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `solar-azimuth-angle` | Solar Azimuth (Sun Compass Bearing) | NOAA / Duffie & Beckman solar geometr...; dec = 23.45; H = -45 deg; from-south gamma = atan2(cos23.... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `solar-egc-690-45` | PV Equipment Grounding Conductor (NEC 690.45) | NFPA; 20 A OCPD -> 12 AWG copper EGC (above the 14 AWG floor) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
+| `solar-payback` | Home Solar Savings and Payback | first-principles (PVWatts-style kWh e...; 7 kW x 4.5 h x 365 x 0.77 = 8,853.1 kWh; $21,000 net; $1,... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `solar-time-correction` | Clock Time to Solar Time (Equation of Time and Longitude) | Duffie and Beckman; Example 1.5.1: Madison, Wisconsin (L = 89.4 W, standard m... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `speaker-70v-line` | 70-Volt Distributed Speaker Line | constant-voltage distributed audio pr...; sixteen 8 W taps (128 W) on a 200 W amp at 20% headroom -... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `splice-loss-mismatch` | Fusion Splice Loss from Fiber and Geometry Mismatch | Project (first-principles); splicer and fiber data and acceptance standards govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
@@ -6506,6 +6508,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2331. Fixture-covered or reference-cadence: 2331 / 2331.
+Tile count: 2332. Fixture-covered or reference-cadence: 2332 / 2332.
 
 <!-- END tile-index-v14 -->

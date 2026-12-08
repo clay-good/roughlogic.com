@@ -434,17 +434,17 @@ than sitting here misinforming a reader for three months.
 
 | Figure | Live |
 | --- | --- |
-| Calculators (tiles) in `TOOLS` | **2331 live tiles** |
+| Calculators (tiles) in `TOOLS` | **2332 live tiles** |
 | Active catalog groups | **21 live groups** |
 | `calc-*.js` modules | **123 live calc modules** |
-| Sitemap URLs (one per tile, one per group hub, home, catalog hub, corrections log) | **2356 live sitemap URLs** |
+| Sitemap URLs (one per tile, one per group hub, home, catalog hub, corrections log) | **2357 live sitemap URLs** |
 
 ### Gates
 
 | Figure | Live |
 | --- | --- |
 | Static gates in the `npm run lint` chain | **70 live lint gates** |
-| Unit-test suite files under `test/unit/` | **1657 live unit suites** |
+| Unit-test suite files under `test/unit/` | **1658 live unit suites** |
 | Playwright spec files under `test/integration/` | **30 live integration specs** |
 
 CI defines three jobs. `test` (lint, unit tests, data-integrity

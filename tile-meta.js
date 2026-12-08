@@ -281,7 +281,7 @@ const _TILES = [
 
   ["unit-converter", "G"], ["material-cost", "G"], ["markup", "G"],
   ["time-and-materials", "G"], ["sales-tax", "G"], ["tip-out", "G"],
-  ["loan-payment", "G"], ["upgrade-roi", "G"], ["mileage-cost", "G"], ["trip-time-speed", "G"],
+  ["loan-payment", "G"], ["upgrade-roi", "G"], ["solar-payback", "A"], ["mileage-cost", "G"], ["trip-time-speed", "G"],
   ["overtime", "G"], ["hourly-to-salary", "G"], ["debt-payoff-time", "G"], ["hose-fill-time", "G"], ["epoxy-pour-volume", "G"], ["fuel-economy-fillup", "G"], ["per-diem", "G"], ["geometry", "G"],
   ["dilution", "G"], ["slope-from-level", "G"], ["haversine", "G"],
   ["trench-slope", "G"], ["niosh-lifting", "G"], ["heat-stress", "G"],

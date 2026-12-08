@@ -378,4 +378,6 @@ export const SIGNED_INPUTS = [
   "flat-surface-heat-loss::amb_f",
   // spec-v1996: a cooling airstream's temperature difference is negative (Q < 0 removes heat).
   "sensible-heat-airflow::dt_f",
+  // spec-v2042: electric rates can fall year to year (guarded to -10%).
+  "solar-payback::rate_escalation_pct",
 ];
