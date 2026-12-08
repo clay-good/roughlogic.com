@@ -1892,6 +1892,51 @@ export async function answerQuery({ query } = {}) {
       return { ...out, status: "OK", query: q, name: byId.get("percent-of").name, via: "registry" };
     }
   }
+  // "What size generator to run a 3500 watt ac": one load's running watts,
+  // and its starting (surge) watts when written. A motor starts at two to
+  // three times its running watts and that surge sizes the generator, so a
+  // motor load without one is asked for, never guessed; a heating or lighting
+  // load starts at its running watts (2026-12-08).
+  // A fuel, wiring or derating question about a generator is not this one.
+  if (/\bgenerator\b/i.test(q) && !/\b(fuel|gallons?|gal|gph|hours?|runtime|run\s*time|last|tank|propane|diesel|gasoline|wire|wiring|conductor|breaker|amps?|transfer|altitude|derate|cost)\b/i.test(q) && byId.get("generator-sizing")) {
+    const W = String.raw`(\d[\d,]*(?:\.\d+)?)\s*(k)?(?:w\b|watts?\b|kw\b)`;
+    const watt = (m) => Number(m[1].replace(/,/g, "")) * (m[2] || /kw\b/i.test(m[0]) ? 1000 : 1);
+    // Most specific first: "starting watts of 9000" / "starting 2000 watts",
+    // then "9000 starting watts", then "6 kw surge".
+    const S = "(?:starting|start-up|startup|surge|peak)";
+    const N = String.raw`(\d[\d,]*(?:\.\d+)?)\s*(k)?`;
+    const surgeAt = [
+      new RegExp(`${S}\\s+watts?\\s*(?:of|is|at|=)?\\s*${N}(?:w|watts?|kw)?\\b`, "i"),
+      new RegExp(`${S}\\s*(?:of|is|at|=)?\\s*${W}`, "i"),
+      new RegExp(`(\\d[\\d,]*(?:\\.\\d+)?)\\s*(k)?(?:w\\s+)?${S}\\s+(?:watts?|w)\\b`, "i"),
+      new RegExp(`${W}\\s*(?:of\\s+)?${S}`, "i"),
+    ].map((re) => q.match(re)).find(Boolean);
+    const rest = surgeAt ? q.replace(surgeAt[0], " ") : q;
+    // "3,500 running watts" names its own number; otherwise every number
+    // with a watt unit is a running load.
+    const named = rest.match(new RegExp(`${N}(?:w\\s+)?running\\s+(?:watts?|w)\\b|running\\s+watts?\\s*(?:of|is|at|=)?\\s*${N}`, "i"));
+    const runs = named ? [named[1] !== undefined ? named : [named[0], named[3], named[4]]] : [...rest.matchAll(new RegExp(W, "gi"))];
+    if (runs.length === 1) {
+      const running = watt(runs[0]);
+      const surge = surgeAt ? watt(surgeAt) : null;
+      const resistive = /\b(heater|heat|lights?|lighting|toaster|kettle|oven|stove|range|dryer|iron|coffee|hair\s*dryer|electric\s+blanket|griddle|slow\s+cooker)\b/i.test(q);
+      const starting = surge !== null ? surge : resistive ? running : null;
+      const tool = byId.get("generator-sizing");
+      if (starting === null) {
+        return {
+          status: "MISSING_INPUTS", query: q, id: tool.id, name: tool.name,
+          inputs: { running_watts: running },
+          missing: [{ key: "starting_watts", label: "Starting (surge) watts", unit: "W" }],
+          message: `A motor load such as an air conditioner, pump, compressor or refrigerator starts at two to three times its ${running.toLocaleString("en-US")} running watts, and that surge sizes the generator. ` +
+            "Give the starting watts from the nameplate or manual (or its locked-rotor amps x volts), e.g. \"3500 running watts and 9000 starting watts\".",
+        };
+      }
+      const out = await run({ id: tool.id, inputs: { items: [{ name: "Load", running_watts: running, starting_watts: Math.max(starting, running) }] } });
+      if (out && out.result && !out.result.error) {
+        return { ...out, status: "OK", query: q, name: tool.name, via: "registry" };
+      }
+    }
+  }
   const ranked = await search({ query: q, limit: 3 });
   const results = (ranked && ranked.results) || [];
   // Corroboration is only ever asked of ONE tile, so which one it asks about
