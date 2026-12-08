@@ -290,11 +290,17 @@ export function normalizeQuery(query) {
   // The weight of a nominal size is lumber's weight: "weight of 50 2x6"
   // ranked rebar first, the size being a digit-led token with no coverage
   // (2026-12-08). Only beside a weight word: "2x4 studs" stays a wall.
-  const lumberWeight = /\b(?:2x(?:4|6|8|10|12)|4x4)s?\b/.test(raw) && /\b(?:weigh|weighs|weight|heavy)\b/.test(raw) ? " lumber" : "";
+  const lumberWeight = /\b(?:2x(?:4|6|8|10|12)|4x4)(?:x\d+)?s?\b/.test(raw) && /\b(?:weigh|weighs|weight|heavy)\b/.test(raw) ? " lumber" : "";
   // "20% of $85", "30 percent off 80": a percent of a number (spec-v2050).
   // So is a tip on a bill: "18% tip on $85", "tip on 85 dollars at 18 percent".
   const percentOf = /\d\s*(?:%|percent|pct)\s+(?:of|off)\s+\$?\d|\d\s*(?:%|percent)\s+tip\s+(?:on|for)\b|\btip\s+(?:on|for)\s+(?:an?\s+)?\$?\d/.test(raw) ? " percent of a number" : "";
-  for (const tok of tokenize(raw.replace(/(\d)\s*(?:percent|pct)\b/g, "$1%") + lumberWeight + percentOf, false)) {
+  // A nominal size with its length, "2x4x8", is one token no alias holds;
+  // split it into the size and the length so "2x4" ranks (2026-12-08).
+  // "12 by 15" is written "12x15" too; one form, so "square feet in a 12 by
+  // 15 room" reaches the alias "12x15" already did (2026-12-08).
+  const sized = raw.replace(/\b(\d+(?:\.\d+)?)\s+by\s+(\d+(?:\.\d+)?)\b/g, "$1x$2")
+    .replace(/\b(\d{1,2}x\d{1,2})x(\d{1,2})\b/g, "$1 $2 ft");
+  for (const tok of tokenize(sized.replace(/(\d)\s*(?:percent|pct)\b/g, "$1%") + lumberWeight + percentOf, false)) {
     const mapped = TOKEN_SYNONYMS.get(tok);
     const expanded = mapped == null ? [tok] : Array.isArray(mapped) ? mapped : [mapped];
     for (const t of expanded) {

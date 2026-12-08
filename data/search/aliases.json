@@ -8929,6 +8929,86 @@
    "kind": "question"
   },
   {
+   "term": "what size beam for a span",
+   "target": "header-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "beam size for a span",
+   "target": "header-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "how big a beam do i need",
+   "target": "header-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "gallons per minute from a pipe",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "how much water can a pipe flow",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "how many blocks for a",
+   "target": "masonry-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many concrete blocks for a",
+   "target": "masonry-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many cinder blocks for a wall",
+   "target": "masonry-count",
+   "kind": "question"
+  },
+  {
+   "term": "feet of baseboard",
+   "target": "trim-linear-footage",
+   "kind": "question"
+  },
+  {
+   "term": "baseboard for a room",
+   "target": "trim-linear-footage",
+   "kind": "question"
+  },
+  {
+   "term": "how much baseboard do i need",
+   "target": "trim-linear-footage",
+   "kind": "question"
+  },
+  {
+   "term": "square feet in a room",
+   "target": "square-footage",
+   "kind": "question"
+  },
+  {
+   "term": "weight of 2x4 studs",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of 2x4",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of 2x6",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much do studs weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
    "term": "square feet of drywall",
    "target": "drywall",
    "kind": "question"
@@ -121180,7 +121260,7 @@
  },
  {
   "term": "how long to fill",
-  "target": "water-supply-duration",
+  "target": "hose-fill-time",
   "kind": "question"
  },
  {

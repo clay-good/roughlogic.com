@@ -74,6 +74,8 @@
     {"term":"how long should a drain field be","target":"septic-drainfield","kind":"question"},
     {"term":"how long should a leach field be","target":"septic-drainfield","kind":"question"},
     {"term":"how many gpm does a house need","target":"wsfu-demand","kind":"question"},
+    {"term":"gallons per minute from a pipe","target":"pipe-velocity","kind":"question"},
+    {"term":"how much water can a pipe flow","target":"pipe-velocity","kind":"question"},
     {"term":"inch pipe flow","target":"pipe-velocity","kind":"question"},
     {"term":"gpm through a","target":"pipe-velocity","kind":"question"},
     {"term":"inch pex pipe carry","target":"pipe-velocity","kind":"question"},

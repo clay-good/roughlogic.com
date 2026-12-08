@@ -62920,9 +62920,12 @@ test("bounds: spec-v2017 computeConductorSizeForAmps pins the 40 A / 8 AWG examp
 import { computeAmpsWattsKva as _awk2018 } from "../../calc-elecdesign.js";
 test("bounds: spec-v2018 computeAmpsWattsKva pins 5,000 W at 240 V and the error seams", () => {
   assert.ok(Math.abs(_awk2018({}).amps - 5000 / 240) < 1e-12);
-  for (const bad of [{ phase: "two" }, { volts: 0 }, { power_factor: 0 }, { power_factor: 1.1 }, { watts: -1 }, { watts: 0 }, { amps: 10 }]) {
+  for (const bad of [{ phase: "two" }, { volts: 0 }, { power_factor: 0 }, { power_factor: 1.1 }, { watts: -1 }, { watts: 0 }, { amps: 10, watts: 5000 }]) {
     assert.ok("error" in _awk2018(bad), JSON.stringify(bad));
   }
+  // Amps alone solves the watts; the 5,000 W example applies only when none
+  // of the three is given (2026-12-08).
+  assert.equal(_awk2018({ amps: 10, volts: 120 }).watts, 1200);
 });
 
 import { computeHoseFillTime as _hft2019 } from "../../calc-cross.js";

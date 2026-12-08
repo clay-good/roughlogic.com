@@ -1133,14 +1133,19 @@ ELECDESIGN_RENDERERS["conductor-size-for-amps"] = _simpleRenderer({
 // dims: in { phase: dimensionless, volts: M L^2 T^-3 I^-1, power_factor: dimensionless, amps: I, watts: M L^2 T^-3, kva: M L^2 T^-3 } out: { amps: I, watts: M L^2 T^-3, kva: M L^2 T^-3, kvar: M L^2 T^-3 }
 export function computeAmpsWattsKva({ phase = "single", volts = 240, power_factor = 1, amps = 0, watts = 5000, kva = 0 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  // The 5,000 W default is the worked example, for a call that gives none of
+  // the three. A call that gives amps or kVA and leaves watts out wants watts
+  // solved: "12 amps at 120 volts" was refused as two given (2026-12-08).
+  const _a = arguments[0] || {};
+  const W = (_a.watts === undefined || _a.watts === null) && (amps > 0 || kva > 0) ? 0 : watts;
   if (phase !== "single" && phase !== "three") return { error: "Phase must be single or three." };
   if (!(volts > 0) || volts > 50000) return { error: "Voltage must be above 0 and at most 50,000 V." };
   if (!(power_factor > 0) || power_factor > 1) return { error: "Power factor must be above 0 and at most 1." };
-  if ([amps, watts, kva].some((v) => v < 0)) return { error: "Amps, watts, and kVA cannot be negative." };
-  const given = [amps, watts, kva].filter((v) => v > 0).length;
+  if ([amps, W, kva].some((v) => v < 0)) return { error: "Amps, watts, and kVA cannot be negative." };
+  const given = [amps, W, kva].filter((v) => v > 0).length;
   if (given !== 1) return { error: "Enter exactly one of amps, watts, or kVA (leave the other two at 0)." };
   const k = phase === "three" ? Math.sqrt(3) : 1;
-  const va = amps > 0 ? k * volts * amps : watts > 0 ? watts / power_factor : kva * 1000;
+  const va = amps > 0 ? k * volts * amps : W > 0 ? W / power_factor : kva * 1000;
   const out_amps = va / (k * volts);
   const out_watts = va * power_factor;
   const out_kva = va / 1000;

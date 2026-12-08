@@ -394,7 +394,9 @@ export function computeDeckBoardTakeoff({ deck_width_ft = 0, deck_length_ft = 0,
   const L = Number(deck_length_ft) || 0;
   const face = Number(board_face_width_in) || 0;
   const gap = Number(gap_in) || 0;
-  const spacing = Number(joist_spacing_in) || 0;
+  // A blank spacing is the 16 in the page fills (whenBlank); the agent door
+  // sends a blank box as null, which skips the parameter default (2026-12-08).
+  const spacing = joist_spacing_in == null || joist_spacing_in === "" ? 16 : Number(joist_spacing_in) || 0;
   const waste = Number(waste_pct) || 0;
   if (!(W > 0)) return { error: "Deck width must be positive (ft)." };
   if (!(L > 0)) return { error: "Deck length must be positive (ft)." };

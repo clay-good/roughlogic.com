@@ -1885,7 +1885,7 @@ export async function answerQuery({ query } = {}) {
   const tipA = q.match(new RegExp(`${lead}(?:a\\s+)?${per}\\s+tip\\s+(?:on|for)\\s+(?:a\\s+)?${num}(?:\\s+(?:bill|check|meal|tab))?\\s*\\??$`, "i"));
   const tipB = q.match(new RegExp(`${lead}(?:the\\s+)?tip\\s+(?:on|for)\\s+(?:a\\s+)?${num}(?:\\s+(?:bill|check|meal|tab))?\\s+at\\s+${per}\\s*\\??$`, "i"));
   const tip = tipA ? [tipA[1], tipA[2]] : tipB ? [tipB[2], tipB[1]] : null;
-  const pct = tip ? [null, ...tip] : q.match(/^(?:what(?:'s|\s+is)\s+|how\s+much\s+is\s+|calculate\s+|find\s+)?(-?\d+(?:\.\d+)?)\s*(?:%|percent|pct)\s+(?:of|off)\s+\$?(-?\d[\d,]*(?:\.\d+)?)\s*\??$/i);
+  const pct = tip ? [null, ...tip] : q.match(/^(?:what(?:'s|\s+is)\s+|how\s+much\s+is\s+|calculate\s+|find\s+)?(-?\d+(?:\.\d+)?)\s*(?:%|percent|pct)\s+(?:of|off)\s+\$?(-?\d[\d,]*(?:\.\d+)?)(?:\s*(?:dollars?|bucks))?\s*\??$/i);
   if (pct && byId.get("percent-of")) {
     const out = await run({ id: "percent-of", inputs: { percent: Number(pct[1]), number: Number(pct[2].replace(/,/g, "")) } });
     if (out && out.result && !out.result.error) {

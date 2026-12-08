@@ -36,6 +36,8 @@ test("round trip: amps -> watts -> amps returns the input", () => {
 });
 
 test("exactly one of amps, watts, or kVA", () => {
-  assert.match(compute({ amps: 10 }).error, /exactly one/);
+  assert.match(compute({ amps: 10, watts: 5000 }).error, /exactly one/);
+  // Amps alone solves the watts; the 5,000 W example is for a call with none.
+  assert.equal(compute({ amps: 10, volts: 120 }).watts, 1200);
   assert.match(compute({ watts: 0 }).error, /exactly one/);
 });
