@@ -81,6 +81,11 @@ const REWRITES = [
   // An electricity price is quoted in cents: "$0.15 per kwh" is 15 cents
   // per kWh (2026-11-23). Only a per-kWh price; other per-unit prices stay out.
   [/\$\s*(\d*\.?\d+)\s*(?:\/|per\s+)\s*kwh\b/g, (m, n) => `${Number((Number(n) * 100).toPrecision(12))} cents per kwh`],
+  // "a sandbox 6x6 by 1 foot" is a 6x6 sandbox 1 foot deep (2026-12-08).
+  [/\b(sandbox|bed|pond|pit|hole|trench|patio|slab|pad)\s+(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s+(?:by|x)\s+(\d+(?:\.\d+)?)\s*(foot|feet|ft|inch(?:es)?|in)\b/gi,
+    (m, w, a, b, d, u) => `${a}x${b} ${w} ${d} ${u} deep`],
+  // "$3.50 a gallon" is a price per gallon (2026-12-08: mileage-cost left it).
+  [/\$\s*(\d+(?:\.\d+)?)\s+(?:a|an|each)\s+(gallon|gal)\b/gi, (m, n, u) => `$${n} per ${u}`],
   // "$250,000" is 250000 dollars. A leading $ hid the number's unit, so a money
   // field (usd) could not take it by unit (2026-11-15). Only a bare amount: "$3.50
   // per gallon" and "$/ft" stay as written, since a rate is not a sum of money.
@@ -164,6 +169,8 @@ const REWRITES = [
     // A wall too thick for a stick is a wall's sides: "a 10x8 wall", not a
     // "2x6 wall" (2026-12-08).
     (/^\s+walls?\b/.test(str.slice(at + m.length)) && Math.min(w, d) >= 5 ? m :
+    // ...nor after a surface: "a sandbox 6x6 by 1 foot" is in feet (2026-12-08).
+    /\b(?:slab|patio|pad|deck|floor|room|shed|yard|lawn|garden|sandbox|bed|pond|pool|garage|driveway)s?\s+(?:is\s+|of\s+)?$/i.test(str.slice(0, at)) ? m :
     Number(w) <= NOMINAL_LUMBER_MAX_IN && Number(d) <= NOMINAL_LUMBER_MAX_IN
       ? `nominal width ${w} in nominal depth ${d} in`
       : m)],

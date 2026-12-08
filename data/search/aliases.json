@@ -8929,6 +8929,21 @@
    "kind": "question"
   },
   {
+   "term": "triangle with sides and included angle",
+   "target": "triangle-sas",
+   "kind": "question"
+  },
+  {
+   "term": "sides and included angle",
+   "target": "triangle-sas",
+   "kind": "question"
+  },
+  {
+   "term": "watts does a volt amp load draw",
+   "target": "ohms-law",
+   "kind": "question"
+  },
+  {
    "term": "what size pump for",
    "target": "pump-sizing",
    "kind": "question"
