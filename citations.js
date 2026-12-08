@@ -27115,6 +27115,17 @@ export const CITATIONS = {
       { name: "Waste", value: "10% on studs and plates", source: "estimating practice" },
     ],
   },
+  "lime-rate": {
+    formula: "product tons/acre = recommendation (tons/acre at 100% neutralizing value) / (neutralizing value % / 100); lb per 1,000 sq ft = tons/acre x 2,000 / 43.56; lb = rate x area / 1,000; bags = ceil(lb / bag weight).",
+    edition: "Cornell University NRCCA Study Resources, Competency Area 5 (Soil pH and Liming), PO 42 \"Calculate lime application rates to meet lime requirements\", read 2026-12-07: lime rate = 100 x rate for 100% ENV / ENV of material; 1.5 tons/acre at ENV 70.3 = 2.1 tons/acre. Mississippi State University Extension P3762, \"Agricultural Limestone's Neutralizing Value\" (Oldham and Jones; reviewed by Bryant), read 2026-12-07: 2 tons / 0.75 = 2.67 tons/acre at RNV 75; 2 tons / 0.66 = 3.03 at RNV 66.",
+    freeAccess: "Free at nrcca.cals.cornell.edu and extension.msstate.edu.",
+    governance: GOVERNANCE.general,
+    editionNote: "Labs name the neutralizing value differently (ECCE, ENV, RNV, CCE) and may base the recommendation on an assumed value below 100% (MSU P3762); the soil-test report governs. Penn State's \"Soil Acidity and Aglime\" states most recommendations are on a 100% calcium carbonate equivalent basis.",
+    assumptions: [
+      { name: "Recommendation basis", value: "100% neutralizing value unless the report states otherwise", source: "Cornell NRCCA PO 42; Penn State Extension" },
+      { name: "Bag weight", value: "50 lb unless entered", source: "common bag size" },
+    ],
+  },
   "lawn-seed-rate": {
     formula: "seed (lb) = area_ft2 / 1,000 x seeding rate (lb per 1,000 sq ft) x share of the full rate / 100; lb per acre = applied rate x 43.56; bags = ceil(seed / bag weight).",
     edition: "Extension new-lawn seeding rates by name: Purdue Turfgrass Science AY-25-W; Penn State Extension, Turfgrass Seed and Seed Mixtures; Ohio State Buckeye Turf; University of Maryland Extension. Overseeding at about half rate: University of Nebraska-Lincoln Extension; Missouri Botanical Garden.",

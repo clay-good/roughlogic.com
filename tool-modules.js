@@ -1369,6 +1369,7 @@ export const TOOL_MODULES = (() => {
     "dressing-percentage", "reference-et0",
     "lawn-fertilizer-rate",
     "lawn-seed-rate",
+    "lime-rate",
   ]);
   // spec-v1717..v1726: the air quality and emissions bench (Group G). Two
   // threads: the REGULATORY number is rarely the one a plant tracks (potential

@@ -1020,3 +1020,50 @@ FARMPRODUCTION_RENDERERS["lawn-seed-rate"] = _r({
   ],
   compute: computeLawnSeedRate,
 });
+
+// ===================== spec-v2021: lime product rate from a soil test =====================
+// A soil-test lime recommendation is stated for a 100% neutralizing value (CCE,
+// ECCE, ENV or RNV, depending on the lab), so the product rate is the
+// recommendation divided by the product's neutralizing value as a fraction:
+// Cornell NRCCA CA5 PO 42 (1.5 tons at ENV 70.3 = 2.1 tons/acre) and Mississippi
+// State P3762 (2 tons at RNV 75 = 2.67 tons/acre). 1 ton/acre = 2,000 / 43.56 lb
+// per 1,000 sq ft.
+// dims: in { rec_tons_per_acre: dimensionless, neutralizing_value_pct: dimensionless, area_ft2: L^2, bag_weight_lb: M } out: { product_tons_per_acre: dimensionless, product_lb_per_1000: M, product_lb: M, bags_exact: dimensionless, bags: dimensionless }
+export function computeLimeRate({ rec_tons_per_acre = 2, neutralizing_value_pct = 80, area_ft2 = 5000, bag_weight_lb = 50 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const R = Number(rec_tons_per_acre), V = Number(neutralizing_value_pct), A = Number(area_ft2), bag = Number(bag_weight_lb);
+  if (!(R > 0)) return { error: "The soil-test lime recommendation must be positive (tons per acre at 100% neutralizing value)." };
+  if (R > 10) return { error: "A recommendation above 10 tons per acre is outside this calculator; check the soil-test report." };
+  if (!(V > 0)) return { error: "The product's neutralizing value (ECCE, ENV, RNV or CCE, %) must be positive." };
+  if (V > 120) return { error: "No liming material is above about 110% neutralizing value (pure dolomite is 109% CCE)." };
+  if (!(A > 0)) return { error: "Area must be positive (sq ft)." };
+  if (A > 10000000) return { error: "An area over 10,000,000 sq ft is outside this calculator." };
+  if (!(bag > 0) || bag > 100) return { error: "Bag weight must be above 0 and at most 100 lb." };
+  const product_tons_per_acre = R / (V / 100);
+  const product_lb_per_1000 = product_tons_per_acre * 2000 / 43.56;
+  const product_lb = product_lb_per_1000 * A / 1000;
+  const bags_exact = product_lb / bag;
+  const bags = Math.ceil(bags_exact - 1e-9);
+  if (![product_tons_per_acre, product_lb_per_1000, product_lb, bags_exact].every(Number.isFinite)) return { error: "Lime math is not a finite value." };
+  return {
+    product_tons_per_acre, product_lb_per_1000, product_lb, bags_exact, bags,
+    note: "Product rate = the soil-test recommendation / (the product's neutralizing value / 100). The recommendation is for lime of 100% neutralizing value; the product's value is on the bag or the quarry's analysis as ECCE, ENV, RNV or CCE. Cornell's example: 1.5 tons per acre with ENV 70.3 is 2.1 tons of that limestone per acre. Some labs base the recommendation on an assumed value below 100%; check the report before dividing. 1 ton per acre is 45.9 lb per 1,000 sq ft.",
+  };
+}
+export const limeRateExample = { inputs: { rec_tons_per_acre: 1.5, neutralizing_value_pct: 70.3, area_ft2: 5000, bag_weight_lb: 50 } };
+FARMPRODUCTION_RENDERERS["lime-rate"] = _r({
+  citation: "Citation: product rate = soil-test recommendation (tons per acre at 100% neutralizing value) / (product neutralizing value / 100). Cornell NRCCA Study Resources, Competency Area 5, PO 42 \"Calculate lime application rates\" (1.5 tons at ENV 70.3 = 2.1 tons/acre), and Mississippi State University Extension P3762 \"Agricultural Limestone's Neutralizing Value\" (2 tons at RNV 75 = 2.67 tons/acre). The soil-test report governs.",
+  example: limeRateExample.inputs,
+  fields: [
+    { key: "rec_tons_per_acre", label: "Soil-test lime recommendation (tons per acre at 100% neutralizing value)", kind: "number", default: 2, attrs: { step: "any", min: "0", max: "10" } },
+    { key: "neutralizing_value_pct", label: "Product neutralizing value (ECCE, ENV, RNV or CCE, %)", kind: "number", default: 80, attrs: { step: "any", min: "0", max: "120" } },
+    { key: "area_ft2", label: "Area (sq ft)", kind: "number", default: 5000, attrs: { step: "any", min: "0" } },
+    { key: "bag_weight_lb", label: "Bag weight (lb)", kind: "number", default: 50, attrs: { step: "any", min: "0", max: "100" } },
+  ],
+  outputs: [
+    { key: "r", id: "lmr-out-r", label: "Product rate", value: (r) => fmt(r.product_tons_per_acre, 2) + " tons per acre (" + fmt(r.product_lb_per_1000, 1) + " lb per 1,000 sq ft)" },
+    { key: "t", id: "lmr-out-t", label: "Product for the area", value: (r) => fmt(r.product_lb, 0) + " lb, " + fmt(r.bags_exact, 2) + " bags (buy " + r.bags + ")" },
+    { key: "n", id: "lmr-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeLimeRate,
+});

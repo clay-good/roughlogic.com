@@ -500,6 +500,8 @@
     {"term":"how much snow can my roof hold","target":"roof-snow-ice-weight","kind":"question"},
     {"term":"how many yards of dirt in a dump truck","target":"dump-truck-loads","kind":"question"},
     {"term":"how long before i can drive on new concrete","target":"concrete-strength-gain","kind":"question"},
+    {"term":"how many people fit in a tent","target":"occupant-load","kind":"question"},
+    {"term":"how many chairs fit in a room","target":"occupant-load","kind":"question"},
     {"term":"how much argon do i need","target":"shielding-gas-runtime","kind":"question"},
     {"term":"how many studs for a 20 foot wall","target":"wood-stud-wall-takeoff","kind":"question"},
     {"term":"what size header for a 6 foot opening","target":"header-sizing","kind":"question"},

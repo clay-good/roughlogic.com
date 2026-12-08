@@ -62940,3 +62940,12 @@ test("bounds: spec-v2020 computeEpoxyPourVolume pins 950.4 in^3 and the error se
     assert.ok("error" in _epv2020(bad), JSON.stringify(bad));
   }
 });
+
+import { computeLimeRate as _lmr2021 } from "../../calc-farmproduction.js";
+test("bounds: spec-v2021 computeLimeRate pins 2.5 tons/acre and the error seams", () => {
+  assert.ok(Math.abs(_lmr2021({}).product_tons_per_acre - 2.5) < 1e-12);
+  assert.strictEqual(_lmr2021({}).bags, 12);
+  for (const bad of [{ rec_tons_per_acre: 0 }, { rec_tons_per_acre: 10.1 }, { neutralizing_value_pct: 0 }, { neutralizing_value_pct: 121 }, { area_ft2: 0 }, { area_ft2: 1e8 }, { bag_weight_lb: 0 }, { bag_weight_lb: 101 }]) {
+    assert.ok("error" in _lmr2021(bad), JSON.stringify(bad));
+  }
+});

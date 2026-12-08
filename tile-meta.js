@@ -1551,6 +1551,7 @@ const _TILES = [
   // spec-v1995: lawn fertilizer product rate (calc-farmproduction.js).
   ["lawn-fertilizer-rate", "L"],
   ["lawn-seed-rate", "L"],
+  ["lime-rate", "L"],
   // spec-v1996: sensible heat of an airstream (calc-hvacairside.js).
   ["sensible-heat-airflow", "C"],
   // spec-v1997: appliance electricity use and cost (calc-electricalanalysis.js).

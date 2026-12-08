@@ -8929,6 +8929,61 @@
    "kind": "question"
   },
   {
+   "term": "how many people fit in a tent",
+   "target": "occupant-load",
+   "kind": "question"
+  },
+  {
+   "term": "how many chairs fit in a room",
+   "target": "occupant-load",
+   "kind": "question"
+  },
+  {
+   "term": "how many speakers do i need",
+   "target": "ceiling-speaker-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "how much fuel does a boat use",
+   "target": "engine-fuel-burn-gph",
+   "kind": "question"
+  },
+  {
+   "term": "anchor rope length",
+   "target": "anchor-rode-scope",
+   "kind": "question"
+  },
+  {
+   "term": "how many trees can i plant",
+   "target": "plant-spacing-count",
+   "kind": "question"
+  },
+  {
+   "term": "how much lime for my lawn",
+   "target": "lime-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how much lime do i need",
+   "target": "lime-rate",
+   "kind": "question"
+  },
+  {
+   "term": "lime per acre",
+   "target": "lime-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how much lime per 1000 sq ft",
+   "target": "lime-rate",
+   "kind": "question"
+  },
+  {
+   "term": "ecce lime rate",
+   "target": "lime-rate",
+   "kind": "question"
+  },
+  {
    "term": "how much resin for a river table",
    "target": "epoxy-pour-volume",
    "kind": "question"
