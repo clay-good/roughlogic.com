@@ -890,6 +890,14 @@ export function queryFill(query, rows, opts) {
         if (keys.length > 1 && counted.length === 1) keys = counted;
       }
       if (keys.length === 1 && Number.isInteger(Number(qty.value)) && Number(qty.value) >= 0) backOf.set(qi, { cut: 0, keys, count: true, dimension: false });
+      // "a 250000 loan": a bare number before "loan" or "mortgage" is the sum
+      // the tile's one dollar field of that name asks for (2026-12-08; only
+      // "loan of 250000" filled it before). Only those nouns: in "percent 100
+      // taxable income 5000000" the word after 100 names the NEXT field.
+      else if (!keys.length && /^(?:loan|mortgage)s?$/.test(raw) && Number(qty.value) >= 0) {
+        const money = numberRows.filter((r) => rowUnit(r) === "usd" && (termsByRow.get(r.d).has(noun) || termsByRow.get(r.d).has(raw))).map((r) => r.d);
+        if (money.length === 1) backOf.set(qi, { cut: 0, keys: money, dimension: false });
+      }
       return;
     }
     const next = quantities[qi + 1];

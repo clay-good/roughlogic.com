@@ -515,7 +515,7 @@ export const BESPOKE_LABELS = {
   "loader-production": {"bucket_cap_lcy":"Heaped bucket capacity (loose cy)","fill_factor":"Bucket fill factor","cycle_min":"Dig-dump cycle time (min)","eff_min_per_hr":"Working minutes per hour","hours_per_day":"Productive hours per day"},
   "loan-amortization": {"principal":"Principal (USD)","annual_rate_pct":"Annual rate (percent)","term_months":"Term (months)","extra_principal":"Extra principal per month (USD, optional)","first_payment_date":"First payment date (YYYY-MM-DD or MM/DD/YYYY, optional; dates the schedule)"},
   "loan-limits": {"state":"State (2-letter, e.g., CA)","county_fips":"County FIPS (5-digit, optional)","county_name":"County name (optional)"},
-  "loan-payment": {"principal":"Principal ($)","apr_percent":"APR (%)","term_months":"Term (months)"},
+  "loan-payment": {"principal":"Loan amount, principal ($)","apr_percent":"APR (%)","term_months":"Term (months)"},
   "log-limb-weight": {"butt_dia_in":"Butt (large end) diameter (in)","top_dia_in":"Top (small end) diameter (in)","length_ft":"Length (ft)","species":"Species (green density)"},
   "loop-signal-scaling": {"signal_ma":"Loop signal (mA)","range_low":"Range low (value at 4 mA)","range_high":"Range high (value at 20 mA)"},
   "loop-voltage-budget": {"supply_v":"Loop supply (Vdc)","transmitter_min_v":"Transmitter minimum voltage (V)","load_resistance_ohms":"Load / sense resistor (ohms)","wire_resistance_ohms":"Wire (both conductors, out and back) + barrier resistance (ohms)"},

@@ -284,7 +284,10 @@ export function normalizeQuery(query) {
   const raw = query.trim().toLowerCase();
   const tokens = [];
   const seen = new Set();
-  for (const tok of tokenize(raw, false)) {
+  // "6.5 percent" is the number's unit, the same as "6.5%", whose sign the
+  // tokenizer drops; left in, "percent" ranked a loan question as debt-to-
+  // income (2026-12-08). A "percent" with no number before it stays a word.
+  for (const tok of tokenize(raw.replace(/(\d)\s*(?:percent|pct)\b/g, "$1%"), false)) {
     const mapped = TOKEN_SYNONYMS.get(tok);
     const expanded = mapped == null ? [tok] : Array.isArray(mapped) ? mapped : [mapped];
     for (const t of expanded) {

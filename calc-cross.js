@@ -989,7 +989,7 @@ export const haversineExample = {
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 export function renderLoanPayment(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: payment = P*r / (1 - (1+r)^-n) with r = APR/12.";
-  const P = makeNumber("Principal ($)", "lp-p", { step: "any", min: "0" });
+  const P = makeNumber("Loan amount, principal ($)", "lp-p", { step: "any", min: "0" });
   const apr = makeNumber("APR (%)", "lp-a", { step: "any", min: "0" });
   const n = makeNumber("Term (months)", "lp-n", { step: "1", min: "1" });
   for (const f of [P, apr, n]) inputRegion.appendChild(f.wrap);
