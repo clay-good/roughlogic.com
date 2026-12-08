@@ -5016,3 +5016,86 @@ PLUMBING_RENDERERS["faucet-drip-waste"] = _v23SimpleRenderer({
   ],
   compute: computeFaucetDripWaste,
 });
+
+// spec-v2043: aquarium water volume and filled weight from its outside
+// dimensions. Water = inside length x inside width x (height - bottom glass -
+// gap below the rim) / 231 cu in per gallon; glass = bottom + four sides at
+// 156 lb per cu ft (soda-lime glass, about 2.5 g/cc).
+// dims: in { length_in: L, width_in: L, height_in: L, glass_thickness_in: L, freeboard_in: L } out: { gallons: L^3, nominal_gallons: L^3, liters: L^3, water_lb: M, glass_lb: M, filled_lb: M }
+export function computeAquariumVolume({ length_in = 48, width_in = 13, height_in = 21, glass_thickness_in = 0.25, freeboard_in = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const L = Number(length_in), W = Number(width_in), H = Number(height_in), g = Number(glass_thickness_in), f = Number(freeboard_in);
+  if (!(L > 0 && L <= 600 && W > 0 && W <= 600 && H > 0 && H <= 600)) return { error: "Outside length, width and height must each be more than 0 and at most 600 in." };
+  if (!(g >= 0 && g <= 3)) return { error: "Glass thickness must be from 0 to 3 in." };
+  if (!(f >= 0)) return { error: "Water gap below the rim cannot be negative." };
+  if (!(L > 2 * g && W > 2 * g)) return { error: "Glass thickness is too large for the tank's length or width." };
+  const depth = H - g - f;
+  if (!(depth > 0)) return { error: "Water depth must be positive: the glass and the gap below the rim use up the whole height." };
+  const CU_IN_PER_GAL = 231, LB_PER_GAL = 8.34, GLASS_LB_PER_CU_IN = 156 / 1728;
+  const gallons = (L - 2 * g) * (W - 2 * g) * depth / CU_IN_PER_GAL;
+  const nominal_gallons = L * W * H / CU_IN_PER_GAL;
+  const liters = gallons * 3.785411784;
+  const water_lb = gallons * LB_PER_GAL;
+  const glass_cu_in = L * W * g + 2 * L * (H - g) * g + 2 * (W - 2 * g) * (H - g) * g;
+  const glass_lb = glass_cu_in * GLASS_LB_PER_CU_IN;
+  const filled_lb = water_lb + glass_lb;
+  return {
+    gallons, nominal_gallons, liters, water_lb, glass_lb, filled_lb,
+    note: "Gallons = inside length x inside width x water depth / 231 cubic inches per gallon. Tanks are sold by a nominal size close to the outside dimensions, so the water actually in one is about 10% less once the glass and the gap below the rim come out; dose medicine and size heaters and filters on the real figure. A gallon of water weighs 8.34 lb, and the glass adds its share (here at 156 lb per cubic foot); gravel, rock, the stand and the lid come on top, which is why a filled tank needs a stand rated for it and a floor that can take the load (the hot tub, aquarium or piano floor load calculator checks the floor).",
+  };
+}
+export const aquariumVolumeExample = { inputs: { length_in: 48, width_in: 13, height_in: 21, glass_thickness_in: 0.25, freeboard_in: 1 } };
+PLUMBING_RENDERERS["aquarium-volume"] = _v23SimpleRenderer({
+  citation: "Citation: volume arithmetic (231 cubic inches per US gallon, 8.34 lb per gallon of water) and soda-lime glass at about 156 lb per cubic foot (2.5 g/cc).",
+  example: aquariumVolumeExample.inputs,
+  fields: [
+    { key: "length_in", label: "Outside length (in)", kind: "number", default: 48, attrs: { step: "any", min: "0", max: "600" } },
+    { key: "width_in", label: "Outside width, front to back (in)", kind: "number", default: 13, attrs: { step: "any", min: "0", max: "600" } },
+    { key: "height_in", label: "Outside height (in)", kind: "number", default: 21, attrs: { step: "any", min: "0", max: "600" } },
+    { key: "glass_thickness_in", label: "Glass thickness (in; 0 for a rough figure)", kind: "number", default: 0.25, attrs: { step: "any", min: "0", max: "3" } },
+    { key: "freeboard_in", label: "Gap from the water to the rim (in)", kind: "number", default: 1, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "g", id: "aqv-out-g", label: "Water in the tank", value: (r) => fmt(r.gallons, 1) + " gal (" + fmt(r.liters, 0) + " L); nominal size about " + fmt(r.nominal_gallons, 0) + " gal" },
+    { key: "w", id: "aqv-out-w", label: "Filled weight", value: (r) => fmt(r.filled_lb, 0) + " lb: water " + fmt(r.water_lb, 0) + " lb, glass " + fmt(r.glass_lb, 0) + " lb (gravel and stand extra)" },
+    { key: "n", id: "aqv-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeAquariumVolume,
+});
+
+// spec-v2044: flexible pond liner size. The liner has to run down one side,
+// across the bottom and up the other, so each dimension is the pond's length
+// (or width) plus twice the deepest depth, plus an edge overlap on both sides
+// to anchor under stone or soil.
+// dims: in { pond_length_ft: L, pond_width_ft: L, max_depth_ft: L, overlap_ft: L } out: { liner_length_ft: L, liner_width_ft: L, liner_area_sqft: L^2 }
+export function computePondLinerSize({ pond_length_ft = 10, pond_width_ft = 8, max_depth_ft = 2, overlap_ft = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const L = Number(pond_length_ft), W = Number(pond_width_ft), D = Number(max_depth_ft), o = Number(overlap_ft);
+  if (!(L > 0 && L <= 1000 && W > 0 && W <= 1000)) return { error: "Pond length and width must each be more than 0 and at most 1,000 ft." };
+  if (!(D > 0 && D <= 50)) return { error: "Deepest depth must be more than 0 and at most 50 ft." };
+  if (!(o >= 0 && o <= 10)) return { error: "Overlap at each edge must be from 0 to 10 ft." };
+  const liner_length_ft = L + 2 * D + 2 * o;
+  const liner_width_ft = W + 2 * D + 2 * o;
+  const liner_area_sqft = liner_length_ft * liner_width_ft;
+  return {
+    liner_length_ft, liner_width_ft, liner_area_sqft,
+    note: "Measure the pond's longest length and widest width at the top, and its deepest point. The liner has to go down one side, across the bottom and back up, so each side of the liner is the pond dimension plus twice the deepest depth, plus an overlap of about 1 to 2 ft on each edge to tuck under stones or soil. This is one rectangular sheet for any shape, including curves and shelves, because the deepest depth already covers the longest path. Buy the next stock size up, lay an underlayment of the same size beneath it, and fill the pond before trimming the edge.",
+  };
+}
+export const pondLinerSizeExample = { inputs: { pond_length_ft: 10, pond_width_ft: 8, max_depth_ft: 2, overlap_ft: 1 } };
+PLUMBING_RENDERERS["pond-liner-size"] = _v23SimpleRenderer({
+  citation: "Citation: liner geometry (first principles): liner side = pond side + 2 x deepest depth + 2 x edge overlap; area = length x width.",
+  example: pondLinerSizeExample.inputs,
+  fields: [
+    { key: "pond_length_ft", label: "Pond length at the top (ft)", kind: "number", default: 10, attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "pond_width_ft", label: "Pond width at the top (ft)", kind: "number", default: 8, attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "max_depth_ft", label: "Deepest depth (ft)", kind: "number", default: 2, attrs: { step: "any", min: "0", max: "50" } },
+    { key: "overlap_ft", label: "Overlap at each edge (ft, 1 to 2)", kind: "number", default: 1, attrs: { step: "any", min: "0", max: "10" } },
+  ],
+  outputs: [
+    { key: "s", id: "pls-out-s", label: "Liner size", value: (r) => fmt(r.liner_length_ft, 1) + " x " + fmt(r.liner_width_ft, 1) + " ft" },
+    { key: "a", id: "pls-out-a", label: "Liner area", value: (r) => fmt(r.liner_area_sqft, 0) + " sq ft (same size underlayment)" },
+    { key: "n", id: "pls-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computePondLinerSize,
+});

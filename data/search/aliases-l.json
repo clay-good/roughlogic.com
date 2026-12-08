@@ -117,6 +117,8 @@
     {"term":"how much water does a lawn need","target":"irrigation-zone-runtime","kind":"question"},
     {"term":"how many tomato plants per square foot","target":"plant-spacing-count","kind":"question"},
     {"term":"how many plants fit in a garden bed","target":"plant-spacing-count","kind":"question"},
+    {"term":"how much soil for a planter","target":"mulch-topsoil-volume","kind":"question"},
+    {"term":"how many bags of potting soil","target":"mulch-topsoil-volume","kind":"question"},
     {"term":"how many acres can i mow per hour","target":"sprayer-field-capacity","kind":"question"},
     {"term":"acres per hour mowing","target":"sprayer-field-capacity","kind":"question"},
     {"term":"field capacity acres per hour","target":"sprayer-field-capacity","kind":"question"},

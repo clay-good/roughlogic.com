@@ -16492,6 +16492,27 @@ export const CITATIONS = {
       { name: "Not checked", value: "clear width, floor slope, opening force, threshold, hardware, doors in series, the route", source: "stated scope limit" },
     ],
   },
+  "aquarium-volume": {
+    formula: "gallons = (L - 2t) x (W - 2t) x (H - t - gap) / 231; nominal = L x W x H / 231; liters = gal x 3.78541; water lb = gal x 8.34; glass cu in = L x W x t + 2 x L x (H - t) x t + 2 x (W - 2t) x (H - t) x t; glass lb = cu in x 156 / 1,728; filled = water + glass.",
+    edition: "Volume and weight arithmetic (the project's own); 231 cubic inches per US gallon is the statutory definition, and soda-lime glass is about 2.5 g/cc (156 lb per cubic foot).",
+    freeAccess: "The definitions are public (NIST Handbook 44 Appendix C for the gallon).",
+    governance: GOVERNANCE.general,
+    editionNote: "Uses outside dimensions and an entered glass thickness; acrylic tanks are lighter (about 74 lb per cubic foot). Gravel, rock, the stand and the lid are not included.",
+    assumptions: [
+      { name: "Glass density", value: "156 lb per cubic foot", source: "soda-lime glass, about 2.5 g/cc" },
+      { name: "Water", value: "8.34 lb per US gallon", source: "water at about 60 F" },
+    ],
+  },
+  "pond-liner-size": {
+    formula: "liner length = pond length + 2 x deepest depth + 2 x overlap; liner width = pond width + 2 x deepest depth + 2 x overlap; area = length x width.",
+    edition: "Liner geometry (the project's own arithmetic); dimensions and overlap are entered.",
+    freeAccess: "The arithmetic is public; liner makers publish the same rule.",
+    governance: GOVERNANCE.general,
+    editionNote: "One rectangular sheet covers any outline because the deepest depth bounds the longest path; shelves and curves need no extra.",
+    assumptions: [
+      { name: "Edge overlap", value: "1 ft each edge, entered (1 to 2 ft common)", source: "entered" },
+    ],
+  },
   "solar-payback": {
     formula: "year-1 kWh = kW x peak sun hours x 365 x performance ratio; net cost = kW x 1,000 x $/W x (1 - incentive %); year-y savings = year-1 kWh x (1 - degradation)^(y-1) x rate x (1 + escalation)^(y-1); payback = the year (interpolated) the running total reaches net cost; simple payback = net cost / year-1 savings.",
     edition: "NREL PVWatts-style energy estimate with the project's own cash-flow arithmetic; every price, rate and loss is entered.",

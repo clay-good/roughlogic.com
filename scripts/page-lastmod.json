@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "87160a0cd3318394",
+      "sha": "27bd3b3ebc33dde9",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "bc2e691d39165175",
+      "sha": "f32f5448182fd67a",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "f89b79b6a261b2d5",
+      "sha": "e75c68a9f116b439",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "608f710f86db4a7e",
+      "sha": "0fb52834955bd66f",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "fe6233c7885816a8",
+      "sha": "1c65ffd68621fb58",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "5d624e0f84f2947a",
+      "sha": "d53cf076c7994840",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "e2dcef3dfb78de70",
+      "sha": "97a38404a5afdea8",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "091dbfd25df07255",
+      "sha": "5a9aa531c92b93a9",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "af2a9562a7ef8191",
+      "sha": "9a548b7e6b623d20",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "7a2f965f573ae2e6",
+      "sha": "249775f86be22855",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "82ab1f9ad2cc5c30",
+      "sha": "a48bb1937d171a20",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "4c7761aa466f7407",
+      "sha": "b4ccc32149fd3d8e",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "1f425e4098641b6c",
+      "sha": "b344cbef2d9ca64b",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "605944178be486a2",
+      "sha": "911c0fd11b207e5f",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "1ed71a977ea42039",
+      "sha": "dd86ced2d7f12536",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "7999f40799b7d777",
+      "sha": "ddf3f55198cc1114",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "c65fc6f3b95ad4c5",
+      "sha": "21ae47f532bec002",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "e023f475f7b13a1a",
+      "sha": "7d0771935449c7f4",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "75fb581ac7b53d7d",
+      "sha": "ea53ac95601b50c8",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "ede318f99523c82f",
+      "sha": "ca5a09c0ba7bac4b",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "6bbd0bf5fe9a7eaf",
+      "sha": "6df9a24c6cc3b07d",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "4231311b68652dca",
+      "sha": "d8a66c8a67107e7d",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "73cc926188d997c6",
+      "sha": "ebdf6df512d38da8",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "6afe7a808cfabf34",
+      "sha": "d0ab467fa0fa9c73",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -332,6 +332,10 @@
     "/tools/approach-delta-t/": {
       "sha": "bbbf35b7e19a45ec",
       "date": "2026-10-17"
+    },
+    "/tools/aquarium-volume/": {
+      "sha": "505953208db1780b",
+      "date": "2026-12-08"
     },
     "/tools/arc-flash-screen/": {
       "sha": "d1a80c3a40559cf3",
@@ -4494,8 +4498,8 @@
       "date": "2026-10-17"
     },
     "/tools/lift-station-outage-storage/": {
-      "sha": "62fb3c66ffc3e7fe",
-      "date": "2026-10-17"
+      "sha": "78fcc6f3899c41d1",
+      "date": "2026-12-08"
     },
     "/tools/lifting-lug-design/": {
       "sha": "b252f2a8d6acdc15",
@@ -5805,6 +5809,10 @@
       "sha": "69c542da6d6fb67a",
       "date": "2026-10-17"
     },
+    "/tools/pond-liner-size/": {
+      "sha": "aea81a56002c9979",
+      "date": "2026-12-08"
+    },
     "/tools/pool-alkalinity-adjust/": {
       "sha": "01cc7bb1553a5a46",
       "date": "2026-10-17"
@@ -5854,8 +5862,8 @@
       "date": "2026-10-17"
     },
     "/tools/pool-salt-dose/": {
-      "sha": "bf3d84985b71cfff",
-      "date": "2026-10-17"
+      "sha": "d02ed5103639b248",
+      "date": "2026-12-08"
     },
     "/tools/pool-tile-coping-perimeter/": {
       "sha": "c69adce90513d2cd",
@@ -8738,8 +8746,8 @@
       "date": "2026-12-08"
     },
     "/tools/two-source-blend/": {
-      "sha": "38c49b007350bdcb",
-      "date": "2026-10-17"
+      "sha": "e5c191fcfe5b376c",
+      "date": "2026-12-08"
     },
     "/tools/two-stage-interstage-pressure/": {
       "sha": "fec3d9714462d572",
@@ -9178,8 +9186,8 @@
       "date": "2026-10-17"
     },
     "/tools/wet-well-cycle-time/": {
-      "sha": "6c5acfeb683a0265",
-      "date": "2026-10-17"
+      "sha": "72dd052b2beff45d",
+      "date": "2026-12-08"
     },
     "/tools/wh-expansion-tank/": {
       "sha": "51f40f331d3547fe",

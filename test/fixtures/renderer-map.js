@@ -251,6 +251,8 @@ export const RENDERER_MAP = {
   "household-water-use": { module: "../../calc-plumbing.js", exportName: "PLUMBING_RENDERERS" },
   "shower-hot-water-time": { module: "../../calc-plumbing.js", exportName: "PLUMBING_RENDERERS" },
   "faucet-drip-waste": { module: "../../calc-plumbing.js", exportName: "PLUMBING_RENDERERS" },
+  "aquarium-volume": { module: "../../calc-plumbing.js", exportName: "PLUMBING_RENDERERS" },
+  "pond-liner-size": { module: "../../calc-plumbing.js", exportName: "PLUMBING_RENDERERS" },
   "water-heater-input": { module: "../../calc-plumbing.js", exportName: "PLUMBING_RENDERERS" },
   "wh-expansion-tank": { module: "../../calc-plumbing.js", exportName: "PLUMBING_RENDERERS" },
   "sanitary-dfu": { module: "../../calc-plumbing.js", exportName: "PLUMBING_RENDERERS" },

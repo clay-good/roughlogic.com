@@ -63145,3 +63145,17 @@ test("bounds: spec-v2042 computeSolarPayback pins $21,000 net and the error seam
     assert.ok("error" in _spb2042(bad), JSON.stringify(bad));
   }
 });
+
+import { computeAquariumVolume as _aqv2043, computePondLinerSize as _pls2044 } from "../../calc-plumbing.js";
+test("bounds: spec-v2043 computeAquariumVolume pins 50.8 gal and the error seams", () => {
+  assert.equal(Math.round(_aqv2043({}).gallons * 10) / 10, 50.8);
+  for (const bad of [{ length_in: 0 }, { width_in: 601 }, { height_in: 0 }, { glass_thickness_in: -0.1 }, { glass_thickness_in: 4 }, { freeboard_in: -1 }, { height_in: 1 }, { width_in: 0.4 }]) {
+    assert.ok("error" in _aqv2043(bad), JSON.stringify(bad));
+  }
+});
+test("bounds: spec-v2044 computePondLinerSize pins 16 x 14 ft and the error seams", () => {
+  assert.equal(_pls2044({}).liner_area_sqft, 224);
+  for (const bad of [{ pond_length_ft: 0 }, { pond_width_ft: 1001 }, { max_depth_ft: 0 }, { max_depth_ft: 51 }, { overlap_ft: -1 }, { overlap_ft: 11 }]) {
+    assert.ok("error" in _pls2044(bad), JSON.stringify(bad));
+  }
+});

@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2332,
-  "covered_count": 2281,
+  "total_tiles": 2334,
+  "covered_count": 2283,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -60,6 +60,7 @@
     "antimicrobial-dilution",
     "appliance-energy-cost",
     "approach-delta-t",
+    "aquarium-volume",
     "arc-flash-screen",
     "arc-rated-clothing-selection",
     "arrhenius-equation",
@@ -1392,6 +1393,7 @@
     "polygon-miter",
     "polymeric-sand-bags",
     "pon-split-loss-budget",
+    "pond-liner-size",
     "pool-alkalinity-adjust",
     "pool-bonding-680-26",
     "pool-calcium-hardness-dose",

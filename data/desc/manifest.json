@@ -9,7 +9,7 @@
     {
       "file": "a.json",
       "name": "Tile descriptions after the opening sentence, a runtime shard (generated)",
-      "gzip_size_bytes": 20371
+      "gzip_size_bytes": 20462
     },
     {
       "file": "b.json",
@@ -84,7 +84,7 @@
     {
       "file": "p.json",
       "name": "Tile descriptions after the opening sentence, p runtime shard (generated)",
-      "gzip_size_bytes": 42647
+      "gzip_size_bytes": 42717
     },
     {
       "file": "q.json",
@@ -133,7 +133,7 @@
     }
   ],
   "hashes": {
-    "a.json": "37805b1261e35fc2ca6325303f9368f8834ddddf415d850226572259a580bbb3",
+    "a.json": "f9ba8a85ce6da4135e84faa7c76618996918363fcca0c1c13b2ec0cf1ac3d85e",
     "b.json": "c3abc99803b711b2162df896d923d84082a2193d40658f89628d76b4ab6618fe",
     "c.json": "01b533ce556a131bd26445f9c40b3fe1823fa119af729e60c34247752f440d8f",
     "d.json": "0a50ff0db42a4e80f11b7da38c8f0a01cf6f943a66bff8c4ebbc717027156aa7",
@@ -148,7 +148,7 @@
     "m.json": "9d63b87efce42633e55341d60967b040ce7947165b531b5961e228ab528e32e2",
     "n.json": "e2ae0436152f5f7f44abd8b30c8a71d2a8dd78505798d4741f260728c1842551",
     "o.json": "d61f0064b6371561e933c719893d6075da6ba7752ff67b47e6f1f8a433bad323",
-    "p.json": "ba805f3b2fa7df715ed0d07a69ab0f5c5241f2bd4c07254439fd4a806357487e",
+    "p.json": "588fa50cc6fcc17e95357a745986c6c3bb95fabf7218506764fecf0abfb5eb50",
     "q.json": "a83d9062334d0d6fd4ff7ddffcbf0778411f275d092c331e78c04f57565af3a7",
     "r.json": "0a4eec4d490c9c466a9c8aefea7fe44d5cd9986ba71826230408f083c71453e1",
     "s.json": "f95facca05a8c68c69360f028bbae8c823896e66aebf64e9c6721449175dc3f1",

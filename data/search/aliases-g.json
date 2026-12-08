@@ -143,6 +143,7 @@
     {"term":"btu to tons","target":"unit-converter","kind":"question"},
     {"term":"what size well pump","target":"pump-tdh","kind":"question"},
     {"term":"hourly to salary","target":"hourly-to-salary","kind":"question"},
+    {"term":"how big a pond pump do i need","target":"pump-tdh","kind":"question"},
     {"term":"how many hours did i work this week","target":"timesheet","kind":"question"},
     {"term":"how much does my commute cost per year","target":"mileage-cost","kind":"question"},
     {"term":"what size pump to lift water 50 feet","target":"pump-tdh","kind":"question"},
