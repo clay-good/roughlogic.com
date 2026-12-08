@@ -23,3 +23,9 @@ test("the four date boxes answer the same for 12/08/2026 and 2026-12-08", () => 
   same((d) => computeSolarTimes({ lat_deg: 40, lon_deg: -105, date_iso: d, tz_offset_hours: -7 }), "6/21/2026", "2026-06-21");
   assert.ok("error" in compute1031Timeline({ sale_close_iso: "13/45/2026" }), "an impossible US date is still refused");
 });
+
+test("magnetic declination's date reads MM/DD/YYYY the same as ISO", async () => {
+  const { decimalYearFromIso } = await import("../../calc-field.js");
+  assert.equal(decimalYearFromIso("7/2/2026"), decimalYearFromIso("2026-07-02"));
+  assert.ok(Number.isNaN(decimalYearFromIso("2/30/2026")), "an impossible US date is still refused");
+});

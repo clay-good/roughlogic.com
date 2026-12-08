@@ -783,7 +783,7 @@ export function renderCodonTable(inputRegion, outputRegion, citationEl) {
 // dims: in { value: dimensionless, from_base: dimensionless, to_base: dimensionless } out: { converted: dimensionless, decimal_value: dimensionless, from_base: dimensionless, to_base: dimensionless }
 export function computeBaseConvert({ value, from_base, to_base }) {
   // Until 2026-10-14 a numeric 0 read as blank ("Enter a value to convert.").
-  const v = String(value == null ? "" : value).trim();
+  let v = String(value == null ? "" : value).trim();
   if (v.length === 0) return { error: "Enter a value to convert." };
   // Base 2.5 was floored to 2 without a word until 2026-11-15.
   if (!Number.isInteger(Number(from_base)) || !Number.isInteger(Number(to_base))) return { error: "Bases must be whole numbers from 2 to 36." };
@@ -791,6 +791,10 @@ export function computeBaseConvert({ value, from_base, to_base }) {
   const toB = Math.floor(Number(to_base));
   if (!Number.isFinite(fromB) || fromB < 2 || fromB > 36) return { error: "Source base must be 2-36." };
   if (!Number.isFinite(toB) || toB < 2 || toB > 36) return { error: "Target base must be 2-36." };
+  // A 0x / 0b / 0o prefix is read only when it names the source base
+  // (added 2026-12-08); in base 16, "0b1" is the hex number 0B1, not binary.
+  const _pfx = { 16: "x", 2: "b", 8: "o" }[fromB];
+  if (_pfx) { const pm = new RegExp("^([-+]?)0" + _pfx + "(?=[0-9a-z])", "i").exec(v); if (pm) v = pm[1] + v.slice(pm[0].length); }
   // Validate digits against the source base.
   const valid = new RegExp("^[-+]?[0-9a-zA-Z]+$");
   const digits = v.replace(/^[-+]/, "").toLowerCase();

@@ -35,7 +35,7 @@ export const CURATED_INPUT_LABELS = {
     lat_deg: "Latitude (deg, -90 to 90)",
     lon_deg: "Longitude (deg, -180 to 180)",
     alt_km: "Altitude (km above WGS84 ellipsoid, optional)",
-    date: "Date (YYYY-MM-DD)",
+    date: "Date (YYYY-MM-DD or MM/DD/YYYY)",
   },
   // Reading list: a run of backsights and foresights, not two scalars.
   "differential-leveling": { bs: "Backsight readings (ft)", fs: "Foresight readings (ft)" },

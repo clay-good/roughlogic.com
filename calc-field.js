@@ -918,6 +918,7 @@ function wmmSchmidtK(n, m) {
 //  fractional year count (dimensionless per the §7.1 count
 //  convention) used as the WMM secular-variation epoch offset.)
 export function decimalYearFromIso(iso) {
+  iso = usDateToIso(iso);
   if (typeof iso !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return NaN;
   const d = new Date(iso + "T00:00:00Z");
   if (Number.isNaN(d.getTime())) return NaN;
@@ -1103,7 +1104,7 @@ function renderMagneticDeclination(inputRegion, outputRegion, citationEl) {
   const lon = makeNumber("Longitude (deg, -180 to 180)", "md-lon", { step: "any", min: "-180", max: "180" });
   const alt = makeNumber("Altitude (km above WGS84 ellipsoid, optional)", "md-alt", { step: "any" });
   const dateWrap = document.createElement("div"); dateWrap.className = "field";
-  const dateLab = document.createElement("label"); dateLab.htmlFor = "md-date"; dateLab.textContent = "Date (YYYY-MM-DD)";
+  const dateLab = document.createElement("label"); dateLab.htmlFor = "md-date"; dateLab.textContent = "Date (YYYY-MM-DD or MM/DD/YYYY)";
   const dateInput = document.createElement("input"); dateInput.type = "text"; dateInput.id = "md-date"; dateInput.autocomplete = "off";
   dateWrap.appendChild(dateLab); dateWrap.appendChild(dateInput);
   const bearing = makeNumber("Bearing (deg, 0-360, optional)", "md-bearing", { step: "any", min: "0", max: "360" });
@@ -1144,7 +1145,7 @@ function renderMagneticDeclination(inputRegion, outputRegion, citationEl) {
     const alt_km = Number(alt.input.value) || 0;
     const date_iso = dateInput.value || new Date().toISOString().slice(0, 10);
     const decimal_year = decimalYearFromIso(date_iso);
-    if (!Number.isFinite(decimal_year)) { clearOuts("Date must be YYYY-MM-DD."); return; }
+    if (!Number.isFinite(decimal_year)) { clearOuts("Date must be YYYY-MM-DD or MM/DD/YYYY."); return; }
     const r = computeWMM({ lat_deg, lon_deg, alt_km, decimal_year, coefficients }); stepsFor(outputRegion, inputRegion, ["lat_deg", "lon_deg", "alt_km", "decimal_year", "coefficients"], r);
     if (r.error) { clearOuts(r.error); return; }
     outs.d.textContent = fmt(r.D, Math.abs(r.D - 0) < 0.005 && r.D !== 0 ? 4 : 2) + " deg " + (r.D >= 0 ? "(east)" : "(west)");

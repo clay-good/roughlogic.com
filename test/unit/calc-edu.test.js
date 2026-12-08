@@ -732,3 +732,15 @@ test("number text: thousands separators and written-out powers of ten read as nu
   }
   assert.ok("error" in computeSigFigs({ value: "1,20" }));
 });
+
+test("base converter: a 0x / 0b / 0o prefix that matches the source base is read, not refused", async () => {
+  const { computeBaseConvert } = await import("../../calc-edu.js");
+  assert.equal(computeBaseConvert({ value: "0xFF", from_base: 16, to_base: 10 }).converted, "255");
+  assert.equal(computeBaseConvert({ value: "0XFF", from_base: 16, to_base: 2 }).converted, "11111111");
+  assert.equal(computeBaseConvert({ value: "0b1010", from_base: 2, to_base: 10 }).converted, "10");
+  assert.equal(computeBaseConvert({ value: "-0o17", from_base: 8, to_base: 10 }).converted, "-15");
+  // A prefix for another base is still a bad digit: 0x in base 2 is not stripped.
+  assert.ok("error" in computeBaseConvert({ value: "0x101", from_base: 2, to_base: 10 }));
+  // In base 16, 0b1 is the hex number 0B1 (177), not a binary prefix.
+  assert.equal(computeBaseConvert({ value: "0b1", from_base: 16, to_base: 10 }).converted, "177");
+});
