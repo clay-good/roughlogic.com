@@ -1323,6 +1323,17 @@ export const CITATIONS = {
     ],
   },
 
+  "led-resistor": {
+    formula: "R = (supply - n x Vf) / I; standard R = next E12 value up (1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2 x 10^k); I actual = (supply - n x Vf) / standard R; P = I^2 R; rating = next of 1/8, 1/4, 1/2, 1, 2, 3, 5, 10 W at or above 2 P.",
+    edition: "Ohm's law (first principles); preferred resistor values from IEC 60063 (E12 series), by name.",
+    freeAccess: "The arithmetic is public and the E12 values are printed in every resistor catalog; the LED's forward voltage and current come from its datasheet.",
+    governance: GOVERNANCE.general,
+    editionNote: "Rounding up keeps the current at or below the target. A 2x wattage margin is common practice for a resistor that runs cool. Each parallel LED needs its own resistor.",
+    assumptions: [
+      { name: "Forward voltage", value: "2.0 V (red), entered from the datasheet; white or blue about 3.0 to 3.3 V", source: "LED datasheet" },
+      { name: "Wattage margin", value: "resistor rated at 2x its dissipation", source: "common electronics practice" },
+    ],
+  },
   "shower-hot-water-time": {
     formula: "hot share = (shower - cold) / (tank - cold); hot gpm = shower gpm x hot share; usable = tank x usable %; minutes = usable / (hot gpm - recovery gph / 60), unlimited when recovery keeps up; showers = minutes / shower length.",
     edition: "Mixing energy balance (the project's own derivation); showerhead maximum 2.5 gpm per 10 CFR 430.32; the usable share and recovery are entered.",

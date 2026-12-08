@@ -2046,6 +2046,7 @@ export const RENDERER_MAP = {
   "counterweight-arbor-load": { module: "../../calc-stage.js", exportName: "STAGE_RENDERERS" },
   "led-tape-run": { module: "../../calc-stage.js", exportName: "STAGE_RENDERERS" },
   "led-tape-max-run": { module: "../../calc-stage.js", exportName: "STAGE_RENDERERS" },
+  "led-resistor": { module: "../../calc-stage.js", exportName: "STAGE_RENDERERS" },
   "line-array-splay": { module: "../../calc-stageproduction.js", exportName: "STAGEPRODUCTION_RENDERERS" },
   "delay-tower-alignment": { module: "../../calc-stageproduction.js", exportName: "STAGEPRODUCTION_RENDERERS" },
   "cardioid-sub-array": { module: "../../calc-stageproduction.js", exportName: "STAGEPRODUCTION_RENDERERS" },

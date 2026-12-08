@@ -1699,7 +1699,7 @@ export const TOOL_MODULES = (() => {
     // spec-v542
     "counterweight-arbor-load",
     // spec-v543
-    "led-tape-run", "led-tape-max-run",
+    "led-tape-run", "led-tape-max-run", "led-resistor",
   ]);
   // spec-v1863: the spec-v1364..v1376 production-systems band split from
   // calc-stage.js before that module reached its gzip cap.

@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "5ac650f22d0a3f42",
+      "sha": "7d6137a40cea41a2",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "862ea8d9fd8e0904",
+      "sha": "f0018387b8a984a0",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "692a20c622d2d72d",
+      "sha": "1542eb44fc62534f",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "361e13cc6a2d3782",
+      "sha": "ec4b32cbc2e79997",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "a3beac963fc50288",
+      "sha": "c64ab66cb1d10496",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "637d61eb5ffafd74",
+      "sha": "2ea2abda00995557",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "a6d767ae9f4f7003",
+      "sha": "f5a0338561233142",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "c6f99843d973acc3",
+      "sha": "6fb66b925a014244",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "5c2dce7f3aa71442",
+      "sha": "c55493f94ae26897",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "ae6f56dfeffd245c",
+      "sha": "4b8e5fe691790f56",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "038f432dadedd18f",
+      "sha": "01404a0e6623e688",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "8e2352a5657814b9",
+      "sha": "6f0d053acbd36eae",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "1b76a88c8609101d",
+      "sha": "c65c376e73e8a148",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "461964cc405a5a30",
+      "sha": "135ece89361127b2",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "a8d4327b44f6402a",
+      "sha": "bc5c3f700e8faa46",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "cab090648d9abb49",
+      "sha": "e1479e646c941ffd",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "5e1122d0a97e66a8",
+      "sha": "09ecb44068fa5b18",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "77b1b314f98f1e66",
+      "sha": "f99a72d55b19184d",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "dc54d852386ef1bd",
+      "sha": "49c145fefffe9dd0",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "8b1d2b8bb406966b",
+      "sha": "cd4b49c8095d2b14",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "b1db004c7805daec",
+      "sha": "e1ef8e3bf977af56",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "38ca2fd22a9556df",
+      "sha": "e37d8df38bcde967",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "eb5eed8b502594ac",
+      "sha": "230b519dcec1618b",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "1fde0f94d4f127d8",
+      "sha": "12ac3ee38b1a4217",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -4433,6 +4433,10 @@
       "sha": "fae93cf3aa2373a2",
       "date": "2026-11-15"
     },
+    "/tools/led-resistor/": {
+      "sha": "bb09a734d0ce6747",
+      "date": "2026-12-08"
+    },
     "/tools/led-tape-max-run/": {
       "sha": "e414a1c5d5ef5c8f",
       "date": "2026-10-17"
@@ -4442,8 +4446,8 @@
       "date": "2026-10-17"
     },
     "/tools/led-video-wall/": {
-      "sha": "82f50dc883cb8da7",
-      "date": "2026-10-17"
+      "sha": "3739bbfc03a6d07c",
+      "date": "2026-12-08"
     },
     "/tools/level-loop-adjustment/": {
       "sha": "f2b1784beb23ea07",

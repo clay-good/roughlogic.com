@@ -63080,3 +63080,11 @@ test("bounds: spec-v2034 computeShowerHotWaterTime pins 2 showers and the error 
     assert.ok("error" in _shw2034(bad), JSON.stringify(bad));
   }
 });
+
+import { computeLedResistor as _ledr2035 } from "../../calc-stage.js";
+test("bounds: spec-v2035 computeLedResistor pins 560 ohms and the error seams", () => {
+  assert.equal(_ledr2035({}).standard_ohms, 560);
+  for (const bad of [{ supply_voltage_v: 0 }, { supply_voltage_v: 1001 }, { forward_voltage_v: 0 }, { current_ma: 0 }, { current_ma: 10001 }, { leds_in_series: 0 }, { leds_in_series: 1.5 }, { leds_in_series: 101 }, { leds_in_series: 6 }]) {
+    assert.ok("error" in _ledr2035(bad), JSON.stringify(bad));
+  }
+});

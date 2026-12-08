@@ -3672,6 +3672,7 @@ cross-check.
 | calc-stage.js | `computeDMX` | `{ fixtures = [] }` | _ | _ | _ |
 | calc-stage.js | `computeDecibelConverter` | `{ mode, p1, p2, v1, v2, level_db, ref_type, levels }` | _ | _ | _ |
 | calc-stage.js | `computeEyringReverberation` | `{ volume_ft3 = 0, surface_area_ft2 = 0, avg_absorption = 0, sabine_coeff = 0....` | _ | _ | _ |
+| calc-stage.js | `computeLedResistor` | `{ supply_voltage_v = 12, forward_voltage_v = 2, current_ma = 20, leds_in_seri...` | _ | _ | _ |
 | calc-stage.js | `computeLedTapeMaxRun` | `{ power_per_ft_w = 0, supply_voltage_v = 0, resistance_per_ft = 0, drop_toler...` | _ | _ | _ |
 | calc-stage.js | `computeLedTapeRun` | `{ power_per_ft_w = 0, run_length_ft = 0, supply_voltage_v = 0, resistance_per...` | _ | _ | _ |
 | calc-stage.js | `computeLedVideoWall` | `{ cab_w_px = 0, cab_h_px = 0, pixel_pitch_mm = 0, cols = 0, rows = 0, cab_wei...` | _ | _ | _ |
@@ -3995,7 +3996,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2579.
+Row count: 2580.
 
 <!-- END function-corpus-v14 -->
 
@@ -6165,7 +6166,7 @@ per spec-v14 §13.1 second paragraph.
 | `wet-well-cycle-time` | Lift Station Wet-Well Volume and Cycle Time | Project (first-principles); the standards named in the tile citation govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `working-face-cell-lift` | Landfill Working Face Cell and Lift Volume | Project (first-principles); the approved operations plan governs | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
-### Group N Stage (40 tiles)
+### Group N Stage (41 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -6181,6 +6182,7 @@ per spec-v14 §13.1 second paragraph.
 | `eyring-reverberation` | Eyring Reverberation Time (RT60, High Absorption) | C.F. Eyring reverberation equation (J...; A = 1300 x 0.30 = 390 sabins; Eyring = 0.049 x 5000 / (-1... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `gobo-image-size` | Gobo Projected Image Size and Keystone | Project (first-principles); 2 x throw x tan(field/2); long axis throw sin(phi) [1/cos... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `haze-machine-sizing` | Haze and Fog Machine Output for a Venue | Project (first-principles); output scales on volume x ACH | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
+| `led-resistor` | LED Series Resistor | first-principles (Ohm's law; IEC 6006...; 12 V, 2.0 V red LED at 20 mA = 500 ohms exact, 560 ohms E... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `led-tape-max-run` | LED Tape Max Run Before the Far End Dims | Constant-voltage LED strip voltage dr...; 4.4 W/ft, 12 V, 0.05 ohm/ft, 10% -> 11.44 ft max end-fed run | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `led-tape-run` | LED Tape PSU and Voltage-Drop Run | Constant-voltage LED strip loading an...; 4.4 W/ft, 16 ft, 12 V, 0.05 ohm/ft -> 70.4 W load, 88 W P... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `led-video-wall` | LED Video Wall Build | LED panel maker's spec sheet (native ...; spec-v92 section 2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
@@ -6492,6 +6494,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2324. Fixture-covered or reference-cadence: 2324 / 2324.
+Tile count: 2325. Fixture-covered or reference-cadence: 2325 / 2325.
 
 <!-- END tile-index-v14 -->

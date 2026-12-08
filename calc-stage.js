@@ -1704,6 +1704,59 @@ const renderLedTapeMaxRun = _r({
  attrs: { min: "0" } });
 STAGE_RENDERERS["led-tape-max-run"] = renderLedTapeMaxRun;
 
+// spec-v2035: the series resistor for an LED (or a string of LEDs) on a DC
+// supply. Ohm's law across the resistor: R = (supply - n x Vf) / I, rounded UP
+// to the next IEC 60063 E12 value so the current lands at or under the target;
+// the resistor's wattage is picked at twice its dissipation.
+const _E12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+const _RATINGS_W = [0.125, 0.25, 0.5, 1, 2, 3, 5, 10];
+// dims: in { supply_voltage_v: M L^2 T^-3 I^-1, forward_voltage_v: M L^2 T^-3 I^-1, current_ma: I, leds_in_series: dimensionless } out: { resistance_ohms: M L^2 T^-3 I^-2, standard_ohms: M L^2 T^-3 I^-2, led_current_ma: I, resistor_power_w: M L^2 T^-3, rating_w: M L^2 T^-3, led_power_w: M L^2 T^-3, efficiency_pct: dimensionless }
+export function computeLedResistor({ supply_voltage_v = 12, forward_voltage_v = 2, current_ma = 20, leds_in_series = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const Vs = Number(supply_voltage_v), Vf = Number(forward_voltage_v), I = Number(current_ma) / 1000, n = Number(leds_in_series);
+  if (!(Vs > 0 && Vs <= 1000)) return { error: "Supply voltage must be more than 0 and at most 1,000 V." };
+  if (!(Vf > 0 && Vf <= 50)) return { error: "Forward voltage must be more than 0 and at most 50 V per LED (red about 2.0, white or blue about 3.0 to 3.3)." };
+  if (!(I > 0 && I <= 10)) return { error: "Target current must be more than 0 and at most 10,000 mA." };
+  if (!(Number.isInteger(n) && n >= 1 && n <= 100)) return { error: "Number of LEDs in series must be a whole number from 1 to 100." };
+  const drop = Vs - n * Vf;
+  if (!(drop > 1e-9)) return { error: "Supply voltage must exceed the LEDs' total forward voltage (" + fmt(n * Vf, 2) + " V); use fewer LEDs in series." };
+  const resistance_ohms = drop / I;
+  const dec = Math.pow(10, Math.floor(Math.log10(resistance_ohms)));
+  const mant = _E12.find((m) => m * dec >= resistance_ohms * (1 - 1e-9));
+  const standard_ohms = Number(((mant === undefined ? 10 : mant) * dec).toPrecision(2));
+  const actual = drop / standard_ohms;
+  const led_current_ma = actual * 1000;
+  const resistor_power_w = actual * actual * standard_ohms;
+  const rating = _RATINGS_W.find((w) => w >= 2 * resistor_power_w - 1e-12);
+  const rating_w = rating === undefined ? null : rating;
+  const led_power_w = n * Vf * actual;
+  const efficiency_pct = n * Vf / Vs * 100;
+  if (![standard_ohms, led_current_ma, resistor_power_w].every(Number.isFinite)) return { error: "Resistor math is not a finite value." };
+  return {
+    resistance_ohms, standard_ohms, led_current_ma, resistor_power_w, rating_w, led_power_w, efficiency_pct,
+    note: "The resistor drops whatever voltage the LEDs do not: R = (supply - LEDs in series x forward voltage) / current. The exact value is rounded UP to the next E12 standard resistor (1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2 x a power of ten), so the LED runs at or just under the target current. The resistor turns its share into heat, I^2 x R, and is rated at twice that. Forward voltage and current come from the LED's datasheet (typical: red 2.0 V, white or blue 3.0 to 3.3 V, 20 mA for a 5 mm LED). LEDs in parallel each need their own resistor. For high-power LEDs or long strings a constant-current driver wastes less.",
+  };
+}
+export const ledResistorExample = { inputs: { supply_voltage_v: 12, forward_voltage_v: 2, current_ma: 20, leds_in_series: 1 } };
+STAGE_RENDERERS["led-resistor"] = _r({
+  citation: "Citation: Ohm's law across the series resistor, R = (supply - n x Vf) / I; resistor values from the IEC 60063 E12 preferred-number series, by name; dissipation I^2 R with a 2x wattage margin. The LED datasheet's forward voltage and current govern.",
+  example: ledResistorExample.inputs,
+  fields: [
+    { key: "supply_voltage_v", label: "Supply voltage (V)", kind: "number", default: 12, attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "forward_voltage_v", label: "LED forward voltage (V; red about 2.0, white or blue about 3.2)", kind: "number", default: 2, attrs: { step: "any", min: "0", max: "50" } },
+    { key: "current_ma", label: "LED current (mA, 20 for a 5 mm LED)", kind: "number", default: 20, attrs: { step: "any", min: "0", max: "10000" } },
+    { key: "leds_in_series", label: "LEDs in series on this resistor", kind: "number", default: 1, attrs: { step: "1", min: "1", max: "100" } },
+  ],
+  outputs: [
+    { key: "r", id: "ledr-out-r", label: "Resistor to use", value: (r) => fmt(r.standard_ohms, 0) + " " + (fmt(r.standard_ohms, 0) === "1" ? "ohm" : "ohms") + " (exact " + fmt(r.resistance_ohms, 1) + " ohms)" },
+    { key: "i", id: "ledr-out-i", label: "Current it gives", value: (r) => fmt(r.led_current_ma, 2) + " mA" },
+    { key: "p", id: "ledr-out-p", label: "Resistor heat and rating", value: (r) => fmt(r.resistor_power_w, 3) + " W; use " + (r.rating_w === null ? "a power resistor or a constant-current driver" : "a " + fmt(r.rating_w, 3) + " W resistor or larger") },
+    { key: "e", id: "ledr-out-e", label: "Power reaching the LEDs", value: (r) => fmt(r.led_power_w, 3) + " W (" + fmt(r.efficiency_pct, 1) + "% of the supply)" },
+    { key: "n", id: "ledr-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeLedResistor,
+});
+
 // --- spec-v673 N: distance at which SPL falls to a target level (inverse of spl-distance) ---
 // L2 = L1 - 20 log10(d2/d1) + mode_factor + 10 log10(n); solved for d2.
 // dims: in { L1_dB: dimensionless, d1: L, target_L2_dB: dimensionless, mode: dimensionless, n_sources: dimensionless } out: { d2: L, delta_dB: dimensionless, mode_factor_dB: dimensionless, n_sources: dimensionless }

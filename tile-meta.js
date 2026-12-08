@@ -607,7 +607,7 @@ const _TILES = [
   ["projector-max-screen-size", "N"],
   ["room-acoustics", "N"], ["eyring-reverberation", "N"], ["partition-mass-law-tl", "N"], ["speed-of-sound-air", "N"], ["room-absorption-target", "N"],
   ["counterweight-arbor-load", "N"],
-  ["led-tape-run", "N"], ["led-tape-max-run", "N"],
+  ["led-tape-run", "N"], ["led-tape-max-run", "N"], ["led-resistor", "N"],
   ["pool-volume", "M"], ["pool-tile-coping-perimeter", "M"], ["pool-interior-finish-volume", "M"], ["oil-water-separator-sizing", "M"], ["particle-settling-velocity", "M"],
   ["pool-alkalinity-adjust", "M"],
   ["pool-cya-dose", "M"],

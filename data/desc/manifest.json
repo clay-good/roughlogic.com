@@ -64,7 +64,7 @@
     {
       "file": "l.json",
       "name": "Tile descriptions after the opening sentence, l runtime shard (generated)",
-      "gzip_size_bytes": 21206
+      "gzip_size_bytes": 21268
     },
     {
       "file": "m.json",
@@ -144,7 +144,7 @@
     "i.json": "06fcc9606909c8901eab664bf8fa1aed49ef5b750c7573f1591d5e7fec8547b8",
     "j.json": "7fe0c51a0a5377d9802e7347c23f24683d18ced4cbcb77af4d7e364f721b6d89",
     "k.json": "922a5b28e6ca5a5e8f9d3e03831ea7018d90dff67babae6344f27e0064457063",
-    "l.json": "df141ea207743b9fd892036ebc5179790f29be680c77e8bd228dc09a00adac41",
+    "l.json": "d5f51c9f99f3e496e8fcd4b8a3794ade7c4d5a3ec4684673a1ac86bc8bb6574e",
     "m.json": "9d63b87efce42633e55341d60967b040ce7947165b531b5961e228ab528e32e2",
     "n.json": "e2ae0436152f5f7f44abd8b30c8a71d2a8dd78505798d4741f260728c1842551",
     "o.json": "d61f0064b6371561e933c719893d6075da6ba7752ff67b47e6f1f8a433bad323",

@@ -143,6 +143,7 @@
     {"term":"btu to tons","target":"unit-converter","kind":"question"},
     {"term":"what size well pump","target":"pump-tdh","kind":"question"},
     {"term":"hourly to salary","target":"hourly-to-salary","kind":"question"},
+    {"term":"how much weight can a bolt hold","target":"bolt-proof-load","kind":"question"},
     {"term":"how many posts for a deck railing","target":"equal-spacing","kind":"question"},
     {"term":"miles per gallon","target":"fuel-economy-fillup","kind":"question"},
     {"term":"how many stepping stones for a path","target":"equal-spacing","kind":"question"},
