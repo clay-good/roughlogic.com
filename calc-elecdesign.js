@@ -1059,6 +1059,58 @@ ELECDESIGN_RENDERERS["circuit-capacity-watts"] = _simpleRenderer({
   compute: computeCircuitCapacityWatts,
 });
 
+// ===================== spec-v2052: solar panels to recharge a battery =====================
+// The panels a battery needs to be refilled from the sun in a given number of
+// days, by the stand-alone PV sizing method of IEEE 1562 (by name): energy to
+// replace = Ah x V x depth of discharge / charge efficiency, and one panel
+// delivers rating x peak-sun-hours x performance ratio a day.
+// dims: in { amp_hours: I T, battery_v: M L^2 T^-3 I^-1, dod_percent: dimensionless, charge_efficiency: dimensionless, module_w: M L^2 T^-3, psh: T, perf_ratio: dimensionless, recharge_days: T } out: { energy_wh: M L^2 T^-2, array_w: M L^2 T^-3, panels: dimensionless, installed_w: M L^2 T^-3, controller_a: I }
+export function computeSolarPanelsForBattery({ amp_hours, battery_v = 12, dod_percent = 50, charge_efficiency = 0.85, module_w = 100, psh = 4, perf_ratio = 0.77, recharge_days = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (amp_hours == null || amp_hours === "") return { error: "Enter the battery's capacity (Ah)." };
+  if (!(amp_hours > 0)) return { error: "Battery capacity must be positive (Ah)." };
+  if (!(battery_v > 0 && battery_v <= 1000)) return { error: "Battery voltage must be over 0 and up to 1,000 V." };
+  if (!(dod_percent > 0 && dod_percent <= 100)) return { error: "Depth of discharge must be over 0 and up to 100%." };
+  if (!(charge_efficiency > 0 && charge_efficiency <= 1)) return { error: "Charge efficiency must be over 0 and up to 1." };
+  if (!(module_w > 0 && module_w <= 1000)) return { error: "Panel rating must be over 0 and up to 1,000 W." };
+  if (!(psh > 0 && psh <= 12)) return { error: "Peak-sun-hours must be over 0 and up to 12." };
+  if (!(perf_ratio > 0 && perf_ratio <= 1)) return { error: "Performance ratio must be over 0 and up to 1." };
+  if (!(recharge_days > 0)) return { error: "Days to recharge must be positive." };
+  const energy_wh = amp_hours * battery_v * (dod_percent / 100) / charge_efficiency;
+  const array_w = energy_wh / (recharge_days * psh * perf_ratio);
+  const panels = Math.ceil(array_w / module_w - 1e-9);
+  const installed_w = panels * module_w;
+  const controller_a = installed_w / battery_v;
+  if (![energy_wh, array_w, controller_a].every(Number.isFinite)) return { error: "Solar sizing math is not a finite value." };
+  return {
+    energy_wh, array_w, panels, installed_w, controller_a,
+    note: "Energy to put back = Ah x V x depth of discharge / charge efficiency = " + fmt(energy_wh, 0) + " Wh. One panel makes its rating x peak-sun-hours x performance ratio a day, so the array needs " + fmt(array_w, 0) + " W to refill it in " + fmt(recharge_days, 1) + (recharge_days === 1 ? " day" : " days") + ". Peak-sun-hours are the site's daily sun in kWh/m2 for the worst month you will use it (NREL maps; 4 is a conservative US figure, winter can be 2 to 3). The performance ratio covers heat, dirt, wiring and the charge controller. Charge controller output is about " + fmt(controller_a, 1) + " A (array watts / battery volts); the panel and controller data sheets govern.",
+  };
+}
+export const solarPanelsForBatteryExample = { inputs: { amp_hours: 100, battery_v: 12, dod_percent: 50, charge_efficiency: 0.85, module_w: 100, psh: 4, perf_ratio: 0.77, recharge_days: 1 } };
+ELECDESIGN_RENDERERS["solar-panels-for-battery"] = _simpleRenderer({
+  citation: "Citation: stand-alone PV array sizing after IEEE 1562 (Guide for Array and Battery Sizing in Stand-Alone Photovoltaic Systems), by name: energy = Ah x V x DoD / charge efficiency; array W = energy / (days x peak-sun-hours x performance ratio). Peak-sun-hours from NREL solar resource data for the site; panel and charge-controller data sheets govern.",
+  example: solarPanelsForBatteryExample.inputs,
+  fields: [
+    { key: "amp_hours", label: "Battery capacity (Ah)", kind: "number", attrs: { step: "any", min: "0" } },
+    { key: "battery_v", label: "Battery voltage (V: 12, 24, 48)", kind: "number", default: 12, attrs: { step: "any", min: "0" } },
+    { key: "dod_percent", label: "Depth of discharge to refill (%: 50 lead-acid, 80 lithium)", kind: "number", default: 50, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "charge_efficiency", label: "Charge efficiency (0-1: 0.85 lead-acid, 0.95 lithium)", kind: "number", default: 0.85, attrs: { step: "any", min: "0", max: "1" } },
+    { key: "module_w", label: "Panel rating (W)", kind: "number", default: 100, attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "psh", label: "Peak-sun-hours (full-sun hours a day)", kind: "number", default: 4, attrs: { step: "any", min: "0", max: "12" } },
+    { key: "perf_ratio", label: "Performance ratio (0-1)", kind: "number", default: 0.77, attrs: { step: "any", min: "0", max: "1" } },
+    { key: "recharge_days", label: "Days to recharge", kind: "number", default: 1, attrs: { step: "any", min: "0" } },
+  ],
+  outputs: [
+    { key: "p", id: "spb-out-p", label: "Panels", value: (r) => fmt(r.panels, 0) + (r.panels === 1 ? " panel" : " panels") + " (" + fmt(r.installed_w, 0) + " W installed)" },
+    { key: "a", id: "spb-out-a", label: "Array needed", value: (r) => fmt(r.array_w, 0) + " W" },
+    { key: "e", id: "spb-out-e", label: "Energy to put back", value: (r) => fmt(r.energy_wh, 0) + " Wh" },
+    { key: "c", id: "spb-out-c", label: "Charge controller output", value: (r) => "about " + fmt(r.controller_a, 1) + " A" },
+    { key: "n", id: "spb-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeSolarPanelsForBattery,
+});
+
 // spec-v2017 conductor-size-for-amps: the smallest copper or aluminum
 // conductor whose NEC Table 310.16 allowable ampacity (30 C ambient, not more
 // than three current-carrying conductors) covers a required ampacity, read in

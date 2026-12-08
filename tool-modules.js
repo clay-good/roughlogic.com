@@ -686,6 +686,7 @@ export const TOOL_MODULES = (() => {
     "selective-coordination-screen",
     "fuse-let-through",
     "circuit-capacity-watts",
+    "solar-panels-for-battery",
     "conductor-size-for-amps",
     "amps-watts-kva",
     "wire-weight",

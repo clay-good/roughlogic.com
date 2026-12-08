@@ -649,6 +649,7 @@ const _TILES = [
   ["selective-coordination-screen", "A"],
   ["fuse-let-through", "A"],
   ["circuit-capacity-watts", "A"],
+  ["solar-panels-for-battery", "A"],
   ["conductor-size-for-amps", "A"],
   ["amps-watts-kva", "A"],
   ["wire-weight", "A"],

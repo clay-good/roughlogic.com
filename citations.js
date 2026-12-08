@@ -9372,6 +9372,18 @@ export const CITATIONS = {
       { name: "The conflict is real", value: "removing the instantaneous to coordinate raises arc-flash incident energy", source: "overcurrent protection practice" },
     ],
   },
+  "solar-panels-for-battery": {
+    formula: "energy_wh = amp_hours x battery_v x dod_percent / 100 / charge_efficiency; array_w = energy_wh / (recharge_days x psh x perf_ratio); panels = ceil(array_w / module_w); controller_a = panels x module_w / battery_v.",
+    edition: "Stand-alone PV array sizing after IEEE 1562 (Guide for Array and Battery Sizing in Stand-Alone Photovoltaic Systems), cited by name; peak-sun-hours from NREL solar resource data (NSRDB, PVWatts) by name.",
+    freeAccess: "The energy balance is public arithmetic; IEEE 1562 is cited by name, not mirrored. NREL solar resource maps are free. The battery, panel and site values are the user's.",
+    governance: GOVERNANCE.electrical,
+    editionNote: "A daily energy balance, not a charge-profile model: a lead-acid battery's absorption stage tapers the last 20% of charge, so a refill can take longer than the energy alone says. Size for the worst month the system runs in, not the yearly average. Controller current is the array's rated watts over battery volts, the MPPT output figure; a PWM controller takes the panels' short-circuit current instead.",
+    assumptions: [
+      { name: "Performance ratio", value: "0.77, the same default as PV Array Size (temperature, soiling, wiring, controller)", source: "NREL PVWatts system-loss practice" },
+      { name: "Charge efficiency", value: "about 0.85 lead-acid, 0.95 lithium iron phosphate", source: "battery manufacturer data" },
+      { name: "Peak-sun-hours", value: "4 kWh/m2/day default, a conservative US figure; the site's worst-month value governs", source: "NREL NSRDB" },
+    ],
+  },
   "circuit-capacity-watts": {
     formula: "max W = breaker A x volts; continuous W = 0.8 x max W (continuous A = 0.8 x breaker A); fastened-in-place W = 0.5 x max W; devices = floor(W / watts per device); receptacles (non-dwelling) = floor(max W / 180).",
     edition: "NEC 2023 210.20(A) (overcurrent device not less than 125% of the continuous load), 210.23(A)(1) (cord-and-plug utilization equipment not over 80% of a 15 or 20 A branch-circuit rating) and 210.23(A)(2) (fastened-in-place equipment not over 50% where lighting or cord-and-plug equipment is also supplied).",

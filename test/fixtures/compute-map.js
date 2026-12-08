@@ -1359,6 +1359,7 @@ export const COMPUTE_MAP = {
   "grounding-grid-conductor": { module: "../../calc-elecdesign.js", fn: "computeGroundingGridConductor" },
   "selective-coordination-screen": { module: "../../calc-elecdesign.js", fn: "computeSelectiveCoordinationScreen" },
   "circuit-capacity-watts": { module: "../../calc-elecdesign.js", fn: "computeCircuitCapacityWatts" },
+  "solar-panels-for-battery": { module: "../../calc-elecdesign.js", fn: "computeSolarPanelsForBattery" },
   "conductor-size-for-amps": { module: "../../calc-elecdesign.js", fn: "computeConductorSizeForAmps" },
   "amps-watts-kva": { module: "../../calc-elecdesign.js", fn: "computeAmpsWattsKva" },
   "wire-weight": { module: "../../calc-elecdesign.js", fn: "computeWireWeight" },

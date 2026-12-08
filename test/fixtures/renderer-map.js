@@ -867,6 +867,7 @@ export const RENDERER_MAP = {
   "selective-coordination-screen": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "fuse-let-through": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "circuit-capacity-watts": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
+  "solar-panels-for-battery": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "conductor-size-for-amps": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "amps-watts-kva": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },
   "wire-weight": { module: "../../calc-elecdesign.js", exportName: "ELECDESIGN_RENDERERS" },

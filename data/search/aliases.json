@@ -8929,6 +8929,41 @@
    "kind": "question"
   },
   {
+   "term": "how many solar panels to charge a",
+   "target": "solar-panels-for-battery",
+   "kind": "question"
+  },
+  {
+   "term": "solar panels to charge a battery",
+   "target": "solar-panels-for-battery",
+   "kind": "question"
+  },
+  {
+   "term": "solar panel to charge a battery",
+   "target": "solar-panels-for-battery",
+   "kind": "question"
+  },
+  {
+   "term": "what size solar panel to charge a",
+   "target": "solar-panels-for-battery",
+   "kind": "question"
+  },
+  {
+   "term": "solar panels for a battery",
+   "target": "solar-panels-for-battery",
+   "kind": "question"
+  },
+  {
+   "term": "how many watts of solar to charge",
+   "target": "solar-panels-for-battery",
+   "kind": "question"
+  },
+  {
+   "term": "solar to recharge a battery",
+   "target": "solar-panels-for-battery",
+   "kind": "question"
+  },
+  {
    "term": "what size inverter to run",
    "target": "inverter-sizing",
    "kind": "question"
@@ -10610,7 +10645,7 @@
   },
   {
    "term": "how many solar panels to charge a battery",
-   "target": "pv-array-sizing",
+   "target": "solar-panels-for-battery",
    "kind": "question"
   },
   {

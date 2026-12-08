@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "cd781d7b01717a86",
+      "sha": "1ec51d6b889d086f",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "20f2b20fe91bc323",
+      "sha": "1e0d2486eef11cfe",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "0a18c81c5b475b9a",
+      "sha": "0dc5448f0f87f161",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "23a40b48fa62b949",
+      "sha": "a76412d4e86caa96",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "fdb728063e3dc71e",
+      "sha": "3fcf942911127f7d",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "084e24059b67dc1f",
+      "sha": "0be251f677c5a16c",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "48463eb06e665e57",
+      "sha": "813c11f685117ee8",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "469489add314c64a",
+      "sha": "f50a42f2fe0e3d99",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "b5bceff7f4c021c1",
+      "sha": "1cad1510a5988f13",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "e1522d8eb2d83fea",
+      "sha": "15c2696b1768843a",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "2aeb9ade62a400df",
+      "sha": "bf608918b3643abc",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "f3a1f05818592acb",
+      "sha": "31c98a8dcf308865",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "b125be64e74a7f8a",
+      "sha": "e2fedaeaf7aa713c",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "0da1fe8a37bc852c",
+      "sha": "847b53905d8ec351",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "73469fbaf04efde3",
+      "sha": "97c8d9be83a953ab",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "8ed9019b641ffbee",
+      "sha": "4a1c7dc51e3bc450",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "26aa38781225d163",
+      "sha": "386d8753d4b2350d",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "191c2bf3df71a900",
+      "sha": "b9e81fcf865fa342",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "eabd1d0c7e505069",
+      "sha": "9e90639c508700ed",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "d0882f5e1d7eef40",
+      "sha": "7f2c85ba80b85d7e",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "611b452c80ecb5b0",
+      "sha": "0322b47064a53c92",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "87779b4f18575221",
+      "sha": "0d99e60abf4aab59",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "b785758b7c411291",
+      "sha": "8be34ca6cf41f8b3",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "a1c75628560c85e6",
+      "sha": "5ec785b9384182da",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -5294,7 +5294,7 @@
       "date": "2026-10-17"
     },
     "/tools/off-grid-battery/": {
-      "sha": "5ba3cfd18b9892d2",
+      "sha": "2c44066484419de8",
       "date": "2026-12-08"
     },
     "/tools/ohms-law/": {
@@ -7542,12 +7542,16 @@
       "date": "2026-10-17"
     },
     "/tools/solar-azimuth-angle/": {
-      "sha": "6ff5eb4b29378d94",
+      "sha": "f9eae816aaceb6ca",
       "date": "2026-12-08"
     },
     "/tools/solar-egc-690-45/": {
       "sha": "1ccb948e3e64ff6e",
       "date": "2026-10-20"
+    },
+    "/tools/solar-panels-for-battery/": {
+      "sha": "95888505db75cdc7",
+      "date": "2026-12-08"
     },
     "/tools/solar-payback/": {
       "sha": "41bf7aee14518c84",

@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2341,
-  "covered_count": 2290,
+  "total_tiles": 2342,
+  "covered_count": 2291,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -1823,6 +1823,7 @@
     "solar-altitude-angle",
     "solar-azimuth-angle",
     "solar-egc-690-45",
+    "solar-panels-for-battery",
     "solar-payback",
     "solar-thermal-collector",
     "solar-time-correction",

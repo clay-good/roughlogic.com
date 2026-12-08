@@ -63229,3 +63229,13 @@ test("bounds: spec-v2051 computeTurkeyThawTime pins a 20 lb turkey and the error
   for (const bad of [0, -5, 61, "abc"]) assert.ok("error" in _ttt2051({ weight_lb: bad }), String(bad));
   assert.equal(_ttt2051({ weight_lb: 60 }).plan_days, 15);
 });
+
+import { computeSolarPanelsForBattery as _spb2052 } from "../../calc-elecdesign.js";
+test("bounds: spec-v2052 computeSolarPanelsForBattery pins 100 Ah at 12 V and the error seams", () => {
+  const r = _spb2052({ amp_hours: 100 });
+  assert.ok(r.panels === 3 && Math.abs(r.controller_a - 25) < 1e-12 && Math.abs(r.energy_wh - 1200 * 0.5 / 0.85) < 1e-9);
+  assert.ok("error" in _spb2052({}), "a missing capacity is refused, never defaulted");
+  for (const bad of [{ amp_hours: 0 }, { dod_percent: 101 }, { charge_efficiency: 1.1 }, { module_w: 1001 }, { psh: 13 }, { perf_ratio: 0 }, { recharge_days: 0 }, { battery_v: 0 }]) {
+    assert.ok("error" in _spb2052({ amp_hours: 100, ...bad }), JSON.stringify(bad));
+  }
+});
