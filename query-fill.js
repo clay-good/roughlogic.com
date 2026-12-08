@@ -445,6 +445,13 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\$\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?:a|per|each|every|\/)\s*(?:month|mo)\b/gi,
       (m, n) => `${n.replace(/,/g, "")} usd each month`);
   }
+  // Fencing "a 100 by 50 yard" runs around it: 2 x (100 + 50) = 300 ft, on a
+  // tile with one fence-run length in feet (2026-12-08: no field took it).
+  const fenceRun = numberRows.filter((r) => rowUnit(r) === "ft" && /\bfence\b/i.test(r.l || ""));
+  if (fenceRun.length === 1) {
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')?\s+(?=(?:back\s*|front\s*|side\s*)?(?:yard|lot|property|field|pasture|garden|enclosure|pen|paddock|dog\s+run)\b)/gi,
+      (m, a, b) => `${fenceRun[0].l.toLowerCase()} ${2 * (Number(a) + Number(b))} ft, the `);
+  }
   // "compounded annually" names the option "annual" (2026-12-08: it was left
   // at the monthly default). Only where a select offers that option.
   const offers = (v) => rows.some((r) => r.k === "select" && Array.isArray(r.o) && r.o.includes(v));
@@ -839,6 +846,19 @@ export function queryFill(query, rows, opts) {
       if (before >= 0 && rawUnitOf(quantities[before], text) === "nominal" && counts.length === 1 && Number.isInteger(Number(quantities[before].value))) {
         filled[counts[0].d] = String(quantities[before].value);
         suppressed.add(before); claimed.add(before);
+      }
+    } else if (lumber.length === 2) {
+      // A box that asks for the DRESSED size gets the dressed size: PS 20 dry
+      // dimension lumber (nominal 2 to 4 thick), 2x12 = 1.5 x 11.25 in
+      // (2026-12-08: "how much does a 20 foot 2x12 weigh" filled only the length).
+      const DRESSED = { 1: 0.75, 2: 1.5, 3: 2.5, 4: 3.5, 5: 4.5, 6: 5.5, 8: 7.25, 10: 9.25, 12: 11.25, 14: 13.25, 16: 15.25 };
+      const dRow = (w) => numberRows.filter((r) => rowUnit(r) === "in" && termsByRow.get(r.d).has(w) && /\bdressed\b/i.test(String(r.l || "")));
+      const dt = dRow("thickness"), dw = dRow("width");
+      const [t, w] = lumber.map((i) => Number(quantities[i].value));
+      if (dt.length === 1 && dw.length === 1 && t >= 1 && t <= 4 && DRESSED[t] && DRESSED[w]) {
+        filled[dt[0].d] = String(DRESSED[t]);
+        filled[dw[0].d] = String(DRESSED[w]);
+        for (const i of lumber) { suppressed.add(i); claimed.add(i); }
       }
     }
   }
@@ -1520,13 +1540,15 @@ export function queryFill(query, rows, opts) {
       const floor = candidates.filter((r) => termsByRow.get(r.d).has("floor"));
       if (floor.length === 1) candidates = floor;
     }
-    // A lump sum beside a per-period amount: "$5,000 at 5% for 10 years" is
-    // the starting amount, not the monthly addition, when nothing beside the
-    // number says it recurs (2026-12-08: compound interest left it unread).
-    if (candidates.length > 1 && qtyUnit === "usd" &&
-        !/^\s*(?:a|an|per|each|every|\/)?\s*(?:month|monthly|mo|week|weekly|year|yearly|yr|annual|annually|period)\b/i.test(text.slice(qty.end))) {
-      const PERIODIC = /\b(monthly|weekly|annual|yearly|per\s+(?:month|week|year|period|payment)|each\s+(?:month|year|period)|payment)\b/i;
-      const lump = candidates.filter((r) => !PERIODIC.test(r.l || ""));
+    // A total beside per-item or per-period amounts: "$5,000 at 5% for 10
+    // years" is the starting amount, not the monthly addition, and "500 square
+    // feet" is the area, not the coverage per batt, when nothing beside the
+    // number says it is a rate (2026-12-08: both were left unread).
+    const RATE = qtyUnit === "usd" ? /\b(monthly|weekly|annual|yearly|per\s+(?:month|week|year|period|payment)|each\s+(?:month|year|period)|payment)\b/i
+      : unitFamily(qtyUnit) === "area" ? /\b(per|coverage)\b/i : null;
+    if (candidates.length > 1 && RATE &&
+        !/^\s*(?:(?:a|an|per|each|every)\s+[a-z]|\/|(?:monthly|weekly|yearly|annually|apiece|each)\b)/i.test(text.slice(qty.end))) {
+      const lump = candidates.filter((r) => !RATE.test(r.l || ""));
       if (lump.length === 1 && lump.length < candidates.length) candidates = lump;
     }
     if (candidates.length !== 1) return;

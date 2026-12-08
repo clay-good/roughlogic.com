@@ -8929,6 +8929,46 @@
    "kind": "question"
   },
   {
+   "term": "post holes",
+   "target": "post-hole-concrete",
+   "kind": "question"
+  },
+  {
+   "term": "gallon drum",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "drum of water",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "2x4 weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "2x6 weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "2x8 weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "2x10 weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "2x12 weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
    "term": "what is my tire size in inches",
    "target": "tire-gearing",
    "kind": "question"

@@ -913,9 +913,11 @@ test("query-fill: a nominal lumber size never fills a box that asks for the dres
   // box overstates the piece by 44% (2026-11-24, spec-v1998).
   const weight = [num("thickness_in", "Dressed thickness", "in"), num("width_in", "Dressed width", "in"),
     num("length_ft", "Length", "ft"), num("specific_gravity", "Specific gravity G")];
+  // Since 2026-12-08 the dressed box gets the DRESSED size (PS 20 dry), never
+  // the call-out: 2x10 -> 1.5 x 9.25, not 2 x 10.
   const w = queryFill("lumber weight 20 ft 2x10 specific gravity 0.5", weight).filled;
-  assert.equal(w.thickness_in, undefined, JSON.stringify(w));
-  assert.equal(w.width_in, undefined, JSON.stringify(w));
+  assert.equal(w.thickness_in, "1.5", JSON.stringify(w));
+  assert.equal(w.width_in, "9.25", JSON.stringify(w));
   assert.deepEqual([w.length_ft, w.specific_gravity], ["20", "0.5"]);
   // A tile that wants the NOMINAL size still takes it.
   const bf = [num("thickness_in", "Thickness", "in"), num("width_in", "Width", "in"),
