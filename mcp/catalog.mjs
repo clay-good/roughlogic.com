@@ -1728,13 +1728,17 @@ function queryIsCuratedAliasFor(query, id, aliases) {
   if (!id || !Array.isArray(aliases)) return false;
   const q = String(query || "").toLowerCase().trim();
   if (!q) return false;
+  // Also read with a count of things out: "bags of concrete for 10 6x6 posts"
+  // meets the phrase "bags of concrete for posts" (2026-12-08). Only a count
+  // before a plural; "a 12x14 room" keeps its size.
+  const bare = q.replace(/\b\d+(?:\.\d+)?(?:x\d+)?(?:\s+\d+x\d+)?\s+(?=(?:[a-z]+\s+)?[a-z]+s\b)/g, "");
   for (const row of aliases) {
     if (!row || row.target !== id || typeof row.term !== "string") continue;
     const term = row.term.toLowerCase().trim();
     // Containment only for a multi-word phrase: a single curated word is a
     // search term, not a reader's phrasing ("amps" -> breaker-sizing took "how
     // many amps is 3000 watts at 240 volts" from amps-watts-kva, 2026-12-08).
-    if (term && (q === term || (/\s/.test(term) && q.includes(term)))) return true;
+    if (term && (q === term || (/\s/.test(term) && (q.includes(term) || bare.includes(term))))) return true;
   }
   return false;
 }

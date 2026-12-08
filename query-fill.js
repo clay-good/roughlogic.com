@@ -43,6 +43,10 @@ import { verifyShard } from "./integrity.js";
 const REWRITES = [
   // "100 linear feet" is 100 ft (2026-12-08: board feet left the length empty).
   [/\b(\d+(?:\.\d+)?)\s*(?:linear|lineal|running)\s+(?:feet|foot|ft)\b/gi, (m, n) => `${n} ft long`],
+  // A post's nominal size is not a measure: "10 6x6 posts" are 10 posts ("a
+  // 4x4 post" stays lumber). Its
+  // 6 filled a picket width and a hole depth (2026-12-08).
+  [/\b([4-8])\s*x\s*\1\s+((?:(?:fence|deck|mailbox|gate|corner|line|end|pergola)\s+)?posts)\b/gi, (m, a, p) => p],
   // "10 fence posts" are 10 posts: the kind of post is not their count's
   // noun (2026-12-08: post-hole-concrete read "fence" as the unit).
   [/\b(\d+)\s+(?:fence|deck|mailbox|gate|corner|line|end|pergola)\s+(posts?)\b/gi, (m, n, p) => `${n} ${p}`],

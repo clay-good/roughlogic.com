@@ -500,6 +500,8 @@
     {"term":"how much snow can my roof hold","target":"roof-snow-ice-weight","kind":"question"},
     {"term":"how many yards of dirt in a dump truck","target":"dump-truck-loads","kind":"question"},
     {"term":"how long before i can drive on new concrete","target":"concrete-strength-gain","kind":"question"},
+    {"term":"how many bags of concrete for posts","target":"post-hole-concrete","kind":"question"},
+    {"term":"bags of concrete for posts","target":"post-hole-concrete","kind":"question"},
     {"term":"hypotenuse of a","target":"layout-squaring","kind":"question"},
     {"term":"hypotenuse of a right triangle","target":"layout-squaring","kind":"question"},
     {"term":"downspouts for feet of gutter","target":"gutter-downspout-takeoff","kind":"question"},
