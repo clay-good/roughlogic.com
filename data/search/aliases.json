@@ -8929,6 +8929,46 @@
    "kind": "question"
   },
   {
+   "term": "downspouts for feet of gutter",
+   "target": "gutter-downspout-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "how many downspouts for",
+   "target": "gutter-downspout-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "pounds of grass seed for",
+   "target": "lawn-seed-rate",
+   "kind": "question"
+  },
+  {
+   "term": "grass seed for an acre",
+   "target": "lawn-seed-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how much lime for",
+   "target": "lime-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how long to heat a water heater",
+   "target": "water-heater-recovery",
+   "kind": "question"
+  },
+  {
+   "term": "how much gravel under a",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "gravel under a shed",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
    "term": "cubic feet of water weigh",
    "target": "liquid-weight",
    "kind": "question"

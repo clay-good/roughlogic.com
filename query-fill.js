@@ -48,6 +48,7 @@ const REWRITES = [
   [/\b(\d+)\s+(?:fence|deck|mailbox|gate|corner|line|end|pergola)\s+(posts?)\b/gi, (m, n, p) => `${n} ${p}`],
   // "a cubic foot of water" is one (2026-12-08).
   [/\b(?:a|one)\s+(cubic|square)\s+(foot|feet|yard|inch|meter)\b/gi, (m, k, u) => `1 ${k} ${u}`],
+  [/\b(?:an|one)\s+(acre)\b/gi, (m, u) => `1 ${u}`],
   // "a yard of concrete" is one cubic yard: bulk material is sold by the
   // cubic yard and called a yard (2026-12-08: concrete-weight read nothing).
   [/\b(?:a|one)\s+(?:cubic\s+)?yard\s+of\s+(?=(?:concrete|gravel|dirt|topsoil|soil|mulch|sand|stone|rock|fill|compost)\b)/gi, () => "1 cubic yard of "],
@@ -634,7 +635,8 @@ export function queryFill(query, rows, opts) {
   // never reaches the value-then-name reading, which needs two (2026-12-08).
   for (const r of numberRows) {
     const lead = String(r.l || "").toLowerCase().match(/^([a-z]{4,})\b/);
-    if (rowUnit(r) !== "ft" || !lead) continue;
+    // An extent's box only: "Gutter hanger spacing" took "80 feet of gutter".
+    if (rowUnit(r) !== "ft" || !lead || /\b(spacing|apart|interval|height|drop|depth)\b/i.test(r.l || "")) continue;
     if (numberRows.filter((o) => rowUnit(o) === "ft" && String(o.l || "").toLowerCase().startsWith(lead[1] + " ")).length !== 1) continue;
     query = String(query).replace(new RegExp(`\\b(\\d[\\d,]*(?:\\.\\d+)?)\\s*(?:ft|feet|foot|')\\s+(?:of\\s+)?${lead[1]}\\b(?!\\s+(?:post|posts|picket|pickets|rail|rails|panel|panels|height|high|tall)\\b)`, "i"),
       // ...unless the phrase is inside a box's own label ("on a 62 ft chord").
@@ -1016,7 +1018,7 @@ export function queryFill(query, rows, opts) {
         // plan side and does not stop the area filling (2026-11-23).
         } else if (!len.length && areas.length === 1 && m[4] &&
                    // A hole, pit or sandbox to fill is its plan area too (2026-12-08).
-                   (/^\s+(floor|slab|patio|deck|yard|driveway|lawn|garden|bed|pad|area|lot|walkway|sidewalk|hole|pit|sandbox|trench|pond|excavation|attic)s?$/.test(m[4]) ||
+                   (/^\s+(floor|slab|patio|deck|yard|driveway|lawn|garden|bed|pad|area|lot|walkway|sidewalk|hole|pit|sandbox|trench|pond|excavation|attic|shed)s?$/.test(m[4]) ||
                     termsByRow.get(areas[0].d).has(m[4].trim().replace(/s$/, "")) ||
                     // ...and so is a room's, when the question is about what
                     // covers its floor ("carpet for a 12 by 15 room", 2026-11-23).
@@ -1028,6 +1030,12 @@ export function queryFill(query, rows, opts) {
           // its walls ("paint for a 12 by 12 room"): only a work surface fills
           // a single area field.
           filled[areas[0].d] = String(Math.round(a * b * 1e6) / 1e6); done = true;
+        // A room, garage or house beside several area boxes is the one named
+        // floor ("btu to heat a 20x20 garage", Manual J, 2026-12-08).
+        } else if (!len.length && m[4] && /^\s+(?:room|kitchen|bathroom|bedroom|basement|garage|house|home|shop|addition|office)s?$/.test(m[4]) &&
+                   !/\b(walls?|ceilings?|paint|primer)\b/.test(text)) {
+          const floor = areas.filter((r) => termsByRow.get(r.d).has("floor"));
+          if (floor.length === 1) { filled[floor[0].d] = String(Math.round(a * b * 1e6) / 1e6); done = true; }
         }
         // "30 by 40 by 2 ft": the third side is the depth. A tile that takes
         // the plan as an area and asks for one depth or thickness gets both
@@ -1094,7 +1102,13 @@ export function queryFill(query, rows, opts) {
   // driveway 10 ft wide 4 in deep" read only the depth, and the calculator
   // refused on a zero area).
   {
-    const m = text.match(/(\d+(?:\.\d+)?)\s*(?:ft|feet|foot)\s+(?:long\s+)?(?:floor|room|slab|patio|deck|yard|driveway|lawn|garden|bed|pad|lot|walkway|sidewalk|shed|porch)s?\s+(\d+(?:\.\d+)?)\s*(?:ft|feet|foot)\s+wide\b/);
+    const SURF = "(?:floor|room|slab|patio|deck|yard|driveway|lawn|garden|bed|pad|lot|walkway|sidewalk|shed|porch|path)s?";
+    const N = "(\\d+(?:\\.\\d+)?)\\s*(?:ft|feet|foot)";
+    // ...and "a 3 ft wide bed 50 feet long", "a bed 50 ft long and 3 ft wide"
+    // (2026-12-08).
+    const m = text.match(new RegExp(`${N}\\s+(?:long\\s+)?${SURF}\\s+${N}\\s+wide\\b`)) ||
+      text.match(new RegExp(`${N}\\s+wide\\s+${SURF}\\s+${N}\\s+long\\b`)) ||
+      text.match(new RegExp(`${SURF}\\s+${N}\\s+long\\s+(?:and\\s+|by\\s+)?${N}\\s+wide\\b`));
     const plan = numberRows.filter((r) => rowUnit(r) === "ft2" && !/slop|surface|wall|ceiling/i.test(r.l) && !ITEM_AREA.test(r.l));
     const sides = numberRows.filter((r) => rowUnit(r) && unitFamily(rowUnit(r)) === "length" &&
       ["length", "width"].some((w) => termsByRow.get(r.d).has(w)));
@@ -1322,6 +1336,12 @@ export function queryFill(query, rows, opts) {
       // the field measured in the unit written (2026-11-23: 600 in of block).
       const exact = keys.filter((k) => rowUnit(numberRows.find((r) => r.d === k)) === unit);
       if (keys.length > 1 && exact.length === 1) keys = exact;
+    }
+    // "80 feet of gutter" is how much gutter, not the spacing of its hangers
+    // (2026-12-08).
+    if (keys.length > 1 && /^\s+of\s/i.test(m[0])) {
+      const extent = keys.filter((k) => !/\b(spacing|apart|interval|height|drop|depth)\b/i.test(numberRows.find((r) => r.d === k).l || ""));
+      if (extent.length === 1) keys = extent;
     }
     backOf.set(qi, { cut: m[0].length, keys, dimension: !/^\s+of\s/i.test(m[0]) });
   });
