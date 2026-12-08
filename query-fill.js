@@ -49,6 +49,9 @@ const REWRITES = [
   // "a cubic foot of water" is one (2026-12-08).
   [/\b(?:a|one)\s+(cubic|square)\s+(foot|feet|yard|inch|meter)\b/gi, (m, k, u) => `1 ${k} ${u}`],
   [/\b(?:an|one)\s+(acre)\b/gi, (m, u) => `1 ${u}`],
+  // "a 10x10x4 inch slab" is 10 by 10 feet, 4 inches thick (2026-12-08).
+  [/\b(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(?:inch|in|")\s+(slab|pad|patio|footing)\b/gi,
+    (m, a, b, t, w) => `${a}x${b} ${w} ${t} inches thick`],
   // "a yard of concrete" is one cubic yard: bulk material is sold by the
   // cubic yard and called a yard (2026-12-08: concrete-weight read nothing).
   [/\b(?:a|one)\s+(?:cubic\s+)?yard\s+of\s+(?=(?:concrete|gravel|dirt|topsoil|soil|mulch|sand|stone|rock|fill|compost)\b)/gi, () => "1 cubic yard of "],
@@ -546,6 +549,16 @@ export function queryFill(query, rows, opts) {
   // unit unset and the door fell through to the stacking-height tile).
   if (selectRows.some((r) => r.o.includes("cmu_8x8x16")) && !/\b8\s*x\s*16\s*x\s*16\b/i.test(query)) {
     query = String(query).replace(/\b(?:(?:cinder|concrete|cmu)\s+)?blocks?\b/i, "cmu_8x8x16");
+  }
+  // "500 bricks" on a unit-count tile is the count and the brick kind
+  // (2026-12-08: mortar-mix read nothing).
+  const kind = selectRows.find((r) => r.o.includes("brick"));
+  const unitCount = numberRows.filter((r) => /^unit count\b/i.test(r.l || ""));
+  if (kind && unitCount.length === 1) {
+    query = String(query).replace(/\b(\d+)\s+(?:(?:cinder|concrete|cmu)\s+)?(bricks?|blocks?)\b/i, (m, n, w) => {
+      const o = /^brick/i.test(w) ? "brick" : kind.o.find((x) => /^cmu/.test(x));
+      return o ? `unit count ${n} ${o}` : m;
+    });
   }
   // "a 10x8 wall" on a tile with one wall-area box is that area; a stick
   // ("2x6 wall") is thinner than 5 (2026-12-08: masonry-count read nothing).
