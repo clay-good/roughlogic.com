@@ -2110,7 +2110,14 @@ export async function answerQuery({ query } = {}) {
     if ((q.match(/\d+(?:\.\d+)?/g) || []).some((x) => nameNums.has(x))) return chosen;
     const first = await read(results[0]);
     if (!first || first.complete || !first.unread) return chosen;
+    // ...and the runner-up must be about what was asked: a word of its name in
+    // the question ("triangle"). "Generator for a 2000 sq ft house" took Brick
+    // Veneer Anchor Spacing on the area alone (2026-12-08).
+    const said = new Set(q.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 4).flatMap((w) => [w, w.replace(/s$/, "")]));
+    const named = (r) => String(r.name || (byId.get(r.id) || {}).name || "").toLowerCase().split(/[^a-z]+/)
+      .some((w) => w.length >= 4 && !["calculator", "solver", "sizing", "check", "with", "from", "and", "the"].includes(w) && (said.has(w) || said.has(w.replace(/s$/, ""))));
     for (const r of results.slice(1, 3)) {
+      if (!named(r)) continue;
       const other = await read(r);
       if (other && other.complete && other.n > first.n) return r;
     }

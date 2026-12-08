@@ -8929,6 +8929,16 @@
    "kind": "question"
   },
   {
+   "term": "how many conductors in a",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "how many cfm per ton for",
+   "target": "cfm-per-ton",
+   "kind": "question"
+  },
+  {
    "term": "feet of gutter",
    "target": "gutter-downspout-takeoff",
    "kind": "question"

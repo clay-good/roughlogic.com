@@ -567,6 +567,12 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:,|and|by|x)?\s*(\d+(?:\.\d+)?)\s+(?:right\s+)?triangle\b/i,
       (m, a, b) => `find-diagonal side a ${a}, side b ${b}`);
   }
+  // "a 2 ton system" on a tile whose one Tons box carries no unit: a cooling
+  // ton, written before its name (2026-12-08: cfm-per-ton read nothing).
+  const tonRows = numberRows.filter((r) => !rowUnit(r) && /\btons?\b/i.test(r.l || ""));
+  if (tonRows.length === 1) {
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*-?\s*tons?\b/i, (m, n) => `${tonRows[0].l} ${n}`);
+  }
   // "500 bricks" on a unit-count tile is the count and the brick kind
   // (2026-12-08: mortar-mix read nothing).
   const kind = selectRows.find((r) => r.o.includes("brick"));

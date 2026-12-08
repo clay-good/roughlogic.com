@@ -153,6 +153,7 @@
     {"term":"what size wire for 60 amp subpanel","target":"conductor-size-for-amps","kind":"question"},
     {"term":"nec ampacity chart","target":"conductor-size-for-amps","kind":"question"},
     {"term":"table 310.16","target":"conductor-size-for-amps","kind":"question"},
+    {"term":"how many conductors in a","target":"conduit-fill","kind":"question"},
     {"term":"watts does a volt amp load draw","target":"ohms-law","kind":"question"},
     {"term":"how many solar panels to power a house","target":"pv-array-sizing","kind":"question"},
     {"term":"solar panels for kwh a month","target":"pv-array-sizing","kind":"question"},
