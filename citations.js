@@ -1323,6 +1323,17 @@ export const CITATIONS = {
     ],
   },
 
+  "shower-hot-water-time": {
+    formula: "hot share = (shower - cold) / (tank - cold); hot gpm = shower gpm x hot share; usable = tank x usable %; minutes = usable / (hot gpm - recovery gph / 60), unlimited when recovery keeps up; showers = minutes / shower length.",
+    edition: "Mixing energy balance (the project's own derivation); showerhead maximum 2.5 gpm per 10 CFR 430.32; the usable share and recovery are entered.",
+    freeAccess: "The arithmetic is public; the heater's label states its tank size, first-hour rating and recovery.",
+    governance: GOVERNANCE.general,
+    editionNote: "The usable share (about 70%) is a common figure for how much of a tank comes out hot before the incoming cold dilutes it; the heater's first-hour rating is the tested version. Winter inlet water is colder and shortens the time.",
+    assumptions: [
+      { name: "Usable share", value: "70% of the tank, entered", source: "common figure; the first-hour rating is the tested value" },
+      { name: "Recovery", value: "0 gal per hour unless entered (conservative)", source: "entered from the label or the recovery calculator" },
+    ],
+  },
   "envelope-upgrade-savings": {
     formula: "heat saved = area x (U old - U new) x HDD x 24 Btu; fuel = heat / (efficiency x Btu per unit), cost = fuel x price; cooling kWh = area x (U old - U new) x CDD x 24 / SEER / 1,000, cost = kWh x rate; payback = project cost / annual savings.",
     edition: "Degree-day conduction method (ASHRAE Handbook -- Fundamentals, energy estimating chapter, by name); the project's own arithmetic on entered U-factors, degree-days, efficiencies and prices.",

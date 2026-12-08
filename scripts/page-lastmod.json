@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "03264ea70d441d27",
+      "sha": "5ac650f22d0a3f42",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "ea8131c28a09b84b",
+      "sha": "862ea8d9fd8e0904",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "7cf68f25f7c25f3c",
+      "sha": "692a20c622d2d72d",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "b35f70e71176cf7b",
+      "sha": "361e13cc6a2d3782",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "0b00e4b9c480e79f",
+      "sha": "a3beac963fc50288",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "348f847724fd3180",
+      "sha": "637d61eb5ffafd74",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "74b1b954fa47b5d2",
+      "sha": "a6d767ae9f4f7003",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "bd5eae5ec4f4f0b8",
+      "sha": "c6f99843d973acc3",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "e69d76817210c22a",
+      "sha": "5c2dce7f3aa71442",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "b53906bc27ee0786",
+      "sha": "ae6f56dfeffd245c",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "68065e24664f5930",
+      "sha": "038f432dadedd18f",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "ed8ca127fe43791f",
+      "sha": "8e2352a5657814b9",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "98480090eb1281c8",
+      "sha": "1b76a88c8609101d",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "ba8e440168060d3a",
+      "sha": "461964cc405a5a30",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "4ed5b5bb1744cdfc",
+      "sha": "a8d4327b44f6402a",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "fb59fe30b07e3cba",
+      "sha": "cab090648d9abb49",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "8f57fbcb1f0fa67b",
+      "sha": "5e1122d0a97e66a8",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "28f43deb03403fec",
+      "sha": "77b1b314f98f1e66",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "3c6ee2dcea60d6a0",
+      "sha": "dc54d852386ef1bd",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "35dced6941a79b7c",
+      "sha": "8b1d2b8bb406966b",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "76b71d792d488ba2",
+      "sha": "b1db004c7805daec",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "1a067112f1876348",
+      "sha": "38ca2fd22a9556df",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "783ce11833425617",
+      "sha": "eb5eed8b502594ac",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "0dc4daa08c13035a",
+      "sha": "1fde0f94d4f127d8",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -3978,7 +3978,7 @@
       "date": "2026-10-17"
     },
     "/tools/household-water-use/": {
-      "sha": "9048bcf5eb299182",
+      "sha": "da78fb3e26d66041",
       "date": "2026-12-08"
     },
     "/tools/housewrap-rolls/": {
@@ -6406,8 +6406,8 @@
       "date": "2026-10-17"
     },
     "/tools/recirc-loop-sizing/": {
-      "sha": "92fd37d2d60a75d9",
-      "date": "2026-10-17"
+      "sha": "d6a7998522f5f57e",
+      "date": "2026-12-08"
     },
     "/tools/recirc-pump-head/": {
       "sha": "8b6448234860cf11",
@@ -7228,6 +7228,10 @@
     "/tools/shower-compartment-check/": {
       "sha": "7abb4ebf905b9902",
       "date": "2026-10-20"
+    },
+    "/tools/shower-hot-water-time/": {
+      "sha": "059bed27e24e9dd7",
+      "date": "2026-12-08"
     },
     "/tools/shower-pan-mortar-bed/": {
       "sha": "5738b84034f065cd",
@@ -8254,8 +8258,8 @@
       "date": "2026-10-17"
     },
     "/tools/thermal-expansion-volume/": {
-      "sha": "8d5a5b2638c7c59e",
-      "date": "2026-10-17"
+      "sha": "023793d951cc5db7",
+      "date": "2026-12-08"
     },
     "/tools/thermal-fog-deodorization/": {
       "sha": "0b35fe5291373edd",
@@ -8290,8 +8294,8 @@
       "date": "2026-10-17"
     },
     "/tools/thermoplastic-temperature-derate/": {
-      "sha": "d67a38aba4c427d4",
-      "date": "2026-10-17"
+      "sha": "2460b91cba6c144f",
+      "date": "2026-12-08"
     },
     "/tools/thi-livestock/": {
       "sha": "e4d56c25d0053e1d",

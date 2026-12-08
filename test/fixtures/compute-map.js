@@ -218,6 +218,7 @@ export const COMPUTE_MAP = {
   "trap-seal-loss": { module: "../../calc-plumbing.js", fn: "computeTrapSealLoss" },
   "water-meter-sizing": { module: "../../calc-plumbing.js", fn: "computeWaterMeterSizing" },
   "household-water-use": { module: "../../calc-plumbing.js", fn: "computeHouseholdWaterUse" },
+  "shower-hot-water-time": { module: "../../calc-plumbing.js", fn: "computeShowerHotWaterTime" },
   "drying-chamber-co2": { module: "../../calc-restoration.js", fn: "computeDryingChamberCO2" },
   "pesticide-rei-phi": { module: "../../calc-agriculture.js", fn: "computePesticideReiPhi" },
   "backflow-test-psi": { module: "../../calc-water.js", fn: "computeBackflowTestPSI" },

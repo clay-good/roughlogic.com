@@ -8929,6 +8929,91 @@
    "kind": "question"
   },
   {
+   "term": "how long does hot water last in the shower",
+   "target": "shower-hot-water-time",
+   "kind": "question"
+  },
+  {
+   "term": "how many showers can my water heater handle",
+   "target": "shower-hot-water-time",
+   "kind": "question"
+  },
+  {
+   "term": "hot water runs out in shower",
+   "target": "shower-hot-water-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long will my hot water last",
+   "target": "shower-hot-water-time",
+   "kind": "question"
+  },
+  {
+   "term": "back to back showers water heater",
+   "target": "shower-hot-water-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to run my pool pump",
+   "target": "pool-turnover",
+   "kind": "question"
+  },
+  {
+   "term": "how much does it cost to run a well pump",
+   "target": "motor-operating-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how much primer do i need",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "primer coverage",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "how many bags of grout",
+   "target": "tile-count",
+   "kind": "question"
+  },
+  {
+   "term": "grout bags for tile",
+   "target": "tile-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many studs for a 12 foot wall",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "how many trusses for a roof",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "truss count",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "how much roofing nails",
+   "target": "shingle-nails",
+   "kind": "question"
+  },
+  {
+   "term": "how many posts for a deck railing",
+   "target": "equal-spacing",
+   "kind": "question"
+  },
+  {
+   "term": "how much railing do i need",
+   "target": "baluster-picket-count",
+   "kind": "question"
+  },
+  {
    "term": "how much will new windows save",
    "target": "envelope-upgrade-savings",
    "kind": "question"

@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2323,
-  "covered_count": 2272,
+  "total_tiles": 2324,
+  "covered_count": 2273,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -1744,6 +1744,7 @@
     "shot-size-residence-time",
     "shotcrete-rebound-quantity",
     "shower-compartment-check",
+    "shower-hot-water-time",
     "shower-pan-mortar-bed",
     "shr",
     "shr-latent",

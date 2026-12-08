@@ -63072,3 +63072,11 @@ test("bounds: spec-v2033 computeEnvelopeUpgradeSavings pins 180 therms and the e
     assert.ok("error" in _eus2033(bad), JSON.stringify(bad));
   }
 });
+
+import { computeShowerHotWaterTime as _shw2034 } from "../../calc-plumbing.js";
+test("bounds: spec-v2034 computeShowerHotWaterTime pins 2 showers and the error seams", () => {
+  assert.equal(_shw2034({}).full_showers, 2);
+  for (const bad of [{ tank_gal: 0 }, { tank_gal: 1001 }, { cold_temp_f: 31 }, { shower_temp_f: 50 }, { shower_temp_f: 121 }, { tank_temp_f: 104 }, { tank_temp_f: 181 }, { shower_gpm: 0 }, { usable_pct: 0 }, { usable_pct: 101 }, { recovery_gph: -1 }, { shower_min: 0 }]) {
+    assert.ok("error" in _shw2034(bad), JSON.stringify(bad));
+  }
+});

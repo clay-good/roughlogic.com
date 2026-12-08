@@ -153,6 +153,7 @@
     {"term":"what size wire for 60 amp subpanel","target":"conductor-size-for-amps","kind":"question"},
     {"term":"nec ampacity chart","target":"conductor-size-for-amps","kind":"question"},
     {"term":"table 310.16","target":"conductor-size-for-amps","kind":"question"},
+    {"term":"how much does it cost to run a well pump","target":"motor-operating-cost","kind":"question"},
     {"term":"how much does it cost to run central air","target":"appliance-energy-cost","kind":"question"},
     {"term":"how many solar panels to charge a battery","target":"pv-array-sizing","kind":"question"},
     {"term":"what size inverter do i need","target":"generator-sizing","kind":"question"},

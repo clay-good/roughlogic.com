@@ -3367,6 +3367,61 @@ const renderHouseholdWaterUse = _v23SimpleRenderer({
 });
 PLUMBING_RENDERERS["household-water-use"] = renderHouseholdWaterUse;
 
+// spec-v2034: how long a tank's hot water lasts in a shower, and how many
+// showers in a row it covers. Mixing energy balance: the shower draws a hot
+// share f = (shower - cold) / (tank - cold) of its flow from the tank; the
+// tank delivers its usable share before the incoming cold dilutes the outlet,
+// and recovery refills it while the shower runs.
+// dims: in { tank_gal: L^3, tank_temp_f: T, cold_temp_f: T, shower_temp_f: T, shower_gpm: L^3 T^-1, usable_pct: dimensionless, recovery_gph: L^3 T^-1, shower_min: T } out: { hot_fraction: dimensionless, hot_gpm: L^3 T^-1, usable_gal: L^3, net_draw_gpm: L^3 T^-1, hot_minutes: T, showers_possible: dimensionless, full_showers: dimensionless }
+export function computeShowerHotWaterTime({ tank_gal = 50, tank_temp_f = 120, cold_temp_f = 50, shower_temp_f = 105, shower_gpm = 2, usable_pct = 70, recovery_gph = 0, shower_min = 8 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const V = Number(tank_gal), Tt = Number(tank_temp_f), Tc = Number(cold_temp_f), Ts = Number(shower_temp_f), q = Number(shower_gpm), u = Number(usable_pct), rec = Number(recovery_gph), m = Number(shower_min);
+  if (!(V > 0 && V <= 1000)) return { error: "Water heater tank must be more than 0 and at most 1,000 gal." };
+  if (!(Tc >= 32 && Tc < 100)) return { error: "Incoming cold water must be from 32 F to below 100 F." };
+  if (!(Ts > Tc && Ts <= 120)) return { error: "Shower temperature must be above the cold water and at most 120 F." };
+  if (!(Tt >= Ts && Tt <= 180)) return { error: "Tank setting must be at least the shower temperature and at most 180 F." };
+  if (!(q > 0 && q <= 10)) return { error: "Showerhead flow must be more than 0 and at most 10 gpm." };
+  if (!(u > 0 && u <= 100)) return { error: "Usable share must be more than 0% and at most 100% of the tank." };
+  if (!(rec >= 0 && rec <= 500)) return { error: "Recovery must be from 0 to 500 gal per hour." };
+  if (!(m > 0 && m <= 120)) return { error: "Shower length must be more than 0 and at most 120 minutes." };
+  const hot_fraction = (Ts - Tc) / (Tt - Tc);
+  const hot_gpm = q * hot_fraction;
+  const usable_gal = V * u / 100;
+  const net_draw_gpm = hot_gpm - rec / 60;
+  const endless = net_draw_gpm <= 1e-9;
+  const hot_minutes = endless ? null : usable_gal / net_draw_gpm;
+  const showers_possible = endless ? null : hot_minutes / m;
+  const full_showers = endless ? null : Math.floor(showers_possible + 1e-9);
+  if (!endless && !Number.isFinite(hot_minutes)) return { error: "Hot-water math is not a finite value." };
+  return {
+    hot_fraction, hot_gpm, usable_gal, net_draw_gpm, hot_minutes, showers_possible, full_showers,
+    verdict: endless ? "Recovery keeps up: the heater refills faster than the shower draws hot water" : fmt(hot_minutes, 1) + " minutes of hot water, about " + full_showers + " full " + (full_showers === 1 ? "shower" : "showers") + " of " + fmt(m, 0) + " " + (fmt(m, 0) === "1" ? "minute" : "minutes") + " back to back",
+    note: "A shower mixes hot and cold to its temperature, so only part of its flow comes from the tank: (shower - cold) / (tank - cold). A tank does not deliver all its gallons hot: incoming cold water mixes in, and about 70% is a common figure for what comes out usable (the label's first-hour rating is the tested version). Recovery is the heater's refill rate at your temperature rise; leave it at 0 for the conservative answer, or enter it from the label or the recovery calculator. Cold water is colder in winter, so the hot water runs out sooner. Turning the tank up stretches the supply but scalds faster; above 120 F a mixing valve is recommended.",
+  };
+}
+export const showerHotWaterTimeExample = { inputs: { tank_gal: 50, tank_temp_f: 120, cold_temp_f: 50, shower_temp_f: 105, shower_gpm: 2, usable_pct: 70, recovery_gph: 0, shower_min: 8 } };
+PLUMBING_RENDERERS["shower-hot-water-time"] = _v23SimpleRenderer({
+  citation: "Citation: mixing energy balance (first principles): hot share = (shower - cold) / (tank - cold); minutes = tank x usable share / (shower gpm x hot share - recovery gph / 60). Showerhead maximum 2.5 gpm per 10 CFR 430.32. The usable share (about 70%) and recovery are entered; the heater's first-hour rating is the tested figure.",
+  example: showerHotWaterTimeExample.inputs,
+  fields: [
+    { key: "tank_gal", label: "Water heater tank size (gal)", kind: "number", default: 50, attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "tank_temp_f", label: "Tank temperature setting (F)", kind: "number", default: 120, attrs: { step: "any", min: "32", max: "180" } },
+    { key: "cold_temp_f", label: "Incoming cold water (F, colder in winter)", kind: "number", default: 50, attrs: { step: "any", min: "32", max: "100" } },
+    { key: "shower_temp_f", label: "Shower temperature (F, about 105)", kind: "number", default: 105, attrs: { step: "any", min: "32", max: "120" } },
+    { key: "shower_gpm", label: "Showerhead flow (gpm; 2.5 federal max, 2.0 WaterSense)", kind: "number", default: 2, attrs: { step: "any", min: "0", max: "10" } },
+    { key: "usable_pct", label: "Usable share of the tank (%, about 70)", kind: "number", default: 70, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "recovery_gph", label: "Heater recovery (gal per hour, 0 to ignore)", kind: "number", default: 0, attrs: { step: "any", min: "0", max: "500" } },
+    { key: "shower_min", label: "Minutes per shower", kind: "number", default: 8, attrs: { step: "any", min: "0", max: "120" } },
+  ],
+  outputs: [
+    { key: "v", id: "shw-out-v", label: "Hot water lasts", value: (r) => r.verdict },
+    { key: "f", id: "shw-out-f", label: "Hot water drawn", value: (r) => fmt(r.hot_gpm, 2) + " gpm from the tank (" + fmt(r.hot_fraction * 100, 1) + "% of the shower)" },
+    { key: "u", id: "shw-out-u", label: "Usable hot water", value: (r) => fmt(r.usable_gal, 1) + " gal" },
+    { key: "n", id: "shw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeShowerHotWaterTime,
+});
+
 // ===========================================================================
 // spec-v20 Phase B - three new plumbing/gas tiles (v18/v21 tile contract:
 // no non-finite numeric output field, ever).

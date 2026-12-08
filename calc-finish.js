@@ -1639,7 +1639,7 @@ FINISH_RENDERERS["mver-calcium-chloride"] = _simpleRenderer({
 export function computeShelfLoadCapacity({ span_in = 36, width_in = 11.25, thickness_in = 0.75, E_psi = 1400000, Fb_psi = 875, creep_factor = 1.5, sag_limit_in_per_ft = 0.02 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   const L = Number(span_in), b = Number(width_in), t = Number(thickness_in), E = Number(E_psi), Fb = Number(Fb_psi), kcr = Number(creep_factor), lim = Number(sag_limit_in_per_ft);
-  if (!(L > 0 && L <= 600)) return { error: "Span must be more than 0 and at most 600 in." };
+  if (!(L > 0 && L <= 600)) return { error: "Shelf span must be more than 0 and at most 600 in." };
   if (!(b > 0 && b <= 48)) return { error: "Board width must be more than 0 and at most 48 in." };
   if (!(t > 0 && t <= 24)) return { error: "Board thickness must be more than 0 and at most 24 in." };
   if (!(E > 0 && E <= 50000000)) return { error: "Modulus of elasticity must be more than 0 and at most 50,000,000 psi." };
