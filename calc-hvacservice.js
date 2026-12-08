@@ -1770,3 +1770,47 @@ HVACSERVICE_RENDERERS["air-purifier-cadr"] = _simpleRenderer({
   ],
   compute: computeAirPurifierCadr,
 });
+
+// ===================== spec-v2026: attic insulation to add (ENERGY STAR / 2021 IECC) =====================
+// ENERGY STAR "Recommended Home Insulation R-Values", the retrofit table for existing
+// wood-framed homes, "based on the 2021 International Energy Conservation Code (IECC)
+// Residential Provisions Chapter 4 Table R402.1.3": attic R to add if uninsulated / if
+// 3-4 inches are already there, and the floor R, by climate zone.
+const _AIR_ZONE = { "1": [30, 25, 13], "2": [49, 38, 13], "3": [49, 38, 19], "4AB": [60, 49, 19], "4C56": [60, 49, 30], "78": [60, 49, 38] };
+// dims: in { zone: dimensionless, existing: dimensionless, r_per_inch: dimensionless, area_ft2: L^2 } out: { add_r: dimensionless, floor_r: dimensionless, uninsulated_r: dimensionless, topup_r: dimensionless, inches_to_add: L, settled_volume_ft3: L^3 }
+export function computeAtticInsulationRValue({ zone = "4AB", existing = "none", r_per_inch = null, area_ft2 = null } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const row = _AIR_ZONE[String(zone)];
+  if (!row) return { error: "Climate zone must be 1, 2, 3, 4A/4B, 4C/5/6, or 7/8." };
+  if (existing !== "none" && existing !== "3to4in") return { error: "Existing insulation must be none or 3 to 4 inches." };
+  const blank = (v) => v === null || v === undefined || v === "";
+  const rpi = blank(r_per_inch) ? null : Number(r_per_inch);
+  if (rpi !== null && !(rpi > 0 && rpi <= 8)) return { error: "R per inch must be above 0 and at most 8 (loose fill runs about 2 to 4; the bag label governs)." };
+  const A = blank(area_ft2) ? null : Number(area_ft2);
+  if (A !== null && !(A > 0 && A <= 100000)) return { error: "Attic area must be above 0 and at most 100,000 sq ft." };
+  const add_r = existing === "none" ? row[0] : row[1];
+  const inches_to_add = rpi === null ? null : add_r / rpi;
+  const settled_volume_ft3 = inches_to_add === null || A === null ? null : A * inches_to_add / 12;
+  return {
+    add_r, floor_r: row[2], uninsulated_r: row[0], topup_r: row[1], inches_to_add, settled_volume_ft3,
+    note: "ENERGY STAR's retrofit levels for existing wood-framed homes, based on the 2021 IECC Table R402.1.3: add R" + row[0] + " to an uninsulated attic in this zone, or R" + row[1] + " over 3 to 4 inches already there; insulate a floor over unheated space to R" + row[2] + ". Depth = R / the product's R per inch, from the bag label at its settled thickness. New construction follows the adopted energy code, which can differ by state.",
+  };
+}
+export const atticInsulationRValueExample = { inputs: { zone: "4AB", existing: "none", r_per_inch: null, area_ft2: null } };
+
+HVACSERVICE_RENDERERS["attic-insulation-r-value"] = _simpleRenderer({
+  citation: "Citation: ENERGY STAR, \"Recommended Home Insulation R-Values\" (retrofit levels for existing wood-framed buildings, based on the 2021 IECC Residential Chapter 4 Table R402.1.3): attic if uninsulated / over 3-4 in / floor -- zone 1 R30/R25/R13, 2 R49/R38/R13, 3 R49/R38/R19, 4A-4B R60/R49/R19, 4C-5-6 R60/R49/R30, 7-8 R60/R49/R38; free at energystar.gov.",
+  example: atticInsulationRValueExample.inputs,
+  fields: [
+    { key: "zone", label: "IECC climate zone", kind: "select", default: "4AB", options: [{ value: "1", label: "1" }, { value: "2", label: "2" }, { value: "3", label: "3" }, { value: "4AB", label: "4A or 4B" }, { value: "4C56", label: "4C, 5 or 6" }, { value: "78", label: "7 or 8" }] },
+    { key: "existing", label: "Attic insulation now", kind: "select", default: "none", options: [{ value: "none", label: "None (uninsulated)" }, { value: "3to4in", label: "3 to 4 inches" }] },
+    { key: "r_per_inch", label: "Product R per inch (bag label, optional)", kind: "number", attrs: { step: "any", min: "0", max: "8" } },
+    { key: "area_ft2", label: "Attic floor area (sq ft, optional)", kind: "number", attrs: { step: "any", min: "0", max: "100000" } },
+  ],
+  outputs: [
+    { key: "add_r", id: "air-out-r", label: "Insulation to add", value: (r) => "R" + r.add_r + " in the attic" + (r.inches_to_add === null ? "" : ", about " + fmt(r.inches_to_add, 1) + " in at the product's R per inch") + (r.settled_volume_ft3 === null ? "" : " (" + fmt(r.settled_volume_ft3, 0) + " cu ft settled)") },
+    { key: "f", id: "air-out-f", label: "Floor over unheated space", value: (r) => "R" + r.floor_r },
+    { key: "n", id: "air-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeAtticInsulationRValue,
+});

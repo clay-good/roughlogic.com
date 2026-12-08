@@ -63007,3 +63007,12 @@ test("bounds: spec-v2025 computeFuelEconomyFillup pins 25 mpg and the error seam
     assert.ok("error" in _fef2025(bad), JSON.stringify(bad));
   }
 });
+
+import { computeAtticInsulationRValue as _air2026 } from "../../calc-hvacservice.js";
+test("bounds: spec-v2026 computeAtticInsulationRValue pins zone 4A/4B R60 and the error seams", () => {
+  assert.strictEqual(_air2026({}).add_r, 60);
+  assert.strictEqual(_air2026({}).inches_to_add, null);
+  for (const bad of [{ zone: "9" }, { existing: "lots" }, { r_per_inch: 0 }, { r_per_inch: 9 }, { area_ft2: 0 }, { area_ft2: 100001 }]) {
+    assert.ok("error" in _air2026(bad), JSON.stringify(bad));
+  }
+});

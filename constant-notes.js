@@ -5,11 +5,11 @@
 // the number first and keeps its explanation in the single place it belongs.
 // The compute still returns the note; only where it is PRINTED changes.
 //
-// 1660 of 2315 tiles, one bit each in TOOLS order (see the
+// 1661 of 2316 tiles, one bit each in TOOLS order (see the
 // generator for why this is a bitmap and not a list of ids).
 import { TOOLS } from "./tools-lead.js";
 
-const BITS = "CQAI/gMA4A/9HwBAjwUYPv//AEiwQQIAf6///3+AHsD9/x0IABIVdogD6QEAAAD/ewAgACACDAD/IPj//0ni/y/AB/j/fw4A3/v/4P8nwdMe4AMAr/+HH+g/AgA4/wEA8D/8/4Lh/8fv7z9O//Hf/B9z///f/////ff//z9f9v/////r////////v+///v///5//ff3//v///68H/37++33/338AAPj//0///////7/9//7P/9f3r/f9////+/v///f////3///9/18BgB8PALj8AAa/ESD/Zc04+d/5//cP9v8PFxD+/3/8///////83//v//v///////v//v//v///////////////f//7//3/////////////9////////QU=";
+const BITS = "CQAI/gMA4A/9HwBAjwUYPv//AEiwQQIAf6///3+AHsD9/x0IABIVdogD6QEAAAD/ewAgACACDAD/IPj//0ni/y/AB/j/fw4A3/v/4P8nwdMe4AMAr/+HH+g/AgA4/wEA8D/8/4Lh/8fv7z9O//Hf/B9z///f/////ff//z9f9v/////r////////v+///v///5//ff3//v///68H/37++33/338AAPj//0///////7/9//7P/9f3r/f9////+/v///f////3///9/18BgB8PALj8AAa/ESD/Zc04+d/5//cP9v8PFxD+/3/8///////83//v//v///////v//v//v///////////////f//7//3/////////////9///////+ws=";
 
 const bytes = Uint8Array.from(atob(BITS), (c) => c.charCodeAt(0));
 export const CONSTANT_NOTE_TILES = new Set(

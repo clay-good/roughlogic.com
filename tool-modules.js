@@ -733,6 +733,7 @@ export const TOOL_MODULES = (() => {
     "bath-exhaust-fan-sizing",
     "range-hood-cfm",
     "air-purifier-cadr",
+    "attic-insulation-r-value",
   ]);
   // spec-v103 new pipe/well disinfection bench; relieves the standing
   // calc-plumbing.js cap watch. Both tiles keep group "B".

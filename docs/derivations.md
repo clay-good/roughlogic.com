@@ -2627,6 +2627,7 @@ cross-check.
 | calc-hvacairside.js | `computeVibrationIsolation` | `{ equipment_rpm = 0, static_deflection_in = 0 } = {}` | _ | _ | _ |
 | calc-hvacservice.js | `computeAirPurifierCadr` | `{ area_ft2 = 300, ceiling_ft = 8, unit_cadr_cfm = null } = {}` | _ | _ | _ |
 | calc-hvacservice.js | `computeAshrae622Ventilation` | `{ floor_area_ft2 = 0, bedrooms = 0, infil_credit_cfm = 0, system_type = "unba...` | _ | _ | _ |
+| calc-hvacservice.js | `computeAtticInsulationRValue` | `{ zone = "4AB", existing = "none", r_per_inch = null, area_ft2 = null } = {}` | _ | _ | _ |
 | calc-hvacservice.js | `computeBathExhaustFanSizing` | `{ room_type = "bathroom", length_ft = 0, width_ft = 0, ceiling_ft = 8, operat...` | _ | _ | _ |
 | calc-hvacservice.js | `computeBlowerDoorAch50` | `{ cfm50 = 0, volume_ft3 = 0, n_factor = 17, target_ach50 = 3, n_factor_low = ...` | _ | _ | _ |
 | calc-hvacservice.js | `computeChilledWaterDeltaT` | `{ load_btuh = 0, actual_gpm = 0, design_delta_t_f = 0 } = {}` | _ | _ | _ |
@@ -3986,7 +3987,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2570.
+Row count: 2571.
 
 <!-- END function-corpus-v14 -->
 
@@ -4490,7 +4491,7 @@ per spec-v14 §13.1 second paragraph.
 | `wobbe-index` | Wobbe Index (Fuel-Gas Interchangeability) | Wobbe index (fuel-gas interchangeabil...; WI = 1000 / sqrt(0.60) = 1000 / 0.77460 = 1290.99 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wsfu-demand` | Probable Peak Demand (WSFU to GPM) | Hunter's curve (NBS BMS65) / IPC 2021...; 120 WSFU flush-valve -> 73.0 GPM, a printed row of Table ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
-### Group C HVAC (226 tiles)
+### Group C HVAC (227 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -4506,6 +4507,7 @@ per spec-v14 §13.1 second paragraph.
 | `approach-delta-t` | Approach and Delta-T Diagnostics | ACCA / manufacturer commissioning bul...; Outdoor 90 F / condenser sat 105 F -> approach 15 F (norm... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `ashrae-622-ventilation` | ASHRAE 62.2 Whole-House Mechanical Ventilation Rate | ASHRAE 62.2-2019 §4.1; spec-v219 section 2.1 pinned example (no credit) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `assembly-r-value` | Wall Assembly R-Value | ASHRAE Handbook of Fundamentals paral...; spec-v99 section 2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
+| `attic-insulation-r-value` | Attic Insulation R-Value to Add (by Climate Zone) | ENERGY STAR (U.S. EPA); Zones 4A and 4B: add R60 to an uninsulated attic; floor R19 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `balance-point` | Heat Pump Balance Point | Project (first-principles); slope_capacity = 300 Btu/hr/F (1 percent of design); slop... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `bare-pipe-heat-loss` | Bare Pipe Heat Loss (Convection and Radiation) | Engineers Edge; 2 in nominal pipe (OD 2.375 in) at 280 F; emissivity 0.8 ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `baseboard-length-for-load` | Baseboard Length for a Room Load | Slant/Fin (inverse); 4,800 BTU/hr, 180 F water, 1 gpm, Fine/Line 30 (580 BTU/f... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
@@ -6474,6 +6476,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2315. Fixture-covered or reference-cadence: 2315 / 2315.
+Tile count: 2316. Fixture-covered or reference-cadence: 2316 / 2316.
 
 <!-- END tile-index-v14 -->

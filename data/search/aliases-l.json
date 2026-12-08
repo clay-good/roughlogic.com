@@ -117,6 +117,7 @@
     {"term":"how much water does a lawn need","target":"irrigation-zone-runtime","kind":"question"},
     {"term":"how many tomato plants per square foot","target":"plant-spacing-count","kind":"question"},
     {"term":"how many plants fit in a garden bed","target":"plant-spacing-count","kind":"question"},
+    {"term":"how much compost do i need","target":"mulch-topsoil-volume","kind":"question"},
     {"term":"how much firewood do i need for winter","target":"firewood-for-heating","kind":"question"},
     {"term":"how many cords of wood to heat a house","target":"firewood-for-heating","kind":"question"},
     {"term":"firewood vs oil","target":"firewood-for-heating","kind":"question"},

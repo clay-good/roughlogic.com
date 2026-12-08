@@ -1,7 +1,7 @@
 # roughlogic MCP server
 
 A local, zero-dependency [Model Context Protocol](https://modelcontextprotocol.io)
-server that exposes the roughlogic catalog of **2,315 trades calculators**
+server that exposes the roughlogic catalog of **2,316 trades calculators**
 (electrical, plumbing, HVAC, construction, restoration, and more) to any MCP
 client — Claude Code, Claude Desktop, Cursor, and the like.
 
@@ -18,7 +18,7 @@ would overwhelm a client's tool list):
 | `search_calculators` | Find calculators by keyword and/or trade. Call with no arguments for a trade overview with counts. |
 | `describe_calculator` | Input fields with labels, select options, units, and min/max; the outputs; a publisher-verified worked example; the cited source; and any limitation banner. |
 | `run_calculator` | Evaluate a calculator with your own inputs. Returns the raw result plus rendered outputs (units + display strings), warnings (out-of-range values, a fraction in a whole-number field, unknown keys, an infinite result, and any input left out that has no default), the limitation banner, and `steps`: the website's "Show the steps" rows, built by the page's own `stepRows` (each input under its field label, then every worked value), so the row logic cannot drift between the two surfaces. Not literally row for row on every tile: the page lists one row per CONTROL a person filled, the door one per compute INPUT, and where a renderer assembles several boxes into one argument -- conduit-fill's three conductor controls become one `conductors` list -- the counts differ. A structured value is printed the way that tile's own caption describes it ("28,40; 16,25" for "one per line as FLC,branch-device"). A calculation that cannot produce a finite number returns `result.error` rather than nulls, and no steps. Checkbox inputs accept true/false, yes/no, on/off and 1/0. With no inputs, the worked example is run. |
-| `answer_query` | **Answer a plain-language question in one call.** Picks the calculator, extracts the values out of the question, and computes: `voltage drop 120v 150 ft 12 awg copper 20a` returns 11.85 V without a `describe` round trip. Returns `MISSING_INPUTS` naming what it still needs rather than a bare refusal (including when the calculator ran and refused the values read from the question: its own message comes back in `error`, never under `OK`), `NO_VALUES` when the question named a calculator that takes inputs but carried no numbers, and `NO_MATCH` otherwise. The 20 tiles that take no inputs at all -- OSHA Top-10, the knot and hand-signal references, the GFCI/AFCI table -- answer from their own content with `via: "reference"`, since asking such a tile for values would point at an empty list. That set is exactly the 20 pages the site prerenders as reference cards, and it is arrived at independently on each side. A calculator whose input is FREE TEXT rather than a number cannot be filled from a question, and there are 16 of them: a chemical formula, a primer or codon sequence, a paragraph to score, a close date, or a list of numbers typed as one blob (`statistics-quickread`, `one-way-anova`). "molecular weight of C6H12O6" picks `molecular-weight` correctly and still answers `NO_VALUES`, because reading a word out of a question as a value is the one thing this surface will not do -- a widening of exactly that kind once returned a $400,000 purchase price nobody had supplied under `status: "OK"`. The refusal NAMES the calculator, so the remedy is one more call: send the text to `run_calculator` yourself. Reads the same `data/fields/` descriptors the website reads, so an agent and a person cannot disagree about what a tile needs. |
+| `answer_query` | **Answer a plain-language question in one call.** Picks the calculator, extracts the values out of the question, and computes: `voltage drop 120v 150 ft 12 awg copper 20a` returns 11.85 V without a `describe` round trip. Returns `MISSING_INPUTS` naming what it still needs rather than a bare refusal (including when the calculator ran and refused the values read from the question: its own message comes back in `error`, never under `OK`), `NO_VALUES` when the question named a calculator that takes inputs but carried no numbers, and `NO_MATCH` otherwise. The 20 tiles that take no inputs at all -- OSHA Top-10, the knot and hand-signal references, the GFCI/AFCI table -- answer from their own content with `via: "reference"`, since asking such a tile for values would point at an empty list. That set is exactly the 20 pages the site prerenders as reference cards, and it is arrived at independently on each side. A calculator whose input is FREE TEXT rather than a number cannot be filled from a question, and there are 17 of them: a chemical formula, a primer or codon sequence, a paragraph to score, a close date, or a list of numbers typed as one blob (`statistics-quickread`, `one-way-anova`). "molecular weight of C6H12O6" picks `molecular-weight` correctly and still answers `NO_VALUES`, because reading a word out of a question as a value is the one thing this surface will not do -- a widening of exactly that kind once returned a $400,000 purchase price nobody had supplied under `status: "OK"`. The refusal NAMES the calculator, so the remedy is one more call: send the text to `run_calculator` yourself. Reads the same `data/fields/` descriptors the website reads, so an agent and a person cannot disagree about what a tile needs. |
 | `run_calculators` | Evaluate up to 50 `{ id, inputs }` calls in one request — for sweeps and comparisons. A bad item returns `{ id, error }` without failing the batch. |
 
 Typical flow: `search_calculators({query:"voltage drop", trade:"electrical"})`
@@ -147,7 +147,7 @@ element — the keys of the publisher-verified worked example fill the gap, so
 returning an empty list. `scripts/check-both-doors.mjs` holds the door to that
 contract: every advertised name must be a key a caller can actually send, every
 key the tile's own example sets must be advertised, and that example must run
-clean through `run_calculator`. All three are checked for all 2,315 tiles on
+clean through `run_calculator`. All three are checked for all 2,316 tiles on
 every build.
 
 All four warnings are swept over the whole catalog by the unit suite, which is
@@ -246,7 +246,7 @@ each number**, keyed by the compute's own result key: `outputs_source` is
 way, a key is named only where the calculator is observed to produce it -- the
 worked example's result for `describe_calculator`, the caller's own result for
 `run_calculator` -- so the door never names an answer that is not there.
-`check-both-doors.mjs` holds that. **2,315 of 2,315 calculators name their
+`check-both-doors.mjs` holds that. **2,316 of 2,316 calculators name their
 answers.** The remaining 0 return them unlabelled.
 
 That was 1,768 until 2026-09-02, and the 36 were a gap between the two doors
@@ -274,7 +274,7 @@ also `"eta^2 = "` -- and calling that a unit would be a guess. `outputUnits(id)`
 in `catalog.mjs` exposes them as what they are.
 
 `answer_query` reads the `data/fields/` descriptors the website reads, which
-exist for 2,283 calculators. For the other 32 it projects the descriptors from
+exist for 2,284 calculators. For the other 32 it projects the descriptors from
 `describe_calculator` instead, naming each input with the caption the
 calculator itself prints. A field whose verified
 example holds something a numeric extractor must not guess at -- a list, a
@@ -342,7 +342,7 @@ out of "30 percent", and the tile answered `OK` on a 3000% dip. It now returns
 carrying a digit (100 of which answer `OK`), that is the only one it refuses.
 
 **How far that reaches.** It fires only where a bound is *declared*, and **47
-of the 2,266 calculators with numeric inputs declare none at all** --
+of the 2,267 calculators with numeric inputs declare none at all** --
 `ohms-law` has four unbounded numeric fields. This paragraph read "1,165 of the
 2,053 (56.7%)" until 2026-11-26, which was the state before the bounds campaign
 and fourteen times the live figure, in the one passage whose whole job is to
@@ -488,7 +488,7 @@ is named "Fan Affinity Laws"). Spaced queries are still decided by ranking.
 What the corpus cannot see, a standing test now does: **no tile answers a
 question that is only its own name.** A tile's name is what an agent sends when
 it has just read the catalog, and it carries no values, so `OK` is the wrong
-status for all 2,295 tiles that take inputs. One did. `awg-wire-geometry` is
+status for all 2,296 tiles that take inputs. One did. `awg-wire-geometry` is
 named "AWG Conductor Geometry (Diameter, Circular Mils, mm^2)", and the
 extractor read the exponent in `mm^2` as a quantity and returned the geometry of
 **AWG 2**. An exponent is part of a unit; it is no longer read as a value, and
@@ -543,7 +543,7 @@ a pipe size in inches is still a length among lengths and the case the phase
 was written for keeps filling, while `wire-ampacity` measures amps, degrees
 and counts and has no home for a distance. Same dimension, not same unit --
 narrowing it to the unit would have broken `pipe-volume`, whose size dropdown
-declares no unit in its label at all. Recovery across all 2,283 tiles is
+declares no unit in its label at all. Recovery across all 2,284 tiles is
 unchanged by that one.
 
 The two that remain are not fixed, and both are traced rather than mysterious.

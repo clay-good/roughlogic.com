@@ -26980,6 +26980,17 @@ export const CITATIONS = {
       { name: "Centerline layout", value: "bender take-up and springback are not included", source: "stated assumption" },
     ],
   },
+  "attic-insulation-r-value": {
+    formula: "add R = ENERGY STAR retrofit level for the zone (uninsulated or over 3-4 in); inches = add R / R per inch; settled cu ft = area x inches / 12.",
+    edition: "ENERGY STAR, \"Recommended Home Insulation R-Values\" (retrofit levels for existing wood-framed buildings), read 2026-12-07, stated as based on the 2021 IECC Residential Provisions Chapter 4 Table R402.1.3: zone 1 R30 / R25 / floor R13; 2 R49 / R38 / R13; 3 R49 / R38 / R19; 4A and 4B R60 / R49 / R19; 6, 5 and 4C R60 / R49 / R30; 7 and 8 R60 / R49 / R38 (attic if uninsulated / attic over 3-4 inches / floor).",
+    freeAccess: "Free at energystar.gov.",
+    governance: GOVERNANCE.general,
+    editionNote: "These are ENERGY STAR's retrofit recommendations for existing homes, not the prescriptive code minimum for new construction; the adopted state or local energy code governs new work and may be an older IECC edition. The R per inch is the product's own labeled value at settled thickness.",
+    assumptions: [
+      { name: "Retrofit levels", value: "ENERGY STAR table, based on 2021 IECC R402.1.3", source: "ENERGY STAR" },
+      { name: "Depth", value: "R to add / labeled R per inch", source: "derived" },
+    ],
+  },
   "air-purifier-cadr": {
     formula: "minimum CADR (cfm) = 0.65 x area_ft2 x ceiling_ft / 8; ACH = CADR x 60 / (area x ceiling); a unit's coverage = unit CADR / 0.65 x 8 / ceiling; units = ceil(minimum / unit CADR).",
     edition: "U.S. EPA, \"Guide to Air Cleaners in the Home\", 2nd edition (Portable Air Cleaners, Furnace and HVAC Filters), page last updated 2026-10-01, read 2026-12-07: table \"Portable Air Cleaner Sizing for Particle Removal\" -- 100 sq ft 65 cfm, 200 130, 300 195, 400 260, 500 325, 600 390; \"calculated based on an 8-foot ceiling\"; higher ceilings may call for a higher CADR.",

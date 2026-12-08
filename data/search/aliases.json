@@ -8929,6 +8929,41 @@
    "kind": "question"
   },
   {
+   "term": "what r value do i need in my attic",
+   "target": "attic-insulation-r-value",
+   "kind": "question"
+  },
+  {
+   "term": "how much attic insulation do i need",
+   "target": "attic-insulation-r-value",
+   "kind": "question"
+  },
+  {
+   "term": "recommended r value by climate zone",
+   "target": "attic-insulation-r-value",
+   "kind": "question"
+  },
+  {
+   "term": "how many rolls of insulation",
+   "target": "insulation-batt-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "how much compost do i need",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how much rain fell on my roof",
+   "target": "rainwater-yield",
+   "kind": "question"
+  },
+  {
+   "term": "how many square feet does a bag of mortar lay",
+   "target": "mortar-mix",
+   "kind": "question"
+  },
+  {
    "term": "what mpg am i getting",
    "target": "fuel-economy-fillup",
    "kind": "question"

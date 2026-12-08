@@ -500,6 +500,8 @@
     {"term":"how much snow can my roof hold","target":"roof-snow-ice-weight","kind":"question"},
     {"term":"how many yards of dirt in a dump truck","target":"dump-truck-loads","kind":"question"},
     {"term":"how long before i can drive on new concrete","target":"concrete-strength-gain","kind":"question"},
+    {"term":"how many rolls of insulation","target":"insulation-batt-coverage","kind":"question"},
+    {"term":"how many square feet does a bag of mortar lay","target":"mortar-mix","kind":"question"},
     {"term":"how much argon gas does a tank hold","target":"shielding-gas-runtime","kind":"question"},
     {"term":"how long does an argon tank last","target":"shielding-gas-runtime","kind":"question"},
     {"term":"how much concrete for a sidewalk","target":"concrete","kind":"question"},

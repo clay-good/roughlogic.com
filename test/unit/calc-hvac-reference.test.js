@@ -631,6 +631,19 @@ test("Bernoulli head: each term matches its own textbook conversion", () => {
   within(brine.h_press_ft * 74.9, r.h_press_ft * 62.4, 1e-9, "P/gamma: heavier fluid, fewer feet for the same psi");
 });
 
+// --- spec-v2026 attic-insulation-r-value: ENERGY STAR retrofit table, every zone ---
+import { computeAtticInsulationRValue } from "../../calc-hvacservice.js";
+test("attic-insulation-r-value: ENERGY STAR retrofit levels by zone (uninsulated / over 3-4 in / floor)", () => {
+  for (const [zone, un, top, floor] of [["1", 30, 25, 13], ["2", 49, 38, 13], ["3", 49, 38, 19], ["4AB", 60, 49, 19], ["4C56", 60, 49, 30], ["78", 60, 49, 38]]) {
+    assert.equal(computeAtticInsulationRValue({ zone }).add_r, un, zone);
+    assert.equal(computeAtticInsulationRValue({ zone, existing: "3to4in" }).add_r, top, zone);
+    assert.equal(computeAtticInsulationRValue({ zone }).floor_r, floor, zone);
+  }
+  // R38 at R2.5 per inch is 15.2 in; over 1,000 sq ft that is 1,266.7 cu ft settled.
+  const d = computeAtticInsulationRValue({ zone: "2", existing: "3to4in", r_per_inch: 2.5, area_ft2: 1000 });
+  assert.ok(Math.abs(d.inches_to_add - 15.2) < 1e-12 && Math.abs(d.settled_volume_ft3 - 1000 * 15.2 / 12) < 1e-9);
+});
+
 // --- spec-v2022 air-purifier-cadr: every row of EPA's sizing table, and ACH held across ceilings ---
 import { computeAirPurifierCadr } from "../../calc-hvacservice.js";
 test("air-purifier-cadr: EPA Guide to Air Cleaners table rows at an 8 ft ceiling", () => {
