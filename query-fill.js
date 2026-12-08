@@ -451,6 +451,12 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)(?:\s*(?:ft|feet|foot|'))?(?=\s+(?:sheets?|panels?)\b)/gi,
       (m, a, b) => `${a} ft wide, ${b} ft long`);
   }
+  // "loan payment 25000 at 7%", "mortgage payment on 300000": on a tile with
+  // one loan/principal dollar box, a bare sum of 1,000 or more followed by
+  // "at", "for", "mortgage" or "loan" is that sum (2026-12-08).
+  if (numberRows.filter((r) => rowUnit(r) === "usd" && /\b(loan|principal)\b/i.test(r.l || "")).length === 1) {
+    query = String(query).replace(/(^|[^$\d.,])(\d{1,3}(?:,\d{3})+|\d{4,})(?=\s+(?:at|for|mortgage|loan)\b)/gi, (m, pre, n) => pre + "$" + n);
+  }
   // "a pool 5 ft deep" names no shallow end: both ends are that depth
   // (2026-12-08: pool-volume asked for the shallow end).
   if (numberRows.some((r) => /^shallow/i.test(r.l || "")) && numberRows.some((r) => /^deep/i.test(r.l || ""))) {
@@ -1639,6 +1645,15 @@ export function queryFill(query, rows, opts) {
         !/^\s*(?:(?:a|an|per|each|every)\s+[a-z]|\/|(?:monthly|weekly|yearly|annually|apiece|each)\b)/i.test(text.slice(qty.end))) {
       const lump = candidates.filter((r) => !RATE.test(r.l || ""));
       if (lump.length === 1 && lump.length < candidates.length) candidates = lump;
+    }
+    // A comparison, alternative or resupply box is never the one an unnamed
+    // number means beside a plain one: "fill a 1000 gallon tank at 10 gpm"
+    // is the flow, not the resupply (2026-12-08).
+    const ASIDE = /\b(resupply|alternat\w*|comparison|compare)\b/i;
+    if (candidates.length > 1 && !ASIDE.test(text)) {
+      const plain = candidates.filter((r) => !ASIDE.test(r.l || ""));
+      // Only a required box over optional asides.
+      if (plain.length === 1 && plain[0].r === 1 && candidates.every((r) => r === plain[0] || r.r !== 1)) candidates = plain;
     }
     if (candidates.length !== 1) return;
     // A conversion is the weakest fill there is, so the words right beside the

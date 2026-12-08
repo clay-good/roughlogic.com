@@ -143,6 +143,7 @@
     {"term":"btu to tons","target":"unit-converter","kind":"question"},
     {"term":"what size well pump","target":"pump-tdh","kind":"question"},
     {"term":"hourly to salary","target":"hourly-to-salary","kind":"question"},
+    {"term":"monthly payment on a","target":"loan-payment","kind":"question"},
     {"term":"room volume","target":"room-volume","kind":"question"},
     {"term":"volume of a room","target":"room-volume","kind":"question"},
     {"term":"cubic feet of a room","target":"room-volume","kind":"question"},
