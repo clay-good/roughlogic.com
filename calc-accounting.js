@@ -1735,6 +1735,8 @@ ACCOUNTING_RENDERERS["markup-vs-margin"] = renderMarkupVsMargin;
 export function computeEmployerPayrollTax({ wages = 0, ss_base = 0, futa_base = 7000, futa_rate_pct = 0.6, suta_rate_pct = 0, suta_base = 0 } = {}) {
   if (Number(suta_rate_pct) > 0 && !(Number(suta_base) > 0)) return { error: "Enter the state unemployment wage base; with a SUTA rate and no base the tax read $0." };
   if (futa_rate_pct === null || futa_rate_pct === "") futa_rate_pct = 0.6;
+  // Door-only until 2026-12-07: a negative FUTA base was quietly replaced with $7,000.
+  if (Number(futa_base) < 0) return { error: "The FUTA wage base cannot be negative ($7,000 federal)." };
   const W = Number(wages) || 0;
   const ssBase = Number(ss_base) || 0;
   const futaBase = Number(futa_base) || 0;

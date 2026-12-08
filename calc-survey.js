@@ -411,6 +411,9 @@ export function computeTapingCorrections({ l_ft = 0, t_f = 68, t0_f = 68, h_ft =
   [l_ft, t_f, t0_f, h_ft, p_lb, p0_lb, a_in2, w_plf, alpha_f, e_psi] = [l_ft, t_f, t0_f, h_ft, p_lb, p0_lb, a_in2, w_plf, alpha_f, e_psi].map(Number);
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(l_ft > 0)) return { error: "Measured length must be positive (ft)." };
+  // Door-only and unguarded until 2026-12-07: a negative coefficient flipped the sign of the temperature correction.
+  if (!(alpha_f >= 0)) return { error: "The tape's expansion coefficient cannot be negative (6.45e-6 per F for steel)." };
+  if (!(e_psi > 0)) return { error: "The tape's modulus must be positive (29,000,000 psi for steel)." };
   const ct_ft = alpha_f * (t_f - t0_f) * l_ft;
   if (Math.abs(h_ft) >= l_ft) return { error: "The elevation difference cannot equal or exceed the slope length measured." };
   const ch_ft = h_ft !== 0 ? -(h_ft * h_ft) / (2 * l_ft) : 0;

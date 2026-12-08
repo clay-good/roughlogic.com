@@ -154,6 +154,8 @@ export function computeRacewayExpansion({ run_length_ft = 0, temp_range_f = 0, a
   // unguarded on both counts. Checks the SUPPLIED value, so a blank box
   // still takes its default.
   if (Number(arguments[0]?.fitting_travel_in) < 0) return { error: "The fitting travel cannot be negative (in)." };
+  // Door-only and unguarded until 2026-12-07: a negative threshold called every run an expansion-fitting run.
+  if (Number(arguments[0]?.threshold_in) < 0) return { error: "The expansion threshold cannot be negative (in; 0.25 per NEC 352.44)." };
   const L = Number(run_length_ft);
   const dT = Number(temp_range_f);
   if (!(L > 0)) return { error: "Run length must be positive (ft)." };
