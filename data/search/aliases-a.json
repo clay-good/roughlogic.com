@@ -153,6 +153,8 @@
     {"term":"what size wire for 60 amp subpanel","target":"conductor-size-for-amps","kind":"question"},
     {"term":"nec ampacity chart","target":"conductor-size-for-amps","kind":"question"},
     {"term":"table 310.16","target":"conductor-size-for-amps","kind":"question"},
+    {"term":"how big of a battery for solar","target":"off-grid-battery","kind":"question"},
+    {"term":"what size extension cord do i need","target":"min-conductor-for-vd","kind":"question"},
     {"term":"how many speakers do i need","target":"ceiling-speaker-coverage","kind":"question"},
     {"term":"amps to watts","target":"amps-watts-kva","kind":"question"},
     {"term":"watts to amps","target":"amps-watts-kva","kind":"question"},

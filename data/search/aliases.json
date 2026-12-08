@@ -8929,6 +8929,61 @@
    "kind": "question"
   },
   {
+   "term": "how much stain for a deck",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "how much sand for a sandbox",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how many deck screws do i need",
+   "target": "deck-board-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "how many joists do i need",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many rafters do i need",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "how big of a battery for solar",
+   "target": "off-grid-battery",
+   "kind": "question"
+  },
+  {
+   "term": "what size extension cord do i need",
+   "target": "min-conductor-for-vd",
+   "kind": "question"
+  },
+  {
+   "term": "what size air purifier for my room",
+   "target": "air-purifier-cadr",
+   "kind": "question"
+  },
+  {
+   "term": "air purifier cadr",
+   "target": "air-purifier-cadr",
+   "kind": "question"
+  },
+  {
+   "term": "air purifier room size",
+   "target": "air-purifier-cadr",
+   "kind": "question"
+  },
+  {
+   "term": "how big an air purifier do i need",
+   "target": "air-purifier-cadr",
+   "kind": "question"
+  },
+  {
    "term": "how many people fit in a tent",
    "target": "occupant-load",
    "kind": "question"

@@ -904,6 +904,7 @@ export const RENDERER_MAP = {
   "condensing-flue-condensate": { module: "../../calc-hvacservice.js", exportName: "HVACSERVICE_RENDERERS" },
   "bath-exhaust-fan-sizing": { module: "../../calc-hvacservice.js", exportName: "HVACSERVICE_RENDERERS" },
   "range-hood-cfm": { module: "../../calc-hvacservice.js", exportName: "HVACSERVICE_RENDERERS" },
+  "air-purifier-cadr": { module: "../../calc-hvacservice.js", exportName: "HVACSERVICE_RENDERERS" },
   "main-disinfection-chlorine": { module: "../../calc-disinfect.js", exportName: "DISINFECT_RENDERERS" },
   "well-shock-chlorination": { module: "../../calc-disinfect.js", exportName: "DISINFECT_RENDERERS" },
   "railcar-load-limit": { module: "../../calc-rail.js", exportName: "RAIL_RENDERERS" },

@@ -323,7 +323,7 @@ test("a notification over the cap stays silent -- nobody is waiting on it", asyn
 // The tests above assert that each tool DECLARES an object outputSchema. That
 // is a check on the declaration, not on the output: nothing here had ever
 // compared a reply against the schema a client is told to expect. This drives
-// describe_calculator and run_calculator over all 2,311 tiles, plus the other
+// describe_calculator and run_calculator over all 2,312 tiles, plus the other
 // three tools, and validates `structuredContent` against the declared types,
 // required keys and enums -- 4,585 calls, which the server answers in under a
 // second through one process.

@@ -62949,3 +62949,12 @@ test("bounds: spec-v2021 computeLimeRate pins 2.5 tons/acre and the error seams"
     assert.ok("error" in _lmr2021(bad), JSON.stringify(bad));
   }
 });
+
+import { computeAirPurifierCadr as _apc2022 } from "../../calc-hvacservice.js";
+test("bounds: spec-v2022 computeAirPurifierCadr pins 195 cfm and the error seams", () => {
+  assert.strictEqual(_apc2022({}).min_cadr_cfm, 195);
+  assert.strictEqual(_apc2022({}).units_needed, null);
+  for (const bad of [{ area_ft2: 0 }, { area_ft2: 5001 }, { ceiling_ft: 5 }, { ceiling_ft: 31 }, { unit_cadr_cfm: 0 }, { unit_cadr_cfm: 2001 }]) {
+    assert.ok("error" in _apc2022(bad), JSON.stringify(bad));
+  }
+});

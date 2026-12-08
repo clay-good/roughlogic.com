@@ -117,6 +117,7 @@
     {"term":"how much water does a lawn need","target":"irrigation-zone-runtime","kind":"question"},
     {"term":"how many tomato plants per square foot","target":"plant-spacing-count","kind":"question"},
     {"term":"how many plants fit in a garden bed","target":"plant-spacing-count","kind":"question"},
+    {"term":"how much sand for a sandbox","target":"mulch-topsoil-volume","kind":"question"},
     {"term":"how many trees can i plant","target":"plant-spacing-count","kind":"question"},
     {"term":"how much lime for my lawn","target":"lime-rate","kind":"question"},
     {"term":"how much lime do i need","target":"lime-rate","kind":"question"},

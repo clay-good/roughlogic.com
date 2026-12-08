@@ -631,6 +631,24 @@ test("Bernoulli head: each term matches its own textbook conversion", () => {
   within(brine.h_press_ft * 74.9, r.h_press_ft * 62.4, 1e-9, "P/gamma: heavier fluid, fewer feet for the same psi");
 });
 
+// --- spec-v2022 air-purifier-cadr: every row of EPA's sizing table, and ACH held across ceilings ---
+import { computeAirPurifierCadr } from "../../calc-hvacservice.js";
+test("air-purifier-cadr: EPA Guide to Air Cleaners table rows at an 8 ft ceiling", () => {
+  for (const [area, cadr] of [[100, 65], [200, 130], [300, 195], [400, 260], [500, 325], [600, 390]]) {
+    assert.ok(Math.abs(computeAirPurifierCadr({ area_ft2: area }).min_cadr_cfm - cadr) < 1e-9, String(area));
+  }
+  // A 12 ft ceiling holds the same air changes: 300 sq ft needs 195 x 12/8 = 292.5 cfm.
+  const tall = computeAirPurifierCadr({ area_ft2: 300, ceiling_ft: 12 });
+  assert.ok(Math.abs(tall.min_cadr_cfm - 292.5) < 1e-9);
+  assert.ok(Math.abs(tall.target_ach - computeAirPurifierCadr({ area_ft2: 300 }).target_ach) < 1e-12);
+  // A 200 cfm unit in a 600 sq ft room: 2.5 ACH, covers 307.7 sq ft, two units.
+  const u = computeAirPurifierCadr({ area_ft2: 600, unit_cadr_cfm: 200 });
+  assert.equal(u.unit_ach, 2.5);
+  assert.equal(u.units_needed, 2);
+  // An exact fit takes one unit: 195 cfm for 300 sq ft.
+  assert.equal(computeAirPurifierCadr({ area_ft2: 300, unit_cadr_cfm: 195 }).units_needed, 1);
+});
+
 // --- spec-v2007 range-hood-cfm: HVI per-foot rates, the gas Btu rule, the code floor, makeup air ---
 test("range-hood-cfm: HVI wall/island rates, gas rule, 100 cfm floor, 400 cfm makeup-air trigger", () => {
   // Authored from the HVI guidance (100 cfm/ft wall, 150 island; minimums 40/50), not the code.

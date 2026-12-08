@@ -2401,6 +2401,7 @@ export const COMPUTE_MAP = {
   "conduit-concentric-bend": { module: "../../calc-fab.js", fn: "computeConduitConcentricBend" },
   "bath-exhaust-fan-sizing": { module: "../../calc-hvacservice.js", fn: "computeBathExhaustFanSizing" },
   "range-hood-cfm": { module: "../../calc-hvacservice.js", fn: "computeRangeHoodCfm" },
+  "air-purifier-cadr": { module: "../../calc-hvacservice.js", fn: "computeAirPurifierCadr" },
   "safety-glazing-check": { module: "../../calc-construction.js", fn: "computeSafetyGlazingCheck" },
   "hearth-extension-check": { module: "../../calc-masonry.js", fn: "computeHearthExtensionCheck" },
   "chimney-termination-height": { module: "../../calc-masonry.js", fn: "computeChimneyTerminationHeight" },

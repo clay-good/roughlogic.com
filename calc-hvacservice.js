@@ -1724,3 +1724,49 @@ HVACSERVICE_RENDERERS["range-hood-cfm"] = _simpleRenderer({
   ],
   compute: computeRangeHoodCfm,
 });
+
+// ===================== spec-v2022: portable air cleaner (air purifier) CADR =====================
+// EPA "Guide to Air Cleaners in the Home" (2nd ed.), table "Portable Air Cleaner
+// Sizing for Particle Removal": minimum CADR 65 cfm for 100 sq ft up to 390 cfm
+// for 600 sq ft -- 0.65 cfm per sq ft, "calculated based on an 8-foot ceiling",
+// with a higher CADR for higher ceilings. Scaling by ceiling / 8 holds the same
+// air changes per hour (0.65 x 60 / 8 = 4.875 ACH) in the taller room.
+// dims: in { area_ft2: L^2, ceiling_ft: L, unit_cadr_cfm: L^3 T^-1 } out: { min_cadr_cfm: L^3 T^-1, volume_ft3: L^3, target_ach: T^-1, unit_ach: T^-1, units_needed: dimensionless, unit_max_area_ft2: L^2 }
+export function computeAirPurifierCadr({ area_ft2 = 300, ceiling_ft = 8, unit_cadr_cfm = null } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const A = Number(area_ft2), H = Number(ceiling_ft);
+  const hasUnit = !(unit_cadr_cfm === null || unit_cadr_cfm === undefined || unit_cadr_cfm === "");
+  const U = hasUnit ? Number(unit_cadr_cfm) : NaN;
+  if (!(A > 0)) return { error: "Room area must be positive (sq ft)." };
+  if (A > 5000) return { error: "A room over 5,000 sq ft is outside portable air cleaner sizing; size a central filter or ventilation system instead." };
+  if (!(H >= 6 && H <= 30)) return { error: "Ceiling height must be from 6 to 30 ft." };
+  if (hasUnit && !(U > 0 && U <= 2000)) return { error: "The unit's CADR must be above 0 and at most 2,000 cfm (leave it blank to size only)." };
+  const volume_ft3 = A * H;
+  const min_cadr_cfm = 0.65 * A * H / 8;
+  const target_ach = min_cadr_cfm * 60 / volume_ft3;
+  const unit_ach = hasUnit ? U * 60 / volume_ft3 : null;
+  const units_needed = hasUnit ? Math.ceil(min_cadr_cfm / U - 1e-9) : null;
+  const unit_max_area_ft2 = hasUnit ? U / 0.65 * 8 / H : null;
+  if (![volume_ft3, min_cadr_cfm, target_ach].every(Number.isFinite)) return { error: "Air cleaner math is not a finite value." };
+  return {
+    min_cadr_cfm, volume_ft3, target_ach, unit_ach, units_needed, unit_max_area_ft2,
+    note: "EPA's Guide to Air Cleaners in the Home sizes a portable air cleaner for particle removal at a minimum CADR of 65 cfm per 100 sq ft (390 cfm for 600 sq ft), based on an 8 ft ceiling, and advises a higher CADR for higher ceilings; here it is scaled by ceiling / 8, which keeps the same 4.9 air changes an hour. CADR is the clean air delivery rate on the AHAM label, in cfm. EPA marks the chart for estimation only; a higher CADR than the minimum cleans the room faster.",
+  };
+}
+export const airPurifierCadrExample = { inputs: { area_ft2: 300, ceiling_ft: 8, unit_cadr_cfm: null } };
+
+HVACSERVICE_RENDERERS["air-purifier-cadr"] = _simpleRenderer({
+  citation: "Citation: U.S. EPA, \"Guide to Air Cleaners in the Home\", 2nd edition (Portable Air Cleaners, Furnace and HVAC Filters), table \"Portable Air Cleaner Sizing for Particle Removal\": 100 sq ft 65 cfm, 200 130, 300 195, 400 260, 500 325, 600 390, calculated for an 8 ft ceiling; free at epa.gov. Scaled by ceiling / 8 for other heights.",
+  example: airPurifierCadrExample.inputs,
+  fields: [
+    { key: "area_ft2", label: "Room area (sq ft)", kind: "number", default: 300, attrs: { step: "any", min: "0", max: "5000" } },
+    { key: "ceiling_ft", label: "Ceiling height (ft)", kind: "number", default: 8, attrs: { step: "any", min: "6", max: "30" } },
+    { key: "unit_cadr_cfm", label: "A unit's CADR to check (cfm, optional)", kind: "number", attrs: { step: "any", min: "0", max: "2000" } },
+  ],
+  outputs: [
+    { key: "m", id: "apc-out-m", label: "Minimum CADR", value: (r) => fmt(r.min_cadr_cfm, 0) + " cfm (" + fmt(r.target_ach, 1) + " air changes an hour in " + fmt(r.volume_ft3, 0) + " cu ft)" },
+    { key: "u", id: "apc-out-u", label: "The unit entered", value: (r) => (r.unit_ach === null ? "- (enter a CADR to check a unit)" : fmt(r.unit_ach, 1) + " air changes an hour; covers up to " + fmt(r.unit_max_area_ft2, 0) + " sq ft at this ceiling; units needed: " + r.units_needed) },
+    { key: "n", id: "apc-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeAirPurifierCadr,
+});

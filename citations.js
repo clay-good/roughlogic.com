@@ -26957,6 +26957,17 @@ export const CITATIONS = {
       { name: "Centerline layout", value: "bender take-up and springback are not included", source: "stated assumption" },
     ],
   },
+  "air-purifier-cadr": {
+    formula: "minimum CADR (cfm) = 0.65 x area_ft2 x ceiling_ft / 8; ACH = CADR x 60 / (area x ceiling); a unit's coverage = unit CADR / 0.65 x 8 / ceiling; units = ceil(minimum / unit CADR).",
+    edition: "U.S. EPA, \"Guide to Air Cleaners in the Home\", 2nd edition (Portable Air Cleaners, Furnace and HVAC Filters), page last updated 2026-10-01, read 2026-12-07: table \"Portable Air Cleaner Sizing for Particle Removal\" -- 100 sq ft 65 cfm, 200 130, 300 195, 400 260, 500 325, 600 390; \"calculated based on an 8-foot ceiling\"; higher ceilings may call for a higher CADR.",
+    freeAccess: "Free at epa.gov.",
+    governance: GOVERNANCE.general,
+    editionNote: "EPA marks the table for estimation only and states no ACH basis; its rows are exactly 0.65 cfm per sq ft. The ceiling scaling (ceiling / 8) is this calculator's, holding the table's implied 4.875 air changes an hour; EPA says only that a higher ceiling may call for a higher CADR.",
+    assumptions: [
+      { name: "Table basis", value: "0.65 cfm per sq ft at an 8 ft ceiling", source: "EPA Guide to Air Cleaners in the Home" },
+      { name: "Ceiling scaling", value: "CADR x ceiling / 8 (same air changes an hour)", source: "derived" },
+    ],
+  },
   "range-hood-cfm": {
     formula: "width rule cfm = (cooktop_width_in/12) x 100 (wall) or 150 (island); HVI minimum = width_ft x 40 (wall) or 50 (island); gas rule cfm = burner_btuh / 100; recommended = ceil(max(width rule, gas rule, 100) / 10) x 10; makeup air flagged over 400 cfm.",
     edition: "Home Ventilating Institute range-hood guidance by name (recommended 100 cfm per linear foot against a wall, 150 in an island; minimums 40 and 50). Gas rule of 1 cfm per 100 Btu/h: common industry practice, not an HVI or code figure. " + IRC_2024 + " Table M1505.5 (kitchen 100 cfm intermittent or 25 continuous) and Section M1503.6 (makeup air over 400 cfm).",
