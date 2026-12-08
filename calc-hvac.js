@@ -84,6 +84,11 @@ export function manualJCooling({
   // unguarded on both counts. Checks the SUPPLIED value, so a blank box
   // still takes its default.
   if (Number(arguments[0]?.window_area_ft2) < 0 || Number(arguments[0]?.wall_area_ft2) < 0 || Number(arguments[0]?.floor_area_ft2) < 0) return { error: "Floor, wall, and window areas cannot be negative (ft^2)." };
+  // ach and ceiling height (and the cooling solar factor) were door-only until 2026-12-07 and
+  // unguarded: a negative ach returned a negative infiltration load with no error.
+  if (!(Number(ach) >= 0 && Number(ach) <= 5)) return { error: "Air changes per hour must be from 0 to 5 (0.35 tight, 0.5 average, 1 or more leaky)." };
+  if (!(Number(ceiling_height_ft) > 0 && Number(ceiling_height_ft) <= 50)) return { error: "Ceiling height must be above 0 and at most 50 ft." };
+  if (!(Number(solar_factor) >= 0 && Number(solar_factor) <= 300)) return { error: "Solar factor must be from 0 to 300 BTU/hr per ft^2 of window (30 typical)." };
   if ([floor_area_ft2].some((x) => Number(x) < 0)) return { error: "Floor area cannot be negative." };
   // A blank outdoor design temperature read as 0 F gave a zero conduction load.
   if (outdoor_design_F === null || outdoor_design_F === undefined || outdoor_design_F === "") return { error: "Enter the outdoor design temperature (F)." };
@@ -154,6 +159,10 @@ export function manualJHeating({
   ceiling_height_ft = 8,
 }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  // ach and ceiling height (and the cooling solar factor) were door-only until 2026-12-07 and
+  // unguarded: a negative ach returned a negative infiltration load with no error.
+  if (!(Number(ach) >= 0 && Number(ach) <= 5)) return { error: "Air changes per hour must be from 0 to 5 (0.35 tight, 0.5 average, 1 or more leaky)." };
+  if (!(Number(ceiling_height_ft) > 0 && Number(ceiling_height_ft) <= 50)) return { error: "Ceiling height must be above 0 and at most 50 ft." };
   if ([floor_area_ft2].some((x) => Number(x) < 0)) return { error: "Floor area cannot be negative." };
   if (outdoor_design_F === null || outdoor_design_F === undefined || outdoor_design_F === "") return { error: "Enter the outdoor design temperature (F)." };
   const dT = Math.max(0, indoor_design_F - outdoor_design_F);
@@ -1183,12 +1192,18 @@ export function renderManualJCooling(inputRegion, outputRegion, citationEl) {
   id.input.value = "75";
   const orh = makeNumber("Outdoor RH (percent)", "mjc-orh", { step: "any", min: "0", max: "100", value: "50" });
   orh.input.value = "50";
-  for (const f of [fa, wa, win, ca, ins, wt, occ, od, id, orh]) inputRegion.appendChild(f.wrap);
+  const ach = makeNumber("Air changes per hour (0.35 tight, 0.5 average, 1+ leaky)", "mjc-ach", { step: "any", min: "0", max: "5", value: "0.5" });
+  ach.input.value = "0.5";
+  const ch = makeNumber("Average ceiling height (ft)", "mjc-ch", { step: "any", min: "0", max: "50", value: "8" });
+  ch.input.value = "8";
+  const sf = makeNumber("Solar gain through glass (BTU/hr per ft² of window; 30 typical)", "mjc-sf", { step: "any", min: "0", max: "300", value: "30" });
+  sf.input.value = "30";
+  for (const f of [fa, wa, win, ca, ins, wt, occ, od, id, orh, ach, ch, sf]) inputRegion.appendChild(f.wrap);
 
   attachExampleButton(inputRegion, () => {
     fa.input.value = "1500"; wa.input.value = "1200"; win.input.value = "200"; ca.input.value = "1500";
     ins.select.value = "average"; wt.select.value = "double"; occ.input.value = "4";
-    od.input.value = "95"; id.input.value = "75"; orh.input.value = "50"; update();
+    od.input.value = "95"; id.input.value = "75"; orh.input.value = "50"; ach.input.value = "0.5"; ch.input.value = "8"; sf.input.value = "30"; update();
   });
 
   const oTotal = makeOutputLine(outputRegion, "Total cooling load", "mjc-out-total");
@@ -1214,6 +1229,9 @@ export function renderManualJCooling(inputRegion, outputRegion, citationEl) {
       indoor_design_F: id.input.value === "" ? undefined : Number(id.input.value),
       // A typed 0% (desert design air) ran as 50% until 2026-11-15.
       outdoor_RH_percent: orh.input.value === "" ? 50 : Number(orh.input.value),
+      ach: ach.input.value === "" ? undefined : Number(ach.input.value),
+      ceiling_height_ft: ch.input.value === "" ? undefined : Number(ch.input.value),
+      solar_factor: sf.input.value === "" ? undefined : Number(sf.input.value),
     };
     const r = await runInWorker({ kind: "cooling", inputs }, manualJCooling);
     if (r.error) { oTotal.textContent = r.error; oTons.textContent = "-"; oSens.textContent = "-"; oLat.textContent = "-"; oBand.textContent = "-"; return; }
@@ -1229,7 +1247,7 @@ export function renderManualJCooling(inputRegion, outputRegion, citationEl) {
     }
   }, DEBOUNCE_MS);
 
-  for (const el of [fa.input, wa.input, win.input, ca.input, ins.select, wt.select, occ.input, od.input, id.input, orh.input]) el.addEventListener("input", update);
+  for (const el of [fa.input, wa.input, win.input, ca.input, ins.select, wt.select, occ.input, od.input, id.input, orh.input, ach.input, ch.input, sf.input]) el.addEventListener("input", update);
 }
 
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
@@ -1250,11 +1268,15 @@ export function renderManualJHeating(inputRegion, outputRegion, citationEl) {
   const od = makeNumber("Outdoor design temp (°F)", "mjh-od", { step: "any" });
   const id = makeNumber("Indoor design temp (°F)", "mjh-id", { step: "any", value: "70" });
   id.input.value = "70";
-  for (const f of [fa, wa, win, ca, ins, wt, od, id]) inputRegion.appendChild(f.wrap);
+  const ach = makeNumber("Air changes per hour (0.35 tight, 0.5 average, 1+ leaky)", "mjh-ach", { step: "any", min: "0", max: "5", value: "0.5" });
+  ach.input.value = "0.5";
+  const ch = makeNumber("Average ceiling height (ft)", "mjh-ch", { step: "any", min: "0", max: "50", value: "8" });
+  ch.input.value = "8";
+  for (const f of [fa, wa, win, ca, ins, wt, od, id, ach, ch]) inputRegion.appendChild(f.wrap);
 
   attachExampleButton(inputRegion, () => {
     fa.input.value = "1500"; wa.input.value = "1200"; win.input.value = "200"; ca.input.value = "1500";
-    ins.select.value = "average"; wt.select.value = "double"; od.input.value = "10"; id.input.value = "70"; update();
+    ins.select.value = "average"; wt.select.value = "double"; od.input.value = "10"; id.input.value = "70"; ach.input.value = "0.5"; ch.input.value = "8"; update();
   });
 
   const oTotal = makeOutputLine(outputRegion, "Total heating load", "mjh-out-total");
@@ -1277,6 +1299,8 @@ export function renderManualJHeating(inputRegion, outputRegion, citationEl) {
       window_type: wt.select.value,
       outdoor_design_F: od.input.value === "" ? null : Number(od.input.value),
       indoor_design_F: id.input.value === "" ? undefined : Number(id.input.value),
+      ach: ach.input.value === "" ? undefined : Number(ach.input.value),
+      ceiling_height_ft: ch.input.value === "" ? undefined : Number(ch.input.value),
     };
     const r = await runInWorker({ kind: "heating", inputs }, manualJHeating);
     if (r.error) { oTotal.textContent = r.error; oTons.textContent = "-"; oCond.textContent = "-"; oInf.textContent = "-"; oBand.textContent = "-"; return; }
@@ -1292,7 +1316,7 @@ export function renderManualJHeating(inputRegion, outputRegion, citationEl) {
     }
   }, DEBOUNCE_MS);
 
-  for (const el of [fa.input, wa.input, win.input, ca.input, ins.select, wt.select, od.input, id.input]) el.addEventListener("input", update);
+  for (const el of [fa.input, wa.input, win.input, ca.input, ins.select, wt.select, od.input, id.input, ach.input, ch.input]) el.addEventListener("input", update);
 }
 
 // v8 §C.3 / accessibility.md preset-chip pattern: typical outdoor-air

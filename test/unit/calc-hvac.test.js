@@ -198,3 +198,20 @@ test("Combustion air: small room requires opening", () => {
   assert.equal(r.adequate_by_volume, false);
   assert.ok(r.opening_outdoor_in2 > 0);
 });
+
+test("manual J: ach, ceiling height, and solar factor are guarded and drive the loads (2026-12-07)", () => {
+  const b = { floor_area_ft2: 1500, wall_area_ft2: 1200, window_area_ft2: 200, ceiling_area_ft2: 1500, outdoor_design_F: 95 };
+  // Infiltration = 1.08 x ach x volume / 60 x dT: doubling the ceiling height doubles it.
+  const c8 = manualJCooling(b), c16 = manualJCooling({ ...b, ceiling_height_ft: 16 });
+  assert.ok(Math.abs(c8.infiltration_BTU_hr - 1.08 * 0.5 * 1500 * 8 / 60 * 20) < 1e-9);
+  assert.ok(Math.abs(c16.infiltration_BTU_hr - 2 * c8.infiltration_BTU_hr) < 1e-9);
+  assert.equal(manualJCooling({ ...b, solar_factor: 45 }).solar_BTU_hr, 45 * 200);
+  for (const bad of [{ ach: -3 }, { ach: 6 }, { ceiling_height_ft: 0 }, { ceiling_height_ft: -8 }, { ceiling_height_ft: 51 }, { solar_factor: -100 }, { solar_factor: 301 }]) {
+    assert.ok("error" in manualJCooling({ ...b, ...bad }), "cooling " + JSON.stringify(bad));
+  }
+  const hb = { ...b, outdoor_design_F: 10 };
+  assert.ok(Math.abs(manualJHeating({ ...hb, ach: 1 }).infiltration_BTU_hr - 2 * manualJHeating(hb).infiltration_BTU_hr) < 1e-9);
+  for (const bad of [{ ach: -1 }, { ach: 6 }, { ceiling_height_ft: 0 }, { ceiling_height_ft: 51 }]) {
+    assert.ok("error" in manualJHeating({ ...hb, ...bad }), "heating " + JSON.stringify(bad));
+  }
+});
