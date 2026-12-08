@@ -419,7 +419,26 @@ export function queryFill(query, rows, opts) {
   if (numberRows.some((r) => rowUnit(r) === "ft") && numberRows.some((r) => rowUnit(r) === "in")) {
     skip.add("spelled-feet-inches");
   }
+  // Sheet goods are sized in feet: on a tile that asks for a sheet's width and
+  // length in feet, "a 4 by 8 sheet" / "4x8 sheet" is that size, not 8 sheets
+  // or a 4 x 8 in stick of lumber (2026-12-08: wood-panel-weight answered 8
+  // sheets, 552 lb, for one).
+  const sheetSide = (w) => numberRows.some((r) => rowUnit(r) === "ft" && /\b(sheet|panel)\b/i.test(r.l || "") && new RegExp("\\b" + w + "\\b", "i").test(r.l || ""));
+  if (sheetSide("width") && sheetSide("length")) {
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)(?:\s*(?:ft|feet|foot|'))?(?=\s+(?:sheets?|panels?)\b)/gi,
+      (m, a, b) => `${a} ft wide, ${b} ft long`);
+  }
   let text = rewriteQuery(query, protect, skip);
+  // "3/4 plywood": a thickness written before the panel material, in inches,
+  // on a tile with a panel thickness in inches (2026-12-08).
+  if (text && numberRows.some((r) => rowUnit(r) === "in" && /\bthickness\b/i.test(r.l || ""))) {
+    text = text.replace(/(^|[^\d./])(\d+\/\d+|\d*\.\d+|[0-2])\s*(?:in(?:ch(?:es)?)?\s+)?(?=(?:plywood|osb|mdf|particleboard|sheathing)\b)/g,
+      (m, pre, n) => {
+        const [a, b] = n.split("/").map(Number);
+        const v = b ? a / b : Number(n);
+        return v > 0 && v < 3 ? `${pre}${Math.round(v * 10000) / 10000} in thick ` : m;
+      });
+  }
   // "heat index 95 degrees 50 percent": on a tile with a temperature field
   // and no angle field, bare "degrees" are degrees F (2026-11-16: read as an
   // angle and refused).
