@@ -578,6 +578,15 @@ export function queryFill(query, rows, opts) {
       if (opt && !r.o.includes(digit)) query = String(query).replace(new RegExp(`\\b${digit}[\\s-]*(?:phase|ph)\\b`, "gi"), opt === word ? `${word} phase` : opt);
     }
   }
+  // "a 5 minute shower" fills the one unitless box whose label opens with that
+  // word and names the thing after it ("Minutes per shower", 2026-12-08).
+  for (const w of ["minute", "hour", "day", "week", "year"]) {
+    const box = numberRows.filter((r) => !rowUnit(r) && new RegExp(`^${w}s?\\b`, "i").test(r.l || ""));
+    if (box.length !== 1) continue;
+    const label = String(box[0].l).toLowerCase();
+    query = String(query).replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*${w}s?\\s+([a-z]{4,})\\b`, "i"),
+      (m, n, noun) => (label.includes(noun.toLowerCase().replace(/s$/, "")) ? `${box[0].l} ${n}, ${noun}` : m));
+  }
   // "from 2500 to 3200 ppm" beside a Current and a Target box in that unit is
   // those two: "pool from 2500" had filled the pool volume (2026-12-08).
   String(query).replace(/\bfrom\s+(\d+(?:\.\d+)?)\s*(?:[a-z%]+\s+)?to\s+(\d+(?:\.\d+)?)\s*([a-z%]+)/gi, (m, a, b, u) => {
