@@ -153,6 +153,8 @@
     {"term":"what size wire for 60 amp subpanel","target":"conductor-size-for-amps","kind":"question"},
     {"term":"nec ampacity chart","target":"conductor-size-for-amps","kind":"question"},
     {"term":"table 310.16","target":"conductor-size-for-amps","kind":"question"},
+    {"term":"what size inverter to run","target":"inverter-sizing","kind":"question"},
+    {"term":"what size wire for a","target":"conductor-size-for-amps","kind":"question"},
     {"term":"phase amps for","target":"amps-watts-kva","kind":"question"},
     {"term":"three phase amps for","target":"amps-watts-kva","kind":"question"},
     {"term":"single phase amps for","target":"amps-watts-kva","kind":"question"},

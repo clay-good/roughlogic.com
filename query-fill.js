@@ -1986,6 +1986,14 @@ export function queryFill(query, rows, opts) {
       // Only a required box over optional asides.
       if (plain.length === 1 && plain[0].r === 1 && candidates.every((r) => r === plain[0] || r.r !== 1)) candidates = plain;
     }
+    // A motor's or surge box is never the one an unnamed load means beside
+    // the total: "an inverter to run a 1000 watt microwave" is the running
+    // load, not the largest motor's starting watts (2026-12-08).
+    const SURGE = /\b(largest|starting|surge|motor|inrush|locked)\b/i;
+    if (candidates.length > 1 && /^(w|kw|hp|va|kva)$/.test(qtyUnit) && !SURGE.test(text)) {
+      const total = candidates.filter((r) => !SURGE.test(r.l || ""));
+      if (total.length === 1 && total[0].r === 1) candidates = total;
+    }
     if (candidates.length !== 1) return;
     // A box measured "per" something holds a share, not a whole: "2000 sq ft
     // lawn" is not the area per sprinkler head (2026-12-08). Not when the word
@@ -2035,6 +2043,9 @@ export function queryFill(query, rows, opts) {
       // "a pump for 10 gpm at 50 feet" is a head, not a 600 in pipe (2026-12-08).
       if (rowUnit(candidates[0]) === "in" && qtyUnit === "ft" && /\b(diameter|thickness|bore)\b/i.test(candidates[0].l || "") &&
           !/\b(diameter|dia|across|round|pipe|thick|bore|wide)\b/i.test(text)) return;
+      // A whole volume is not one bag's yield: "40 lb bags for 1 cubic yard"
+      // put 27 ft3 in the yield per bag (2026-12-08).
+      if (/\byield\b/i.test(candidates[0].l || "") && !/\byields?\b/i.test(text)) return;
     }
     const value = valueFor(qty, candidates[0], text, labelWords);
     if (value === null) return;

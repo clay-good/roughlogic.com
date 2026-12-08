@@ -8929,6 +8929,16 @@
    "kind": "question"
   },
   {
+   "term": "what size inverter to run",
+   "target": "inverter-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size wire for a",
+   "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
    "term": "turkey thaw time",
    "target": "turkey-thaw-time",
    "kind": "question"
