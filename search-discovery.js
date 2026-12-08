@@ -290,7 +290,7 @@ export function normalizeQuery(query) {
   // The weight of a nominal size is lumber's weight: "weight of 50 2x6"
   // ranked rebar first, the size being a digit-led token with no coverage
   // (2026-12-08). Only beside a weight word: "2x4 studs" stays a wall.
-  const lumberWeight = /\b(?:2x(?:4|6|8|10|12)|4x4)(?:x\d+)?s?\b/.test(raw) && /\b(?:weigh|weighs|weight|heavy)\b/.test(raw) ? " lumber" : "";
+  const lumberWeight = /\b(?:2x(?:4|6|8|10|12)|4x4|6x6|8x8)(?:x\d+)?s?\b/.test(raw) && /\b(?:weigh|weighs|weight|heavy)\b/.test(raw) ? " lumber" : "";
   // "20% of $85", "30 percent off 80": a percent of a number (spec-v2050).
   // So is a tip on a bill: "18% tip on $85", "tip on 85 dollars at 18 percent".
   const percentOf = /\d\s*(?:%|percent|pct)\s+(?:of|off)\s+\$?\d|\d\s*(?:%|percent)\s+tip\s+(?:on|for)\b|\btip\s+(?:on|for)\s+(?:an?\s+)?\$?\d/.test(raw) ? " percent of a number" : "";

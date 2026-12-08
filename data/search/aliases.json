@@ -8929,6 +8929,21 @@
    "kind": "question"
   },
   {
+   "term": "post weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "timber weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of a wood post",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
    "term": "and included angle",
    "target": "triangle-sas",
    "kind": "question"
