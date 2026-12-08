@@ -8929,6 +8929,96 @@
    "kind": "question"
   },
   {
+   "term": "how long to fill a pool with a hose",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "gallons per minute from a garden hose",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "garden hose flow rate",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to fill a hot tub",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "bucket test flow rate",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "how fast does water flow through a hose",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "psi to feet of head",
+   "target": "pressure-conversion",
+   "kind": "question"
+  },
+  {
+   "term": "feet of head to psi",
+   "target": "pressure-conversion",
+   "kind": "question"
+  },
+  {
+   "term": "how much pressure does a column of water create",
+   "target": "pressure-conversion",
+   "kind": "question"
+  },
+  {
+   "term": "convert psi to bar",
+   "target": "pressure-conversion",
+   "kind": "question"
+  },
+  {
+   "term": "acres to square feet",
+   "target": "unit-converter",
+   "kind": "question"
+  },
+  {
+   "term": "how far is a mile in feet",
+   "target": "unit-converter",
+   "kind": "question"
+  },
+  {
+   "term": "break even point",
+   "target": "breakeven",
+   "kind": "question"
+  },
+  {
+   "term": "how much moisture in air",
+   "target": "psychrometric",
+   "kind": "question"
+  },
+  {
+   "term": "how much propane does a furnace use",
+   "target": "propane-run-time",
+   "kind": "question"
+  },
+  {
+   "term": "how many therms per month",
+   "target": "degree-day-energy",
+   "kind": "question"
+  },
+  {
+   "term": "cost to run a furnace per month",
+   "target": "degree-day-energy",
+   "kind": "question"
+  },
+  {
+   "term": "how much to charge per hour",
+   "target": "labor-burden-rate",
+   "kind": "question"
+  },
+  {
    "term": "amps to watts",
    "target": "amps-watts-kva",
    "kind": "question"

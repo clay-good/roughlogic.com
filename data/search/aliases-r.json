@@ -21,6 +21,8 @@
     {"term":"employer payroll tax","target":"employer-payroll-tax","kind":"industry"},
     {"term":"futa suta","target":"employer-payroll-tax","kind":"redirect"},
     {"term":"fully loaded labor cost","target":"labor-burden-rate","kind":"industry"},
+    {"term":"break even point","target":"breakeven","kind":"question"},
+    {"term":"how much to charge per hour","target":"labor-burden-rate","kind":"question"},
     {"term":"rule of 72","target":"compound-interest","kind":"question"},
     {"term":"how much should i save for retirement","target":"compound-interest","kind":"question"},
     {"term":"compound interest","target":"compound-interest","kind":"industry"},

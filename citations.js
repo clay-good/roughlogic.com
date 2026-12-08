@@ -6629,6 +6629,18 @@ export const CITATIONS = {
       { name: "Balance", value: "no new purchases, fees, or promotional rates", source: "assumed" },
     ],
   },
+  "hose-fill-time": {
+    formula: "flow gpm = bucket gallons / seconds to fill x 60 x hoses; minutes = volume / flow; hours = minutes / 60; water cost = volume / 1,000 x rate per 1,000 gallons.",
+    edition: "Volumetric flow by timed collection (the bucket test), first-principles arithmetic.",
+    freeAccess: "The relation is arithmetic; no paywalled source is needed to check it.",
+    governance: GOVERNANCE.general,
+    editionNote: "The bucket test measures the flow the spigot, hose, and pressure actually deliver; extra hoses on one service share it, so test them running together. 1 CCF = 748 gallons where the utility bills per hundred cubic feet.",
+    assumptions: [
+      { name: "Flow", value: "steady at the bucket-tested rate for the whole fill", source: "assumed" },
+      { name: "Multiple hoses", value: "each delivering the tested flow (an upper bound on one service)", source: "entered" },
+      { name: "Water rate", value: "per 1,000 gallons, entered", source: "entered" },
+    ],
+  },
 
   "per-diem": {
     formula: "Lodging + M&IE looked up by state. GSA publishes per-diem by LOCALITY (county or city), not by state: there is one standard CONUS rate plus several hundred non-standard localities set above it. The bundled per-state values approximate standard CONUS, raised where a state is broadly above it (DC, NY, MA, HI and similar).",

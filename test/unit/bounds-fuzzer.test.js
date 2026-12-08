@@ -62924,3 +62924,11 @@ test("bounds: spec-v2018 computeAmpsWattsKva pins 5,000 W at 240 V and the error
     assert.ok("error" in _awk2018(bad), JSON.stringify(bad));
   }
 });
+
+import { computeHoseFillTime as _hft2019 } from "../../calc-cross.js";
+test("bounds: spec-v2019 computeHoseFillTime pins 10 gpm / 2,000 min and the error seams", () => {
+  assert.equal(_hft2019({}).minutes, 2000);
+  for (const bad of [{ volume_gal: 0 }, { bucket_gal: -1 }, { bucket_seconds: 0 }, { hoses: 0 }, { hoses: 1.5 }, { water_cost_per_1000_gal: -2 }, { bucket_seconds: 0.5 }]) {
+    assert.ok("error" in _hft2019(bad), JSON.stringify(bad));
+  }
+});
