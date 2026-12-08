@@ -249,7 +249,7 @@ export const BESPOKE_LABELS = {
   "debt-yield": {"mode":"Solve for","noi":"Net operating income ($/yr)","loan":"Loan amount ($)","dy_target":"Target debt yield (%)"},
   "dechlorination-dose": {"chlorine_residual_mg_l":"Chlorine residual to remove (mg/L)","flow_mgd":"Flow (MGD)","stoich_ratio":"Stoich ratio (mg reagent / mg Cl2)","purity_pct":"Reagent purity (percent)"},
   "decibel-converter": {"mode":"Mode","p1":"Reference power p1 (W)","p2":"Power p2 (W)","v1":"Reference voltage/pressure v1","v2":"Voltage/pressure v2","level_db":"Level (dB)","ref_type":"Reference type"},
-  "decimal-to-fraction": {"denominator":"Round to"},
+  "decimal-to-fraction": {"value_in":"Decimal value (in)","denominator":"Round to"},
   "deck-beam-post": {"joist_span_ft":"Joist span / deck depth (ft)","beam_span_ft":"Beam span / post spacing (ft)","post_height_ft":"Post height (ft)","live_load_psf":"Live load (psf)","dead_load_psf":"Dead load (psf)","species_grade":"Beam / post species and grade","soil_class":"Soil bearing","deck_height_in":"Walking-surface height (in)","ledger":"Ledger condition"},
   "declining-balance-depreciation": {"cost":"Cost ($)","salvage":"Salvage ($)","life_yr":"Useful life (yr)","factor":"DB factor","year":"Year of interest","sl_switch":"Switch to straight-line when advantageous"},
   "degree-day-energy": {"ua_btuhf":"Heat-loss coefficient UA (Btu/h-F)","hdd":"Heating degree-days (base 65 F)","eff":"System efficiency (AFUE or COP; blank = 1.00 electric, 0.80 fuel)","fuel":"Fuel","price":"Fuel unit price ($/unit, optional)"},

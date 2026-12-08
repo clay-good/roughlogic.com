@@ -8929,6 +8929,16 @@
    "kind": "question"
   },
   {
+   "term": "as a fraction",
+   "target": "decimal-to-fraction",
+   "kind": "question"
+  },
+  {
+   "term": "to a fraction",
+   "target": "decimal-to-fraction",
+   "kind": "question"
+  },
+  {
    "term": "post holes",
    "target": "post-hole-concrete",
    "kind": "question"

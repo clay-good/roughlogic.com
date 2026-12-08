@@ -2026,6 +2026,25 @@ export async function answerQuery({ query } = {}) {
   // The tile's own name goes in so the words the agent used to NAME the
   // calculator are not mistaken for the names of its fields.
   const { filled, converted = [], unmatched = [] } = rows.length ? queryFill(q, rows, { name: top.name }) : { filled: {} };
+  // One number for the one number box, on a calculator the question names:
+  // "decimal to fraction 0.6875", "what is 0.375 as a fraction" carry a bare
+  // number the inches box cannot take by unit (2026-12-08: NO_VALUES). Only
+  // when the name or a curated phrase already picked the tile, so the number
+  // is never what chose it.
+  {
+    const numberRows = rows.filter((r) => r.k === "number" || r.k === undefined);
+    const nums = q.replace(/\b\d+(?:\.\d+)?\s*(?:th|st|nd|rd)\b/gi, " ").match(/-?(?:\d+\.?\d*|\.\d+)/g) || [];
+    const { canonicalUnit } = await import(new URL("../field-units.js", import.meta.url).href);
+    const next = nums.length === 1 ? (q.slice(q.indexOf(nums[0]) + nums[0].length).match(/^\s*([a-z]+)/i) || [])[1] : null;
+    // ...and only a bare one: "11 hour driving limit" is a value the fill
+    // already refused for the one box (an hours-of-service veto).
+    if (!Object.keys(filled).length && numberRows.length === 1 && nums.length === 1 && !(next && canonicalUnit(next)) &&
+        (queryNamesTile(q, top.name) || queryIsCuratedAliasFor(q, top.id, (await load()).aliases))) {
+      filled[numberRows[0].d] = nums[0];
+      const at = unmatched.findIndex((u) => String(u).startsWith(nums[0]));
+      if (at >= 0) unmatched.splice(at, 1);
+    }
+  }
   // What an OK answer did not read from the question, said out loud: the
   // numbers it could not place, and the fields that took the page's default
   // (2026-11-23). An agent can then tell "4 air changes" was used from "the

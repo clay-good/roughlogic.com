@@ -442,8 +442,7 @@ function _v33renderDecimalToFraction(inputRegion, outputRegion, citationEl) {
   const oErr = makeOutputLine(outputRegion, "Rounding error", "d2f-out-err");
   const oNote = makeOutputLine(outputRegion, "Notes", "d2f-out-note");
   const update = debounce(() => {
-    const v = value.input.value === "" ? NaN : Number(value.input.value);
-    const r = computeDecimalToFraction({ value_in: Number.isFinite(v) ? v : NaN, denominator: Number(den.select.value) }); stepsFor(outputRegion, inputRegion, ["value_in", "denominator"], r);
+    const r = computeDecimalToFraction({ value_in: value.input.value === "" ? NaN : Number(value.input.value), denominator: Number(den.select.value) }); stepsFor(outputRegion, inputRegion, ["value_in", "denominator"], r);
     if (r.error) { oFrac.textContent = r.error; oFeet.textContent = "-"; oErr.textContent = "-"; oNote.textContent = ""; return; }
     oFrac.textContent = r.fraction_text;
     oFeet.textContent = r.feet_inch_text;

@@ -143,6 +143,8 @@
     {"term":"btu to tons","target":"unit-converter","kind":"question"},
     {"term":"what size well pump","target":"pump-tdh","kind":"question"},
     {"term":"hourly to salary","target":"hourly-to-salary","kind":"question"},
+    {"term":"as a fraction","target":"decimal-to-fraction","kind":"question"},
+    {"term":"to a fraction","target":"decimal-to-fraction","kind":"question"},
     {"term":"how many miles per gallon does my truck get","target":"fuel-economy-fillup","kind":"question"},
     {"term":"how long to drive 500 miles","target":"trip-time-speed","kind":"question"},
     {"term":"what is my hourly rate if i make 50000 a year","target":"hourly-to-salary","kind":"question"},

@@ -17,7 +17,6 @@ export const CONDITIONAL_KINDS = {
   "codon-table": {"sequence":"text"},
   "compare-refrigerants": {"pressure_psig":"number","temperature_F":"number"},
   "concrete": {"diameter_in":"number","footing_thickness_in":"number","footing_width_ft":"number","height_ft":"number","length_ft":"number","stem_height_ft":"number","stem_thickness_in":"number","thickness_in":"number","width_ft":"number"},
-  "decimal-to-fraction": {"value_in":"number"},
   "dividing-head": {"circles":"text"},
   "egress-capacity": {"min_door_in":"number","occupant_load":"number"},
   "exchange-1031-timeline": {"sale_close_iso":"text"},
