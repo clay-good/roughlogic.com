@@ -1659,13 +1659,21 @@ export const drywallExample = {
 
 export const SHINGLE_BUNDLES_PER_SQUARE = { "3-tab": 3, architectural: 3, premium: 4 };
 
-// dims: in { roof_area_ft2: L^2, pitch_rise: dimensionless, shingle_product: dimensionless, perimeter_ft: L } out: { squares: dimensionless, bundles: dimensionless, drip_edge_lf: L, starter_strip_lf: L, waste_factor: dimensionless, underlayment_rolls: dimensionless }
-export function computeRoofingSquares({ roof_area_ft2 = 0, pitch_rise = 0, shingle_product = "architectural", perimeter_ft = 0 }) {
+// dims: in { roof_area_ft2: L^2, pitch_rise: dimensionless, shingle_product: dimensionless, perimeter_ft: L, footprint_ft2: L^2 } out: { sloped_area_ft2: L^2, pitch_factor: dimensionless, squares: dimensionless, bundles: dimensionless, drip_edge_lf: L, starter_strip_lf: L, waste_factor: dimensionless, underlayment_rolls: dimensionless }
+export function computeRoofingSquares({ roof_area_ft2 = 0, pitch_rise = 0, shingle_product = "architectural", perimeter_ft = 0, footprint_ft2 = 0 }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   perimeter_ft = Number(perimeter_ft);
-  if (!(roof_area_ft2 > 0)) return { error: "Roof area must be positive." };
+  if (!(footprint_ft2 >= 0)) return { error: "Footprint cannot be negative (ft²; 0 to skip)." };
+  if (!(roof_area_ft2 > 0) && !(footprint_ft2 > 0)) return { error: "Roof area must be positive (or give the plan footprint and the pitch)." };
   if (perimeter_ft < 0) return { error: "Perimeter cannot be negative." };
   if (!(pitch_rise >= 0 && pitch_rise <= 24)) return { error: "Pitch rise must be 0-24 inches per 12." };
+  // Since 2026-12-08: with no sloped area, the plan footprint (overhangs
+  // included) x the pitch factor sqrt(1 + (rise/12)^2) is the sloped surface,
+  // so "a 30x40 roof at 6/12" needs no separate area step.
+  const pitch_factor = Math.sqrt(1 + (pitch_rise / 12) ** 2);
+  const from_footprint = !(roof_area_ft2 > 0);
+  const sloped_area_ft2 = from_footprint ? footprint_ft2 * pitch_factor : roof_area_ft2;
+  roof_area_ft2 = sloped_area_ft2;
   const bundlesPerSquare = SHINGLE_BUNDLES_PER_SQUARE[shingle_product];
   if (!Number.isFinite(bundlesPerSquare)) return { error: "Unknown shingle product." };
   // Waste factor scales with pitch (engineering practice).
@@ -1678,6 +1686,9 @@ export function computeRoofingSquares({ roof_area_ft2 = 0, pitch_rise = 0, shing
   // Underlayment: 4 squares per roll (typical 15 lb felt or synthetic).
   const underlayment_rolls = Math.ceil(squares / 4 - 1e-9);
   return {
+    sloped_area_ft2,
+    pitch_factor,
+    from_footprint,
     squares,
     bundles,
     underlayment_rolls,
@@ -1688,7 +1699,7 @@ export function computeRoofingSquares({ roof_area_ft2 = 0, pitch_rise = 0, shing
 }
 
 export const roofingSquaresExample = {
-  inputs: { roof_area_ft2: 2200, pitch_rise: 6, shingle_product: "architectural", perimeter_ft: 200 },
+  inputs: { roof_area_ft2: 2200, pitch_rise: 6, shingle_product: "architectural", perimeter_ft: 200, footprint_ft2: 0 },
 };
 
 // --- Utility 149: Asphalt Tonnage ---
@@ -2227,9 +2238,11 @@ const renderRoofingSquares = _simpleRenderer({
     { key: "roof_area_ft2", label: "Roof area, SLOPED surface (ft²; a plan footprint x the pitch factor)", kind: "number" },
     { key: "pitch_rise", label: "Pitch rise (in / 12)", kind: "number" },
     { key: "shingle_product", label: "Shingle product", kind: "select", options: [{ value: "3-tab", label: "3-tab" }, { value: "architectural", label: "Architectural" }, { value: "premium", label: "Premium" }] },
-    { key: "perimeter_ft", label: "Perimeter (ft)", kind: "number" },
+    { key: "perimeter_ft", label: "Perimeter for drip edge and starter (ft; 0 to skip)", kind: "number" },
+    { key: "footprint_ft2", label: "Or plan footprint with overhangs (ft²; 0 to skip, used when the sloped area is blank)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
   ],
   outputs: [
+    { key: "a", id: "rs-out-a", label: "Sloped roof area", value: (r) => _fmtC(r.sloped_area_ft2, 0) + " ft²" + (r.from_footprint ? " (footprint x pitch factor " + _fmtC(r.pitch_factor, 3) + (r.pitch_factor === 1 ? "; flat until a pitch is entered" : "") + ")" : "") },
     { key: "sq", id: "rs-out-s", label: "Squares", value: (r) => _fmtC(r.squares, 1) },
     { key: "b", id: "rs-out-b", label: "Bundles", value: (r) => String(r.bundles) },
     { key: "u", id: "rs-out-u", label: "Underlayment rolls", value: (r) => String(r.underlayment_rolls) },

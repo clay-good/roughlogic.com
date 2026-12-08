@@ -496,6 +496,17 @@ export function queryFill(query, rows, opts) {
     if (vol.length === 1) query = String(query).replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:-\s*)?(?:gal|gals|gallons?)\s+(?=(?:above[-\s]ground\s+|in[-\s]ground\s+|swimming\s+|hot\s+)?(?:pool|tank|tub|spa|pond|cistern|aquarium)\b)/i, (m, n) => `${vol[0].l} ${n} gal `);
     if (bucket.length === 1) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:-\s*)?(?:gal|gals|gallons?)\s+(?=bucket\b)/i, (m, n) => `${bucket[0].l} ${n} gal `);
   }
+  // "a 30x40 roof", "a 2400 sq ft house" on a tile with a sloped Roof area box
+  // and a plan footprint box: sides, and the area of a house, are the plan
+  // footprint; an area written as the roof's is the sloped one (2026-12-08).
+  const roofSloped = numberRows.find((r) => rowUnit(r) === "ft2" && /^roof area\b/i.test(r.l || ""));
+  const roofPlan = numberRows.find((r) => rowUnit(r) === "ft2" && /\bfootprint\b/i.test(r.l || ""));
+  if (roofSloped && roofPlan) {
+    query = String(query)
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:house|home|building|garage|shed|roof)\b)/i, (m, a, b) => `${roofPlan.l} ${a * b} sq ft,`)
+      .replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:sq\.?\s*ft|square\s+feet|square\s+foot|sf|ft2)\s+(?=(?:house|home|building|garage|shed|footprint)\b)/i, (m, n) => `${roofPlan.l} ${n} sq ft, `)
+      .replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:sq\.?\s*ft|square\s+feet|square\s+foot|sf|ft2)\s+(?:of\s+)?(?=roof\b)/i, (m, n) => `${roofSloped.l} ${n} sq ft `);
+  }
   // "a 12x14 room with 8 ft ceilings": a room's ceiling height is its wall
   // height on a tile with a Wall height box and no ceiling box (2026-12-08:
   // paint-coverage left the 8 ft unread).

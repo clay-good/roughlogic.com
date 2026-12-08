@@ -183,3 +183,20 @@ test("Drywall: screws scale with area, not with the sheet count (4x12 board is n
 });
 test("Bend: K-factor outside (0, 0.5] errors", () => { for (const k of [0, -0.1, 0.6]) { const r = computeBendAllowance({ thickness_in: 0.06, bend_angle_deg: 90, inside_radius_in: 0.125, k_factor: k, leg_a_in: 1, leg_b_in: 1 }); assert.ok(r.error, "k=" + k); } assert.ok(!computeBendAllowance({ thickness_in: 0.06, bend_angle_deg: 90, inside_radius_in: 0.125, k_factor: 0.5, leg_a_in: 1, leg_b_in: 1 }).error); });
 test("Lumber span: deflection on the LIVE load (AWC/IRC basis) -- DF-L No.2 2x10 at 16 in, 50 psf total / 40 live is 15.6 ft (table 15-7)", () => { const r = computeLumberSpan({ species_grade: "DF-L_No2", nominal_size: "2x10", total_load_psf: 50, live_load_psf: 40 }); assert.ok(Math.abs(r.allowable_span_ft - 15.6055) < 0.01); assert.ok(computeLumberSpan({ species_grade: "DF-L_No2", nominal_size: "2x10", total_load_psf: 50 }).allowable_span_ft < r.allowable_span_ft); assert.ok(computeLumberSpan({ species_grade: "DF-L_No2", nominal_size: "2x10", total_load_psf: 50, live_load_psf: 60 }).error); });
+
+// 2026-12-08: a plan footprint x the pitch factor sqrt(1 + (rise/12)^2) is the
+// sloped area when no sloped area is entered; an entered sloped area wins.
+test("Roofing: footprint x pitch factor when no sloped area is given", () => {
+  const r = computeRoofingSquares({ footprint_ft2: 1200, pitch_rise: 6, shingle_product: "architectural", perimeter_ft: 140 });
+  assert.ok(close(r.pitch_factor, Math.sqrt(1.25), 1e-12));
+  assert.ok(close(r.sloped_area_ft2, 1200 * Math.sqrt(1.25), 1e-9));
+  assert.equal(r.from_footprint, true);
+  // 1,341.6 ft² / 100 x 1.12 waste = 15.03 squares; x 3 bundles = 46.
+  assert.ok(close(r.squares, 13.416407864998739 * 1.12, 1e-9));
+  assert.equal(r.bundles, 46);
+  const sloped = computeRoofingSquares({ roof_area_ft2: 2200, footprint_ft2: 1200, pitch_rise: 6, shingle_product: "architectural", perimeter_ft: 200 });
+  assert.equal(sloped.sloped_area_ft2, 2200);
+  assert.equal(sloped.from_footprint, false);
+  assert.ok(computeRoofingSquares({ footprint_ft2: -1, pitch_rise: 6, shingle_product: "architectural" }).error);
+  assert.ok(computeRoofingSquares({ pitch_rise: 6, shingle_product: "architectural" }).error);
+});

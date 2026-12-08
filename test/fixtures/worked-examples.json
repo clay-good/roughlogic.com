@@ -7174,7 +7174,8 @@
     "roof_area_ft2": 2200,
     "pitch_rise": 6,
     "shingle_product": "architectural",
-    "perimeter_ft": 200
+    "perimeter_ft": 200,
+    "footprint_ft2": 0
    },
    "outputs": {
     "squares": {
