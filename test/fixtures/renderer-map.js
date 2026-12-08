@@ -512,6 +512,7 @@ export const RENDERER_MAP = {
   "orifice-pressure-loss": { module: "../../calc-velocity.js", exportName: "VELOCITY_RENDERERS" },
   "orifice-discharge-coefficient": { module: "../../calc-velocity.js", exportName: "VELOCITY_RENDERERS" },
   "room-volume": { module: "../../calc-restoration.js", exportName: "RESTORATION_RENDERERS" },
+  "cylinder-volume": { module: "../../calc-restoration.js", exportName: "RESTORATION_RENDERERS" },
   "water-extraction-rate": { module: "../../calc-restoration.js", exportName: "RESTORATION_RENDERERS" },
   "sewage-loss-disposal": { module: "../../calc-restoration.js", exportName: "RESTORATION_RENDERERS" },
   "psychrometric": { module: "../../calc-restoration.js", exportName: "RESTORATION_RENDERERS" },

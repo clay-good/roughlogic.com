@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2338,
-  "covered_count": 2287,
+  "total_tiles": 2339,
+  "covered_count": 2288,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -502,6 +502,7 @@
     "cwr-neutral-temperature",
     "cyclone-separator-sizing",
     "cylinder-storage-separation",
+    "cylinder-volume",
     "cylindrical-wedge-volume",
     "daily-cover-volume",
     "damper-actuator-torque",

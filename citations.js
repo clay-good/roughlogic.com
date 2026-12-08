@@ -16524,6 +16524,16 @@ export const CITATIONS = {
       { name: "Average person", value: "141 lb with a 32 lb allowance, per 183.41(b)", source: "33 CFR 183.41(b)" },
     ],
   },
+  "cylinder-volume": {
+    formula: "cubic feet = pi x (diameter / 2)^2 x height; cubic yards = cubic feet / 27; US gallons = cubic feet x 1,728 / 231; liters = cubic feet x 28.316846592; cubic meters = cubic feet x 0.028316846592.",
+    edition: "Volume of a right circular cylinder (the project's own); 231 cubic inches per US gallon is the statutory definition, and the liter factor follows from the international foot (NIST SP 811).",
+    freeAccess: "The definitions are public (NIST Handbook 44 Appendix C; NIST SP 811).",
+    governance: GOVERNANCE.general,
+    editionNote: "A flat-ended cylinder of even height, measured inside. Dished or domed heads and partly full horizontal tanks need a tank calculator.",
+    assumptions: [
+      { name: "US gallon", value: "231 cubic inches", source: "NIST Handbook 44 Appendix C" },
+    ],
+  },
   "room-volume": {
     formula: "cubic feet = length x width x height; cubic yards = cubic feet / 27; US gallons = cubic feet x 1,728 / 231; liters = cubic feet x 28.316846592; cubic meters = cubic feet x 0.028316846592.",
     edition: "Volume arithmetic (the project's own); 231 cubic inches per US gallon is the statutory definition, and the liter factor follows from the international foot (NIST SP 811).",

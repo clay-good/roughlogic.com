@@ -3431,6 +3431,7 @@ cross-check.
 | calc-restoration.js | `computeCharDepthCapacity` | `{ exposure_min = 0, nominal_width_in = 0, nominal_depth_in = 0, faces_across_...` | _ | _ | _ |
 | calc-restoration.js | `computeContainmentAirBalance` | `{ target_dp_in_wc = 0.02, leakage_area_in2 = 0, }` | _ | _ | _ |
 | calc-restoration.js | `computeContentsPackoutInventory` | `{ floor_area_ft2 = 0, contents_ft3_per_ft2 = 2, box_volume_ft3 = 3, stacking_...` | _ | _ | _ |
+| calc-restoration.js | `computeCylinderVolume` | `{ diameter_ft, height_ft } = {}` | _ | _ | _ |
 | calc-restoration.js | `computeDehumidifierDerate` | `{ aham_pints_per_day = 0, derate_factor = 0.5, required_pints_per_day = 0 } = {}` | _ | _ | _ |
 | calc-restoration.js | `computeDehumidifierSize` | `{ room_cubic_feet, water_class = "2", expected_pints_per_day = null }` | _ | _ | _ |
 | calc-restoration.js | `computeDesiccantAirflow` | `{ required_pints_per_day = 0, design_grain_depression = 60, nameplate_process...` | _ | _ | _ |
@@ -4009,7 +4010,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2593.
+Row count: 2594.
 
 <!-- END function-corpus-v14 -->
 
@@ -5535,7 +5536,7 @@ per spec-v14 §13.1 second paragraph.
 | `vacuum-lift-reading` | Vacuum Gauge to Drafting Lift Readout | IFSTA / NWCG fire-pump drafting practice; 10 in Hg at sea level -> 11.3 ft of head, 50% of the ~22.... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `water-supply-duration` | Water-Supply Duration | Volume/flow continuity + NFPA 1142 co...; 3000 gal, 250 GPM, no resupply -> 12 min | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
-### Group G Cross-trade (176 tiles)
+### Group G Cross-trade (177 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5566,6 +5567,7 @@ per spec-v14 §13.1 second paragraph.
 | `cone-flat-pattern` | Cone Flat-Pattern Development (Radial Line) | sheet-metal radial-line layout; spec-v400 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `corrosion-rate-weight-loss` | Corrosion Rate from Coupon Weight Loss | Project (first-principles); ASTM G1 and the coupon's pit depth govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `cyclone-separator-sizing` | Cyclone Separator Cut Size and Pressure Drop | Project (first-principles); d50 = sqrt(9 mu W / (2 pi N V (rho_p - rho_g))) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
+| `cylinder-volume` | Cylinder Volume (Cubic Feet and Gallons) | NIST; D = 2 ft, H = 4 ft: pi x 1^2 x 4 = 12.5664 cubic ft; x 1,... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `cylindrical-wedge-volume` | Cylindrical Wedge (Ungula) Volume | Project (first-principles); V=(2/3)R^2 H=D^2 H/6=8 ft^3; no pi | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `debt-payoff-time` | Credit Card Payoff Time | first-principles (level-payment annui...; $5,000 at 22% APR, $200 a month: n = 33.75 -> 34 months, ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `decimal-to-fraction` | Decimal to Fraction | First-principles tape-measure arithmetic; 2.375 in to nearest 1/16 -> 2-3/8 in (whole 2, 3/8), error 0 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
@@ -6520,6 +6522,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2338. Fixture-covered or reference-cadence: 2338 / 2338.
+Tile count: 2339. Fixture-covered or reference-cadence: 2339 / 2339.
 
 <!-- END tile-index-v14 -->

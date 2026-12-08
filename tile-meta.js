@@ -143,7 +143,7 @@ const _TILES = [
   ["deck-point-load-dunnage", "J"],
   ["detention-demurrage-billing", "J"], ["driver-pay-cpm-vs-percentage", "J"], ["invoice-factoring-cost", "J"],
   // spec-v486 trailer tongue weight and sway check (Group J)
-  ["trailer-tongue-weight", "J"], ["tow-payload-check", "J"], ["lease-vs-buy", "G"], ["tiedown-wll", "J"], ["room-volume", "G"],
+  ["trailer-tongue-weight", "J"], ["tow-payload-check", "J"], ["lease-vs-buy", "G"], ["tiedown-wll", "J"], ["room-volume", "G"], ["cylinder-volume", "G"],
   // spec-v508 diesel exhaust fluid (DEF) consumption and range
   ["def-consumption", "J"],
   ["elevation-pressure-loss", "F"],

@@ -3314,3 +3314,44 @@ RESTORATION_RENDERERS["room-volume"] = _simpleRenderer({
   ],
   compute: computeRoomVolume,
 });
+
+// ===================== spec-v2049: cylinder volume =====================
+// The volume of a round tank, tube, column form, hole or pond from its inside
+// diameter and height: cubic feet = pi x (D/2)^2 x H, then cubic yards, US
+// gallons, liters and cubic meters.
+// dims: in { diameter_ft: L, height_ft: L } out: { cubic_feet: L^3, cubic_yards: L^3, gallons: L^3, liters: L^3, cubic_meters: L^3, base_area_ft2: L^2 }
+export function computeCylinderVolume({ diameter_ft, height_ft } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const D = Number(diameter_ft), H = Number(height_ft);
+  if (!(D > 0 && D <= 1000)) return { error: "Diameter must be more than 0 and at most 1,000 ft." };
+  if (!(H > 0 && H <= 1000)) return { error: "Height or depth must be more than 0 and at most 1,000 ft." };
+  const base_area_ft2 = Math.PI * (D / 2) * (D / 2);
+  const cubic_feet = base_area_ft2 * H;
+  return {
+    cubic_feet,
+    cubic_yards: cubic_feet / 27,
+    gallons: cubic_feet * 1728 / 231,
+    liters: cubic_feet * 28.316846592,
+    cubic_meters: cubic_feet * 0.028316846592,
+    base_area_ft2,
+    note: "Volume = pi x (diameter / 2)^2 x height, measured inside. One 2 ft wide, 4 ft tall drum holds 12.57 cubic ft, or 94 US gallons. Use it for a round tank, a column form or sonotube, a post hole, a well casing or a round pond of even depth; a tank with domed or dished ends, or one lying on its side and partly full, needs a tank calculator.",
+  };
+}
+
+export const cylinderVolumeExample = { inputs: { diameter_ft: 2, height_ft: 4 } };
+
+RESTORATION_RENDERERS["cylinder-volume"] = _simpleRenderer({
+  citation: "Citation: volume of a right circular cylinder (first principles): V = pi r^2 h; 27 cubic ft per cubic yard; 1,728 / 231 = 7.48052 US gallons per cubic ft; 28.316846592 liters per cubic ft (NIST SP 811).",
+  example: cylinderVolumeExample.inputs,
+  fields: [
+    { key: "diameter_ft", label: "Inside diameter (ft)", kind: "number", attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "height_ft", label: "Height or depth (ft)", kind: "number", attrs: { step: "any", min: "0", max: "1000" } },
+  ],
+  outputs: [
+    { key: "v", id: "cvol-out-v", label: "Volume", value: (r) => fmt(r.cubic_feet, 2) + " cubic ft = " + fmt(r.cubic_yards, 3) + " cubic yd" },
+    { key: "g", id: "cvol-out-g", label: "As liquid", value: (r) => fmt(r.gallons, 1) + " US gal = " + fmt(r.liters, 0) + " L (" + fmt(r.cubic_meters, 3) + " m³)" },
+    { key: "a", id: "cvol-out-a", label: "Base area", value: (r) => fmt(r.base_area_ft2, 2) + " sq ft" },
+    { key: "n", id: "cvol-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeCylinderVolume,
+});

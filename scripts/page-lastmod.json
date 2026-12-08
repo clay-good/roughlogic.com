@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "788db264045ce048",
+      "sha": "d0c6fba713800b1e",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "4c39e5398c7657e4",
+      "sha": "c7e68e40acd2dec7",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "ad1348bdf068ee4f",
+      "sha": "4c569fc4cfd6d3d7",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "0bce11cf551edc67",
+      "sha": "32fcd54930063fe1",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "d2e7e72a9bee0018",
+      "sha": "1954d059c231f97f",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "3e70f97da6350499",
+      "sha": "ba0cf738cb2ec91e",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "3dfbdc60cc9c3210",
+      "sha": "c5476a5c956437ea",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "7f059b7f7f649f61",
+      "sha": "711f1f13a10717e5",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "4dbef9d2e2b7ebec",
+      "sha": "bf483ff5b15c0747",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "f3b1149dd616e854",
+      "sha": "7215e8b722990606",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "e744e5df1520e86e",
+      "sha": "d58951a884211efe",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "154dab226d343e51",
+      "sha": "2040489bc1d67266",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "52afcdaac20b404e",
+      "sha": "aabde170d8d4047b",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "2b04f5f209e5b7ca",
+      "sha": "18b75e62f935fd17",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "4033f00def9fc4f9",
+      "sha": "52da167ec59a5a3e",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "4001211a2b4e2385",
+      "sha": "c4afc6f53ec0a309",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "7e16192262c402e1",
+      "sha": "c9c4141e6a5b7e3b",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "c446b947e22cb78a",
+      "sha": "0b474b280a5bd5e3",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "fc9d763065a57e66",
+      "sha": "d421f258d4753082",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "67a90dac6e308e73",
+      "sha": "92e56befcf625732",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "5361500853e5c40e",
+      "sha": "2a4357b9ff7173e4",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "64d9f6f5c14eecd4",
+      "sha": "235923ed4f25cf43",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "053d28604061fd9a",
+      "sha": "3d628b3536b210f8",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "0ecfcd1267de4707",
+      "sha": "68d0aa944153c8db",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -2124,6 +2124,10 @@
     "/tools/cylinder-storage-separation/": {
       "sha": "a2dbfcc48e2b4330",
       "date": "2026-10-17"
+    },
+    "/tools/cylinder-volume/": {
+      "sha": "aa9502896d866d71",
+      "date": "2026-12-08"
     },
     "/tools/cylindrical-wedge-volume/": {
       "sha": "1a31901a5fa220dd",
@@ -6778,7 +6782,7 @@
       "date": "2026-12-08"
     },
     "/tools/room-volume/": {
-      "sha": "5c4ca457dfd0229f",
+      "sha": "ecfd711625f09bdd",
       "date": "2026-12-08"
     },
     "/tools/root-ball-size-weight/": {
@@ -8206,7 +8210,7 @@
       "date": "2026-10-17"
     },
     "/tools/tank-volume/": {
-      "sha": "1b80d7084c952657",
+      "sha": "1222f086468349ff",
       "date": "2026-12-08"
     },
     "/tools/tank-volume-dished-heads/": {

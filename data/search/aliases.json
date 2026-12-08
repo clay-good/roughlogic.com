@@ -7860,7 +7860,7 @@
   },
   {
    "term": "cylinder volume",
-   "target": "tank-volume",
+   "target": "cylinder-volume",
    "kind": "adjacent"
   },
   {
@@ -8926,6 +8926,36 @@
   {
    "term": "table 310.16",
    "target": "conductor-size-for-amps",
+   "kind": "question"
+  },
+  {
+   "term": "cubic feet of a cylinder",
+   "target": "cylinder-volume",
+   "kind": "question"
+  },
+  {
+   "term": "volume of a cylinder",
+   "target": "cylinder-volume",
+   "kind": "question"
+  },
+  {
+   "term": "gallons in a round tank",
+   "target": "cylinder-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons in a round",
+   "target": "cylinder-volume",
+   "kind": "question"
+  },
+  {
+   "term": "volume of a round pond",
+   "target": "cylinder-volume",
+   "kind": "question"
+  },
+  {
+   "term": "sonotube volume",
+   "target": "cylinder-volume",
    "kind": "question"
   },
   {

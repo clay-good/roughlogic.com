@@ -63194,3 +63194,13 @@ test("bounds: spec-v2048 computeRoomVolume pins 12 x 10 x 8 ft = 960 cubic ft an
     assert.ok("error" in _rv2048({ ...ok, ...bad }), JSON.stringify(bad));
   }
 });
+
+import { computeCylinderVolume as _cv2049 } from "../../calc-restoration.js";
+test("bounds: spec-v2049 computeCylinderVolume pins a 2 ft x 4 ft drum = 4 pi cubic ft and the error seams", () => {
+  const ok = { diameter_ft: 2, height_ft: 4 };
+  assert.ok(Math.abs(_cv2049(ok).cubic_feet - 4 * Math.PI) < 1e-12);
+  assert.ok("error" in _cv2049({}), "a missing side is refused, never defaulted");
+  for (const bad of [{ diameter_ft: 0 }, { diameter_ft: -1 }, { height_ft: 0 }, { height_ft: 1001 }, { diameter_ft: 1001 }, { diameter_ft: "abc" }]) {
+    assert.ok("error" in _cv2049({ ...ok, ...bad }), JSON.stringify(bad));
+  }
+});

@@ -469,6 +469,7 @@ export const TOOL_MODULES = (() => {
   declare("./calc-restoration.js", "RESTORATION_RENDERERS", [
     // spec-v2048
     "room-volume",
+    "cylinder-volume",
     // trade expansion v1445-v1448
     "water-extraction-rate",
     "sewage-loss-disposal",

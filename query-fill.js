@@ -520,6 +520,15 @@ export function queryFill(query, rows, opts) {
         .replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*-?\\s*${U}\\s*-?\\s*(?:wide\\s+)?diameter\\b`, "gi"), (m, n, u) => half(n, u))
         .replace(new RegExp(`\\bdiameter\\s+(?:of\\s+|is\\s+)?(\\d+(?:\\.\\d+)?)\\s*${U}`, "gi"), (m, n, u) => half(n, u));
     }
+    // ...and a radius on a tile that asks for a diameter is twice it.
+    const dia = numberRows.filter((r) => ["ft", "in", "m"].includes(rowUnit(r)) && /\bdiameter\b/i.test(r.l || ""));
+    if (dia.length === 1 && !rad.length) {
+      const U = "(ft|feet|foot|in|inch|inches|m|meters?|'|\")";
+      const twice = (n, u) => `diameter ${Number(n) * 2} ${/^(in|inch|inches|")$/i.test(u) ? "in" : /^m/i.test(u) ? "m" : "ft"}`;
+      query = String(query)
+        .replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*-?\\s*${U}\\s*-?\\s*radius\\b`, "gi"), (m, n, u) => twice(n, u))
+        .replace(new RegExp(`\\bradius\\s+(?:of\\s+|is\\s+)?(\\d+(?:\\.\\d+)?)\\s*${U}`, "gi"), (m, n, u) => twice(n, u));
+    }
   }
   // "compounded annually" names the option "annual" (2026-12-08: it was left
   // at the monthly default). Only where a select offers that option.
