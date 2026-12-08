@@ -91,6 +91,7 @@ const { describe, run, inputLabels, inputDefaults } = await import(resolve(ROOT,
 const { TOOLS } = await import(resolve(ROOT, "tools-data.js"));
 const { unitFromLabel, labelLead } = await import(resolve(ROOT, "field-units.js"));
 const { bucketFor } = await import(resolve(ROOT, "field-bucket.js"));
+const { CONDITIONAL_WHEN = {} } = await import(resolve(ROOT, "test/fixtures/conditional-kinds.js"));
 
 const KINDS = new Set(["number", "select", "checkbox", "text", "textarea"]);
 
@@ -270,6 +271,8 @@ for (const tool of TOOLS) {
     }
     keys.add(r.d);
   }
+  // `w`: the mode-select option(s) under which the page draws this box.
+  for (const r of rows) if (CONDITIONAL_WHEN[tool.id] && CONDITIONAL_WHEN[tool.id][r.d]) r.w = CONDITIONAL_WHEN[tool.id][r.d];
   // spec-v1342: mark the fields the tile cannot answer without.
   const required = await requiredKeys(tool.id, rows, 0, labels);
   for (const r of rows) if (required.has(r.d)) r.r = 1;

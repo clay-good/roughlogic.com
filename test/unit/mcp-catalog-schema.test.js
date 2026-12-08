@@ -928,7 +928,9 @@ test("an unknown input key is reported, except where the key set really is shape
   // from its signature, which is what `acceptsOnlyNamedKeys` actually tests.
   assert.deepEqual(
     silent.sort(),
-    ["geometry", "square-footage"],
+    // square-footage left this list on 2026-12-08: computeArea names every
+    // shape dimension now, so describe() and the door can see them.
+    ["geometry"],
     `${silent.length} tile(s) accept an unknown key in silence. A new one here means a compute gained a rest ` +
     `element: either its key set really is shape-dependent (add it, and say why) or the warning it just lost ` +
     `is one a caller needed.`,

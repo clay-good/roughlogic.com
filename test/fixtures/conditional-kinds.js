@@ -47,7 +47,7 @@ export const CONDITIONAL_KINDS = {
   "service-load-standard": {"laundry_circuit":"number","small_appliance_circuits":"number"},
   "significant-figures": {"value":"text"},
   "spearman-rank-correlation": {"x_values":"text","y_values":"text"},
-  "square-footage": {"length_ft":"number","width_ft":"number"},
+  "square-footage": {"base1_ft":"number","base2_ft":"number","base_ft":"number","height_ft":"number","length_ft":"number","radius_ft":"number","width_ft":"number"},
   "standards-based-grade": {"rows":"text"},
   "statistics-quickread": {"values":"text"},
   "taping-corrections": {"t0_f":"number","t_f":"number"},
@@ -71,6 +71,68 @@ export const CONDITIONAL_ATTRS = {
   "pipe-filled-support-load": { "fluid_density": {"min":"0"}, "pipe_density": {"min":"0"} },
   "rental-worksheet": { "advertising": {"min":"0"}, "auto_travel": {"min":"0"}, "cleaning_maintenance": {"min":"0"}, "commissions": {"min":"0"}, "hoa_fees": {"min":"0"}, "insurance": {"min":"0"}, "legal_professional": {"min":"0"}, "management_fees": {"min":"0"}, "mortgage_interest": {"min":"0"}, "other_expenses": {"min":"0"}, "other_interest": {"min":"0"}, "property_taxes": {"min":"0"}, "repairs": {"min":"0"}, "supplies": {"min":"0"}, "utilities": {"min":"0"} },
   "service-load-standard": { "laundry_circuit": {"min":"0"}, "small_appliance_circuits": {"min":"0"} },
-  "square-footage": { "length_ft": {"min":"0"}, "width_ft": {"min":"0"} },
+  "square-footage": { "base1_ft": {"min":"0"}, "base2_ft": {"min":"0"}, "base_ft": {"min":"0"}, "height_ft": {"min":"0"}, "length_ft": {"min":"0"}, "radius_ft": {"min":"0"}, "width_ft": {"min":"0"} },
   "water-service-pressure-check": { "min_fixture_pressure_psi": {"min":"0"} },
+};
+
+// The caption beside each of those controls (its `label[for]`).
+// mcp/catalog.mjs inputLabels() uses these ONLY as the floor, under every
+// curated, extracted or schema caption.
+export const CONDITIONAL_LABELS = {
+  "alternate-readability": {"text":"Text to score (paste or type a paragraph)"},
+  "bar-nesting": {"cut_list":"Cut list, one line per size as length,quantity"},
+  "base-converter": {"value":"Value"},
+  "chi-square-gof": {"expected":"Expected (same number of categories)","observed":"Observed counts (comma or whitespace separated)"},
+  "chi-square-independence": {"table_text":"Contingency table (one row per line; cells separated by spaces or commas)"},
+  "codon-table": {"sequence":"Sequence (in-frame)"},
+  "compare-refrigerants": {"pressure_psig":"Value","temperature_F":"Value"},
+  "concrete": {"diameter_in":"Diameter (in)","footing_thickness_in":"Footing thickness (in)","footing_width_ft":"Footing width (ft)","height_ft":"Height (ft)","length_ft":"Length (ft)","stem_height_ft":"Stem height (ft)","stem_thickness_in":"Stem thickness (in)","thickness_in":"Thickness (in)","width_ft":"Width (ft)"},
+  "dividing-head": {"circles":"Index-plate hole circles (comma list)"},
+  "egress-capacity": {"min_door_in":"Minimum door clear width (in)","occupant_load":"Occupant load (persons)"},
+  "exchange-1031-timeline": {"sale_close_iso":"Sale-close date of relinquished property (YYYY-MM-DD or MM/DD/YYYY)"},
+  "exterior-opening-protection": {"actual_opening":"Proposed opening area (ft^2)","fsd_ft":"Fire separation distance (ft)","wall_area":"Exterior wall area (ft^2)"},
+  "fall-protection-clearance": {"harness_stretch_ft":"Harness stretch (ft)","safety_factor_ft":"Safety factor (ft)","worker_height_ft":"Worker height (D-ring to feet, ft)"},
+  "geometry": {"radius":"a (radius / semi-major / side)","sector_deg":"Sector degrees (circle only)"},
+  "gpa-calculator": {"courses":"Courses (one per line: letter credits [regular|honors|ap])"},
+  "hos-math": {"current_time_iso":"Current time (ISO, optional)"},
+  "hydronic-fill-pressure": {"margin_psi":"Top-of-system margin (psi, default 4)"},
+  "layout-squaring": {"diag1":"Measured diagonal 1","diag2":"Measured diagonal 2","sym_left":"Left symmetry measurement (0 to skip)","sym_right":"Right symmetry measurement (0 to skip)","tolerance":"Tolerance (0 to skip the verdict)"},
+  "lexile-band": {"grade":"Grade (K or 1 to 12, optional)"},
+  "linear-regression": {"x_values":"X values (comma or whitespace separated)","y_values":"Y values (same count, paired with X)"},
+  "loan-amortization": {"first_payment_date":"First payment date (YYYY-MM-DD or MM/DD/YYYY, optional; dates the schedule)"},
+  "metal-weight": {"dia_in":"Diameter (in)","height_in":"Outer height (in)","id_in":"Inside diameter (in)","leg1_in":"Leg 1 (in)","leg2_in":"Leg 2 (in)","side_in":"Side (in)","thickness_in":"Thickness (in)","wall_in":"Wall thickness (in)","width_in":"Width (in)"},
+  "molecular-weight": {"formula":"Chemical formula"},
+  "nfpa-1142-water-supply": {"volume_ft3":"Building volume (ft³; footprint x avg ceiling)"},
+  "one-way-anova": {"groups_text":"Groups (one group per line; values separated by spaces or commas)"},
+  "pearson-correlation": {"x_values":"X values (comma or whitespace separated)","y_values":"Y values (same count, paired with X)"},
+  "per-diem-interest": {"closing_date_iso":"Closing date (YYYY-MM-DD or MM/DD/YYYY)"},
+  "periodic-element": {"query":"Element (atomic number, symbol, or name)"},
+  "pipe-filled-support-load": {"fluid_density":"Fluid density (lb/ft3; water 62.4)","pipe_density":"Pipe material density (lb/ft3; steel 490)"},
+  "primer-tm": {"sequence":"Primer sequence (5' -> 3')"},
+  "quadratic-mean-diameter": {"tally":"DBH tally (one token per tree \"12\" or per class \"12:40\"; commas or new lines)"},
+  "readability": {"text":"Text to score (paste or type a paragraph)"},
+  "refrigerant-pt": {"indoor_wb_F":"Indoor wet-bulb (F, optional)","outdoor_F":"Outdoor air temp (F, optional)"},
+  "rental-worksheet": {"advertising":"Advertising (Schedule E line 5) ($)","auto_travel":"Auto and travel (line 6) ($)","cleaning_maintenance":"Cleaning and maintenance (line 7) ($)","commissions":"Commissions (line 8) ($)","hoa_fees":"HOA fees (line 19 'Other') ($)","insurance":"Insurance (line 9) ($)","legal_professional":"Legal and other professional fees (line 10) ($)","management_fees":"Management fees (line 11) ($)","mortgage_interest":"Mortgage interest paid to banks (line 12) ($)","other_expenses":"Other expenses (line 19) ($)","other_interest":"Other interest (line 13) ($)","property_taxes":"Taxes (line 16) ($)","repairs":"Repairs (line 14) ($)","supplies":"Supplies (line 15) ($)","utilities":"Utilities (line 17) ($)"},
+  "scientific-notation": {"value":"Number (decimal or scientific)"},
+  "service-load-standard": {"laundry_circuit":"Laundry circuits (typically 1)","small_appliance_circuits":"Small-appliance circuits (≥ 2)"},
+  "significant-figures": {"value":"Number (decimal or scientific)"},
+  "spearman-rank-correlation": {"x_values":"X series (values separated by commas, spaces, or new lines)","y_values":"Y series (same count as X)"},
+  "square-footage": {"base1_ft":"Base 1 (ft)","base2_ft":"Base 2 (ft)","base_ft":"Base (ft)","height_ft":"Height (ft)","length_ft":"Length (ft)","radius_ft":"Radius (ft)","width_ft":"Width (ft)"},
+  "standards-based-grade": {"rows":"Standards (one per line: '<standard> <level 1-4> [major|supporting|additional]')"},
+  "statistics-quickread": {"values":"Numbers (comma or whitespace separated)"},
+  "taping-corrections": {"t0_f":"Standardization temperature (°F)","t_f":"Field temperature (°F)"},
+  "tolerance-stack-rss": {"tolerances":"Tolerance half-widths (in, comma or space separated)"},
+  "water-service-pressure-check": {"min_fixture_pressure_psi":"Minimum pressure the fixtures need (psi)"},
+};
+
+// The select option(s) under which each mode-branch box is drawn:
+// key -> [select key, [options], the select's default]. A box with no entry is
+// drawn under every option. scripts/build-field-index.mjs copies it onto the
+// row as `w`, and query-fill.js drops a row the chosen option does not draw.
+export const CONDITIONAL_WHEN = {
+  "concrete": {"diameter_in":["shape",["column"],"slab"],"footing_thickness_in":["shape",["footing_with_stem"],"slab"],"footing_width_ft":["shape",["footing_with_stem"],"slab"],"height_ft":["shape",["column"],"slab"],"length_ft":["shape",["footing","footing_with_stem","slab"],"slab"],"stem_height_ft":["shape",["footing_with_stem"],"slab"],"stem_thickness_in":["shape",["footing_with_stem"],"slab"],"thickness_in":["shape",["footing","slab"],"slab"],"width_ft":["shape",["footing","slab"],"slab"]},
+  "geometry": {"radius":["shape",["circle","sphere"],"circle"],"sector_deg":["shape",["circle"],"circle"],"semi_major":["shape",["ellipse"],"circle"],"semi_minor":["shape",["ellipse"],"circle"],"side":["shape",["hexagon"],"circle"]},
+  "layout-squaring": {"diag1":["mode",["check-square"],"find-diagonal"],"diag2":["mode",["check-square"],"find-diagonal"],"sym_left":["mode",["check-square"],"find-diagonal"],"sym_right":["mode",["check-square"],"find-diagonal"],"tolerance":["mode",["check-square"],"find-diagonal"]},
+  "metal-weight": {"dia_in":["shape",["round-bar","round-tube"],"plate"],"height_in":["shape",["rect-tube"],"plate"],"id_in":["shape",["round-tube"],"plate"],"leg1_in":["shape",["angle"],"plate"],"leg2_in":["shape",["angle"],"plate"],"side_in":["shape",["square-bar"],"plate"],"thickness_in":["shape",["angle","flat-bar","plate"],"plate"],"wall_in":["shape",["rect-tube"],"plate"],"width_in":["shape",["flat-bar","hex-bar","plate","rect-tube"],"plate"]},
+  "square-footage": {"base1_ft":["shape",["trapezoid"],"rectangle"],"base2_ft":["shape",["trapezoid"],"rectangle"],"base_ft":["shape",["triangle"],"rectangle"],"height_ft":["shape",["trapezoid","triangle"],"rectangle"],"length_ft":["shape",["rectangle"],"rectangle"],"radius_ft":["shape",["circle"],"rectangle"],"width_ft":["shape",["rectangle"],"rectangle"]},
 };

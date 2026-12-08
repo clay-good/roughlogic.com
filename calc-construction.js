@@ -135,17 +135,25 @@ export const rafterExample = {
 
 // --- Utility 43: Square Footage ---
 
-// dims: in { shape: dimensionless, dims: dimensionless } out: { area_ft2: L^2, area_yd2: L^2, area_m2: L^2, acres: L^2 }
-export function computeArea({ shape = "rectangle", ...dims }) {
+// dims: in { shape: dimensionless, length_ft: L, width_ft: L, base_ft: L, height_ft: L, base1_ft: L, base2_ft: L, radius_ft: L } out: { area_ft2: L^2, area_yd2: L^2, area_m2: L^2, acres: L^2 }
+export function computeArea({ shape = "rectangle", length_ft, width_ft, base_ft, height_ft, base1_ft, base2_ft, radius_ft } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  // Every dimension is named (2026-12-08): behind a rest element none of them
+  // could be described, and a circle asked for at the agent door ran with no
+  // radius and answered 0 sq ft.
+  const dims = { length_ft, width_ft, base_ft, height_ft, base1_ft, base2_ft, radius_ft };
   // Until 2026-09-26 a negative entry here returned a negative quantity with no error.
-  if (["length_ft", "width_ft", "base_ft", "height_ft", "base1_ft", "base2_ft", "radius_ft"].some((k) => Number(arguments[0]?.[k]) < 0)) return { error: "Dimensions cannot be negative (ft)." };
+  if (Object.values(dims).some((v) => Number(v) < 0)) return { error: "Dimensions cannot be negative (ft)." };
+  const NEED = { rectangle: ["length_ft", "width_ft"], triangle: ["base_ft", "height_ft"], trapezoid: ["base1_ft", "base2_ft", "height_ft"], circle: ["radius_ft"] };
+  if (!NEED[shape]) return { error: "Unknown shape." };
+  const missing = NEED[shape].filter((k) => !(Number(dims[k]) > 0) && !(shape === "trapezoid" && k !== "height_ft"));
+  if (missing.length) return { error: "Enter the " + missing.map((k) => k.replace(/_ft$/, "").replace(/(\d)$/, " $1")).join(" and ") + " (ft) for a " + shape + "." };
+  const d = (k) => Number(dims[k]) || 0;
   let a;
-  if (shape === "rectangle") a = (dims.length_ft || 0) * (dims.width_ft || 0);
-  else if (shape === "triangle") a = 0.5 * (dims.base_ft || 0) * (dims.height_ft || 0);
-  else if (shape === "trapezoid") a = 0.5 * ((dims.base1_ft || 0) + (dims.base2_ft || 0)) * (dims.height_ft || 0);
-  else if (shape === "circle") a = Math.PI * Math.pow(dims.radius_ft || 0, 2);
-  else return { error: "Unknown shape." };
+  if (shape === "rectangle") a = d("length_ft") * d("width_ft");
+  else if (shape === "triangle") a = 0.5 * d("base_ft") * d("height_ft");
+  else if (shape === "trapezoid") a = 0.5 * (d("base1_ft") + d("base2_ft")) * d("height_ft");
+  else a = Math.PI * Math.pow(d("radius_ft"), 2);
   // Since 2026-11-16 the same area in square yards, square meters and acres
   // (43,560 sq ft per acre; 0.09290304 sq m per sq ft, exact).
   return { area_ft2: a, area_yd2: a / 9, area_m2: a * 0.09290304, acres: a / 43560 };

@@ -1510,8 +1510,8 @@
       "date": "2026-10-17"
     },
     "/tools/compare-refrigerants/": {
-      "sha": "d486d1614944f5a5",
-      "date": "2026-10-17"
+      "sha": "d66cac92f21d6e1d",
+      "date": "2026-12-08"
     },
     "/tools/composite-beam-flexure/": {
       "sha": "7606e195f33bdbe1",
@@ -2946,8 +2946,8 @@
       "date": "2026-11-07"
     },
     "/tools/fall-protection-clearance/": {
-      "sha": "cd42faa1cc08f053",
-      "date": "2026-10-17"
+      "sha": "20e2f908a5e49451",
+      "date": "2026-12-08"
     },
     "/tools/fan-affinity-laws/": {
       "sha": "3966ac91b3a16b4e",
@@ -3566,8 +3566,8 @@
       "date": "2026-10-20"
     },
     "/tools/geometry/": {
-      "sha": "64d3f6d61fe66e13",
-      "date": "2026-10-17"
+      "sha": "cd9752411ba12bc0",
+      "date": "2026-12-08"
     },
     "/tools/geothermal-loop/": {
       "sha": "9dbe234022e3b6bd",
@@ -4090,8 +4090,8 @@
       "date": "2026-10-17"
     },
     "/tools/hydronic-fill-pressure/": {
-      "sha": "5b79936d9fb69f43",
-      "date": "2026-10-17"
+      "sha": "280a3339ca34c8b8",
+      "date": "2026-12-08"
     },
     "/tools/hydronic-gpm-deltat/": {
       "sha": "4427a9c11b0988eb",
@@ -5618,8 +5618,8 @@
       "date": "2026-10-17"
     },
     "/tools/pipe-filled-support-load/": {
-      "sha": "e84193f73681aa38",
-      "date": "2026-10-17"
+      "sha": "1b7e50757b81cd60",
+      "date": "2026-12-08"
     },
     "/tools/pipe-fitting-takeout/": {
       "sha": "36707e2e494aa1fa",
@@ -6574,8 +6574,8 @@
       "date": "2026-10-17"
     },
     "/tools/rental-worksheet/": {
-      "sha": "3a62854a3d430981",
-      "date": "2026-11-26"
+      "sha": "659a25f28c7f4ee1",
+      "date": "2026-12-08"
     },
     "/tools/reorder-point/": {
       "sha": "66093fdd971b7ca8",
@@ -7150,8 +7150,8 @@
       "date": "2026-10-20"
     },
     "/tools/service-load-standard/": {
-      "sha": "131ce43b32878544",
-      "date": "2026-10-20"
+      "sha": "15ae2adbb73ec426",
+      "date": "2026-12-08"
     },
     "/tools/settlement-limit-load/": {
       "sha": "14751cda646c38c6",
@@ -8254,8 +8254,8 @@
       "date": "2026-10-17"
     },
     "/tools/taping-corrections/": {
-      "sha": "a9cc5758f8ec7074",
-      "date": "2026-10-17"
+      "sha": "6a28792600dda055",
+      "date": "2026-12-08"
     },
     "/tools/taping-normal-tension/": {
       "sha": "b0c7e48acd902786",
@@ -9066,8 +9066,8 @@
       "date": "2026-10-17"
     },
     "/tools/water-service-pressure-check/": {
-      "sha": "8ae7fd1c1ab6906d",
-      "date": "2026-10-20"
+      "sha": "71d15028ba01ee6c",
+      "date": "2026-12-08"
     },
     "/tools/water-supply-duration/": {
       "sha": "aca43cac56a816e9",

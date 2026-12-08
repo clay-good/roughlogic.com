@@ -107,6 +107,8 @@ const doc = installDocument();
 
 const recovered = {};
 const recoveredAttrs = {};
+const recoveredLabels = {};
+const recoveredWhen = {};
 let bounds = 0, unenforced = 0;
 let params = 0, ambiguous = 0, unresolved = 0;
 for (const [id, want] of Object.entries(targets)) {
@@ -126,6 +128,7 @@ for (const [id, want] of Object.entries(targets)) {
 
   const found = new Map();
   const foundAttrs = new Map();
+  const foundLabels = new Map();
   const probe = () => {
     const controls = [...inputRegion.querySelectorAll("input"), ...inputRegion.querySelectorAll("textarea")]
       .filter((c) => c.id && c.type !== "checkbox");
@@ -134,7 +137,8 @@ for (const [id, want] of Object.entries(targets)) {
     for (const c of controls) { try { c.dispatchEvent(new globalThis.Event("input", { bubbles: true })); } catch { /* keep going */ } }
     flushTimers();
     const last = calls[calls.length - 1];
-    if (!last) return;
+    const hit = new Set();
+    if (!last) return { hit, last };
     for (const c of controls) {
       // The received value must be a SCALAR. A makeNumber box can hold a
       // comma-separated LIST -- decibel-converter's "Source levels (dB,
@@ -147,28 +151,60 @@ for (const [id, want] of Object.entries(targets)) {
       const hits = Object.entries(last).filter(([, v]) =>
         (typeof v === "string" || typeof v === "number") && String(v) === c.value);
       if (hits.length !== 1) { if (hits.length > 1) ambiguous += 1; continue; }
+      hit.add(hits[0][0]);
       // inputMode, not type: see the header.
       found.set(hits[0][0], c.inputMode === "decimal" ? "number" : "text");
+      // The caption the page sets beside the control, for describe() and the
+      // field index, which otherwise have no human text for a mode-branch box.
+      const cap = inputRegion.querySelector(`label[for="${c.id}"]`);
+      const text = cap ? String(cap.textContent || "").replace(/\s+/g, " ").trim() : "";
+      if (text && !foundLabels.has(hits[0][0])) foundLabels.set(hits[0][0], text);
       const lo = c.getAttribute("min"), hi = c.getAttribute("max");
       if (!foundAttrs.has(hits[0][0]) && ((lo ?? "") !== "" || (hi ?? "") !== "")) foundAttrs.set(hits[0][0], { min: lo, max: hi, call: { ...last } });
     }
+    return { hit, last };
   };
   probe();
+  // Which boxes each option of a select draws: a box drawn under only some
+  // options of exactly one select is published with that condition, so
+  // query-fill can drop it when the question (or the default) picks another.
+  const presence = [];   // { key, opts: Map(option -> Set(keys)), dflt }
   for (const sel of [...inputRegion.querySelectorAll("select")].filter((s) => s.options.length > 1)) {
+    const start = sel.value;
+    const opts = new Map();
+    let selKey = null, selOk = true;
     for (const value of [...sel.options].map((o) => o.value)) {
       sel.value = value;
       try { sel.dispatchEvent(new globalThis.Event("input", { bubbles: true })); flushTimers(); } catch { /* keep going */ }
-      probe();
+      const { hit, last } = probe();
+      const named = last ? Object.entries(last).filter(([, v]) => String(v) === value).map(([k]) => k) : [];
+      if (named.length !== 1 || (selKey && selKey !== named[0])) selOk = false;
+      else selKey = named[0];
+      opts.set(value, hit);
     }
+    sel.value = start;
+    try { sel.dispatchEvent(new globalThis.Event("input", { bubbles: true })); flushTimers(); } catch { /* keep going */ }
+    if (selOk && selKey) presence.push({ key: selKey, opts, dflt: start });
   }
+  const when = {};
+  const allKeys = new Set(presence.flatMap((p) => [...p.opts.values()].flatMap((h) => [...h])));
+  for (const k of allKeys) {
+    const conds = presence
+      .map((p) => ({ p, on: [...p.opts].filter(([, h]) => h.has(k)).map(([o]) => o) }))
+      .filter(({ p, on }) => on.length && on.length < p.opts.size);
+    if (conds.length === 1) when[k] = [conds[0].p.key, conds[0].on.sort(), conds[0].p.dflt];
+  }
+  if (Object.keys(when).length) recoveredWhen[id] = when;
   const got = {};
   const gotAttrs = {};
+  const gotLabels = {};
   let fn = null;
   const cm = COMPUTE_MAP[id];
   if (cm) { try { fn = (await import(resolve(ROOT, cm.module.replace(/^(\.\.\/)+/, ""))))[cm.fn]; } catch { fn = null; } }
   for (const key of want) {
     if (!found.has(key)) { unresolved += 1; continue; }
     got[key] = found.get(key);
+    if (foundLabels.has(key)) gotLabels[key] = foundLabels.get(key);
     params += 1;
     const at = foundAttrs.get(key);
     if (!at || typeof fn !== "function" || got[key] !== "number") continue;
@@ -182,6 +218,7 @@ for (const [id, want] of Object.entries(targets)) {
   }
   if (Object.keys(got).length) recovered[id] = got;
   if (Object.keys(gotAttrs).length) recoveredAttrs[id] = gotAttrs;
+  if (Object.keys(gotLabels).length) recoveredLabels[id] = gotLabels;
 }
 
 const rows = Object.keys(recovered).sort()
@@ -189,6 +226,12 @@ const rows = Object.keys(recovered).sort()
   .join("\n");
 const attrRows = Object.keys(recoveredAttrs).sort()
   .map((id) => `  ${JSON.stringify(id)}: {${Object.keys(recoveredAttrs[id]).sort().map((k) => ` ${JSON.stringify(k)}: ${JSON.stringify(recoveredAttrs[id][k])}`).join(",")} },`)
+  .join("\n");
+const labelRows = Object.keys(recoveredLabels).sort()
+  .map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(recoveredLabels[id], Object.keys(recoveredLabels[id]).sort())},`)
+  .join("\n");
+const whenRows = Object.keys(recoveredWhen).sort()
+  .map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(recoveredWhen[id], Object.keys(recoveredWhen[id]).sort())},`)
   .join("\n");
 const body = `// GENERATED by scripts/extract-conditional-kinds.mjs. Do not hand-edit.
 //
@@ -209,6 +252,21 @@ ${rows}
 // error. mcp/catalog.mjs merges these ONLY where describe() has no attrs.
 export const CONDITIONAL_ATTRS = {
 ${attrRows}
+};
+
+// The caption beside each of those controls (its \`label[for]\`).
+// mcp/catalog.mjs inputLabels() uses these ONLY as the floor, under every
+// curated, extracted or schema caption.
+export const CONDITIONAL_LABELS = {
+${labelRows}
+};
+
+// The select option(s) under which each mode-branch box is drawn:
+// key -> [select key, [options], the select's default]. A box with no entry is
+// drawn under every option. scripts/build-field-index.mjs copies it onto the
+// row as \`w\`, and query-fill.js drops a row the chosen option does not draw.
+export const CONDITIONAL_WHEN = {
+${whenRows}
 };
 `;
 

@@ -953,7 +953,7 @@ function pageCaption(id, key) {
   return typeof l === "string" && l.trim() ? l.trim() : null;
 }
 
-const { CONDITIONAL_KINDS, CONDITIONAL_ATTRS = {} } = await import(new URL("../test/fixtures/conditional-kinds.js", import.meta.url).href);
+const { CONDITIONAL_KINDS, CONDITIONAL_ATTRS = {}, CONDITIONAL_LABELS = {} } = await import(new URL("../test/fixtures/conditional-kinds.js", import.meta.url).href);
 // The shard-backed tiles (SHARD_COMPUTES above) are invisible to that
 // generator too: it spies the compute-map entry, and magnetic-declination's is
 // a wiring stub the page never calls. Their page bounds are written here by
@@ -1142,7 +1142,8 @@ export async function inputLabels(id) {
   // The statically-extracted labels are the floor; a consistent renderer schema
   // overrides them, since it is the renderer's own descriptor rather than a
   // parse of it.
-  const out = { ...(CURATED_INPUT_LABELS[id] || {}), ...(BESPOKE_LABELS[id] || {}) };
+  // The captions recovered by driving a mode-branch page are the lowest floor.
+  const out = { ...(CONDITIONAL_LABELS[id] || {}), ...(CURATED_INPUT_LABELS[id] || {}), ...(BESPOKE_LABELS[id] || {}) };
   try {
     const fn = await importCompute(reg, modCache);
     const schema = schemaIfConsistent(await readSchema(id, RENDERER_MAP, modCache), fn);
@@ -2021,11 +2022,13 @@ export async function answerQuery({ query } = {}) {
   // `literalId` carries an id and nothing else; every other branch comes from a
   // ranked result that already has a name on it.
   if (tool && !top.name) top.name = tool.name;
-  const rows = await fieldRowsFor(top.id, tool ? tool.group : "");
-  const { queryFill } = await import(new URL("../query-fill.js", import.meta.url).href);
+  const allRows = await fieldRowsFor(top.id, tool ? tool.group : "");
+  const { queryFill, activeRows } = await import(new URL("../query-fill.js", import.meta.url).href);
   // The tile's own name goes in so the words the agent used to NAME the
   // calculator are not mistaken for the names of its fields.
-  const { filled, converted = [], unmatched = [] } = rows.length ? queryFill(q, rows, { name: top.name }) : { filled: {} };
+  const { filled, converted = [], unmatched = [] } = allRows.length ? queryFill(q, allRows, { name: top.name }) : { filled: {} };
+  // Only the boxes the chosen mode draws can be missing: a slab has no stem.
+  const rows = activeRows(allRows, filled);
   // One number for the one number box, on a calculator the question names:
   // "decimal to fraction 0.6875", "what is 0.375 as a fraction" carry a bare
   // number the inches box cannot take by unit (2026-12-08: NO_VALUES). Only

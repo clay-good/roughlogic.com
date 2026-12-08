@@ -6888,6 +6888,45 @@
    }
   },
   {
+   "tile_id": "square-footage",
+   "source_publisher": "roughlogic (author original)",
+   "source_title": "Plane geometry area formulas",
+   "source_edition_or_year": "n/a",
+   "source_section_or_page": "circle r = 5 ft: pi x 5^2 = 78.54 sq ft",
+   "verified_by": "rl",
+   "verified_on": "2026-12-08",
+   "inputs": {"shape": "circle", "radius_ft": 5},
+   "outputs": {
+    "area_ft2": { "value": 78.5398, "tolerance": { "abs": 0.0001 } }
+   }
+  },
+  {
+   "tile_id": "square-footage",
+   "source_publisher": "roughlogic (author original)",
+   "source_title": "Plane geometry area formulas",
+   "source_edition_or_year": "n/a",
+   "source_section_or_page": "triangle: 0.5 x 10 x 6 = 30 sq ft",
+   "verified_by": "rl",
+   "verified_on": "2026-12-08",
+   "inputs": {"shape": "triangle", "base_ft": 10, "height_ft": 6},
+   "outputs": {
+    "area_ft2": { "value": 30, "tolerance": { "abs": 0.0001 } }
+   }
+  },
+  {
+   "tile_id": "square-footage",
+   "source_publisher": "roughlogic (author original)",
+   "source_title": "Plane geometry area formulas",
+   "source_edition_or_year": "n/a",
+   "source_section_or_page": "trapezoid: 0.5 x (4 + 6) x 3 = 15 sq ft",
+   "verified_by": "rl",
+   "verified_on": "2026-12-08",
+   "inputs": {"shape": "trapezoid", "base1_ft": 4, "base2_ft": 6, "height_ft": 3},
+   "outputs": {
+    "area_ft2": { "value": 15, "tolerance": { "abs": 0.0001 } }
+   }
+  },
+  {
    "tile_id": "seer-eer",
    "source_publisher": "Project (engineering approximation)",
    "source_title": "SEER from EER = -0.02 SEER^2 + 1.12 SEER; SEER2 ~ SEER * 0.95 (averaged across rating conditions)",

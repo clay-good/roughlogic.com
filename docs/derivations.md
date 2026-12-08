@@ -1636,7 +1636,7 @@ cross-check.
 | calc-construction.js | `computeAnchorEmbedment` | `{ uplift_lb, bolt_diameter_in, fc_psi, cracked = false, edge_distance_in = 0 }` | _ | _ | _ |
 | calc-construction.js | `computeAnchorEpoxyVolume` | `{ holes = 40, hole_dia_in = 0.75, bar_dia_in = 0.625, embed_in = 6, cartridge...` | _ | _ | _ |
 | calc-construction.js | `computeAnnularGroutVolume` | `{ bore_dia_in = 0, carrier_od_in = 0, length_ft = 0, waste_pct = 5 } = {}` | _ | _ | _ |
-| calc-construction.js | `computeArea` | `{ shape = "rectangle", ...dims }` | _ | _ | _ |
+| calc-construction.js | `computeArea` | `{ shape = "rectangle", length_ft, width_ft, base_ft, height_ft, base1_ft, bas...` | _ | _ | _ |
 | calc-construction.js | `computeAsce7LoadCombinations` | `{ dead_psf = 0, live_psf = 0, snow_psf = 0, wind_psf = 0, roof_load = "snow-7...` | _ | _ | _ |
 | calc-construction.js | `computeAsceLiveLoadReduction` | `{ unreduced_load_psf = 0, tributary_area_ft2 = 0, member_type = "interior_col...` | _ | _ | _ |
 | calc-construction.js | `computeAsphaltPavingSpeed` | `{ speed_fpm = 0, width_ft = 0, depth_in = 0, density_pcf = 145, eff_min_per_h...` | _ | _ | _ |
@@ -5335,7 +5335,7 @@ per spec-v14 §13.1 second paragraph.
 | `spray-tip-selection` | Airless Spray Tip Size, Fan Width, Output, and Coverage Rate | Project (first-principles); flow scales as orifice squared from the Graco chart calib... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 | `spt-bearing-capacity` | SPT Allowable Bearing on Sand (Meyerhof) | Meyerhof / Das; spec-v415 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
 | `spt-required-n60` | Required SPT N60 for a Target Bearing (Meyerhof) | Meyerhof / Das; 5 ksf target, B 6 ft, D 2 ft -> N60 ~19.86 (design 20) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
-| `square-footage` | Square Footage | Project (first-principles); 10 ft x 12 ft rectangle -> 120 ft^2 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
+| `square-footage` | Square Footage | Project (first-principles); 10 ft x 12 ft rectangle -> 120 ft^2 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+5 more) |
 | `square-to-round-development` | Square-to-Round Transition Development | Project (first-principles); the standards named in the tile citation govern; recomput... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `srw-geogrid-spacing` | SRW Geogrid Layer Spacing and Layout | Keystone Retaining Wall Systems (quot...; 'For a 8" tall x 9" deep unit, the vertical spacing is li... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `staggered-net-width` | Staggered-Hole Net Width (AISC 360 B4.3b) | American Institute of Steel Construction; Holes deduct at 3/4 + 1/8 = 0.875 in. The straight chain ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |

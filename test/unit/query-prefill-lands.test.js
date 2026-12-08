@@ -72,9 +72,26 @@ test("every indexed field resolves to a control on its own page", async () => {
     try { await render(region, outputs, cite); flushTimers(); } catch { continue; }
     tiles += 1;
 
-    const controls = region.querySelectorAll("input, select, textarea");
-    const ids = new Set(controls.map((c) => c.id).filter(Boolean));
-    const labels = new Set(region.querySelectorAll("label[for]").map((l) => norm(l.textContent)));
+    const ids = new Set(), labels = new Set();
+    const collect = () => {
+      for (const c of region.querySelectorAll("input, select, textarea")) if (c.id) ids.add(c.id);
+      for (const l of region.querySelectorAll("label[for]")) labels.add(norm(l.textContent));
+    };
+    collect();
+    // A select can rebuild the form: concrete and square-footage draw their
+    // dimension boxes only for the chosen shape, and tile-prefill.js writes
+    // such a select FIRST and resolves the rest against the rebuilt form. So
+    // a box that exists under any option of a select is one a value can land in.
+    for (const sel of region.querySelectorAll("select")) {
+      if (!sel.options || sel.options.length < 2) continue;
+      const start = sel.value;
+      for (const o of [...sel.options]) {
+        sel.value = o.value;
+        try { sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); flushTimers(); } catch { /* keep going */ }
+        collect();
+      }
+      sel.value = start;
+    }
     for (const row of fields) {
       rows += 1;
       if (ids.has(row.d)) continue;

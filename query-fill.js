@@ -400,9 +400,21 @@ function valueFor(qty, row, text, labelWords) {
   return String(Number(converted.toPrecision(12)));
 }
 
+// Rows the form draws under the chosen (else default) mode; `w` = [select,
+// [options], default] from scripts/extract-conditional-kinds.mjs.
+export function activeRows(rows, filled) {
+  return rows.filter((r) => !Array.isArray(r.w) || r.w[1].includes(String((filled && filled[r.w[0]]) ?? r.w[2])));
+}
+
 export function queryFill(query, rows, opts) {
   const empty = { filled: {}, missing: [], unmatched: [] };
   if (!Array.isArray(rows) || !rows.length) return empty;
+  // Settle the mode first: a slab has no stem thickness for "4 in thick".
+  if (rows.some((r) => Array.isArray(r.w))) {
+    const mode = queryFill(query, rows.filter((r) => !Array.isArray(r.w)), opts);
+    rows = activeRows(rows, mode.filled);
+    if (!rows.length) return mode;
+  }
 
   // A `text` field is not a numeric field. `tire-gearing` wants a tire size
   // written `P265/70R17` and `tphc-window` wants a clock time `10:30`; both were
@@ -469,9 +481,27 @@ export function queryFill(query, rows, opts) {
       });
     }
   }
+  // A diameter on a tile that asks for a radius is half of it: "a 10 foot
+  // diameter circle" is a 5 ft radius (2026-12-08: the circle area went unread).
+  {
+    const rad = numberRows.filter((r) => ["ft", "in", "m"].includes(rowUnit(r)) && /\bradius\b/i.test(r.l || ""));
+    if (rad.length === 1 && !numberRows.some((r) => /\bdiameter\b/i.test(r.l || ""))) {
+      const U = "(ft|feet|foot|in|inch|inches|m|meters?|'|\")";
+      const half = (n, u) => `radius ${Number(n) / 2} ${/^(in|inch|inches|")$/i.test(u) ? "in" : /^m/i.test(u) ? "m" : "ft"}`;
+      query = String(query)
+        .replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*-?\\s*${U}\\s*-?\\s*(?:wide\\s+)?diameter\\b`, "gi"), (m, n, u) => half(n, u))
+        .replace(new RegExp(`\\bdiameter\\s+(?:of\\s+|is\\s+)?(\\d+(?:\\.\\d+)?)\\s*${U}`, "gi"), (m, n, u) => half(n, u));
+    }
+  }
   // "compounded annually" names the option "annual" (2026-12-08: it was left
   // at the monthly default). Only where a select offers that option.
   const offers = (v) => rows.some((r) => r.k === "select" && Array.isArray(r.o) && r.o.includes(v));
+  // "a round patio 16 ft diameter" is the circle a shape dropdown offers
+  // (2026-12-08), unless another of its shapes is named.
+  if (offers("circle") && /\b(round|circular|diameter|radius)\b/i.test(query) &&
+      !/\b(rectangle|rectangular|square|triangle|triangular|trapezoid|oval|ellipse)\b/i.test(query) && !/\bcircle\b/i.test(query)) {
+    query = String(query) + " circle";
+  }
   if (offers("annual")) query = String(query).replace(/\b(semi-?)?(?:annually|yearly)\b/gi, (m, semi) => (semi && offers("semiannual") ? "semiannual" : "annual"));
   let text = rewriteQuery(query, protect, skip);
   // "3/4 plywood": a thickness written before the panel material, in inches,
