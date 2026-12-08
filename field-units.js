@@ -105,7 +105,9 @@ const UNIT_SPELLINGS = {
   pct: ["%", "percent", "pct"],
   count: ["count", "each", "ea"],
   // money
-  usd: ["$", "usd", "dollars"],
+  // A price per kWh in dollars: "Electricity rate ($/kWh)" takes "14 cents"
+  // as 0.14 through the money family (2026-12-08).
+  usd: ["$", "usd", "dollars", "$/kwh", "$ per kwh", "usd/kwh"],
   // A utility rate is quoted in cents (2026-11-23): "15 cents per kwh", and a
   // "$0.15" converts into it.
   cents: ["cents", "cent", "¢", "cents per kwh", "cents/kwh", "¢/kwh"],

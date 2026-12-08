@@ -2364,6 +2364,29 @@ export async function answerQuery({ query } = {}) {
     }
     const left = ignoredValue();
     if (left.length) return unreadRefusal(left);
+    // An output the question asks for by name that came back empty is not an
+    // answer: "gravel tons for 10 by 20 by 4 inches" with the density left
+    // blank gives the yards and no tons (2026-12-08). It asks instead.
+    // Named by its caption, or by its own key when the page prints it inside
+    // another line ("tons" beside the yards).
+    const captions = new Map((out && Array.isArray(out.outputs) ? out.outputs : []).map((o) => [o.key, o.label]));
+    // Only a word no answered output also carries: "cost" names the charge
+    // cost as much as the empty cost per mile, "tons" names only the tons.
+    const words = (k) => `${captions.get(k) || ""} ${k.replace(/_/g, " ")}`.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 4).map((w) => w.replace(/s$/, ""));
+    const answered = new Set(Object.entries((out && out.result) || {}).filter(([, v]) => v !== null).flatMap(([k]) => words(k)));
+    const asked = Object.entries((out && out.result) || {}).filter(([, v]) => v === null)
+      .map(([k]) => ({ key: k, label: captions.get(k) || k.replace(/_/g, " "), own: words(k).filter((w) => !answered.has(w)) }))
+      // Every word of its own must be written: "miles" alone does not ask for
+      // the IRS rate per mile.
+      .filter((o) => o.own.length && o.own.every((w) => new RegExp(`\\b${w}s?\\b`, "i").test(q)));
+    if (asked.length) {
+      return {
+        status: "MISSING_INPUTS", query: q, id: top.id, name: top.name,
+        inputs: filled,
+        missing: rows.filter((r) => !(r.d in filled) && r.k !== "select" && r.k !== "checkbox" && r.n !== 0).map((r) => ({ key: r.d, label: r.l, unit: r.u || null })),
+        message: `"${top.name}" answered without ${asked.map((o) => o.label).join(", ")}, which the question asks for: the box it needs is still empty.`,
+      };
+    }
     return { ...out, status: "OK", query: q, name: top.name, via: "registry", ...(await disclose()) };
   } catch (e) {
     return {

@@ -182,7 +182,7 @@ async function requiredKeys(id, rows, blank = 0, labels = {}) {
       // asked "40 ft of drain at 1/4 in per ft" for a downstream surface
       // elevation (2026-12-08). The browser-zero pass keeps the strict test.
       const label = String(labels[row.d] || "");
-      const zeroIsNone = /\b0\s*(?:(?:for|=|if|means)\s*(?:none|no\b)|to skip\b)/i.test(label) || (blank === null && /\boptional\b/i.test(label));
+      const zeroIsNone = /\b0\s*(?:(?:for|=|if|means)\s*(?:none|no\b|skip\b)|to skip\b)/i.test(label) || (blank === null && /\boptional\b/i.test(label));
       const bad = row.k === "checkbox" || zeroIsNone
         ? (!result.result || typeof result.result !== "object" || Boolean(result.result.error))
         : cannotAnswer(base.result, result.result);

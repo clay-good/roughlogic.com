@@ -128,7 +128,7 @@ function renderMulchTopsoilVolume(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: Bulk landscape material take-off (first-principles volume): cubic yards = area x depth / 324 (depth in inches), bags = ceil(yd^3 x 27 / bag size), tons = yd^3 x bulk density, truckloads = ceil(yd^3 / load). Bulk densities: mulch ~0.5, topsoil ~1.1, gravel ~1.4 ton/yd^3. A quantity aid; the supplier's bag/load size and product density govern.";
   const area = makeNumber("Area (ft²)", "mtv-area", { step: "any", min: "0" });
   const depth = makeNumber("Depth (in)", "mtv-depth", { step: "any", min: "0" });
-  const dens = makeNumber("Bulk density (ton/yd³: mulch 0.5, topsoil 1.1, gravel 1.4)", "mtv-dens", { step: "any", min: "0" });
+  const dens = makeNumber("Bulk density (ton/yd³, optional, for the weight: mulch 0.5, topsoil 1.1, gravel 1.4)", "mtv-dens", { step: "any", min: "0" });
   const bag = makeNumber("Bag size (ft³, default 2)", "mtv-bag", { step: "any", min: "0", value: "2" });
   const load = makeNumber("Truck load (yd³, default 10)", "mtv-load", { step: "any", min: "0", value: "10" });
   const waste = makeNumber("Waste/compaction allowance (%)", "mtv-waste", { step: "any", min: "0" });

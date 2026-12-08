@@ -137,7 +137,7 @@ const REWRITES = [
   // Slab thickness field and the reader's four inches went unused. A slab, a
   // room and a floor are written in feet; only the lumber is in inches.
   // ...and not when a surface follows: "a 4x4 slab" is four feet by four.
-  [/\b(\d+)\s*x\s*(\d+)\b(?!\s+(?:slab|patio|pad|deck|floor|room|area|shed|porch|landing|paver|tile|brick|bathroom|kitchen|bedroom|garage|basement|yard|lawn|garden|driveway)s?\b)/g, (m, w, d) =>
+  [/\b(\d+)\s*x\s*(\d+)\b(?!\s+(?:slab|patio|pad|deck|floor|room|area|shed|porch|landing|paver|tile|brick|bathroom|kitchen|bedroom|garage|basement|yard|lawn|garden|driveway|hole|pit|sandbox|trench|bed|pond|pool|excavation|footing)s?\b)/g, (m, w, d) =>
     (Number(w) <= NOMINAL_LUMBER_MAX_IN && Number(d) <= NOMINAL_LUMBER_MAX_IN
       ? `nominal width ${w} in nominal depth ${d} in`
       : m)],
@@ -510,10 +510,30 @@ export function queryFill(query, rows, opts) {
       .replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:sq\.?\s*ft|square\s+feet|square\s+foot|sf|ft2)\s+(?=(?:house|home|building|garage|shed|footprint)\b)/i, (m, n) => `${roofPlan.l} ${n} sq ft, `)
       .replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:sq\.?\s*ft|square\s+feet|square\s+foot|sf|ft2)\s+(?:of\s+)?(?=roof\b)/i, (m, n) => `${roofSloped.l} ${n} sq ft `);
   }
+  // "900 kwh a month" on a tile whose one energy box is annual is 10,800 a
+  // year (2026-12-08: pv-array-sizing left the monthly use unread). Written
+  // as "N annual kwh", since the box's label words can be the tile's name.
+  const annualKwh = numberRows.filter((r) => /annual_kwh$/.test(r.d) || (/\bannual\b/i.test(r.l || "") && /kwh/i.test(r.d)));
+  if (annualKwh.length === 1) {
+    query = String(query).replace(/\b(\d[\d,]*(?:\.\d+)?)\s*kwh\s*(?:(?:a|per|each|every)\s*month|monthly|\/\s*mo(?:nth)?)\b/i, (m, n) => `${Number(n.replace(/,/g, "")) * 12} annual kwh`)
+      .replace(/\b(\d[\d,]*(?:\.\d+)?)\s*kwh\s*(?:(?:a|per|each|every)\s*year|annually|yearly|\/\s*yr)\b/i, (m, n) => `${n.replace(/,/g, "")} annual kwh`);
+  }
+  // "a 100 ft fence" on a tile with one foot box named for the fence ("Fence
+  // run"): the word after the length is that box's first word. A lone number
+  // never reaches the value-then-name reading, which needs two (2026-12-08).
+  for (const r of numberRows) {
+    const lead = String(r.l || "").toLowerCase().match(/^([a-z]{4,})\b/);
+    if (rowUnit(r) !== "ft" || !lead) continue;
+    if (numberRows.filter((o) => rowUnit(o) === "ft" && String(o.l || "").toLowerCase().startsWith(lead[1] + " ")).length !== 1) continue;
+    query = String(query).replace(new RegExp(`\\b(\\d[\\d,]*(?:\\.\\d+)?)\\s*(?:ft|feet|foot|')\\s+(?:of\\s+)?${lead[1]}\\b(?!\\s+(?:post|posts|picket|pickets|rail|rails|panel|panels|height|high|tall)\\b)`, "i"),
+      // ...unless the phrase is inside a box's own label ("on a 62 ft chord").
+      (m, n) => (numberRows.some((o) => String(o.l || "").toLowerCase().includes(m.toLowerCase())) ? m : `${r.l} ${n} ft`));
+  }
   // "a 12x14 room with 8 ft ceilings": a room's ceiling height is its wall
-  // height on a tile with a Wall height box and no ceiling box (2026-12-08:
+  // height on a tile with a Wall height box and no ceiling-height box (2026-12-08:
   // paint-coverage left the 8 ft unread).
-  if (ftRow(/^wall height\b/i) && !numberRows.some((r) => /\bceiling\b/i.test(r.l || ""))) {
+  // A ceiling AREA box does not block it; a ceiling HEIGHT box would.
+  if (ftRow(/^wall height\b/i) && !numberRows.some((r) => /\bceiling\b/i.test(r.l || "") && rowUnit(r) === "ft")) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s+(?:high\s+)?ceilings?\b|\bceilings?\s+(?:height\s+)?(?:of\s+|is\s+|are\s+)?(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')/i, (m, a, b) => `wall height ${a || b} ft`);
   }
   // "a pool 5 ft deep" names no shallow end: both ends are that depth
@@ -851,7 +871,7 @@ export function queryFill(query, rows, opts) {
   const ITEM_AREA = /\b(panel|sheet|board|tile|block|brick|paver|piece|unit|bag|roll|module|plank|course|mat)s?\b/i;
   {
     const PLAN = /(^|[^\d.])(\d+(?:\.\d+)?)\s*(?:by|x)\s*(\d+(?:\.\d+)?)(?![\d.]|\s*(?:in\b|inch|"|'|cm\b|mm\b|m\b))(?:\s*(?:ft|feet|foot)\b)?(\s+[a-z]+)?/;
-    const SURFACES = /^\s+(floor|room|slab|patio|deck|yard|driveway|kitchen|bathroom|bedroom|garage|basement|lawn|garden|bed|pad|area|space|lot|walkway|sidewalk|shed|porch)s?$/;
+    const SURFACES = /^\s+(floor|room|slab|patio|deck|yard|driveway|kitchen|bathroom|bedroom|garage|basement|lawn|garden|bed|pad|area|space|lot|walkway|sidewalk|shed|porch|hole|pit|sandbox|trench|pond|excavation)s?$/;
     const m = text.match(PLAN);
     if (m) {
       const a = Number(m[2]), b = Number(m[3]);
@@ -878,7 +898,8 @@ export function queryFill(query, rows, opts) {
         // A width with no length beside it ("Carpet roll width") is not a
         // plan side and does not stop the area filling (2026-11-23).
         } else if (!len.length && areas.length === 1 && m[4] &&
-                   (/^\s+(floor|slab|patio|deck|yard|driveway|lawn|garden|bed|pad|area|lot|walkway|sidewalk)s?$/.test(m[4]) ||
+                   // A hole, pit or sandbox to fill is its plan area too (2026-12-08).
+                   (/^\s+(floor|slab|patio|deck|yard|driveway|lawn|garden|bed|pad|area|lot|walkway|sidewalk|hole|pit|sandbox|trench|pond|excavation)s?$/.test(m[4]) ||
                     termsByRow.get(areas[0].d).has(m[4].trim().replace(/s$/, "")) ||
                     // ...and so is a room's, when the question is about what
                     // covers its floor ("carpet for a 12 by 15 room", 2026-11-23).

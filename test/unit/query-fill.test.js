@@ -773,7 +773,9 @@ test("field-units: compound rates fill only their exact unit", async () => {
 
 test("query-fill: a length 'from' something is an offset", () => {
   const ld = [num("ladder_length_ft", "Ladder length", "ft"), num("working_height_ft", "Working height", "ft")];
-  assert.equal(queryFill("ladder angle 20 ft ladder 5 ft from wall", ld, { name: "Ladder Placement Angle" }).filled.ladder_length_ft, undefined);
+  // The 5 ft from the wall never becomes the ladder's length; since
+  // 2026-12-08 "a 20 ft ladder" names the Ladder length box itself.
+  assert.equal(queryFill("ladder angle 20 ft ladder 5 ft from wall", ld, { name: "Ladder Placement Angle" }).filled.ladder_length_ft, "20");
   assert.equal(queryFill("5 ft from the wall", [num("base_ft", "Base distance from wall", "ft")]).filled.base_ft, "5");
 });
 
