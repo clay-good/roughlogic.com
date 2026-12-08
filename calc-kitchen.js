@@ -1640,6 +1640,45 @@ KITCHEN_RENDERERS["thaw-time"] = _r({
   compute: computeThawTime,
 });
 
+// ===================== spec-v2051: turkey thawing time (USDA) =====================
+// How long a frozen whole turkey takes to thaw by the USDA FSIS rules of thumb:
+// in a refrigerator at 40 F or below, about 24 hours for every 4 to 5 pounds;
+// in cold water, about 30 minutes per pound, the water changed every 30 minutes.
+// dims: in { weight_lb: M } out: { fridge_days_low: T, fridge_days_high: T, fridge_hours: T, plan_days: T, cold_water_hours: T }
+export function computeTurkeyThawTime({ weight_lb } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (weight_lb == null || weight_lb === "") return { error: "Enter the turkey's weight (lb)." };
+  const w = Number(weight_lb);
+  if (!(w > 0)) return { error: "Turkey weight must be positive (lb)." };
+  if (w > 60) return { error: "A turkey above 60 lb is outside the USDA thawing guidance." };
+  const fridge_days_low = w / 5;
+  const fridge_days_high = w / 4;
+  const fridge_hours = fridge_days_high * 24;
+  const plan_days = Math.ceil(fridge_days_high - 1e-9);
+  const cold_water_hours = w * 0.5;
+  return {
+    fridge_days_low, fridge_days_high, fridge_hours, plan_days, cold_water_hours,
+    note: "USDA FSIS: in a refrigerator at 40 F or below, allow about 24 hours for every 4 to 5 pounds, so this turkey needs " + fmt(fridge_days_low, 1) + " to " + fmt(fridge_days_high, 1) + " days; move it to the refrigerator " + plan_days + (plan_days === 1 ? " day" : " days") + " before cooking. A turkey thawed in the refrigerator keeps 1 to 2 more days there. In cold water, allow about 30 minutes per pound, " + fmt(cold_water_hours, 1) + " hours, with the bird in leak-proof wrapping, fully submerged and the water changed every 30 minutes; cook it right after a cold-water or microwave thaw. Never thaw on the counter. A turkey can also be cooked from frozen, taking about 50% longer.",
+  };
+}
+
+export const turkeyThawTimeExample = { inputs: { weight_lb: 20 } };
+
+KITCHEN_RENDERERS["turkey-thaw-time"] = _simpleRenderer({
+  citation: "Citation: USDA Food Safety and Inspection Service, The Big Thaw and Let's Talk Turkey consumer guidance, by name: refrigerator thawing at 40 F or below, about 24 hours per 4 to 5 pounds; cold-water thawing about 30 minutes per pound, the water changed every 30 minutes. The thermometer in the cooked bird (165 F) is the verdict.",
+  example: turkeyThawTimeExample.inputs,
+  fields: [
+    { key: "weight_lb", label: "Frozen turkey weight (lb)", kind: "number", attrs: { step: "any", min: "0", max: "60" } },
+  ],
+  outputs: [
+    { key: "f", id: "ttt-out-f", label: "In the refrigerator", value: (r) => fmt(r.fridge_days_low, 1) + " to " + fmt(r.fridge_days_high, 1) + " days (up to " + fmt(r.fridge_hours, 0) + " hr)" },
+    { key: "p", id: "ttt-out-p", label: "Start thawing", value: (r) => r.plan_days + (r.plan_days === 1 ? " day" : " days") + " before cooking" },
+    { key: "w", id: "ttt-out-w", label: "In cold water", value: (r) => fmt(r.cold_water_hours, 1) + " hr, water changed every 30 minutes" },
+    { key: "n", id: "ttt-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeTurkeyThawTime,
+});
+
 // ===================== spec-v1354: fryer oil turnover, life, and annual cost =====================
 // dims: in { vat_capacity_lb: M, daily_product_lb: M, absorption_fraction: dimensionless, operating_days: T, oil_price_per_lb: dimensionless } out: { daily_oil_loss_lb: M, turnover_days: T, annual_oil_lb: M, annual_cost: dimensionless, vat_charges_per_year: T^-1 }
 export function computeFryerOilTurnover({ vat_capacity_lb = 0, daily_product_lb = 0, absorption_fraction = 0.12, operating_days = 360, oil_price_per_lb = 0 } = {}) {

@@ -8929,6 +8929,46 @@
    "kind": "question"
   },
   {
+   "term": "turkey thaw time",
+   "target": "turkey-thaw-time",
+   "kind": "question"
+  },
+  {
+   "term": "thaw a turkey",
+   "target": "turkey-thaw-time",
+   "kind": "question"
+  },
+  {
+   "term": "defrost a turkey",
+   "target": "turkey-thaw-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to defrost a turkey",
+   "target": "turkey-thaw-time",
+   "kind": "question"
+  },
+  {
+   "term": "thawing a turkey",
+   "target": "turkey-thaw-time",
+   "kind": "question"
+  },
+  {
+   "term": "turkey in cold water",
+   "target": "turkey-thaw-time",
+   "kind": "question"
+  },
+  {
+   "term": "thaw turkey in the fridge",
+   "target": "turkey-thaw-time",
+   "kind": "question"
+  },
+  {
+   "term": "pound turkey to thaw",
+   "target": "turkey-thaw-time",
+   "kind": "question"
+  },
+  {
    "term": "how much salt to raise",
    "target": "pool-salt-dose",
    "kind": "question"
@@ -108870,7 +108910,7 @@
   },
   {
    "term": "how long to thaw a turkey",
-   "target": "thaw-time",
+   "target": "turkey-thaw-time",
    "kind": "question"
   },
   {

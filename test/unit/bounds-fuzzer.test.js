@@ -63220,3 +63220,12 @@ test("bounds: spec-v2050 computePercentOf pins 15% of 240 = 36 and the error sea
     assert.ok("error" in _po2050({ percent: 15, number: 240, ...bad }), JSON.stringify(bad));
   }
 });
+
+import { computeTurkeyThawTime as _ttt2051 } from "../../calc-kitchen.js";
+test("bounds: spec-v2051 computeTurkeyThawTime pins a 20 lb turkey and the error seams", () => {
+  const r = _ttt2051({ weight_lb: 20 });
+  assert.ok(r.fridge_days_low === 4 && r.fridge_days_high === 5 && r.plan_days === 5 && r.cold_water_hours === 10);
+  assert.ok("error" in _ttt2051({}), "a missing weight is refused, never defaulted");
+  for (const bad of [0, -5, 61, "abc"]) assert.ok("error" in _ttt2051({ weight_lb: bad }), String(bad));
+  assert.equal(_ttt2051({ weight_lb: 60 }).plan_days, 15);
+});

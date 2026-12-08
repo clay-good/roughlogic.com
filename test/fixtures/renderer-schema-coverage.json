@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2340,
-  "covered_count": 2289,
+  "total_tiles": 2341,
+  "covered_count": 2290,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -2115,6 +2115,7 @@
     "turbine-density-correction",
     "turbo-max-boost-for-charge-temp",
     "turbo-pressure-ratio",
+    "turkey-thaw-time",
     "turn-radius-bank",
     "turning-clear-floor-space",
     "turning-surface-finish",

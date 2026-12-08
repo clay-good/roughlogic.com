@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "69b6ce8809edb38e",
+      "sha": "cd781d7b01717a86",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "47900e82d4c04918",
+      "sha": "20f2b20fe91bc323",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "11c87bab9d91e5a7",
+      "sha": "0a18c81c5b475b9a",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "19a763c5e4f4d720",
+      "sha": "23a40b48fa62b949",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "2b87c7a65c6f058a",
+      "sha": "fdb728063e3dc71e",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "5a8139da4b682946",
+      "sha": "084e24059b67dc1f",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "81190b0996b700d2",
+      "sha": "48463eb06e665e57",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "01f3b52af8c8571d",
+      "sha": "469489add314c64a",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "bdc32f07936d7af9",
+      "sha": "b5bceff7f4c021c1",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "efb4c5cd68efa2dc",
+      "sha": "e1522d8eb2d83fea",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "1afc38d2eecd7e0e",
+      "sha": "2aeb9ade62a400df",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "831788bfe2b47116",
+      "sha": "f3a1f05818592acb",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "c3ca12dbf37a33ee",
+      "sha": "b125be64e74a7f8a",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "daa74ab8facdacc1",
+      "sha": "0da1fe8a37bc852c",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "fb4ca9eccfc1e45a",
+      "sha": "73469fbaf04efde3",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "0f3cae5b00da695f",
+      "sha": "8ed9019b641ffbee",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "f75fe8bc750d0ee4",
+      "sha": "26aa38781225d163",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "698c358d0aacefad",
+      "sha": "191c2bf3df71a900",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "d56ee8a8ddb61e2a",
+      "sha": "eabd1d0c7e505069",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "4211a02b23643030",
+      "sha": "d0882f5e1d7eef40",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "7d09e47c377fb1d8",
+      "sha": "611b452c80ecb5b0",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "230b440b15778765",
+      "sha": "87779b4f18575221",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "d68085defbc98800",
+      "sha": "b785758b7c411291",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "ddf15de7688ef06a",
+      "sha": "a1c75628560c85e6",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -7578,8 +7578,8 @@
       "date": "2026-11-26"
     },
     "/tools/sous-vide-pasteurization/": {
-      "sha": "72d809974b078ffc",
-      "date": "2026-10-17"
+      "sha": "5bbd083b0f645dfb",
+      "date": "2026-12-08"
     },
     "/tools/spa-drain-interval/": {
       "sha": "2e0aae919caf04da",
@@ -8743,6 +8743,10 @@
     },
     "/tools/turbo-pressure-ratio/": {
       "sha": "6594102a72c08395",
+      "date": "2026-12-08"
+    },
+    "/tools/turkey-thaw-time/": {
+      "sha": "dbeaaa606d588fff",
       "date": "2026-12-08"
     },
     "/tools/turn-radius-bank/": {

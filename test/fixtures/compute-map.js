@@ -533,6 +533,7 @@ export const COMPUTE_MAP = {
   "warewasher-hot-water": { module: "../../calc-kitchen.js", fn: "computeWarewasherHotWater" },
   "freezing-time-plank": { module: "../../calc-kitchen.js", fn: "computeFreezingTimePlank" },
   "thaw-time": { module: "../../calc-kitchen.js", fn: "computeThawTime" },
+  "turkey-thaw-time": { module: "../../calc-kitchen.js", fn: "computeTurkeyThawTime" },
   "fryer-oil-turnover": { module: "../../calc-kitchen.js", fn: "computeFryerOilTurnover" },
   "keg-yield": { module: "../../calc-kitchen.js", fn: "computeKegYield" },
   "beverage-co2-duration": { module: "../../calc-kitchen.js", fn: "computeBeverageCo2Duration" },

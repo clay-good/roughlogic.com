@@ -5656,6 +5656,17 @@ export const CITATIONS = {
       { name: "Cross-check", value: "USDA rule of thumb, roughly 24 hours of refrigerator thawing per 4 to 5 pounds", source: "USDA Food Safety and Inspection Service" },
     ],
   },
+  "turkey-thaw-time": {
+    formula: "fridge_days = weight_lb / 5 to weight_lb / 4 (24 hours per 4 to 5 lb); plan_days = ceil(weight_lb / 4); cold_water_hours = weight_lb x 0.5 (30 minutes per lb).",
+    edition: "USDA Food Safety and Inspection Service consumer thawing guidance (The Big Thaw; Let's Talk Turkey), by name: refrigerator thawing at 40 F or below and cold-water thawing with the water changed every 30 minutes.",
+    freeAccess: "The FSIS guidance is free on fsis.usda.gov and is cited by name, not mirrored. The turkey's weight is the user's value.",
+    governance: GOVERNANCE.food,
+    editionNote: "A rule of thumb for a whole turkey, not a heat-transfer model: a large or tightly packed bird, or a refrigerator warmer than 40 F, can take longer. The Refrigerated Thawing Time calculator runs Plank's equation for a product of known size and properties. Older FSIS material gave 24 hours per 5 pounds; the current guidance is 4 to 5 pounds.",
+    assumptions: [
+      { name: "Refrigerator thawing", value: "about 24 hours for every 4 to 5 pounds, at 40 F or below; keeps 1 to 2 more days once thawed", source: "USDA FSIS" },
+      { name: "Cold-water thawing", value: "about 30 minutes per pound, in leak-proof wrapping, the water changed every 30 minutes, then cooked immediately", source: "USDA FSIS" },
+    ],
+  },
   "fryer-oil-turnover": {
     formula: "daily_oil_loss_lb = daily_product_lb x absorption_fraction; turnover_days = vat_capacity_lb / daily_oil_loss_lb; annual_oil_lb = daily_oil_loss_lb x operating_days; annual_cost = annual_oil_lb x oil_price_per_lb.",
     edition: "The oil-absorption balance from public food-service and frying-oil management practice, in which the turnover rate is the standard predictor of oil life, by name; a polar-materials reading or the operator's own discard test governs when oil is actually spent.",

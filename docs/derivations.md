@@ -2758,6 +2758,7 @@ cross-check.
 | calc-kitchen.js | `computeSteamKettleHeatup` | `{ gallons = 0, specific_gravity = 1.0, specific_heat = 1.0, start_temp_f = 60...` | _ | _ | _ |
 | calc-kitchen.js | `computeThawTime` | `{ a_ft = 0, shape = "sphere", density_pcf = 0, latent_heat_btu_lb = 0, thaw_p...` | _ | _ | _ |
 | calc-kitchen.js | `computeTphcWindow` | `{ mark_time = "10:30", window_option = "cold_6", start_temp_f = 41, ambient_f...` | _ | _ | _ |
+| calc-kitchen.js | `computeTurkeyThawTime` | `{ weight_lb } = {}` | _ | _ | _ |
 | calc-kitchen.js | `computeWalkInDoorInfiltration` | `{ door_width_ft = 0, door_height_ft = 0, full_open_cfm = 0, openings_per_hour...` | _ | _ | _ |
 | calc-kitchen.js | `computeWarewasherHotWater` | `{ rinse_gpm = 0, supply_temp_f = 140, rinse_temp_f = 180, racks_per_hour = 0,...` | _ | _ | _ |
 | calc-kitchen.js | `computeYieldEP` | `{ ap_weight = 0, trim_weight = 0, cooking_loss_pct = 0, ap_cost_per_lb = 0 }` | _ | _ | _ |
@@ -4011,7 +4012,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2595.
+Row count: 2596.
 
 <!-- END function-corpus-v14 -->
 
@@ -6241,7 +6242,7 @@ per spec-v14 §13.1 second paragraph.
 | `winch-fleet-angle` | Winch Drum Fleet Angle | Winch drum fleet angle (Wire Rope Use...; 6 in offset over a 240 in lead -> atan(0.025) = 1.43 deg,... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `wireless-intermod` | Two-Transmitter Intermodulation Screen | Project (first-principles); 2f1-f2, 2f2-f1, 3f1-2f2, 3f2-2f1 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 
-### Group O Kitchen (49 tiles)
+### Group O Kitchen (50 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -6290,6 +6291,7 @@ per spec-v14 §13.1 second paragraph.
 | `steam-kettle-heatup` | Steam Kettle Heat-Up Time and Steam Demand | Project (first-principles); 945.6 BTU/lb at 15 psig | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `thaw-time` | Refrigerated Thawing Time | ASHRAE; Plank's equation reversed, sphere constants 1/6 and 1/24 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `tphc-window` | Time as a Public Health Control Window | FDA; 3-501.19 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
+| `turkey-thaw-time` | Turkey Thawing Time | USDA Food Safety and Inspection Service; Refrigerator thawing, about 24 hours per 4 to 5 pounds: a... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `walk-in-door-infiltration` | Walk-In Door Infiltration Load and Frost | Project (first-principles); the standards named in the tile citation govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `warewasher-hot-water` | Warewasher Hot-Water Demand and Booster Sizing | Project (first-principles); 500.4 BTU/hr per gpm-degree F | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `yeast-pitch-rate` | Yeast Pitch Rate and Cell Count | Project (first-principles); a viability count on the day governs | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
@@ -6524,6 +6526,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2340. Fixture-covered or reference-cadence: 2340 / 2340.
+Tile count: 2341. Fixture-covered or reference-cadence: 2341 / 2341.
 
 <!-- END tile-index-v14 -->

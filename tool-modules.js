@@ -1723,6 +1723,7 @@ export const TOOL_MODULES = (() => {
     "warewasher-hot-water",
     "freezing-time-plank",
     "thaw-time",
+    "turkey-thaw-time",
     "fryer-oil-turnover",
     "keg-yield",
     "beverage-co2-duration",
