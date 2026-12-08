@@ -807,12 +807,13 @@ test("motor run hours: the draw is shaft power over efficiency at 0.746 kW per h
   within(dear.max_hours_per_year, r.max_hours_per_year / 2, 1e-9, "twice the rate, half the hours");
 });
 
-test("motor run hours: a budget that buys more than 8,760 hours is returned as stated", () => {
-  // SUSPECTED DEFECT (reported, not asserted as correct): the note talks about
-  // the 8,760 hours in a year, but a budget larger than a year of running
-  // returns the raw quotient with no flag that it exceeds a calendar year.
+test("motor run hours: a budget that buys more than 8,760 hours is flagged as exceeding a year", () => {
+  // The quotient is returned as stated, with exceeds_year set so the page can
+  // say the budget covers continuous running (the page appends that text).
   const r = computeMotorRunHoursForBudget({ hp: 1, efficiency_pct: 90, load_factor_pct: 100, rate_usd_per_kwh: 0.05, cost_budget_usd: 10000 });
   assert.ok(r.max_hours_per_year > 8760, "the arithmetic itself is right: it just exceeds a year");
+  assert.equal(r.exceeds_year, true);
+  assert.equal(computeMotorRunHoursForBudget({ hp: 25, efficiency_pct: 93, load_factor_pct: 100, rate_usd_per_kwh: 0.12, cost_budget_usd: 5000 }).exceeds_year, false);
   within(r.annual_kwh * 0.05, 10000, 1e-7, "and the money still balances");
 });
 

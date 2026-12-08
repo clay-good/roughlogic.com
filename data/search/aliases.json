@@ -8929,6 +8929,21 @@
    "kind": "question"
   },
   {
+   "term": "how many screws for decking",
+   "target": "deck-board-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "how far apart should deck joists be",
+   "target": "lumber-spans",
+   "kind": "question"
+  },
+  {
+   "term": "how much does gravel weigh per yard",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
    "term": "what size pool pump do i need",
    "target": "pool-turnover",
    "kind": "question"

@@ -163,9 +163,9 @@ test("membrane roof: the welded seam count on a 95 x 100 ft roof is 9 runs, one 
   const r = computeMembraneRoofTakeoff({ roof_area_sf: 95 * 100, roll_width_ft: 10, roll_length_ft: 100, sidelap_in: 6, waste_pct: 0 });
   const strips = 95 / 9.5;
   assert.equal(strips, 10, "the hand layout is 10 strips");
-  // SUSPECTED DEFECT: seam_lf overstates the welding by exactly one strip run.
-  // Asserted as-is so the suite stays green; reported to the caller. The
-  // sibling vapor-barrier tile labels the same quantity an upper bound.
+  // Resolved by labeling: from the area alone the layout is unknown, so the
+  // tile reports the total strip run and labels it "Seam length to weld
+  // (upper bound)", one strip run over the interior seams.
   within(r.seam_lf, 1000, 1e-9, "the tile returns area / usable width");
   within(r.seam_lf - 100, (strips - 1) * 100, 1e-9, "one strip run over the true seam length");
 });
@@ -383,8 +383,8 @@ test("metal deck: a 90 x 100 ft bay of 3 ft cover has 29 interior side laps, one
   // interior laps, each 100 ft = 2,900 LF to button-punch or screw.
   const r = computeMetalDeckTakeoff({ area_sf: 90 * 100, cover_width_in: 36, sheet_length_ft: 100, waste_pct: 0 });
   assert.equal(90 / 3, 30, "30 sheets across the bay");
-  // SUSPECTED DEFECT: sidelap_lf = area / cover width counts the free outer
-  // edge of the last sheet as a lap. Asserted as-is to keep the suite green.
+  // Resolved by labeling: area / cover width counts the free outer edge of
+  // the last sheet, so the tile labels it "Side-lap run (upper bound)".
   within(r.sidelap_lf, 3000, 1e-9, "the tile returns area / cover width");
   within(r.sidelap_lf - 100, 29 * 100, 1e-9, "one sheet run over the hand count");
 });
