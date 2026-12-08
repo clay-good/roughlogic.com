@@ -179,7 +179,11 @@ really did supply had been ignored.
 A number sent as a string (`"150"`) is converted to a number before the
 compute runs, for any numeric field, the same as the page does. A compute
 handed `"150"` would concatenate it or compare it as text. Select values
-stay strings, so AWG `"12"` is still the select option `"12"`. A checkbox
+stay strings, so AWG `"12"` is still the select option `"12"`. A number
+copied as a document prints it also converts: `"1,200"` and `"$250,000"`
+on any numeric field, and `"6.5%"` on a field whose key names a percent. A
+unit suffix (`"1200 ft"`) does not, because the unit may not be the field's,
+so the compute refuses it. A checkbox
 sent as `"true"` or `"false"` becomes the boolean; `"false"` would otherwise
 be a truthy string and read as checked. List inputs get the same treatment,
 element by element and field by field, following the worked example's shape.

@@ -420,6 +420,16 @@ function paramTypes(fn) {
   }
   return out;
 }
+// A number as a document prints it (added 2026-12-08): comma thousands
+// grouping and a leading dollar sign always, a trailing percent sign only on a
+// field whose key names a percent. Anything else returns NaN, so "1,20" and
+// "1200 ft" still reach the compute untouched and are refused there.
+function formattedNumber(value, key) {
+  let s = value.trim().replace(/^([+-]?)\$\s*/, "$1");
+  if (/(?:pct|percent)/i.test(key || "")) s = s.replace(/\s*%$/, "");
+  if (/^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d*)?$/.test(s)) s = s.replace(/,/g, "");
+  return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s) ? Number(s) : NaN;
+}
 function coerceNumericStrings(schema, inputs, exampleRows, fn) {
   if (!inputs || typeof inputs !== "object") return inputs;
   const kinds = new Map(schema ? schema.inputs.map((f) => [f.key, f.kind]) : []);
@@ -447,7 +457,8 @@ function coerceNumericStrings(schema, inputs, exampleRows, fn) {
     }
     const numeric = kind ? kind === "number" : witness === "number";
     if (!numeric) continue;
-    const n = Number(value);
+    let n = Number(value);
+    if (!Number.isFinite(n)) n = formattedNumber(value, key);
     if (!Number.isFinite(n)) continue;
     if (out === inputs) out = { ...inputs };
     out[key] = n;
