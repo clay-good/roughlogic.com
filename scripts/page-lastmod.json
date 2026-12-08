@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "1226a3779c15aa8e",
+      "sha": "ba6ec4df14ae9b6d",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "561a78d80f46e24a",
+      "sha": "e1e7dd7bb99c44a6",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "31942cf9c8c70aef",
+      "sha": "868daf7f73009150",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "b4c5c6271e21371c",
+      "sha": "113ac38fb6d4342c",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "d17a38df5447a43c",
+      "sha": "d01470e658376546",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "0ff75f58e6872284",
+      "sha": "c5bd791b10af86e9",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "48bf4b63c119ead4",
+      "sha": "f34717d2427dbd2d",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "74b1900d77a9d41b",
+      "sha": "d5faa1e85f45661d",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "3b79928ba4ce2e48",
+      "sha": "87baa6e9bc246d01",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "cb62616388f3ad11",
+      "sha": "fa77b8158cbb680e",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "5853653e6c1d69be",
+      "sha": "99f64cba34518952",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "231389dcfa0b09a0",
+      "sha": "f7aec78ca6c42c69",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "6ff10c99ab51930f",
+      "sha": "f593626f217e5bc1",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "f47e04de57abed63",
+      "sha": "9cc66dbc09e9e6ec",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "f8e7c7e1bc9eaf2f",
+      "sha": "682a5cb0d0013737",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "683faa4a7fa5a10f",
+      "sha": "e59fa96e0d9d27d5",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "ea54f8d3f013c9e6",
+      "sha": "38c4a3b334596c2f",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "945806ea0c2811bf",
+      "sha": "e51581f7b46ed94a",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "ffc993ce9e051b55",
+      "sha": "46dd44d1d8a76f36",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "505c5ee2a8bf81d7",
+      "sha": "a6f1c70bbba9dde7",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "7f9f9fc44cf94e6a",
+      "sha": "841971a8cf839596",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "493bb458c24f3c54",
+      "sha": "2d3a27724e2078bc",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "8ca515ba87beae7f",
+      "sha": "1163c4bc995096cc",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "6e60330505fcfc86",
+      "sha": "b40127497c0a3e35",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -2989,6 +2989,10 @@
       "sha": "968f28607c718b5b",
       "date": "2026-10-17"
     },
+    "/tools/faucet-drip-waste/": {
+      "sha": "959e725ebf96061f",
+      "date": "2026-12-08"
+    },
     "/tools/fdc-supply-check/": {
       "sha": "cbd049b287fcc4d0",
       "date": "2026-10-17"
@@ -3978,7 +3982,7 @@
       "date": "2026-10-17"
     },
     "/tools/household-water-use/": {
-      "sha": "da78fb3e26d66041",
+      "sha": "7934402fd73e551c",
       "date": "2026-12-08"
     },
     "/tools/housewrap-rolls/": {

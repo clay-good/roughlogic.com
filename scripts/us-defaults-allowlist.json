@@ -523,6 +523,12 @@
    "match": "ml/100 g",
    "family": "welding",
    "justification": "Diffusible hydrogen is reported in ml/100 g of weld metal in US practice too (AWS A4.3; the H4/H8/H16 electrode designators)."
+  },
+  {
+   "module": "calc-plumbing.js",
+   "match": "Volume per drip (mL",
+   "family": "household water use",
+   "justification": "The USGS Water Science School drip calculator states a faucet drip as 1/4 mL (15,140 drips per gallon); a drip is about 0.008 fl oz, so mL is the only readable unit. The outputs are in gallons."
   }
  ]
 }

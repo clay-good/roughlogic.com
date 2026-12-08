@@ -500,6 +500,8 @@
     {"term":"how much snow can my roof hold","target":"roof-snow-ice-weight","kind":"question"},
     {"term":"how many yards of dirt in a dump truck","target":"dump-truck-loads","kind":"question"},
     {"term":"how long before i can drive on new concrete","target":"concrete-strength-gain","kind":"question"},
+    {"term":"how much does a bag of concrete cover","target":"concrete-premix-bags","kind":"question"},
+    {"term":"how long does concrete take to cure","target":"concrete-strength-gain","kind":"question"},
     {"term":"how big should a bedroom be","target":"room-size-check","kind":"question"},
     {"term":"minimum bedroom size","target":"room-size-check","kind":"question"},
     {"term":"minimum room size","target":"room-size-check","kind":"question"},

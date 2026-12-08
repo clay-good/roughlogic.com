@@ -219,6 +219,7 @@ export const COMPUTE_MAP = {
   "water-meter-sizing": { module: "../../calc-plumbing.js", fn: "computeWaterMeterSizing" },
   "household-water-use": { module: "../../calc-plumbing.js", fn: "computeHouseholdWaterUse" },
   "shower-hot-water-time": { module: "../../calc-plumbing.js", fn: "computeShowerHotWaterTime" },
+  "faucet-drip-waste": { module: "../../calc-plumbing.js", fn: "computeFaucetDripWaste" },
   "drying-chamber-co2": { module: "../../calc-restoration.js", fn: "computeDryingChamberCO2" },
   "pesticide-rei-phi": { module: "../../calc-agriculture.js", fn: "computePesticideReiPhi" },
   "backflow-test-psi": { module: "../../calc-water.js", fn: "computeBackflowTestPSI" },

@@ -63112,3 +63112,11 @@ test("bounds: spec-v2038 computeInverterSizing pins 1,800 W surge and the error 
     assert.ok("error" in _inv2038(bad), JSON.stringify(bad));
   }
 });
+
+import { computeFaucetDripWaste as _fdw2039 } from "../../calc-plumbing.js";
+test("bounds: spec-v2039 computeFaucetDripWaste pins 347 gal a year and the error seams", () => {
+  assert.equal(Math.round(_fdw2039({}).gal_per_year), 347);
+  for (const bad of [{ drips_per_min: 0 }, { drips_per_min: 601 }, { drip_ml: 0 }, { drip_ml: 6 }, { leaks: 0 }, { leaks: 1.5 }, { water_rate_per_kgal: -1 }]) {
+    assert.ok("error" in _fdw2039(bad), JSON.stringify(bad));
+  }
+});

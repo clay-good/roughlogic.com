@@ -16492,6 +16492,17 @@ export const CITATIONS = {
       { name: "Not checked", value: "clear width, floor slope, opening force, threshold, hardware, doors in series, the route", source: "stated scope limit" },
     ],
   },
+  "faucet-drip-waste": {
+    formula: "gal/day = drips per minute x mL per drip x 1,440 / 3,785.41 x leaks; per month = day x 365 / 12; per year = day x 365; cost = gal/year / 1,000 x water-and-sewer price.",
+    edition: "USGS Water Science School drip calculator (1/4 mL per drip, 15,140 drips per gallon).",
+    freeAccess: "Free on usgs.gov (Water Science School, Drip Calculator: How much water does a leaking faucet waste?).",
+    governance: GOVERNANCE.general,
+    editionNote: "USGS notes a drip has no scientific definition; 1/4 mL is its estimate from measuring sink faucets. Real drips vary, so the drip volume is an input.",
+    assumptions: [
+      { name: "Volume per drip", value: "0.25 mL, entered", source: "USGS Water Science School drip calculator" },
+      { name: "Water and sewer price", value: "$12 per 1,000 gal, entered", source: "entered from the user's bill" },
+    ],
+  },
   "inverter-sizing": {
     formula: "surge W = running W - largest running W + largest starting W; continuous W >= running W x (1 + headroom % / 100); DC A = AC W / (battery V x efficiency % / 100), at the running load and at the surge.",
     edition: "First-principles power balance (the project's own arithmetic); loads, headroom, battery voltage and efficiency are entered.",

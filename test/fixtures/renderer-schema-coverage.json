@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2328,
-  "covered_count": 2277,
+  "total_tiles": 2329,
+  "covered_count": 2278,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -711,6 +711,7 @@
     "fatigue-miner-damage",
     "fatigue-notch-sensitivity",
     "fatigue-safety-factor",
+    "faucet-drip-waste",
     "fdc-supply-check",
     "feed-conversion-ratio",
     "feed-for-surface-finish",

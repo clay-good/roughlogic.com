@@ -8929,6 +8929,66 @@
    "kind": "question"
   },
   {
+   "term": "how much does a leaky faucet waste",
+   "target": "faucet-drip-waste",
+   "kind": "question"
+  },
+  {
+   "term": "dripping faucet water waste",
+   "target": "faucet-drip-waste",
+   "kind": "question"
+  },
+  {
+   "term": "how much water does a dripping faucet waste",
+   "target": "faucet-drip-waste",
+   "kind": "question"
+  },
+  {
+   "term": "cost of a leaky faucet",
+   "target": "faucet-drip-waste",
+   "kind": "question"
+  },
+  {
+   "term": "how many miles can i drive on a tank of gas",
+   "target": "fuel-range",
+   "kind": "question"
+  },
+  {
+   "term": "how much propane does a grill use",
+   "target": "propane-run-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long does a water heater take to heat",
+   "target": "water-heater-recovery",
+   "kind": "question"
+  },
+  {
+   "term": "how bright should a garage light be",
+   "target": "lumen-method",
+   "kind": "question"
+  },
+  {
+   "term": "how much is my electric bill per day",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a bag of concrete cover",
+   "target": "concrete-premix-bags",
+   "kind": "question"
+  },
+  {
+   "term": "how long does concrete take to cure",
+   "target": "concrete-strength-gain",
+   "kind": "question"
+  },
+  {
+   "term": "how much will my investment grow",
+   "target": "compound-interest",
+   "kind": "question"
+  },
+  {
    "term": "what size inverter for my rv",
    "target": "inverter-sizing",
    "kind": "question"

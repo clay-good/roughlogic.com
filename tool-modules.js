@@ -246,7 +246,7 @@ export const TOOL_MODULES = (() => {
     // v9
     "recirc-loop-sizing",
     // v16
-    "water-heater-recovery", "household-water-use", "shower-hot-water-time", "water-heater-input", "wh-expansion-tank", "sanitary-dfu", "trap-primer",
+    "water-heater-recovery", "household-water-use", "shower-hot-water-time", "faucet-drip-waste", "water-heater-input", "wh-expansion-tank", "sanitary-dfu", "trap-primer",
     "backflow-sizing",
     // v23
     "trap-seal-loss", "water-meter-sizing",

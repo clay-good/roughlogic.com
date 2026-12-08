@@ -324,6 +324,7 @@
     {"term":"percent thread","target":"tap-drill-size","kind":"adjacent"},
     {"term":"tapping drill","target":"tap-drill-size","kind":"adjacent"},
     {"term":"drill for tap","target":"tap-drill-size","kind":"adjacent"},
+    {"term":"how many miles can i drive on a tank of gas","target":"fuel-range","kind":"question"},
     {"term":"how long to charge a car battery","target":"battery-charge-time","kind":"question"},
     {"term":"how long to charge a 12v battery with a 10 amp charger","target":"battery-charge-time","kind":"question"},
     {"term":"how long to charge a deep cycle battery","target":"battery-charge-time","kind":"question"},

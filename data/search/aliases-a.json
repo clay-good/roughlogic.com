@@ -153,6 +153,8 @@
     {"term":"what size wire for 60 amp subpanel","target":"conductor-size-for-amps","kind":"question"},
     {"term":"nec ampacity chart","target":"conductor-size-for-amps","kind":"question"},
     {"term":"table 310.16","target":"conductor-size-for-amps","kind":"question"},
+    {"term":"how bright should a garage light be","target":"lumen-method","kind":"question"},
+    {"term":"how much is my electric bill per day","target":"appliance-energy-cost","kind":"question"},
     {"term":"what size inverter for my rv","target":"inverter-sizing","kind":"question"},
     {"term":"how many amps does an inverter draw from the battery","target":"inverter-sizing","kind":"question"},
     {"term":"inverter size for a refrigerator","target":"inverter-sizing","kind":"question"},

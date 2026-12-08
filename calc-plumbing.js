@@ -4978,3 +4978,41 @@ function _v1031renderTrapezoidalChannelFlow(inputRegion, outputRegion, citationE
 }
 PLUMBING_RENDERERS["trapezoidal-channel-flow"] = _v1031renderTrapezoidalChannelFlow;
 
+
+// spec-v2039: how much water a dripping faucet wastes. USGS Water Science
+// School drip calculator: about 1/4 mL per drip, so 15,140 drips make a gallon.
+// dims: in { drips_per_min: T^-1, drip_ml: L^3, leaks: dimensionless, water_rate_per_kgal: dimensionless } out: { gal_per_day: L^3 T^-1, gal_per_month: L^3 T^-1, gal_per_year: L^3 T^-1, annual_cost: dimensionless }
+export function computeFaucetDripWaste({ drips_per_min = 10, drip_ml = 0.25, leaks = 1, water_rate_per_kgal = 12 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const d = Number(drips_per_min), v = Number(drip_ml), n = Number(leaks), rate = Number(water_rate_per_kgal);
+  if (!(d > 0 && d <= 600)) return { error: "Dripping rate must be more than 0 and at most 600 drips per minute (count for 15 seconds, times 4)." };
+  if (!(v > 0 && v <= 5)) return { error: "Volume per drip must be more than 0 and at most 5 mL (about 0.25)." };
+  if (!(Number.isInteger(n) && n >= 1 && n <= 1000)) return { error: "Leaking fixtures must be a whole number from 1 to 1,000." };
+  if (!(rate >= 0 && rate <= 1000)) return { error: "Water and sewer price must be from 0 to 1,000 dollars per 1,000 gal." };
+  const ML_PER_GAL = 3785.411784;
+  const gal_per_day = d * v * 1440 * n / ML_PER_GAL;
+  const gal_per_month = gal_per_day * 365 / 12;
+  const gal_per_year = gal_per_day * 365;
+  const annual_cost = gal_per_year / 1000 * rate;
+  return {
+    gal_per_day, gal_per_month, gal_per_year, annual_cost,
+    note: "Count the drips for 15 seconds and multiply by 4 for drips per minute. A drip has no standard size; the USGS Water Science School drip calculator uses 1/4 mL, so 15,140 drips make a gallon and each drip per minute wastes about 34.7 gal a year. Gallons per day = drips per minute x mL per drip x 1,440 minutes / 3,785 mL per gallon. A faucet that drips steadily runs 60 or more a minute; once the drips join into a thin stream the count no longer applies, so measure the flow into a cup instead. The price is what you pay for water plus sewer per 1,000 gal (both are often billed on metered water); check your bill, since many utilities bill in hundred cubic feet (1 CCF = 748 gal). A worn washer or cartridge is usually the fix.",
+  };
+}
+export const faucetDripWasteExample = { inputs: { drips_per_min: 10, drip_ml: 0.25, leaks: 1, water_rate_per_kgal: 12 } };
+PLUMBING_RENDERERS["faucet-drip-waste"] = _v23SimpleRenderer({
+  citation: "Citation: USGS Water Science School drip calculator (1/4 mL per drip, 15,140 drips per gallon); gal/day = drips/min x mL/drip x 1,440 / 3,785.41. Water and sewer price entered from your bill.",
+  example: faucetDripWasteExample.inputs,
+  fields: [
+    { key: "drips_per_min", label: "Drips per minute (count 15 s x 4)", kind: "number", default: 10, attrs: { step: "any", min: "0", max: "600" } },
+    { key: "drip_ml", label: "Volume per drip (mL, about 0.25)", kind: "number", default: 0.25, attrs: { step: "any", min: "0", max: "5" } },
+    { key: "leaks", label: "Leaking faucets like this one", kind: "number", default: 1, attrs: { step: "1", min: "1", max: "1000" } },
+    { key: "water_rate_per_kgal", label: "Water plus sewer price ($ per 1,000 gal)", kind: "number", default: 12, attrs: { step: "any", min: "0", max: "1000" } },
+  ],
+  outputs: [
+    { key: "y", id: "fdw-out-y", label: "Water wasted", value: (r) => fmt(r.gal_per_year, 0) + " gal a year (" + fmt(r.gal_per_month, 1) + " gal a month, " + fmt(r.gal_per_day, 2) + " gal a day)" },
+    { key: "c", id: "fdw-out-c", label: "Cost", value: (r) => "$" + fmt(r.annual_cost, 2) + " a year" },
+    { key: "n", id: "fdw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeFaucetDripWaste,
+});
