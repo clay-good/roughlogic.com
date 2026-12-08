@@ -4431,8 +4431,11 @@ CONSTRUCTION_RENDERERS["metal-weight"] = renderMetalWeight;
 // two measured diagonals; out_of_square = |d1 - d2|; the longer diagonal marks
 // the corner to draw in. Triangle inequality flags an impossible measurement.
 // dims: in { side_a: L, side_b: L, diag1: L, diag2: L, tolerance: L, sym_left: L, sym_right: L } out: { ideal_diagonal: L, out_of_square: L, triple_a: L, triple_b: L, triple_c: L, symmetry_difference: L, diag1_diff_from_ideal: L, diag2_diff_from_ideal: L, triple_multiple: dimensionless }
-export function computeLayoutSquaring({ mode, side_a, side_b, diag1, diag2, tolerance = 0, sym_left = 0, sym_right = 0 } = {}) {
+export function computeLayoutSquaring({ mode = "find-diagonal", side_a, side_b, diag1, diag2, tolerance = 0, sym_left = 0, sym_right = 0 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  // The page's own select opens on "Find diagonal", so a caller that names no
+  // mode gets the same answer the tile shows first (2026-12-08). Before this,
+  // "the diagonal of a 3 by 4 rectangle" was refused for a mode nobody writes.
   if (mode !== "check-square" && mode !== "find-diagonal") return { error: "Mode must be check-square or find-diagonal." };
   // A diagonal shorter than the difference of the sides cannot close the figure either.
   if (mode === "check-square" && [diag1, diag2].some((d) => Number(d) > 0 && Number(d) <= Math.abs(Number(side_a) - Number(side_b)))) return { error: "A diagonal cannot be shorter than the difference of the two sides; recheck the measurements." };

@@ -8929,6 +8929,21 @@
    "kind": "question"
   },
   {
+   "term": "drywall weigh",
+   "target": "gypsum-board-weight",
+   "kind": "question"
+  },
+  {
+   "term": "diagonal of a",
+   "target": "layout-squaring",
+   "kind": "question"
+  },
+  {
+   "term": "what size inverter for a",
+   "target": "inverter-sizing",
+   "kind": "question"
+  },
+  {
    "term": "what size footing for a",
    "target": "footing-area",
    "kind": "question"

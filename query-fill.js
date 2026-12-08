@@ -1073,7 +1073,7 @@ export function queryFill(query, rows, opts) {
   const ITEM_AREA = /\b(panel|sheet|board|tile|block|brick|paver|piece|unit|bag|roll|module|plank|course|mat|batt)s?\b/i;
   {
     const PLAN = /(^|[^\d.])(\d+(?:\.\d+)?)\s*(?:by|x)\s*(\d+(?:\.\d+)?)(?![\d.]|\s*(?:in\b|inch|"|'|cm\b|mm\b|m\b))(?:\s*(?:ft|feet|foot)\b)?(\s+[a-z]+)?/;
-    const SURFACES = /^\s+(floor|room|slab|patio|deck|yard|driveway|kitchen|bathroom|bedroom|garage|basement|lawn|garden|bed|pad|area|space|lot|walkway|sidewalk|shed|porch|hole|pit|sandbox|trench|pond|excavation|attic)s?$/;
+    const SURFACES = /^\s+(floor|room|slab|patio|deck|yard|driveway|kitchen|bathroom|bedroom|garage|basement|lawn|garden|bed|pad|area|space|lot|walkway|sidewalk|shed|porch|hole|pit|sandbox|trench|pond|excavation|attic|rectangle)s?$/;
     const m = text.match(PLAN);
     if (m) {
       const a = Number(m[2]), b = Number(m[3]);
@@ -1095,8 +1095,15 @@ export function queryFill(query, rows, opts) {
         const len = ft("length"), wid = ft("width");
         const areas = numberRows.filter((r) => rowUnit(r) === "ft2" && !/slop|surface|wall|ceiling/i.test(r.l) && !ITEM_AREA.test(r.l));
         let done = false;
+        // Two boxes called "Side a" and "Side b" are the same pair under
+        // another name, and a geometry tile has no length and width at all:
+        // "the diagonal of a 3 by 4 rectangle" filled neither (2026-12-08).
+        const sides = numberRows.filter((r) => /^side\s+[ab]\b/i.test(String(r.l || "")));
         if (len.length === 1 && wid.length === 1 && len[0].d !== wid[0].d) {
           filled[len[0].d] = String(a); filled[wid[0].d] = String(b); done = true;
+        } else if (!len.length && sides.length === 2) {
+          const [sa, sb] = sides;
+          filled[sa.d] = String(a); filled[sb.d] = String(b); done = true;
         // A width with no length beside it ("Carpet roll width") is not a
         // plan side and does not stop the area filling (2026-11-23).
         } else if (!len.length && areas.length === 1 && m[4] &&

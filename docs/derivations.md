@@ -1732,7 +1732,7 @@ cross-check.
 | calc-construction.js | `computeJoistHangerCount` | `{ run_width_ft = 16, spacing_in = 16, ends_per_joist = 2, nails_per_hanger = ...` | _ | _ | _ |
 | calc-construction.js | `computeJoistNotchBoreLimit` | `{ joist_depth_in = 9.25 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeLandingCheck` | `{ landing_depth_in = 0, landing_width_in = 0, flight_width_in = 36, threshold...` | _ | _ | _ |
-| calc-construction.js | `computeLayoutSquaring` | `{ mode, side_a, side_b, diag1, diag2, tolerance = 0, sym_left = 0, sym_right ...` | _ | _ | _ |
+| calc-construction.js | `computeLayoutSquaring` | `{ mode = "find-diagonal", side_a, side_b, diag1, diag2, tolerance = 0, sym_le...` | _ | _ | _ |
 | calc-construction.js | `computeLiquidWeight` | `{ gallons = 55, specific_gravity = 1 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeLumberSpan` | `{ species_grade, nominal_size, total_load_psf, tributary_width_in = 16, defle...` | _ | _ | _ |
 | calc-construction.js | `computeMasonryControlJointLayout` | `{ wall_length_ft = 80, wall_height_ft = 16, max_spacing_cap_ft = 25 } = {}` | _ | _ | _ |

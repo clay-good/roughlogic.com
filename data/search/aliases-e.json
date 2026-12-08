@@ -500,6 +500,8 @@
     {"term":"how much snow can my roof hold","target":"roof-snow-ice-weight","kind":"question"},
     {"term":"how many yards of dirt in a dump truck","target":"dump-truck-loads","kind":"question"},
     {"term":"how long before i can drive on new concrete","target":"concrete-strength-gain","kind":"question"},
+    {"term":"drywall weigh","target":"gypsum-board-weight","kind":"question"},
+    {"term":"diagonal of a","target":"layout-squaring","kind":"question"},
     {"term":"what size footing for a","target":"footing-area","kind":"question"},
     {"term":"how deep should a fence post be","target":"pole-embedment-depth","kind":"question"},
     {"term":"diameter circle","target":"square-footage","kind":"question"},

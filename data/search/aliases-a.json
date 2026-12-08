@@ -153,6 +153,7 @@
     {"term":"what size wire for 60 amp subpanel","target":"conductor-size-for-amps","kind":"question"},
     {"term":"nec ampacity chart","target":"conductor-size-for-amps","kind":"question"},
     {"term":"table 310.16","target":"conductor-size-for-amps","kind":"question"},
+    {"term":"what size inverter for a","target":"inverter-sizing","kind":"question"},
     {"term":"propane does a generator use","target":"generator-fuel-runtime","kind":"question"},
     {"term":"solar panels to run a house","target":"pv-array-sizing","kind":"question"},
     {"term":"watts to run a well pump","target":"generator-sizing","kind":"question"},
