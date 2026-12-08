@@ -63204,3 +63204,14 @@ test("bounds: spec-v2049 computeCylinderVolume pins a 2 ft x 4 ft drum = 4 pi cu
     assert.ok("error" in _cv2049({ ...ok, ...bad }), JSON.stringify(bad));
   }
 });
+
+import { computePercentOf as _po2050 } from "../../calc-restoration.js";
+test("bounds: spec-v2050 computePercentOf pins 15% of 240 = 36 and the error seams", () => {
+  const r = _po2050({ percent: 15, number: 240 });
+  assert.ok(Math.abs(r.part - 36) < 1e-12 && Math.abs(r.increased - 276) < 1e-12 && Math.abs(r.decreased - 204) < 1e-12);
+  assert.ok("error" in _po2050({}), "a missing value is refused, never defaulted");
+  assert.ok("error" in _po2050({ percent: 15 }));
+  for (const bad of [{ percent: 2e6 }, { number: 2e15 }, { percent: "abc" }]) {
+    assert.ok("error" in _po2050({ percent: 15, number: 240, ...bad }), JSON.stringify(bad));
+  }
+});

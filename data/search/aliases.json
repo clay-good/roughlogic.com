@@ -8929,6 +8929,26 @@
    "kind": "question"
   },
   {
+   "term": "percent off",
+   "target": "percent-of",
+   "kind": "question"
+  },
+  {
+   "term": "percent discount",
+   "target": "percent-of",
+   "kind": "question"
+  },
+  {
+   "term": "percent of a number",
+   "target": "percent-of",
+   "kind": "question"
+  },
+  {
+   "term": "percentage of a number",
+   "target": "percent-of",
+   "kind": "question"
+  },
+  {
    "term": "how long to drive",
    "target": "trip-time-speed",
    "kind": "question"

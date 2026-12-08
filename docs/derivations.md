@@ -3457,6 +3457,7 @@ cross-check.
 | calc-restoration.js | `computeNAMSizing` | `{ room_volume_ft3, target_ach = 6, filter_loading_derate_pct = 0, target_nega...` | _ | _ | _ |
 | calc-restoration.js | `computeOzoneShockTreatment` | `{ structure_volume_ft3 = 0, rated_volume_per_unit = 2000, treatment_time_hr =...` | _ | _ | _ |
 | calc-restoration.js | `computePPE` | `{ category }` | _ | _ | _ |
+| calc-restoration.js | `computePercentOf` | `{ percent, number } = {}` | _ | _ | _ |
 | calc-restoration.js | `computePsychrometric` | `{ temperature_F, RH_percent, atmospheric_pressure_hPa = 1013.25 }` | _ | _ | _ |
 | calc-restoration.js | `computeRoomVolume` | `{ length_ft, width_ft, height_ft } = {}` | _ | _ | _ |
 | calc-restoration.js | `computeSewageLossDisposal` | `{ soft_area_sqft = 0, soft_thickness_in = 0, board_area_sqft = 0, board_thick...` | _ | _ | _ |
@@ -4010,7 +4011,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2594.
+Row count: 2595.
 
 <!-- END function-corpus-v14 -->
 
@@ -5536,7 +5537,7 @@ per spec-v14 §13.1 second paragraph.
 | `vacuum-lift-reading` | Vacuum Gauge to Drafting Lift Readout | IFSTA / NWCG fire-pump drafting practice; 10 in Hg at sea level -> 11.3 ft of head, 50% of the ~22.... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `water-supply-duration` | Water-Supply Duration | Volume/flow continuity + NFPA 1142 co...; 3000 gal, 250 GPM, no resupply -> 12 min | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
-### Group G Cross-trade (177 tiles)
+### Group G Cross-trade (178 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -5635,6 +5636,7 @@ per spec-v14 §13.1 second paragraph.
 | `parabolic-segment` | Parabolic Segment Area and Arc Length | Project (first-principles); area (2/3)bh; parabolic arc | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `paraboloid-volume` | Paraboloid of Revolution Volume | Project (first-principles); V(y)=pi R^2 y^2/(2H); half-height reads a quarter full | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `per-diem` | Per-Diem (GSA) | U.S. General Services Administration ...; TX state-default M&IE -> $74/day (FY2026 second tier); ta... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
+| `percent-of` | Percent of a Number (Plus Increase and Decrease) | NIST; 7.10.2 (the percent is the number 0.01): 15% of 240 = 0.1... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `phosphate-coating-weight` | Phosphate Conversion Coating Weight by Strip and Weigh | Project (first-principles); the standards named in the tile citation govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `pipe-fitting-takeout` | Fitting Take-Out Cut Length | NCCER Pipefitting / standard fitter's...; 24 in C-to-C, two 1 in threaded 90 ells (take-out 1.5 in,... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `pipe-miter-cut` | Multi-Piece Miter Elbow Layout | NCCER Pipefitting / standard fabricat...; 3-piece 90 deg miter -> 22.5 deg at each of two cuts; 12.... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
@@ -6522,6 +6524,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2339. Fixture-covered or reference-cadence: 2339 / 2339.
+Tile count: 2340. Fixture-covered or reference-cadence: 2340 / 2340.
 
 <!-- END tile-index-v14 -->

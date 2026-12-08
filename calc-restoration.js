@@ -3355,3 +3355,41 @@ RESTORATION_RENDERERS["cylinder-volume"] = _simpleRenderer({
   ],
   compute: computeCylinderVolume,
 });
+
+// ===================== spec-v2050: percent of a number =====================
+// The part a percentage is of a number, and the number raised or lowered by
+// it: part = number x percent / 100. The arithmetic behind a tip, a sales tax,
+// a discount, a markup on cost or a waste allowance.
+// dims: in { percent: dimensionless, number: dimensionless } out: { part: dimensionless, increased: dimensionless, decreased: dimensionless }
+export function computePercentOf({ percent, number } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (percent == null || percent === "" || number == null || number === "") return { error: "Enter both the percent and the number." };
+  const p = Number(percent), n = Number(number);
+  if (!(Math.abs(p) <= 1e6)) return { error: "Percent must be between -1,000,000 and 1,000,000." };
+  if (!(Math.abs(n) <= 1e15)) return { error: "Number must be between -1e15 and 1e15." };
+  const part = n * p / 100;
+  return {
+    part,
+    increased: n + part,
+    decreased: n - part,
+    note: "Part = number x percent / 100. 15% of 240 is 36, so 240 raised by 15% is 276 and lowered by 15% is 204. Raising by a percent and then lowering by the same percent does not return the start: 240 up 15% then down 15% is 234.6, because the second percent is taken of the larger number.",
+  };
+}
+
+export const percentOfExample = { inputs: { percent: 15, number: 240 } };
+
+RESTORATION_RENDERERS["percent-of"] = _simpleRenderer({
+  citation: "Citation: percentage arithmetic (first principles): part = number x percent / 100; increased = number + part; decreased = number - part.",
+  example: percentOfExample.inputs,
+  fields: [
+    { key: "percent", label: "Percent (%)", kind: "number", attrs: { step: "any" } },
+    { key: "number", label: "Of this number", kind: "number", attrs: { step: "any" } },
+  ],
+  outputs: [
+    { key: "p", id: "pct-out-p", label: "Part", value: (r) => fmt(r.part, 4) },
+    { key: "u", id: "pct-out-u", label: "Number increased by it", value: (r) => fmt(r.increased, 4) },
+    { key: "d", id: "pct-out-d", label: "Number decreased by it", value: (r) => fmt(r.decreased, 4) },
+    { key: "n", id: "pct-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computePercentOf,
+});

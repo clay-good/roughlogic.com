@@ -1,8 +1,8 @@
 {
- "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2339 of 2339 tiles.",
+ "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2340 of 2340 tiles.",
  "_updated": "2026-09-18",
  "_schema": "Each row: { tile_id, source_publisher, source_title, source_edition_or_year, source_section_or_page, verified_by, verified_on (ISO date), inputs (object), outputs (object: { name: { value, tolerance: { abs?, pct? } } }) }. Tolerance defaults per spec-v10 §5.3: code-table 1 percent or 1 unit-of-least-precision; first-principles 0.5 percent; standard-rounded sizes exact match.",
- "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2339 of 2339 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
+ "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2340 of 2340 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
  "rows": [
   {
    "tile_id": "ohms-law",
@@ -115166,6 +115166,21 @@
     "cubic_yards": { "value": 0.4654, "tolerance": { "abs": 0.0001 } },
     "gallons": { "value": 94.003, "tolerance": { "abs": 0.001 } },
     "liters": { "value": 355.84, "tolerance": { "abs": 0.001 } }
+   }
+  },
+  {
+   "tile_id": "percent-of",
+   "source_publisher": "NIST",
+   "source_title": "NIST SP 811, Guide for the Use of the International System of Units",
+   "source_edition_or_year": "2008",
+   "source_section_or_page": "7.10.2 (the percent is the number 0.01): 15% of 240 = 0.15 x 240 = 36; 240 + 36 = 276; 240 - 36 = 204",
+   "verified_by": "rl",
+   "verified_on": "2026-12-08",
+   "inputs": { "percent": 15, "number": 240 },
+   "outputs": {
+    "part": { "value": 36, "tolerance": { "abs": 1e-9 } },
+    "increased": { "value": 276, "tolerance": { "abs": 1e-9 } },
+    "decreased": { "value": 204, "tolerance": { "abs": 1e-9 } }
    }
   },
   {

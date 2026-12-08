@@ -470,6 +470,7 @@ export const TOOL_MODULES = (() => {
     // spec-v2048
     "room-volume",
     "cylinder-volume",
+    "percent-of",
     // trade expansion v1445-v1448
     "water-extraction-rate",
     "sewage-loss-disposal",

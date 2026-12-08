@@ -378,4 +378,7 @@ export const SIGNED_INPUTS = [
   "sensible-heat-airflow::dt_f",
   // spec-v2042: electric rates can fall year to year (guarded to -10%).
   "solar-payback::rate_escalation_pct",
+  // spec-v2050: a percent can be a decrease, and the number a negative balance.
+  "percent-of::percent",
+  "percent-of::number",
 ];

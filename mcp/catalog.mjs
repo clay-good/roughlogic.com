@@ -1875,6 +1875,15 @@ export async function answerQuery({ query } = {}) {
       return { ...out, status: "OK", query: q, name: byId.get("unit-converter").name, via: "registry" };
     }
   }
+  // "What is 15 percent of 240" / "20% of $85": the whole question is a
+  // percent of a number, answered by Percent of a Number (spec-v2050).
+  const pct = q.match(/^(?:what(?:'s|\s+is)\s+|how\s+much\s+is\s+|calculate\s+|find\s+)?(-?\d+(?:\.\d+)?)\s*(?:%|percent|pct)\s+(?:of|off)\s+\$?(-?\d[\d,]*(?:\.\d+)?)\s*\??$/i);
+  if (pct && byId.get("percent-of")) {
+    const out = await run({ id: "percent-of", inputs: { percent: Number(pct[1]), number: Number(pct[2].replace(/,/g, "")) } });
+    if (out && out.result && !out.result.error) {
+      return { ...out, status: "OK", query: q, name: byId.get("percent-of").name, via: "registry" };
+    }
+  }
   const ranked = await search({ query: q, limit: 3 });
   const results = (ranked && ranked.results) || [];
   // Corroboration is only ever asked of ONE tile, so which one it asks about

@@ -291,7 +291,9 @@ export function normalizeQuery(query) {
   // ranked rebar first, the size being a digit-led token with no coverage
   // (2026-12-08). Only beside a weight word: "2x4 studs" stays a wall.
   const lumberWeight = /\b(?:2x(?:4|6|8|10|12)|4x4)s?\b/.test(raw) && /\b(?:weigh|weighs|weight|heavy)\b/.test(raw) ? " lumber" : "";
-  for (const tok of tokenize(raw.replace(/(\d)\s*(?:percent|pct)\b/g, "$1%") + lumberWeight, false)) {
+  // "20% of $85", "30 percent off 80": a percent of a number (spec-v2050).
+  const percentOf = /\d\s*(?:%|percent|pct)\s+(?:of|off)\s+\$?\d/.test(raw) ? " percent of a number" : "";
+  for (const tok of tokenize(raw.replace(/(\d)\s*(?:percent|pct)\b/g, "$1%") + lumberWeight + percentOf, false)) {
     const mapped = TOKEN_SYNONYMS.get(tok);
     const expanded = mapped == null ? [tok] : Array.isArray(mapped) ? mapped : [mapped];
     for (const t of expanded) {

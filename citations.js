@@ -16524,6 +16524,16 @@ export const CITATIONS = {
       { name: "Average person", value: "141 lb with a 32 lb allowance, per 183.41(b)", source: "33 CFR 183.41(b)" },
     ],
   },
+  "percent-of": {
+    formula: "part = number x percent / 100; increased = number + part; decreased = number - part.",
+    edition: "Percentage arithmetic (the project's own); a percent is one hundredth.",
+    freeAccess: "The definition is public (NIST SP 811 section 7.10.2, the percent as the number 0.01).",
+    governance: GOVERNANCE.general,
+    editionNote: "A percent of one number. A percent change between two numbers, or a markup against a margin, is a different question.",
+    assumptions: [
+      { name: "Percent", value: "1% = 0.01", source: "NIST SP 811 section 7.10.2" },
+    ],
+  },
   "cylinder-volume": {
     formula: "cubic feet = pi x (diameter / 2)^2 x height; cubic yards = cubic feet / 27; US gallons = cubic feet x 1,728 / 231; liters = cubic feet x 28.316846592; cubic meters = cubic feet x 0.028316846592.",
     edition: "Volume of a right circular cylinder (the project's own); 231 cubic inches per US gallon is the statutory definition, and the liter factor follows from the international foot (NIST SP 811).",

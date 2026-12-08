@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "d0c6fba713800b1e",
+      "sha": "69b6ce8809edb38e",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "c7e68e40acd2dec7",
+      "sha": "47900e82d4c04918",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "4c569fc4cfd6d3d7",
+      "sha": "11c87bab9d91e5a7",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "32fcd54930063fe1",
+      "sha": "19a763c5e4f4d720",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "1954d059c231f97f",
+      "sha": "2b87c7a65c6f058a",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "ba0cf738cb2ec91e",
+      "sha": "5a8139da4b682946",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "c5476a5c956437ea",
+      "sha": "81190b0996b700d2",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "711f1f13a10717e5",
+      "sha": "01f3b52af8c8571d",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "bf483ff5b15c0747",
+      "sha": "bdc32f07936d7af9",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "7215e8b722990606",
+      "sha": "efb4c5cd68efa2dc",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "d58951a884211efe",
+      "sha": "1afc38d2eecd7e0e",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "2040489bc1d67266",
+      "sha": "831788bfe2b47116",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "aabde170d8d4047b",
+      "sha": "c3ca12dbf37a33ee",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "18b75e62f935fd17",
+      "sha": "daa74ab8facdacc1",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "52da167ec59a5a3e",
+      "sha": "fb4ca9eccfc1e45a",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "c4afc6f53ec0a309",
+      "sha": "0f3cae5b00da695f",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "c9c4141e6a5b7e3b",
+      "sha": "f75fe8bc750d0ee4",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "0b474b280a5bd5e3",
+      "sha": "698c358d0aacefad",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "d421f258d4753082",
+      "sha": "d56ee8a8ddb61e2a",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "92e56befcf625732",
+      "sha": "4211a02b23643030",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "2a4357b9ff7173e4",
+      "sha": "7d09e47c377fb1d8",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "235923ed4f25cf43",
+      "sha": "230b440b15778765",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "3d628b3536b210f8",
+      "sha": "d68085defbc98800",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "68d0aa944153c8db",
+      "sha": "ddf15de7688ef06a",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -3850,8 +3850,8 @@
       "date": "2026-10-17"
     },
     "/tools/hdpe-fusion-pressure-time/": {
-      "sha": "e016e687284bd68a",
-      "date": "2026-10-17"
+      "sha": "949311b5da243101",
+      "date": "2026-12-08"
     },
     "/tools/head-pressure-control/": {
       "sha": "cf96dd800726bd35",
@@ -5535,6 +5535,10 @@
     },
     "/tools/per-diem-interest/": {
       "sha": "12ad6d8d7e9bbe6f",
+      "date": "2026-12-08"
+    },
+    "/tools/percent-of/": {
+      "sha": "bd3b0ce6e576181d",
       "date": "2026-12-08"
     },
     "/tools/periodic-element/": {
