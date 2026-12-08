@@ -1692,9 +1692,9 @@ export function computeFryerOilTurnover({ vat_capacity_lb = 0, daily_product_lb 
   const daily_oil_loss_lb = daily_product_lb * absorption_fraction;
   const turnover_days = vat_capacity_lb / daily_oil_loss_lb;
   const annual_oil_lb = daily_oil_loss_lb * operating_days;
-  const annual_cost = annual_oil_lb * oil_price_per_lb;
+  const annual_cost = oil_price_per_lb > 0 ? annual_oil_lb * oil_price_per_lb : null;
   const vat_charges_per_year = annual_oil_lb / vat_capacity_lb;
-  if (![daily_oil_loss_lb, turnover_days, annual_oil_lb, annual_cost, vat_charges_per_year].every(Number.isFinite)) return { error: "Fryer oil-turnover math is not a finite value." };
+  if (![daily_oil_loss_lb, turnover_days, annual_oil_lb, vat_charges_per_year].every(Number.isFinite)) return { error: "Fryer oil-turnover math is not a finite value." };
   return {
     daily_oil_loss_lb,
     turnover_days,
@@ -1715,13 +1715,13 @@ KITCHEN_RENDERERS["fryer-oil-turnover"] = _r({
     { key: "daily_product_lb", label: "Product fried per day (lb)", kind: "number" , attrs: { min: "0" } },
     { key: "absorption_fraction", label: "Oil absorption fraction (0-1)", kind: "number", whenBlank: 0.12 , attrs: { min: "0" } },
     { key: "operating_days", label: "Operating days per year", kind: "number", whenBlank: 360 , attrs: { min: "0" } },
-    { key: "oil_price_per_lb", label: "Oil price ($/lb)", kind: "number" , attrs: { min: "0" } },
+    { key: "oil_price_per_lb", label: "Oil price ($/lb, 0 to skip the cost)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [
     { key: "d", id: "fryot-out-d", label: "Daily oil loss", value: (r) => fmt(r.daily_oil_loss_lb, 2) + " lb/day" },
     { key: "t", id: "fryot-out-t", label: "Turnover", value: (r) => fmt(r.turnover_days, 1) + " days" },
     { key: "a", id: "fryot-out-a", label: "Annual oil consumption", value: (r) => fmt(r.annual_oil_lb, 0) + " lb/yr (" + fmt(r.vat_charges_per_year, 1) + " vat charges)" },
-    { key: "c", id: "fryot-out-c", label: "Annual oil cost", value: (r) => "$" + fmt(r.annual_cost, 2) },
+    { key: "c", id: "fryot-out-c", label: "Annual oil cost", value: (r) => r.annual_cost === null ? "(enter an oil price)" : "$" + fmt(r.annual_cost, 2) },
     { key: "n", id: "fryot-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computeFryerOilTurnover,
@@ -1954,10 +1954,11 @@ export function computeCoversPerLaborHour({ covers = 0, labor_hours = 0, net_sal
   // CPLH is menu-price-independent: it measures throughput, which labor % cannot.
   const cplh = covers / labor_hours;
   const splh = net_sales / labor_hours;
-  const labor_cost_pct = labor_cost / net_sales * 100;
+  const has_labor_cost = labor_cost > 0;
+  const labor_cost_pct = has_labor_cost ? labor_cost / net_sales * 100 : null;
   const average_check = net_sales / covers;
-  const labor_per_cover = labor_cost / covers;
-  if (![cplh, splh, labor_cost_pct, average_check, labor_per_cover].every(Number.isFinite)) return { error: "Labor-productivity math is not a finite value." };
+  const labor_per_cover = has_labor_cost ? labor_cost / covers : null;
+  if (![cplh, splh, average_check].every(Number.isFinite)) return { error: "Labor-productivity math is not a finite value." };
   return {
     cplh,
     splh,
@@ -1977,14 +1978,14 @@ KITCHEN_RENDERERS["covers-per-labor-hour"] = _r({
     { key: "covers", label: "Covers served", kind: "number" , attrs: { min: "0" } },
     { key: "labor_hours", label: "Labor hours worked", kind: "number" , attrs: { min: "0" } },
     { key: "net_sales", label: "Net sales ($)", kind: "number" },
-    { key: "labor_cost", label: "Labor cost ($)", kind: "number" , attrs: { min: "0" } },
+    { key: "labor_cost", label: "Labor cost ($, 0 to skip the labor lines)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [
     { key: "c", id: "cplh-out-c", label: "Covers per labor hour", value: (r) => fmt(r.cplh, 2) },
     { key: "s", id: "cplh-out-s", label: "Sales per labor hour", value: (r) => "$" + fmt(r.splh, 2) },
-    { key: "l", id: "cplh-out-l", label: "Labor cost", value: (r) => fmt(r.labor_cost_pct, 1) + " % of net sales" },
+    { key: "l", id: "cplh-out-l", label: "Labor cost", value: (r) => r.labor_cost_pct === null ? "(enter the labor cost)" : fmt(r.labor_cost_pct, 1) + " % of net sales" },
     { key: "a", id: "cplh-out-a", label: "Average check", value: (r) => "$" + fmt(r.average_check, 2) },
-    { key: "p", id: "cplh-out-p", label: "Labor per cover", value: (r) => "$" + fmt(r.labor_per_cover, 2) },
+    { key: "p", id: "cplh-out-p", label: "Labor per cover", value: (r) => r.labor_per_cover === null ? "(enter the labor cost)" : "$" + fmt(r.labor_per_cover, 2) },
     { key: "n", id: "cplh-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computeCoversPerLaborHour,

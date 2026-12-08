@@ -3177,8 +3177,9 @@ export function computeSprayBoothAirflow({ opening_width_ft = 0, opening_height_
   const heating_btu_hr = 1.08 * exhaust_cfm * delta_t;
   const gas_input_btu_hr = heating_btu_hr / burner_efficiency;
   const therms_per_hour = gas_input_btu_hr / 100000;
-  const cost_per_hour = therms_per_hour * price_per_therm;
-  const annual_cost = cost_per_hour * hours_per_year;
+  const has_gas_price = price_per_therm > 0;
+  const cost_per_hour = has_gas_price ? therms_per_hour * price_per_therm : null;
+  const annual_cost = has_gas_price ? cost_per_hour * hours_per_year : null;
   // Air changes: a booth is one of the largest air handlers in a shop, and the
   // number is startling enough to be worth printing.
   const has_depth = booth_depth_ft > 0;
@@ -3210,15 +3211,17 @@ export function computeSprayBoothAirflow({ opening_width_ft = 0, opening_height_
   const bake_btu_hr = has_bake ? 1.08 * exhaust_cfm * bake_delta_t : 0;
   const bake_btu_per_cycle = has_bake ? bake_btu_hr * (bake_minutes / 60) : 0;
   const bake_gas_btu_per_cycle = has_bake ? bake_btu_per_cycle / burner_efficiency : 0;
-  const bake_cost_per_cycle = has_bake ? (bake_gas_btu_per_cycle / 100000) * price_per_therm : 0;
-  const bake_annual_cost = bake_cost_per_cycle * bakes_per_year;
+  const bake_cost_per_cycle = has_bake && has_gas_price ? (bake_gas_btu_per_cycle / 100000) * price_per_therm : null;
+  const bake_annual_cost = bake_cost_per_cycle === null ? null : bake_cost_per_cycle * bakes_per_year;
   const bake_verdict = !has_bake
     ? "(no bake cycle entered)"
     : "heating " + fmt(exhaust_cfm, 0) + " cfm over " + aFig(fmt(bake_delta_t, 0)) + " degF rise is "
       + fmt(bake_btu_hr / 1000000, 2) + " MMBTU/hr, so " + aFig(fmt(bake_minutes, 0)) + " minute bake takes "
-      + fmt(bake_btu_per_cycle / 1000000, 2) + " MMBTU -- $" + fmt(bake_cost_per_cycle, 2) + " a cycle and $"
-      + fmt(bake_annual_cost, 0) + " across " + fmt(bakes_per_year, 0) + " " + (fmt(bakes_per_year, 0) === "1" ? "bake" : "bakes") + " a year";
-  if (![exhaust_cfm, heating_btu_hr, gas_input_btu_hr, cost_per_hour, air_changes_per_hour, measured_cfm, bake_btu_per_cycle, bake_annual_cost].every(Number.isFinite)) return { error: "Spray-booth math is not a finite value." };
+      + fmt(bake_btu_per_cycle / 1000000, 2) + " MMBTU" + (bake_cost_per_cycle === null
+        ? " across " + fmt(bakes_per_year, 0) + " " + (fmt(bakes_per_year, 0) === "1" ? "bake" : "bakes") + " a year, with no gas price entered"
+        : " -- $" + fmt(bake_cost_per_cycle, 2) + " a cycle and $"
+          + fmt(bake_annual_cost, 0) + " across " + fmt(bakes_per_year, 0) + " " + (fmt(bakes_per_year, 0) === "1" ? "bake" : "bakes") + " a year");
+  if (![exhaust_cfm, heating_btu_hr, gas_input_btu_hr, air_changes_per_hour, measured_cfm, bake_btu_per_cycle].every(Number.isFinite)) return { error: "Spray-booth math is not a finite value." };
   return {
     opening_sqft, exhaust_cfm, makeup_cfm: exhaust_cfm, delta_t,
     heating_btu_hr, heating_mbh: heating_btu_hr / 1000, gas_input_btu_hr,
@@ -3244,7 +3247,7 @@ SHOP_RENDERERS["spray-booth-airflow"] = _simpleRenderer({
     { key: "outdoor_temp_f", label: "Outdoor design temperature (F)", kind: "number", attrs: { step: "any" } },
     { key: "burner_efficiency", label: "Makeup air unit efficiency (0 to 1)", kind: "number", whenBlank: 0.8 },
     { key: "hours_per_year", label: "Booth hours per year", kind: "number" },
-    { key: "price_per_therm", label: "Gas price ($/therm)", kind: "number" },
+    { key: "price_per_therm", label: "Gas price ($/therm, 0 to skip the cost)", kind: "number" },
     { key: "booth_depth_ft", label: "Booth depth for the air-change check (ft, 0 to skip)", kind: "number", attrs: { step: "any" } },
     { key: "measured_face_velocity_fpm", label: "Measured face velocity (fpm, 0 to skip)", kind: "number", attrs: { step: "any" } },
     { key: "bake_temp_f", label: "Bake temperature (°F, 0 to skip)", kind: "number", attrs: { step: "any" } },
@@ -3255,7 +3258,7 @@ SHOP_RENDERERS["spray-booth-airflow"] = _simpleRenderer({
     { key: "a", id: "sba-out-a", label: "Exhaust and makeup airflow", value: (r) => fmt(r.exhaust_cfm, 0) + " cfm across " + fmt(r.opening_sqft, 0) + " sq ft of opening" },
     { key: "l", id: "sba-out-l", label: "Makeup air heating load", value: (r) => fmt(r.heating_btu_hr, 0) + " BTU/hr (" + fmt(r.heating_mbh, 0) + " MBH) over " + aFig(fmt(r.delta_t, 0)) + " F rise" },
     { key: "g", id: "sba-out-g", label: "Gas input required", value: (r) => fmt(r.gas_input_btu_hr, 0) + " BTU/hr = " + fmt(r.therms_per_hour, 2) + " therms per hour" },
-    { key: "c", id: "sba-out-c", label: "Operating cost", value: (r) => "$" + fmt(r.cost_per_hour, 2) + " per hour, $" + fmt(r.annual_cost, 0) + " over the hours entered" },
+    { key: "c", id: "sba-out-c", label: "Operating cost", value: (r) => r.cost_per_hour === null ? fmt(r.therms_per_hour, 2) + " therms an hour, no gas price entered" : "$" + fmt(r.cost_per_hour, 2) + " per hour, $" + fmt(r.annual_cost, 0) + " over the hours entered" },
     { key: "h", id: "sba-out-h", label: "Air changes", value: (r) => r.air_change_verdict },
     { key: "v", id: "sba-out-v", label: "Measured against design velocity", value: (r) => r.velocity_verdict },
     { key: "b", id: "sba-out-b", label: "Bake cycle", value: (r) => r.bake_verdict },

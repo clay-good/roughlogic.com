@@ -225,8 +225,8 @@ export function computeEconomicConductorSizing({ current_a = 0, r_small_ohm = 0,
   if (cost < 0) return { error: "Upsize cost must be non-negative." };
   const loss_small_kw = 3 * I * I * rs / 1000;
   const loss_big_kw = 3 * I * I * rb / 1000;
-  const annual_saving = (loss_small_kw - loss_big_kw) * hr * rate;
-  const payback_yr = annual_saving > 1e-9 ? cost / annual_saving : null;
+  const annual_saving = rate > 0 ? (loss_small_kw - loss_big_kw) * hr * rate : null;
+  const payback_yr = cost > 0 && annual_saving !== null && annual_saving > 1e-9 ? cost / annual_saving : null;
   return {
     loss_small_kw, loss_big_kw, annual_saving, payback_yr,
     note: "Economic conductor sizing (I^2R payback): a feeder sized to the code minimum still wastes energy as heat in the conductor. Upsizing lowers the per-phase resistance, so the three-phase loss = 3 x I^2 x R drops and the annual energy saving = (loss at the small size - loss at the large) x run hours x rate. Divide the added material cost by that saving for a simple payback. Because the loss scales with the square of the current, upsizing only pays on heavily loaded, long-hour feeders; a lightly loaded or intermittent run may never earn back the copper. A screening estimate; installed cost, conduit fill, and the code minimum still govern the actual conductor.",
@@ -239,8 +239,8 @@ function _v473renderEconomicConductorSizing(inputRegion, outputRegion, citationE
   const rs = makeNumber("Smaller conductor resistance (ohm, run)", "ecs-rs", { step: "any", min: "0" });
   const rb = makeNumber("Larger conductor resistance (ohm, run)", "ecs-rb", { step: "any", min: "0" });
   const hr = makeNumber("Annual run hours", "ecs-hr", { step: "any", min: "0" });
-  const rate = makeNumber("Electricity rate ($/kWh)", "ecs-rate", { step: "any", min: "0" });
-  const cost = makeNumber("Added upsize cost ($)", "ecs-cost", { step: "any", min: "0" });
+  const rate = makeNumber("Electricity rate ($/kWh, 0 = skip the cost)", "ecs-rate", { step: "any", min: "0" });
+  const cost = makeNumber("Added upsize cost ($, 0 = skip the payback)", "ecs-cost", { step: "any", min: "0" });
   for (const f of [I, rs, rb, hr, rate, cost]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { I.input.value = "100"; rs.input.value = "0.20"; rb.input.value = "0.125"; hr.input.value = "4000"; rate.input.value = "0.12"; cost.input.value = "800"; update(); });
   const oLoss = makeOutputLine(outputRegion, "Loss small / big", "ecs-out-loss");
@@ -251,7 +251,7 @@ function _v473renderEconomicConductorSizing(inputRegion, outputRegion, citationE
     const r = computeEconomicConductorSizing({ current_a: readNum(I.input), r_small_ohm: readNum(rs.input), r_big_ohm: readNum(rb.input), hours: readNum(hr.input), rate_kwh: readNum(rate.input), upsize_cost: readNum(cost.input) }); stepsFor(outputRegion, inputRegion, ["current_a", "r_small_ohm", "r_big_ohm", "hours", "rate_kwh", "upsize_cost"], r);
     if (r.error) { oLoss.textContent = r.error; oSave.textContent = "-"; oNote.textContent = ""; return; }
     oLoss.textContent = fmt(r.loss_small_kw, 2) + " kW -> " + fmt(r.loss_big_kw, 2) + " kW";
-    oSave.textContent = "$" + fmt(r.annual_saving, 0) + "/yr, payback " + (r.payback_yr === null ? "n/a" : fmt(r.payback_yr, 1) + " yr");
+    oSave.textContent = (r.annual_saving === null ? "(enter an electricity rate)" : "$" + fmt(r.annual_saving, 0) + "/yr") + ", payback " + (r.payback_yr === null ? "n/a" : fmt(r.payback_yr, 1) + " yr");
     oNote.textContent = r.note;
   }, DEBOUNCE_MS);
   for (const f of [I, rs, rb, hr, rate, cost]) f.input.addEventListener("input", update);

@@ -209,7 +209,7 @@ export const BESPOKE_OUTPUT_UNITS = {
   "erosion-blanket-coverage": {"staples":{"prefix":"","suffix":" staples","digits":0}},
   "estimated-tax": {"required_annual_payment":{"prefix":"$","suffix":"","digits":2},"per_quarter":{"prefix":"$","suffix":"","digits":2}},
   "euler-johnson-column": {"critical_stress_psi":{"prefix":"","suffix":" psi","digits":0}},
-  "ev-charge-cost": {"energy_to_battery_kwh":{"prefix":"","suffix":" kWh","digits":1},"grid_energy_kwh":{"prefix":"","suffix":" kWh","digits":1},"cost":{"prefix":"$","suffix":"","digits":2},"cost_per_stored_kwh":{"prefix":"$","suffix":"/kWh","digits":3}},
+  "ev-charge-cost": {"energy_to_battery_kwh":{"prefix":"","suffix":" kWh","digits":1},"grid_energy_kwh":{"prefix":"","suffix":" kWh","digits":1}},
   "ev-charge-time": {"energy_needed_kwh":{"prefix":"","suffix":" kWh","digits":1},"time_hr":{"prefix":"","suffix":" hr","digits":1}},
   "ev-charger-load": {"continuous_circuit_a":{"prefix":"","suffix":" A","digits":1},"recommended_breaker_a":{"prefix":"","suffix":" A"},"new_panel_load_a":{"prefix":"","suffix":" A","digits":1}},
   "ev-dcfc-time": {"time_to_80_hr":{"prefix":"","suffix":" min","digits":1,"scale":60},"time_8090_hr":{"prefix":"","suffix":" min","digits":1,"scale":60},"time_90100_hr":{"prefix":"","suffix":" min","digits":1,"scale":60}},

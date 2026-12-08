@@ -131,7 +131,7 @@ export function computeLandfillAirspaceDensity({ annual_tons = 0, in_place_densi
     airspace_saved_cy,
     airspace_saved_pct: 100 * airspace_saved_cy / base.total_airspace_cy,
     density_improvement_pct: 100 * (improved_density_lb_per_cy - in_place_density_lb_per_cy) / in_place_density_lb_per_cy,
-    airspace_saved_value: airspace_saved_cy * airspace_value_per_cy,
+    airspace_saved_value: airspace_value_per_cy > 0 ? airspace_saved_cy * airspace_value_per_cy : null,
     note: "Density is a report card on the working face, not a description of the garbage: the same waste compacts very differently with the machine's weight, the pass count, the lift thickness, and the moisture, and passes are the lever the operator controls daily. Cover must be counted alongside the waste or the arithmetic flatters the site -- reporting density on waste alone while measuring capacity on total volume mixes two bases and runs the site out of airspace earlier than its projections say. The site's own survey of consumed airspace and its permitted capacity govern.",
   };
 }
@@ -144,7 +144,7 @@ WASTE_RENDERERS["landfill-airspace-density"] = _simpleRenderer({
     { key: "annual_tons", label: "Tonnage placed (tons)" , attrs: { min: "0" } },
     { key: "in_place_density_lb_per_cy", label: "In-place density (lb/cy)" , attrs: { min: "0" } },
     { key: "cover_ratio_pct", label: "Cover as a share of waste volume (%)" , attrs: { min: "0" } },
-    { key: "airspace_value_per_cy", label: "Committed airspace cost ($/cy)" , attrs: { min: "0" } },
+    { key: "airspace_value_per_cy", label: "Committed airspace cost ($/cy, 0 to skip the value)" , attrs: { min: "0" } },
     { key: "improved_density_lb_per_cy", label: "Improved density to compare (lb/cy)" , attrs: { min: "0" } },
   ],
   outputs: [
@@ -154,7 +154,7 @@ WASTE_RENDERERS["landfill-airspace-density"] = _simpleRenderer({
     { key: "airspace_utilization_factor", id: "lad-auf", label: "Airspace utilisation factor", value: (r) => fmt(r.airspace_utilization_factor, 3) + " tons per cy" },
     { key: "improved_total_airspace_cy", id: "lad-imp", label: "At the improved density", value: (r) => fmt(r.improved_total_airspace_cy, 0) + " cy total, AUF " + fmt(r.improved_airspace_utilization_factor, 3) },
     { key: "airspace_saved_cy", id: "lad-save", label: "Airspace saved", unit: "cy", value: (r) => r.airspace_saved_cy < 0 ? fmt(-r.airspace_saved_cy, 0) + " cy MORE consumed (" + fmt(-r.airspace_saved_pct, 0) + "%) from " + aFig(fmt(-r.density_improvement_pct, 0)) + "% density loss" : fmt(r.airspace_saved_cy, 0) + " cy (" + fmt(r.airspace_saved_pct, 0) + "%) from " + aFig(fmt(r.density_improvement_pct, 0)) + "% density gain" },
-    { key: "airspace_saved_value", id: "lad-val", label: "What that is worth", value: (r) => r.airspace_saved_value < 0 ? "a cost of $" + fmt(-r.airspace_saved_value, 0) + " in airspace a year" : "$" + fmt(r.airspace_saved_value, 0) + " -- no capital and no permit" },
+    { key: "airspace_saved_value", id: "lad-val", label: "What that is worth", value: (r) => r.airspace_saved_value === null ? "(enter the committed airspace cost)" : r.airspace_saved_value < 0 ? "a cost of $" + fmt(-r.airspace_saved_value, 0) + " in airspace a year" : "$" + fmt(r.airspace_saved_value, 0) + " -- no capital and no permit" },
     { key: "note", id: "lad-note", label: "Use", value: (r) => r.note },
   ],
   compute: computeLandfillAirspaceDensity,

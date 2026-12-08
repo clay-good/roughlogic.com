@@ -1419,10 +1419,10 @@ export function computeEvChargeCost({ battery_capacity_kwh = 0, start_soc_pct = 
   if (mpk < 0) return { error: "Vehicle efficiency must be non-negative (mi/kWh; 0 = skip the cost per mile)." };
   const energy_to_battery_kwh = cap * (target - start) / 100;
   const grid_energy_kwh = energy_to_battery_kwh / (eff / 100);
-  const cost = grid_energy_kwh * rate;
-  const cost_per_stored_kwh = rate / (eff / 100);
-  const cost_per_mile = mpk > 0 ? cost / (energy_to_battery_kwh * mpk) : null;
-  if (![energy_to_battery_kwh, grid_energy_kwh, cost, cost_per_stored_kwh].every(Number.isFinite)) return { error: "Charge-cost math is not a finite value." };
+  const cost = rate > 0 ? grid_energy_kwh * rate : null;
+  const cost_per_stored_kwh = rate > 0 ? rate / (eff / 100) : null;
+  const cost_per_mile = rate > 0 && mpk > 0 ? cost / (energy_to_battery_kwh * mpk) : null;
+  if (![energy_to_battery_kwh, grid_energy_kwh].every(Number.isFinite)) return { error: "Charge-cost math is not a finite value." };
   return {
     energy_to_battery_kwh, grid_energy_kwh, cost, cost_per_stored_kwh, cost_per_mile,
     note: "You pay for kWh at the meter, not at the battery. The energy that lands in the pack is capacity x (target - start), but AC Level 2 charging loses roughly 10-15% to the onboard rectifier and thermal load, so the utility meter always draws more: grid energy = battery energy / efficiency (default 88%). Pricing the battery energy alone under-counts the bill by that loss every time. The effective cost per stored kWh = rate / efficiency, always above the meter rate. This constant-rate model ignores tiered and time-of-use pricing and demand charges; the local tariff and the vehicle's actual charging behavior govern. A planning estimate, not a metered invoice.",
@@ -1433,7 +1433,7 @@ function renderEvChargeCost(inputRegion, outputRegion, citationEl) {
   const cap = makeNumber("Battery capacity (kWh)", "ecc-cap", { step: "any", min: "0" });
   const start = makeNumber("Start state of charge (%)", "ecc-start", { step: "any", min: "0", max: "100" });
   const target = makeNumber("Target state of charge (%)", "ecc-target", { step: "any", min: "0", max: "100" });
-  const rate = makeNumber("Electricity rate ($/kWh)", "ecc-rate", { step: "any", min: "0" });
+  const rate = makeNumber("Electricity rate ($/kWh, 0 = skip the cost)", "ecc-rate", { step: "any", min: "0" });
   const eff = makeNumber("Charging efficiency (%)", "ecc-eff", { step: "any", min: "0", max: "100" });
   const mpk = makeNumber("Vehicle efficiency at the battery (mi/kWh, 0 = skip; an EPA sticker figure is wall-based, so set charging efficiency to 100% with it)", "ecc-mpk", { step: "any", min: "0" });
   for (const f of [cap, start, target, rate, eff, mpk]) inputRegion.appendChild(f.wrap);
@@ -1449,9 +1449,9 @@ function renderEvChargeCost(inputRegion, outputRegion, citationEl) {
     if (r.error) { oEnergy.textContent = r.error; oGrid.textContent = "-"; oCost.textContent = "-"; oPerKwh.textContent = "-"; oPerMile.textContent = "-"; oNote.textContent = ""; return; }
     oEnergy.textContent = fmt(r.energy_to_battery_kwh, 1) + " kWh";
     oGrid.textContent = fmt(r.grid_energy_kwh, 1) + " kWh";
-    oCost.textContent = "$" + fmt(r.cost, 2);
-    oPerKwh.textContent = "$" + fmt(r.cost_per_stored_kwh, 3) + "/kWh";
-    oPerMile.textContent = r.cost_per_mile === null ? "-- (enter a mi/kWh above)" : "$" + fmt(r.cost_per_mile, 3) + "/mi";
+    oCost.textContent = r.cost === null ? "-- (enter an electricity rate above)" : "$" + fmt(r.cost, 2);
+    oPerKwh.textContent = r.cost_per_stored_kwh === null ? "-- (enter an electricity rate above)" : "$" + fmt(r.cost_per_stored_kwh, 3) + "/kWh";
+    oPerMile.textContent = r.cost_per_mile === null ? "-- (enter an electricity rate and a mi/kWh above)" : "$" + fmt(r.cost_per_mile, 3) + "/mi";
     oNote.textContent = r.note;
   }, DEBOUNCE_MS);
   for (const f of [cap, start, target, rate, eff, mpk]) f.input.addEventListener("input", update);

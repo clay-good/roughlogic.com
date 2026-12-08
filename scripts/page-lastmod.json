@@ -1986,8 +1986,8 @@
       "date": "2026-10-17"
     },
     "/tools/covers-per-labor-hour/": {
-      "sha": "1428075e9e6a6806",
-      "date": "2026-10-17"
+      "sha": "85b49f18f24db73f",
+      "date": "2026-12-08"
     },
     "/tools/cp-rectifier-sizing/": {
       "sha": "65f31656c5408195",
@@ -2170,8 +2170,8 @@
       "date": "2026-10-17"
     },
     "/tools/deaerator-steam-demand/": {
-      "sha": "8757d48eb3f8c8b0",
-      "date": "2026-10-17"
+      "sha": "3e75d9b7647c8eb6",
+      "date": "2026-12-08"
     },
     "/tools/debris-load-ticket/": {
       "sha": "c782ec1aa08af4c4",
@@ -2666,8 +2666,8 @@
       "date": "2026-10-17"
     },
     "/tools/economic-conductor-sizing/": {
-      "sha": "755a26c757deadb2",
-      "date": "2026-10-17"
+      "sha": "62800a1ea27fed6c",
+      "date": "2026-12-08"
     },
     "/tools/economic-insulation-thickness/": {
       "sha": "f573b7e4a39a4c44",
@@ -2850,7 +2850,7 @@
       "date": "2026-10-17"
     },
     "/tools/ev-charge-cost/": {
-      "sha": "d2265e0e8ad2b154",
+      "sha": "afa41ce08f317bc7",
       "date": "2026-12-08"
     },
     "/tools/ev-charge-time/": {
@@ -3366,8 +3366,8 @@
       "date": "2026-10-17"
     },
     "/tools/fryer-oil-turnover/": {
-      "sha": "f22e05659631dbcb",
-      "date": "2026-10-17"
+      "sha": "b6f746186d34bd6e",
+      "date": "2026-12-08"
     },
     "/tools/fuel-economy-fillup/": {
       "sha": "f5386531883fee05",
@@ -4398,8 +4398,8 @@
       "date": "2026-10-17"
     },
     "/tools/landfill-airspace-density/": {
-      "sha": "0cf648805db00cca",
-      "date": "2026-10-17"
+      "sha": "65fcc5c1becdb70e",
+      "date": "2026-12-08"
     },
     "/tools/landfill-gas-generation/": {
       "sha": "121f5d841e66d6a9",
@@ -7686,8 +7686,8 @@
       "date": "2026-10-17"
     },
     "/tools/spray-booth-airflow/": {
-      "sha": "a3c0aee8c2f67e8c",
-      "date": "2026-10-17"
+      "sha": "bf8aa331734690d9",
+      "date": "2026-12-08"
     },
     "/tools/spray-drift-buffer/": {
       "sha": "d35c27cf466f5606",
@@ -8334,8 +8334,8 @@
       "date": "2026-10-17"
     },
     "/tools/thermal-screen-energy-saving/": {
-      "sha": "6e6df8f1c161714c",
-      "date": "2026-10-17"
+      "sha": "360ce6b01b193c66",
+      "date": "2026-12-08"
     },
     "/tools/thermal-stress-max-deltat/": {
       "sha": "81dd69288869ce22",

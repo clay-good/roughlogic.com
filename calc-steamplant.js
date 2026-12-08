@@ -525,11 +525,12 @@ export function computeDeaeratorSteamDemand({ feedwater_lb_hr = 0, condensate_fr
   const alt_heating_steam_lb_hr = alt_heat_required_btuh / latent_heat_btu_lb;
   const alt_heating_steam_pct = alt_heating_steam_lb_hr / feedwater_lb_hr * 100;
   const steam_saved_lb_hr = heating_steam_lb_hr - alt_heating_steam_lb_hr;
-  const condensate_return_annual_saving = steam_saved_lb_hr * fuel_per_lb_steam_btu / 1e6 * fuel_cost_per_mmbtu * hours_per_year;
+  const has_fuel_price = fuel_cost_per_mmbtu > 0;
+  const condensate_return_annual_saving = has_fuel_price ? steam_saved_lb_hr * fuel_per_lb_steam_btu / 1e6 * fuel_cost_per_mmbtu * hours_per_year : null;
   // The vent is small, continuous, and mis-set in both directions.
   const vent_steam_lb_hr = feedwater_lb_hr * vent_fraction;
-  const vent_annual_cost = vent_steam_lb_hr * fuel_per_lb_steam_btu / 1e6 * fuel_cost_per_mmbtu * hours_per_year;
-  const outs = [mixed_temp_f, heating_steam_lb_hr, heating_steam_pct, vent_steam_lb_hr, vent_annual_cost, condensate_return_annual_saving];
+  const vent_annual_cost = has_fuel_price ? vent_steam_lb_hr * fuel_per_lb_steam_btu / 1e6 * fuel_cost_per_mmbtu * hours_per_year : null;
+  const outs = [mixed_temp_f, heating_steam_lb_hr, heating_steam_pct, vent_steam_lb_hr];
   if (!outs.every(Number.isFinite)) return { error: "Deaerator heat balance is not a finite value." };
   return {
     mixed_temp_f, heat_required_btuh, heating_steam_lb_hr, heating_steam_pct,
@@ -558,15 +559,15 @@ STEAMPLANT_RENDERERS["deaerator-steam-demand"] = _simpleRenderer({
     { key: "steam_enthalpy_btu_lb", label: "Steam enthalpy at deaerator pressure (BTU/lb)", kind: "number", default: 1156.4 },
     { key: "vent_fraction", label: "Vent rate as a fraction of throughput", kind: "number", default: 0.003 },
     { key: "boiler_efficiency", label: "Boiler efficiency (0-1)", kind: "number", default: 0.8 },
-    { key: "fuel_cost_per_mmbtu", label: "Fuel cost ($ per MMBTU)", kind: "number" },
+    { key: "fuel_cost_per_mmbtu", label: "Fuel cost ($ per MMBTU, 0 to skip the cost)", kind: "number" },
     { key: "hours_per_year", label: "Operating hours per year", kind: "number", default: 8000 },
   ],
   outputs: [
     { key: "m", id: "dsd-out-m", label: "Mixed incoming temperature", value: (r) => fmt(r.mixed_temp_f, 0) + " F, to be raised to " + fmt(r.da_saturation_temp_f, 0) + " F" },
     { key: "s", id: "dsd-out-s", label: "Heating steam required", value: (r) => fmt(r.heating_steam_lb_hr, 0) + " lb/hr, " + fmt(r.heating_steam_pct, 1) + "% of throughput -- a real boiler load most steam balances omit" },
     { key: "c", id: "dsd-out-c", label: "More condensate return", value: (r) => "at " + fmt(r.alt_condensate_fraction * 100, 0) + "% return the mixture is " + fmt(r.alt_mixed_temp_f, 0) + " F and the demand " + fmt(r.alt_heating_steam_lb_hr, 0) + " lb/hr -- " + fmt(r.steam_saved_lb_hr, 0) + " lb/hr saved" },
-    { key: "a", id: "dsd-out-a", label: "That saving is worth", value: (r) => "$" + fmt(r.condensate_return_annual_saving, 0) + " a year, valuing steam at " + fmt(r.fuel_per_lb_steam_btu, 0) + " BTU of fuel a pound from feedwater already at saturation" },
-    { key: "v", id: "dsd-out-v", label: "The vent", value: (r) => fmt(r.vent_steam_lb_hr, 0) + " lb/hr, $" + fmt(r.vent_annual_cost, 0) + " a year -- " + r.vent_verdict },
+    { key: "a", id: "dsd-out-a", label: "That saving is worth", value: (r) => (r.condensate_return_annual_saving === null ? "no fuel cost entered, so no dollar figure -- steam is worth " : "$" + fmt(r.condensate_return_annual_saving, 0) + " a year, valuing steam at ") + fmt(r.fuel_per_lb_steam_btu, 0) + " BTU of fuel a pound from feedwater already at saturation" },
+    { key: "v", id: "dsd-out-v", label: "The vent", value: (r) => fmt(r.vent_steam_lb_hr, 0) + " lb/hr" + (r.vent_annual_cost === null ? "" : ", $" + fmt(r.vent_annual_cost, 0) + " a year") + " -- " + r.vent_verdict },
     { key: "n", id: "dsd-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computeDeaeratorSteamDemand,

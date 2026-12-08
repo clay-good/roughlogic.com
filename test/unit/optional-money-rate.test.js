@@ -31,6 +31,12 @@ const TILES = {
   "compressed-air-power": ["rate_kwh", ["annual_cost"]],
   "air-pressure-setpoint-savings": ["rate_kwh", ["annual_savings"]],
   "heat-pump-seasonal-energy": ["rate_kwh", ["hp_cost", "resistance_cost"]],
+  "thermal-screen-energy-saving": ["screen_cost_per_sqft", ["screen_cost", "payback_years"]],
+  "deaerator-steam-demand": ["fuel_cost_per_mmbtu", ["condensate_return_annual_saving", "vent_annual_cost"]],
+  "spray-booth-airflow": ["price_per_therm", ["cost_per_hour", "annual_cost", "bake_cost_per_cycle", "bake_annual_cost"]],
+  "landfill-airspace-density": ["airspace_value_per_cy", ["airspace_saved_value"]],
+  "fryer-oil-turnover": ["oil_price_per_lb", ["annual_cost"]],
+  "covers-per-labor-hour": ["labor_cost", ["labor_cost_pct", "labor_per_cover"]],
 };
 
 // The same pattern in the two tiles whose renderer is hand-written: the agent
@@ -39,6 +45,8 @@ const TILES = {
 const BESPOKE = {
   "motor-efficiency-upgrade-savings": ["rate_kwh", ["annual_saving"]],
   "vfd-energy-savings": ["rate_kwh", ["saved_usd"]],
+  "ev-charge-cost": ["electricity_rate", ["cost", "cost_per_stored_kwh", "cost_per_mile"]],
+  "economic-conductor-sizing": ["upsize_cost", ["payback_yr"]],
 };
 
 for (const [id, [rateKey, costKeys]] of Object.entries(TILES)) {
@@ -61,7 +69,7 @@ for (const [id, [rateKey, costKeys]] of Object.entries(TILES)) {
 
     // The label has to tell the asker the box is skippable, or they will guess a rate.
     const field = (d.inputs || []).find((f) => f.key === rateKey) || {};
-    assert.match(String(field.label || ""), /0 (?:to|=) skip the cost/, `${id}: ${rateKey}'s label must say the box can be skipped`);
+    assert.match(String(field.label || ""), /0 (?:to|=) skip the \w+/, `${id}: ${rateKey}'s label must say the box can be skipped`);
   });
 }
 
@@ -76,6 +84,6 @@ for (const [id, [rateKey, costKeys]] of Object.entries(BESPOKE)) {
       assert.equal(out.result[key], null, `${id}: ${key} must be null with no rate, not a figure`);
     }
     const field = (d.inputs || []).find((f) => f.key === rateKey) || {};
-    assert.match(String(field.label || ""), /0 = skip the cost/, `${id}: ${rateKey}'s label must say the box can be skipped`);
+    assert.match(String(field.label || ""), /0 (?:to|=) skip the \w+/, `${id}: ${rateKey}'s label must say the box can be skipped`);
   });
 }

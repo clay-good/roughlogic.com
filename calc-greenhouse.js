@@ -668,7 +668,8 @@ export function computeThermalScreenEnergySaving({ house_width_ft = 0, house_len
   const fuel_saved_btu = heat_saved_btu / (plant_efficiency_pct / 100);
   const therms_saved = fuel_saved_btu / BTU_PER_THERM;
   const annual_saving = therms_saved * fuel_price_per_therm;
-  const screen_cost = floor_area_sqft * screen_cost_per_sqft;
+  // No installed cost, no payback -- a zero cost reads as an instant payback (2026-12-08).
+  const screen_cost = screen_cost_per_sqft > 0 ? floor_area_sqft * screen_cost_per_sqft : null;
   return {
     floor_area_sqft, gable_area_sqft, sidewall_area_sqft, roof_area_sqft, envelope_sqft,
     envelope_to_floor_ratio: envelope_sqft / floor_area_sqft,
@@ -676,7 +677,7 @@ export function computeThermalScreenEnergySaving({ house_width_ft = 0, house_len
     base_ua, screened_ua, season_hours,
     heat_saved_btu, fuel_saved_btu, therms_saved,
     annual_saving, screen_cost,
-    payback_years: screen_cost / annual_saving,
+    payback_years: screen_cost === null ? null : screen_cost / annual_saving,
     note: "A greenhouse envelope is roughly twice its floor area, which is the reason the heating bill looks nothing like a building's, and the roof is about half of it. The number that does NOT appear in this payback is the light: holding the screen closed two extra hours on a December morning to protect the saving removes those hours from a daily light integral already below the crop target, and the crop pays for the fuel. Open on a LIGHT LEVEL, not on a clock. The screen manufacturer's published UA reduction on the installed configuration, and the site's own fuel and weather records, govern.",
   };
 }
@@ -697,7 +698,7 @@ GREENHOUSE_RENDERERS["thermal-screen-energy-saving"] = _simpleRenderer({
     { key: "night_temp_difference_f", label: "Average night difference (deg F)" },
     { key: "plant_efficiency_pct", label: "Heating plant efficiency (%)", attrs: { step: "any", min: "0", max: "100" } },
     { key: "fuel_price_per_therm", label: "Fuel price ($/therm)" , attrs: { min: "0" } },
-    { key: "screen_cost_per_sqft", label: "Installed screen cost ($/sq ft of floor)" , attrs: { min: "0" } },
+    { key: "screen_cost_per_sqft", label: "Installed screen cost ($/sq ft of floor, 0 to skip the payback)" , attrs: { min: "0" } },
   ],
   outputs: [
     { key: "envelope_sqft", id: "tse-env", label: "Envelope area", unit: "sq ft", value: (r) => fmt(r.envelope_sqft, 0) + " sq ft -- " + fmt(r.envelope_to_floor_ratio, 2) + " times the floor, and the roof is " + fmt(r.roof_share_pct, 0) + "% of it" },
@@ -705,8 +706,8 @@ GREENHOUSE_RENDERERS["thermal-screen-energy-saving"] = _simpleRenderer({
     { key: "screened_ua", id: "tse-uas", label: "UA, screen deployed", value: (r) => fmt(r.screened_ua, 0) + " Btu/h-deg F" },
     { key: "heat_saved_btu", id: "tse-heat", label: "Seasonal heat saved", value: (r) => fmt(r.heat_saved_btu / 1e6, 1) + " million Btu at the house over " + fmt(r.season_hours, 0) + " deployed hours" },
     { key: "therms_saved", id: "tse-fuel", label: "Fuel saved", value: (r) => fmt(r.therms_saved, 0) + " " + (fmt(r.therms_saved, 0) === "1" ? "therm" : "therms") },
-    { key: "annual_saving", id: "tse-save", label: "Annual saving", value: (r) => "$" + fmt(r.annual_saving, 0) + " against an installed $" + fmt(r.screen_cost, 0) },
-    { key: "payback_years", id: "tse-pay", label: "Simple payback", unit: "years", value: (r) => fmt(r.payback_years, 2) + " years" },
+    { key: "annual_saving", id: "tse-save", label: "Annual saving", value: (r) => "$" + fmt(r.annual_saving, 0) + (r.screen_cost === null ? " (no installed cost entered)" : " against an installed $" + fmt(r.screen_cost, 0)) },
+    { key: "payback_years", id: "tse-pay", label: "Simple payback", unit: "years", value: (r) => r.payback_years === null ? "(enter the installed screen cost)" : fmt(r.payback_years, 2) + " years" },
     { key: "note", id: "tse-note", label: "Use", value: (r) => r.note },
   ],
   compute: computeThermalScreenEnergySaving,
