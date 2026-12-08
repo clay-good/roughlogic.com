@@ -42,3 +42,14 @@ test("query-fill: a temperature box labelled °F refuses a weight", () => {
   const rows = [{ d: "thaw_point_f", l: "Thaw point", k: "number", u: "degf" }];
   assert.deepEqual(queryFill("how long to thaw a 20 lb turkey", rows).filled, {});
 });
+
+test("field-units: a unit with a note after its parenthesis is still the unit", async () => {
+  const { unitFromLabel } = await import("../../field-units.js");
+  assert.equal(unitFromLabel("Wind span (ft) -- half the span each side"), "ft");
+  assert.equal(unitFromLabel("Per-cup capacity (lb): holding capacity"), "lb");
+  assert.equal(unitFromLabel("Hoist STALL load (lb, 0 if unknown; 1926.451(a)(2) checks 1.5x it)"), "lb");
+  assert.equal(unitFromLabel("Unbraced length lu (in) - Ke is applied below"), "in");
+  // A single letter stays unread: "(g)" is gravity, "(A)" a table clause.
+  assert.equal(unitFromLabel("SD1, 1-second (g) -- optional"), null);
+  assert.equal(unitFromLabel("Largest motor (W) [+25% adder]"), null);
+});

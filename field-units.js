@@ -196,6 +196,13 @@ const WHOLE_LABEL_UNITS = new Set(["awg", "hp", "horsepower", "cfm", "gpm", "rpm
 export function unitFromLabel(label) {
   const inner = trailingParen(label);
   if (inner === null) {
+    // A unit with a note after it: "Wind span (ft) -- half the span", "Per-cup
+    // capacity (lb): holding capacity", "(lb, 0 if unknown; 1926.451(a)(2)
+    // ...)". Never a single letter, which "(g)" and "(A)" make ambiguous
+    // (2026-12-08: 12 boxes read no unit and took any number).
+    const m = String(label || "").match(/\(([^()]*?)\)\s*(?:-{1,2}|\u2013|\u2014|:|\[)/) || String(label || "").match(/\(\s*([^(),;:]+?)\s*[,;]/);
+    const head = m ? tidy(m[1].split(/[,;:]/)[0]) : "";
+    if (head.length > 1 && canonicalUnit(head)) return canonicalUnit(head);
     const whole = tidy(label);
     return WHOLE_LABEL_UNITS.has(whole) ? canonicalUnit(whole) : null;
   }
