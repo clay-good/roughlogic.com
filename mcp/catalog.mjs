@@ -2036,15 +2036,22 @@ export async function answerQuery({ query } = {}) {
   // is never what chose it.
   {
     const numberRows = rows.filter((r) => r.k === "number" || r.k === undefined);
-    const nums = q.replace(/\b\d+(?:\.\d+)?\s*(?:th|st|nd|rd)\b/gi, " ").match(/-?(?:\d+\.?\d*|\.\d+)/g) || [];
+    // "what is 3/8 as a decimal": a written fraction is one number (2026-12-08).
+    let frac = null;
+    const qn = q.replace(/\b(?:(\d+)[\s-]+)?(\d+)\/(\d+)\b/, (m, w, a, b) => {
+      if (Number(b) === 0) return m;
+      frac = m;
+      return String(Number(((w ? Number(w) : 0) + Number(a) / Number(b)).toPrecision(12)));
+    });
+    const nums = qn.replace(/\b\d+(?:\.\d+)?\s*(?:th|st|nd|rd)\b/gi, " ").match(/-?(?:\d+\.?\d*|\.\d+)/g) || [];
     const { canonicalUnit } = await import(new URL("../field-units.js", import.meta.url).href);
-    const next = nums.length === 1 ? (q.slice(q.indexOf(nums[0]) + nums[0].length).match(/^\s*([a-z]+)/i) || [])[1] : null;
+    const next = nums.length === 1 ? (qn.slice(qn.indexOf(nums[0]) + nums[0].length).match(/^\s*([a-z]+)/i) || [])[1] : null;
     // ...and only a bare one: "11 hour driving limit" is a value the fill
     // already refused for the one box (an hours-of-service veto).
     if (!Object.keys(filled).length && numberRows.length === 1 && nums.length === 1 && !(next && canonicalUnit(next)) &&
         (queryNamesTile(q, top.name) || queryIsCuratedAliasFor(q, top.id, (await load()).aliases))) {
       filled[numberRows[0].d] = nums[0];
-      const at = unmatched.findIndex((u) => String(u).startsWith(nums[0]));
+      const at = unmatched.findIndex((u) => String(u).startsWith(nums[0]) || (frac && String(u).includes(frac.split(/[\s-]+/).pop())));
       if (at >= 0) unmatched.splice(at, 1);
     }
   }

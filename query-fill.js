@@ -451,6 +451,19 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)(?:\s*(?:ft|feet|foot|'))?(?=\s+(?:sheets?|panels?)\b)/gi,
       (m, a, b) => `${a} ft wide, ${b} ft long`);
   }
+  // "sides 3, 4 and 5" on Side a / Side b / Side c: a list in label order
+  // (2026-12-08: triangle-sss went NO_VALUES).
+  const series = new Map();
+  for (const r of numberRows) {
+    const m = /^([a-z]+) ([a-z])$/i.exec(r.l || "");
+    if (m) series.set(m[1].toLowerCase(), [...(series.get(m[1].toLowerCase()) || []), r.l]);
+  }
+  for (const [lead, labels] of series) {
+    if (labels.length < 2) continue;
+    const n = "(\\d+(?:\\.\\d+)?(?:\\s*(?:ft|feet|in|inches|m|cm|mm)\\b)?)";
+    const re = new RegExp("\\b" + lead + "s?\\b(?:\\s+(?:of|are|is))?[\\s:=]+" + n + Array(labels.length - 1).fill("(?:\\s*,\\s*|\\s+)(?:and\\s+)?" + n).join("") + "(?![\\d.])", "i");
+    query = String(query).replace(re, (m, ...g) => labels.map((l, i) => l + " " + g[i]).join(", "));
+  }
   // "$100 a month" is a rate to the $ rule, which leaves it unread; on a tile
   // with a monthly dollar field it is that field's amount (2026-12-08).
   if (numberRows.some((r) => rowUnit(r) === "usd" && /\b(monthly|per\s+month)\b/i.test(r.l || ""))) {
@@ -615,6 +628,12 @@ export function queryFill(query, rows, opts) {
     const u = q.unit ? String(q.unit).toLowerCase() : "";
     const w = (u === "sq" || u === "cu") && text.slice(q.end).match(/^\s+[a-z]+\b/);
     if (w) q.end += w[0].length;
+    // "base 10 height 6": the bare 10 took "height" as its unit and its span,
+    // leaving the 6 nameless (2026-12-08). A measured field's name is not a
+    // unit, so the span stops at the number.
+    if (u && !canonicalUnit(u) && /^\s*\d/.test(text.slice(q.end)) && numberRows.some((r) => rowUnit(r) && String(r.l || "").toLowerCase() === u)) {
+      q.end = q.index + text.slice(q.index).match(/^[\d.,]+/)[0].length;
+    }
   }
   for (const q of quantities) {
     if (/nominal (?:width|depth)\s*$/.test(text.slice(0, q.index))) q.lumber = true;
