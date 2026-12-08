@@ -439,6 +439,16 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)(?:\s*(?:ft|feet|foot|'))?(?=\s+(?:sheets?|panels?)\b)/gi,
       (m, a, b) => `${a} ft wide, ${b} ft long`);
   }
+  // "$100 a month" is a rate to the $ rule, which leaves it unread; on a tile
+  // with a monthly dollar field it is that field's amount (2026-12-08).
+  if (numberRows.some((r) => rowUnit(r) === "usd" && /\b(monthly|per\s+month)\b/i.test(r.l || ""))) {
+    query = String(query).replace(/\$\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?:a|per|each|every|\/)\s*(?:month|mo)\b/gi,
+      (m, n) => `${n.replace(/,/g, "")} usd each month`);
+  }
+  // "compounded annually" names the option "annual" (2026-12-08: it was left
+  // at the monthly default). Only where a select offers that option.
+  const offers = (v) => rows.some((r) => r.k === "select" && Array.isArray(r.o) && r.o.includes(v));
+  if (offers("annual")) query = String(query).replace(/\b(semi-?)?(?:annually|yearly)\b/gi, (m, semi) => (semi && offers("semiannual") ? "semiannual" : "annual"));
   let text = rewriteQuery(query, protect, skip);
   // "3/4 plywood": a thickness written before the panel material, in inches,
   // on a tile with a panel thickness in inches (2026-12-08).
@@ -1508,6 +1518,15 @@ export function queryFill(query, rows, opts) {
         !/\b(walls?|ceilings?|windows?|glass|glazing|roofs?|doors?)\b/i.test(text)) {
       const floor = candidates.filter((r) => termsByRow.get(r.d).has("floor"));
       if (floor.length === 1) candidates = floor;
+    }
+    // A lump sum beside a per-period amount: "$5,000 at 5% for 10 years" is
+    // the starting amount, not the monthly addition, when nothing beside the
+    // number says it recurs (2026-12-08: compound interest left it unread).
+    if (candidates.length > 1 && qtyUnit === "usd" &&
+        !/^\s*(?:a|an|per|each|every|\/)?\s*(?:month|monthly|mo|week|weekly|year|yearly|yr|annual|annually|period)\b/i.test(text.slice(qty.end))) {
+      const PERIODIC = /\b(monthly|weekly|annual|yearly|per\s+(?:month|week|year|period|payment)|each\s+(?:month|year|period)|payment)\b/i;
+      const lump = candidates.filter((r) => !PERIODIC.test(r.l || ""));
+      if (lump.length === 1 && lump.length < candidates.length) candidates = lump;
     }
     if (candidates.length !== 1) return;
     // A conversion is the weakest fill there is, so the words right beside the

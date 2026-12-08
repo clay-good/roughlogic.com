@@ -129,7 +129,7 @@ function cannotAnswer(base, trimmed) {
   return false;
 }
 
-async function requiredKeys(id, rows, blank = 0) {
+async function requiredKeys(id, rows, blank = 0, labels = {}) {
   const out = new Set();
   let example = null;
   try {
@@ -172,7 +172,12 @@ async function requiredKeys(id, rows, blank = 0) {
       // with MISSING_INPUTS asking whether primer was needed. Surfaced the
       // moment checkboxes gained schemas: before that they were unindexed and
       // this never arose.
-      const bad = row.k === "checkbox"
+      // A field whose own label says zero means none ("Monthly addition ($, 0
+      // for none)") is answered by zero: the output it feeds going to zero is
+      // the answer, as with a checkbox. Compound interest asked "$5,000 at 5%
+      // for 10 years" for a monthly addition (2026-12-08).
+      const zeroIsNone = /\b0\s*(?:for|=|if|means)\s*(?:none|no\b)/i.test(String(labels[row.d] || ""));
+      const bad = row.k === "checkbox" || zeroIsNone
         ? (!result.result || typeof result.result !== "object" || Boolean(result.result.error))
         : cannotAnswer(base.result, result.result);
       if (bad) out.add(row.d);
@@ -266,14 +271,14 @@ for (const tool of TOOLS) {
     keys.add(r.d);
   }
   // spec-v1342: mark the fields the tile cannot answer without.
-  const required = await requiredKeys(tool.id, rows);
+  const required = await requiredKeys(tool.id, rows, 0, labels);
   for (const r of rows) if (required.has(r.d)) r.r = 1;
   // The agent door sends an unfilled number as null, not 0 (mcp/catalog.mjs,
   // coerceForCompute), and many computes treat the two differently: a declared
   // default applies to null in some and 0 is refused in others. `n` records the
   // door's own answer where it differs from `r` (2026-11-16): 1 = the door must
   // ask for it, 0 = the door may leave it to the default.
-  const requiredNull = await requiredKeys(tool.id, rows, null);
+  const requiredNull = await requiredKeys(tool.id, rows, null, labels);
   for (const r of rows) {
     const rn = requiredNull.has(r.d);
     if (rn !== required.has(r.d)) r.n = rn ? 1 : 0;
