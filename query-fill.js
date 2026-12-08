@@ -578,6 +578,25 @@ export function queryFill(query, rows, opts) {
       if (opt && !r.o.includes(digit)) query = String(query).replace(new RegExp(`\\b${digit}[\\s-]*(?:phase|ph)\\b`, "gi"), opt === word ? `${word} phase` : opt);
     }
   }
+  // "from 2500 to 3200 ppm" beside a Current and a Target box in that unit is
+  // those two: "pool from 2500" had filled the pool volume (2026-12-08).
+  String(query).replace(/\bfrom\s+(\d+(?:\.\d+)?)\s*(?:[a-z%]+\s+)?to\s+(\d+(?:\.\d+)?)\s*([a-z%]+)/gi, (m, a, b, u) => {
+    const cu = canonicalUnit(u);
+    const pick = (re) => (cu ? numberRows.filter((r) => re.test(r.l || "") && rowUnit(r) && unitsCompatible(cu, rowUnit(r))) : []);
+    const cur = pick(/^(current|existing|starting|start|initial)\b/i), tgt = pick(/^(target|desired|goal)\b/i);
+    if (cur.length === 1 && tgt.length === 1) query = String(query).replace(m, `${cur[0].l} ${a} ${u}, ${tgt[0].l} ${b} ${u}`);
+    return m;
+  });
+  // "to 3200 ppm" on a tile with one Target box in that unit and a Current
+  // one beside it (2026-12-08: pool-salt-dose left the target unread).
+  if (!/\bfrom\b/i.test(String(query))) {
+    String(query).replace(/\bto\s+(\d+(?:\.\d+)?)\s*([a-z%]+)/gi, (m, n, u) => {
+      const cu = canonicalUnit(u);
+      const tgt = cu && numberRows.filter((r) => /^target\b/i.test(r.l || "") && rowUnit(r) && unitsCompatible(cu, rowUnit(r)));
+      if (tgt && tgt.length === 1) query = String(query).replace(m, `${tgt[0].l} ${n} ${u}`);
+      return m;
+    });
+  }
   // "a 2 ton system" on a tile whose one Tons box carries no unit: a cooling
   // ton, written before its name (2026-12-08: cfm-per-ton read nothing).
   const tonRows = numberRows.filter((r) => !rowUnit(r) && /\btons?\b/i.test(r.l || ""));
@@ -1077,7 +1096,8 @@ export function queryFill(query, rows, opts) {
                     // A bathroom or kitchen floor is the same (2026-12-08: "tiles for a
                     // 10x12 bathroom floor" left the area empty).
                     (/^\s+(?:room|kitchen|bathroom|bedroom|basement|garage|laundry|hallway)s?$/.test(m[4]) && /\b(carpet|flooring|floor|laminate|vinyl|hardwood|underlayment|tiles?|tiling)\b/.test(text))) &&
-                   !/\b(walls?|ceilings?|paint|primer)\b/.test(text)) {
+                   // A flat ceiling's tiles cover the room's plan too (2026-12-08).
+                   !/\b(walls?|paint|primer)\b/.test(text) && (!/\bceilings?\b/.test(text) || /\bceiling\s+(?:tiles?|panels?|grid)\b/.test(text))) {
           // A room's plan is its floor, but a question about a room may be about
           // its walls ("paint for a 12 by 12 room"): only a work surface fills
           // a single area field.
@@ -1920,6 +1940,15 @@ export function queryFill(query, rows, opts) {
     // exactly do same-family fields compete, and then one must win alone.
     const exact = compatible.filter((r) => sameUnit(rowUnit(r), qtyUnit));
     let candidates = exact.length ? exact : compatible;
+    // The noun right after the number names one of them: "a 6000 lb trailer"
+    // is the trailer's weight among several weights (2026-12-08).
+    if (candidates.length > 1) {
+      const nw = text.slice(qty.end).toLowerCase().match(/^\s+([a-z]{4,})\b/);
+      if (nw && !TERM_STOPWORDS.has(nw[1])) {
+        const named = candidates.filter((r) => termsByRow.get(r.d).has(nw[1]) || termsByRow.get(r.d).has(nw[1].replace(/s$/, "")));
+        if (named.length === 1) candidates = named;
+      }
+    }
     // An unnamed area beside several area fields is the floor's, when exactly
     // one field says floor and the question names no other surface: "tons of
     // ac for 2000 square feet" left Manual J's floor area empty (2026-12-08).
