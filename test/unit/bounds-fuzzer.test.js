@@ -63016,3 +63016,11 @@ test("bounds: spec-v2026 computeAtticInsulationRValue pins zone 4A/4B R60 and th
     assert.ok("error" in _air2026(bad), JSON.stringify(bad));
   }
 });
+
+import { computeRoundBaleWeight as _rbw2027 } from "../../calc-agriculture.js";
+test("bounds: spec-v2027 computeRoundBaleWeight pins the 4 x 5 bale and the error seams", () => {
+  assert.ok(Math.abs(_rbw2027({}).bale_dm_lb - 100 * Math.PI * 2.5) < 1e-9);
+  for (const bad of [{ width_ft: 0 }, { width_ft: 11 }, { diameter_ft: 0 }, { diameter_ft: 11 }, { dm_density_pcf: 0 }, { dm_density_pcf: 31 }, { moisture_pct: -1 }, { moisture_pct: 100 }, { bales: 0 }, { bales: 1.5 }]) {
+    assert.ok("error" in _rbw2027(bad), JSON.stringify(bad));
+  }
+});

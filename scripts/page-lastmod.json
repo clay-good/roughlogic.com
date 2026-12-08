@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "a16fe42332e48dca",
+      "sha": "0fa66e9ccaa5927b",
       "date": "2026-12-08"
     },
     "/tools/": {
-      "sha": "c33c1595babc0c4c",
+      "sha": "a98c294b096ccc08",
       "date": "2026-12-08"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "003d3c337f437676",
+      "sha": "e0cac244225e6fe0",
       "date": "2026-12-08"
     },
     "/groups/accounting/": {
-      "sha": "52612809b3e4565e",
+      "sha": "1b3c7e6e9bcb5bba",
       "date": "2026-12-08"
     },
     "/groups/agriculture/": {
-      "sha": "802454eef9722629",
+      "sha": "bc127708b225f5fc",
       "date": "2026-12-08"
     },
     "/groups/construction/": {
-      "sha": "4307b6d6cdcde2a3",
+      "sha": "733c3ebd157c1694",
       "date": "2026-12-08"
     },
     "/groups/cross-trade/": {
-      "sha": "076ec9a6044db26e",
+      "sha": "3780afe1462aee3f",
       "date": "2026-12-08"
     },
     "/groups/educators/": {
-      "sha": "005908aa9f0c9b01",
+      "sha": "009d32495a76fb5c",
       "date": "2026-12-08"
     },
     "/groups/electrical/": {
-      "sha": "1054993afa6ba2f5",
+      "sha": "9fcdf81532e48e68",
       "date": "2026-12-08"
     },
     "/groups/field/": {
-      "sha": "347ff8972c151cc0",
+      "sha": "cb6c34e10a497d28",
       "date": "2026-12-08"
     },
     "/groups/fire-ground/": {
-      "sha": "181a555ea5880db4",
+      "sha": "42cb2e1b1a687eb2",
       "date": "2026-12-08"
     },
     "/groups/historical/": {
-      "sha": "3c7624eab66667af",
+      "sha": "105cfdca10ddf69b",
       "date": "2026-12-08"
     },
     "/groups/hvac/": {
-      "sha": "82edccbc964810b6",
+      "sha": "cb4f3229208cf601",
       "date": "2026-12-08"
     },
     "/groups/kitchen/": {
-      "sha": "f6f92c9030be411b",
+      "sha": "d1c7a92335b3f4f8",
       "date": "2026-12-08"
     },
     "/groups/lab/": {
-      "sha": "3ff3b753ecb58fb0",
+      "sha": "f1ea7adf29945375",
       "date": "2026-12-08"
     },
     "/groups/mechanic/": {
-      "sha": "a4bb1c05386e2b0b",
+      "sha": "2acce0d725172dcb",
       "date": "2026-12-08"
     },
     "/groups/plumbing/": {
-      "sha": "309903014fbae7b6",
+      "sha": "3c40f60b172204c8",
       "date": "2026-12-08"
     },
     "/groups/real-estate/": {
-      "sha": "17200160b2d36d8a",
+      "sha": "2edc0ef52eb43180",
       "date": "2026-12-08"
     },
     "/groups/references/": {
-      "sha": "b03101c3f0e82d14",
+      "sha": "24626ccbf54c0e30",
       "date": "2026-12-08"
     },
     "/groups/restoration/": {
-      "sha": "739b9c509018cf24",
+      "sha": "593611630063ae21",
       "date": "2026-12-08"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "d266342887ad80e5",
+      "sha": "c3b3f4149caa6933",
       "date": "2026-12-08"
     },
     "/groups/stage/": {
-      "sha": "d6420d9874f3caba",
+      "sha": "905c08a173d811bb",
       "date": "2026-12-08"
     },
     "/groups/trucking/": {
-      "sha": "b27cd66461de738b",
+      "sha": "f479747e3834f358",
       "date": "2026-12-08"
     },
     "/groups/water/": {
-      "sha": "9b0fc293ae196474",
+      "sha": "9304b16a384ed223",
       "date": "2026-12-08"
     },
     "/tools/aav-install-check/": {
@@ -2426,8 +2426,8 @@
       "date": "2026-10-17"
     },
     "/tools/drawbar-pull/": {
-      "sha": "0e7d452470a97b3b",
-      "date": "2026-10-17"
+      "sha": "b8f1578b49ef6bb5",
+      "date": "2026-12-08"
     },
     "/tools/dredge-production-rate/": {
       "sha": "6933091d5a873cba",
@@ -3794,7 +3794,7 @@
       "date": "2026-12-08"
     },
     "/tools/hay-needed/": {
-      "sha": "48213f6b59e1bc04",
+      "sha": "69deda82cff1a640",
       "date": "2026-12-08"
     },
     "/tools/hazard-tree-stump-screen/": {
@@ -4578,8 +4578,8 @@
       "date": "2026-10-17"
     },
     "/tools/log-limb-weight/": {
-      "sha": "3606242abcc8e0e3",
-      "date": "2026-11-24"
+      "sha": "f8ff71319c9f206b",
+      "date": "2026-12-08"
     },
     "/tools/log-truck-payload/": {
       "sha": "ff4a0b8fe1d855ff",
@@ -4622,8 +4622,8 @@
       "date": "2026-10-18"
     },
     "/tools/lumber-weight/": {
-      "sha": "8e7346e3a0f7ad4e",
-      "date": "2026-11-24"
+      "sha": "acd127b00adec3c8",
+      "date": "2026-12-08"
     },
     "/tools/lumen-method/": {
       "sha": "63ae48d2eae021f3",
@@ -6748,6 +6748,10 @@
     "/tools/rough-opening-size/": {
       "sha": "e05ff7b9e6595358",
       "date": "2026-10-17"
+    },
+    "/tools/round-bale-weight/": {
+      "sha": "7648860c32b19e2d",
+      "date": "2026-12-08"
     },
     "/tools/round-to-rect-duct/": {
       "sha": "09ae1b4bb1687345",

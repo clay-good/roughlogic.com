@@ -16846,6 +16846,17 @@ export const CITATIONS = {
       { name: "Waste", value: "10 to 40% storage plus feeding loss (entered)", source: "land-grant extension feeding trials" },
       { name: "Bale dry matter", value: "bale weight x (1 - moisture)", source: "first principles" },
     ],
+  },
+  "round-bale-weight": {
+    formula: "volume = pi x (diameter / 2)^2 x width; dry matter = volume x DM density; as fed = dry matter / (1 - moisture / 100); total = as fed x bales.",
+    edition: "Penn State Extension, \"How Much Does That Bale Really Weigh? Feeding and Fertilizer Implications\", and University of Missouri Extension, \"The skinny on what your hay bales really weigh\", read 2026-12-07: round-bale volume from diameter and width; 9 lb DM per ft^3 for a loose bale to 12 for a very tight one; as fed = dry matter / (1 - moisture).",
+    freeAccess: "Free at extension.psu.edu and extension.missouri.edu.",
+    governance: GOVERNANCE.general,
+    editionNote: "Density is the uncertain input: it varies with the baler, the operator, and the crop, and is usually overestimated. Weighing a few bales on a scale settles it.",
+    assumptions: [
+      { name: "Dry-matter density", value: "9 (loose) to 12 (very tight) lb per ft^3, entered; 10 default", source: "Penn State / Missouri Extension" },
+      { name: "Bale shape", value: "a right cylinder: diameter across the round face, width along the axis", source: "first principles" },
+    ],
   },  "compost-cn-blend": {
     formula: "Q2/Q1 = N1 (R - R1)(100 - M1) / [N2 (R2 - R)(100 - M2)]; blend moisture = (Q1 M1 + Q2 M2) / (Q1 + Q2); blend C:N recomputed from the dry-matter carbon and nitrogen of each ingredient.",
     edition: "Two-ingredient compost mass balance per the Cornell Waste Management Institute composting guidance (by name), with its C:N 25-35 and moisture 50-60% targets; no edition cycle.",

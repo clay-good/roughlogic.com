@@ -2546,6 +2546,54 @@ const renderHayNeeded = _v23SimpleRenderer({
 });
 AGRICULTURE_RENDERERS["hay-needed"] = renderHayNeeded;
 
+// ===================== spec-v2027: round bale weight =====================
+// Penn State Extension ("How Much Does That Bale Really Weigh?") and University
+// of Missouri Extension: bale volume = pi x (diameter / 2)^2 x width; dry matter
+// = volume x the bale's dry-matter density, 9 lb DM/ft^3 for a loose bale to
+// 12 for a very tight one (most modern round balers make 9 to 12); the as-fed
+// weight is the dry matter / (1 - moisture).
+// dims: in { width_ft: L, diameter_ft: L, dm_density_pcf: M*L^-3, moisture_pct: dimensionless, bales: dimensionless } out: { volume_ft3: L^3, bale_dm_lb: M, bale_as_fed_lb: M, total_as_fed_lb: M, total_tons: M }
+export function computeRoundBaleWeight({ width_ft = 4, diameter_ft = 5, dm_density_pcf = 10, moisture_pct = 15, bales = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const W = Number(width_ft), D = Number(diameter_ft), rho = Number(dm_density_pcf), M = Number(moisture_pct), N = Number(bales);
+  if (!(W > 0 && W <= 10)) return { error: "Bale width must be above 0 and at most 10 ft." };
+  if (!(D > 0 && D <= 10)) return { error: "Bale diameter must be above 0 and at most 10 ft." };
+  if (!(rho > 0 && rho <= 30)) return { error: "Dry-matter density must be above 0 and at most 30 lb/ft^3 (round bales run about 9 to 12)." };
+  if (!(M >= 0 && M < 100)) return { error: "Moisture must be at least 0 and below 100%." };
+  if (!(N > 0 && N <= 100000 && Number.isInteger(N))) return { error: "Number of bales must be a whole number from 1 to 100,000." };
+  const volume_ft3 = Math.PI * (D / 2) * (D / 2) * W;
+  const bale_dm_lb = volume_ft3 * rho;
+  const bale_as_fed_lb = bale_dm_lb / (1 - M / 100);
+  const total_as_fed_lb = bale_as_fed_lb * N;
+  const total_tons = total_as_fed_lb / 2000;
+  if (![volume_ft3, bale_dm_lb, bale_as_fed_lb, total_as_fed_lb, total_tons].every(Number.isFinite)) return { error: "Bale weight math is not a finite value." };
+  return {
+    volume_ft3, bale_dm_lb, bale_as_fed_lb, total_as_fed_lb, total_tons,
+    note: "Volume = pi x (diameter / 2)^2 x width = " + fmt(volume_ft3, 1) + " ft^3; at " + fmt(rho, 1) + " lb of dry matter per ft^3 that is " + fmt(bale_dm_lb, 0) + " lb of dry matter, and at " + fmt(M, 0) + "% moisture " + fmt(bale_as_fed_lb, 0) + " lb as fed. "
+      + "Extension guidance puts a loose bale near 9 lb DM/ft^3 and a very tight one (hard to push a spear into) near 12; most people overestimate both bale size and density, so weighing a few bales on a scale is the way to know. "
+      + "Diameter is the round face; width is the length of the bale along its axis (a 4 x 5 bale is usually 4 ft wide, 5 ft across).",
+  };
+}
+export const roundBaleWeightExample = { inputs: { width_ft: 4, diameter_ft: 5, dm_density_pcf: 10, moisture_pct: 15, bales: 1 } };
+const renderRoundBaleWeight = _v23SimpleRenderer({
+  citation: "Citation: Penn State Extension, \"How Much Does That Bale Really Weigh?\", and University of Missouri Extension: volume = pi x (diameter / 2)^2 x width; dry matter = volume x 9 to 12 lb DM per ft^3 (loose to very tight); as fed = dry matter / (1 - moisture).",
+  example: roundBaleWeightExample.inputs,
+  fields: [
+    { key: "width_ft", label: "Bale width, along its axis (ft)", kind: "number", default: 4, attrs: { step: "any", min: "0", max: "10" } },
+    { key: "diameter_ft", label: "Bale diameter, across the round face (ft)", kind: "number", default: 5, attrs: { step: "any", min: "0", max: "10" } },
+    { key: "dm_density_pcf", label: "Dry-matter density (lb per ft^3: 9 loose, 10 to 11 typical, 12 very tight)", kind: "number", default: 10, attrs: { step: "any", min: "0", max: "30" } },
+    { key: "moisture_pct", label: "Hay moisture (%)", kind: "number", default: 15, attrs: { step: "any", min: "0", max: "99" } },
+    { key: "bales", label: "Number of bales", kind: "number", default: 1, attrs: { step: "1", min: "1", max: "100000" } },
+  ],
+  outputs: [
+    { key: "w", id: "rbw-out-w", label: "Bale weight", value: (r) => fmt(r.bale_as_fed_lb, 0) + " lb as fed (" + fmt(r.bale_dm_lb, 0) + " lb dry matter, " + fmt(r.volume_ft3, 1) + " ft^3)" },
+    { key: "t", id: "rbw-out-t", label: "All bales", value: (r) => fmt(r.total_as_fed_lb, 0) + " lb (" + fmt(r.total_tons, 2) + " tons) as fed" },
+    { key: "n", id: "rbw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeRoundBaleWeight,
+});
+AGRICULTURE_RENDERERS["round-bale-weight"] = renderRoundBaleWeight;
+
 // --- spec-v2014: compost-cn-blend ---
 // How much of a second ingredient to mix with a first to hit a target
 // carbon-to-nitrogen ratio, by the two-ingredient mass balance in the Cornell

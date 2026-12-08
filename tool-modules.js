@@ -1356,7 +1356,7 @@ export const TOOL_MODULES = (() => {
     // v84 sprayer nozzle / drift / field capacity
     "nozzle-flow-pressure", "spray-drift-buffer", "sprayer-field-capacity",
     // spec-v118 hay dry-matter and safe-storage weight.
-    "hay-dry-matter", "hay-needed", "compost-cn-blend",
+    "hay-dry-matter", "hay-needed", "round-bale-weight", "compost-cn-blend",
     // spec-v207..v211 landscape irrigation and planting install cluster.
     "sprinkler-precip-rate", "sprinkler-gpm-for-precip", "irrigation-zone-runtime", "drip-zone-flow",
     "plant-spacing-count", "sod-takeoff",

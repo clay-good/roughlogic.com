@@ -8929,6 +8929,26 @@
    "kind": "question"
   },
   {
+   "term": "how much does a bale of hay weigh",
+   "target": "round-bale-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a round bale weigh",
+   "target": "round-bale-weight",
+   "kind": "question"
+  },
+  {
+   "term": "4x5 round bale weight",
+   "target": "round-bale-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much compost for a garden bed",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
    "term": "how many cubic yards in a dump truck",
    "target": "dump-truck-loads",
    "kind": "question"

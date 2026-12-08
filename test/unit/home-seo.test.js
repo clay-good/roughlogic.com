@@ -61,7 +61,7 @@ test("spec-v1851: homepage uses one concise product pitch across search, social,
   const description = content("name", "description");
   assert.equal(
     description,
-    "Get fast, source-backed answers from 2,316 free calculators for electrical, plumbing, HVAC, construction, and more.",
+    "Get fast, source-backed answers from 2,317 free calculators for electrical, plumbing, HVAC, construction, and more.",
   );
   assert.equal(content("property", "og:description"), description);
   assert.equal(content("name", "twitter:description"), description);
