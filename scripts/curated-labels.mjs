@@ -58,7 +58,15 @@ export const CURATED_INPUT_LABELS = {
     i9: "9th harmonic (per unit)", i11: "11th harmonic (per unit)",
     i13: "13th harmonic (per unit)",
   },
-  "unit-converter": { to: "Convert to" },
+  // The From and To selects are built inside a nested refreshSelects(), which
+  // rebuilds them whenever the category changes, so the extractor cannot tie
+  // either to a compute parameter. "Convert to" was curated here and the unit
+  // to convert FROM was not, so the field index carried three of the tile's
+  // four inputs and the door asked for a category, a value and a unit to
+  // convert to -- then refused the question with "Unknown unit in category
+  // length", having never advertised the one box that says what the number is
+  // (2026-12-09). Both are plain unit names passed straight to the compute.
+  "unit-converter": { from: "Convert from", to: "Convert to" },
   // Shape-dispatched renderers: the tile builds its dimension boxes only after
   // a shape is chosen, and passes them to the compute through a rest element
   // (`computeArea({ shape, ...dims })`). The extractor reads a compute CALL, and

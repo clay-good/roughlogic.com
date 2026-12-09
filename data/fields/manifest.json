@@ -54,7 +54,7 @@
     {
       "file": "g.json",
       "name": "Field descriptors, g runtime shard (generated)",
-      "gzip_size_bytes": 16696
+      "gzip_size_bytes": 16706
     },
     {
       "file": "h.json",
@@ -137,7 +137,7 @@
     "e-3.json": "a58ef0e4b1aa512217017a79c31800f148f770585c6b45e07b370a6369ea2feb",
     "e-4.json": "79d4ec95eb0d6046ea84097cd780e15139fb701c8aa1b13a4b0cc4c9092b0529",
     "f.json": "f49763443ca183f70894c62dd4033c7644f26aad4214b6385837701fbd299f3c",
-    "g.json": "41a3e26140bbda9c771bb29df4c132eebdf1ffaba69098875929c828ac68c43e",
+    "g.json": "eb6f3f6ce90b4f2829d7deb96c32671b38bc34834bd0e84b989338da2ca460d1",
     "h.json": "492450310773cfd07c08de94568b08c9d15638251c728b0e70a001aa7fc85358",
     "j.json": "b2903c81218f2ccb282368561168d8ba4a142762f9635949330e838e67625f08",
     "k.json": "7bbc41fcb1224a9152cc42f7b062cce93d17fbb3869a47382e79b55455927abf",
