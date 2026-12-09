@@ -86,6 +86,12 @@ const UNIT_SPELLINGS = {
   plf: ["plf", "lb/ft"],
   klf: ["klf", "kip/ft"],
   kpa: ["kpa"],
+  pa: ["pa", "pascal", "pascals"],
+  ksf: ["ksf"],
+  ma: ["ma", "milliamp", "milliamps"],
+  ka: ["ka", "kiloamp", "kiloamps"],
+  micron: ["micron", "microns"],
+  mil: ["mil", "mils"],
   bar: ["bar"],
   inwc: ["inwc", "in wc", "in. wc", "iwc", "in w.c.", "in. w.c.", "in w.c", "in. w.c", "in wg", "in. wg", "in w.g.", "in. w.g.", "iwg"],
   // Inches of mercury, a pressure (2026-11-23: "(in Hg)" read as inches).
@@ -294,11 +300,11 @@ export function labelLead(label) {
 // Factors are "how many base units is one of this unit". Base unit is the
 // first listed in each family.
 const UNIT_FAMILIES = {
-  length: { in: 1, ft: 12, yd: 36, mi: 63360, mm: 0.0393700787, cm: 0.393700787, m: 39.3700787, km: 39370.0787 },
+  length: { in: 1, ft: 12, yd: 36, mi: 63360, mil: 0.001, micron: 0.0000393700787, mm: 0.0393700787, cm: 0.393700787, m: 39.3700787, km: 39370.0787 },
   area: { in2: 1, ft2: 144, yd2: 1296, m2: 1550.0031, acre: 6272640 },
   volume: { in3: 1, ft3: 1728, yd3: 46656, cy: 46656, gal: 231, l: 61.0237441, ml: 0.0610237441, floz: 1.8046875 },
   mass: { lb: 1, kg: 2.20462262, g: 0.00220462262, oz: 0.0625, ton: 2000, kip: 1000 },
-  pressure: { psi: 1, psig: 1, psf: 0.00694444444, ksi: 1000, kpa: 0.145037738, bar: 14.5037738, inwc: 0.0361272893, inhg: 0.491154077 },
+  pressure: { psi: 1, psig: 1, psf: 0.00694444444, ksi: 1000, kpa: 0.145037738, pa: 0.000145037738, ksf: 6.94444444, bar: 14.5037738, inwc: 0.0361272893, inhg: 0.491154077 },
   moment: { "lb-ft": 1, "kip-ft": 1000 },
   angle: { deg: 1 },
   ratio: { pct: 1 },
@@ -306,7 +312,7 @@ const UNIT_FAMILIES = {
   liquidflow: { gpm: 1, gph: 0.0166666667, gpd: 0.000694444444, mgd: 694.444444, lpm: 0.264172052 },
   airflow: { cfm: 1, cfs: 60 },
   voltage: { v: 1 },
-  current: { a: 1 },
+  current: { a: 1, ma: 0.001, ka: 1000 },
   power: { w: 1, kw: 1000, hp: 745.699872 },
   apparentpower: { va: 1, kva: 1000 },
   energy: { kwh: 1 },
