@@ -734,13 +734,19 @@ function makeNotice(text) {
 
 // --- Renderers (compact pattern) ---
 
+// A bare "(M)" on a chemistry label means MOLAR, and the field-unit reader
+// resolves a bare M to METRES, so the box was declared a length: "c1 2 ft"
+// filled it with 0.6096 and reported a tidy unit conversion into a
+// concentration (2026-12-09). Written as mol/L it reads as no unit at all,
+// which is right -- nothing here converts into a molarity -- and it says more
+// to a reader than M did. The volumes beside it, "(L)", were always correct.
 function renderDilution(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: dilution formula C1V1 = C2V2. First principles.";
   inputRegion.appendChild(makeNotice(LAB_NOTICE));
   const t = document.createElement("span"); t.textContent = "C1V1 = C2V2 (molarity)"; inputRegion.appendChild(t); attachGlossaryTooltip(t, "C1V1_C2V2");
-  const c1 = makeNumber("C1 (M, leave 0 to solve)", "dl-c1", { step: "any", min: "0" });
+  const c1 = makeNumber("C1 (mol/L, leave 0 to solve)", "dl-c1", { step: "any", min: "0" });
   const v1 = makeNumber("V1 (L, leave 0 to solve)", "dl-v1", { step: "any", min: "0" });
-  const c2 = makeNumber("C2 (M, leave 0 to solve)", "dl-c2", { step: "any", min: "0" });
+  const c2 = makeNumber("C2 (mol/L, leave 0 to solve)", "dl-c2", { step: "any", min: "0" });
   const v2 = makeNumber("V2 (L, leave 0 to solve)", "dl-v2", { step: "any", min: "0" });
   for (const f of [c1, v1, c2, v2]) inputRegion.appendChild(f.wrap);
   const out = makeOutputLine(outputRegion, "Solved", "dl-out");
@@ -1106,7 +1112,7 @@ function renderHendersonHasselbalch(inputRegion, outputRegion, citationEl) {
   const buf = makeSelect("Bundled buffer pKa (25 C)", "hh-buf", [{ value: "", label: "(custom)" }].concat(Object.entries(BUFFER_PKA).map(([k, v]) => ({ value: k, label: k + " (pKa " + v.pKa + ")" }))));
   const pKa = makeNumber("pKa", "hh-pka", { step: "any", min: "0" });
   const pH = makeNumber("Target pH", "hh-ph", { step: "any", min: "0" });
-  const cT = makeNumber("Total buffer concentration (M)", "hh-c", { step: "any", min: "0" });
+  const cT = makeNumber("Total buffer concentration (mol/L)", "hh-c", { step: "any", min: "0" });
   const vT = makeNumber("Total volume (L)", "hh-v", { step: "any", min: "0" });
   for (const f of [buf, pKa, pH, cT, vT]) inputRegion.appendChild(f.wrap);
   buf.select.addEventListener("change", () => { const v = BUFFER_PKA[buf.select.value]; if (v) pKa.input.value = v.pKa; });
