@@ -1,5 +1,5 @@
 {
- "_comment": "v10 Phase D.1 search aliases (spec-v10 \u00a76.1). One row per alias mapping a free-text term to a tile id. AUTHORING MASTER ONLY since the spec-v590 split remediation (2026-07-17): the runtime never fetches this file. scripts/build-alias-shards.mjs derives the per-group runtime shards data/search/aliases-<letter>.json from it (lazy parallel fetch on first search interaction via bindSearch / ensureAliases in app.js; --check in npm run lint gates drift), so edit THIS file and rerun the script. On exact-term match the user is routed to the target tile via the same path as a tool-name suggestion. Industry vocabulary, misspellings, abbreviations, question phrasings (spec-v590), and adjacent-question redirects only. The resolveQuery / matchAliasPrefix helpers in search-discovery.js are the canonical pure-functional resolvers (exercised by test/unit/search-discovery.test.js).",
+ "_comment": "v10 Phase D.1 search aliases (spec-v10 §6.1). One row per alias mapping a free-text term to a tile id. AUTHORING MASTER ONLY since the spec-v590 split remediation (2026-07-17): the runtime never fetches this file. scripts/build-alias-shards.mjs derives the per-group runtime shards data/search/aliases-<letter>.json from it (lazy parallel fetch on first search interaction via bindSearch / ensureAliases in app.js; --check in npm run lint gates drift), so edit THIS file and rerun the script. On exact-term match the user is routed to the target tile via the same path as a tool-name suggestion. Industry vocabulary, misspellings, abbreviations, question phrasings (spec-v590), and adjacent-question redirects only. The resolveQuery / matchAliasPrefix helpers in search-discovery.js are the canonical pure-functional resolvers (exercised by test/unit/search-discovery.test.js).",
  "_updated": "2026-09-18",
  "_schema": "Each alias row: { term: string, target: tile-id, kind: 'question' | 'industry' | 'adjacent' | 'redirect' | 'es' }. Multiple aliases may map to the same target. An 'es' row (a Spanish name or question, spec-v1976) also carries reviewed_by: the person who checked the Spanish; unreviewed drafts wait in docs/aliases-es-draft.json, which is never shipped.",
  "aliases": [
@@ -8929,6 +8929,51 @@
    "kind": "question"
   },
   {
+   "term": "how long to charge my electric car",
+   "target": "ev-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to charge my ev",
+   "target": "ev-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to charge a 12 volt battery",
+   "target": "battery-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to charge a 12v battery",
+   "target": "battery-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to charge a battery",
+   "target": "battery-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long will it take to charge my battery",
+   "target": "battery-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "battery charging time",
+   "target": "battery-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to charge an ev",
+   "target": "ev-charge-time",
+   "kind": "question"
+  },
+  {
+   "term": "how long to charge a tesla",
+   "target": "ev-charge-time",
+   "kind": "question"
+  },
+  {
    "term": "how many gallons does my pool hold",
    "target": "pool-volume",
    "kind": "question"
@@ -13280,11 +13325,6 @@
   },
   {
    "term": "charging time",
-   "target": "ev-charge-time",
-   "kind": "industry"
-  },
-  {
-   "term": "how long to charge",
    "target": "ev-charge-time",
    "kind": "industry"
   },
@@ -119114,139 +119154,229 @@
    "kind": "industry"
   },
   {
-   "term": "power usage effectiveness pue", "target": "datacenter-pue", "kind": "industry"
+   "term": "power usage effectiveness pue",
+   "target": "datacenter-pue",
+   "kind": "industry"
   },
   {
-   "term": "data center energy overhead", "target": "datacenter-pue", "kind": "industry"
+   "term": "data center energy overhead",
+   "target": "datacenter-pue",
+   "kind": "industry"
   },
   {
-   "term": "dcie data center infrastructure efficiency", "target": "datacenter-pue", "kind": "industry"
+   "term": "dcie data center infrastructure efficiency",
+   "target": "datacenter-pue",
+   "kind": "industry"
   },
   {
-   "term": "cooling overhead kw per it kw", "target": "datacenter-pue", "kind": "question"
+   "term": "cooling overhead kw per it kw",
+   "target": "datacenter-pue",
+   "kind": "question"
   },
   {
-   "term": "data center annual energy cost", "target": "datacenter-pue", "kind": "question"
+   "term": "data center annual energy cost",
+   "target": "datacenter-pue",
+   "kind": "question"
   },
   {
-   "term": "rack power density airflow", "target": "rack-power-density-airflow", "kind": "industry"
+   "term": "rack power density airflow",
+   "target": "rack-power-density-airflow",
+   "kind": "industry"
   },
   {
-   "term": "cfm per kw data center", "target": "rack-power-density-airflow", "kind": "industry"
+   "term": "cfm per kw data center",
+   "target": "rack-power-density-airflow",
+   "kind": "industry"
   },
   {
-   "term": "raised floor tile capacity rack", "target": "rack-power-density-airflow", "kind": "question"
+   "term": "raised floor tile capacity rack",
+   "target": "rack-power-density-airflow",
+   "kind": "question"
   },
   {
-   "term": "delta t across server", "target": "rack-power-density-airflow", "kind": "industry"
+   "term": "delta t across server",
+   "target": "rack-power-density-airflow",
+   "kind": "industry"
   },
   {
-   "term": "in row cooling density threshold", "target": "rack-power-density-airflow", "kind": "adjacent"
+   "term": "in row cooling density threshold",
+   "target": "rack-power-density-airflow",
+   "kind": "adjacent"
   },
   {
-   "term": "ups module sizing", "target": "ups-module-redundancy", "kind": "industry"
+   "term": "ups module sizing",
+   "target": "ups-module-redundancy",
+   "kind": "industry"
   },
   {
-   "term": "n+1 redundancy ups capacity", "target": "ups-module-redundancy", "kind": "industry"
+   "term": "n+1 redundancy ups capacity",
+   "target": "ups-module-redundancy",
+   "kind": "industry"
   },
   {
-   "term": "ups load fraction efficiency", "target": "ups-module-redundancy", "kind": "question"
+   "term": "ups load fraction efficiency",
+   "target": "ups-module-redundancy",
+   "kind": "question"
   },
   {
-   "term": "2n ups configuration", "target": "ups-module-redundancy", "kind": "industry"
+   "term": "2n ups configuration",
+   "target": "ups-module-redundancy",
+   "kind": "industry"
   },
   {
-   "term": "ups losses cooling penalty", "target": "ups-module-redundancy", "kind": "question"
+   "term": "ups losses cooling penalty",
+   "target": "ups-module-redundancy",
+   "kind": "question"
   },
   {
-   "term": "crac sensible capacity", "target": "crac-sensible-derate", "kind": "industry"
+   "term": "crac sensible capacity",
+   "target": "crac-sensible-derate",
+   "kind": "industry"
   },
   {
-   "term": "crah return temperature derate", "target": "crac-sensible-derate", "kind": "industry"
+   "term": "crah return temperature derate",
+   "target": "crac-sensible-derate",
+   "kind": "industry"
   },
   {
-   "term": "computer room air handler capacity", "target": "crac-sensible-derate", "kind": "industry"
+   "term": "computer room air handler capacity",
+   "target": "crac-sensible-derate",
+   "kind": "industry"
   },
   {
-   "term": "containment return air temperature", "target": "crac-sensible-derate", "kind": "question"
+   "term": "containment return air temperature",
+   "target": "crac-sensible-derate",
+   "kind": "question"
   },
   {
-   "term": "sensible cooling kw per cfm", "target": "crac-sensible-derate", "kind": "question"
+   "term": "sensible cooling kw per cfm",
+   "target": "crac-sensible-derate",
+   "kind": "question"
   },
   {
-   "term": "containment bypass airflow", "target": "containment-bypass-airflow", "kind": "industry"
+   "term": "containment bypass airflow",
+   "target": "containment-bypass-airflow",
+   "kind": "industry"
   },
   {
-   "term": "data center recirculation return temperature", "target": "containment-bypass-airflow", "kind": "industry"
+   "term": "data center recirculation return temperature",
+   "target": "containment-bypass-airflow",
+   "kind": "industry"
   },
   {
-   "term": "supply to it airflow ratio", "target": "containment-bypass-airflow", "kind": "question"
+   "term": "supply to it airflow ratio",
+   "target": "containment-bypass-airflow",
+   "kind": "question"
   },
   {
-   "term": "crah oversupply fan energy", "target": "containment-bypass-airflow", "kind": "question"
+   "term": "crah oversupply fan energy",
+   "target": "containment-bypass-airflow",
+   "kind": "question"
   },
   {
-   "term": "cooling redundancy airflow margin", "target": "containment-bypass-airflow", "kind": "question"
+   "term": "cooling redundancy airflow margin",
+   "target": "containment-bypass-airflow",
+   "kind": "question"
   },
   {
-   "term": "pdu branch circuit loading", "target": "pdu-branch-loading", "kind": "industry"
+   "term": "pdu branch circuit loading",
+   "target": "pdu-branch-loading",
+   "kind": "industry"
   },
   {
-   "term": "rack power strip capacity", "target": "pdu-branch-loading", "kind": "redirect"
+   "term": "rack power strip capacity",
+   "target": "pdu-branch-loading",
+   "kind": "redirect"
   },
   {
-   "term": "dual corded a b feed loading", "target": "pdu-branch-loading", "kind": "industry"
+   "term": "dual corded a b feed loading",
+   "target": "pdu-branch-loading",
+   "kind": "industry"
   },
   {
-   "term": "208v three phase rack circuit", "target": "pdu-branch-loading", "kind": "question"
+   "term": "208v three phase rack circuit",
+   "target": "pdu-branch-loading",
+   "kind": "question"
   },
   {
-   "term": "80 percent continuous load rack", "target": "pdu-branch-loading", "kind": "question"
+   "term": "80 percent continuous load rack",
+   "target": "pdu-branch-loading",
+   "kind": "question"
   },
   {
-   "term": "chilled water ride through", "target": "chilled-water-ride-through", "kind": "industry"
+   "term": "chilled water ride through",
+   "target": "chilled-water-ride-through",
+   "kind": "industry"
   },
   {
-   "term": "thermal storage data center loop", "target": "chilled-water-ride-through", "kind": "industry"
+   "term": "thermal storage data center loop",
+   "target": "chilled-water-ride-through",
+   "kind": "industry"
   },
   {
-   "term": "chiller restart time cooling gap", "target": "chilled-water-ride-through", "kind": "question"
+   "term": "chiller restart time cooling gap",
+   "target": "chilled-water-ride-through",
+   "kind": "question"
   },
   {
-   "term": "loop volume minutes of cooling", "target": "chilled-water-ride-through", "kind": "question"
+   "term": "loop volume minutes of cooling",
+   "target": "chilled-water-ride-through",
+   "kind": "question"
   },
   {
-   "term": "data center cooling continuity", "target": "chilled-water-ride-through", "kind": "adjacent"
+   "term": "data center cooling continuity",
+   "target": "chilled-water-ride-through",
+   "kind": "adjacent"
   },
   {
-   "term": "ashrae server inlet envelope", "target": "server-inlet-envelope", "kind": "industry"
+   "term": "ashrae server inlet envelope",
+   "target": "server-inlet-envelope",
+   "kind": "industry"
   },
   {
-   "term": "class a1 recommended allowable temperature", "target": "server-inlet-envelope", "kind": "industry"
+   "term": "class a1 recommended allowable temperature",
+   "target": "server-inlet-envelope",
+   "kind": "industry"
   },
   {
-   "term": "data center dew point limit", "target": "server-inlet-envelope", "kind": "question"
+   "term": "data center dew point limit",
+   "target": "server-inlet-envelope",
+   "kind": "question"
   },
   {
-   "term": "rack inlet humidity", "target": "server-inlet-envelope", "kind": "industry"
+   "term": "rack inlet humidity",
+   "target": "server-inlet-envelope",
+   "kind": "industry"
   },
   {
-   "term": "raising supply temperature data center", "target": "server-inlet-envelope", "kind": "adjacent"
+   "term": "raising supply temperature data center",
+   "target": "server-inlet-envelope",
+   "kind": "adjacent"
   },
   {
-   "term": "perforated floor tile airflow", "target": "raised-floor-tile-airflow", "kind": "industry"
+   "term": "perforated floor tile airflow",
+   "target": "raised-floor-tile-airflow",
+   "kind": "industry"
   },
   {
-   "term": "raised floor plenum pressure", "target": "raised-floor-tile-airflow", "kind": "industry"
+   "term": "raised floor plenum pressure",
+   "target": "raised-floor-tile-airflow",
+   "kind": "industry"
   },
   {
-   "term": "tile open area cfm", "target": "raised-floor-tile-airflow", "kind": "question"
+   "term": "tile open area cfm",
+   "target": "raised-floor-tile-airflow",
+   "kind": "question"
   },
   {
-   "term": "underfloor static pressure data center", "target": "raised-floor-tile-airflow", "kind": "industry"
+   "term": "underfloor static pressure data center",
+   "target": "raised-floor-tile-airflow",
+   "kind": "industry"
   },
   {
-   "term": "high flow tile grate", "target": "raised-floor-tile-airflow", "kind": "industry"
+   "term": "high flow tile grate",
+   "target": "raised-floor-tile-airflow",
+   "kind": "industry"
   },
   {
    "term": "emergency water bleach",
@@ -121338,855 +121468,855 @@
    "target": "belt-feeder-pull",
    "kind": "question"
   },
- {
-  "term": "receptacle spacing 6 ft 12 ft",
-  "target": "wall-receptacle-count",
-  "kind": "industry"
- },
- {
-  "term": "how many outlets does a bedroom need",
-  "target": "wall-receptacle-count",
-  "kind": "question"
- },
- {
-  "term": "210.52 wall space receptacles",
-  "target": "wall-receptacle-count",
-  "kind": "industry"
- },
- {
-  "term": "receptacle count for a room",
-  "target": "wall-receptacle-count",
-  "kind": "industry"
- },
- {
-  "term": "outlet every 12 feet rule",
-  "target": "wall-receptacle-count",
-  "kind": "industry"
- },
- {
-  "term": "countertop receptacle spacing 24 48",
-  "target": "countertop-receptacle-count",
-  "kind": "industry"
- },
- {
-  "term": "how many outlets for kitchen counter",
-  "target": "countertop-receptacle-count",
-  "kind": "question"
- },
- {
-  "term": "210.52(C) countertop",
-  "target": "countertop-receptacle-count",
-  "kind": "industry"
- },
- {
-  "term": "island receptacle 2023 nec",
-  "target": "countertop-receptacle-count",
-  "kind": "industry"
- },
- {
-  "term": "kitchen counter outlet count",
-  "target": "countertop-receptacle-count",
-  "kind": "industry"
- },
- {
-  "term": "segment bend conduit",
-  "target": "conduit-segment-bend",
-  "kind": "industry"
- },
- {
-  "term": "segmented 90 degree bend",
-  "target": "conduit-segment-bend",
-  "kind": "industry"
- },
- {
-  "term": "large radius conduit bend shots",
-  "target": "conduit-segment-bend",
-  "kind": "industry"
- },
- {
-  "term": "degrees per shot conduit",
-  "target": "conduit-segment-bend",
-  "kind": "industry"
- },
- {
-  "term": "developed length of a conduit bend",
-  "target": "conduit-segment-bend",
-  "kind": "industry"
- },
- {
-  "term": "concentric bends conduit",
-  "target": "conduit-concentric-bend",
-  "kind": "industry"
- },
- {
-  "term": "parallel conduit bend radius",
-  "target": "conduit-concentric-bend",
-  "kind": "industry"
- },
- {
-  "term": "bending a rack of conduits around a corner",
-  "target": "conduit-concentric-bend",
-  "kind": "question"
- },
- {
-  "term": "concentric 90 radius each conduit",
-  "target": "conduit-concentric-bend",
-  "kind": "industry"
- },
- {
-  "term": "extra length for outer conduit in a concentric bend",
-  "target": "conduit-concentric-bend",
-  "kind": "industry"
- },
- {
-  "term": "bath fan cfm",
-  "target": "bath-exhaust-fan-sizing",
-  "kind": "industry"
- },
- {
-  "term": "bathroom exhaust fan size",
-  "target": "bath-exhaust-fan-sizing",
-  "kind": "industry"
- },
- {
-  "term": "50 cfm or 80 cfm bath fan",
-  "target": "bath-exhaust-fan-sizing",
-  "kind": "industry"
- },
- {
-  "term": "kitchen exhaust 100 cfm",
-  "target": "bath-exhaust-fan-sizing",
-  "kind": "industry"
- },
- {
-  "term": "exhaust fan for a bathroom by square feet",
-  "target": "bath-exhaust-fan-sizing",
-  "kind": "question"
- },
- {
-  "term": "does this window need tempered glass",
-  "target": "safety-glazing-check",
-  "kind": "question"
- },
- {
-  "term": "safety glazing hazardous location",
-  "target": "safety-glazing-check",
-  "kind": "industry"
- },
- {
-  "term": "R308.4 tempered glass rule",
-  "target": "safety-glazing-check",
-  "kind": "industry"
- },
- {
-  "term": "glass within 24 inches of a door",
-  "target": "safety-glazing-check",
-  "kind": "industry"
- },
- {
-  "term": "tempered glass near tub or shower 60 inches",
-  "target": "safety-glazing-check",
-  "kind": "industry"
- },
- {
-  "term": "hearth extension size",
-  "target": "hearth-extension-check",
-  "kind": "industry"
- },
- {
-  "term": "how far does the hearth extend in front of the fireplace",
-  "target": "hearth-extension-check",
-  "kind": "question"
- },
- {
-  "term": "16 inch or 20 inch hearth",
-  "target": "hearth-extension-check",
-  "kind": "industry"
- },
- {
-  "term": "hearth extension 6 square feet rule",
-  "target": "hearth-extension-check",
-  "kind": "industry"
- },
- {
-  "term": "R1001.10 hearth",
-  "target": "hearth-extension-check",
-  "kind": "industry"
- },
- {
-  "term": "3 2 10 rule chimney",
-  "target": "chimney-termination-height",
-  "kind": "industry"
- },
- {
-  "term": "how tall does a chimney have to be above the roof",
-  "target": "chimney-termination-height",
-  "kind": "question"
- },
- {
-  "term": "chimney height 2 feet above within 10 feet",
-  "target": "chimney-termination-height",
-  "kind": "industry"
- },
- {
-  "term": "R1003.9 chimney termination",
-  "target": "chimney-termination-height",
-  "kind": "industry"
- },
- {
-  "term": "chimney too short for the ridge",
-  "target": "chimney-termination-height",
-  "kind": "industry"
- },
- {
-  "term": "mantel clearance above fireplace opening",
-  "target": "fireplace-clearance-check",
-  "kind": "industry"
- },
- {
-  "term": "how far above the firebox can the mantel be",
-  "target": "fireplace-clearance-check",
-  "kind": "question"
- },
- {
-  "term": "1/8 inch per inch mantel projection rule",
-  "target": "fireplace-clearance-check",
-  "kind": "industry"
- },
- {
-  "term": "combustible clearance to masonry fireplace 2 inches",
-  "target": "fireplace-clearance-check",
-  "kind": "industry"
- },
- {
-  "term": "R1001.11 fireplace clearance",
-  "target": "fireplace-clearance-check",
-  "kind": "industry"
- },
- {
-  "term": "hurricane tie uplift load",
-  "target": "truss-uplift-connector",
-  "kind": "industry"
- },
- {
-  "term": "truss uplift per end",
-  "target": "truss-uplift-connector",
-  "kind": "industry"
- },
- {
-  "term": "how much uplift does a rafter tie need",
-  "target": "truss-uplift-connector",
-  "kind": "question"
- },
- {
-  "term": "net uplift on a truss connector",
-  "target": "truss-uplift-connector",
-  "kind": "industry"
- },
- {
-  "term": "H2.5 enough for this uplift",
-  "target": "truss-uplift-connector",
-  "kind": "industry"
- },
- {
-  "term": "grade away from foundation 6 inches in 10 feet",
-  "target": "foundation-grade-slope-check",
-  "kind": "industry"
- },
- {
-  "term": "slope away from house",
-  "target": "foundation-grade-slope-check",
-  "kind": "industry"
- },
- {
-  "term": "R401.3 drainage grade",
-  "target": "foundation-grade-slope-check",
-  "kind": "industry"
- },
- {
-  "term": "patio slope away from house 2 percent",
-  "target": "foundation-grade-slope-check",
-  "kind": "industry"
- },
- {
-  "term": "how much fall in 10 feet from the foundation",
-  "target": "foundation-grade-slope-check",
-  "kind": "question"
- },
- {
-  "term": "tile layout where to start",
-  "target": "tile-layout-cut-balance",
-  "kind": "industry"
- },
- {
-  "term": "center tile or center grout line",
-  "target": "tile-layout-cut-balance",
-  "kind": "industry"
- },
- {
-  "term": "avoid sliver cuts tile",
-  "target": "tile-layout-cut-balance",
-  "kind": "industry"
- },
- {
-  "term": "tile cut width at the wall",
-  "target": "tile-layout-cut-balance",
-  "kind": "industry"
- },
- {
-  "term": "balanced tile layout calculator",
-  "target": "tile-layout-cut-balance",
-  "kind": "industry"
- },
- {
-  "term": "tile lippage allowed 1/32",
-  "target": "tile-flatness-lippage-check",
-  "kind": "industry"
- },
- {
-  "term": "floor flatness for large format tile 1/8 in 10 ft",
-  "target": "tile-flatness-lippage-check",
-  "kind": "industry"
- },
- {
-  "term": "is my floor flat enough for 24 inch tile",
-  "target": "tile-flatness-lippage-check",
-  "kind": "question"
- },
- {
-  "term": "ANSI A108.02 lippage",
-  "target": "tile-flatness-lippage-check",
-  "kind": "industry"
- },
- {
-  "term": "substrate flatness tile",
-  "target": "tile-flatness-lippage-check",
-  "kind": "industry"
- },
- {
-  "term": "shower pan mortar volume",
-  "target": "shower-pan-mortar-bed",
-  "kind": "industry"
- },
- {
-  "term": "pre slope deck mud how many bags",
-  "target": "shower-pan-mortar-bed",
-  "kind": "question"
- },
- {
-  "term": "shower floor slope 1/4 inch per foot thickness at wall",
-  "target": "shower-pan-mortar-bed",
-  "kind": "industry"
- },
- {
-  "term": "mud bed thickness shower pan",
-  "target": "shower-pan-mortar-bed",
-  "kind": "industry"
- },
- {
-  "term": "dry pack for a shower pan",
-  "target": "shower-pan-mortar-bed",
-  "kind": "industry"
- },
- {
-  "term": "calcium chloride test calculation",
-  "target": "mver-calcium-chloride",
-  "kind": "industry"
- },
- {
-  "term": "MVER from grams",
-  "target": "mver-calcium-chloride",
-  "kind": "industry"
- },
- {
-  "term": "moisture vapor emission rate lbs per 1000 sq ft",
-  "target": "mver-calcium-chloride",
-  "kind": "industry"
- },
- {
-  "term": "F1869 formula",
-  "target": "mver-calcium-chloride",
-  "kind": "industry"
- },
- {
-  "term": "is my slab dry enough for flooring calcium chloride",
-  "target": "mver-calcium-chloride",
-  "kind": "question"
- },
- {
-  "term": "work zone buffer space length",
-  "target": "work-zone-buffer-space",
-  "kind": "industry"
- },
- {
-  "term": "longitudinal buffer mutcd table 6B-2",
-  "target": "work-zone-buffer-space",
-  "kind": "industry"
- },
- {
-  "term": "stopping sight distance buffer lane closure",
-  "target": "work-zone-buffer-space",
-  "kind": "industry"
- },
- {
-  "term": "drum spacing in a work zone 2 times speed",
-  "target": "work-zone-buffer-space",
-  "kind": "industry"
- },
- {
-  "term": "how long is the activity area lane closure",
-  "target": "work-zone-buffer-space",
-  "kind": "question"
- },
- {
-  "term": "how many studs for a wall",
-  "target": "wood-stud-wall-takeoff",
-  "kind": "question"
- },
- {
-  "term": "stud count 16 on center",
-  "target": "wood-stud-wall-takeoff",
-  "kind": "industry"
- },
- {
-  "term": "wood stud wall takeoff",
-  "target": "wood-stud-wall-takeoff",
-  "kind": "industry"
- },
- {
-  "term": "studs and plates for a wall",
-  "target": "wood-stud-wall-takeoff",
-  "kind": "industry"
- },
- {
-  "term": "framing lumber for a wall 2x4 studs",
-  "target": "wood-stud-wall-takeoff",
-  "kind": "industry"
- },
- {
-  "term": "how many bundles of shingles for a roof",
-  "target": "roofing-squares",
-  "kind": "question"
- },
- {
-  "term": "shingle bundles",
-  "target": "roofing-squares",
-  "kind": "industry"
- },
- {
-  "term": "btu to heat a room",
-  "target": "manual-j-heating",
-  "kind": "question"
- },
- {
-  "term": "how many btu to heat a house",
-  "target": "manual-j-heating",
-  "kind": "question"
- },
- {
-  "term": "how many tiles for a floor",
-  "target": "tile-count",
-  "kind": "question"
- },
- {
-  "term": "tile for a floor",
-  "target": "tile-count",
-  "kind": "industry"
- },
- {
-  "term": "how much mulch do i need",
-  "target": "mulch-topsoil-volume",
-  "kind": "question"
- },
- {
-  "term": "pipe size for gpm",
-  "target": "pipe-velocity",
-  "kind": "question"
- },
- {
-  "term": "bundles of shingles",
-  "target": "roofing-squares",
-  "kind": "industry"
- },
- {
-  "term": "btu to heat",
-  "target": "manual-j-heating",
-  "kind": "question"
- },
- {
-  "term": "tiles for a",
-  "target": "tile-count",
-  "kind": "question"
- },
- {
-  "term": "inch tiles for a floor",
-  "target": "tile-count",
-  "kind": "question"
- },
- {
-  "term": "btu to heat a room by square feet",
-  "target": "manual-j-heating",
-  "kind": "question"
- },
- {
-  "term": "mulch for",
-  "target": "mulch-topsoil-volume",
-  "kind": "question"
- },
- {
-  "term": "mulch inches deep",
-  "target": "mulch-topsoil-volume",
-  "kind": "industry"
- },
- {
-  "term": "how many studs",
-  "target": "wood-stud-wall-takeoff",
-  "kind": "question"
- },
- {
-  "term": "studs for a wall with corners and openings",
-  "target": "wood-stud-wall-takeoff",
-  "kind": "question"
- },
- {
-  "term": "mortgage payment",
-  "target": "piti",
-  "kind": "question"
- },
- {
-  "term": "markup on",
-  "target": "markup",
-  "kind": "question"
- },
- {
-  "term": "water heater size",
-  "target": "water-heater-storage-sizing",
-  "kind": "question"
- },
- {
-  "term": "gallons of paint for",
-  "target": "paint-coverage",
-  "kind": "question"
- },
- {
-  "term": "drywall screws for",
-  "target": "drywall-fastener-takeoff",
-  "kind": "question"
- },
- {
-  "term": "ac tonnage for",
-  "target": "manual-j-cooling",
-  "kind": "question"
- },
- {
-  "term": "markup percent on dollars of cost",
-  "target": "markup",
-  "kind": "question"
- },
- {
-  "term": "fertilizer for",
-  "target": "lawn-fertilizer-rate",
-  "kind": "question"
- },
- {
-  "term": "how much fertilizer for my lawn",
-  "target": "lawn-fertilizer-rate",
-  "kind": "question"
- },
- {
-  "term": "lawn fertilizer",
-  "target": "lawn-fertilizer-rate",
-  "kind": "industry"
- },
- {
-  "term": "pounds of fertilizer per 1000 sq ft",
-  "target": "lawn-fertilizer-rate",
-  "kind": "industry"
- },
- {
-  "term": "lb of nitrogen per 1000 square feet",
-  "target": "lawn-fertilizer-rate",
-  "kind": "industry"
- },
- {
-  "term": "how long to fill a pool",
-  "target": "hose-fill-time",
-  "kind": "question"
- },
- {
-  "term": "time to fill a tank",
-  "target": "water-supply-duration",
-  "kind": "question"
- },
- {
-  "term": "how long to fill",
-  "target": "hose-fill-time",
-  "kind": "question"
- },
- {
-  "term": "pipe size for",
-  "target": "pipe-velocity",
-  "kind": "question"
- },
- {
-  "term": "heat index",
-  "target": "heat-stress",
-  "kind": "industry"
- },
- {
-  "term": "wind chill",
-  "target": "wind-chill",
-  "kind": "industry"
- },
- {
-  "term": "sensible heat",
-  "target": "sensible-heat-airflow",
-  "kind": "industry"
- },
- {
-  "term": "btu per hour cfm delta t",
-  "target": "sensible-heat-airflow",
-  "kind": "industry"
- },
- {
-  "term": "1.08 x cfm x delta t",
-  "target": "sensible-heat-airflow",
-  "kind": "industry"
- },
- {
-  "term": "how much heat does the airflow carry",
-  "target": "sensible-heat-airflow",
-  "kind": "question"
- },
- {
-  "term": "cfm needed for btu",
-  "target": "sensible-heat-airflow",
-  "kind": "question"
- },
- {
-  "term": "acres in",
-  "target": "square-footage",
-  "kind": "question"
- },
- {
-  "term": "how many acres",
-  "target": "square-footage",
-  "kind": "question"
- },
- {
-  "term": "how much paint",
-  "target": "paint-coverage",
-  "kind": "question"
- },
- {
-  "term": "paint for",
-  "target": "paint-coverage",
-  "kind": "question"
- },
- {
-  "term": "how many sheets of plywood",
-  "target": "sheathing-takeoff",
-  "kind": "question"
- },
- {
-  "term": "lumber weight",
-  "target": "lumber-weight",
-  "kind": "industry"
- },
- {
-  "term": "how much does a 2x4 weigh",
-  "target": "lumber-weight",
-  "kind": "question"
- },
- {
-  "term": "how much does a 2x6 weigh",
-  "target": "lumber-weight",
-  "kind": "question"
- },
- {
-  "term": "weight of dimensional lumber",
-  "target": "lumber-weight",
-  "kind": "question"
- },
- {
-  "term": "how much does a board foot of lumber weigh",
-  "target": "lumber-weight",
-  "kind": "question"
- },
- {
-  "term": "how much does a 2x10 weigh",
-  "target": "lumber-weight",
-  "kind": "question"
- },
- {
-  "term": "weight of a sheet of plywood",
-  "target": "lumber-weight",
-  "kind": "question"
- },
- {
-  "term": "how much does lumber weigh",
-  "target": "lumber-weight",
-  "kind": "question"
- },
- {
-  "term": "green vs kiln dried lumber weight",
-  "target": "lumber-weight",
-  "kind": "question"
- },
- {
-  "term": "wood density from specific gravity",
-  "target": "lumber-weight",
-  "kind": "industry"
- },
- {
-  "term": "concrete for a",
-  "target": "concrete",
-  "kind": "question"
- },
- {
-  "term": "how many gallons in my pool",
-  "target": "pool-volume",
-  "kind": "question"
- },
- {
-  "term": "pool gallons",
-  "target": "pool-volume",
-  "kind": "question"
- },
- {
-  "term": "pool size in feet and how deep",
-  "target": "pool-volume",
-  "kind": "question"
- },
- {
-  "term": "electricity cost",
-  "target": "appliance-energy-cost",
-  "kind": "question"
- },
- {
-  "term": "cost to run",
-  "target": "appliance-energy-cost",
-  "kind": "question"
- },
- {
-  "term": "how much does it cost to run",
-  "target": "appliance-energy-cost",
-  "kind": "question"
- },
- {
-  "term": "appliance energy use",
-  "target": "appliance-energy-cost",
-  "kind": "industry"
- },
- {
-  "term": "kwh per day",
-  "target": "appliance-energy-cost",
-  "kind": "industry"
- },
- {
-  "term": "watts to kwh",
-  "target": "appliance-energy-cost",
-  "kind": "question"
- },
- {
-  "term": "carpet for",
-  "target": "carpet-takeoff",
-  "kind": "question"
- },
- {
-  "term": "how many pavers",
-  "target": "paver-patio",
-  "kind": "question"
- },
- {
-  "term": "pavers for square feet",
-  "target": "paver-patio",
-  "kind": "question"
- },
- {
-  "term": "how many joists",
-  "target": "joist-count",
-  "kind": "question"
- },
- {
-  "term": "number of deck joists at inches on center",
-  "target": "joist-hanger-count",
-  "kind": "question"
- },
- {
-  "term": "board feet in",
-  "target": "board-footage",
-  "kind": "question"
- },
- {
-  "term": "bags of thinset",
-  "target": "thinset-coverage",
-  "kind": "question"
- },
- {
-  "term": "bags of thinset for square feet",
-  "target": "thinset-coverage",
-  "kind": "question"
- },
- {
-  "term": "service size for",
-  "target": "service-load",
-  "kind": "question"
- },
- {
-  "term": "electrical service size for a house by square feet",
-  "target": "service-load",
-  "kind": "question"
- },
- {
-  "term": "rebar for",
-  "target": "rebar",
-  "kind": "question"
- },
- {
-  "term": "how much grout for",
-  "target": "tile-count",
-  "kind": "question"
- },
- {
-  "term": "how many bricks for",
-  "target": "masonry-count",
-  "kind": "question"
- },
- {
-  "term": "concrete blocks for",
-  "target": "masonry-count",
-  "kind": "question"
- },
- {
-  "term": "fence boards",
-  "target": "fence-estimate",
-  "kind": "question"
- },
- {
-  "term": "rebar for a slab inches on center",
-  "target": "rebar",
-  "kind": "question"
- },
- {
-  "term": "how much grout for square feet of tile joint",
-  "target": "tile-count",
-  "kind": "question"
- },
- {
-  "term": "how many concrete blocks for a wall feet tall",
-  "target": "masonry-count",
-  "kind": "question"
- },
- {
-  "term": "fuel needed for",
-  "target": "mileage-cost",
-  "kind": "question"
- },
- {
-  "term": "head of cattle drink",
-  "target": "livestock-water-requirement",
-  "kind": "question"
- }
+  {
+   "term": "receptacle spacing 6 ft 12 ft",
+   "target": "wall-receptacle-count",
+   "kind": "industry"
+  },
+  {
+   "term": "how many outlets does a bedroom need",
+   "target": "wall-receptacle-count",
+   "kind": "question"
+  },
+  {
+   "term": "210.52 wall space receptacles",
+   "target": "wall-receptacle-count",
+   "kind": "industry"
+  },
+  {
+   "term": "receptacle count for a room",
+   "target": "wall-receptacle-count",
+   "kind": "industry"
+  },
+  {
+   "term": "outlet every 12 feet rule",
+   "target": "wall-receptacle-count",
+   "kind": "industry"
+  },
+  {
+   "term": "countertop receptacle spacing 24 48",
+   "target": "countertop-receptacle-count",
+   "kind": "industry"
+  },
+  {
+   "term": "how many outlets for kitchen counter",
+   "target": "countertop-receptacle-count",
+   "kind": "question"
+  },
+  {
+   "term": "210.52(C) countertop",
+   "target": "countertop-receptacle-count",
+   "kind": "industry"
+  },
+  {
+   "term": "island receptacle 2023 nec",
+   "target": "countertop-receptacle-count",
+   "kind": "industry"
+  },
+  {
+   "term": "kitchen counter outlet count",
+   "target": "countertop-receptacle-count",
+   "kind": "industry"
+  },
+  {
+   "term": "segment bend conduit",
+   "target": "conduit-segment-bend",
+   "kind": "industry"
+  },
+  {
+   "term": "segmented 90 degree bend",
+   "target": "conduit-segment-bend",
+   "kind": "industry"
+  },
+  {
+   "term": "large radius conduit bend shots",
+   "target": "conduit-segment-bend",
+   "kind": "industry"
+  },
+  {
+   "term": "degrees per shot conduit",
+   "target": "conduit-segment-bend",
+   "kind": "industry"
+  },
+  {
+   "term": "developed length of a conduit bend",
+   "target": "conduit-segment-bend",
+   "kind": "industry"
+  },
+  {
+   "term": "concentric bends conduit",
+   "target": "conduit-concentric-bend",
+   "kind": "industry"
+  },
+  {
+   "term": "parallel conduit bend radius",
+   "target": "conduit-concentric-bend",
+   "kind": "industry"
+  },
+  {
+   "term": "bending a rack of conduits around a corner",
+   "target": "conduit-concentric-bend",
+   "kind": "question"
+  },
+  {
+   "term": "concentric 90 radius each conduit",
+   "target": "conduit-concentric-bend",
+   "kind": "industry"
+  },
+  {
+   "term": "extra length for outer conduit in a concentric bend",
+   "target": "conduit-concentric-bend",
+   "kind": "industry"
+  },
+  {
+   "term": "bath fan cfm",
+   "target": "bath-exhaust-fan-sizing",
+   "kind": "industry"
+  },
+  {
+   "term": "bathroom exhaust fan size",
+   "target": "bath-exhaust-fan-sizing",
+   "kind": "industry"
+  },
+  {
+   "term": "50 cfm or 80 cfm bath fan",
+   "target": "bath-exhaust-fan-sizing",
+   "kind": "industry"
+  },
+  {
+   "term": "kitchen exhaust 100 cfm",
+   "target": "bath-exhaust-fan-sizing",
+   "kind": "industry"
+  },
+  {
+   "term": "exhaust fan for a bathroom by square feet",
+   "target": "bath-exhaust-fan-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "does this window need tempered glass",
+   "target": "safety-glazing-check",
+   "kind": "question"
+  },
+  {
+   "term": "safety glazing hazardous location",
+   "target": "safety-glazing-check",
+   "kind": "industry"
+  },
+  {
+   "term": "R308.4 tempered glass rule",
+   "target": "safety-glazing-check",
+   "kind": "industry"
+  },
+  {
+   "term": "glass within 24 inches of a door",
+   "target": "safety-glazing-check",
+   "kind": "industry"
+  },
+  {
+   "term": "tempered glass near tub or shower 60 inches",
+   "target": "safety-glazing-check",
+   "kind": "industry"
+  },
+  {
+   "term": "hearth extension size",
+   "target": "hearth-extension-check",
+   "kind": "industry"
+  },
+  {
+   "term": "how far does the hearth extend in front of the fireplace",
+   "target": "hearth-extension-check",
+   "kind": "question"
+  },
+  {
+   "term": "16 inch or 20 inch hearth",
+   "target": "hearth-extension-check",
+   "kind": "industry"
+  },
+  {
+   "term": "hearth extension 6 square feet rule",
+   "target": "hearth-extension-check",
+   "kind": "industry"
+  },
+  {
+   "term": "R1001.10 hearth",
+   "target": "hearth-extension-check",
+   "kind": "industry"
+  },
+  {
+   "term": "3 2 10 rule chimney",
+   "target": "chimney-termination-height",
+   "kind": "industry"
+  },
+  {
+   "term": "how tall does a chimney have to be above the roof",
+   "target": "chimney-termination-height",
+   "kind": "question"
+  },
+  {
+   "term": "chimney height 2 feet above within 10 feet",
+   "target": "chimney-termination-height",
+   "kind": "industry"
+  },
+  {
+   "term": "R1003.9 chimney termination",
+   "target": "chimney-termination-height",
+   "kind": "industry"
+  },
+  {
+   "term": "chimney too short for the ridge",
+   "target": "chimney-termination-height",
+   "kind": "industry"
+  },
+  {
+   "term": "mantel clearance above fireplace opening",
+   "target": "fireplace-clearance-check",
+   "kind": "industry"
+  },
+  {
+   "term": "how far above the firebox can the mantel be",
+   "target": "fireplace-clearance-check",
+   "kind": "question"
+  },
+  {
+   "term": "1/8 inch per inch mantel projection rule",
+   "target": "fireplace-clearance-check",
+   "kind": "industry"
+  },
+  {
+   "term": "combustible clearance to masonry fireplace 2 inches",
+   "target": "fireplace-clearance-check",
+   "kind": "industry"
+  },
+  {
+   "term": "R1001.11 fireplace clearance",
+   "target": "fireplace-clearance-check",
+   "kind": "industry"
+  },
+  {
+   "term": "hurricane tie uplift load",
+   "target": "truss-uplift-connector",
+   "kind": "industry"
+  },
+  {
+   "term": "truss uplift per end",
+   "target": "truss-uplift-connector",
+   "kind": "industry"
+  },
+  {
+   "term": "how much uplift does a rafter tie need",
+   "target": "truss-uplift-connector",
+   "kind": "question"
+  },
+  {
+   "term": "net uplift on a truss connector",
+   "target": "truss-uplift-connector",
+   "kind": "industry"
+  },
+  {
+   "term": "H2.5 enough for this uplift",
+   "target": "truss-uplift-connector",
+   "kind": "industry"
+  },
+  {
+   "term": "grade away from foundation 6 inches in 10 feet",
+   "target": "foundation-grade-slope-check",
+   "kind": "industry"
+  },
+  {
+   "term": "slope away from house",
+   "target": "foundation-grade-slope-check",
+   "kind": "industry"
+  },
+  {
+   "term": "R401.3 drainage grade",
+   "target": "foundation-grade-slope-check",
+   "kind": "industry"
+  },
+  {
+   "term": "patio slope away from house 2 percent",
+   "target": "foundation-grade-slope-check",
+   "kind": "industry"
+  },
+  {
+   "term": "how much fall in 10 feet from the foundation",
+   "target": "foundation-grade-slope-check",
+   "kind": "question"
+  },
+  {
+   "term": "tile layout where to start",
+   "target": "tile-layout-cut-balance",
+   "kind": "industry"
+  },
+  {
+   "term": "center tile or center grout line",
+   "target": "tile-layout-cut-balance",
+   "kind": "industry"
+  },
+  {
+   "term": "avoid sliver cuts tile",
+   "target": "tile-layout-cut-balance",
+   "kind": "industry"
+  },
+  {
+   "term": "tile cut width at the wall",
+   "target": "tile-layout-cut-balance",
+   "kind": "industry"
+  },
+  {
+   "term": "balanced tile layout calculator",
+   "target": "tile-layout-cut-balance",
+   "kind": "industry"
+  },
+  {
+   "term": "tile lippage allowed 1/32",
+   "target": "tile-flatness-lippage-check",
+   "kind": "industry"
+  },
+  {
+   "term": "floor flatness for large format tile 1/8 in 10 ft",
+   "target": "tile-flatness-lippage-check",
+   "kind": "industry"
+  },
+  {
+   "term": "is my floor flat enough for 24 inch tile",
+   "target": "tile-flatness-lippage-check",
+   "kind": "question"
+  },
+  {
+   "term": "ANSI A108.02 lippage",
+   "target": "tile-flatness-lippage-check",
+   "kind": "industry"
+  },
+  {
+   "term": "substrate flatness tile",
+   "target": "tile-flatness-lippage-check",
+   "kind": "industry"
+  },
+  {
+   "term": "shower pan mortar volume",
+   "target": "shower-pan-mortar-bed",
+   "kind": "industry"
+  },
+  {
+   "term": "pre slope deck mud how many bags",
+   "target": "shower-pan-mortar-bed",
+   "kind": "question"
+  },
+  {
+   "term": "shower floor slope 1/4 inch per foot thickness at wall",
+   "target": "shower-pan-mortar-bed",
+   "kind": "industry"
+  },
+  {
+   "term": "mud bed thickness shower pan",
+   "target": "shower-pan-mortar-bed",
+   "kind": "industry"
+  },
+  {
+   "term": "dry pack for a shower pan",
+   "target": "shower-pan-mortar-bed",
+   "kind": "industry"
+  },
+  {
+   "term": "calcium chloride test calculation",
+   "target": "mver-calcium-chloride",
+   "kind": "industry"
+  },
+  {
+   "term": "MVER from grams",
+   "target": "mver-calcium-chloride",
+   "kind": "industry"
+  },
+  {
+   "term": "moisture vapor emission rate lbs per 1000 sq ft",
+   "target": "mver-calcium-chloride",
+   "kind": "industry"
+  },
+  {
+   "term": "F1869 formula",
+   "target": "mver-calcium-chloride",
+   "kind": "industry"
+  },
+  {
+   "term": "is my slab dry enough for flooring calcium chloride",
+   "target": "mver-calcium-chloride",
+   "kind": "question"
+  },
+  {
+   "term": "work zone buffer space length",
+   "target": "work-zone-buffer-space",
+   "kind": "industry"
+  },
+  {
+   "term": "longitudinal buffer mutcd table 6B-2",
+   "target": "work-zone-buffer-space",
+   "kind": "industry"
+  },
+  {
+   "term": "stopping sight distance buffer lane closure",
+   "target": "work-zone-buffer-space",
+   "kind": "industry"
+  },
+  {
+   "term": "drum spacing in a work zone 2 times speed",
+   "target": "work-zone-buffer-space",
+   "kind": "industry"
+  },
+  {
+   "term": "how long is the activity area lane closure",
+   "target": "work-zone-buffer-space",
+   "kind": "question"
+  },
+  {
+   "term": "how many studs for a wall",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "stud count 16 on center",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "industry"
+  },
+  {
+   "term": "wood stud wall takeoff",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "industry"
+  },
+  {
+   "term": "studs and plates for a wall",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "industry"
+  },
+  {
+   "term": "framing lumber for a wall 2x4 studs",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "industry"
+  },
+  {
+   "term": "how many bundles of shingles for a roof",
+   "target": "roofing-squares",
+   "kind": "question"
+  },
+  {
+   "term": "shingle bundles",
+   "target": "roofing-squares",
+   "kind": "industry"
+  },
+  {
+   "term": "btu to heat a room",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "how many btu to heat a house",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "how many tiles for a floor",
+   "target": "tile-count",
+   "kind": "question"
+  },
+  {
+   "term": "tile for a floor",
+   "target": "tile-count",
+   "kind": "industry"
+  },
+  {
+   "term": "how much mulch do i need",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "pipe size for gpm",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "bundles of shingles",
+   "target": "roofing-squares",
+   "kind": "industry"
+  },
+  {
+   "term": "btu to heat",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "tiles for a",
+   "target": "tile-count",
+   "kind": "question"
+  },
+  {
+   "term": "inch tiles for a floor",
+   "target": "tile-count",
+   "kind": "question"
+  },
+  {
+   "term": "btu to heat a room by square feet",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "mulch for",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "mulch inches deep",
+   "target": "mulch-topsoil-volume",
+   "kind": "industry"
+  },
+  {
+   "term": "how many studs",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "studs for a wall with corners and openings",
+   "target": "wood-stud-wall-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "mortgage payment",
+   "target": "piti",
+   "kind": "question"
+  },
+  {
+   "term": "markup on",
+   "target": "markup",
+   "kind": "question"
+  },
+  {
+   "term": "water heater size",
+   "target": "water-heater-storage-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "gallons of paint for",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "drywall screws for",
+   "target": "drywall-fastener-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "ac tonnage for",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
+   "term": "markup percent on dollars of cost",
+   "target": "markup",
+   "kind": "question"
+  },
+  {
+   "term": "fertilizer for",
+   "target": "lawn-fertilizer-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how much fertilizer for my lawn",
+   "target": "lawn-fertilizer-rate",
+   "kind": "question"
+  },
+  {
+   "term": "lawn fertilizer",
+   "target": "lawn-fertilizer-rate",
+   "kind": "industry"
+  },
+  {
+   "term": "pounds of fertilizer per 1000 sq ft",
+   "target": "lawn-fertilizer-rate",
+   "kind": "industry"
+  },
+  {
+   "term": "lb of nitrogen per 1000 square feet",
+   "target": "lawn-fertilizer-rate",
+   "kind": "industry"
+  },
+  {
+   "term": "how long to fill a pool",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "time to fill a tank",
+   "target": "water-supply-duration",
+   "kind": "question"
+  },
+  {
+   "term": "how long to fill",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "pipe size for",
+   "target": "pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "heat index",
+   "target": "heat-stress",
+   "kind": "industry"
+  },
+  {
+   "term": "wind chill",
+   "target": "wind-chill",
+   "kind": "industry"
+  },
+  {
+   "term": "sensible heat",
+   "target": "sensible-heat-airflow",
+   "kind": "industry"
+  },
+  {
+   "term": "btu per hour cfm delta t",
+   "target": "sensible-heat-airflow",
+   "kind": "industry"
+  },
+  {
+   "term": "1.08 x cfm x delta t",
+   "target": "sensible-heat-airflow",
+   "kind": "industry"
+  },
+  {
+   "term": "how much heat does the airflow carry",
+   "target": "sensible-heat-airflow",
+   "kind": "question"
+  },
+  {
+   "term": "cfm needed for btu",
+   "target": "sensible-heat-airflow",
+   "kind": "question"
+  },
+  {
+   "term": "acres in",
+   "target": "square-footage",
+   "kind": "question"
+  },
+  {
+   "term": "how many acres",
+   "target": "square-footage",
+   "kind": "question"
+  },
+  {
+   "term": "how much paint",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "paint for",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "how many sheets of plywood",
+   "target": "sheathing-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "lumber weight",
+   "target": "lumber-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "how much does a 2x4 weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a 2x6 weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of dimensional lumber",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a board foot of lumber weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does a 2x10 weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of a sheet of plywood",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does lumber weigh",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "green vs kiln dried lumber weight",
+   "target": "lumber-weight",
+   "kind": "question"
+  },
+  {
+   "term": "wood density from specific gravity",
+   "target": "lumber-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "concrete for a",
+   "target": "concrete",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons in my pool",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "pool gallons",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "pool size in feet and how deep",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "electricity cost",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "cost to run",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how much does it cost to run",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "appliance energy use",
+   "target": "appliance-energy-cost",
+   "kind": "industry"
+  },
+  {
+   "term": "kwh per day",
+   "target": "appliance-energy-cost",
+   "kind": "industry"
+  },
+  {
+   "term": "watts to kwh",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "carpet for",
+   "target": "carpet-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "how many pavers",
+   "target": "paver-patio",
+   "kind": "question"
+  },
+  {
+   "term": "pavers for square feet",
+   "target": "paver-patio",
+   "kind": "question"
+  },
+  {
+   "term": "how many joists",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "number of deck joists at inches on center",
+   "target": "joist-hanger-count",
+   "kind": "question"
+  },
+  {
+   "term": "board feet in",
+   "target": "board-footage",
+   "kind": "question"
+  },
+  {
+   "term": "bags of thinset",
+   "target": "thinset-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "bags of thinset for square feet",
+   "target": "thinset-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "service size for",
+   "target": "service-load",
+   "kind": "question"
+  },
+  {
+   "term": "electrical service size for a house by square feet",
+   "target": "service-load",
+   "kind": "question"
+  },
+  {
+   "term": "rebar for",
+   "target": "rebar",
+   "kind": "question"
+  },
+  {
+   "term": "how much grout for",
+   "target": "tile-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many bricks for",
+   "target": "masonry-count",
+   "kind": "question"
+  },
+  {
+   "term": "concrete blocks for",
+   "target": "masonry-count",
+   "kind": "question"
+  },
+  {
+   "term": "fence boards",
+   "target": "fence-estimate",
+   "kind": "question"
+  },
+  {
+   "term": "rebar for a slab inches on center",
+   "target": "rebar",
+   "kind": "question"
+  },
+  {
+   "term": "how much grout for square feet of tile joint",
+   "target": "tile-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many concrete blocks for a wall feet tall",
+   "target": "masonry-count",
+   "kind": "question"
+  },
+  {
+   "term": "fuel needed for",
+   "target": "mileage-cost",
+   "kind": "question"
+  },
+  {
+   "term": "head of cattle drink",
+   "target": "livestock-water-requirement",
+   "kind": "question"
+  }
  ]
 }
