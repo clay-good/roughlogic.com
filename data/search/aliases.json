@@ -8929,6 +8929,51 @@
    "kind": "question"
   },
   {
+   "term": "how many gallons does my pool hold",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "gallons in my pool",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how much water does my pool hold",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how many christmas lights on one circuit",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
+   "term": "how many lights on one circuit",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
+   "term": "how many devices on one circuit",
+   "target": "circuit-capacity-watts",
+   "kind": "question"
+  },
+  {
+   "term": "what size extension cord",
+   "target": "min-conductor-for-vd",
+   "kind": "question"
+  },
+  {
+   "term": "extension cord gauge",
+   "target": "min-conductor-for-vd",
+   "kind": "question"
+  },
+  {
+   "term": "what gauge extension cord",
+   "target": "min-conductor-for-vd",
+   "kind": "question"
+  },
+  {
    "term": "coffee to water ratio",
    "target": "coffee-brew-ratio",
    "kind": "question"
