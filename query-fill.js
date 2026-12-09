@@ -172,7 +172,10 @@ const REWRITES = [
   // Slab thickness field and the reader's four inches went unused. A slab, a
   // room and a floor are written in feet; only the lumber is in inches.
   // ...and not when a surface follows: "a 4x4 slab" is four feet by four.
-  [/\b(\d+)\s*x\s*(\d+)(?:s\b|\b)(?!\s+(?:slab|patio|pad|deck|floor|room|area|shed|porch|landing|paver|tile|brick|bathroom|kitchen|bedroom|garage|basement|yard|lawn|garden|driveway|hole|pit|sandbox|trench|bed|pond|pool|excavation|footing|attic)s?\b)/g, (m, w, d, at, str) =>
+  // ...and one word may stand between: "a 4x8 raised bed" is a bed, not a
+  // stick of wood (2026-12-08). Exactly one, so "a 2x6 for a garden bed" and
+  // "a 2x6 pressure treated deck" are still lumber.
+  [/\b(\d+)\s*x\s*(\d+)(?:s\b|\b)(?!\s+(?:[a-z]+\s+)?(?:slab|patio|pad|deck|floor|room|area|shed|porch|landing|paver|tile|brick|bathroom|kitchen|bedroom|garage|basement|yard|lawn|garden|driveway|hole|pit|sandbox|trench|bed|pond|pool|excavation|footing|attic)s?\b)/g, (m, w, d, at, str) =>
     // A wall too thick for a stick is a wall's sides: "a 10x8 wall", not a
     // "2x6 wall" (2026-12-08).
     (/^\s+walls?\b/.test(str.slice(at + m.length)) && Math.min(w, d) >= 5 ? m :
@@ -1084,8 +1087,16 @@ export function queryFill(query, rows, opts) {
     const m = text.match(PLAN);
     if (m) {
       const a = Number(m[2]), b = Number(m[3]);
+      // One word may stand between the figures and the surface they measure:
+      // "a 4x8 raised bed" is still a bed. The noun is what the tests below
+      // ask about, so the adjective is stepped over once, here (2026-12-08).
+      let m4 = m[4];
+      if (!(m4 && SURFACES.test(m4))) {
+        const adj = text.slice(m.index + m[0].length - (m[4] || "").length).match(/^\s+[a-z]+(\s+[a-z]+)\b/);
+        if (adj && SURFACES.test(adj[1])) m4 = adj[1];
+      }
       // ...or one just before it: "room 12 by 12" (2026-11-23).
-      const surface = Boolean(m[4] && SURFACES.test(m[4])) ||
+      const surface = Boolean(m4 && SURFACES.test(m4)) ||
         // A planting bed is a surface too: "a raised bed 4 by 8 by 12 in" is
       // 32 ft2 of garden a yard of topsoil has to fill (2026-11-23). Matched
       // at a word boundary, so "bedroom" still reads as the room it is.
@@ -1113,15 +1124,15 @@ export function queryFill(query, rows, opts) {
           filled[sa.d] = String(a); filled[sb.d] = String(b); done = true;
         // A width with no length beside it ("Carpet roll width") is not a
         // plan side and does not stop the area filling (2026-11-23).
-        } else if (!len.length && areas.length === 1 && m[4] &&
+        } else if (!len.length && areas.length === 1 && m4 &&
                    // A hole, pit or sandbox to fill is its plan area too (2026-12-08).
-                   (/^\s+(floor|slab|patio|deck|yard|driveway|lawn|garden|bed|pad|area|lot|walkway|sidewalk|hole|pit|sandbox|trench|pond|excavation|attic|shed)s?$/.test(m[4]) ||
-                    termsByRow.get(areas[0].d).has(m[4].trim().replace(/s$/, "")) ||
+                   (/^\s+(floor|slab|patio|deck|yard|driveway|lawn|garden|bed|pad|area|lot|walkway|sidewalk|hole|pit|sandbox|trench|pond|excavation|attic|shed)s?$/.test(m4) ||
+                    termsByRow.get(areas[0].d).has(m4.trim().replace(/s$/, "")) ||
                     // ...and so is a room's, when the question is about what
                     // covers its floor ("carpet for a 12 by 15 room", 2026-11-23).
                     // A bathroom or kitchen floor is the same (2026-12-08: "tiles for a
                     // 10x12 bathroom floor" left the area empty).
-                    (/^\s+(?:room|kitchen|bathroom|bedroom|basement|garage|laundry|hallway)s?$/.test(m[4]) && /\b(carpet|flooring|floor|laminate|vinyl|hardwood|underlayment|tiles?|tiling)\b/.test(text))) &&
+                    (/^\s+(?:room|kitchen|bathroom|bedroom|basement|garage|laundry|hallway)s?$/.test(m4) && /\b(carpet|flooring|floor|laminate|vinyl|hardwood|underlayment|tiles?|tiling)\b/.test(text))) &&
                    // A flat ceiling's tiles cover the room's plan too (2026-12-08).
                    !/\b(walls?|paint|primer)\b/.test(text) && (!/\bceilings?\b/.test(text) || /\bceiling\s+(?:tiles?|panels?|grid)\b/.test(text))) {
           // A room's plan is its floor, but a question about a room may be about
@@ -1130,7 +1141,7 @@ export function queryFill(query, rows, opts) {
           filled[areas[0].d] = String(Math.round(a * b * 1e6) / 1e6); done = true;
         // A room, garage or house beside several area boxes is the one named
         // floor ("btu to heat a 20x20 garage", Manual J, 2026-12-08).
-        } else if (!len.length && m[4] && /^\s+(?:room|kitchen|bathroom|bedroom|basement|garage|house|home|shop|addition|office)s?$/.test(m[4]) &&
+        } else if (!len.length && m4 && /^\s+(?:room|kitchen|bathroom|bedroom|basement|garage|house|home|shop|addition|office)s?$/.test(m4) &&
                    !/\b(walls?|ceilings?|paint|primer)\b/.test(text)) {
           const floor = areas.filter((r) => termsByRow.get(r.d).has("floor"));
           if (floor.length === 1) { filled[floor[0].d] = String(Math.round(a * b * 1e6) / 1e6); done = true; }

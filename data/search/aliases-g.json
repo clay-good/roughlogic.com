@@ -143,6 +143,8 @@
     {"term":"btu to tons","target":"unit-converter","kind":"question"},
     {"term":"what size well pump","target":"pump-tdh","kind":"question"},
     {"term":"hourly to salary","target":"hourly-to-salary","kind":"question"},
+    {"term":"rectangular tank","target":"room-volume","kind":"question"},
+    {"term":"square tank","target":"room-volume","kind":"question"},
     {"term":"and included angle","target":"triangle-sas","kind":"question"},
     {"term":"and the included angle","target":"triangle-sas","kind":"question"},
     {"term":"triangle with sides and included angle","target":"triangle-sas","kind":"question"},

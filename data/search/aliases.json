@@ -8929,6 +8929,21 @@
    "kind": "question"
   },
   {
+   "term": "raised bed",
+   "target": "mulch-topsoil-volume",
+   "kind": "question"
+  },
+  {
+   "term": "rectangular tank",
+   "target": "room-volume",
+   "kind": "question"
+  },
+  {
+   "term": "square tank",
+   "target": "room-volume",
+   "kind": "question"
+  },
+  {
    "term": "the superheat at",
    "target": "superheat-subcool",
    "kind": "question"
