@@ -200,7 +200,7 @@ export const motorOperatingCostExample = { inputs: { hp: 25, efficiency_pct: 93,
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 function renderMotorOperatingCost(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: first-principles input_kW = HP x 0.746 x load / efficiency, then annual kWh x rate. The 0.746 kW/HP is the mechanical-to-electrical conversion; the result is the energy-charge component only and excludes demand / time-of-use / power-factor penalties. The utility tariff governs the bill.";
-  const hp = makeNumber("Rated horsepower", "moc-hp", { step: "any", min: "0" });
+  const hp = makeNumber("Rated horsepower (hp)", "moc-hp", { step: "any", min: "0" });
   const eff = makeNumber("Full-load efficiency (%)", "moc-eff", { step: "any", min: "0", max: "100", value: "93" });
   eff.input.value = "93";
   const load = makeNumber("Average load (% of rated)", "moc-load", { step: "any", min: "0", value: "100" });
@@ -257,7 +257,7 @@ export const motorRunHoursForBudgetExample = { inputs: { hp: 25, efficiency_pct:
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 function renderMotorRunHoursForBudget(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: first-principles run-hours = budget / (input_kW x rate), input_kW = HP x 0.746 x load / efficiency. The 0.746 kW/HP is the mechanical-to-electrical conversion; the result is the energy-charge component only and excludes demand / time-of-use / power-factor penalties. The utility tariff governs the bill.";
-  const hp = makeNumber("Rated horsepower", "mrh-hp", { step: "any", min: "0" });
+  const hp = makeNumber("Rated horsepower (hp)", "mrh-hp", { step: "any", min: "0" });
   const eff = makeNumber("Full-load efficiency (%)", "mrh-eff", { step: "any", min: "0", max: "100", value: "93" });
   eff.input.value = "93";
   const load = makeNumber("Average load (% of rated)", "mrh-load", { step: "any", min: "0", value: "100" });

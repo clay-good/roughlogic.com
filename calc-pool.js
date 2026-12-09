@@ -256,7 +256,7 @@ POOL_RENDERERS["pool-pump-speed-savings"] = _simpleRenderer({
   citation: "Citation: the pump affinity laws -- flow ∝ speed, power ∝ speed³ -- with the TURNOVER held constant, so the run time extends inversely with flow and the energy per turnover is speed³/speed = speed². Half speed is ⅛ the power but 2× the hours, giving ¼ the energy, not ⅛. Equipment minimum flow (heater, salt cell, cleaner, solar) is ENTERED because it is what stops the answer being 'as slow as possible'. It does not model the pump or system curve, which pump-operating-point intersects (static head from solar or a spillway flattens it), determine the required turnover or the filter's rated flow, size a pump, or account for motor and drive efficiency changing with speed. The pump manufacturer's curve and the pool professional govern.",
   example: poolPumpSpeedSavingsExample.inputs,
   fields: [
-    { key: "pump_hp", label: "Pump nameplate horsepower (draw taken at DOE's ~1.33 kW per hp)", kind: "number", attrs: { min: "0", step: "any" } },
+    { key: "pump_hp", label: "Pump nameplate horsepower (hp, draw taken at DOE's ~1.33 kW per hp)", kind: "number", attrs: { min: "0", step: "any" } },
     { key: "full_speed_hours", label: "Full-speed run hours per day", kind: "number", attrs: { min: "0", step: "any" } },
     { key: "speed_fraction", label: "Reduced speed (fraction of full)", kind: "number", default: 0.5, attrs: { min: "0", step: "any" } },
     { key: "electricity_rate_per_kwh", label: "Electricity rate per kWh (0 to skip)", kind: "number", attrs: { min: "0", step: "any" } },

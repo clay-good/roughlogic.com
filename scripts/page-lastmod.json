@@ -2979,7 +2979,7 @@
     },
     "/tools/fan-sheave-for-target-cfm/": {
       "sha": "052631a6f107b3d9",
-      "date": "2026-10-17"
+      "date": "2026-12-09"
     },
     "/tools/fan-system-effect/": {
       "sha": "18e9d5fa59d21634",
@@ -3514,8 +3514,8 @@
       "date": "2026-10-17"
     },
     "/tools/gear-dynamic-tooth-stress/": {
-      "sha": "34546f0e3b5f4c18",
-      "date": "2026-10-17"
+      "sha": "de9f8b9aab1a66b5",
+      "date": "2026-12-09"
     },
     "/tools/gear-identification/": {
       "sha": "d8e14447b70a02a8",
@@ -5094,8 +5094,8 @@
       "date": "2026-10-17"
     },
     "/tools/motor-efficiency-upgrade-savings/": {
-      "sha": "2dc74cc21dfb36f6",
-      "date": "2026-12-08"
+      "sha": "504144c4265c63e9",
+      "date": "2026-12-09"
     },
     "/tools/motor-fault-contribution/": {
       "sha": "25de43a47e1dd11d",
@@ -5118,8 +5118,8 @@
       "date": "2026-10-20"
     },
     "/tools/motor-operating-cost/": {
-      "sha": "f6cf8e89e4e9dd7b",
-      "date": "2026-10-17"
+      "sha": "e204955429e086a5",
+      "date": "2026-12-09"
     },
     "/tools/motor-overload-sizing/": {
       "sha": "3509a45d16f25588",
@@ -5134,8 +5134,8 @@
       "date": "2026-10-17"
     },
     "/tools/motor-run-hours-for-budget/": {
-      "sha": "bad2b5afa10aa944",
-      "date": "2026-10-17"
+      "sha": "73ae5d34f3e47bab",
+      "date": "2026-12-09"
     },
     "/tools/motor-shaft-torque/": {
       "sha": "a8566d39b8633531",
@@ -5882,8 +5882,8 @@
       "date": "2026-10-17"
     },
     "/tools/pool-pump-speed-savings/": {
-      "sha": "b3cc11263c61883b",
-      "date": "2026-10-17"
+      "sha": "6b28c5e5172ac2b5",
+      "date": "2026-12-09"
     },
     "/tools/pool-salt-dose/": {
       "sha": "d02ed5103639b248",
@@ -6811,7 +6811,7 @@
     },
     "/tools/rotary-phase-converter-sizing/": {
       "sha": "9c12760e907b719d",
-      "date": "2026-10-17"
+      "date": "2026-12-09"
     },
     "/tools/rotor-balance-grade/": {
       "sha": "7831c8f11e645ead",

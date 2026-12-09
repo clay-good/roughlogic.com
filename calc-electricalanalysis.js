@@ -131,7 +131,7 @@ export function computeMotorEfficiencyUpgradeSavings({ hp = 0, load = 0, eff_sta
 export const motorEfficiencyUpgradeSavingsExample = { inputs: { hp: 50, load: 0.75, eff_standard: 0.90, eff_premium: 0.945, hours: 4000, rate_kwh: 0.12 } };
 function _v471renderMotorEfficiencyUpgradeSavings(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: Premium-motor upgrade saving (first-principles): input kW = HP x 0.746 x load / efficiency; annual saving = (kW at old eff - kW at new eff) x run hours x rate. The saving scales with load, hours, and rate. Energy charge only; the utility tariff and rebates change the payback. A screening estimate, not a metered M&V.";
-  const hp = makeNumber("Motor horsepower", "meu-hp", { step: "any", min: "0" });
+  const hp = makeNumber("Motor horsepower (hp)", "meu-hp", { step: "any", min: "0" });
   const ld = makeNumber("Load fraction (0-1)", "meu-ld", { step: "any", min: "0", max: "1" });
   const es = makeNumber("Existing motor efficiency (0-1)", "meu-es", { step: "any", min: "0", max: "1" });
   const ep = makeNumber("Premium motor efficiency (0-1)", "meu-ep", { step: "any", min: "0", max: "1" });

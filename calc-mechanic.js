@@ -4417,7 +4417,7 @@ MECHANIC_RENDERERS["gear-dynamic-tooth-stress"] = _simpleRenderer({
   citation: "Citation: the Barth velocity factor applied to the Lewis bending stress - Kv = (1200 + V)/1200 for cut or milled teeth and (600 + V)/600 for cast or crude teeth, with V the pitch-line velocity in feet per minute, so sigma = (Wt Pd / (F Y)) x Kv. The static Lewis stress is delegated to the landed gear-tooth-bending-stress tile rather than reimplemented. Tangential load comes from horsepower and speed: torque = 63,025 HP / rpm in-lb, Wt = 2 T / D, V = pi D N / 12. The 1.42 idler factor accounts for fully reversed bending in a gear driven on one flank and driving on the other. The Sut/3 allowable is the rough estimate used when no material allowable is available, not a rated endurance limit. Barth is the ancestor of the AGMA dynamic factor and is conservative; the AGMA application, size, load-distribution, rim-thickness, and geometry (J) factors and any surface-durability check are not modeled. A screen; AGMA 2001 and the gear maker govern.",
   example: gearDynamicToothStressExample.inputs,
   fields: [
-    { key: "horsepower", label: "Transmitted horsepower", kind: "number" , attrs: { min: "0" } },
+    { key: "horsepower", label: "Transmitted horsepower (hp)", kind: "number" , attrs: { min: "0" } },
     { key: "rpm", label: "Gear speed (rpm)", kind: "number" , attrs: { min: "0" } },
     { key: "number_of_teeth", label: "Number of teeth", kind: "number" , attrs: { min: "0" } },
     { key: "diametral_pitch_1_in", label: "Diametral pitch Pd (teeth per inch)", kind: "number" , attrs: { min: "0" } },
