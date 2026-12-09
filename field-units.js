@@ -43,19 +43,19 @@ const UNIT_SPELLINGS = {
   m: ["m", "meter", "meters", "metre", "metres"],
   km: ["km", "kilometer", "kilometers"],
   // area
-  in2: ["in²", "in2", "sq in", "sqin", "square inches", "square inch"],
+  in2: ["in²", "in2", "in^2", "sq in", "sqin", "square inches", "square inch"],
   ft2: ["ft²", "ft2", "ft^2", "sq ft", "sqft", "square feet", "square foot"],
-  yd2: ["yd²", "yd2", "sq yd", "sqyd", "square yards"],
-  m2: ["m²", "m2", "sq m", "square meters"],
+  yd2: ["yd²", "yd2", "yd^2", "sq yd", "sqyd", "square yards"],
+  m2: ["m²", "m2", "m^2", "sq m", "square meters"],
   // Since 2026-11-16 (with ft^2, ft^3, lbf, h, km, Hz, TPI, psia, fl oz and the
   // dotted "in. w.c."): 80 labels wrote one of these and so declared no unit.
   acre: ["acre", "acres"],
   // second moment of area -- rare but real (in⁴ x9)
-  in4: ["in⁴", "in4"],
+  in4: ["in⁴", "in4", "in^4"],
   // volume
-  in3: ["in³", "in3", "cu in", "cubic inches"],
+  in3: ["in³", "in3", "in^3", "cu in", "cubic inches"],
   ft3: ["ft³", "ft3", "ft^3", "cu ft", "cuft", "cubic feet", "cubic foot"],
-  yd3: ["yd³", "yd3", "cu yd", "cubic yards"],
+  yd3: ["yd³", "yd3", "yd^3", "cu yd", "cubic yards"],
   cy: ["cy", "cubic yard", "cubic yards"],
   gal: ["gal", "gallon", "gallons", "us gal", "us gallon", "us gallons", "galon", "galones"],
   l: ["l", "liter", "liters", "litre", "litres"],
@@ -308,6 +308,9 @@ const UNIT_FAMILIES = {
   lineload: { plf: 1, klf: 1000 },
   abspressure: { psia: 1 },
   frequency: { hz: 1 },
+  // in4 carried spellings but no family until 2026-12-08, so unitsCompatible
+  // could never match it and 14 live moment-of-inertia fields were unreachable.
+  inertia: { in4: 1 },
   threadpitch: { tpi: 1 },
   concentration: { ppm: 1, "mg/l": 1 },
   sound: { db: 1 },

@@ -428,7 +428,12 @@ function rawUnitOf(qty, text) {
     bases.push({ unit: `${raw}^${n}`, rest: tail });
     if (exp[2]) bases.push({ unit: `${raw}${exp[2]}`, rest: tail });
   }
-  bases.push({ unit: raw, rest });
+  // An exponent CHANGES the dimension, so the bare unit is never the answer
+  // once one is written: "500 in^4" is a moment of inertia and fell back to
+  // 500 INCHES, "20 in^3" to 20 inches (2026-12-08). An exponent this table
+  // does not declare now reads as no unit at all, which never wins on its own
+  // -- a blank box instead of a confident wrong number.
+  if (!exp) bases.push({ unit: raw, rest });
   // A unit divided by another: "/lb" on the end of a volume makes it specific.
   const candidates = [];
   for (const b of bases) {
@@ -438,7 +443,7 @@ function rawUnitOf(qty, text) {
   }
   // ...and the spoken forms, where the table may spell the abbreviation with
   // its own period ("in. w.c.") that the scanner's token drops.
-  const spoken = rest.match(/^(\.?)\s*([a-z][a-z.\/^0-9]*)(?:\s+([a-z][a-z.\/^0-9]*))?/i);
+  const spoken = exp ? null : rest.match(/^(\.?)\s*([a-z][a-z.\/^0-9]*)(?:\s+([a-z][a-z.\/^0-9]*))?/i);
   if (spoken) {
     for (const tail of (spoken[3] ? [`${spoken[2]} ${spoken[3]}`, spoken[2]] : [spoken[2]])) {
       for (const head of [raw + spoken[1], raw]) candidates.push(`${head} ${tail}`.toLowerCase());
@@ -446,7 +451,7 @@ function rawUnitOf(qty, text) {
   }
   candidates.sort((a, b) => b.length - a.length);
   for (const c of candidates) if (canonicalUnit(c)) return c;
-  return raw;
+  return exp ? null : raw;
 }
 
 // A number written bare takes the NEXT WORD OF THE SENTENCE as its unit: "asset
