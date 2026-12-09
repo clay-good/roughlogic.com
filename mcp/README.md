@@ -342,8 +342,9 @@ can tell is built on it. The curated phrase *"generator voltage dip 30 percent
 limit"* is the case: `dip_factor` runs 0 to 1, the extractor handed it the 30
 out of "30 percent", and the tile answered `OK` on a 3000% dip. It now returns
 `MISSING_INPUTS` naming `dip_factor`, and says to send the value to
-`run_calculator` directly if it was intended. Swept over all 2,040 curated terms
-carrying a digit (100 of which answer `OK`), that is the only one it refuses.
+`run_calculator` directly if it was intended. Swept over all 2,189 curated terms
+carrying a digit (218 of which answer `OK`, up from 100 as more questions fill
+completely), that is still the only one it refuses; re-swept 2026-12-09.
 
 **How far that reaches.** It fires only where a bound is *declared*, and **40
 of the 2,295 calculators with numeric inputs declare none at all** --
@@ -482,7 +483,7 @@ tiles named a *different* tile when handed their own id -- and `backflow-sizing`
 a sizing screen, came back `status: OK` carrying the `backflow` **reference
 table**, because "sizing" is a noise word and what remained matched the
 reference tile's name exactly. A literal id now resolves to its tile ahead of
-every other kind of evidence, and counts as its own corroboration. All 2,266
+every other kind of evidence, and counts as its own corroboration. All 2,345
 answer to their own id, and none to another's.
 
 Literal only: `backflow sizing` with a space is a human phrasing and genuinely
