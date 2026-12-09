@@ -251,7 +251,54 @@ function rowFor(field, labels, example) {
 }
 
 const shards = new Map();   // group letter -> { tileId: [rows] }
+let tilesCompleted = 0;
+let fieldsCompleted = 0;
 let tilesIndexed = 0, fieldsIndexed = 0, fieldsSkipped = 0, tilesEmpty = 0;
+
+// Requiredness above is measured ONE FIELD AT A TIME, so it answers "can the
+// tile manage without this?" and never "can it manage without ALL of these?".
+// A tile can survive every single blank and still fail when the whole optional
+// set is absent at once, which is exactly what an agent sends when it reads the
+// schema, fills every required box and calls the tool: 52 tiles answered their
+// own declared contract with an error (2026-12-09). unit-converter asked for a
+// category, a value and a unit to convert TO, but not the one to convert FROM;
+// quadratic-formula wanted a and b but not c; piti wanted no interest rate.
+// So verify the set the DOOR will act on, and where it cannot answer, add the
+// fewest example fields back until it can.
+async function honestRequired(id, rows, example) {
+  if (!example || typeof example !== "object") return 0;
+  const doorKeys = () => rows.filter((r) => (r.n !== undefined ? r.n === 1 : r.r)).map((r) => r.d);
+  const given = Object.keys(example).filter((k) => example[k] !== null && example[k] !== undefined && example[k] !== "");
+  let keep = doorKeys();
+  // No required field at all means the tile answers from its defaults, which is
+  // its own design; and a required field the example never sets cannot be
+  // tested from the example.
+  if (!keep.length || !keep.every((k) => given.includes(k))) return 0;
+  const optional = given.filter((k) => !keep.includes(k));
+  if (!optional.length) return 0;
+  const pick = (ks) => { const o = {}; for (const k of ks) o[k] = example[k]; return o; };
+  const answers = async (ks) => {
+    try {
+      const r = await run({ id, inputs: pick(ks) });
+      return Boolean(r) && !(r.result && r.result.error) && !r.usedExample;
+    } catch { return false; }
+  };
+  if (await answers(keep)) return 0;
+  const added = [];
+  for (const k of optional) {
+    added.push(k);
+    if (await answers([...keep, ...added])) break;
+  }
+  // Only a set that now ANSWERS may be written; otherwise the tile's trouble is
+  // something other than a missing input and guessing would make the card worse.
+  if (!(await answers([...keep, ...added]))) return 0;
+  for (const r of rows) {
+    if (!added.includes(r.d)) continue;
+    if (r.r === 1) delete r.n;          // `n` is stored only where it differs from `r`
+    else r.n = 1;
+  }
+  return added.length;
+}
 
 for (const tool of TOOLS) {
   let described;
@@ -291,6 +338,8 @@ for (const tool of TOOLS) {
     const rn = requiredNull.has(r.d);
     if (rn !== required.has(r.d)) r.n = rn ? 1 : 0;
   }
+  const addedBack = await honestRequired(tool.id, rows, example);
+  if (addedBack) { tilesCompleted++; fieldsCompleted += addedBack; }
 
   const g = bucketFor(tool.group, tool.id);
   if (!shards.has(g)) shards.set(g, {});
@@ -416,5 +465,6 @@ console.log(
   `build-field-index: ${CHECK ? "clean" : "wrote"} ${written.length} shards, ` +
   `${tilesIndexed} tiles, ${fieldsIndexed} fields ` +
   `(${fieldsSkipped} unlabelled fields and ${tilesEmpty} tiles skipped), ` +
+  `${fieldsCompleted} field(s) added back on ${tilesCompleted} tile(s) whose required set could not answer, ` +
   `${(totalGz / 1024).toFixed(1)} KB gzip total, largest ${(Math.max(...written.map((w) => w.gz)) / 1024).toFixed(1)} KB.`,
 );
