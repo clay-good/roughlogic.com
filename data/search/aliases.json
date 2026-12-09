@@ -8929,6 +8929,46 @@
    "kind": "question"
   },
   {
+   "term": "percent fee on",
+   "target": "percent-of",
+   "kind": "question"
+  },
+  {
+   "term": "percent fee",
+   "target": "percent-of",
+   "kind": "question"
+  },
+  {
+   "term": "fee on a",
+   "target": "percent-of",
+   "kind": "question"
+  },
+  {
+   "term": "how much retainage",
+   "target": "retainage-tracker",
+   "kind": "question"
+  },
+  {
+   "term": "retainage on",
+   "target": "retainage-tracker",
+   "kind": "question"
+  },
+  {
+   "term": "retainage withheld",
+   "target": "retainage-tracker",
+   "kind": "question"
+  },
+  {
+   "term": "hourly rate to make",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "hourly rate if i want",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
    "term": "inch duct at",
    "target": "round-duct-airflow",
    "kind": "question"
