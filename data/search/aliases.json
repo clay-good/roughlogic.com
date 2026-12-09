@@ -8929,6 +8929,31 @@
    "kind": "question"
   },
   {
+   "term": "coffee to water ratio",
+   "target": "coffee-brew-ratio",
+   "kind": "question"
+  },
+  {
+   "term": "how much coffee per cup",
+   "target": "coffee-brew-ratio",
+   "kind": "question"
+  },
+  {
+   "term": "coffee brew ratio",
+   "target": "coffee-brew-ratio",
+   "kind": "question"
+  },
+  {
+   "term": "how much coffee for a pot",
+   "target": "coffee-brew-ratio",
+   "kind": "question"
+  },
+  {
+   "term": "coffee grounds per cup",
+   "target": "coffee-brew-ratio",
+   "kind": "question"
+  },
+  {
    "term": "lumber in a log",
    "target": "timber-cruise",
    "kind": "question"

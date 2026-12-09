@@ -1726,6 +1726,7 @@ export const TOOL_MODULES = (() => {
     "freezing-time-plank",
     "thaw-time",
     "turkey-thaw-time",
+    "coffee-brew-ratio",
     "fryer-oil-turnover",
     "keg-yield",
     "beverage-co2-duration",

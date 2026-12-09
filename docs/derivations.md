@@ -2732,6 +2732,7 @@ cross-check.
 | calc-kitchen.js | `computeBakersPercentage` | `{ flour_g = 0, hydration_pct = 0, salt_pct = 0, yeast_pct = 0, other_pct = 0,...` | _ | _ | _ |
 | calc-kitchen.js | `computeBeverageCo2Duration` | `{ cylinder_lb = 0, lb_co2_per_keg = 1.2, kegs_per_day = 0, reserve_fraction =...` | _ | _ | _ |
 | calc-kitchen.js | `computeBrineCure` | `{ mode = "brine", water_g = 0, salt_g = 0, meat_g = 0, cure_g = 0, target_pct...` | _ | _ | _ |
+| calc-kitchen.js | `computeCoffeeBrewRatio` | `{ cups, cup_floz = 5, ratio = 16 } = {}` | _ | _ | _ |
 | calc-kitchen.js | `computeCoolingCurve` | `{ start_F = 135, ambient_F = 70, container = "full_pan_4in", product_type = "...` | _ | _ | _ |
 | calc-kitchen.js | `computeCoversPerLaborHour` | `{ covers = 0, labor_hours = 0, net_sales = 0, labor_cost = 0 } = {}` | _ | _ | _ |
 | calc-kitchen.js | `computeDoughBallScaling` | `{ pan_shape = "round", diameter_in = 0, length_in = 0, width_in = 0, thicknes...` | _ | _ | _ |
@@ -4016,7 +4017,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2600.
+Row count: 2601.
 
 <!-- END function-corpus-v14 -->
 
@@ -6249,7 +6250,7 @@ per spec-v14 §13.1 second paragraph.
 | `winch-fleet-angle` | Winch Drum Fleet Angle | Winch drum fleet angle (Wire Rope Use...; 6 in offset over a 240 in lead -> atan(0.025) = 1.43 deg,... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `wireless-intermod` | Two-Transmitter Intermodulation Screen | Project (first-principles); 2f1-f2, 2f2-f1, 3f1-2f2, 3f2-2f1 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 
-### Group O Kitchen (50 tiles)
+### Group O Kitchen (51 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -6261,6 +6262,7 @@ per spec-v14 §13.1 second paragraph.
 | `brewhouse-efficiency` | Brewhouse Efficiency and Grain Bill | Project (first-principles); the malt analysis and measured gravities govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `brine-cure` | Brine / Cure Concentration | Mass-fraction chemistry + USDA FSIS 9...; equilibrium: meat 1000 g, salt 25 g, cure 2.5 g -> 2.5% s... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `carbonation-volumes-pressure` | Carbonation Volumes and Head Pressure | Project (first-principles); a dissolved-CO2 measurement governs | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
+| `coffee-brew-ratio` | Coffee Brew Ratio | Project (first-principles); 12 cups x 5 fl oz x 29.5735295625 = 1,774.41 mL of water ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `cooling-curve` | Food Safety Cooling Curve | FDA Food Code 2022 (project bundled t...; Full 4 in pan / thick liquid / start 135 F / ambient 70 F... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `covers-per-labor-hour` | Covers and Sales per Labor Hour | Project (first-principles); CPLH / SPLH | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `dough-ball-scaling` | Dough Ball Weight from Thickness Factor | Project (first-principles); area = pi (d/2)^2 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
@@ -6533,6 +6535,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2344. Fixture-covered or reference-cadence: 2344 / 2344.
+Tile count: 2345. Fixture-covered or reference-cadence: 2345 / 2345.
 
 <!-- END tile-index-v14 -->

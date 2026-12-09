@@ -2089,6 +2089,7 @@ export const RENDERER_MAP = {
   "freezing-time-plank": { module: "../../calc-kitchen.js", exportName: "KITCHEN_RENDERERS" },
   "thaw-time": { module: "../../calc-kitchen.js", exportName: "KITCHEN_RENDERERS" },
   "turkey-thaw-time": { module: "../../calc-kitchen.js", exportName: "KITCHEN_RENDERERS" },
+  "coffee-brew-ratio": { module: "../../calc-kitchen.js", exportName: "KITCHEN_RENDERERS" },
   "fryer-oil-turnover": { module: "../../calc-kitchen.js", exportName: "KITCHEN_RENDERERS" },
   "keg-yield": { module: "../../calc-kitchen.js", exportName: "KITCHEN_RENDERERS" },
   "beverage-co2-duration": { module: "../../calc-kitchen.js", exportName: "KITCHEN_RENDERERS" },

@@ -875,7 +875,7 @@ async function main() {
   //
   // check-both-doors.mjs covers the other two paths (the search ranker and the
   // MCP door); this is the third, and it was the one with no gate. Verified
-  // clean when it was written: all 2,344 tiles, 21 hubs.
+  // clean across all 2,345 tiles, 21 hubs -- this gate re-verifies it.
   if (existsSync(groupsDirForCross)) {
     const byGroup = new Map();
     for (const t of tools) {
