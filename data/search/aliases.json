@@ -8929,6 +8929,21 @@
    "kind": "question"
   },
   {
+   "term": "sod for a",
+   "target": "sod-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "how many shingles",
+   "target": "roofing-squares",
+   "kind": "question"
+  },
+  {
+   "term": "shingles for a",
+   "target": "roofing-squares",
+   "kind": "question"
+  },
+  {
    "term": "raised bed",
    "target": "mulch-topsoil-volume",
    "kind": "question"

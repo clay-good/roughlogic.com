@@ -1111,7 +1111,12 @@ export function queryFill(query, rows, opts) {
         const ft = (word) => numberRows.filter((r) => rowUnit(r) === "ft" && termsByRow.get(r.d).has(word) &&
           String(r.l || "").toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2 && !TERM_STOPWORDS.has(w)).every((w) => PLAN_NOUNS.has(w) || PLAN_NOUNS.has(w.replace(/s$/, ""))));
         const len = ft("length"), wid = ft("width");
-        const areas = numberRows.filter((r) => rowUnit(r) === "ft2" && !/slop|surface|wall|ceiling/i.test(r.l) && !ITEM_AREA.test(r.l));
+        // A field labelled as a COVERAGE is what one mat, roll, box, batt, bag,
+        // slab or pallet covers, never the surface being covered. All 13 such
+        // fields in the catalogue are per-item; ITEM_AREA catches most by their
+        // noun, but "Slab coverage" and "Pallet coverage" sat beside the lawn
+        // area on sod-takeoff, so a 30x40 back yard filled nothing (2026-12-08).
+        const areas = numberRows.filter((r) => rowUnit(r) === "ft2" && !/slop|surface|wall|ceiling|coverage/i.test(r.l) && !ITEM_AREA.test(r.l));
         let done = false;
         // Two boxes called "Side a" and "Side b" are the same pair under
         // another name, and a geometry tile has no length and width at all:
