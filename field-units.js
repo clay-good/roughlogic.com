@@ -228,6 +228,12 @@ export function unitFromLabel(label) {
   // the lead word to say it (2026-11-23).
   const unit = canonicalUnit(head);
   if (unit) return unit;
+  // "(% of ARV)", "(% APR)", "($ of basis)": the SYMBOL is the unit and the
+  // words after it only say what it is a percent of, so canonicalUnit refuses
+  // the segment whole. Symbols only -- a leading letter is ambiguous ("(A)",
+  // "(g)") and is refused above. "per" or "/" means a rate (2026-12-09).
+  const symbol = head.match(/^\s*([%$])\s+\S/);
+  if (symbol && !/\bper\b|\//.test(head)) return canonicalUnit(symbol[1]);
   // "(F)" on a temperature label is degrees F. A bare letter is refused
   // elsewhere because "C" is as often Hazen-Williams C as Celsius; a label
   // about a temperature settles it (2026-11-23: 22 temperature fields had
