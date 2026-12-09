@@ -476,6 +476,13 @@ function valueFor(qty, row, text, labelWords) {
   if (qty.offset && !/\b(from|distance|offset|away|setback|base|clearance|spacing)\b/i.test(String(row.l || "") + " " + row.d.replace(/_/g, " "))) return null;
   if (qty.delta && !/\b(rise|difference|delta|split|increase|differential|dt|drop|change)\b/i.test(String(row.l || "") + " " + row.d.replace(/_/g, " "))) return null;
   if (qty.rate && fieldUnit && !new RegExp("\\bper " + qty.rate + "\\b").test(String(row.l || "").toLowerCase())) return null;
+  // The word RIGHT AFTER a figure names the box it belongs in, and it outranks
+  // a label term anywhere else in the sentence. "What is the daily rate for a
+  // 95000 salary" put 95000 in HOURLY RATE, because "rate" names that box and
+  // the adjacent "salary" was never consulted: the answer came back as
+  // $197,600,000 a year (2026-12-08). A reader naming what they want computed
+  // is not labelling the figure they have.
+  if (qty.namedRow && qty.namedRow !== row.d) return null;
   const raw = rawUnitOf(qty, String(text || ""));
   const prose =
     raw !== null &&
@@ -1022,6 +1029,32 @@ export function queryFill(query, rows, opts) {
     if (unitFamily(canonicalUnit(rawUnitOf(q, text)) || "") === "temperature" &&
         (/^\s+(?:rise|difference|delta|split|increase|differential|dt)\b/.test(text.slice(q.end)) ||
          /\bby\s*$/.test(text.slice(0, q.index)))) q.delta = true;
+  }
+  // The box named by the word immediately after a figure (see valueFor). Only
+  // when that word names exactly ONE row and is not itself a unit, so "500 sq
+  // ft" and "900 feet per minute" are untouched.
+  function names(w) {
+    const word = String(w || "").toLowerCase();
+    return numberRows.filter((r) => {
+      const t = termsByRow.get(r.d);
+      return t && (t.has(word) || t.has(word.replace(/s$/, "")));
+    });
+  }
+  for (const q of quantities) {
+    // The scanner already took the following word as the figure's "unit", so
+    // that word IS q.unit -- there is nothing left after q.end to read.
+    const word = String(q.unit || "").toLowerCase();
+    if (!word || canonicalUnit(word)) continue;
+    // ...but only when nothing IMMEDIATELY BEFORE the figure has already named
+    // its box. "asset cost 2000000 business use 100" and "base 10 height 6"
+    // label each figure in front of it, so the word that follows belongs to the
+    // NEXT field and must not be read as this one's. Strict adjacency is what
+    // separates the two readings: "a 95000 salary" has only the article in
+    // front, while a distant "rate" is the reader naming what they want.
+    const ahead = text.slice(0, q.index).match(/([a-z]+)\W*$/i);
+    if (ahead && names(ahead[1]).length) continue;
+    const named = names(word);
+    if (named.length === 1) q.namedRow = named[0].d;
   }
   for (const q of quantities) {
     const per = text.slice(q.end).match(/^\s*(?:per|\/|a)\s*(month|mo|year|yr|day|week|wk|hour|hr|h|minute|min|second|sec)\b/);
