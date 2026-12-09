@@ -74,6 +74,8 @@
     {"term":"how long should a drain field be","target":"septic-drainfield","kind":"question"},
     {"term":"how long should a leach field be","target":"septic-drainfield","kind":"question"},
     {"term":"how many gpm does a house need","target":"wsfu-demand","kind":"question"},
+    {"term":"pipe size for a steam line","target":"steam-pipe-velocity","kind":"question"},
+    {"term":"pipe size for steam","target":"steam-pipe-velocity","kind":"question"},
     {"term":"pipe size for a gas line","target":"gas-pipe-sizing","kind":"question"},
     {"term":"pipe size for gas","target":"gas-pipe-sizing","kind":"question"},
     {"term":"what size pipe for a gas line","target":"gas-pipe-sizing","kind":"question"},

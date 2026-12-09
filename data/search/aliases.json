@@ -8929,6 +8929,51 @@
    "kind": "question"
   },
   {
+   "term": "roofing nails by the pound",
+   "target": "ridge-cap-fasteners",
+   "kind": "question"
+  },
+  {
+   "term": "nails by the pound",
+   "target": "ridge-cap-fasteners",
+   "kind": "question"
+  },
+  {
+   "term": "roofing nails by weight",
+   "target": "ridge-cap-fasteners",
+   "kind": "question"
+  },
+  {
+   "term": "pipe size for a steam line",
+   "target": "steam-pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "pipe size for steam",
+   "target": "steam-pipe-velocity",
+   "kind": "question"
+  },
+  {
+   "term": "pipe size for hydronic heating",
+   "target": "boiler-pipe-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "pipe size for hydronic",
+   "target": "boiler-pipe-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "pipe size for compressed air",
+   "target": "compressed-air-pressure-drop",
+   "kind": "question"
+  },
+  {
+   "term": "pipe size for shop air",
+   "target": "compressed-air-pressure-drop",
+   "kind": "question"
+  },
+  {
    "term": "pipe size for a gas line",
    "target": "gas-pipe-sizing",
    "kind": "question"
@@ -21585,7 +21630,7 @@
   },
   {
    "term": "roofing nails",
-   "target": "ridge-cap-fasteners",
+   "target": "shingle-nails",
    "kind": "industry"
   },
   {
