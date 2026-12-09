@@ -955,7 +955,10 @@ export function queryFill(query, rows, opts) {
   // "5 ft from the wall" is an offset: it fills only a field about a distance,
   // offset or setback, never a ladder's length (2026-11-23).
   for (const q of quantities) {
-    if (unitFamily(canonicalUnit(rawUnitOf(q, text)) || "") === "length" && /^\s+(?:from|away|off)\b/.test(text.slice(q.end))) q.offset = true;
+    // "from" and "off" name the thing measured from, and so does "away from".
+    // A bare "away" names nothing: "a sub panel 100 feet away" is how long the
+    // run is, and that word alone used to drop the 100 (2026-12-08).
+    if (unitFamily(canonicalUnit(rawUnitOf(q, text)) || "") === "length" && /^\s+(?:from|off|away\s+from)\b/.test(text.slice(q.end))) q.offset = true;
   }
   // "70 degree rise" is a temperature DIFFERENCE: it fills only a field that
   // is one, never a setpoint or outlet temperature (2026-11-23).
