@@ -8929,6 +8929,26 @@
    "kind": "question"
   },
   {
+   "term": "pipe size for a gas line",
+   "target": "gas-pipe-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "pipe size for gas",
+   "target": "gas-pipe-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size pipe for a gas line",
+   "target": "gas-pipe-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size gas line for a furnace",
+   "target": "gas-pipe-sizing",
+   "kind": "question"
+  },
+  {
    "term": "how many gallons in a round pool",
    "target": "pool-volume",
    "kind": "question"
