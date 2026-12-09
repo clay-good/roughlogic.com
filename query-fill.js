@@ -399,21 +399,53 @@ const NON_UNIT_WORDS = new Set([
 // recover the two-word unit before deciding anything.
 function rawUnitOf(qty, text) {
   const raw = qty.unit ? String(qty.unit).toLowerCase() : null;
+  if (!raw) return raw;
+  // The scanner hands back ONE word. Several units are written as more than
+  // that, and the table has always declared them -- it just had no reader, so
+  // each one came back as its first word and filled whatever box that unit
+  // fits. "0.25 in w.c." is a static pressure and landed in a DEPTH box as
+  // 0.25 inches; "500 ft^2" is an area and landed in a LENGTH box as 500 feet;
+  // "0.5 ft^3/lb" is a specific volume and landed in a VOLUME box. Those are
+  // wrong numbers, not blanks. 35 of the table's 296 spellings were unreadable
+  // (2026-12-08), "feet per second" among them since the day fps was added.
+  //
+  // Three shapes, longest declared match first:
+  //   glued exponent   "ft^2", "ft\u00b2"        (the charset stops before it)
+  //   a divided unit   "ft^3/lb", "cu ft/lb"
+  //   spoken words     "in w.c.", "feet per minute", "us gal", "tons ref"
+  // Only a spelling the table itself declares can win, so "12 in diameter",
+  // "8 ft long" and "8 hours per day" are all untouched.
+  const rest = text.slice(qty.end);
+  const bases = [];
   if (raw === "sq" || raw === "cu") {
-    const after = text.slice(qty.index).match(/^[\d.,/]+\s*(sq|cu)\s+([a-z]+)/);
-    return after ? `${after[1]} ${after[2]}` : raw;
+    const two = text.slice(qty.index).match(/^[\d.,/]+\s*(sq|cu)\s+([a-z]+)/);
+    if (two) bases.push({ unit: `${two[1]} ${two[2]}`, rest: text.slice(text.indexOf(two[0], qty.index) + two[0].length) });
   }
-  // A unit can be SPOKEN as two words: "900 feet per minute" is 900 fpm. The
-  // unit table has carried "feet per second" since fps was added, but nothing
-  // read it -- the scanner took "feet" and the rate pass below then demanded a
-  // field whose own label said "per second". So both spellings were dead, and a
-  // duct velocity read aloud filled nothing (2026-12-08). Only a compound the
-  // table itself declares wins, which is why this cannot swallow "8 hours per
-  // day": no unit is spelled that way.
-  if (raw) {
-    const per = text.slice(qty.end).match(/^\s*per\s+([a-z]+)\b/);
-    if (per && canonicalUnit(`${raw} per ${per[1]}`)) return `${raw} per ${per[1]}`;
+  const exp = rest.match(/^(?:\^\s*([0-9])|([\u00b2\u00b3\u2074]))/);
+  if (exp) {
+    const n = exp[1] || { "\u00b2": "2", "\u00b3": "3", "\u2074": "4" }[exp[2]];
+    const tail = rest.slice(exp[0].length);
+    bases.push({ unit: `${raw}^${n}`, rest: tail });
+    if (exp[2]) bases.push({ unit: `${raw}${exp[2]}`, rest: tail });
   }
+  bases.push({ unit: raw, rest });
+  // A unit divided by another: "/lb" on the end of a volume makes it specific.
+  const candidates = [];
+  for (const b of bases) {
+    const over = b.rest.match(/^\s*\/\s*([a-z][a-z.^0-9]*)/i);
+    if (over) candidates.push(`${b.unit}/${over[1]}`.toLowerCase());
+    candidates.push(b.unit.toLowerCase());
+  }
+  // ...and the spoken forms, where the table may spell the abbreviation with
+  // its own period ("in. w.c.") that the scanner's token drops.
+  const spoken = rest.match(/^(\.?)\s*([a-z][a-z.\/^0-9]*)(?:\s+([a-z][a-z.\/^0-9]*))?/i);
+  if (spoken) {
+    for (const tail of (spoken[3] ? [`${spoken[2]} ${spoken[3]}`, spoken[2]] : [spoken[2]])) {
+      for (const head of [raw + spoken[1], raw]) candidates.push(`${head} ${tail}`.toLowerCase());
+    }
+  }
+  candidates.sort((a, b) => b.length - a.length);
+  for (const c of candidates) if (canonicalUnit(c)) return c;
   return raw;
 }
 

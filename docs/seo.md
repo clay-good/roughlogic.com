@@ -269,7 +269,7 @@ Every tile shell links:
   that received no link is appended to the list of the one group
   sibling that ranks it highest and still has room under the cap of
   six. 319 of the 320 find a host; `historical-pricing` cannot,
-  being the only tile in group Q. The graph now carries 8,236 edges
+  being the only tile in group Q. The graph now carries 8,239 edges
   across 2,344 tiles, a mean of 3.5 inbound links per tile, and the
   heaviest receiver is unchanged at 30.
 - Sideways from the SPA's hash-route view by way of the canonical
