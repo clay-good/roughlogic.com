@@ -1269,7 +1269,7 @@ MINING_RENDERERS["blast-fume-clearance-time"] = _simpleRenderer({
   fields: [
     { key: "heading_volume_cuft", label: "Heading volume (cu ft)", kind: "number" },
     { key: "delivered_cfm", label: "Airflow delivered at the face (cfm)", kind: "number" },
-    { key: "target_fraction_pct", label: "Target, as a percent of the blast concentration", kind: "number", default: 1 },
+    { key: "target_fraction_pct", label: "Target, as a percent of the blast concentration (%)", kind: "number", default: 1 },
     { key: "wait_time_min", label: "Wait being considered (min)", kind: "number" },
     { key: "target_time_min", label: "Clearance time wanted (min)", kind: "number" },
   ],

@@ -758,7 +758,7 @@ function renderLightning(inputRegion, outputRegion, citationEl) {
     sec.input.value = String(lightningCountdownExample.inputs.flash_to_bang_s);
     update();
   });
-  const sec = makeNumber("Seconds between flash and thunder", "lc-sec", { step: "any", min: "0" });
+  const sec = makeNumber("Seconds between flash and thunder (s)", "lc-sec", { step: "any", min: "0" });
   inputRegion.appendChild(sec.wrap);
 
   // Resume-timer UI. The 30-minute NWS resume countdown begins when the

@@ -906,7 +906,7 @@ function renderSection179(inputRegion, outputRegion, citationEl) {
   const s179Term = document.createElement("span"); s179Term.textContent = "Section 179"; inputRegion.appendChild(s179Term); attachGlossaryTooltip(s179Term, "Section_179");
   const bonusTerm = document.createElement("span"); bonusTerm.textContent = "Bonus depreciation"; bonusTerm.style.marginLeft = "12px"; inputRegion.appendChild(bonusTerm); attachGlossaryTooltip(bonusTerm, "bonus_depreciation");
   const cost = makeNumber("Asset cost (USD)", "s179-cost", { step: "any", min: "0" });
-  const buPct = makeNumber("Business-use percent", "s179-bu", { step: "any", min: "0", max: "100" });
+  const buPct = makeNumber("Business-use percent (%)", "s179-bu", { step: "any", min: "0", max: "100" });
   buPct.input.value = "100";
   const ti = makeNumber("Taxable income before the deduction (USD)", "s179-ti", { step: "any", min: "0" });
   const yr = makeSelect("Tax year", "s179-yr",

@@ -135,7 +135,7 @@ function _v471renderMotorEfficiencyUpgradeSavings(inputRegion, outputRegion, cit
   const ld = makeNumber("Load fraction (0-1)", "meu-ld", { step: "any", min: "0", max: "1" });
   const es = makeNumber("Existing motor efficiency (0-1)", "meu-es", { step: "any", min: "0", max: "1" });
   const ep = makeNumber("Premium motor efficiency (0-1)", "meu-ep", { step: "any", min: "0", max: "1" });
-  const hr = makeNumber("Annual run hours", "meu-hr", { step: "any", min: "0" });
+  const hr = makeNumber("Annual run hours (hr)", "meu-hr", { step: "any", min: "0" });
   const rate = makeNumber("Electricity rate ($/kWh, 0 = skip the cost)", "meu-rate", { step: "any", min: "0" });
   for (const f of [hp, ld, es, ep, hr, rate]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { hp.input.value = "50"; ld.input.value = "0.75"; es.input.value = "0.90"; ep.input.value = "0.945"; hr.input.value = "4000"; rate.input.value = "0.12"; update(); });
@@ -238,7 +238,7 @@ function _v473renderEconomicConductorSizing(inputRegion, outputRegion, citationE
   const I = makeNumber("Per-phase load current (A)", "ecs-i", { step: "any", min: "0" });
   const rs = makeNumber("Smaller conductor resistance (ohm, run)", "ecs-rs", { step: "any", min: "0" });
   const rb = makeNumber("Larger conductor resistance (ohm, run)", "ecs-rb", { step: "any", min: "0" });
-  const hr = makeNumber("Annual run hours", "ecs-hr", { step: "any", min: "0" });
+  const hr = makeNumber("Annual run hours (hr)", "ecs-hr", { step: "any", min: "0" });
   const rate = makeNumber("Electricity rate ($/kWh, 0 = skip the cost)", "ecs-rate", { step: "any", min: "0" });
   const cost = makeNumber("Added upsize cost ($, 0 = skip the payback)", "ecs-cost", { step: "any", min: "0" });
   for (const f of [I, rs, rb, hr, rate, cost]) inputRegion.appendChild(f.wrap);

@@ -486,7 +486,7 @@ AIRQUALITY_RENDERERS["scrubber-lg-ratio"] = _simpleRenderer({
     { key: "specific_gravity", label: "Liquid specific gravity", kind: "number", default: 1 },
     { key: "pressure_drop_inwc", label: "Scrubber pressure drop (in wc, 0 to skip the fan)", kind: "number", attrs: { min: "0", step: "any" } },
     { key: "fan_efficiency", label: "Fan efficiency (0-1)", kind: "number", default: 0.65 },
-    { key: "annual_hours", label: "Annual operating hours", kind: "number" },
+    { key: "annual_hours", label: "Annual operating hours (hr)", kind: "number" },
     { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh, 0 to skip the cost)", kind: "number" , attrs: { min: "0" } },
     { key: "alternate_lg_ratio", label: "Alternative L/G to compare (0 to skip)", kind: "number", attrs: { min: "0", step: "any" } },
   ],

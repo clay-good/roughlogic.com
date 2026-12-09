@@ -2029,7 +2029,7 @@ HVACSYSTEMS_RENDERERS["pump-impeller-trim"] = _simpleRenderer({
     { key: "max_diameter_in", label: "Maximum impeller diameter for the casing (in, 0 to skip)", kind: "number" },
     { key: "min_trim_fraction", label: "Minimum practical trim (fraction of maximum)", kind: "number", default: 0.75 },
     { key: "motor_hp", label: "Motor power (hp, 0 to skip the saving)", kind: "number" },
-    { key: "annual_hours", label: "Annual operating hours", kind: "number" },
+    { key: "annual_hours", label: "Annual operating hours (hr)", kind: "number" },
     { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh, 0 to skip the cost)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [

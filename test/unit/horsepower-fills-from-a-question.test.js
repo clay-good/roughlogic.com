@@ -31,12 +31,17 @@ test("the horsepower labels that were missing their unit now carry it", async ()
   }
 });
 
-// The limit, deliberately: a tile with TWO horsepower fields cannot have the
-// unit on both, because the filler matches a number to a field by its unit and
-// has no way to tell which hp is which. Giving both the unit made the
-// worked-example gate fill rotary-phase-converter-sizing's 10 and 15 the wrong
-// way round -- a wrong number, which is worse than an unfilled box. So these
-// two tiles keep at most one hp-united field each, and the second stays blank.
+// The limit, empirically. A same-unit pair is NOT forbidden here: 1,727 tiles
+// hold two fields of one unit, and for hp alone motor-rms-hp,
+// marine-shaft-diameter and gear-reducer-service-factor (four hp fields) all
+// pass. But giving a SECOND hp field its unit in these two tiles DID make the
+// filler misassign: the worked-example gate filled
+// rotary-phase-converter-sizing's 10 and 15 the wrong way round. So the unit
+// stays off the second field HERE, on this evidence -- not on a general rule.
+// fan-sheave-for-target-cfm is held to the same line because its two hp fields
+// use "0 = skip" semantics, where a wrong value changes what is computed, and
+// its example carries two distinct values. A blank box beats a wrong number.
+// This test is the regression guard for that revert, nothing wider.
 test("no tile this change touched has two horsepower fields claiming a number", async () => {
   for (const id of ["rotary-phase-converter-sizing", "fan-sheave-for-target-cfm", "motor-operating-cost", "pool-pump-speed-savings"]) {
     const labels = await inputLabels(id);

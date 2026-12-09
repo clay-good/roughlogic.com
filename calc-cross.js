@@ -3509,7 +3509,7 @@ CROSS_RENDERERS["hose-fill-time"] = _simpleRendererG({
   fields: [
     { key: "volume_gal", label: "Volume to fill (gal)", kind: "number", default: 20000, attrs: { step: "any", min: "0" } },
     { key: "bucket_gal", label: "Bucket size (gal)", kind: "number", default: 5, attrs: { step: "any", min: "0" } },
-    { key: "bucket_seconds", label: "Seconds to fill the bucket", kind: "number", default: 30, attrs: { step: "any", min: "0" } },
+    { key: "bucket_seconds", label: "Seconds to fill the bucket (s)", kind: "number", default: 30, attrs: { step: "any", min: "0" } },
     { key: "hoses", label: "Number of hoses", kind: "number", default: 1, attrs: { step: "1", min: "1", max: "20" } },
     { key: "known_gpm", label: "Known flow (gpm; 0 to skip and use the bucket test)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
     { key: "water_cost_per_1000_gal", label: "Water cost per 1,000 gal ($; 0 to skip)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },

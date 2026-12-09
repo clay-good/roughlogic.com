@@ -488,7 +488,7 @@ export function renderMold(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: Public mold-growth research literature summarized in original plain English. Risk increases with sustained elevated RH on a food source.";
   const rh = makeNumber("Relative humidity (percent)", "mr-rh", { step: "any", min: "0", max: "100" });
   const T = makeNumber("Temperature (°F)", "mr-t", { step: "any" });
-  const h = makeNumber("Hours of elevated humidity", "mr-h", { step: "any", min: "0" });
+  const h = makeNumber("Hours of elevated humidity (hr)", "mr-h", { step: "any", min: "0" });
   for (const f of [rh, T, h]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { rh.input.value = "80"; T.input.value = "75"; h.input.value = "60"; update(); });
   const oR = makeOutputLine(outputRegion, "Risk", "mr-out");
@@ -1430,7 +1430,7 @@ function renderGrainsRemoved(inputRegion, outputRegion, citationEl) {
   const cfm = makeNumber("Process airflow (CFM)", "gr-cfm", { step: "any", min: "0" });
   const inG = makeNumber("Inlet grains-per-pound (GPP)", "gr-in", { step: "any", min: "0" });
   const outG = makeNumber("Outlet grains-per-pound (GPP)", "gr-out", { step: "any", min: "0" });
-  const hrs = makeNumber("Run hours", "gr-hrs", { step: "any", min: "0" });
+  const hrs = makeNumber("Run hours (hr)", "gr-hrs", { step: "any", min: "0" });
   for (const f of [cfm, inG, outG, hrs]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { cfm.input.value = "250"; inG.input.value = "90"; outG.input.value = "50"; hrs.input.value = "24"; update(); });
   const oDG = makeOutputLine(outputRegion, "Grain depression", "gr-out-dg");

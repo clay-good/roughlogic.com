@@ -545,7 +545,7 @@ REFRIGERATION_RENDERERS["condenser-td-head-pressure"] = _simpleRenderer({
     { key: "alternate_td_f", label: "Alternative TD (°F, 0 to reuse the design TD)", kind: "number", attrs: { step: "any" } },
     { key: "power_pct_per_deg_f", label: "Compressor power sensitivity (% per °F of condensing)", kind: "number", default: 1.75 },
     { key: "compressor_hp", label: "Compressor power (hp, 0 to skip the cost)", kind: "number" },
-    { key: "annual_hours", label: "Annual operating hours", kind: "number" },
+    { key: "annual_hours", label: "Annual operating hours (hr)", kind: "number" },
     { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh, 0 to skip the cost)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [
@@ -697,7 +697,7 @@ REFRIGERATION_RENDERERS["secondary-glycol-loop"] = _simpleRenderer({
     { key: "chiller_approach_f", label: "Chiller approach (°F)", kind: "number" },
     { key: "coil_approach_f", label: "Coil approach penalty (°F)", kind: "number" },
     { key: "compressor_pct_per_deg_f", label: "Compressor power sensitivity (% per °F of suction)", kind: "number", default: 2.2 },
-    { key: "annual_hours", label: "Annual pump hours", kind: "number" },
+    { key: "annual_hours", label: "Annual pump hours (hr)", kind: "number" },
     { key: "energy_rate_per_kwh", label: "Energy rate ($/kWh, 0 to skip the cost)", kind: "number" , attrs: { min: "0" } },
   ],
   outputs: [

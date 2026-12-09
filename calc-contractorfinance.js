@@ -176,7 +176,7 @@ function renderOverheadRecoveryRate(inputRegion, outputRegion, citationEl) {
     { value: "per-hour", label: "Per billable hour ($/hr)" },
     { value: "markup", label: "Markup on direct cost (%)" },
   ]);
-  const bh = makeNumber("Annual billable hours", "orr-bh", { step: "any", min: "0" });
+  const bh = makeNumber("Annual billable hours (hr)", "orr-bh", { step: "any", min: "0" });
   const ad = makeNumber("Annual direct cost ($)", "orr-ad", { step: "any", min: "0" }); ad.input.value = "500000";
   const jd = makeNumber("Job direct cost ($, optional)", "orr-jd", { step: "any", min: "0" });
   inputRegion.appendChild(oh.wrap); inputRegion.appendChild(basis.wrap);

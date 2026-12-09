@@ -1965,7 +1965,7 @@ function renderAirReceiver(inputRegion, outputRegion, citationEl) {
   const ps = makeNumber("Pump SCFM", "ar-ps", { step: "any", min: "0" });
   const ph = makeNumber("Pressure high (psi)", "ar-ph", { step: "any", min: "0" });
   const pl = makeNumber("Pressure low (psi)", "ar-pl", { step: "any", min: "0" });
-  const dr = makeNumber("Drawdown minutes", "ar-dr", { step: "any", min: "0", value: "1" }); dr.input.value = "1";
+  const dr = makeNumber("Drawdown minutes (min)", "ar-dr", { step: "any", min: "0", value: "1" }); dr.input.value = "1";
   // The compute took atmospheric pressure; the page assumed sea level until 2026-11-15
   // (at 5,000 ft it is about 12.2 psia, and the receiver needed is 17% smaller).
   const pa = makeNumber("Atmospheric pressure (psia; 14.7 sea level, about 12.2 at 5,000 ft)", "ar-pa", { step: "any", min: "0", value: "14.7" }); pa.input.value = "14.7";
@@ -3156,7 +3156,7 @@ function renderEconomizerSavingsHours(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: ASHRAE sensible-heat relation Q = 1.08 * CFM * dT (public); air-side economizer changeover per ASHRAE Standard 90.1, by name. Estimate; design conditions govern. The 1.08 factor is sea-level standard air. ASHRAE 90.1 free read-only at ashrae.org.";
   const cfm = makeNumber("Supply airflow (CFM)", "esh-cfm", { step: "any", min: "0" });
   const dt = makeNumber("Mix-to-supply delta-T (°F)", "esh-dt", { step: "any" });
-  const hrs = makeNumber("Economizer-eligible hours", "esh-hrs", { step: "any", min: "0", max: "8760" });
+  const hrs = makeNumber("Economizer-eligible hours (hr)", "esh-hrs", { step: "any", min: "0", max: "8760" });
   for (const f of [cfm, dt, hrs]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { cfm.input.value = "4000"; dt.input.value = "20"; hrs.input.value = "1500"; update(); });
   const oQ = makeOutputLine(outputRegion, "Sensible free-cooling capacity", "esh-out-q");

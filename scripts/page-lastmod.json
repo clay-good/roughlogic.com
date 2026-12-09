@@ -246,8 +246,8 @@
       "date": "2026-12-08"
     },
     "/tools/air-receiver/": {
-      "sha": "c6463c6aa148912a",
-      "date": "2026-10-17"
+      "sha": "805351b69c2b6468",
+      "date": "2026-12-09"
     },
     "/tools/air-sample-volume/": {
       "sha": "ff08447454fdf3b1",
@@ -702,8 +702,8 @@
       "date": "2026-10-17"
     },
     "/tools/blast-fume-clearance-time/": {
-      "sha": "6a5177585d079317",
-      "date": "2026-10-17"
+      "sha": "5086fa96babed556",
+      "date": "2026-12-09"
     },
     "/tools/blast-powder-factor/": {
       "sha": "05dcd970204a8029",
@@ -1754,8 +1754,8 @@
       "date": "2026-10-17"
     },
     "/tools/condenser-td-head-pressure/": {
-      "sha": "88c7c4450b3bfc62",
-      "date": "2026-12-08"
+      "sha": "477758c2363bf2cc",
+      "date": "2026-12-09"
     },
     "/tools/condensing-flue-condensate/": {
       "sha": "167cbdea6f4a151d",
@@ -1990,8 +1990,8 @@
       "date": "2026-10-17"
     },
     "/tools/covers-per-labor-hour/": {
-      "sha": "85b49f18f24db73f",
-      "date": "2026-12-08"
+      "sha": "ee895c152f2c190a",
+      "date": "2026-12-09"
     },
     "/tools/cp-rectifier-sizing/": {
       "sha": "65f31656c5408195",
@@ -2670,8 +2670,8 @@
       "date": "2026-10-17"
     },
     "/tools/economic-conductor-sizing/": {
-      "sha": "62800a1ea27fed6c",
-      "date": "2026-12-08"
+      "sha": "da3286a3cc02b9a1",
+      "date": "2026-12-09"
     },
     "/tools/economic-insulation-thickness/": {
       "sha": "f573b7e4a39a4c44",
@@ -2682,8 +2682,8 @@
       "date": "2026-10-17"
     },
     "/tools/economizer-savings-hours/": {
-      "sha": "fb1d060ff33640a3",
-      "date": "2026-10-17"
+      "sha": "f4ff2a5805ddae48",
+      "date": "2026-12-09"
     },
     "/tools/edm-slope-reduction/": {
       "sha": "fa8e6d76324c5f2e",
@@ -3046,8 +3046,8 @@
       "date": "2026-10-17"
     },
     "/tools/fermenter-glycol-load/": {
-      "sha": "f0ac19f04555e3a4",
-      "date": "2026-10-17"
+      "sha": "40a6b223dba66c6f",
+      "date": "2026-12-09"
     },
     "/tools/fertigation-injection-rate/": {
       "sha": "daa4d64f12179c22",
@@ -3666,8 +3666,8 @@
       "date": "2026-10-17"
     },
     "/tools/grains-removed/": {
-      "sha": "5dcfffa8278867fc",
-      "date": "2026-10-17"
+      "sha": "ab714378be6548ff",
+      "date": "2026-12-09"
     },
     "/tools/grease-duct-cleaning-interval/": {
       "sha": "610f4ebdb55310e0",
@@ -3986,8 +3986,8 @@
       "date": "2026-10-17"
     },
     "/tools/hose-fill-time/": {
-      "sha": "d2f78eca03838aa6",
-      "date": "2026-12-08"
+      "sha": "53f8e800784e2255",
+      "date": "2026-12-09"
     },
     "/tools/hose-lay-section-count/": {
       "sha": "2fd27f4dffd43fd9",
@@ -4542,8 +4542,8 @@
       "date": "2026-10-17"
     },
     "/tools/lighting-retrofit-savings/": {
-      "sha": "4411b15afd2de59b",
-      "date": "2026-10-17"
+      "sha": "6dfaa81517f378cd",
+      "date": "2026-12-09"
     },
     "/tools/lighting-throw-for-pool/": {
       "sha": "28d22ebefbea1de0",
@@ -4554,8 +4554,8 @@
       "date": "2026-10-17"
     },
     "/tools/lightning-countdown/": {
-      "sha": "a9da8fc4d6b2c247",
-      "date": "2026-11-26"
+      "sha": "38925644475d9f3d",
+      "date": "2026-12-09"
     },
     "/tools/lime-rate/": {
       "sha": "1527ae59b84c85a6",
@@ -5034,8 +5034,8 @@
       "date": "2026-10-17"
     },
     "/tools/mold/": {
-      "sha": "c1dd84f7b108dc36",
-      "date": "2026-10-17"
+      "sha": "7985187b061491bf",
+      "date": "2026-12-09"
     },
     "/tools/mold-cleaning-labor/": {
       "sha": "cdc3d440dc196958",
@@ -5094,7 +5094,7 @@
       "date": "2026-10-17"
     },
     "/tools/motor-efficiency-upgrade-savings/": {
-      "sha": "504144c4265c63e9",
+      "sha": "a826cde5041b7a97",
       "date": "2026-12-09"
     },
     "/tools/motor-fault-contribution/": {
@@ -5414,8 +5414,8 @@
       "date": "2026-10-20"
     },
     "/tools/overhead-recovery-rate/": {
-      "sha": "4846c504ce8c44a4",
-      "date": "2026-12-08"
+      "sha": "191986033e331ad6",
+      "date": "2026-12-09"
     },
     "/tools/overrun-percent/": {
       "sha": "934f755f36dcf8cb",
@@ -6106,8 +6106,8 @@
       "date": "2026-10-17"
     },
     "/tools/pump-impeller-trim/": {
-      "sha": "2cd7ce42de45019b",
-      "date": "2026-12-08"
+      "sha": "f5b3b66b306b721b",
+      "date": "2026-12-09"
     },
     "/tools/pump-operating-point/": {
       "sha": "8e4d30da50fbc961",
@@ -6998,8 +6998,8 @@
       "date": "2026-10-17"
     },
     "/tools/scrubber-lg-ratio/": {
-      "sha": "57aa60050297b32e",
-      "date": "2026-12-08"
+      "sha": "a4b8c08e0586508e",
+      "date": "2026-12-09"
     },
     "/tools/scupper-width-for-flow/": {
       "sha": "d0de7eac1d11aba6",
@@ -7030,16 +7030,16 @@
       "date": "2026-10-17"
     },
     "/tools/secondary-glycol-loop/": {
-      "sha": "b41d681528254ebd",
-      "date": "2026-12-08"
+      "sha": "ff53fba92ec5f25f",
+      "date": "2026-12-09"
     },
     "/tools/section-121-exclusion/": {
       "sha": "13926a761658c1dd",
       "date": "2026-10-17"
     },
     "/tools/section-179/": {
-      "sha": "2fca23d7ccb093fd",
-      "date": "2026-11-07"
+      "sha": "38de6e5140829522",
+      "date": "2026-12-09"
     },
     "/tools/section-properties/": {
       "sha": "5c4a1e45ab69857b",
@@ -9010,8 +9010,8 @@
       "date": "2026-10-17"
     },
     "/tools/walk-in-door-infiltration/": {
-      "sha": "7e06129a490fff3a",
-      "date": "2026-10-17"
+      "sha": "33abc90fc6b5f815",
+      "date": "2026-12-09"
     },
     "/tools/walkway-clearing-productivity/": {
       "sha": "924a9bed2ff25b92",

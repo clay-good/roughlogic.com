@@ -734,7 +734,7 @@ BREWING_RENDERERS["fermenter-glycol-load"] = _simpleRenderer({
     { key: "peak_day_share_pct", label: "Share released on the peak day (%)", attrs: { step: "any", min: "0", max: "100" } },
     { key: "crash_start_temp_f", label: "Crash start temperature (deg F)", attrs: { step: "any" } },
     { key: "crash_target_temp_f", required: true, label: "Crash target temperature (deg F)", attrs: { step: "any" } },
-    { key: "crash_hours", label: "Hours allowed for the crash" , attrs: { min: "0" } },
+    { key: "crash_hours", label: "Hours allowed for the crash (hr)" , attrs: { min: "0" } },
     { key: "tank_surface_sqft", label: "Tank surface area (sq ft)" , attrs: { min: "0" } },
     { key: "tank_u_factor", label: "Tank shell U-factor (Btu/h-sq ft-deg F)" },
     { key: "cellar_temp_f", label: "Cellar temperature (deg F)", attrs: { step: "any" } },

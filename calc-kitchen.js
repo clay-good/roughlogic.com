@@ -1976,7 +1976,7 @@ KITCHEN_RENDERERS["covers-per-labor-hour"] = _r({
   example: coversPerLaborHourExample.inputs,
   fields: [
     { key: "covers", label: "Covers served", kind: "number" , attrs: { min: "0" } },
-    { key: "labor_hours", label: "Labor hours worked", kind: "number" , attrs: { min: "0" } },
+    { key: "labor_hours", label: "Labor hours worked (hr)", kind: "number" , attrs: { min: "0" } },
     { key: "net_sales", label: "Net sales ($)", kind: "number" },
     { key: "labor_cost", label: "Labor cost ($, 0 to skip the labor lines)", kind: "number" , attrs: { min: "0" } },
   ],
@@ -2465,7 +2465,7 @@ KITCHEN_RENDERERS["walk-in-door-infiltration"] = _simpleRenderer({
     { key: "door_height_ft", label: "Door height (ft)", kind: "number" },
     { key: "full_open_cfm", label: "Fully-open doorway airflow (cfm)", kind: "number" },
     { key: "openings_per_hour", label: "Openings per hour", kind: "number" },
-    { key: "seconds_open_each", label: "Seconds open each time", kind: "number" },
+    { key: "seconds_open_each", label: "Seconds open each time (s)", kind: "number" },
     { key: "protection_factor", label: "Doorway protection factor (1.0 none)", kind: "number", default: 1 },
     { key: "enthalpy_difference_btu_lb", label: "Enthalpy difference (Btu per lb of dry air)", kind: "number" },
     { key: "moisture_difference_lb_lb", label: "Moisture difference (lb water per lb dry air)", kind: "number" },

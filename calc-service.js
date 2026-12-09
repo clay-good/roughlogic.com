@@ -799,7 +799,7 @@ function renderLightingRetrofitSavings(inputRegion, outputRegion, citationEl) {
   const fixtures = makeNumber("Fixtures retrofitted", "lrs-fix", { step: "any", min: "0" });
   const we = makeNumber("Existing watts/fixture", "lrs-we", { step: "any", min: "0" });
   const wn = makeNumber("New watts/fixture", "lrs-wn", { step: "any", min: "0" });
-  const hours = makeNumber("Annual operating hours", "lrs-hours", { step: "any", min: "0" });
+  const hours = makeNumber("Annual operating hours (hr)", "lrs-hours", { step: "any", min: "0" });
   const rate = makeNumber("Energy rate ($/kWh; energy-only if you also enter a demand charge)", "lrs-rate", { step: "any", min: "0" });
   const demand = makeNumber("Demand charge ($/kW-month, optional)", "lrs-demand", { step: "any", min: "0" });
   const cost = makeNumber("Installed cost ($, optional)", "lrs-cost", { step: "any", min: "0" });
