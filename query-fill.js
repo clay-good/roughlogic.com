@@ -315,6 +315,13 @@ export function labelTerms(labelLead) {
   // admitted only as a last resort, and only for a one-word label: the
   // matching side still has to see it written in the window.
   if (/^[a-z]+$/.test(whole) && TERM_STOPWORDS.has(whole)) out.add(whole);
+  // A label that BEGINS with "of" is named by that word: "Of this number" on
+  // the percent screen is the box "1 percent OF 250000" is talking about, and
+  // the four-character floor below dropped the only word that says so -- the
+  // plainest phrasing of one of the simplest calculators filled nothing but the
+  // percent and then asked for the number the reader had just typed
+  // (2026-12-08). Four labels in the catalogue begin with it.
+  if (/^of\b/i.test(String(labelLead || "").trim())) out.add("of");
   for (const raw of cleaned.split(/[^a-z]+/)) {
     // "Horizontal run" lost its "run" to the floor, so "14 ft run" had no
     // field to name (2026-11-23). The one three-letter dimension word stays.
