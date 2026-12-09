@@ -776,6 +776,7 @@ export const BESPOKE_OUTPUT_LABELS = {
   "rooftop-temp-adder": {"adder_f":"Sunlight adder","design_ambient_f":"Design ambient","correction":"90 C correction factor","corrected_a":"Corrected ampacity (A)","note":"Note"},
   "rope-ma": {"theoretical_ma":"Theoretical MA","actual_ma":"Actual MA (after pulley losses)","haul_force_lb":"Haul force"},
   "rotary-phase-converter-sizing": {"idler_hp_min":"Minimum idler size","governed_by":"Governed by"},
+  "round-duct-airflow": {"solve_for":"Result","area_ft2":"Free area","velocity_fpm":"Velocity range"},
   "round-to-rect-duct": {"equivalent_diameter_in":"Equivalent diameter / other side","aspect_ratio":"Aspect ratio","notes":"Notes"},
   "rtd-resistance-to-temp": {"temperature_c":"Temperature (°C)","temperature_f":"Temperature (°F)"},
   "rusle-soil-loss": {"a_tons_ac_yr":"Soil loss rate","site_tons_yr":"Site soil loss"},

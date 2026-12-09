@@ -674,3 +674,66 @@ export function renderOrificeDischargeCoefficient(inputRegion, outputRegion, cit
   for (const f of [taps, mode]) f.select.addEventListener("change", update);
 }
 VELOCITY_RENDERERS["orifice-discharge-coefficient"] = renderOrificeDischargeCoefficient;
+
+// --- C.10: Round duct airflow and velocity (spec-v2054) ---
+// Q = A x V, the first relation a balancer writes down. A 6 in round duct has
+// 0.196 ft^2 of free area, so 900 fpm through it is 177 CFM and 100 CFM
+// through it is moving 509 fpm. Round only and deliberately: a rectangular
+// duct is given as two numbers, and pitot-traverse-cfm already takes a width
+// and a height. Solving for the diameter is left to duct-sizing, which sizes
+// against a friction rate rather than a velocity alone.
+//
+// dims: in { solve_for: dimensionless, diameter_in: L, cfm: L^3 T^-1, velocity_fpm: L T^-1 } out: { solve_for: dimensionless, diameter_in: L, area_ft2: L^2, cfm: L^3 T^-1, velocity_fpm: L T^-1 }
+export function computeRoundDuctAirflow({ solve_for = "cfm", diameter_in = 0, cfm = 0, velocity_fpm = 0 } = {}) {
+  const d = Number(diameter_in) || 0;
+  if (solve_for !== "cfm" && solve_for !== "velocity") return { error: "Solve for cfm or velocity." };
+  if (!(d > 0 && Number.isFinite(d))) return { error: "Duct inside diameter must be positive (in)." };
+  const area_ft2 = (Math.PI / 4) * (d / 12) ** 2;
+  let q, v;
+  if (solve_for === "cfm") {
+    v = Number(velocity_fpm) || 0;
+    if (!(v > 0 && Number.isFinite(v))) return { error: "Air velocity must be positive (fpm)." };
+    q = area_ft2 * v;
+  } else {
+    q = Number(cfm) || 0;
+    if (!(q > 0 && Number.isFinite(q))) return { error: "Airflow must be positive (CFM)." };
+    v = q / area_ft2;
+  }
+  // Manual D ranges, advisory: a residential branch runs roughly 600-900 fpm
+  // and a trunk 700-1200; above about 900 fpm a branch is heard in the room.
+  let range = "within the usual range for a branch or trunk";
+  if (v < 600) range = "below about 600 fpm, slower than a branch usually runs";
+  else if (v > 1200) range = "above about 1200 fpm, faster than a trunk usually runs";
+  else if (v > 900) range = "above about 900 fpm, where a branch run starts to be heard";
+  return { solve_for, diameter_in: d, area_ft2, cfm: q, velocity_fpm: v, range };
+}
+
+export const roundDuctAirflowExample = { inputs: { solve_for: "cfm", diameter_in: 6, velocity_fpm: 900 } };
+
+// dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
+export function renderRoundDuctAirflow(inputRegion, outputRegion, citationEl) {
+  citationEl.textContent = "Citation: The continuity relation Q = A x V for a round duct, with the velocity ranges ACCA Manual D / ASHRAE Fundamentals use for residential branches and trunks, by name. Round duct only; a rectangular duct is given as two sides. A quantity and balancing aid; the system's own design governs.";
+  const mode = _v23h_makeSelect("Solve for", "rda-mode", [
+    { value: "cfm", label: "CFM from velocity", selected: true },
+    { value: "velocity", label: "Velocity from CFM" },
+  ]);
+  const dia = _v23h_makeNumber("Duct inside diameter (in)", "rda-dia", { step: "any", min: "0" });
+  const vel = _v23h_makeNumber("Air velocity (fpm)", "rda-vel", { step: "any", min: "0" });
+  const q = _v23h_makeNumber("Airflow (CFM)", "rda-q", { step: "any", min: "0" });
+  for (const f of [mode, dia, vel, q]) inputRegion.appendChild(f.wrap);
+  _v23h_attachEx(inputRegion, () => { mode.select.value = "cfm"; dia.input.value = "6"; vel.input.value = "900"; q.input.value = ""; update(); });
+  const oOut = _v23h_makeOut(outputRegion, "Result", "rda-out");
+  const oArea = _v23h_makeOut(outputRegion, "Free area", "rda-out-area");
+  const oRange = _v23h_makeOut(outputRegion, "Velocity range", "rda-out-range");
+  function readNum(i) { if (i.value === "") return 0; const n = Number(i.value); return Number.isFinite(n) ? n : 0; }
+  const update = _v23h_debounce(() => {
+    const r = computeRoundDuctAirflow({ solve_for: mode.select.value, diameter_in: readNum(dia.input), cfm: readNum(q.input), velocity_fpm: readNum(vel.input) }); stepsFor(outputRegion, inputRegion, ["solve_for", "diameter_in", "cfm", "velocity_fpm"], r);
+    if (r.error) { oOut.textContent = r.error; oArea.textContent = ""; oRange.textContent = ""; return; }
+    oOut.textContent = r.solve_for === "cfm" ? _v23h_fmt(r.cfm, 1) + " CFM" : _v23h_fmt(r.velocity_fpm, 0) + " fpm";
+    oArea.textContent = _v23h_fmt(r.area_ft2, 4) + " ft2";
+    oRange.textContent = _v23h_fmt(r.velocity_fpm, 0) + " fpm: " + r.range + ".";
+  }, _V23H_DEB);
+  for (const f of [dia.input, vel.input, q.input]) f.addEventListener("input", update);
+  mode.select.addEventListener("change", update);
+}
+VELOCITY_RENDERERS["round-duct-airflow"] = renderRoundDuctAirflow;

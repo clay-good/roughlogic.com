@@ -47,7 +47,7 @@ test("lux-to-footcandle: CU and LLF must be in (0, 1]", () => {
   assert.ok(!("error" in ok));
 });
 
-import { computeDuctVelocityPressure, computeRefrigerantVelocity } from "../../calc-velocity.js";
+import { computeDuctVelocityPressure, computeRefrigerantVelocity, computeRoundDuctAirflow } from "../../calc-velocity.js";
 import { computeFireStreamReaction, computeSprinklerKFactor } from "../../calc-fire.js";
 import { computeValveFlowCoefficient } from "../../calc-mechanic.js";
 import { computeOd600CellCount } from "../../calc-lab.js";
@@ -369,4 +369,34 @@ test("rent-roll-vacancy: $120k PGR, 5%+2% loss, $6k other -> $8.4k loss, $117.6k
 test("rent-roll-vacancy: vacancy + credit over 100% rejected; non-positive PGR rejected", () => {
   assert.ok("error" in computeRentRollVacancy({ potential_gross_rent: 120000, vacancy_rate_pct: 80, credit_loss_pct: 30 }));
   assert.ok("error" in computeRentRollVacancy({ potential_gross_rent: 0, vacancy_rate_pct: 5, credit_loss_pct: 2 }));
+});
+
+// spec-v2054 round-duct-airflow: the worked example is first-principles, so the
+// reference check is independent of the formula as the compute writes it. The
+// free area is recomputed from the radius in FEET (pi r^2, r = 3 in = 0.25 ft)
+// rather than from (pi/4)(D/12)^2, and the two directions are held to be exact
+// inverses of each other.
+test("round-duct-airflow: Q = A x V against an area computed from the radius in feet", () => {
+  const r = computeRoundDuctAirflow({ solve_for: "cfm", diameter_in: 6, velocity_fpm: 900 });
+  const radius_ft = 3 / 12;
+  const area_from_radius = Math.PI * radius_ft * radius_ft;
+  assert.ok(Math.abs(r.area_ft2 - area_from_radius) < 1e-12, "area must equal pi r^2 with r in feet");
+  assert.ok(Math.abs(r.cfm - area_from_radius * 900) < 1e-9);
+  // A 6 in duct at 900 fpm is the 177 CFM a balancer expects, not the 225 a
+  // 6 by 6 duct would carry.
+  assert.ok(Math.abs(r.cfm - 176.71) < 0.01);
+  assert.ok(r.cfm < 225);
+
+  // The inverse returns the velocity it was given.
+  const back = computeRoundDuctAirflow({ solve_for: "velocity", diameter_in: 6, cfm: r.cfm });
+  assert.ok(Math.abs(back.velocity_fpm - 900) < 1e-9);
+
+  // Area scales with the square of the diameter: double it, quadruple the flow.
+  const twice = computeRoundDuctAirflow({ solve_for: "cfm", diameter_in: 12, velocity_fpm: 900 });
+  assert.ok(Math.abs(twice.cfm - 4 * r.cfm) < 1e-9);
+
+  // The advisory band reads off the velocity, not the airflow.
+  assert.match(computeRoundDuctAirflow({ solve_for: "velocity", diameter_in: 6, cfm: 100 }).range, /below about 600/);
+  assert.match(computeRoundDuctAirflow({ solve_for: "cfm", diameter_in: 6, velocity_fpm: 1000 }).range, /above about 900/);
+  assert.match(computeRoundDuctAirflow({ solve_for: "cfm", diameter_in: 6, velocity_fpm: 1500 }).range, /above about 1200/);
 });

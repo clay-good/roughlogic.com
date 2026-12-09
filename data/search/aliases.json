@@ -8929,6 +8929,46 @@
    "kind": "question"
   },
   {
+   "term": "inch duct at",
+   "target": "round-duct-airflow",
+   "kind": "question"
+  },
+  {
+   "term": "cfm in a",
+   "target": "round-duct-airflow",
+   "kind": "question"
+  },
+  {
+   "term": "round duct carry",
+   "target": "round-duct-airflow",
+   "kind": "question"
+  },
+  {
+   "term": "how much air does a",
+   "target": "round-duct-airflow",
+   "kind": "question"
+  },
+  {
+   "term": "round duct airflow",
+   "target": "round-duct-airflow",
+   "kind": "question"
+  },
+  {
+   "term": "duct cfm from velocity",
+   "target": "round-duct-airflow",
+   "kind": "question"
+  },
+  {
+   "term": "air velocity in a duct",
+   "target": "round-duct-airflow",
+   "kind": "question"
+  },
+  {
+   "term": "cfm of a duct",
+   "target": "round-duct-airflow",
+   "kind": "question"
+  },
+  {
    "term": "lug nut",
    "target": "bolt-torque",
    "kind": "question"

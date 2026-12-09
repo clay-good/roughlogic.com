@@ -503,6 +503,7 @@ export const RENDERER_MAP = {
   "mechanical-room-nc": { module: "../../calc-hvacacoustics.js", exportName: "HVACACOUSTICS_RENDERERS" },
   "rooftop-curb-uplift": { module: "../../calc-hvacacoustics.js", exportName: "HVACACOUSTICS_RENDERERS" },
   "duct-velocity-pressure": { module: "../../calc-velocity.js", exportName: "VELOCITY_RENDERERS" },
+  "round-duct-airflow": { module: "../../calc-velocity.js", exportName: "VELOCITY_RENDERERS" },
   "refrigerant-velocity": { module: "../../calc-velocity.js", exportName: "VELOCITY_RENDERERS" },
   "refrigerant-line-size": { module: "../../calc-velocity.js", exportName: "VELOCITY_RENDERERS" },
   "pitot-traverse-cfm": { module: "../../calc-velocity.js", exportName: "VELOCITY_RENDERERS" },

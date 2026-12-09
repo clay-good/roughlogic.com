@@ -399,9 +399,22 @@ const NON_UNIT_WORDS = new Set([
 // recover the two-word unit before deciding anything.
 function rawUnitOf(qty, text) {
   const raw = qty.unit ? String(qty.unit).toLowerCase() : null;
-  if (raw !== "sq" && raw !== "cu") return raw;
-  const after = text.slice(qty.index).match(/^[\d.,/]+\s*(sq|cu)\s+([a-z]+)/);
-  return after ? `${after[1]} ${after[2]}` : raw;
+  if (raw === "sq" || raw === "cu") {
+    const after = text.slice(qty.index).match(/^[\d.,/]+\s*(sq|cu)\s+([a-z]+)/);
+    return after ? `${after[1]} ${after[2]}` : raw;
+  }
+  // A unit can be SPOKEN as two words: "900 feet per minute" is 900 fpm. The
+  // unit table has carried "feet per second" since fps was added, but nothing
+  // read it -- the scanner took "feet" and the rate pass below then demanded a
+  // field whose own label said "per second". So both spellings were dead, and a
+  // duct velocity read aloud filled nothing (2026-12-08). Only a compound the
+  // table itself declares wins, which is why this cannot swallow "8 hours per
+  // day": no unit is spelled that way.
+  if (raw) {
+    const per = text.slice(qty.end).match(/^\s*per\s+([a-z]+)\b/);
+    if (per && canonicalUnit(`${raw} per ${per[1]}`)) return `${raw} per ${per[1]}`;
+  }
+  return raw;
 }
 
 // A number written bare takes the NEXT WORD OF THE SENTENCE as its unit: "asset
@@ -975,6 +988,9 @@ export function queryFill(query, rows, opts) {
   }
   for (const q of quantities) {
     const per = text.slice(q.end).match(/^\s*(?:per|\/|a)\s*(month|mo|year|yr|day|week|wk|hour|hr|h|minute|min|second|sec)\b/);
+    // "900 feet per minute" is a velocity, not a per-minute rate of a length:
+    // when the two words are themselves a unit, the unit wins (2026-12-08).
+    if (per && canonicalUnit(rawUnitOf(q, text)) && /\sper\s/.test(String(rawUnitOf(q, text)))) continue;
     if (per) q.rate = { mo: "month", yr: "year", wk: "week", hr: "hour", h: "hour", min: "minute", sec: "second" }[per[1]] || per[1];
   }
   const suppressed = new Set();

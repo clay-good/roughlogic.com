@@ -2,104 +2,104 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "2e9a0ef05ebc1af0",
-      "date": "2026-12-08"
+      "sha": "50b837851eebcbbd",
+      "date": "2026-12-09"
     },
     "/tools/": {
-      "sha": "a9449b8b3729dbdd",
-      "date": "2026-12-08"
+      "sha": "6b509e0e74083678",
+      "date": "2026-12-09"
     },
     "/errata/": {
       "sha": "2a2a31d22e147736",
       "date": "2026-12-08"
     },
     "/collections/disaster-response/": {
-      "sha": "c6d5b0474fc17c1e",
-      "date": "2026-12-08"
+      "sha": "5c276c44248925aa",
+      "date": "2026-12-09"
     },
     "/groups/accounting/": {
-      "sha": "85b1d66597ecde19",
-      "date": "2026-12-08"
+      "sha": "68746ae356ddad10",
+      "date": "2026-12-09"
     },
     "/groups/agriculture/": {
-      "sha": "20cdac60cb628dcf",
-      "date": "2026-12-08"
+      "sha": "c132ab05d829f27f",
+      "date": "2026-12-09"
     },
     "/groups/construction/": {
-      "sha": "61408cca10c1fc3e",
-      "date": "2026-12-08"
+      "sha": "0834007842cd80dc",
+      "date": "2026-12-09"
     },
     "/groups/cross-trade/": {
-      "sha": "69ef8dced2ba75fe",
-      "date": "2026-12-08"
+      "sha": "cf3e1ca8f2309be4",
+      "date": "2026-12-09"
     },
     "/groups/educators/": {
-      "sha": "525a3ae71bb745e3",
-      "date": "2026-12-08"
+      "sha": "3612c2d39ab42e84",
+      "date": "2026-12-09"
     },
     "/groups/electrical/": {
-      "sha": "77f92dfc2151a0ed",
-      "date": "2026-12-08"
+      "sha": "39e854f2318bc79e",
+      "date": "2026-12-09"
     },
     "/groups/field/": {
-      "sha": "2a720ae5236a8ae3",
-      "date": "2026-12-08"
+      "sha": "7fd8fc4ff3ffd5ef",
+      "date": "2026-12-09"
     },
     "/groups/fire-ground/": {
-      "sha": "162023d82d088342",
-      "date": "2026-12-08"
+      "sha": "2ffa20558849b99e",
+      "date": "2026-12-09"
     },
     "/groups/historical/": {
-      "sha": "e9c1abd5a554baa2",
-      "date": "2026-12-08"
+      "sha": "846970d567c6010b",
+      "date": "2026-12-09"
     },
     "/groups/hvac/": {
-      "sha": "b9c664857ccdb4f2",
-      "date": "2026-12-08"
+      "sha": "a5c81b075f0a0e2a",
+      "date": "2026-12-09"
     },
     "/groups/kitchen/": {
-      "sha": "4733b62119964c85",
-      "date": "2026-12-08"
+      "sha": "aeaf0933579cca8c",
+      "date": "2026-12-09"
     },
     "/groups/lab/": {
-      "sha": "0b08919a43508a6e",
-      "date": "2026-12-08"
+      "sha": "3b64528ddd09b9f0",
+      "date": "2026-12-09"
     },
     "/groups/mechanic/": {
-      "sha": "9ee4dbe775691e87",
-      "date": "2026-12-08"
+      "sha": "8f1a450215be6933",
+      "date": "2026-12-09"
     },
     "/groups/plumbing/": {
-      "sha": "bac26f001785a117",
-      "date": "2026-12-08"
+      "sha": "8e8b079ef93b78ec",
+      "date": "2026-12-09"
     },
     "/groups/real-estate/": {
-      "sha": "93c8ce954a76caa0",
-      "date": "2026-12-08"
+      "sha": "dc44f3132fc81499",
+      "date": "2026-12-09"
     },
     "/groups/references/": {
-      "sha": "f54ad220e984293f",
-      "date": "2026-12-08"
+      "sha": "dfe94c4420e0e73a",
+      "date": "2026-12-09"
     },
     "/groups/restoration/": {
-      "sha": "61127c93df22346e",
-      "date": "2026-12-08"
+      "sha": "d2ef25a72f7d148b",
+      "date": "2026-12-09"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "102417d3bf9325ce",
-      "date": "2026-12-08"
+      "sha": "b61bd7095702d11a",
+      "date": "2026-12-09"
     },
     "/groups/stage/": {
-      "sha": "68497c4094577d5f",
-      "date": "2026-12-08"
+      "sha": "82bbbe5fc1513226",
+      "date": "2026-12-09"
     },
     "/groups/trucking/": {
-      "sha": "7bcbbe3bd82f58e1",
-      "date": "2026-12-08"
+      "sha": "190b8b08085ea52a",
+      "date": "2026-12-09"
     },
     "/groups/water/": {
-      "sha": "4f8597ecb3adae3e",
-      "date": "2026-12-08"
+      "sha": "37f650805ca305fa",
+      "date": "2026-12-09"
     },
     "/tools/aav-install-check/": {
       "sha": "e7fee2df40f2e807",
@@ -3182,8 +3182,8 @@
       "date": "2026-10-17"
     },
     "/tools/flat-oval-duct/": {
-      "sha": "5cc0a5b1de03ba13",
-      "date": "2026-10-17"
+      "sha": "66547619e77fa085",
+      "date": "2026-12-09"
     },
     "/tools/flat-surface-heat-loss/": {
       "sha": "da6b48986e275f25",
@@ -6821,9 +6821,13 @@
       "sha": "7648860c32b19e2d",
       "date": "2026-12-08"
     },
+    "/tools/round-duct-airflow/": {
+      "sha": "0e5ec7cf91e28247",
+      "date": "2026-12-09"
+    },
     "/tools/round-to-rect-duct/": {
-      "sha": "09ae1b4bb1687345",
-      "date": "2026-10-17"
+      "sha": "afc711219fcda33e",
+      "date": "2026-12-09"
     },
     "/tools/rt-exposure-time/": {
       "sha": "31f6a9d145acb83d",

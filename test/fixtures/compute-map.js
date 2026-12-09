@@ -682,6 +682,7 @@ export const COMPUTE_MAP = {
   "coil-face-area": { module: "../../calc-hvacsystems.js", fn: "computeCoilFaceArea" },
   "vav-box-airflow": { module: "../../calc-hvacsystems.js", fn: "computeVavBoxAirflow" },
   "duct-velocity-pressure": { module: "../../calc-velocity.js", fn: "computeDuctVelocityPressure" },
+  "round-duct-airflow": { module: "../../calc-velocity.js", fn: "computeRoundDuctAirflow" },
   "refrigerant-velocity": { module: "../../calc-velocity.js", fn: "computeRefrigerantVelocity" },
   "refrigerant-line-size": { module: "../../calc-velocity.js", fn: "computeRefrigerantLineSize" },
   "equipment-power-draw": { module: "../../calc-restoration.js", fn: "computeEquipmentCircuitLoad" },

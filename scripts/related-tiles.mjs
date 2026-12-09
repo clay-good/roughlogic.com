@@ -877,6 +877,7 @@ const RELATED = {
   "humidifier-capacity": ["psychrometric", "shr-latent", "dehumidifier"],
   "filter-pressure-drop": ["duct-friction-static", "static-pressure-hvac", "air-changes-hour"],
   "duct-velocity-pressure": ["duct-friction-static", "static-pressure-hvac"],
+  "round-duct-airflow": ["duct-sizing", "duct-velocity-pressure", "pitot-traverse-cfm"],
   "refrigerant-velocity": ["refrigerant-charge", "superheat-subcool"],
   "refrigerant-line-size": ["refrigerant-velocity", "refrigerant-mass-flow", "superheat-subcool"],
 

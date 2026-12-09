@@ -779,6 +779,7 @@ export const BESPOKE_LABELS = {
   "rooftop-temp-adder": {"measured_ambient_f":"Measured outdoor ambient (°F)","height_above_roof_in":"Height above roof (in)","base_ampacity_a":"Base ampacity (A, 90 C column)"},
   "rope-ma": {"rig":"Rig","efficiency":"Pulley efficiency (0-1)","load_lb":"Load (lb)"},
   "rotary-phase-converter-sizing": {"largest_motor_hp":"Largest single motor (HP)","total_running_hp":"Total HP running at once","start_factor":"Start factor (2 normal, 3 high-inertia)"},
+  "round-duct-airflow": {"solve_for":"Solve for","diameter_in":"Duct inside diameter (in)","cfm":"Airflow (CFM)","velocity_fpm":"Air velocity (fpm)"},
   "round-to-rect-duct": {"mode":"Mode","round_diameter_in":"Round diameter (in)","side_a_in":"Rect side a (in)","side_b_in":"Rect side b (in)","known_side_in":"Chosen side (in, round-to-rect)"},
   "rtd-resistance-to-temp": {"resistance_ohms":"Measured resistance (ohms)","r0_ohms":"R0 at 0 C (100 = Pt100, 1000 = Pt1000)"},
   "rusle-soil-loss": {"r_factor":"Rainfall-runoff erosivity R","k_factor":"Soil erodibility K","ls_factor":"Slope length-steepness LS","c_factor":"Cover-management C","p_factor":"Support-practice P","acres":"Disturbed area (acres)"},

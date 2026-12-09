@@ -3366,6 +3366,17 @@ export const CITATIONS = {
     ],
   },
 
+  "round-duct-airflow": {
+    formula: "area_ft2 = (pi/4)(diameter_in/12)^2; cfm = area_ft2 * velocity_fpm; velocity_fpm = cfm / area_ft2. Round duct only -- a rectangular duct is given as two sides.",
+    edition: "The continuity relation Q = A x V, with ACCA Manual D / ASHRAE Fundamentals residential velocity ranges, by name.",
+    freeAccess: "The relation is public; the Manual D velocity ranges are ACCA licensed and quoted here as advisory bands only.",
+    governance: GOVERNANCE.mechanical,
+    editionNote: "Single-edition (a geometric identity; the branch and trunk velocity bands are advisory and the system design governs).",
+    assumptions: [
+      { name: "Velocity bands", value: "residential branch roughly 600-900 fpm, trunk 700-1200 fpm, with noise the practical limit above about 900 fpm in a branch (advisory)", source: "ACCA Manual D / ASHRAE Fundamentals duct-design guidance" },
+      { name: "Round duct", value: "the diameter is the inside diameter; a rectangular duct is given as two sides and is handled by the traverse tiles", source: "spec-v2054" },
+    ],
+  },
   "refrigerant-velocity": {
     formula: "V_fpm = (mass_flow_lb_hr * specific_volume_ft3_lb) / area_ft2 / 60, where area = (pi/4)(ID_in/12)^2. Oil return needs a minimum velocity (higher in a suction riser); above ~4000 fpm the line is noisy.",
     edition: "ASHRAE Refrigeration Handbook line-sizing and oil-return guidance, by name.",

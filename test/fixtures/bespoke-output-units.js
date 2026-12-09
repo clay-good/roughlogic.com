@@ -533,6 +533,7 @@ export const BESPOKE_OUTPUT_UNITS = {
   "rooftop-temp-adder": {"corrected_a":{"prefix":"","suffix":" A","digits":1}},
   "rope-ma": {"haul_force_lb":{"prefix":"","suffix":" lb","digits":0}},
   "rotary-phase-converter-sizing": {"idler_hp_min":{"prefix":"","suffix":" HP idler","digits":1}},
+  "round-duct-airflow": {"area_ft2":{"prefix":"","suffix":" ft2","digits":4}},
   "round-to-rect-duct": {"equivalent_diameter_in":{"prefix":"","suffix":" in","digits":2},"aspect_ratio":{"prefix":"","suffix":":1","digits":2}},
   "rtd-resistance-to-temp": {"temperature_c":{"prefix":"","suffix":" C","digits":2},"temperature_f":{"prefix":"","suffix":" F","digits":2}},
   "rusle-soil-loss": {"a_tons_ac_yr":{"prefix":"","suffix":" tons/acre/yr","digits":1},"site_tons_yr":{"prefix":"","suffix":" tons/yr","digits":0}},

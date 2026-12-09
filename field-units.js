@@ -137,7 +137,9 @@ const UNIT_SPELLINGS = {
   // rate / speed
   mph: ["mph"],
   // Surface feet per minute is a cutting speed in ft/min (2026-11-23).
-  fpm: ["fpm", "ft/min", "sfm", "sfpm"],
+  // "feet per minute" spelled out since 2026-12-08, the counterpart of fps's
+  // own "feet per second": a duct velocity is read aloud that way.
+  fpm: ["fpm", "ft/min", "sfm", "sfpm", "feet per minute"],
   fps: ["fps", "ft/s", "ft/sec", "feet per second"],
   rpm: ["rpm"],
   kt: ["kt", "knot", "knots"],

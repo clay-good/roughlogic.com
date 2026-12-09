@@ -10108,6 +10108,7 @@ test("bounds: calc-electrical render* renderers are exported as functions (DOM-b
 // into calc-velocity.js (compute + render fns repointed here, behavior unchanged).
 import {
   computeDuctVelocityPressure, renderDuctVelocityPressure,
+  computeRoundDuctAirflow, renderRoundDuctAirflow,
   computeRefrigerantVelocity, renderRefrigerantVelocity,
   computeRefrigerantLineSize, renderRefrigerantLineSize,
   renderPitotTraverseCfm, renderPitotTraverseAverage,
@@ -10122,6 +10123,18 @@ test("bounds: calc-hvac computeDuctVelocityPressure pins V = 4005*sqrt(VP) + inv
   assert.ok("error" in computeDuctVelocityPressure({ solve_for: "velocity", vp_inwc: 0 }));
   assert.ok("error" in computeDuctVelocityPressure({ solve_for: "velocity", vp_inwc: Infinity }));
   assert.ok("error" in computeDuctVelocityPressure({ solve_for: "vp", velocity_fpm: -5 }));
+});
+
+test("bounds: calc-velocity computeRoundDuctAirflow pins Q = A x V + the inverse + rejects non-finite", () => {
+  const q = computeRoundDuctAirflow({ solve_for: "cfm", diameter_in: 6, velocity_fpm: 900 });
+  assert.ok(Math.abs(q.cfm - 176.7146) < 0.01);
+  assert.ok(Math.abs(q.area_ft2 - 0.19635) < 1e-4);
+  const v = computeRoundDuctAirflow({ solve_for: "velocity", diameter_in: 6, cfm: 176.7146 });
+  assert.ok(Math.abs(v.velocity_fpm - 900) < 0.1);
+  assert.ok("error" in computeRoundDuctAirflow({ solve_for: "cfm", diameter_in: 0, velocity_fpm: 900 }));
+  assert.ok("error" in computeRoundDuctAirflow({ solve_for: "cfm", diameter_in: 6, velocity_fpm: 0 }));
+  assert.ok("error" in computeRoundDuctAirflow({ solve_for: "velocity", diameter_in: 6, cfm: Infinity }));
+  assert.ok("error" in computeRoundDuctAirflow({ solve_for: "diameter", diameter_in: 6, cfm: 100 }));
 });
 
 test("bounds: calc-hvac computeRefrigerantVelocity pins the area/velocity chain + rejects non-finite", () => {
@@ -10215,7 +10228,7 @@ test("bounds: calc-edu computeCurveGradeScaler pins flat/sqrt/linear + clamp + r
 });
 
 test("bounds: v23 export-function renderers are callable functions (DOM-bound sentinel)", () => {
-  for (const fn of [renderDuctVelocityPressure, renderRefrigerantVelocity, renderRefrigerantLineSize, renderPitotTraverseCfm, renderPitotTraverseAverage, renderDpFlowMeter, renderGasDpFlowMeter, renderOrificePressureLoss, renderOrificeDischargeCoefficient, renderFireStreamReaction, renderSprinklerKFactor, renderOd600CellCount, renderCurveGradeScaler]) {
+  for (const fn of [renderDuctVelocityPressure, renderRoundDuctAirflow, renderRefrigerantVelocity, renderRefrigerantLineSize, renderPitotTraverseCfm, renderPitotTraverseAverage, renderDpFlowMeter, renderGasDpFlowMeter, renderOrificePressureLoss, renderOrificeDischargeCoefficient, renderFireStreamReaction, renderSprinklerKFactor, renderOd600CellCount, renderCurveGradeScaler]) {
     assert.strictEqual(typeof fn, "function", "render symbol must be a function");
   }
 });
