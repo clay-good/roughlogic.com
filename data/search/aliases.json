@@ -8929,6 +8929,41 @@
    "kind": "question"
   },
   {
+   "term": "water my lawn",
+   "target": "irrigation-zone-runtime",
+   "kind": "question"
+  },
+  {
+   "term": "lawn watering time",
+   "target": "irrigation-zone-runtime",
+   "kind": "question"
+  },
+  {
+   "term": "weight can my trailer",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "trailer payload",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "my trailer carry",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "electric bill go up",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "add to my electric bill",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
    "term": "percent fee on",
    "target": "percent-of",
    "kind": "question"
