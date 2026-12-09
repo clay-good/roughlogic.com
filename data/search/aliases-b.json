@@ -74,6 +74,7 @@
     {"term":"how long should a drain field be","target":"septic-drainfield","kind":"question"},
     {"term":"how long should a leach field be","target":"septic-drainfield","kind":"question"},
     {"term":"how many gpm does a house need","target":"wsfu-demand","kind":"question"},
+    {"term":"how much chlorine for a well","target":"well-shock-chlorination","kind":"question"},
     {"term":"what size breaker for heat trace","target":"heat-trace-sizing","kind":"question"},
     {"term":"breaker for heat trace","target":"heat-trace-sizing","kind":"question"},
     {"term":"propane tank capacity","target":"propane-fill-outage","kind":"question"},

@@ -282,6 +282,7 @@
     {"term":"fall arrest","target":"fall-protection-clearance","kind":"industry"},
     {"term":"trench slope","target":"trench-slope","kind":"industry"},
     {"term":"osha trench","target":"trench-slope","kind":"adjacent"},
+    {"term":"how many gallons in a round tank","target":"cylinder-volume","kind":"question"},
     {"term":"pipe rack spacing","target":"pipe-spacing-rack","kind":"industry"},
     {"term":"insulated pipe center to center","target":"pipe-spacing-rack","kind":"redirect"},
     {"term":"trapeze hanger spacing","target":"pipe-spacing-rack","kind":"adjacent"},

@@ -8929,6 +8929,46 @@
    "kind": "question"
   },
   {
+   "term": "how many gallons in a round pool",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "gallons in a round pool",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons in a round above ground pool",
+   "target": "pool-volume",
+   "kind": "question"
+  },
+  {
+   "term": "how much will i save with a heat pump",
+   "target": "heat-pump-seasonal-energy",
+   "kind": "question"
+  },
+  {
+   "term": "how much will i save on insulation",
+   "target": "envelope-upgrade-savings",
+   "kind": "question"
+  },
+  {
+   "term": "how much will i save on windows",
+   "target": "envelope-upgrade-savings",
+   "kind": "question"
+  },
+  {
+   "term": "how much will i save with new windows",
+   "target": "envelope-upgrade-savings",
+   "kind": "question"
+  },
+  {
+   "term": "how much chlorine for a well",
+   "target": "well-shock-chlorination",
+   "kind": "question"
+  },
+  {
    "term": "what size wire for a boat",
    "target": "abyc-dc-wire",
    "kind": "question"
@@ -14850,7 +14890,7 @@
   },
   {
    "term": "how many gallons in a round tank",
-   "target": "pool-volume",
+   "target": "cylinder-volume",
    "kind": "question"
   },
   {
