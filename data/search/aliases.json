@@ -8929,6 +8929,36 @@
    "kind": "question"
   },
   {
+   "term": "lumber in a log",
+   "target": "timber-cruise",
+   "kind": "question"
+  },
+  {
+   "term": "lumber in a tree",
+   "target": "timber-cruise",
+   "kind": "question"
+  },
+  {
+   "term": "log scale",
+   "target": "timber-cruise",
+   "kind": "question"
+  },
+  {
+   "term": "propane tank capacity",
+   "target": "propane-fill-outage",
+   "kind": "question"
+  },
+  {
+   "term": "propane tank hold",
+   "target": "propane-fill-outage",
+   "kind": "question"
+  },
+  {
+   "term": "how much propane in a tank",
+   "target": "propane-fill-outage",
+   "kind": "question"
+  },
+  {
    "term": "water my lawn",
    "target": "irrigation-zone-runtime",
    "kind": "question"
