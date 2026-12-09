@@ -8929,6 +8929,41 @@
    "kind": "question"
   },
   {
+   "term": "how many people in a boat",
+   "target": "boat-persons-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "how many people fit in my boat",
+   "target": "boat-persons-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "how many people can a boat hold",
+   "target": "boat-persons-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "how many passengers in a boat",
+   "target": "boat-persons-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "how many people fit in a boat",
+   "target": "boat-persons-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "cost to run a freezer",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how much does it cost to run a freezer",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
    "term": "how long to charge my electric car",
    "target": "ev-charge-time",
    "kind": "question"
@@ -122194,16 +122229,6 @@
    "kind": "question"
   },
   {
-   "term": "cost to run",
-   "target": "appliance-energy-cost",
-   "kind": "question"
-  },
-  {
-   "term": "how much does it cost to run",
-   "target": "appliance-energy-cost",
-   "kind": "question"
-  },
-  {
    "term": "appliance energy use",
    "target": "appliance-energy-cost",
    "kind": "industry"
@@ -122316,6 +122341,16 @@
   {
    "term": "head of cattle drink",
    "target": "livestock-water-requirement",
+   "kind": "question"
+  },
+  {
+   "term": "cost to run",
+   "target": "appliance-energy-cost",
+   "kind": "question"
+  },
+  {
+   "term": "how much does it cost to run",
+   "target": "appliance-energy-cost",
    "kind": "question"
   }
  ]
