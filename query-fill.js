@@ -1116,7 +1116,13 @@ export function queryFill(query, rows, opts) {
         // fields in the catalogue are per-item; ITEM_AREA catches most by their
         // noun, but "Slab coverage" and "Pallet coverage" sat beside the lawn
         // area on sod-takeoff, so a 30x40 back yard filled nothing (2026-12-08).
-        const areas = numberRows.filter((r) => rowUnit(r) === "ft2" && !/slop|surface|wall|ceiling|coverage/i.test(r.l) && !ITEM_AREA.test(r.l));
+        // ...and an area measured PER something holds a share, not a whole, nor
+        // does a deduction: "Max area per downspout", "Area cap per extinguisher",
+        // "Openings to deduct". All 20 such fields in the catalogue are per-item
+        // amounts or deductions. Each sat beside the one real plan area, so five
+        // tiles could fill none of it (2026-12-08). The same reading the
+        // same-unit pass already applies, brought forward to the plan product.
+        const areas = numberRows.filter((r) => rowUnit(r) === "ft2" && !/slop|surface|wall|ceiling|coverage/i.test(r.l) && !/\bper\b|deduct/i.test(r.l) && !ITEM_AREA.test(r.l));
         let done = false;
         // Two boxes called "Side a" and "Side b" are the same pair under
         // another name, and a geometry tile has no length and width at all:

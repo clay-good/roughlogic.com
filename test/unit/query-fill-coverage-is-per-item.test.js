@@ -28,3 +28,31 @@ test("the one real area still fills when nothing else competes", () => {
   const rows = [{ d: "lawn_ft2", l: "Lawn area to sod", k: "number", u: "ft2", r: 1 }];
   assert.equal(queryFill("how much sod for a 30 by 40 lawn", rows).filled.lawn_ft2, "1200");
 });
+
+// An area measured PER something holds a share, not a whole, and a deduction
+// is not the surface either. All 20 such fields in the catalogue are per-item
+// amounts or deductions, and each sat beside the one real plan area, so five
+// tiles could read no area at all from "50 by 80" (2026-12-08). This is the
+// reading the same-unit pass already applies, brought forward to the product
+// the plan reader computes.
+test("a plan area skips a per-something area and a deduction", () => {
+  const extinguisher = [
+    { d: "floor_area_sf", l: "Floor area", k: "number", u: "ft2", r: 1 },
+    { d: "cap_sf", l: "Area cap per extinguisher", k: "number", u: "ft2", r: 1 },
+  ];
+  const r = queryFill("how many fire extinguishers for a 50 by 80 floor", extinguisher);
+  assert.equal(r.filled.floor_area_sf, "4000");
+  assert.equal(r.filled.cap_sf, undefined);
+
+  const gutters = [
+    { d: "roof_area_sf", l: "Tributary roof area", k: "number", u: "ft2", r: 1 },
+    { d: "max_per_ds", l: "Max area per downspout", k: "number", u: "ft2", r: 1 },
+  ];
+  assert.equal(queryFill("how many downspouts for a 30 by 40 roof", gutters).filled.roof_area_sf, "1200");
+
+  const texture = [
+    { d: "gross_sf", l: "Gross area to texture", k: "number", u: "ft2", r: 1 },
+    { d: "openings_sf", l: "Openings to deduct", k: "number", u: "ft2" },
+  ];
+  assert.equal(queryFill("how much texture for a 20 by 30 slab", texture).filled.gross_sf, "600");
+});
