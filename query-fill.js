@@ -1433,6 +1433,12 @@ export function queryFill(query, rows, opts) {
       const n = after.match(/^\s+([a-z]+)\b/i);
       if (!n) return;
       const noun = n[1].toLowerCase().replace(/s$/, "");
+      // ...but one size on a thing that is round unless said otherwise is a
+      // DIAMETER, not a side. "A 6 inch duct" is round -- a rectangular one is
+      // always written as two numbers -- and reading it as 6 by 6 put 27% more
+      // air through it than it carries (2026-12-08). Six duct tiles ask for a
+      // width and a height; none of the other round nouns has such a pair.
+      if (/^(duct|pipe|tube|tubing|conduit|hose)$/.test(noun)) return;
       const pair = numberRows.filter((r) => rowUnit(r) && unitsCompatible(unit, rowUnit(r)) && termsByRow.get(r.d).has(noun) &&
         ["width", "height", "length"].some((w) => termsByRow.get(r.d).has(w)));
       const sides = pair.map((r) => ["width", "height", "length"].filter((w) => termsByRow.get(r.d).has(w)));

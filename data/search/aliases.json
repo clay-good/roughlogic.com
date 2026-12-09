@@ -8929,6 +8929,21 @@
    "kind": "question"
   },
   {
+   "term": "lug nut",
+   "target": "bolt-torque",
+   "kind": "question"
+  },
+  {
+   "term": "lug nut torque",
+   "target": "bolt-torque",
+   "kind": "question"
+  },
+  {
+   "term": "wheel lug",
+   "target": "bolt-torque",
+   "kind": "question"
+  },
+  {
    "term": "sod for a",
    "target": "sod-takeoff",
    "kind": "question"
