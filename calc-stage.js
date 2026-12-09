@@ -1149,7 +1149,7 @@ export const lightingBeamExample = { inputs: { beam_angle_deg: 20, throw_distanc
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 function renderLightingBeam(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: First-principles theatrical photometry - beam diameter = 2 x throw x tan(beam angle / 2); center illuminance by the inverse-square law E = candela / distance^2 (the form fixture photometric charts publish, e.g. ETC / manufacturer cut sheets), by name; public domain. The architectural lumen-method room average is a separate tile (lux-to-footcandle).";
-  const ang = makeNumber("Beam angle (full cone, deg)", "lb-ang", { step: "any", min: "0", max: "180" });
+  const ang = makeNumber("Beam angle (deg, full cone)", "lb-ang", { step: "any", min: "0", max: "180" });
   const thr = makeNumber("Throw distance", "lb-thr", { step: "any", min: "0" });
   const unit = makeSelect("Distance unit", "lb-unit", [
     { value: "ft", label: "Feet" },
@@ -1600,7 +1600,7 @@ const renderCounterweightArborLoad = _r({
   example: counterweightArborLoadExample.inputs,
   fields: [
     { key: "batten_weight_lb", label: "Batten pipe weight (lb)", kind: "number" , attrs: { min: "0" } },
-    { key: "attached_load_lb", label: "Attached load (scenery / electrics, lb)", kind: "number" , attrs: { min: "0" } },
+    { key: "attached_load_lb", label: "Attached load (lb, scenery / electrics)", kind: "number" , attrs: { min: "0" } },
     { key: "purchase_type", label: "Purchase type", kind: "select", options: [{ value: "single", label: "Single purchase (1:1)" }, { value: "double", label: "Double purchase (2:1)" }] },
     { key: "brick_weight_lb", label: "Counterweight brick unit (lb)", kind: "number" , attrs: { min: "0" } },
     { key: "existing_cw_lb", label: "Counterweight already on arbor (lb)", kind: "number" , attrs: { min: "0" } },
@@ -1828,7 +1828,7 @@ export const lightingThrowForPoolExample = { inputs: { target_pool_diameter: 10.
 function renderLightingThrowForPool(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: first-principles theatrical photometry solved for throw: throw = D / (2 x tan(beam angle / 2)), from beam diameter = 2 x throw x tan(beam angle / 2); public domain. The illuminance still falls with the square of the throw (check the lighting-beam tile). A wider beam reaches the same pool from a shorter throw.";
   const dia = makeNumber("Target beam (pool) diameter", "ltp-dia", { step: "any", min: "0" });
-  const ang = makeNumber("Beam angle (full cone, deg)", "ltp-ang", { step: "any", min: "0", max: "180" });
+  const ang = makeNumber("Beam angle (deg, full cone)", "ltp-ang", { step: "any", min: "0", max: "180" });
   const unit = makeSelect("Distance unit", "ltp-unit", [
     { value: "ft", label: "Feet" },
     { value: "m", label: "Metres" },

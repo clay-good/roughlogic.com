@@ -2057,7 +2057,7 @@ function _v7x_renderFallProtection(inputRegion, outputRegion, citationEl) {
   const conn = _v7x_makeSelect("Connector type", "fp-c", Object.keys(FALL_PROTECTION_DECEL).map((k) => ({ value: k, label: FALL_PROTECTION_DECEL[k].description + " (free-fall " + FALL_PROTECTION_DECEL[k].free_fall_ft + " ft, decel " + FALL_PROTECTION_DECEL[k].decel_ft + " ft)" })));
   const ff = _v7x_makeNumber("Free-fall override (ft, blank = manufacturer default)", "fp-ff", { step: "any", min: "0" });
   const dc = _v7x_makeNumber("Decel override (ft, blank = manufacturer default)", "fp-dc", { step: "any", min: "0" });
-  const wh = _v7x_makeNumber("Worker height (D-ring to feet, ft)", "fp-wh", { step: "any", min: "0" });
+  const wh = _v7x_makeNumber("Worker height (ft, D-ring to feet)", "fp-wh", { step: "any", min: "0" });
   wh.input.value = "5";
   const hs = _v7x_makeNumber("Harness stretch (ft)", "fp-hs", { step: "any", min: "0" });
   hs.input.value = "1";

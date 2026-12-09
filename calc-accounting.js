@@ -1137,8 +1137,8 @@ function renderSalesTaxCompound(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: arithmetic. State and local rates supplied by user.";
   const pre = makeNumber("Pre-tax amount (USD)", "stc-pre", { step: "any", min: "0" });
   const post = makeNumber("Post-tax amount (USD)", "stc-post", { step: "any", min: "0" });
-  const r1 = makeNumber("Rate 1 (state, percent)", "stc-r1", { step: "any", min: "0" });
-  const r2 = makeNumber("Rate 2 (local, percent)", "stc-r2", { step: "any", min: "0" });
+  const r1 = makeNumber("Rate 1 (%, state)", "stc-r1", { step: "any", min: "0" });
+  const r2 = makeNumber("Rate 2 (%, local)", "stc-r2", { step: "any", min: "0" });
   for (const f of [pre, post, r1, r2]) inputRegion.appendChild(f.wrap);
   const taxOut = makeOutputLine(outputRegion, "Tax", "stc-out-t");
   const totOut = makeOutputLine(outputRegion, "Pre / post-tax", "stc-out-p");

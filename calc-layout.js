@@ -624,7 +624,7 @@ export const circularArcExample = { inputs: { chord_in: 24, rise_in: 4 } };
 function renderCircularArc(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: First-principles circle geometry. Radius from a chord and rise R = (chord^2/4 + rise^2)/(2 x rise); central angle = 2 x acos((R - rise)/R); arc length = R x angle. Public-domain layout method (the sagitta / middle-ordinate relation) as in Machinery's Handbook (Industrial Press), by name.";
   const chord = makeNumber("Chord / span (in)", "ca-chord", { step: "any", min: "0" });
-  const rise = makeNumber("Rise at midspan (sagitta, in)", "ca-rise", { step: "any", min: "0" });
+  const rise = makeNumber("Rise at midspan (in, sagitta)", "ca-rise", { step: "any", min: "0" });
   for (const f of [chord, rise]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { chord.input.value = "24"; rise.input.value = "4"; update(); });
   const oRad = makeOutputLine(outputRegion, "Radius", "ca-out-rad");
@@ -668,7 +668,7 @@ export const circularSegmentAreaExample = { inputs: { chord_in: 24, rise_in: 4 }
 function renderCircularSegmentArea(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: circular segment area A = (1/2) R^2 (theta - sin theta), with R = (chord^2/4 + rise^2)/(2 x rise) and theta = 2 x acos((R - rise)/R) from the chord and rise (sagitta). First-principles circle geometry (segment of a circle), as in Machinery's Handbook (Industrial Press), by name.";
   const chord = makeNumber("Chord / span (in)", "cs-chord", { step: "any", min: "0" });
-  const rise = makeNumber("Rise at midspan (sagitta, in)", "cs-rise", { step: "any", min: "0" });
+  const rise = makeNumber("Rise at midspan (in, sagitta)", "cs-rise", { step: "any", min: "0" });
   for (const f of [chord, rise]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { chord.input.value = "24"; rise.input.value = "4"; update(); });
   const oArea = makeOutputLine(outputRegion, "Segment area", "cs-out-area");

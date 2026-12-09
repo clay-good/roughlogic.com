@@ -1278,8 +1278,8 @@
       "date": "2026-12-08"
     },
     "/tools/circular-arc/": {
-      "sha": "b24234eaa59160d1",
-      "date": "2026-10-17"
+      "sha": "e3254bb58ebad171",
+      "date": "2026-12-09"
     },
     "/tools/circular-arc-rise-from-radius/": {
       "sha": "38930d1112efe07f",
@@ -1290,8 +1290,8 @@
       "date": "2026-10-17"
     },
     "/tools/circular-segment-area/": {
-      "sha": "c9d1e174c1853c72",
-      "date": "2026-10-17"
+      "sha": "605d86ac6fef7690",
+      "date": "2026-12-09"
     },
     "/tools/circulating-load-ratio/": {
       "sha": "5ec18d2a2e0882ee",
@@ -1506,8 +1506,8 @@
       "date": "2026-10-17"
     },
     "/tools/commission-split/": {
-      "sha": "3cf1981d67a17a3e",
-      "date": "2026-10-17"
+      "sha": "3f49e384645c30d9",
+      "date": "2026-12-09"
     },
     "/tools/community-noise-ldn/": {
       "sha": "4f98793a6959697a",
@@ -1978,8 +1978,8 @@
       "date": "2026-10-20"
     },
     "/tools/counterweight-arbor-load/": {
-      "sha": "c46569a1bd530215",
-      "date": "2026-10-17"
+      "sha": "18b699472f4c01a6",
+      "date": "2026-12-09"
     },
     "/tools/counterweight-balance/": {
       "sha": "b74f876a3e051601",
@@ -2566,8 +2566,8 @@
       "date": "2026-10-17"
     },
     "/tools/dti/": {
-      "sha": "e3d0dc59100e290d",
-      "date": "2026-12-08"
+      "sha": "c8188f17e6d5f592",
+      "date": "2026-12-09"
     },
     "/tools/dual-fuel-balance-point/": {
       "sha": "00098d14f3ffd74f",
@@ -2958,8 +2958,8 @@
       "date": "2026-11-07"
     },
     "/tools/fall-protection-clearance/": {
-      "sha": "20e2f908a5e49451",
-      "date": "2026-12-08"
+      "sha": "0a96dc2f9be09a35",
+      "date": "2026-12-09"
     },
     "/tools/fan-affinity-laws/": {
       "sha": "3966ac91b3a16b4e",
@@ -4530,8 +4530,8 @@
       "date": "2026-10-17"
     },
     "/tools/lighting-beam/": {
-      "sha": "7467dcb655fd8a76",
-      "date": "2026-10-17"
+      "sha": "409dd62d3cfc54e6",
+      "date": "2026-12-09"
     },
     "/tools/lighting-density/": {
       "sha": "7d656f0f6c761f3b",
@@ -4546,8 +4546,8 @@
       "date": "2026-12-09"
     },
     "/tools/lighting-throw-for-pool/": {
-      "sha": "28d22ebefbea1de0",
-      "date": "2026-10-17"
+      "sha": "d790db85d51eb9a6",
+      "date": "2026-12-09"
     },
     "/tools/lighting-uniformity-ratio/": {
       "sha": "0693553cdba28259",
@@ -4558,8 +4558,8 @@
       "date": "2026-12-09"
     },
     "/tools/lime-rate/": {
-      "sha": "1527ae59b84c85a6",
-      "date": "2026-12-08"
+      "sha": "811ad6eda8a0d199",
+      "date": "2026-12-09"
     },
     "/tools/line-array-splay/": {
       "sha": "d4966e270568d91b",
@@ -5402,8 +5402,8 @@
       "date": "2026-10-17"
     },
     "/tools/oval-tank-volume/": {
-      "sha": "ff4076c7de199d17",
-      "date": "2026-10-17"
+      "sha": "939b16f590ce6825",
+      "date": "2026-12-09"
     },
     "/tools/overconsolidated-settlement/": {
       "sha": "0aca2bb2c9e99a06",
@@ -5998,8 +5998,8 @@
       "date": "2026-10-17"
     },
     "/tools/prevailing-wage-fringe/": {
-      "sha": "4583e75fa81605d7",
-      "date": "2026-10-17"
+      "sha": "bf7eeea37d09af61",
+      "date": "2026-12-09"
     },
     "/tools/prime-cost/": {
       "sha": "a92b27a6a9eed30b",
@@ -6082,8 +6082,8 @@
       "date": "2026-10-17"
     },
     "/tools/pull-box-sizing/": {
-      "sha": "e5cb1484e4118818",
-      "date": "2026-10-17"
+      "sha": "771719ee9eed102b",
+      "date": "2026-12-09"
     },
     "/tools/pulley-ma-gen/": {
       "sha": "243b1442cca0b3c6",
@@ -6906,8 +6906,8 @@
       "date": "2026-12-08"
     },
     "/tools/sales-tax-compound/": {
-      "sha": "a788a2818648ae30",
-      "date": "2026-12-08"
+      "sha": "79f5e9f88a5c0812",
+      "date": "2026-12-09"
     },
     "/tools/sales-tax-nexus/": {
       "sha": "1b7b4bcf60c10d72",
@@ -7014,8 +7014,8 @@
       "date": "2026-10-17"
     },
     "/tools/search-probability/": {
-      "sha": "3e737fdae80baa11",
-      "date": "2026-10-17"
+      "sha": "410a4b7ad22cbdbe",
+      "date": "2026-12-09"
     },
     "/tools/search-track-spacing/": {
       "sha": "38baddaf5e8d6cff",
@@ -7034,8 +7034,8 @@
       "date": "2026-12-09"
     },
     "/tools/section-121-exclusion/": {
-      "sha": "13926a761658c1dd",
-      "date": "2026-10-17"
+      "sha": "67f15dd7efffe1c7",
+      "date": "2026-12-09"
     },
     "/tools/section-179/": {
       "sha": "38de6e5140829522",
@@ -7822,8 +7822,8 @@
       "date": "2026-10-17"
     },
     "/tools/stadia-distance/": {
-      "sha": "ffede5d5dc217644",
-      "date": "2026-10-17"
+      "sha": "508be6f1475a6367",
+      "date": "2026-12-09"
     },
     "/tools/stage-deck-live-load/": {
       "sha": "2a77b226813484dc",
@@ -8234,8 +8234,8 @@
       "date": "2026-12-08"
     },
     "/tools/tank-volume-dished-heads/": {
-      "sha": "e0781687533dcf45",
-      "date": "2026-10-17"
+      "sha": "7065db47dd87c594",
+      "date": "2026-12-09"
     },
     "/tools/tanker-fleet-size/": {
       "sha": "f54868c581d3c993",
@@ -9394,8 +9394,8 @@
       "date": "2026-10-17"
     },
     "/tools/wood-combined-bending-axial/": {
-      "sha": "e5eeb1a14a07edb5",
-      "date": "2026-12-08"
+      "sha": "b457f624d0f24eb8",
+      "date": "2026-12-09"
     },
     "/tools/wood-emc/": {
       "sha": "353fb620833c131f",

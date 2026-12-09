@@ -175,7 +175,7 @@ export function renderDTI(inputRegion, outputRegion, citationEl) {
   citationEl.textContent =
     "Citation: Front-end DTI = housing payment / gross monthly income. Back-end DTI = (housing + other debts) / gross monthly income. Conventional per Fannie Mae Selling Guide §B3-6-02: no front-end ratio; maximum total DTI 36% manually underwritten, up to 45% with credit score and reserves (the pass flag), 50% through DU. FHA per Handbook 4000.1 §II.A.5 (default 31/43). VA per Lenders Handbook M26-7 (back-end 41, no front-end limit). Lender governs final underwriting.";
   const I = makeNumber("Gross monthly income ($)", "dti-i", { step: "any", min: "0" });
-  const H = makeNumber("Housing payment (PITI + HOA, $)", "dti-h", { step: "any", min: "0" });
+  const H = makeNumber("Housing payment ($, PITI + HOA)", "dti-h", { step: "any", min: "0" });
   const D = makeNumber("Other monthly debts ($, car / cards / student / etc.)", "dti-d", { step: "any", min: "0", value: "0" });
   for (const f of [I, H, D]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => {
@@ -548,9 +548,9 @@ export function renderSection121(inputRegion, outputRegion, citationEl) {
     "Citation: IRC §121 (Exclusion of Gain from Sale of Principal Residence), single cap $250,000 / joint cap $500,000. Two-of-five-year ownership and use test per §121(a). Partial exclusion per §121(c) for unforeseen circumstances. Non-qualified-use reduction per §121(b)(5) for periods after 2008. CPA and the IRS Form 8949 / Schedule D instructions govern the actual return; this tile is an estimate.";
   const F = makeSelect("Filing status", "s121-f", FILING_OPTS);
   const S = makeNumber("Sale price ($)", "s121-s", { step: "any", min: "0" });
-  const SC = makeNumber("Selling costs (commission, title, prep; $)", "s121-sc", { step: "any", min: "0", value: "0" });
+  const SC = makeNumber("Selling costs ($, commission, title, prep)", "s121-sc", { step: "any", min: "0", value: "0" });
   const P = makeNumber("Original purchase price ($)", "s121-p", { step: "any", min: "0" });
-  const I = makeNumber("Capital improvements (basis additions; $)", "s121-i", { step: "any", min: "0", value: "0" });
+  const I = makeNumber("Capital improvements ($, basis additions)", "s121-i", { step: "any", min: "0", value: "0" });
   const T = makeSelect("Two-of-five-year test met?", "s121-t", YES_NO);
   const N = makeSelect("Any non-qualified-use period (rental after 2008)?", "s121-n", YES_NO);
   for (const f of [F, S, SC, P, I, T, N]) inputRegion.appendChild(f.wrap);
@@ -961,7 +961,7 @@ export function renderCommissionSplit(inputRegion, outputRegion, citationEl) {
   const S = makeNumber("Sale price ($)", "cs-s", { step: "any", min: "0" });
   const T = makeNumber("Total commission (% of sale)", "cs-t", { step: "any", min: "0", max: "20", value: "5" });
   const SS = makeNumber("This side's share of gross (% of total commission)", "cs-ss", { step: "any", min: "0", max: "100", value: "50" });
-  const BS = makeNumber("Brokerage split (agent share of this side, %)", "cs-bs", { step: "any", min: "0", max: "100", value: "80" });
+  const BS = makeNumber("Brokerage split (%, agent share of this side)", "cs-bs", { step: "any", min: "0", max: "100", value: "80" });
   const F = makeNumber("Brokerage flat fee per transaction ($, optional)", "cs-f", { step: "any", min: "0", value: "0" });
   for (const f of [S, T, SS, BS, F]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => {

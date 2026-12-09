@@ -1116,7 +1116,7 @@ FARMPRODUCTION_RENDERERS["lime-rate"] = _r({
   example: limeRateExample.inputs,
   fields: [
     { key: "rec_tons_per_acre", label: "Soil-test lime recommendation (tons per acre at 100% neutralizing value)", kind: "number", default: 2, attrs: { step: "any", min: "0", max: "10" } },
-    { key: "neutralizing_value_pct", label: "Product neutralizing value (ECCE, ENV, RNV or CCE, %)", kind: "number", default: 80, attrs: { step: "any", min: "0", max: "120" } },
+    { key: "neutralizing_value_pct", label: "Product neutralizing value (%, ECCE, ENV, RNV or CCE)", kind: "number", default: 80, attrs: { step: "any", min: "0", max: "120" } },
     { key: "area_ft2", label: "Area (sq ft)", kind: "number", default: 5000, attrs: { step: "any", min: "0" } },
     { key: "bag_weight_lb", label: "Bag weight (lb)", kind: "number", default: 50, attrs: { step: "any", min: "0", max: "100" } },
   ],

@@ -466,7 +466,7 @@ function renderPrevailingWageFringe(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: Prevailing-wage fringe (Davis-Bacon / state determination): package = base wage + fringe; paying the fringe as cash makes it taxable wages, funding it through a bona-fide plan does not, saving fringe x the wage-based burden per hour. A budgeting aid; the wage determination and the plan's bona-fide status govern.";
   const base = makeNumber("Base hourly wage ($/hr)", "pwf-b", { step: "any", min: "0" });
   const fringe = makeNumber("Fringe rate from the determination ($/hr)", "pwf-f", { step: "any", min: "0" });
-  const tax = makeNumber("Wage-based burden (payroll tax + comp, %)", "pwf-t", { step: "any", min: "0" });
+  const tax = makeNumber("Wage-based burden (%, payroll tax + comp)", "pwf-t", { step: "any", min: "0" });
   for (const f of [base, fringe, tax]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { base.input.value = "35"; fringe.input.value = "15"; tax.input.value = "7.65"; update(); });
   const oP = makeOutputLine(outputRegion, "Required package", "pwf-out-p");

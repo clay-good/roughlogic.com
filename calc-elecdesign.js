@@ -130,8 +130,8 @@ ELECDESIGN_RENDERERS["pull-box-sizing"] = _simpleRenderer({
       { value: "straight", label: "Straight pull (8x)" },
       { value: "angle", label: "Angle / U pull (6x + others)" },
     ] },
-    { key: "largest_raceway_in", label: "Largest raceway (trade size, in)", kind: "number" },
-    { key: "other_raceways_in", label: "Other raceways in row (sum, in)", kind: "number" },
+    { key: "largest_raceway_in", label: "Largest raceway (in, trade size)", kind: "number" },
+    { key: "other_raceways_in", label: "Other raceways in row (in, sum)", kind: "number" },
   ],
   outputs: [
     { key: "g", id: "pbs-out-g", label: "Minimum box dimension", value: (r) => fmt(r.governing, 1) + " in (" + (r.pull_type === "angle" ? "angle/U" : "straight") + " pull)" },

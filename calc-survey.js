@@ -380,7 +380,7 @@ export const stadiaDistanceExample = { inputs: { s_ft: 1.50, theta_deg: 5, k_f: 
 
 function renderStadiaDistance(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: stadia horizontal distance H = K s cos^2(theta), vertical V = (K s/2) sin(2 theta), elevation = HI + V - rod, K = 100, per the standard surveying references, by name. Plus C cos(theta) and C sin(theta) for an external-focusing stadia constant C (default 0), no curvature/refraction. A computational aid; the instrument constants govern.";
-  const s = makeNumber("Stadia interval (upper - lower, ft)", "sd-s", { step: "any", min: "0" });
+  const s = makeNumber("Stadia interval (ft, upper - lower)", "sd-s", { step: "any", min: "0" });
   const th = makeNumber("Vertical angle from horizontal (deg, + up)", "sd-th", { step: "any" });
   const k = makeNumber("Stadia interval factor K", "sd-k", { step: "any", min: "0" }); k.input.value = "100";
   const hi = makeNumber("Height of instrument (ft, optional)", "sd-hi", { step: "any" });

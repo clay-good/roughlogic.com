@@ -1830,7 +1830,7 @@ function _v1322renderTankVolumeDishedHeads(inputRegion, outputRegion, citationEl
   ]);
   const D = makeNumber("Tank diameter D (ft)", "tvdh-d", { step: "any", min: "0" });
   const L = makeNumber("Straight-shell length L, seam to seam (ft)", "tvdh-l", { step: "any", min: "0" });
-  const h = makeNumber("Liquid depth (dipstick, ft)", "tvdh-h", { step: "any", min: "0" });
+  const h = makeNumber("Liquid depth (ft, dipstick)", "tvdh-h", { step: "any", min: "0" });
   for (const f of [head, D, L, h]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { head.select.value = "elliptical"; D.input.value = "8"; L.input.value = "20"; h.input.value = "4"; update(); });
   const oV = makeOutputLine(outputRegion, "Liquid volume", "tvdh-out-v");
@@ -1941,7 +1941,7 @@ function _v1324renderOvalTankVolume(inputRegion, outputRegion, citationEl) {
   const W = makeNumber("Width across the flats W (in)", "ovt-w", { step: "any", min: "0" });
   const H = makeNumber("Height, rounded top to bottom H (in)", "ovt-h", { step: "any", min: "0" });
   const L = makeNumber("Tank length L (in)", "ovt-l", { step: "any", min: "0" });
-  const d = makeNumber("Liquid depth (dipstick, in)", "ovt-d", { step: "any", min: "0" });
+  const d = makeNumber("Liquid depth (in, dipstick)", "ovt-d", { step: "any", min: "0" });
   for (const f of [W, H, L, d]) inputRegion.appendChild(f.wrap);
   attachExampleButton(inputRegion, () => { W.input.value = "27"; H.input.value = "44"; L.input.value = "60"; d.input.value = "22"; update(); });
   const oV = makeOutputLine(outputRegion, "Liquid volume", "ovt-out-v");
