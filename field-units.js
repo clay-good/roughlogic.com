@@ -208,6 +208,15 @@ export function unitFromLabel(label) {
     const whole = tidy(label);
     return WHOLE_LABEL_UNITS.has(whole) ? canonicalUnit(whole) : null;
   }
+  // A SUBSECTION REFERENCE is not a unit. "RV demand factor from Table
+  // 551.73(A)" ends in a trailing "(A)", and canonicalUnit reads a bare "a" as
+  // amps, so a demand factor would be declared in AMPS and take "20 amps".
+  // "(B)", "(C)" and "(J)" are safe only because they are not spellings; the
+  // file already refuses single letters elsewhere for exactly this ambiguity.
+  // Keyed on the citation, not the letter: a label ending in a section number
+  // is naming a code subsection (2026-12-08). "(A)" after a word still reads
+  // as amps, which is what a label like "Phase current (A)" means.
+  if (/^[a-z]$/i.test(inner.trim()) && /\d(?:\.\d+)*\s*$/.test(String(label).slice(0, String(label).lastIndexOf("(")))) return null;
   // Keep the first delimited segment: "ft, optional" -> "ft", and "in: cutter
   // for mill/drill" -> "in" (2026-11-23: the colon hid a machining diameter's
   // unit, and "2 inch diameter" became a 2 in chip load).
