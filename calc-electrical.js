@@ -228,6 +228,12 @@ export function computeConduitFill({ conduit, trade_size, conductors }) {
   if (!areaTable) return { error: "Unknown conduit type." };
   const conduit_area = areaTable[trade_size];
   if (!conduit_area) return { error: "Unknown trade size for this conduit." };
+  // The conductor list was destructured with no default and iterated straight
+  // away, so asking without one threw a TypeError that reached the reader as
+  // "could not run on these inputs (conductors is not iterable)" -- the only
+  // compute in the catalogue still leaking a JavaScript message (2026-12-09).
+  // box-fill's guard on its own conductor list is the house form.
+  if (!Array.isArray(conductors)) return { error: "Enter the conductors to pull." };
 
   let total = 0;
   let count = 0;
