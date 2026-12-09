@@ -162,7 +162,7 @@ export function convertTemperature({ value, from, to }) {
     case "F": K = (value - 32) * 5 / 9 + 273.15; break;
     case "K": K = value; break;
     case "R": K = value * 5 / 9; break;
-    default: return { error: "Unknown temperature unit." };
+    default: return { error: "Unknown temperature unit. Use one of: C, F, K, R." };
   }
   // From Kelvin
   switch (to) {
@@ -170,7 +170,7 @@ export function convertTemperature({ value, from, to }) {
     case "F": return { value: (K - 273.15) * 9 / 5 + 32 };
     case "K": return { value: K };
     case "R": return { value: K * 9 / 5 };
-    default: return { error: "Unknown temperature unit." };
+    default: return { error: "Unknown temperature unit. Use one of: C, F, K, R." };
   }
 }
 
@@ -179,10 +179,14 @@ export function convertUnit({ category, value, from, to }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (category === "temperature") return convertTemperature({ value, from, to });
   const cat = UNITS[category];
-  if (!cat) return { error: "Unknown category." };
+  if (!cat) return { error: `Unknown category. Use one of: ${Object.keys(UNITS).join(", ")}, temperature.` };
   const a = cat.units[from];
   const b = cat.units[to];
-  if (!a || !b) return { error: "Unknown unit in category " + category };
+  // The from/to menus are rebuilt when the category changes, so the door
+  // publishes no option list for them: an agent that switched the category
+  // was told only "Unknown unit in category area" and could not find out what
+  // area units exist (2026-12-09). Listed from the category it just looked in.
+  if (!a || !b) return { error: `Unknown unit in category ${category}. Use one of: ${Object.keys(cat.units).join(", ")}.` };
   return { value: (value * a.factor) / b.factor };
 }
 
