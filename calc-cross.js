@@ -3638,7 +3638,7 @@ CROSS_RENDERERS["labor-hours-estimate"] = _simpleRendererG({
   citation: "Citation: production-rate labor estimating (first principles): worker-hours = quantity / (units per worker-hour x productive share); crew-hours = worker-hours / crew; days = crew-hours / shift; cost = worker-hours x burdened rate. The production rate is entered from your records or an estimating guide.",
   example: laborHoursEstimateExample.inputs,
   fields: [
-    { key: "quantity", label: "Quantity of work (sq ft, sheets, linear ft...)", kind: "number", default: 2000, attrs: { step: "any", min: "0" } },
+    { key: "quantity", label: "Quantity of work (same unit as the rate below: sq ft, sheets, linear ft)", kind: "number", default: 2000, attrs: { step: "any", min: "0" } },
     { key: "units_per_worker_hour", label: "Production per worker-hour (same units)", kind: "number", default: 25, attrs: { step: "any", min: "0" } },
     { key: "crew_size", label: "Workers on the crew", kind: "number", default: 2, attrs: { step: "1", min: "1", max: "1000" } },
     { key: "shift_hours", label: "Hours per shift", kind: "number", default: 8, attrs: { step: "any", min: "0", max: "24" } },

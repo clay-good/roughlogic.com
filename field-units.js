@@ -217,6 +217,9 @@ export function unitFromLabel(label) {
   // is naming a code subsection (2026-12-08). "(A)" after a word still reads
   // as amps, which is what a label like "Phase current (A)" means.
   if (/^[a-z]$/i.test(inner.trim()) && /\d(?:\.\d+)*\s*$/.test(String(label).slice(0, String(label).lastIndexOf("(")))) return null;
+  // "(in the unit above)" is not inches: see a-deferred-unit-is-not-a-unit.
+  if (/\bunits?\s+(?:above|below)\b|\bsame\s+units?\b|\bas\s+above\b/i.test(inner)) return null;
+
   // Keep the first delimited segment: "ft, optional" -> "ft", and "in: cutter
   // for mill/drill" -> "in" (2026-11-23: the colon hid a machining diameter's
   // unit, and "2 inch diameter" became a 2 in chip load).

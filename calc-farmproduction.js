@@ -1168,7 +1168,7 @@ FARMPRODUCTION_RENDERERS["firewood-for-heating"] = _r({
   example: firewoodForHeatingExample.inputs,
   fields: [
     { key: "fuel", label: "Fuel the house heats with now", kind: "select", default: "oil", options: [{ value: "oil", label: "No. 2 heating oil (gal)" }, { value: "propane", label: "Propane (gal)" }, { value: "gas", label: "Natural gas (therms)" }, { value: "electric", label: "Electricity (kWh)" }] },
-    { key: "annual_fuel", label: "Fuel used in a heating season (gal, therms or kWh)", kind: "number", default: 800, attrs: { step: "any", min: "0" } },
+    { key: "annual_fuel", label: "Fuel used in a heating season (same unit as the fuel above: gal, therms or kWh)", kind: "number", default: 800, attrs: { step: "any", min: "0" } },
     { key: "current_eff_pct", label: "Current heater efficiency (%, blank = 75, electric 100)", kind: "number", attrs: { step: "any", min: "0", max: "100" } },
     { key: "cord_ft3", label: "Solid wood in a cord (cu ft, about 80)", kind: "number", default: 80, attrs: { step: "any", min: "0", max: "128" } },
     { key: "density_pcf", label: "Wood density (lb per cu ft, oak or hickory about 40)", kind: "number", default: 40, attrs: { step: "any", min: "0", max: "70" } },
