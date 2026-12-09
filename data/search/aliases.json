@@ -47800,7 +47800,27 @@
   },
   {
    "term": "max motor a 100 kw generator can start",
-   "target": "generator-motor-starting",
+   "target": "motor-max-hp-for-starting-current",
+   "kind": "question"
+  },
+  {
+   "term": "largest motor a generator can start",
+   "target": "motor-max-hp-for-starting-current",
+   "kind": "question"
+  },
+  {
+   "term": "max motor a generator can start",
+   "target": "motor-max-hp-for-starting-current",
+   "kind": "question"
+  },
+  {
+   "term": "biggest motor my generator can start",
+   "target": "motor-max-hp-for-starting-current",
+   "kind": "question"
+  },
+  {
+   "term": "largest motor i can start on a generator",
+   "target": "motor-max-hp-for-starting-current",
    "kind": "question"
   },
   {

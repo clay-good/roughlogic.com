@@ -1913,7 +1913,14 @@ export async function answerQuery({ query } = {}) {
   // motor load without one is asked for, never guessed; a heating or lighting
   // load starts at its running watts (2026-12-08).
   // A fuel, wiring or derating question about a generator is not this one.
-  if (/\bgenerator\b/i.test(q) && !/\b(fuel|gallons?|gal|gph|hours?|runtime|run\s*time|last|tank|propane|diesel|gasoline|wire|wiring|conductor|breaker|amps?|transfer|altitude|derate|cost)\b/i.test(q) && byId.get("generator-sizing")) {
+  // Nor is the INVERSE question. "max / biggest / largest motor a 100 kw
+  // generator can start" asks for the MOTOR's size from the generator, which
+  // this tile never answers -- it answers the generator from the loads. That
+  // phrasing has a generator and one watt figure, so it landed here and asked
+  // for starting watts, pre-empting the curated term for it: this branch runs
+  // before the ranker and before the exact-alias rule, so nothing downstream
+  // could rescue it (2026-12-09, the one standing miss in measure-alias-door).
+  if (/\bgenerator\b/i.test(q) && !/\b(fuel|gallons?|gal|gph|hours?|runtime|run\s*time|last|tank|propane|diesel|gasoline|wire|wiring|conductor|breaker|amps?|transfer|altitude|derate|cost|max motor|maximum motor|biggest motor|largest motor)\b/i.test(q) && byId.get("generator-sizing")) {
     const W = String.raw`(\d[\d,]*(?:\.\d+)?)\s*(k)?(?:w\b|watts?\b|kw\b)`;
     const watt = (m) => Number(m[1].replace(/,/g, "")) * (m[2] || /kw\b/i.test(m[0]) ? 1000 : 1);
     // Most specific first: "starting watts of 9000" / "starting 2000 watts",
