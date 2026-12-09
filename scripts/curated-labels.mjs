@@ -67,6 +67,11 @@ export const CURATED_INPUT_LABELS = {
   // length", having never advertised the one box that says what the number is
   // (2026-12-09). Both are plain unit names passed straight to the compute.
   "unit-converter": { from: "Convert from", to: "Convert to" },
+  // The size options are rebuilt from the chosen fastener type, so the
+  // extractor cannot see this select and the door advertised a tile that
+  // cannot answer without it (2026-12-09). The compute's error lists the
+  // sizes each type accepts.
+  "fastener-pullout": { fastener_size: "Fastener size" },
   // Shape-dispatched renderers: the tile builds its dimension boxes only after
   // a shape is chosen, and passes them to the compute through a rest element
   // (`computeArea({ shape, ...dims })`). The extractor reads a compute CALL, and

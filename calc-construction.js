@@ -408,7 +408,12 @@ export function computePullout({ fastener_type, fastener_size, species, penetrat
   if (fastener_type === "nail") D = NAIL_SHANK_DIA_IN[fastener_size];
   else if (fastener_type === "screw") D = SCREW_SHANK_DIA_IN[fastener_size];
   else return { error: "Unknown fastener type." };
-  if (!D) return { error: "Unknown fastener size." };
+  // The size select is built from the chosen type, so the schema extractor
+  // cannot see it and the door never advertised it: an agent filled every
+  // field it could see and got "Unknown fastener size." with no way to learn
+  // what a size looks like (2026-12-09). Listed from the table, so the message
+  // cannot drift from what is accepted.
+  if (!D) return { error: `Unknown fastener size. Use one of: ${Object.keys(fastener_type === "nail" ? NAIL_SHANK_DIA_IN : SCREW_SHANK_DIA_IN).join(", ")}.` };
 
   // NDS 12.2: nails W = 1380 G^2.5 D; wood screws W = 2850 G^2 D (lb per in
   // of thread penetration). Until 2026-09-19 screws were the nail formula x
