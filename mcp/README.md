@@ -1,7 +1,7 @@
 # roughlogic MCP server
 
 A local, zero-dependency [Model Context Protocol](https://modelcontextprotocol.io)
-server that exposes the roughlogic catalog of **2,345 trades calculators**
+server that exposes the roughlogic catalog of **2,344 trades calculators**
 (electrical, plumbing, HVAC, construction, restoration, and more) to any MCP
 client — Claude Code, Claude Desktop, Cursor, and the like.
 
@@ -147,7 +147,7 @@ element — the keys of the publisher-verified worked example fill the gap, so
 returning an empty list. `scripts/check-both-doors.mjs` holds the door to that
 contract: every advertised name must be a key a caller can actually send, every
 key the tile's own example sets must be advertised, and that example must run
-clean through `run_calculator`. All three are checked for all 2,345 tiles on
+clean through `run_calculator`. All three are checked for all 2,344 tiles on
 every build.
 
 All four warnings are swept over the whole catalog by the unit suite, which is
@@ -250,7 +250,7 @@ each number**, keyed by the compute's own result key: `outputs_source` is
 way, a key is named only where the calculator is observed to produce it -- the
 worked example's result for `describe_calculator`, the caller's own result for
 `run_calculator` -- so the door never names an answer that is not there.
-`check-both-doors.mjs` holds that. **2,345 of 2,345 calculators name their
+`check-both-doors.mjs` holds that. **2,344 of 2,344 calculators name their
 answers.** The remaining 0 return them unlabelled.
 
 That was 1,768 until 2026-09-02, and the 36 were a gap between the two doors
@@ -278,7 +278,7 @@ also `"eta^2 = "` -- and calling that a unit would be a guess. `outputUnits(id)`
 in `catalog.mjs` exposes them as what they are.
 
 `answer_query` reads the `data/fields/` descriptors the website reads, which
-exist for 2,313 calculators. For the other 32 it projects the descriptors from
+exist for 2,312 calculators. For the other 32 it projects the descriptors from
 `describe_calculator` instead, naming each input with the caption the
 calculator itself prints. A field whose verified
 example holds something a numeric extractor must not guess at -- a list, a
@@ -347,7 +347,7 @@ carrying a digit (218 of which answer `OK`, up from 100 as more questions fill
 completely), that is still the only one it refuses; re-swept 2026-12-09.
 
 **How far that reaches.** It fires only where a bound is *declared*, and **40
-of the 2,295 calculators with numeric inputs declare none at all** --
+of the 2,294 calculators with numeric inputs declare none at all** --
 `ohms-law` has four unbounded numeric fields. This paragraph read "1,165 of the
 2,053 (56.7%)" until 2026-11-26, which was the state before the bounds campaign
 and fourteen times the live figure, in the one passage whose whole job is to
@@ -483,7 +483,7 @@ tiles named a *different* tile when handed their own id -- and `backflow-sizing`
 a sizing screen, came back `status: OK` carrying the `backflow` **reference
 table**, because "sizing" is a noise word and what remained matched the
 reference tile's name exactly. A literal id now resolves to its tile ahead of
-every other kind of evidence, and counts as its own corroboration. All 2,345
+every other kind of evidence, and counts as its own corroboration. All 2,344
 answer to their own id, and none to another's.
 
 Literal only: `backflow sizing` with a space is a human phrasing and genuinely
@@ -493,7 +493,7 @@ is named "Fan Affinity Laws"). Spaced queries are still decided by ranking.
 What the corpus cannot see, a standing test now does: **no tile answers a
 question that is only its own name.** A tile's name is what an agent sends when
 it has just read the catalog, and it carries no values, so `OK` is the wrong
-status for all 2,325 tiles that take inputs. One did. `awg-wire-geometry` is
+status for all 2,324 tiles that take inputs. One did. `awg-wire-geometry` is
 named "AWG Conductor Geometry (Diameter, Circular Mils, mm^2)", and the
 extractor read the exponent in `mm^2` as a quantity and returned the geometry of
 **AWG 2**. An exponent is part of a unit; it is no longer read as a value, and
@@ -548,7 +548,7 @@ a pipe size in inches is still a length among lengths and the case the phase
 was written for keeps filling, while `wire-ampacity` measures amps, degrees
 and counts and has no home for a distance. Same dimension, not same unit --
 narrowing it to the unit would have broken `pipe-volume`, whose size dropdown
-declares no unit in its label at all. Recovery across all 2,313 tiles is
+declares no unit in its label at all. Recovery across all 2,312 tiles is
 unchanged by that one.
 
 The two that remain are not fixed, and both are traced rather than mysterious.

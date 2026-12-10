@@ -63268,17 +63268,3 @@ test("bounds: spec-v2053 computeAcEnergyUse pins 3 tons at 13.4 SEER2 for 8 hour
     assert.ok("error" in _ace2053({ tons: 3, ...bad }), JSON.stringify(bad));
   }
 });
-
-import { computeCoffeeBrewRatio as _cbr2055 } from "../../calc-kitchen.js";
-test("bounds: spec-v2055 computeCoffeeBrewRatio pins a 12-cup pot at 1:16 and the error seams", () => {
-  const r = _cbr2055({ cups: 12, cup_floz: 5, ratio: 16 });
-  assert.ok(Math.abs(r.water_g - 1774.41177375) < 1e-9, "water in a 12-cup pot");
-  assert.ok(Math.abs(r.coffee_g - 110.900735859375) < 1e-9, "coffee at 1:16");
-  assert.ok(Math.abs(r.strength_g_per_l - 62.5) < 1e-12, "strength in g/L");
-  assert.ok("error" in _cbr2055({}), "a missing cup count is refused, never defaulted");
-  for (const bad of [{ cups: 0 }, { cups: -2 }, { cups: "abc" }, { cup_floz: 0 }, { cup_floz: -1 }, { ratio: 0 }, { ratio: -1 }]) {
-    assert.ok("error" in _cbr2055({ cups: 12, ...bad }), JSON.stringify(bad));
-  }
-  // The strength is 1000/ratio, so it does not depend on the pot size at all.
-  assert.ok(Math.abs(_cbr2055({ cups: 1 }).strength_g_per_l - _cbr2055({ cups: 40 }).strength_g_per_l) < 1e-12, "strength is pot-independent");
-});

@@ -2,104 +2,104 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "69da3fec4598d3cb",
-      "date": "2026-12-09"
+      "sha": "50b837851eebcbbd",
+      "date": "2026-12-10"
     },
     "/tools/": {
-      "sha": "65512c2a678c343f",
-      "date": "2026-12-09"
+      "sha": "6b509e0e74083678",
+      "date": "2026-12-10"
     },
     "/errata/": {
       "sha": "bfbf917eda6da494",
       "date": "2026-12-09"
     },
     "/collections/disaster-response/": {
-      "sha": "8835417f5a03cca4",
-      "date": "2026-12-09"
+      "sha": "5c276c44248925aa",
+      "date": "2026-12-10"
     },
     "/groups/accounting/": {
-      "sha": "9f968ac0bb3f6901",
-      "date": "2026-12-09"
+      "sha": "68746ae356ddad10",
+      "date": "2026-12-10"
     },
     "/groups/agriculture/": {
-      "sha": "b426511d587a9083",
-      "date": "2026-12-09"
+      "sha": "c132ab05d829f27f",
+      "date": "2026-12-10"
     },
     "/groups/construction/": {
-      "sha": "1df4b3b9edec2514",
-      "date": "2026-12-09"
+      "sha": "0834007842cd80dc",
+      "date": "2026-12-10"
     },
     "/groups/cross-trade/": {
-      "sha": "df4936fe6f7548d0",
-      "date": "2026-12-09"
+      "sha": "cf3e1ca8f2309be4",
+      "date": "2026-12-10"
     },
     "/groups/educators/": {
-      "sha": "19e1de169d3dc61c",
-      "date": "2026-12-09"
+      "sha": "3612c2d39ab42e84",
+      "date": "2026-12-10"
     },
     "/groups/electrical/": {
-      "sha": "d86391e668c3873e",
-      "date": "2026-12-09"
+      "sha": "39e854f2318bc79e",
+      "date": "2026-12-10"
     },
     "/groups/field/": {
-      "sha": "65dc745cbf4184bf",
-      "date": "2026-12-09"
+      "sha": "7fd8fc4ff3ffd5ef",
+      "date": "2026-12-10"
     },
     "/groups/fire-ground/": {
-      "sha": "843331f7f317df37",
-      "date": "2026-12-09"
+      "sha": "2ffa20558849b99e",
+      "date": "2026-12-10"
     },
     "/groups/historical/": {
-      "sha": "ad202cb1fb5489bb",
-      "date": "2026-12-09"
+      "sha": "846970d567c6010b",
+      "date": "2026-12-10"
     },
     "/groups/hvac/": {
-      "sha": "366707aed7f413fe",
-      "date": "2026-12-09"
+      "sha": "a5c81b075f0a0e2a",
+      "date": "2026-12-10"
     },
     "/groups/kitchen/": {
-      "sha": "7c5fa3ac323cb1fa",
-      "date": "2026-12-09"
+      "sha": "aeaf0933579cca8c",
+      "date": "2026-12-10"
     },
     "/groups/lab/": {
-      "sha": "0e7851ac15187aeb",
-      "date": "2026-12-09"
+      "sha": "3b64528ddd09b9f0",
+      "date": "2026-12-10"
     },
     "/groups/mechanic/": {
-      "sha": "235680da5f259daf",
-      "date": "2026-12-09"
+      "sha": "8f1a450215be6933",
+      "date": "2026-12-10"
     },
     "/groups/plumbing/": {
-      "sha": "d947b4b3a35360c9",
-      "date": "2026-12-09"
+      "sha": "8e8b079ef93b78ec",
+      "date": "2026-12-10"
     },
     "/groups/real-estate/": {
-      "sha": "52f22915283f2a08",
-      "date": "2026-12-09"
+      "sha": "dc44f3132fc81499",
+      "date": "2026-12-10"
     },
     "/groups/references/": {
-      "sha": "a8f5544b5254681f",
-      "date": "2026-12-09"
+      "sha": "dfe94c4420e0e73a",
+      "date": "2026-12-10"
     },
     "/groups/restoration/": {
-      "sha": "f2441e0b9b9c87db",
-      "date": "2026-12-09"
+      "sha": "d2ef25a72f7d148b",
+      "date": "2026-12-10"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "c78be144013bd90b",
-      "date": "2026-12-09"
+      "sha": "b61bd7095702d11a",
+      "date": "2026-12-10"
     },
     "/groups/stage/": {
-      "sha": "66685ebff4b4f87c",
-      "date": "2026-12-09"
+      "sha": "82bbbe5fc1513226",
+      "date": "2026-12-10"
     },
     "/groups/trucking/": {
-      "sha": "ffaab61aa348b83d",
-      "date": "2026-12-09"
+      "sha": "190b8b08085ea52a",
+      "date": "2026-12-10"
     },
     "/groups/water/": {
-      "sha": "f2814cc318b8f428",
-      "date": "2026-12-09"
+      "sha": "37f650805ca305fa",
+      "date": "2026-12-10"
     },
     "/tools/aav-install-check/": {
       "sha": "e7fee2df40f2e807",
@@ -1408,10 +1408,6 @@
     "/tools/coefficient-of-consolidation/": {
       "sha": "c3b9fc17e4a009a3",
       "date": "2026-10-17"
-    },
-    "/tools/coffee-brew-ratio/": {
-      "sha": "b628aebd26d57a03",
-      "date": "2026-12-09"
     },
     "/tools/cogo-forward-point/": {
       "sha": "82509e6613b37030",
@@ -4318,8 +4314,8 @@
       "date": "2026-10-17"
     },
     "/tools/keg-yield/": {
-      "sha": "25a9e128bd3f4d40",
-      "date": "2026-12-09"
+      "sha": "87d2ebbfe68164ce",
+      "date": "2026-12-10"
     },
     "/tools/kettle-boil-off/": {
       "sha": "71456354ab015717",
@@ -5442,8 +5438,8 @@
       "date": "2026-10-17"
     },
     "/tools/packaging-yield-loss/": {
-      "sha": "6cd3e1d3346c6414",
-      "date": "2026-12-09"
+      "sha": "22b27c299dede6ef",
+      "date": "2026-12-10"
     },
     "/tools/paint-coverage/": {
       "sha": "10e0c05e5d437324",

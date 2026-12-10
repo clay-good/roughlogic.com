@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **The coffee brew ratio is gone: it was not a trade.** This catalog is for people who
+  bill for the work, and home coffee brewing is not that -- it got in because the catalog
+  already had commercial brewing and kitchen math, which made it look adjacent. The
+  arithmetic was sound and the 5 fl oz drip cup is still a real finding; the tile simply
+  should not have been built. Removing it also fixed a defect it had caused: "how much
+  water for 2 cups of rice" -- and the same question about pasta or oatmeal -- came back
+  with a coffee ratio, because a filled cup count was enough to satisfy the door's
+  corroboration check on its own. Those questions now match nothing, which is the honest
+  answer. The catalog holds 2,344 calculators; spec-v2055 is marked CUT.
 - **A homeowner's sprinklers were answered by a 125-acre center pivot.** "How long to run my sprinklers" and "how many minutes to water my grass" reached the agricultural center-pivot runtime, or a fire-flow water-supply tile, instead of the irrigation zone runtime a controller is actually set from. Six residential phrasings now reach it; the pivot phrasings are untouched, and bare "sprinkler run time" is left on the pivot because it is genuinely either.
 - **Three everyday questions reached a tile that could not answer them.** "How much does it cost to run a hot tub" came back with pipe support spacing, "what size extension cord for a space heater" with appliance running cost, and "what size wire for a well pump" with pump efficiency. The agent door already answered all three correctly, because it reads a curated phrase the question contains while the website promotes only an exact one; eight phrasings close that gap.
 - **Two search phrases contradicted each other, and the longer one won.** A new check looks for a longer curated phrase that contains a shorter one but points at a different calculator, where the extra words add no new subject -- only a qualifier. Eleven exist; most are real distinctions, but two were not. "Roofing nails" pointed at the hip-and-ridge accessory calculator, which describes itself as covering what the shingle field takeoff leaves open, while every natural phrasing of the same question went to the field nail count; the bare phrase now goes to the field count, and asking for nails by the pound, which is what that accessory calculator actually computes, still reaches it. And "pipe size for" meant the liquid velocity and erosion check, so a steam main, a hydronic loop and a shop-air run were each asked for gallons per minute; each now reaches the calculator that sizes it. The steam target came from reading the calculators rather than the search score, which ranked the condensate return line first -- that is the return, not the main.

@@ -5667,18 +5667,6 @@ export const CITATIONS = {
       { name: "Cross-check", value: "USDA rule of thumb, roughly 24 hours of refrigerator thawing per 4 to 5 pounds", source: "USDA Food Safety and Inspection Service" },
     ],
   },
-  "coffee-brew-ratio": {
-    formula: "water_g = cups x cup_floz x 29.5735295625 (water at 1.0 g/mL, so the millilitres and the grams are the same number); coffee_g = water_g / ratio; strength_g_per_l = 1000 / ratio.",
-    edition: "The brew ratio is arithmetic. The Specialty Coffee Association's golden cup strength, 55 g of coffee per litre of water, is named as the reference point a ratio can be checked against -- 55 g/L is a ratio of 1 to 18.2.",
-    freeAccess: "No standard is mirrored or bundled. The cup size and the ratio are the user's values, and the SCA strength is cited by name.",
-    governance: GOVERNANCE.general,
-    editionNote: "A drip maker's cup is 5 fl oz and not 8, which is the single most common reason a pot brews weak; some makers use 6, so the pot's own markings govern. The ratio is a preference and a real range, 1 to 15 through 1 to 18 for drip, and espresso and cold brew are nowhere near either. The level-tablespoon figure of about 5.3 g moves with the grind and the bean, so a scale is the only way to repeat a brew.",
-    assumptions: [
-      { name: "Cup on a drip maker", value: "5 fl oz, not 8; some makers use 6, and the pot's markings govern", source: "Drip maker convention" },
-      { name: "Water density", value: "1.0 g/mL at room temperature, so millilitres and grams are interchangeable here", source: "First principles" },
-      { name: "SCA golden cup strength", value: "55 g of coffee per litre of water, a ratio of 1 to 18.2", source: "Specialty Coffee Association" },
-    ],
-  },
   "turkey-thaw-time": {
     formula: "fridge_days = weight_lb / 5 to weight_lb / 4 (24 hours per 4 to 5 lb); plan_days = ceil(weight_lb / 4); cold_water_hours = weight_lb x 0.5 (30 minutes per lb).",
     edition: "USDA Food Safety and Inspection Service consumer thawing guidance (The Big Thaw; Let's Talk Turkey), by name: refrigerator thawing at 40 F or below and cold-water thawing with the water changed every 30 minutes.",

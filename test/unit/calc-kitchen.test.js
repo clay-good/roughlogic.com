@@ -8,7 +8,6 @@ import {
   computeCoolingCurve, coolingCurveExample,
   computePlateCost, plateCostExample,
   computePanConversion, panConversionExample, PAN_CAPACITIES_QT,
-  computeCoffeeBrewRatio, coffeeBrewRatioExample,
   KITCHEN_RENDERERS,
 } from "../../calc-kitchen.js";
 import { computeGreaseDuctCleaningInterval, computeWalkInDoorInfiltration } from "../../calc-kitchen.js";
@@ -198,42 +197,4 @@ test("walk-in door: ASHRAE's protective-device effectiveness enters as (1 - E), 
   }
   // Dt is linear in both openings and seconds, and a door open the whole hour is Dt = 1.
   within(computeWalkInDoorInfiltration({ ...base, protection_factor: 1, openings_per_hour: 120, seconds_open_each: 30 }).door_open_factor, 1, 1e-9, "open the whole hour");
-});
-
-// spec-v2055 coffee-brew-ratio, independent reference block. Each figure is
-// computed here from the quantities themselves, not from the tile's formula as
-// written.
-test("coffee brew ratio: the water comes from the cup size, and a drip cup is 5 fl oz", () => {
-  // 12 cups at 5 fl oz, with the US fluid ounce at 29.5735295625 mL and water
-  // at 1.0 g/mL. Worked out here rather than taken from the tile.
-  const ml = 12 * 5 * 29.5735295625;
-  const r = computeCoffeeBrewRatio(coffeeBrewRatioExample.inputs);
-  within(r.water_g, ml, 1e-9, "water in the pot");
-  within(r.water_g, 1774.41, 0.01, "a 12-cup pot is 1,774 mL, not 2,840");
-  within(r.coffee_g, ml / 16, 1e-9, "coffee at 1:16");
-  within(r.coffee_g, 110.9, 0.05, "about 111 g");
-  // The whole point of the tile: an 8 oz cup assumption asks for 1.6 times the
-  // coffee of the 5 oz cup a drip maker actually pours.
-  const eight = computeCoffeeBrewRatio({ ...coffeeBrewRatioExample.inputs, cup_floz: 8 });
-  within(eight.coffee_g / r.coffee_g, 8 / 5, 1e-9, "the 8 oz myth");
-});
-
-test("coffee brew ratio: strength x ratio is 1000 for water, so 1:18.2 is the SCA golden cup", () => {
-  // A sharper identity than the spec's arithmetic: for water at 1 g/mL the
-  // strength in g/L is 1000/ratio, so it does not depend on the pot at all.
-  // The SCA golden cup is 55 g/L, which is a ratio of 1000/55 = 18.18.
-  for (const cups of [1, 4, 12, 40]) {
-    const r = computeCoffeeBrewRatio({ cups, cup_floz: 5, ratio: 1000 / 55 });
-    within(r.strength_g_per_l, 55, 1e-9, `golden cup at ${cups} cups`);
-    within(r.strength_g_per_l * (1000 / 55), 1000, 1e-9, "strength x ratio");
-    // ... and the coffee is still the water over the ratio at every size.
-    within(r.coffee_g, r.water_g / (1000 / 55), 1e-9, `coffee at ${cups} cups`);
-  }
-  // A weaker ratio is less coffee and a lower strength, monotonically.
-  let prev = Infinity;
-  for (const ratio of [15, 16, 17, 18]) {
-    const r = computeCoffeeBrewRatio({ cups: 12, ratio });
-    assert.ok(r.coffee_g < prev, `1:${ratio} asks less than the ratio before it`);
-    prev = r.coffee_g;
-  }
 });

@@ -345,7 +345,6 @@ const _TILES = [
   ["freezing-time-plank", "O"],
   ["thaw-time", "O"],
   ["turkey-thaw-time", "O"],
-  ["coffee-brew-ratio", "O"],
   ["fryer-oil-turnover", "O"],
   ["keg-yield", "O"],
   ["beverage-co2-duration", "O"],
