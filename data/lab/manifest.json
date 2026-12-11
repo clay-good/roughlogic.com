@@ -1,30 +1,30 @@
 {
   "name": "lab",
-  "version": "2026-12-01",
-  "fetched": "2026-12-01",
+  "version": "2026-12-11",
+  "fetched": "2026-12-11",
   "edition": "IUPAC/CIAAW Abridged Standard Atomic Weights 2024. Common laboratory buffer pKa values, Good 1966 / PanReac AppliChem IP-022EN / CRC 95th (Good named the buffers and tabulates at 20 C; the bundled 25 C values are IP-022EN, and Tris, phosphate, acetate and bicarbonate are CRC). Manufacturer rotor specifications, current manufacturer catalogs (Eppendorf, Beckman Coulter, Thermo Fisher). Verified 2026-09-09.",
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-11",
   "refresh_cadence": "annual",
   "shards": [
     {
       "file": "iupac-atomic-weights.json",
       "name": "IUPAC Standard Atomic Weights 2024",
-      "gzip_size_bytes": 795
+      "gzip_size_bytes": 790
     },
     {
       "file": "buffer-pka.json",
       "name": "Common laboratory buffer pKa values",
-      "gzip_size_bytes": 641
+      "gzip_size_bytes": 637
     },
     {
       "file": "centrifuge-rotors.json",
       "name": "Representative centrifuge rotor radii (manufacturer-attributed)",
-      "gzip_size_bytes": 476
+      "gzip_size_bytes": 475
     }
   ],
   "hashes": {
-    "iupac-atomic-weights.json": "944fe22bb3bb53e7fb6f3b7cbb1f03918eb37c20420d86d46c0dcbdfc02d0b97",
-    "buffer-pka.json": "bc6df95cb168bcb06f9fc8c2b7e7e85b5cbcadb4b8bcd568b364fb8aa1c8a3b2",
-    "centrifuge-rotors.json": "3732e84ec1d028f906cd879cab425144d977a3fcf80560279fe6f1f055bc23e2"
+    "iupac-atomic-weights.json": "2e06c263e7975bbed0211cc61c344b4bc61a7420cb79c9decde1d96037b3040b",
+    "buffer-pka.json": "4531d19f5cbd644017d359f825d260832ea819d376bd849c9357b2b0a8f0c9ef",
+    "centrifuge-rotors.json": "e88c092a406d2c9ec8b66094f692b667aa3b6589fa90865d3672c767f569e30d"
   }
 }

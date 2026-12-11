@@ -4,8 +4,8 @@
   "agency": "EIA",
   "series_id": "NG.N3050US3.M",
   "units": "USD/Mcf",
-  "built": "2026-12-01",
-  "fetched": "2026-12-01",
+  "built": "2026-12-11",
+  "fetched": "2026-12-11",
   "cadence": "monthly",
   "points": [
     {
