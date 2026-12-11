@@ -1,25 +1,25 @@
 {
   "name": "legal",
-  "version": "2026-12-01",
-  "fetched": "2026-12-01",
+  "version": "2026-12-11",
+  "fetched": "2026-12-11",
   "edition": "Post-Wayfair sales-tax-nexus thresholds from each state's department of revenue. Verified 2026-09-03.",
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-11",
   "refresh_cadence": "quarterly",
   "shards": [
     {
       "file": "sales-tax-nexus.json",
       "name": "Per-state post-Wayfair economic-nexus thresholds",
-      "gzip_size_bytes": 2804
+      "gzip_size_bytes": 2820
     },
     {
       "file": "code-adoption.json",
       "name": "Per-state NEC adoption (signed-off rows only)",
-      "gzip_size_bytes": 43979
+      "gzip_size_bytes": 44165
     }
   ],
   "hashes": {
-    "sales-tax-nexus.json": "ae408095c211fd0ce8a2ea52bedb08a9ea2ef4c72e481f8769378e687504dfe0",
-    "code-adoption.json": "2623029f568114a7911c1e1abe33e931cfeb8e3947590b87a4751463cc363d90"
+    "sales-tax-nexus.json": "f8d9ccc0049f8cb960af3827e905d38fb83b1524bfb9b204c1e75fbf96d35cbf",
+    "code-adoption.json": "b967c079ae8e18281800eab62b352bbd2022574a1e7ad94423be8b95786c90da"
   },
   "staleness_note": "14 of 47 rows still carry verified_on 2026-09-03; the 33 re-verified since then run to 2026-09-09. States change these by legislation, not on a calendar, so each recheck is a per-state lookup against that department of revenue and is maintainer work, not a build step. The tile prints every row's citation and verified_on date and tells the reader to confirm with the state before filing. Recheck oldest-first; this note is generated from the stamps and goes away when they are current."
 }

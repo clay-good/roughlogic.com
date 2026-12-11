@@ -1,50 +1,50 @@
 {
   "name": "electrical",
-  "version": "2026-12-01",
-  "fetched": "2026-12-01",
+  "version": "2026-12-11",
+  "fetched": "2026-12-11",
   "edition": "NEC 2023 (NFPA 70); IEEE 802.3bt-2018 PoE; ANSI/IEEE C57 (transformer step series); NEMA MG-1 (motor code letters); IECC 2024 Table C405.3.2(1) (lighting power density; the IECC 2021 table is kept as an edition option); Eaton/Bussmann SPD (point-to-point C-values); manufacturer cable specs as of 2026-09-02.",
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-11",
   "refresh_cadence": "annual",
   "shards": [
     {
       "file": "conductor-properties.json",
       "name": "Conductor properties (AWG)",
-      "gzip_size_bytes": 748
+      "gzip_size_bytes": 758
     },
     {
       "file": "ampacity-physics.json",
       "name": "Ampacity physics methodology",
-      "gzip_size_bytes": 370
+      "gzip_size_bytes": 367
     },
     {
       "file": "motor-fla.json",
       "name": "Motor full-load amps",
-      "gzip_size_bytes": 398
+      "gzip_size_bytes": 396
     },
     {
       "file": "conduit-fill-tables.json",
       "name": "Conduit fill data",
-      "gzip_size_bytes": 346
+      "gzip_size_bytes": 345
     },
     {
       "file": "demand-factors.json",
       "name": "Residential service demand factors",
-      "gzip_size_bytes": 391
+      "gzip_size_bytes": 387
     },
     {
       "file": "lighting-density.json",
       "name": "Lighting power densities (IECC 2024 and 2021 Building Area Method)",
-      "gzip_size_bytes": 384
+      "gzip_size_bytes": 382
     },
     {
       "file": "cable-bend-radius.json",
       "name": "Cable bend radius (manufacturer-attributed)",
-      "gzip_size_bytes": 447
+      "gzip_size_bytes": 450
     },
     {
       "file": "poe-classes.json",
       "name": "PoE class budgets and cable resistance",
-      "gzip_size_bytes": 366
+      "gzip_size_bytes": 363
     },
     {
       "file": "conductor-c-values.json",
@@ -54,12 +54,12 @@
     {
       "file": "nema-mg1-code-letters.json",
       "name": "NEMA MG-1 code-letter starting kVA per HP",
-      "gzip_size_bytes": 507
+      "gzip_size_bytes": 506
     },
     {
       "file": "dwelling-demand.json",
       "name": "Dwelling demand-factor parameters (NEC 2023 Article 220)",
-      "gzip_size_bytes": 428
+      "gzip_size_bytes": 424
     }
   ],
   "hashes": {
