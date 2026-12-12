@@ -1745,10 +1745,12 @@ function queryIsCuratedAliasFor(query, id, aliases) {
   // only when a word follows, so "how many amps is a 1500 watt" keeps its watt.
   // "ft" is the same unit word as "foot", and readers write it in front of
   // the noun just as often: "what size beam for a 12 ft span" meets "what size
-  // beam for a span" (2026-12-12). A plan size ("a 12x14 room") is NOT
+  // beam for a span" (2026-12-12). So are an area and a heat rating: "how
+  // many solar panels to power a 2000 sq ft house" meets "...to power a
+  // house", "a 100000 btu furnace" meets "a furnace" (2026-12-12). A plan size ("a 12x14 room") is NOT
   // dropped: "how many feet of baseboard for a room" is a hydronic phrase, and
   // the 12x14 is what keeps that question on trim footage.
-  const bareSized = q.replace(/\b\d+(?:\.\d+)?\s+(?:watts?|kilowatts?|volts?|amps?|amperes?|tons?|lbs?|pounds?|gallons?|quarts?|inch(?:es)?|foot|feet|ft|degrees?|horsepower)\s+(?=[a-z])/g, "");
+  const bareSized = q.replace(/\b\d+(?:\.\d+)?\s+(?:watts?|kilowatts?|volts?|amps?|amperes?|tons?|lbs?|pounds?|gallons?|quarts?|inch(?:es)?|foot|feet|ft|sq\.?\s*ft|square\s+(?:feet|foot)|btus?|degrees?|horsepower)\s+(?=[a-z])/g, "");
   for (const row of aliases) {
     if (!row || row.target !== id || typeof row.term !== "string") continue;
     const term = row.term.toLowerCase().trim();

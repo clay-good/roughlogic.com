@@ -11884,6 +11884,31 @@
    "kind": "question"
   },
   {
+   "term": "bathroom fan",
+   "target": "bath-exhaust-fan-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "how many plants for a",
+   "target": "plant-spacing-count",
+   "kind": "question"
+  },
+  {
+   "term": "concrete per fence post",
+   "target": "post-hole-concrete",
+   "kind": "question"
+  },
+  {
+   "term": "tow vehicle for",
+   "target": "tow-payload-check",
+   "kind": "question"
+  },
+  {
+   "term": "what size furnace for a house",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
    "term": "gallons of water weigh",
    "target": "liquid-weight",
    "kind": "question"
@@ -13455,7 +13480,7 @@
   },
   {
    "term": "air changes per hour",
-   "target": "smoke-ejector-cfm",
+   "target": "air-changes-hour",
    "kind": "adjacent"
   },
   {

@@ -29,7 +29,6 @@
     {"term":"nfpa 14 pdp","target":"standpipe-pdp","kind":"adjacent"},
     {"term":"smoke ejector","target":"smoke-ejector-cfm","kind":"industry"},
     {"term":"ppv fan","target":"smoke-ejector-cfm","kind":"industry"},
-    {"term":"air changes per hour","target":"smoke-ejector-cfm","kind":"adjacent"},
     {"term":"fall arrest clearance","target":"fall-arrest-clearance","kind":"industry"},
     {"term":"required fall clearance","target":"fall-arrest-clearance","kind":"question"},
     {"term":"fall clearance below anchor","target":"fall-arrest-clearance","kind":"question"},

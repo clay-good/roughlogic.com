@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Everyday trade questions with a size in the middle.** "How many solar panels to power
+  a 2000 sq ft house", "how much propane does a 100000 btu furnace use" and "what size
+  furnace for a 2000 sq ft house" each had a curated phrase that the size broke apart; an
+  area or a BTU rating is now read out of the phrase the way "12 ft" already was. "Air
+  changes per hour" pointed at the fire service's smoke-ejector fan and now reaches the
+  Air Changes per Hour calculator; a hedge, concrete per fence post and a tow vehicle each
+  found their calculator through a new phrase.
 - **"How far can a 2x12 span" found nothing.** The agent door checks whether a question
   names a calculator by its words, and "Lumber Spans" was never named by "span" -- the
   website already ranked it first while the door said no calculator matched. A plural word
