@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **run_calculator: null on a prefilled input takes the shown default.** The MCP contract
+  writes "absent" as null, but on 479 inputs whose page box is prefilled, a null skipped
+  the default and the answer silently used 0: compound interest on no principal, for
+  example. `run_calculator` now treats that null as the box left as shown, as the question
+  path already did, and lists those keys in `defaulted`. Inputs whose default is itself
+  null (ohms-law) are unchanged.
 - **A blank box given as null now uses its default (33 fields, 21 calculators).** The agent
   interface writes "not given" as null, and on these fields null skipped the default the
   page applies to a blank box. The answer silently used 0 instead: a paint mix with no

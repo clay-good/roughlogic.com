@@ -1371,6 +1371,18 @@ export async function run({ id, inputs } = {}) {
   const schema = schemaIfConsistent(await readSchema(id, RENDERER_MAP, modCache), fn);
   if (!usedExample) args = validateSelects(schema, args);
   if (!usedExample) args = coerceNumericStrings(schema, args, examples.get(id), fn);
+  // A null on a field whose page box is prefilled is that box left as it is,
+  // the way answerQuery already sends it (omitted): the compute's default then
+  // applies. A destructuring default never fires on null, so `run` answered
+  // 479 such fields with a silent 0 -- compound interest on no principal
+  // (2026-12-12). Fields whose default is itself null (ohms-law) keep their
+  // null; inputDefaults excludes them. Named in `defaulted`.
+  let nullDefaulted = [];
+  if (!usedExample && args && typeof args === "object") {
+    const dflt = await inputDefaults(id);
+    nullDefaulted = Object.keys(args).filter((k) => args[k] === null && dflt.has(k));
+    if (nullDefaulted.length) { args = { ...args }; for (const k of nullDefaulted) delete args[k]; }
+  }
   // A caller can omit any input. A parameter with no default is then
   // `undefined`, and until 2026-10-09 the door passed that straight through:
   // five computes threw (voltage-drop with no material), and about 80 more
@@ -1403,7 +1415,7 @@ export async function run({ id, inputs } = {}) {
     if (nan.length) result = { error: "The calculator did not produce a finite value for " + nan.slice(0, 6).join(", ") + "." + missingNote + " Call describe_calculator for the inputs it needs." };
     else unbounded = walk(result, "", (v) => v === Infinity || v === -Infinity, []).slice(0, 12);
   }
-  const out = { id, inputs: args || {}, usedExample, result };
+  const out = { id, inputs: args || {}, usedExample, result, ...(nullDefaulted.length ? { defaulted: nullDefaulted } : {}) };
   // spec-v1189: alongside the raw result, the rendered outputs a person sees —
   // each with its unit and the formatted display string.
   const outputs = renderOutputs(schema, result);

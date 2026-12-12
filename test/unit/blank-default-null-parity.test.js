@@ -38,3 +38,19 @@ test("an explicit null on a whenBlank field answers as a blank box, or refuses",
   assert.ok(fields > 700, `only ${fields} whenBlank fields found`);
   assert.deepEqual(diverge, []);
 });
+
+// The same at run_calculator for a box the page PREFILLS: a null there is the
+// box left as shown, as answerQuery already sends it. Compound interest with
+// principal: null grew $0 of principal (2026-12-12; 479 fields did the same).
+// A field whose default is itself null keeps its explicit null: ohms-law still
+// derives R and P from V and I.
+test("run_calculator: null on a prefilled field takes the shown default and says so", async () => {
+  const r = await run({ id: "compound-interest", inputs: { principal: null, rate_pct: 5, compounding: "monthly", years: 10, monthly_contribution: 0 } });
+  const shown = await run({ id: "compound-interest", inputs: { principal: 10000, rate_pct: 5, compounding: "monthly", years: 10, monthly_contribution: 0 } });
+  assert.equal(r.result.future_value, shown.result.future_value);
+  assert.deepEqual(r.defaulted, ["principal"]);
+  const ohm = await run({ id: "ohms-law", inputs: { V: 120, I: 10, R: null, P: null } });
+  assert.equal(ohm.result.R, 12);
+  assert.equal(ohm.result.P, 1200);
+  assert.equal(ohm.defaulted, undefined);
+});

@@ -39,6 +39,10 @@ calculation; `result.error` does.
 | `missing` | an input was left out and has no default, so the calculator read it as blank |
 | `unbounded` | a result value is infinite: unlimited by design, or a division by zero. JSON prints it as null; read the result's flags and verdict text |
 
+A `null` sent for an input whose page box is prefilled means that box left as shown: the default
+`describe_calculator` reports applies, and the reply names those keys in `defaulted`. An input whose
+default is itself `null` keeps the null you send (ohms-law derives the values it is not given).
+
 `result.error` is returned, with no numbers, when the calculator rejects the
 inputs, when it cannot run on them at all, or when it would otherwise hand back
 NaN. A select value that is not one of its options fails the tool call itself,
