@@ -6,6 +6,14 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **"How far can a 2x12 span" found nothing.** The agent door checks whether a question
+  names a calculator by its words, and "Lumber Spans" was never named by "span" -- the
+  website already ranked it first while the door said no calculator matched. A plural word
+  of a name is now met by its singular, except a unit ("a 6 hour flight" still does not
+  name Hours of Service) and except where one value rides on one word, so a texture
+  question about a slab does not reach the sod-slab takeoff. A 2x10 or 2x12 span question
+  now reaches lumber spans with the size filled in, and "what size header for a 12 ft
+  span" reaches header sizing rather than joist spans.
 - **One number no longer decides which calculator a question is about.** The agent door
   accepted a route when the question filled even a single value, so the commonest number
   in a sentence -- a head count, an hour, a gallon -- found a calculator for questions the

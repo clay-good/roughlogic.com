@@ -29,6 +29,7 @@ import { humanizeKey } from "../key-labels.js";
 import { stepRows } from "../steps-panel.js";
 import { COMMODITIES } from "../calc-historical.js";
 import { parseConversion } from "./conversion-query.mjs";
+import { canonicalUnit } from "../field-units.js";
 // spec-v1185: the curated per-tile cross-links the browser shows as "related
 // tiles". Build-time data; a missing/unreadable module degrades to no related.
 let RELATED = {};
@@ -1787,7 +1788,24 @@ function queryHasNameWord(query, name) {
   const words = String(name || "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   const distinctive = words.filter((w) => w.length >= 4 && !TILE_NAME_NOISE.has(w));
   if (!distinctive.length) return everyShortWordPresent(q, words);
+  // Literal words only, no singular reading: this check lets ONE value through
+  // on ONE word, and "Sod Takeoff (Slabs and Pallets)" met by "slab" took
+  // "how much texture for a 20 by 30 slab" to sod (2026-12-12).
   return distinctive.some((w) => q.includes(w));
+}
+
+// A plural name word is met by its singular: "how far can a 2x12 span" names
+// Lumber Spans, which the website ranker already put first while the door
+// answered NO_MATCH (2026-12-12). Only a plain trailing "s" on a word of five
+// letters or more, never "ss" ("loss", "pass"), so the singular is still a
+// distinctive word of four letters or more. Never a UNIT either: "Hours of
+// Service" met by "hour" took "how long is a 6 hour flight" straight back to
+// hos-math -- a unit word names a quantity, not a subject.
+function nameWordIn(q, w) {
+  if (q.includes(w)) return true;
+  if (w.length < 5 || !w.endsWith("s") || w.endsWith("ss")) return false;
+  const one = w.slice(0, -1);
+  return !canonicalUnit(one) && new RegExp(`\\b${one}\\b`).test(q);
 }
 
 function queryNamesTile(query, name) {
@@ -1795,7 +1813,7 @@ function queryNamesTile(query, name) {
   const words = String(name || "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   const distinctive = words.filter((w) => w.length >= 4 && !TILE_NAME_NOISE.has(w));
   if (!distinctive.length) return everyShortWordPresent(q, words);
-  const hit = distinctive.filter((w) => q.includes(w)).length;
+  const hit = distinctive.filter((w) => nameWordIn(q, w)).length;
   // One incidental word out of several is not a reader naming a calculator.
   // "what is the meaning of life" shares "life" with HEPA Filter Life and
   // nothing else, and that was enough to call the question corroborated and

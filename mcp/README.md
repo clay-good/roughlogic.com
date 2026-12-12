@@ -308,7 +308,9 @@ needs. Corroboration is checked against the top-ranked calculator only, so this
 widens what counts as a match without widening what gets answered.
 
 "Naming it" counts a tile's words of four characters or more, so one incidental
-short word cannot corroborate a question. Three tiles have no such word at all
+short word cannot corroborate a question. A plural name word is met by its
+singular ("span" names Lumber Spans) unless the singular is a unit, since a unit
+names a quantity rather than a subject. Three tiles have no such word at all
 -- **Ohm's Law**, **CFM per Ton**, **Tip Out** -- and until 2026-09-01 that left
 the test with nothing to check and returned false for every question, including
 the tile's own name typed exactly: `answer_query("ohms law")` answered "No

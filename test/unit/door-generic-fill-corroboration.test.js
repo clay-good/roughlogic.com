@@ -62,3 +62,27 @@ for (const [query, id] of backed) {
     assert.equal(r.id, id, `${query} -> ${r.status} ${r.id}`);
   });
 }
+
+// A plural word of a name is met by its singular (2026-12-12): "how far can a
+// 2x12 span" names Lumber Spans, which the website already ranked first while
+// the door answered NO_MATCH. Never a unit word ("Hours of Service" is not
+// named by "a 6 hour flight"), and never for the one-value check, where
+// "Sod Takeoff (Slabs and Pallets)" met by "slab" took a texture question.
+test("a singular names a plural name word", async () => {
+  const a = await answerQuery({ query: "how far can a 2x12 span" });
+  assert.equal(a.id, "lumber-spans");
+  assert.equal(a.inputs.nominal_size, "2x12");
+  const b = await answerQuery({ query: "how much weight can a 2x10 span 12 ft" });
+  assert.equal(b.id, "lumber-spans");
+});
+
+test("a unit singular does not name a tile, nor one slab a sod takeoff", async () => {
+  assert.equal((await answerQuery({ query: "how long is a 6 hour flight in minutes" })).status, "NO_MATCH");
+  assert.notEqual((await answerQuery({ query: "how much texture for a 20 by 30 slab" })).id, "sod-takeoff");
+});
+
+test("a header for a 12 ft span is a header, not a joist span", async () => {
+  const r = await answerQuery({ query: "what size header for a 12 ft span" });
+  assert.equal(r.id, "header-sizing");
+  assert.equal(Number(r.inputs.header_span_ft), 12);
+});

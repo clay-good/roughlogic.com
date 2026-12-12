@@ -12239,6 +12239,11 @@
    "kind": "question"
   },
   {
+   "term": "what size header for a span",
+   "target": "header-sizing",
+   "kind": "question"
+  },
+  {
    "term": "kwh to dollars",
    "target": "appliance-energy-cost",
    "kind": "question"
