@@ -414,6 +414,8 @@ export const PAD_WEAR_RATE = {
 // temperature rise is `T` per spec-v14 §7.1's T/temperature shortcut;
 // pad-set cost is monetary and therefore dimensionless.)
 export function computeBrakePadLife({ vehicle_weight_lb = 0, speed_delta_mph = 0, stops_per_mile = 0.4, pad_thickness_mm = 12, pad_material = "ceramic", rotor_mass_lb = 18, pad_set_cost_usd = 0, wear_rate_mm_per_kj = 0, front_bias_pct = 50 }) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (rotor_mass_lb == null) rotor_mass_lb = 18;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   const w = PAD_WEAR_RATE[pad_material];
   if (!w) return { error: "Unknown pad material." };
@@ -2256,6 +2258,8 @@ MECHANIC_RENDERERS["gear-mph-rpm"] = renderGearMphRpm;
 
 // dims: in { paint_volume_oz: L^3, part_paint: dimensionless, part_hardener: dimensionless, part_reducer: dimensionless } out: { hardener_oz: L^3, reducer_oz: L^3, total_oz: L^3, total_ml: L^3 }
 export function computePaintMixRatio({ paint_volume_oz = 0, part_paint = 4, part_hardener = 1, part_reducer = 0 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (part_hardener == null) part_hardener = 1;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (part_hardener < 0 || part_reducer < 0) return { error: "Hardener and reducer parts must be non-negative." };
   if (!(paint_volume_oz > 0)) return { error: "Base paint volume must be positive." };

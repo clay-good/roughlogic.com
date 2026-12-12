@@ -2416,6 +2416,8 @@ function _v23SimpleRenderer(spec) {
 // =====================================================================
 // dims: in { asset_class: dimensionless, accumulated_depreciation: dimensionless, total_gain: dimensionless, ordinary_rate_pct: dimensionless, straight_line_depreciation: dimensionless, max_1250_rate_pct: dimensionless } out: { recaptured: dimensionless, rate_applied_pct: dimensionless, recapture_tax: dimensionless, remaining_capital_gain: dimensionless, additional_ordinary_recapture: dimensionless }
 export function computeDepreciationRecapture({ asset_class = "1250", accumulated_depreciation = 0, total_gain = 0, ordinary_rate_pct = 0, straight_line_depreciation = 0, max_1250_rate_pct = 25 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (max_1250_rate_pct == null) max_1250_rate_pct = 25;
   if (asset_class !== "1245" && asset_class !== "1250") return { error: "Asset class must be 1245 (personal property) or 1250 (real property)." };
   if (Number(max_1250_rate_pct) > 25) return { error: "The unrecaptured section 1250 rate is a maximum of 25%." };
   const accum = Number(accumulated_depreciation) || 0;

@@ -1304,6 +1304,8 @@ export function computeNIOSHLifting({
   weight_lb = 0, H_in = 10, V_in = 30, D_in = 0,
   asymmetry_deg = 0, frequency_per_min = 1, duration_hr = 1, coupling = "good",
 }) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (V_in == null) V_in = 30; if (frequency_per_min == null) frequency_per_min = 1;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(Number(duration_hr) > 0)) return { error: "Enter the lifting duration (hours); the frequency multiplier depends on it." };
   if (!(weight_lb >= 0)) return { error: "Weight must be non-negative." };

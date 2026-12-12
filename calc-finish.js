@@ -214,6 +214,8 @@ FINISH_RENDERERS["flooring-takeoff"] = _simpleRenderer({
 
 // dims: in { area_sqft: L^2, paver_length_in: L, paver_width_in: L, base_depth_in: L, sand_depth_in: L, waste_pct: dimensionless } out: { pavers_per_sqft: dimensionless, pavers: dimensionless, base_cuyd: L^3, sand_cuyd: L^3 }
 export function computePaverPatio({ area_sqft = 0, paver_length_in = 0, paver_width_in = 0, base_depth_in = 6, sand_depth_in = 1, waste_pct = 5 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (base_depth_in == null) base_depth_in = 6; if (sand_depth_in == null) sand_depth_in = 1;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (base_depth_in < 0 || sand_depth_in < 0 || waste_pct < 0) return { error: "Depth and waste inputs must be non-negative." };
   if (!(area_sqft > 0)) return { error: "Patio area must be positive." };
@@ -295,6 +297,8 @@ FINISH_RENDERERS["retaining-wall-block"] = _simpleRenderer({
 const _ATTIC_DIVISOR = { "150": 150, "300": 300 };
 // dims: in { attic_floor_area_sqft: L^2, ratio: dimensionless, intake_vent_nfa_sqin: L^2, ridge_nfa_per_lf_sqin: L^2 } out: { nfa_sqin: L^2, intake_vents: dimensionless, ridge_lf: L, exhaust_sqin: L^2, intake_sqin: L^2, nfa_sqft: L^2 }
 export function computeAtticVentilation({ attic_floor_area_sqft = 0, ratio = "150", intake_vent_nfa_sqin = 9, ridge_nfa_per_lf_sqin = 18 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (intake_vent_nfa_sqin == null) intake_vent_nfa_sqin = 9; if (ridge_nfa_per_lf_sqin == null) ridge_nfa_per_lf_sqin = 18;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (intake_vent_nfa_sqin < 0 || ridge_nfa_per_lf_sqin < 0) return { error: "Vent net free areas must be non-negative." };
   if (!(attic_floor_area_sqft > 0)) return { error: "Attic floor area must be positive." };

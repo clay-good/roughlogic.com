@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A blank box given as null now uses its default (33 fields, 21 calculators).** The agent
+  interface writes "not given" as null, and on these fields null skipped the default the
+  page applies to a blank box. The answer silently used 0 instead: a paint mix with no
+  hardener parts mixed no hardener ("4:null"), a scaffold leg carried no material, and joist
+  hangers took no nails. Null now answers exactly as a blank box does. A new suite test
+  checks every one of the 768 fields with a blank default.
 - **Wire gauge, door openings, house ventilation.** "How much does 500 feet of 12 gauge wire
   weigh" answered for the default 10 AWG; the wire-weight size box is now labeled "Conductor
   (wire) size", so a gauge fills it, and the agent door no longer reports a number a

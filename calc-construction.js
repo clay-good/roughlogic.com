@@ -6026,6 +6026,8 @@ CONSTRUCTION_RENDERERS["egress-capacity"] = _renderEgressCapacity;
 
 // dims: in { occupant_load: dimensionless, wc_ratio: dimensionless, wc_ratio_over: dimensionless, wc_tier: dimensionless, lav_ratio: dimensionless, lav_ratio_over: dimensionless, lav_tier: dimensionless, fountain_ratio: dimensionless, distribution: dimensionless } out: { wc_total: dimensionless, lav_total: dimensionless, fountains: dimensionless, service_sinks: dimensionless, lav_a: dimensionless, wc_a: dimensionless, lav_b: dimensionless, per_sex_a: dimensionless, per_sex_b: dimensionless, wc_b: dimensionless }
 export function computePlumbingFixtureCount({ occupant_load = 0, wc_ratio = 25, wc_ratio_over = 50, wc_tier = 50, lav_ratio = 40, lav_ratio_over = 0, lav_tier = 0, fountain_ratio = 100, distribution = 0.5 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (distribution == null) distribution = 0.5;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(occupant_load > 0)) return { error: "Occupant load must be positive." };
   if (!(wc_ratio > 0)) return { error: "Water-closet ratio must be positive." };
@@ -6194,6 +6196,8 @@ CONSTRUCTION_RENDERERS["scaffold-mudsill-bearing"] = _renderScaffoldMudsillBeari
 //   allowable_intended_per_leg_lb = (component_rating_lb - dead per leg) / 4
 // dims: in { platform_dead_lb: M L T^-2, num_workers: dimensionless, worker_lb: M L T^-2, material_lb: M L T^-2, n_legs: dimensionless, component_rating_lb: M L T^-2 } out: { total_load_lb: M L T^-2, leg_load_lb: M L T^-2, swl_lb: M L T^-2, allowable_intended_per_leg_lb: M L T^-2, utilization: dimensionless }
 export function computeScaffoldLegLoad({ platform_dead_lb = 100, num_workers = 2, worker_lb = 250, material_lb = 500, n_legs = 4, component_rating_lb = 2500 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (platform_dead_lb == null) platform_dead_lb = 100; if (num_workers == null) num_workers = 2; if (material_lb == null) material_lb = 500;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   // A count of things is whole: fractional entries passed silently until 2026-11-15.
   if (num_workers != null && num_workers !== "" && !Number.isInteger(Number(num_workers))) return { error: "Workers on the bay must be a whole number." };
@@ -6777,6 +6781,8 @@ CONSTRUCTION_RENDERERS["concrete-maturity"] = _renderConcreteMaturity;
 
 // dims: in { tabular_area: L^2, ns_area: L^2, frontage_ft: L, perimeter_ft: L, open_width_ft: L, actual_area: L^2, code_edition: dimensionless } out: { frontage_if: dimensionless, allowable: L^2, margin: dimensionless, ratio: dimensionless, w_eff: L }
 export function computeAllowableArea({ tabular_area = 0, ns_area = 0, frontage_ft = 0, perimeter_ft = 0, open_width_ft = 30, actual_area = 0, code_edition = "2027" } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (open_width_ft == null) open_width_ft = 30;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(tabular_area > 0)) return { error: "Tabular area At must be positive (ft^2)." };
   if (!(perimeter_ft > 0)) return { error: "Building perimeter must be positive (ft)." };
@@ -9637,6 +9643,8 @@ CONSTRUCTION_RENDERERS["duct-metal-weight"] = _v851renderDuctMetalWeight;
 //   volume_cy = net_area_ft2 x length_ft / 27; ordered_cy = volume_cy x (1 + waste_pct/100)
 // dims: in { bank_width_ft: L, bank_height_ft: L, length_ft: L, num_conduits: dimensionless, conduit_od_in: L, waste_pct: dimensionless } out: { net_area_ft2: L^2, volume_cy: L^3, ordered_cy: L^3 }
 export function computeDuctBankConcrete({ bank_width_ft = 2.0, bank_height_ft = 1.5, length_ft = 100, num_conduits = 6, conduit_od_in = 4.5, waste_pct = 5 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (num_conduits == null) num_conduits = 6;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(bank_width_ft > 0)) return { error: "Bank width must be positive (ft)." };
   if (!(bank_height_ft > 0)) return { error: "Bank height must be positive (ft)." };
@@ -9870,6 +9878,8 @@ CONSTRUCTION_RENDERERS["membrane-roof-takeoff"] = _v863renderMembraneRoofTakeoff
 //   board_feet = area_sf x avg_thk_in; avg_r = avg_thk_in x r_per_in
 // dims: in { run_ft: L, slope_in_per_ft: dimensionless, start_thk_in: L, area_sf: L^2, r_per_in: dimensionless } out: { avg_thk_in: L, board_feet: L^3, avg_r: dimensionless }
 export function computeTaperedRoofInsulation({ run_ft = 40, slope_in_per_ft = 0.25, start_thk_in = 0.5, area_sf = 2000, r_per_in = 5.7 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (start_thk_in == null) start_thk_in = 0.5;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(run_ft > 0)) return { error: "Taper run must be positive (ft)." };
   if (!(area_sf > 0)) return { error: "Field area must be positive (ft^2)." };
@@ -10048,6 +10058,8 @@ CONSTRUCTION_RENDERERS["sill-plate-anchor-count"] = _v867renderSillPlateAnchorCo
 //   track_lf = 2 x wall_length_ft
 // dims: in { wall_length_ft: L, spacing_in: L, openings: dimensionless, extra_per_opening: dimensionless } out: { studs: dimensionless, track_lf: L }
 export function computeMetalStudTakeoff({ wall_length_ft = 50, spacing_in = 16, openings = 2, extra_per_opening = 2 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (openings == null) openings = 2; if (extra_per_opening == null) extra_per_opening = 2;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!Number.isInteger(Number(openings)) || !Number.isInteger(Number(extra_per_opening))) return { error: "Openings and extra studs per opening are whole numbers." };
   if (!(wall_length_ft > 0)) return { error: "Wall length must be positive (ft)." };
@@ -10983,6 +10995,8 @@ CONSTRUCTION_RENDERERS["concrete-sawcut-footage"] = _v886renderConcreteSawcutFoo
 //   joists = ceil(width x 12 / spacing) + 1; hangers = joists x ends; nails = hangers x nails_per_hanger
 // dims: in { run_width_ft: L, spacing_in: L, ends_per_joist: dimensionless, nails_per_hanger: dimensionless } out: { joists: dimensionless, hangers: dimensionless, hanger_nails: dimensionless }
 export function computeJoistHangerCount({ run_width_ft = 16, spacing_in = 16, ends_per_joist = 2, nails_per_hanger = 10 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (ends_per_joist == null) ends_per_joist = 2; if (nails_per_hanger == null) nails_per_hanger = 10;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (![ends_per_joist, nails_per_hanger].every((x) => Number.isInteger(Number(x)))) return { error: "Ends per joist and nails per hanger are whole numbers." };
   if (!(run_width_ft > 0)) return { error: "Joist-run width must be positive (ft)." };
@@ -11199,6 +11213,8 @@ CONSTRUCTION_RENDERERS["rigid-foam-board-count"] = _v892renderRigidFoamBoardCoun
 //   fasteners = field*fieldRate + perimeter*perimRate + corner*cornerRate; plates = fasteners
 // dims: in { field_boards: dimensionless, field_per_board: dimensionless, perimeter_boards: dimensionless, perimeter_per_board: dimensionless, corner_boards: dimensionless, corner_per_board: dimensionless } out: { fasteners: dimensionless, plates: dimensionless }
 export function computeRoofInsulationFasteners({ field_boards = 100, field_per_board = 8, perimeter_boards = 20, perimeter_per_board = 12, corner_boards = 5, corner_per_board = 16 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (field_boards == null) field_boards = 100; if (field_per_board == null) field_per_board = 8; if (perimeter_boards == null) perimeter_boards = 20; if (perimeter_per_board == null) perimeter_per_board = 12; if (corner_boards == null) corner_boards = 5; if (corner_per_board == null) corner_per_board = 16;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   const vals = { field_boards, field_per_board, perimeter_boards, perimeter_per_board, corner_boards, corner_per_board };
   for (const [k, v] of Object.entries(vals)) if (v < 0) return { error: k + " cannot be negative." };
@@ -11289,6 +11305,8 @@ CONSTRUCTION_RENDERERS["housewrap-rolls"] = _v895renderHousewrapRolls;
 //   fabric = perimeter - gates; posts = ceil(perimeter / spacing); bands = terminals x (height - 1)
 // dims: in { perimeter_ft: L, height_ft: L, gate_width_ft: L, corners: dimensionless, line_post_spacing_ft: L, end_posts: dimensionless } out: { fabric_lf: L, rail_wire_lf: L, terminals: dimensionless, total_posts: dimensionless, line_posts: dimensionless, tension_bands: dimensionless }
 export function computeChainLinkFenceTakeoff({ perimeter_ft = 200, height_ft = 4, gate_width_ft = 0, corners = 4, line_post_spacing_ft = 10, end_posts = 0 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (corners == null) corners = 4;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (![corners, end_posts].every((x) => Number.isInteger(Number(x)))) return { error: "Corner and end post counts are whole numbers." };
   if (!(perimeter_ft > 0)) return { error: "Perimeter must be positive (ft)." };
@@ -12269,6 +12287,9 @@ CONSTRUCTION_RENDERERS["carpet-seam-layout"] = _simpleRenderer({
 // in the note rather than presented as a memorized coefficient.
 // dims: in { overturning_moment_kipft: M L^2 T^-2, dead_load_kip: M L T^-2, footprint_width_ft: L, arm_override_ft: L, sds: dimensionless, design_method: dimensionless, apply_soil_reduction: dimensionless, required_ratio: dimensionless } out: { ev_coeff: dimensionless, dead_coeff: dimensionless, w_eff_kip: M L T^-2, arm_ft: L, m_resist_kipft: M L^2 T^-2, m_demand_kipft: M L^2 T^-2, ratio: dimensionless, eccentricity_ft: L, kern_ft: L, gravity_coeff: dimensionless, seismic_factor: dimensionless }
 export function computeSeismicOverturningStability({ overturning_moment_kipft = 0, dead_load_kip = 0, footprint_width_ft = 0, arm_override_ft = 0, sds = 1.0, design_method = "lrfd", apply_soil_reduction = "no", required_ratio = 1.0 } = {}) {
+  // An explicit null is a blank box, as on the page (2026-12-12): null skipped
+  // the default below and the answer silently took 0 instead of it.
+  if (sds == null) sds = 1;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (design_method !== "lrfd" && design_method !== "asd") return { error: "Design method must be lrfd or asd." };
   const M0 = Number(overturning_moment_kipft) || 0;

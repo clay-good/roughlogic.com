@@ -1493,6 +1493,8 @@ FIELD_RENDERERS["helicopter-lz-sizing"] = _r({
 // ===================== spec-v1401: litter carry team size and rotation =====================
 // dims: in { distance_mi: L, pace_mph: L T^-1, carriers_per_litter: dimensionless, duty_fraction: dimensionless, rotation_interval_min: T, support_personnel: dimensionless } out: { carry_time_hr: T, teams_needed: dimensionless, total_personnel: dimensionless, person_hours: T, carriers_needed: dimensionless, carry_time_min: T, rotations: dimensionless }
 export function computeLitterCarryTeam({ distance_mi = 0, pace_mph = 1.0, carriers_per_litter = 6, duty_fraction = 0.5, rotation_interval_min = 10, support_personnel = 2 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (support_personnel == null) support_personnel = 2;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(distance_mi > 0)) return { error: "Carry distance must be positive." };
   if (!(pace_mph > 0)) return { error: "Sustained pace must be positive." };

@@ -1819,6 +1819,8 @@ TRUCKING_RENDERERS["driver-pay-cpm-vs-percentage"] = renderDriverPayCpmVsPercent
 
 // dims: in { invoice_usd: dimensionless, advance_pct: dimensionless, fee_pct: dimensionless, days_to_pay: dimensionless } out: { advance_usd: dimensionless, fee_usd: dimensionless, reserve_usd: dimensionless, apr_percent: dimensionless }
 export function computeInvoiceFactoringCost({ invoice_usd = 0, advance_pct = 90, fee_pct = 3, days_to_pay = 30 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (fee_pct == null) fee_pct = 3;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   const inv = Number(invoice_usd) || 0;
   const adv = Number(advance_pct) || 0;

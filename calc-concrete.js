@@ -2436,6 +2436,8 @@ CONCRETE_RENDERERS["curing-compound-coverage"] = _simpleRenderer({
 // ===================== spec-v921: concrete isolation-joint filler takeoff =====================
 // dims: in { slab_length_ft: L, slab_width_ft: L, num_columns: dimensionless, column_perimeter_ft: L, strip_length_ft: L } out: { slab_perimeter_ft: L, column_isolation_ft: L, filler_lf: L, strips: dimensionless }
 export function computeConcreteIsolationJoint({ slab_length_ft = 40, slab_width_ft = 30, num_columns = 6, column_perimeter_ft = 4, strip_length_ft = 10 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (num_columns == null) num_columns = 6;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(slab_length_ft > 0)) return { error: "Slab length must be positive (ft)." };
   if (!(slab_width_ft > 0)) return { error: "Slab width must be positive (ft)." };

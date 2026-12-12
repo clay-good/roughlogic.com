@@ -524,6 +524,8 @@ TRUCKINGFIELD_RENDERERS["hazmat-placard-threshold"] = renderHazmatPlacardThresho
 // ===================== spec-v1383: idle fuel burn, cost, and engine-hour equivalent =====================
 // dims: in { idle_hours_per_day: T, operating_days: T, idle_gph: L^3 T^-1, fuel_price: dimensionless, trucks: dimensionless, miles_per_engine_hour: L T^-1, fleet_annual_miles: L } out: { annual_idle_hours: T, annual_gallons: L^3, annual_cost: dimensionless, equivalent_miles: L, cost_per_mile_cents: dimensionless, fleet_cost: dimensionless }
 export function computeIdleFuelCost({ idle_hours_per_day = 0, operating_days = 0, idle_gph = 0.8, fuel_price = 0, trucks = 1, miles_per_engine_hour = 7, fleet_annual_miles = 0 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (miles_per_engine_hour == null) miles_per_engine_hour = 7;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(idle_hours_per_day > 0)) return { error: "Idle hours per day must be positive." };
   if (!(operating_days > 0)) return { error: "Operating days per year must be positive." };

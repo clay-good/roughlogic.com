@@ -106,6 +106,8 @@ const _speedOfSound = (temp_f) => 49.03 * Math.sqrt(temp_f + 459.67);
 // ===================== spec-v1364: line array vertical coverage and splay =====================
 // dims: in { trim_height_ft: L, ear_height_ft: L, near_throw_ft: L, far_throw_ft: L, cabinets: dimensionless } out: { coverage_deg: dimensionless, avg_splay_deg: dimensionless, level_taper_db: dimensionless, angle_far_deg: dimensionless, angle_near_deg: dimensionless, dh_ft: L }
 export function computeLineArraySplay({ trim_height_ft = 0, ear_height_ft = 4, near_throw_ft = 0, far_throw_ft = 0, cabinets = 1 } = {}) {
+  // null is a blank box: the default applies, as on the page (2026-12-12).
+  if (ear_height_ft == null) ear_height_ft = 4;
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   // A count of things is whole: fractional entries passed silently until 2026-11-15.
   if (cabinets != null && cabinets !== "" && !Number.isInteger(Number(cabinets))) return { error: "Number of cabinets must be a whole number." };
