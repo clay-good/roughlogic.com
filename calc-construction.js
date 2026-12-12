@@ -2391,7 +2391,8 @@ const renderBoltTorque = _simpleRenderer({
   citation: "Citation: Short-form bolt torque T = K * D * F. Proof loads from ASTM/SAE benchmarks (cited by name only). K-factors are widely-cited engineering practice.",
   example: boltTorqueExample.inputs,
   fields: [
-    { key: "grade", label: "Grade", kind: "select", options: Object.keys(BOLT_PROOF_LOADS_PSI).map((k) => ({ value: k, label: k })) },
+    // Labels as a reader says them: "grade 8 bolt" found no "SAE_8" (2026-12-12).
+    { key: "grade", label: "Grade", kind: "select", options: Object.keys(BOLT_PROOF_LOADS_PSI).map((k) => ({ value: k, label: k.replace(/^SAE_(\d)$/, "SAE Grade $1").replace(/^ASTM_/, "ASTM ") })) },
     { key: "diameter_in", label: "Diameter (in)", kind: "number", whenBlank: 0.5 },
     { key: "lubrication", label: "Lubrication", kind: "select", options: [{ value: "dry", label: "Dry K=0.20" }, { value: "oiled", label: "Oiled K=0.18" }, { value: "antiseize", label: "Anti-seize K=0.15" }] },
     { key: "preload_fraction", label: "Preload fraction (0-1)", kind: "number", whenBlank: 0.75 },

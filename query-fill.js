@@ -272,7 +272,10 @@ const POST_WORDS = new Map([["tall", ["height"]], ["high", ["height"]], ["deep",
   // "4 ft shallow 8 ft deep", "an 18 ft round pool" (2026-11-23).
   ["shallow", ["shallow"]], ["round", ["diameter"]],
   // "a 12 ft span" (2026-12-08: header-sizing left it unread).
-  ["span", ["span"]]]);
+  ["span", ["span"]],
+  // "200 feet at 8 foot spacing" (2026-12-12: the fence's 200 ft took the post
+  // spacing by "posts for", and the 8 went unread).
+  ["spacing", ["spacing"]]]);
 const DIMENSION_WORDS = new Set(["height", "depth", "thickness", "width", "length", "spacing", "rise", "run", "fall", "drop"]);
 
 const SHORTHAND = new Map([
@@ -636,6 +639,11 @@ export function queryFill(query, rows, opts) {
   if (selectRows.some((r) => r.o.includes("find-diagonal")) && numberRows.some((r) => r.d === "side_a") && numberRows.some((r) => r.d === "side_b")) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:,|and|by|x)?\s*(\d+(?:\.\d+)?)\s+(?:right\s+)?triangle\b/i,
       (m, a, b) => `find-diagonal side a ${a}, side b ${b}`);
+  }
+  // "a grade 8 bolt" is SAE Grade 8 where the dropdown offers SAE_8 and no
+  // other standard is named (2026-12-12: bolt-torque left the grade unread).
+  if (selectRows.some((r) => r.o.includes("SAE_8")) && !/\b(?:astm|a307|a325|a490|metric|class)\b/i.test(query)) {
+    query = String(query).replace(/\b(?:sae\s+)?grade\s+([258])\b/gi, (m, g) => `SAE_${g}`);
   }
   // "3-phase" on a tile whose phase dropdown says "three" or "three_phase"
   // (2026-12-08: amps-watts-kva left the phase unread).
@@ -1081,7 +1089,9 @@ export function queryFill(query, rows, opts) {
   const suppressed = new Set();
   const labelAdjacent = [];   // [row key, quantity index] -- see the label-span pass below
   quantities.forEach((qty, qi) => {
-    if (optionSpans.some(([s, e]) => qty.index >= s && qty.end <= e)) suppressed.add(qi);
+    // A number that STARTS inside an option is the option's: "SAE_8 bolt" read
+    // as 8 bolts ran past the span and stayed unread (2026-12-12).
+    if (optionSpans.some(([s, e]) => qty.index >= s && qty.index < e)) suppressed.add(qi);
   });
   // A NUMBER INSIDE A FIELD'S OWN LABEL is the label's, not the reader's.
   //
@@ -1524,7 +1534,7 @@ export function queryFill(query, rows, opts) {
     let m = after.match(/^\s+of\s+([a-z][a-z -]*)/i);
     let terms = null;
     if (m) terms = windowTerms(m[1]);
-    else if (unitFamily(unit) === "length" && (m = after.match(/^\s+(tall|high|deep|wide|long|thick|apart|rise|drop|fall|run|shallow|round|span)\b(?![\s-]+end\b)/i))) {
+    else if (unitFamily(unit) === "length" && (m = after.match(/^\s+(tall|high|deep|wide|long|thick|apart|rise|drop|fall|run|shallow|round|span|spacing)\b(?![\s-]+end\b)/i))) {
       terms = new Set([m[1].toLowerCase(), ...POST_WORDS.get(m[1].toLowerCase())]);
     }
     // "12 inches on center" is a spacing (2026-11-23: beside an edge

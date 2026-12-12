@@ -6,6 +6,14 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Fence posts, bolt torque.** "How many fence posts for 200 feet at 8 foot spacing" put
+  the 200 ft in the post-spacing box and left the 8 unread; a spacing written after its
+  number now keeps the box, as "8 ft apart" already did. "Torque for a 1/2 inch grade 8
+  bolt" went to the proof-load calculator, and bolt torque could not read "grade 8" (its
+  dropdown said SAE_8 -- the page now shows "SAE Grade 8"); it reaches bolt torque with its
+  size and grade, and a strength question still goes to proof load.
+  The query reader's size cap rises from 52,000 to 55,000 bytes gzipped for these rules
+  (it sat at 52,156); it loads with the search box, not on the home page.
 - **"How many gallons of water in 100 feet of 2 inch pipe" was answered with a pipe's
   maximum flow -- through a 1,200 inch pipe.** The 100 feet was converted into the
   inside-diameter box while the 2 inch, already in inches, went unread. A converted value

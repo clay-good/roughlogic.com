@@ -1,0 +1,34 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { answerQuery } from "../../mcp/catalog.mjs";
+import { queryFill } from "../../query-fill.js";
+
+// Probing everyday trade questions at the agent door, 2026-12-12 (second batch).
+
+// "how many fence posts for 200 feet at 8 foot spacing" put the 200 ft in the
+// POST SPACING box ("posts for 200 feet") and left the 8 unread: "8 foot
+// spacing" names that box after its number, as "8 ft apart" already did.
+test("a spacing written after its number keeps the box, and the run takes the length", async () => {
+  const r = await answerQuery({ query: "how many fence posts for 200 feet at 8 foot spacing" });
+  assert.equal(r.id, "fence-estimate");
+  assert.equal(Number(r.inputs.length_ft), 200);
+  assert.equal(Number(r.inputs.post_spacing_ft), 8);
+});
+
+// "torque for a 1/2 inch grade 8 bolt" went to the proof-load tile, and on
+// bolt-torque "grade 8" found no SAE_8 option -- then the 8 inside "SAE_8
+// bolt" was read as eight bolts and reported unread.
+test("a bolt torque question reaches bolt torque with its grade", async () => {
+  const r = await answerQuery({ query: "torque for a 1/2 inch grade 8 bolt" });
+  assert.equal(r.id, "bolt-torque");
+  assert.equal(Number(r.inputs.diameter_in), 0.5);
+  assert.equal(r.inputs.grade, "SAE_8");
+  // ...and the 8 inside the rewritten option is not left over as "8 bolt".
+  const rows = [
+    { d: "grade", l: "Grade", k: "select", o: ["SAE_2", "SAE_5", "SAE_8", "ASTM_A307", "ASTM_A325", "ASTM_A490"] },
+    { d: "diameter_in", l: "Diameter", k: "number", u: "in", r: 1 },
+  ];
+  assert.deepEqual(queryFill("torque for a 1/2 inch grade 8 bolt", rows, { name: "Bolt Torque to Clamp Load" }).unmatched, []);
+  // A strength question still goes to proof load.
+  assert.equal((await answerQuery({ query: "how strong is a 1/2 inch grade 8 bolt" })).id, "bolt-proof-load");
+});
