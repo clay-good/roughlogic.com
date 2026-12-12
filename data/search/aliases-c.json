@@ -82,6 +82,8 @@
     {"term":"the superheat at","target":"superheat-subcool","kind":"question"},
     {"term":"what size pulley for","target":"belt-pulley","kind":"question"},
     {"term":"what size mini split for a","target":"manual-j-cooling","kind":"question"},
+    {"term":"what size ac for a","target":"manual-j-cooling","kind":"question"},
+    {"term":"what size ac for my house","target":"manual-j-cooling","kind":"question"},
     {"term":"watts does a heat pump","target":"ac-energy-use","kind":"question"},
     {"term":"kw does a heat pump","target":"ac-energy-use","kind":"question"},
     {"term":"cost to run a ton ac","target":"ac-energy-use","kind":"question"},

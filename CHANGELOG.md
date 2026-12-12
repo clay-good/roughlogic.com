@@ -6,6 +6,9 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **AC size by floor area.** "What size AC for a 1500 sq ft house" matched no calculator at
+  the agent door; it now reaches the Manual J cooling load with the floor area read, which
+  asks for the walls, windows and design temperature rather than guessing from square feet.
 - **One number, one box.** "How many 2x4 studs for a 20 ft wall" read the one 20 as both
   the wall length and a 20 ft plate stock, where the plate stock should have stayed at its
   16 ft default. A numeric dropdown option no longer takes a number another box already

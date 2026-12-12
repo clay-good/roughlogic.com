@@ -9499,6 +9499,16 @@
    "kind": "question"
   },
   {
+   "term": "what size ac for a",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
+   "term": "what size ac for my house",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
    "term": "watts to run a well pump",
    "target": "generator-sizing",
    "kind": "question"

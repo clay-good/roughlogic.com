@@ -45,3 +45,14 @@ test("one written number does not also pick a numeric dropdown option", async ()
   const two = await answerQuery({ query: "studs for a 20 ft wall with 20 ft plate stock" });
   assert.equal(two.inputs.plate_stock_ft, "20");
 });
+
+// "what size ac for a 1500 sq ft house" matched nothing at the door, though the
+// website ranker put the cooling load first. It reaches the load calculation,
+// which asks for the envelope and design temperature instead of guessing a
+// square-feet-per-ton rule; an AC breaker question still goes to breakers.
+test("an AC size question reaches the cooling load with its floor area", async () => {
+  const r = await answerQuery({ query: "what size ac for a 1500 sq ft house" });
+  assert.equal(r.id, "manual-j-cooling");
+  assert.equal(Number(r.inputs.floor_area_ft2), 1500);
+  assert.equal((await answerQuery({ query: "what size breaker for a 3 ton ac" })).id, "breaker-sizing");
+});
