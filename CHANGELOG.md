@@ -6,6 +6,20 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **One number no longer decides which calculator a question is about.** The agent door
+  accepted a route when the question filled even a single value, so the commonest number
+  in a sentence -- a head count, an hour, a gallon -- found a calculator for questions the
+  catalog has nothing to do with: "how many hot dogs for 50 people" came back with a floor
+  load, "how long is a 6 hour flight in minutes" with a truck driver's hours of service,
+  and "a roof that rises 6 inches in 12" pointed at an ADA ramp. One value now needs a word
+  of the calculator's name beside it; two values together still stand on their own, so
+  "how much will 25000 grow at 7 percent for 20 years" still answers. Measured over 593
+  door questions from the test suite and 113 off-catalog ones: every off-catalog answer
+  is now "no calculator matched", and the four real phrasings that had leaned on a single
+  value -- the weight of 10 gallons of water, tons of AC for a house, gallons of gas for a
+  trip, stain for a deck -- carry a curated phrase instead. "12 ft" is now read like
+  "12 feet" inside a curated phrase, so "what size beam for a 12 ft span" still reaches
+  header sizing.
 - **The coffee brew ratio is gone: it was not a trade.** This catalog is for people who
   bill for the work, and home coffee brewing is not that -- it got in because the catalog
   already had commercial brewing and kitchen math, which made it look adjacent. The

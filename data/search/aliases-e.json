@@ -636,6 +636,8 @@
     {"term":"how much concrete for a sidewalk","target":"concrete","kind":"question"},
     {"term":"how many sheets of osb for a floor","target":"sheathing-takeoff","kind":"question"},
     {"term":"how much stain for a deck","target":"paint-coverage","kind":"question"},
+    {"term":"how much stain for a","target":"paint-coverage","kind":"question"},
+    {"term":"gallons of water weigh","target":"liquid-weight","kind":"question"},
     {"term":"how many deck screws do i need","target":"deck-board-takeoff","kind":"question"},
     {"term":"how many joists do i need","target":"joist-count","kind":"question"},
     {"term":"how many rafters do i need","target":"joist-count","kind":"question"},

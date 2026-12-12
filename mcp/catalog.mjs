@@ -1742,7 +1742,12 @@ function queryIsCuratedAliasFor(query, id, aliases) {
   // "space heater", "a 3 ton heat pump" meets "heat pump", "a 20 lb propane
   // tank" meets "propane tank" (2026-12-08). A closed list of unit words, and
   // only when a word follows, so "how many amps is a 1500 watt" keeps its watt.
-  const bareSized = q.replace(/\b\d+(?:\.\d+)?\s+(?:watts?|kilowatts?|volts?|amps?|amperes?|tons?|lbs?|pounds?|gallons?|quarts?|inch(?:es)?|foot|feet|degrees?|horsepower)\s+(?=[a-z])/g, "");
+  // "ft" is the same unit word as "foot", and readers write it in front of
+  // the noun just as often: "what size beam for a 12 ft span" meets "what size
+  // beam for a span" (2026-12-12). A plan size ("a 12x14 room") is NOT
+  // dropped: "how many feet of baseboard for a room" is a hydronic phrase, and
+  // the 12x14 is what keeps that question on trim footage.
+  const bareSized = q.replace(/\b\d+(?:\.\d+)?\s+(?:watts?|kilowatts?|volts?|amps?|amperes?|tons?|lbs?|pounds?|gallons?|quarts?|inch(?:es)?|foot|feet|ft|degrees?|horsepower)\s+(?=[a-z])/g, "");
   for (const row of aliases) {
     if (!row || row.target !== id || typeof row.term !== "string") continue;
     const term = row.term.toLowerCase().trim();
@@ -1771,6 +1776,18 @@ function everyShortWordPresent(q, words) {
   if (!short.length) return false;
   const tokens = new Set(q.split(/[^a-z0-9]+/).filter(Boolean));
   return short.every((w) => tokens.has(w) || tokens.has(w + "s"));
+}
+
+// Weaker than queryNamesTile: ANY one distinctive word of the name, enough to
+// tie a single filled value to the calculator it filled (see fillCorroborates
+// in answerQuery). A name with no distinctive word falls back to its short
+// words, all of them, exactly as queryNamesTile does.
+function queryHasNameWord(query, name) {
+  const q = String(query || "").toLowerCase();
+  const words = String(name || "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const distinctive = words.filter((w) => w.length >= 4 && !TILE_NAME_NOISE.has(w));
+  if (!distinctive.length) return everyShortWordPresent(q, words);
+  return distinctive.some((w) => q.includes(w));
 }
 
 function queryNamesTile(query, name) {
@@ -2262,6 +2279,21 @@ export async function answerQuery({ query } = {}) {
   // its 40 ft turned into a 480 in exposure, and "fence 200 ft with 2 gates"
   // reached tree-protection-zone with a 2,400 in trunk (2026-11-16).
   const corroborating = recovered.filter((k) => !converted.includes(k));
+  // A fill proves a QUANTITY was asked about, never the SUBJECT. One value
+  // that shares no word with the calculator's name is the commonest number a
+  // question carries, and it found a tile for questions the catalog has
+  // nothing to do with: "how many hot dogs for 50 people" answered OK from
+  // heavy-object-floor-load, "how long is a 6 hour flight in minutes" from
+  // hos-math, "how much water for 2 cups of rice" from a coffee tile, and
+  // "a roof that rises 6 inches in 12" pointed at an ADA ramp (2026-12-12).
+  // Two values together are a question's shape ("25000 at 7 percent for 20
+  // years", "12v 10 amp") and still corroborate on their own; one value needs
+  // a word of the name beside it. Measured over 593 door questions from the
+  // suite and 113 off-catalog ones before landing: the single-value routes it
+  // turns away were wrong tiles except for a few real phrasings, which now
+  // carry curated aliases instead.
+  const fillCorroborates = corroborating.length >= 2 ||
+    (corroborating.length === 1 && queryHasNameWord(q, top.name));
 
   // Corroboration, in any of three forms: the question carried values, it names
   // the calculator, or the catalog's own alias corpus maps it to this one.
@@ -2273,7 +2305,7 @@ export async function answerQuery({ query } = {}) {
   // not tokenise into "Backflow Assembly Sizing Screen", and is nobody's
   // curated phrase, so a correctly identified tile came back NO_MATCH.
   if (!literalId && !soleAliasTarget
-      && !corroborating.length && !queryNamesTile(q, top.name) && !queryIsCuratedAliasFor(q, top.id, aliases)) {
+      && !fillCorroborates && !queryNamesTile(q, top.name) && !queryIsCuratedAliasFor(q, top.id, aliases)) {
     return { status: "NO_MATCH", query: q, message: "No calculator matched." };
   }
   // 20 tiles have no inputs at all: OSHA Top-10, the knot and hand-signal

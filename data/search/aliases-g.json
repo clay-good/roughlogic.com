@@ -223,6 +223,7 @@
     {"term":"how to calculate gas mileage","target":"fuel-economy-fillup","kind":"question"},
     {"term":"miles per gallon from a fill up","target":"fuel-economy-fillup","kind":"question"},
     {"term":"mpg to l/100km","target":"fuel-economy-fillup","kind":"question"},
+    {"term":"gallons of gas for","target":"mileage-cost","kind":"question"},
     {"term":"how much resin for a river table","target":"epoxy-pour-volume","kind":"question"},
     {"term":"how much epoxy do i need","target":"epoxy-pour-volume","kind":"question"},
     {"term":"epoxy calculator","target":"epoxy-pour-volume","kind":"question"},

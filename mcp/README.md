@@ -296,7 +296,11 @@ one the calculator assumed.
 
 It will not answer from a weak match, so a question has to corroborate the
 calculator it reached: by carrying values, by naming it, or by matching a phrase
-the catalog's own alias corpus already maps to it. That third form matters more
+the catalog's own alias corpus already maps to it. Values corroborate when there
+are two of them, or one beside a word of the calculator's name: a single value
+proves a quantity was asked about, never the subject, and on its own it used to
+answer "how many hot dogs for 50 people" from a floor-load calculator
+(2026-12-12). That third form matters more
 than it sounds -- the corpus exists precisely because people do not use the
 name. Measured over a 300-term sample of it, questions refused as `NO_MATCH`
 fall from 70 to 4, and 284 of the 300 now name the calculator and say what it

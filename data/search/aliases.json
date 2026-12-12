@@ -11879,6 +11879,26 @@
    "kind": "question"
   },
   {
+   "term": "how much stain for a",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "gallons of water weigh",
+   "target": "liquid-weight",
+   "kind": "question"
+  },
+  {
+   "term": "tons of ac for",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
+   "term": "gallons of gas for",
+   "target": "mileage-cost",
+   "kind": "question"
+  },
+  {
    "term": "how much sand for a sandbox",
    "target": "mulch-topsoil-volume",
    "kind": "question"
