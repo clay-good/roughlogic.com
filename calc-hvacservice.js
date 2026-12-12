@@ -211,7 +211,7 @@ function _ocpdRoundDown(a) {
   for (const s of _STD_OCPD_A) { if (s <= a + 1e-9 * a) pick = s; else break; }
   return pick;
 }
-// dims: in { compressor_rla_A: I, fan_fla_A: I, other_load_A: I, installed_breaker_A: I } out: { mca_A: I, mocp_A: I, mocp_max_A: I, min_conductor_A: I }
+// dims: in { compressor_rla_A: I, fan_fla_A: I, other_load_A: I, installed_breaker_A: I } out: { mca_A: I, mocp_A: I, mocp_max_A: I, min_conductor_A: I, disconnect_min_A: I, disconnect_size_A: I }
 export function computeHvacEquipmentCircuit({ compressor_rla_A = 0, fan_fla_A = 0, other_load_A = 0, installed_breaker_A = 0 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(compressor_rla_A > 0)) return { error: "Compressor rated-load amps (RLA) must be positive." };
@@ -223,19 +223,23 @@ export function computeHvacEquipmentCircuit({ compressor_rla_A = 0, fan_fla_A = 
   const mocp_A = _ocpdRoundDown(1.75 * largest + others);
   const mocp_max_A = _ocpdRoundDown(2.25 * largest + others);
   const min_conductor_A = mca_A;
+  // spec-v2057, NEC 440.12(A)(1)/(B)(2): the disconnect is rated at least 115% of the
+  // rated-load current, summed over every load it serves.
+  const disconnect_min_A = 1.15 * sum_all;
+  const disconnect_size_A = [30, 60, 100, 200, 400, 600, 800, 1200].find((a) => a >= disconnect_min_A - 1e-9) || null;
   let verdict;
   if (!(installed_breaker_A > 0)) verdict = "Enter the installed breaker size to check it against the maximum.";
   else if (installed_breaker_A <= mocp_A) verdict = "within the nameplate maximum (" + mocp_A + " A) - ok";
   else if (installed_breaker_A <= mocp_max_A) verdict = "above the 175% size, allowed only if needed to start (up to the 225% ceiling of " + mocp_max_A + " A)";
   else verdict = "exceeds the 225% ceiling of " + mocp_max_A + " A - too large";
   return {
-    mca_A, mocp_A, mocp_max_A, min_conductor_A, verdict,
-    note: "NEC 440.33: the minimum circuit ampacity (MCA) is 125% of the largest motor's RLA plus the sum of the other loads - size the conductor to carry at least the MCA. NEC 440.22(A): the maximum overcurrent device (MOCP) is 175% of the largest RLA plus the others, taken to the next standard size DOWN; only if that size will not let the equipment start may it go to 225%. RLA is the nameplate rated-load amps (not LRA). The equipment nameplate's stamped MCA/MOCP and the AHJ govern.",
+    mca_A, mocp_A, mocp_max_A, min_conductor_A, disconnect_min_A, disconnect_size_A, verdict,
+    note: "NEC 440.33: the minimum circuit ampacity (MCA) is 125% of the largest motor's RLA plus the sum of the other loads - size the conductor to carry at least the MCA. NEC 440.22(A): the maximum overcurrent device (MOCP) is 175% of the largest RLA plus the others, taken to the next standard size DOWN; only if that size will not let the equipment start may it go to 225%. NEC 440.12(A)(1) and (B)(2): the disconnect's ampere rating is at least 115% of the summed rated-load currents; the size shown is the next common switch rating (30, 60, 100, 200 A and up), and its horsepower rating must also cover the locked-rotor current (440.12(A)(2)). RLA is the nameplate rated-load amps (not LRA). The equipment nameplate's stamped MCA/MOCP and the AHJ govern.",
   };
 }
 export const hvacEquipmentCircuitExample = { inputs: { compressor_rla_A: 20, fan_fla_A: 1.5, other_load_A: 0, installed_breaker_A: 35 } };
 HVACSERVICE_RENDERERS["hvac-equipment-circuit"] = _simpleRenderer({
-  citation: "Citation: NEC 2023 (NFPA 70) 440.33 minimum circuit ampacity (125% of the largest motor + others) and 440.22(A) maximum overcurrent protection (175% to the next standard size down, 225% to start), with NEC 240.6(A) standard device sizes (by name). The nameplate MCA/MOCP and the AHJ govern. Free read-only at nfpa.org/freeaccess.",
+  citation: "Citation: NEC 2023 (NFPA 70) 440.33 minimum circuit ampacity (125% of the largest motor + others) and 440.22(A) maximum overcurrent protection (175% to the next standard size down, 225% to start), and 440.12(A)(1)/(B)(2) disconnect rating (115% of the summed rated-load currents), with NEC 240.6(A) standard device sizes (by name). The nameplate MCA/MOCP and the AHJ govern. Free read-only at nfpa.org/freeaccess.",
   example: hvacEquipmentCircuitExample.inputs,
   fields: [
     { key: "compressor_rla_A", label: "Compressor RLA (A)", kind: "number" },
@@ -247,6 +251,7 @@ HVACSERVICE_RENDERERS["hvac-equipment-circuit"] = _simpleRenderer({
     { key: "m", id: "hec-out-m", label: "Minimum circuit ampacity (MCA)", value: (r) => fmt(r.mca_A, 1) + " A" },
     { key: "o", id: "hec-out-o", label: "Max overcurrent (MOCP, 175%)", value: (r) => fmt(r.mocp_A, 0) + " A" },
     { key: "x", id: "hec-out-x", label: "Hard-start ceiling (225%)", value: (r) => fmt(r.mocp_max_A, 0) + " A" },
+    { key: "d", id: "hec-out-d", label: "Disconnect (115%, NEC 440.12)", value: (r) => fmt(r.disconnect_min_A, 1) + " A minimum" + (r.disconnect_size_A ? ", a " + fmt(r.disconnect_size_A, 0) + " A switch" : ", above a 1,200 A switch") },
     { key: "v", id: "hec-out-v", label: "Installed breaker", value: (r) => r.verdict },
     { key: "n", id: "hec-out-n", label: "Note", value: (r) => r.note },
   ],

@@ -56,3 +56,16 @@ test("an AC size question reaches the cooling load with its floor area", async (
   assert.equal(Number(r.inputs.floor_area_ft2), 1500);
   assert.equal((await answerQuery({ query: "what size breaker for a 3 ton ac" })).id, "breaker-sizing");
 });
+
+// "what size ac disconnect for a 40 amp unit" matched nothing; the equipment
+// circuit now reports the NEC 440.12 disconnect. And "20 amp rla" is the
+// compressor's, not the condenser fan's: RLA was under the label-term floor.
+test("an AC disconnect question answers, and RLA names the compressor", async () => {
+  const r = await answerQuery({ query: "what size ac disconnect for a 40 amp unit" });
+  assert.equal(r.status, "OK");
+  assert.equal(r.id, "hvac-equipment-circuit");
+  assert.equal(r.result.disconnect_size_A, 60);
+  const rla = await answerQuery({ query: "disconnect size for a condenser with 20 amp rla" });
+  assert.equal(Number(rla.inputs.compressor_rla_A), 20);
+  assert.equal(rla.inputs.fan_fla_A, undefined);
+});

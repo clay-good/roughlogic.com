@@ -328,7 +328,9 @@ export function labelTerms(labelLead) {
   for (const raw of cleaned.split(/[^a-z]+/)) {
     // "Horizontal run" lost its "run" to the floor, so "14 ft run" had no
     // field to name (2026-11-23). The one three-letter dimension word stays.
-    if (raw === "run") { out.add(raw); continue; }
+    // So do a nameplate's currents: "20 amp rla" put the compressor's 20 in
+    // the condenser-fan box, named by "condenser" (2026-12-12).
+    if (raw === "run" || raw === "rla" || raw === "fla" || raw === "lra") { out.add(raw); continue; }
     if (!raw || raw.length < 4) continue;
     if (TERM_STOPWORDS.has(raw)) continue;
     out.add(raw);
@@ -1472,6 +1474,9 @@ export function queryFill(query, rows, opts) {
     const nameTok = new Set(String((opts && opts.name) || "").toLowerCase().split(/[^a-z]+/));
     const lead = text.slice(0, first.index).toLowerCase().split(/[^a-z]+/).filter((w) => w && !nameTok.has(w));
     namesAfter = Boolean(tail) && namesRow(tail[1], last).length === 1 && !lead.some((w) => namesRow(w, first).length);
+  } else if (live.length === 1) {
+    const tail = text.slice(quantities[live[0]].end).match(/^\s+([a-z]+)\b/i);
+    namesAfter = Boolean(tail) && namesRow(tail[1], quantities[live[0]]).length === 1;
   }
   quantities.forEach((qty, qi) => {
     // A lumber size is not described by the word after it: "4x4 post" is no

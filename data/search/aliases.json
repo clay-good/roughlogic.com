@@ -17849,6 +17849,26 @@
    "kind": "adjacent"
   },
   {
+   "term": "ac disconnect size",
+   "target": "hvac-equipment-circuit",
+   "kind": "question"
+  },
+  {
+   "term": "what size ac disconnect",
+   "target": "hvac-equipment-circuit",
+   "kind": "question"
+  },
+  {
+   "term": "disconnect size for a condenser",
+   "target": "hvac-equipment-circuit",
+   "kind": "question"
+  },
+  {
+   "term": "disconnect rating for a heat pump",
+   "target": "hvac-equipment-circuit",
+   "kind": "question"
+  },
+  {
    "term": "nec 440 nameplate",
    "target": "hvac-equipment-circuit",
    "kind": "industry"

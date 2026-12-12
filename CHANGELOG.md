@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **AC disconnect rating (spec-v2057).** HVAC Equipment Circuit now gives the disconnect
+  rating beside the MCA and breaker: at least 115% of the summed rated-load currents (NEC
+  440.12) and the next common switch size, so a 40 A compressor needs at least 46 A, a 60 A
+  switch. "What size AC disconnect for a 40 amp unit" matched nothing before and now answers.
+  The query reader keeps RLA, FLA and LRA as label words. Before, "a condenser with 20 amp
+  rla" put the 20 in the fan box.
 - **AC size by floor area.** "What size AC for a 1500 sq ft house" matched no calculator at
   the agent door; it now reaches the Manual J cooling load with the floor area read, which
   asks for the walls, windows and design temperature rather than guessing from square feet.
