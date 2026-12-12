@@ -644,6 +644,11 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:,|and|by|x)?\s*(\d+(?:\.\d+)?)\s+(?:right\s+)?triangle\b/i,
       (m, a, b) => `find-diagonal side a ${a}, side b ${b}`);
   }
+  // An AISC shape names its weight: "W8x18" is 18 lb/ft (spec-v2059). Read
+  // only on a tile that asks for that weight, so the depth is never a number.
+  if (numberRows.some((r) => r.d === "nominal_lb_per_ft")) {
+    query = String(query).replace(/\b(?:w|s|m|hp|mc|c|wt)\s?\d{1,2}(?:\.\d+)?\s*x\s*(\d{1,3}(?:\.\d+)?)\b/gi, (m, wt) => `${wt} plf`);
+  }
   // "a grade 8 bolt" is SAE Grade 8 where the dropdown offers SAE_8 and no
   // other standard is named (2026-12-12: bolt-torque left the grade unread).
   if (selectRows.some((r) => r.o.includes("SAE_8")) && !/\b(?:astm|a307|a325|a490|metric|class)\b/i.test(query)) {

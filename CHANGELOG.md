@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Steel beam weight (spec-v2059, new calculator).** A rolled beam's weight from its
+  designation: the number after the x in W8x18 is 18 lb/ft, so weight = lb/ft x length x
+  pieces (20 ft of W12x26 is 520 lb). The agent door reads "W8x18" style designations
+  (W, S, M, HP, C, MC, WT) on this calculator, and it asks for the length rather than
+  assuming one.
 - **Gravel by the yard (spec-v2058).** The aggregate calculator takes a volume in cubic yards
   in place of area and depth, so "how much does a yard of gravel weigh" answers (1.35 tons
   of crushed stone). Before, it answered nothing, and "3 yards of crushed stone" put 108 in

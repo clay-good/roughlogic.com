@@ -8542,6 +8542,17 @@ export const CITATIONS = {
       { name: "Rim board", value: "two boards, each the run long", source: "layout practice" },
     ],
   },
+  "steel-beam-weight": {
+    formula: "weight per piece (lb) = nominal weight (lb/ft) x length (ft); total = weight per piece x pieces; tons = total / 2,000. The nominal weight is the number after the x in the shape designation (W8x18 = 18 lb/ft).",
+    edition: "AISC Steel Construction Manual, 16th edition (2023), Part 1 shape designations and dimensions tables; ASTM A6/A6M (rolling tolerances on weight).",
+    freeAccess: "The designation convention is public: AISC's free Shapes Database lists every W, S, M, HP, C, MC and WT shape with its weight per foot, and the number after the x is that weight. A mill certificate or shop drawing governs for an exact pick weight.",
+    governance: GOVERNANCE.general,
+    editionNote: "Single convention across manual editions: the designation's second number has meant nominal lb/ft since the AISC W-shape series began. The nominal weight is within ASTM A6 tolerance of the actual. HSS and angles are designated by dimensions, so this method does not apply to them.",
+    assumptions: [
+      { name: "Nominal weight from the designation", value: "W8x18 = 18 lb/ft; W12x26 = 26 lb/ft", source: "AISC shape designation convention" },
+      { name: "Bare member", value: "connection plates, stiffeners, bolts and welds are not included", source: "method" },
+    ],
+  },
   "stone-slab-weight": {
     formula: "weight per piece (lb) = (length_in/12) x (width_in/12) x (thickness_in/12) x stone density (lb/ft^3); weight per square foot (lb/ft^2) = density x thickness_in/12; total = weight per piece x count.",
     edition: "First-principles arithmetic (volume x density). Stone densities: ASTM C615 (granite dimension stone, 160 lb/ft^3 minimum), ASTM C503 (marble, calcite 162 lb/ft^3 minimum), ASTM C616 (quartz-based dimension stone); engineered quartz about 150 lb/ft^3 by manufacturer data.",

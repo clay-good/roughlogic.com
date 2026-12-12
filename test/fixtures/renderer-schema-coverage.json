@@ -1,7 +1,7 @@
 {
   "note": "spec-v1184 coverage ratchet. Tiles whose renderer exposes a render.schema consistent with the compute function. Grow with `node scripts/check-renderer-schema.mjs --write`; regeneration is intentional.",
-  "total_tiles": 2333,
-  "covered_count": 2287,
+  "total_tiles": 2334,
+  "covered_count": 2288,
   "covered": [
     "aav-install-check",
     "abatement-containment",
@@ -1913,6 +1913,7 @@
     "steel-beam-flexure",
     "steel-beam-ltb",
     "steel-beam-shear",
+    "steel-beam-weight",
     "steel-block-shear",
     "steel-bolt-slip-critical",
     "steel-bolt-tension-shear",

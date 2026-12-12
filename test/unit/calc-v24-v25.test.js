@@ -15,7 +15,7 @@ import {
 } from "../../calc-fab.js";
 import {
   computeWeldHeatInput, computeMetalWeight, computeLayoutSquaring,
-  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight, computeWoodPanelWeight, computeCmuBlockWeight, computeBrickWeight, computeStoneSlabWeight, computeJoistCount,
+  computeBendAllowance, computeLiquidWeight, computeGypsumBoardWeight, computeConcreteWeight, computeWoodPanelWeight, computeCmuBlockWeight, computeBrickWeight, computeStoneSlabWeight, computeSteelBeamWeight, computeJoistCount,
 } from "../../calc-construction.js";
 import {
   computeHorizontalCurve, computeVerticalCurve, computeEarthworkEndArea, computeSlopeStakeCutFill,
@@ -227,6 +227,24 @@ test("stone-slab-weight: 3 cm granite per square foot, 2 cm, quartz, consistency
   assert.ok("error" in computeStoneSlabWeight({ thickness_in: 13 }));
   assert.ok("error" in computeStoneSlabWeight({ density_pcf: 251 }));
   assert.ok("error" in computeStoneSlabWeight({ count: 1.5 }));
+});
+
+// --- spec-v2059 steel-beam-weight: nominal lb/ft from the designation ---
+test("spec-v2059: a W-shape weighs its designation's lb/ft times its length", () => {
+  // Independent of the designation: weight per foot = section area x steel
+  // density. AISC lists W8x18 at A = 5.26 in^2 and W12x26 at 7.65 in^2; steel
+  // is 490 lb/ft^3, so 5.26/144 x 490 = 17.9 and 7.65/144 x 490 = 26.0 lb/ft.
+  assert.ok(near(computeSteelBeamWeight({ nominal_lb_per_ft: 18, length_ft: 1 }).weight_lb_total, 5.26 / 144 * 490, 0.3));
+  assert.ok(near(computeSteelBeamWeight({ nominal_lb_per_ft: 26, length_ft: 1 }).weight_lb_total, 7.65 / 144 * 490, 0.3));
+  // 20 ft of W8x18 is 360 lb; four 30 ft W12x26 are 3,120 lb, 1.56 tons.
+  assert.equal(computeSteelBeamWeight({ nominal_lb_per_ft: 18, length_ft: 20 }).weight_lb_total, 360);
+  const r = computeSteelBeamWeight({ nominal_lb_per_ft: 26, length_ft: 30, count: 4 });
+  assert.equal(r.weight_lb_per_piece, 780);
+  assert.equal(r.weight_lb_total, 3120);
+  assert.ok(near(r.weight_tons, 1.56, 1e-9));
+  for (const bad of [{ nominal_lb_per_ft: 0 }, { nominal_lb_per_ft: 1001 }, { length_ft: 0 }, { length_ft: 201 }, { count: 0 }, { count: 1.5 }]) {
+    assert.ok("error" in computeSteelBeamWeight({ nominal_lb_per_ft: 18, length_ft: 20, ...bad }), JSON.stringify(bad));
+  }
 });
 
 // --- E.2i joist-count: spaces-plus-one layout, stock length, rim ---

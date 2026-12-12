@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "c7b5089bd3717edb",
+      "sha": "ad5a01f851f2f0b4",
       "date": "2026-12-12"
     },
     "/tools/": {
-      "sha": "7c91ce56d5fe8d14",
+      "sha": "4e07454095f688a4",
       "date": "2026-12-12"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-12"
     },
     "/collections/disaster-response/": {
-      "sha": "f83f41fa0b790964",
+      "sha": "e75c68a9f116b439",
       "date": "2026-12-12"
     },
     "/groups/accounting/": {
-      "sha": "e3b0561162baba9c",
+      "sha": "afd7766e0a3a1146",
       "date": "2026-12-12"
     },
     "/groups/agriculture/": {
-      "sha": "b891a121d9cde565",
+      "sha": "a025e4981abf70b9",
       "date": "2026-12-12"
     },
     "/groups/construction/": {
-      "sha": "840ac463c25434d8",
+      "sha": "10fa1e80436d1e09",
       "date": "2026-12-12"
     },
     "/groups/cross-trade/": {
-      "sha": "be7a7bfa5dd71c40",
+      "sha": "04159a7905ebf55f",
       "date": "2026-12-12"
     },
     "/groups/educators/": {
-      "sha": "af60dc8cd20d00e7",
+      "sha": "84cadf33c0894345",
       "date": "2026-12-12"
     },
     "/groups/electrical/": {
-      "sha": "a687f339e9054a26",
+      "sha": "898ba1018970f346",
       "date": "2026-12-12"
     },
     "/groups/field/": {
-      "sha": "06210d027fa6cae4",
+      "sha": "a7ed9f229acf550b",
       "date": "2026-12-12"
     },
     "/groups/fire-ground/": {
-      "sha": "4e7514c54dd70957",
+      "sha": "161936a052188f45",
       "date": "2026-12-12"
     },
     "/groups/historical/": {
-      "sha": "e15cdca9a7b569a9",
+      "sha": "4e38f85987a41915",
       "date": "2026-12-12"
     },
     "/groups/hvac/": {
-      "sha": "4ad9815b41413026",
+      "sha": "3954ea0afd87be7a",
       "date": "2026-12-12"
     },
     "/groups/kitchen/": {
-      "sha": "d139b4d58316e90a",
+      "sha": "f321c9f12d687256",
       "date": "2026-12-12"
     },
     "/groups/lab/": {
-      "sha": "9f9c2613f8444380",
+      "sha": "a121dc4ff9f27537",
       "date": "2026-12-12"
     },
     "/groups/mechanic/": {
-      "sha": "afc2c60f822f1070",
+      "sha": "a8194a2ee58374c0",
       "date": "2026-12-12"
     },
     "/groups/plumbing/": {
-      "sha": "c3322739aed42987",
+      "sha": "6287c8cb32f4552e",
       "date": "2026-12-12"
     },
     "/groups/real-estate/": {
-      "sha": "18ab66920506b510",
+      "sha": "91615302447f0224",
       "date": "2026-12-12"
     },
     "/groups/references/": {
-      "sha": "4c67e5bea78090bc",
+      "sha": "af6eaa2244ac67b4",
       "date": "2026-12-12"
     },
     "/groups/restoration/": {
-      "sha": "bb2c14c8e2fc3f16",
+      "sha": "643051756242d7b6",
       "date": "2026-12-12"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "e167b413db1831df",
+      "sha": "8fcf04bd0ee359f3",
       "date": "2026-12-12"
     },
     "/groups/stage/": {
-      "sha": "e7916830cd151e92",
+      "sha": "e18e1f75e9e24c35",
       "date": "2026-12-12"
     },
     "/groups/trucking/": {
-      "sha": "7531c473270d3e90",
+      "sha": "1fd9f9b49be1452d",
       "date": "2026-12-12"
     },
     "/groups/water/": {
-      "sha": "799b7c8fdbdfaf89",
+      "sha": "1ec660efb917421a",
       "date": "2026-12-12"
     },
     "/tools/aav-install-check/": {
@@ -4938,8 +4938,8 @@
       "date": "2026-10-17"
     },
     "/tools/metal-weight/": {
-      "sha": "c741a8461231befa",
-      "date": "2026-12-08"
+      "sha": "b13c68b0a5a5d373",
+      "date": "2026-12-12"
     },
     "/tools/meter-ct-pt-multiplier/": {
       "sha": "b261df9780760355",
@@ -7890,8 +7890,8 @@
       "date": "2026-10-17"
     },
     "/tools/steel-beam-flexure/": {
-      "sha": "338cb396d43d780b",
-      "date": "2026-10-17"
+      "sha": "7037bed579e0b158",
+      "date": "2026-12-12"
     },
     "/tools/steel-beam-ltb/": {
       "sha": "ee4146236dea30d0",
@@ -7900,6 +7900,10 @@
     "/tools/steel-beam-shear/": {
       "sha": "087cf1a8911a9bd8",
       "date": "2026-10-17"
+    },
+    "/tools/steel-beam-weight/": {
+      "sha": "53ed05988705deaf",
+      "date": "2026-12-12"
     },
     "/tools/steel-block-shear/": {
       "sha": "754add67c05364cd",

@@ -14490,6 +14490,46 @@ CONSTRUCTION_RENDERERS["stone-slab-weight"] = _simpleRenderer({
   compute: computeStoneSlabWeight,
 });
 
+// spec-v2059: the weight of a rolled steel beam from its designation, for a
+// crane or forklift pick, the erector's load list, and the scrap or haul
+// weight. An AISC shape designation carries its own weight: the number after
+// the "x" in W8x18 is the nominal weight in pounds per foot (S, M, HP, C, MC
+// and WT shapes are named the same way), so weight = lb/ft x length x pieces
+// and no shape table is needed.
+// dims: in { nominal_lb_per_ft: M*L^-1, length_ft: L, count: dimensionless } out: { weight_lb_per_piece: M, weight_lb_total: M, weight_tons: M }
+export function computeSteelBeamWeight({ nominal_lb_per_ft = 0, length_ft = 0, count = 1 } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  if (!(nominal_lb_per_ft > 0)) return { error: "Nominal weight must be positive (lb/ft, the number after the x in W8x18)." };
+  if (nominal_lb_per_ft > 1000) return { error: "Nominal weight above 1,000 lb/ft is heavier than any rolled shape (the heaviest W shapes run about 900)." };
+  if (!(length_ft > 0)) return { error: "Length must be positive (ft)." };
+  if (length_ft > 200) return { error: "Length above 200 ft is longer than any rolled or shipped beam." };
+  if (!(Number.isInteger(Number(count)) && count >= 1)) return { error: "Pieces must be a whole number of 1 or more." };
+  const weight_lb_per_piece = nominal_lb_per_ft * length_ft;
+  const weight_lb_total = weight_lb_per_piece * count;
+  const weight_tons = weight_lb_total / 2000;
+  if (![weight_lb_per_piece, weight_lb_total, weight_tons].every(Number.isFinite)) return { error: "Steel-beam-weight math is not a finite value." };
+  return {
+    weight_lb_per_piece, weight_lb_total, weight_tons,
+    note: "Weight = nominal weight x length x pieces. In an AISC designation the number after the x is the weight in lb/ft: a W8x18 is a nominal 8 in deep and weighs 18 lb/ft, so 20 ft of it is 360 lb. The nominal figure is within a few percent of the actual (ASTM A6 rolling tolerance). Connection plates, stiffeners, bolts and welds add to it; fabricators commonly carry a few percent for them. HSS tube and angle are named by their dimensions, not their weight, so weigh those by shape and wall.",
+  };
+}
+const steelBeamWeightExample = { inputs: { nominal_lb_per_ft: 18, length_ft: 20, count: 1 } };
+CONSTRUCTION_RENDERERS["steel-beam-weight"] = _simpleRenderer({
+  citation: "Citation: weight = nominal weight (lb/ft) x length x pieces. In the AISC Steel Construction Manual shape designations (W, S, M, HP, C, MC, WT), the number after the x is the nominal weight in pounds per linear foot: W8x18 = 18 lb/ft. ASTM A6 sets the rolling tolerance on weight. Weight is of the bare member, before connection material.",
+  example: steelBeamWeightExample.inputs,
+  fields: [
+    { key: "nominal_lb_per_ft", label: "Nominal weight (lb/ft: the 18 in W8x18)", kind: "number", attrs: { step: "any", min: "0", max: "1000" } },
+    { key: "length_ft", label: "Length (ft)", kind: "number", attrs: { step: "any", min: "0", max: "200" } },
+    { key: "count", label: "Pieces", kind: "number", default: 1, attrs: { step: "1", min: "1" } },
+  ],
+  outputs: [
+    { key: "w", id: "sbw-out-w", label: "Total weight", value: (r) => fmt(r.weight_lb_total, 0) + " lb (" + fmt(r.weight_tons, 2) + " tons)" },
+    { key: "p", id: "sbw-out-p", label: "Per piece", value: (r) => fmt(r.weight_lb_per_piece, 0) + " lb" },
+    { key: "n", id: "sbw-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeSteelBeamWeight,
+});
+
 // spec-v2009: how many joists a deck or floor takes. Joists are spaced along the
 // run (the beam or ledger length) at the on-center spacing, with one at each
 // end: count = ceil(run_in / spacing_in) + 1 -- the same spaces-plus-one rule

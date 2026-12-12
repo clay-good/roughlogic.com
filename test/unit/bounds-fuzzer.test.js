@@ -62674,6 +62674,19 @@ test("bounds: spec-v2006 computeStoneSlabWeight pins the slab weights and the er
   }
 });
 
+import { computeSteelBeamWeight as _sbw } from "../../calc-construction.js";
+test("bounds: spec-v2059 computeSteelBeamWeight pins the beam weights and the error seams", () => {
+  const ex = { nominal_lb_per_ft: 18, length_ft: 20 };
+  assert.equal(_sbw(ex).weight_lb_total, 360);
+  assert.equal(_sbw({ ...ex, count: 3 }).weight_lb_total, 1080);
+  assert.ok(Math.abs(_sbw({ nominal_lb_per_ft: 1000, length_ft: 200 }).weight_tons - 100) < 1e-9);
+  // Blank size or length asks rather than assuming one.
+  assert.ok("error" in _sbw({}) && "error" in _sbw({ nominal_lb_per_ft: 18 }));
+  for (const bad of [{ nominal_lb_per_ft: 0 }, { nominal_lb_per_ft: -1 }, { nominal_lb_per_ft: 1001 }, { length_ft: 0 }, { length_ft: 201 }, { count: 0 }, { count: 2.5 }]) {
+    assert.ok("error" in _sbw({ ...ex, ...bad }), JSON.stringify(bad));
+  }
+});
+
 import { computeRangeHoodCfm as _rhc } from "../../calc-hvacservice.js";
 test("bounds: spec-v2007 computeRangeHoodCfm pins the HVI and gas rules and the error seams", () => {
   const d = _rhc({});

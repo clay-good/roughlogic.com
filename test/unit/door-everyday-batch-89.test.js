@@ -83,3 +83,16 @@ test("a yard of gravel is a volume, with or without its kind in front", async ()
   assert.equal(three.inputs.depth_in == null || three.inputs.depth_in === "", true);
   assert.equal((await answerQuery({ query: "how much does a yard of road base weigh" })).inputs.material, "road_base");
 });
+
+// "weight of a 20 ft w12x26" matched nothing; a rolled shape's designation
+// carries its weight per foot (spec-v2059). Without a length it asks.
+test("a steel beam designation is its weight per foot", async () => {
+  const r = await answerQuery({ query: "weight of a 20 ft w12x26" });
+  assert.equal(r.status, "OK");
+  assert.equal(r.id, "steel-beam-weight");
+  assert.equal(r.result.weight_lb_total, 520);
+  const noLength = await answerQuery({ query: "how much does a w8x18 beam weigh" });
+  assert.equal(noLength.status, "MISSING_INPUTS");
+  assert.equal(Number(noLength.inputs.nominal_lb_per_ft), 18);
+  assert.notEqual((await answerQuery({ query: "base plate size for a w10x49 column" })).id, "steel-beam-weight");
+});

@@ -547,6 +547,7 @@ export const TOOL_MODULES = (() => {
     "cmu-block-weight",
     "brick-weight",
     "stone-slab-weight",
+    "steel-beam-weight",
     "joist-count",
     // v8
     "residential-framing",

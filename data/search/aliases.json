@@ -8434,6 +8434,51 @@
    "kind": "question"
   },
   {
+   "term": "steel beam weight",
+   "target": "steel-beam-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "i beam weight",
+   "target": "steel-beam-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "weight of a w8x18",
+   "target": "steel-beam-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "wide flange beam weight",
+   "target": "steel-beam-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "steel i beam weight per foot",
+   "target": "steel-beam-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "how much does a 20 ft i beam weigh",
+   "target": "steel-beam-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of a steel beam for a crane pick",
+   "target": "steel-beam-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "w shape weight",
+   "target": "steel-beam-weight",
+   "kind": "industry"
+  },
+  {
+   "term": "channel iron weight per foot",
+   "target": "steel-beam-weight",
+   "kind": "industry"
+  },
+  {
    "term": "how much does a granite slab weigh",
    "target": "stone-slab-weight",
    "kind": "question"
@@ -10475,7 +10520,7 @@
   },
   {
    "term": "how much does a steel beam weigh",
-   "target": "metal-weight",
+   "target": "steel-beam-weight",
    "kind": "question"
   },
   {

@@ -631,6 +631,7 @@ export const RENDERER_MAP = {
   "cmu-block-weight": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "brick-weight": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "stone-slab-weight": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
+  "steel-beam-weight": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "joist-count": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "residential-framing": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
   "excavation-bench-plan": { module: "../../calc-construction.js", exportName: "CONSTRUCTION_RENDERERS" },
