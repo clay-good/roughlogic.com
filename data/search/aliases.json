@@ -9869,6 +9869,21 @@
    "kind": "question"
   },
   {
+   "term": "what size beam to span",
+   "target": "header-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "header for a door opening",
+   "target": "header-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "header for a window opening",
+   "target": "header-sizing",
+   "kind": "question"
+  },
+  {
    "term": "beam size for a span",
    "target": "header-sizing",
    "kind": "question"
@@ -10414,6 +10429,16 @@
    "kind": "question"
   },
   {
+   "term": "nails for decking",
+   "target": "deck-board-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "screws for decking",
+   "target": "deck-board-takeoff",
+   "kind": "question"
+  },
+  {
    "term": "how far apart should deck joists be",
    "target": "lumber-spans",
    "kind": "question"
@@ -10565,6 +10590,21 @@
   },
   {
    "term": "how much does a spool of wire weigh",
+   "target": "wire-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does 12 gauge wire weigh",
+   "target": "wire-weight",
+   "kind": "question"
+  },
+  {
+   "term": "gauge wire weigh",
+   "target": "wire-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of copper wire per foot",
    "target": "wire-weight",
    "kind": "question"
   },
@@ -21777,6 +21817,21 @@
    "term": "62.2",
    "target": "ashrae-622-ventilation",
    "kind": "redirect"
+  },
+  {
+   "term": "how many cfm for a house",
+   "target": "ashrae-622-ventilation",
+   "kind": "question"
+  },
+  {
+   "term": "cfm for a sq ft house",
+   "target": "ashrae-622-ventilation",
+   "kind": "question"
+  },
+  {
+   "term": "fresh air cfm for a house",
+   "target": "ashrae-622-ventilation",
+   "kind": "question"
   },
   {
    "term": "whole house ventilation",

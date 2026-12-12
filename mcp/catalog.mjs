@@ -2228,7 +2228,10 @@ export async function answerQuery({ query } = {}) {
   const disclose = async () => {
     const dflt = await inputDefaults(top.id);
     const defaulted = rows.filter((r) => !(r.d in filled) && dflt.has(r.d)).map((r) => r.d);
-    return { ...(unmatched.length ? { unread: unmatched } : {}), ...(defaulted.length ? { defaulted } : {}) };
+    // Not a number a dropdown took: "12 gauge" filled Conductor size 12 and was
+    // still reported unread (2026-12-12).
+    const unread = unplaced();
+    return { ...(unread.length ? { unread } : {}), ...(defaulted.length ? { defaulted } : {}) };
   };
   // A number the question carried that NOTHING read, once the ones already
   // accounted for are set aside: a digit inside the calculator's own name

@@ -1267,7 +1267,7 @@ ELECDESIGN_RENDERERS["wire-weight"] = _simpleRenderer({
   citation: "Citation: NBS Handbook 100, \"Copper Wire Tables\" (1966), Table 5 (standard annealed copper, 8.89 g/cm^3 at 20 C: 10 AWG 10,380 cmil, 31.43 lb per 1,000 ft) and Table 17 (Class B concentric-lay stranding about 2% heavier); free at nvlpubs.nist.gov. Aluminum 1350 density 2,705 kg/m^3 per ASTM B231/B400. Bare conductor; insulation by product.",
   example: wireWeightExample.inputs,
   fields: [
-    { key: "size", label: "Conductor size (AWG or kcmil)", kind: "select", default: "10", options: Object.keys(_WW_CMIL).map((k) => ({ value: k, label: Number(k) >= 250 ? k + " kcmil" : k + " AWG" })) },
+    { key: "size", label: "Conductor (wire) size (AWG or kcmil)", kind: "select", default: "10", options: Object.keys(_WW_CMIL).map((k) => ({ value: k, label: Number(k) >= 250 ? k + " kcmil" : k + " AWG" })) },
     { key: "material", label: "Metal", kind: "select", default: "copper", options: [{ value: "copper", label: "Copper" }, { value: "aluminum", label: "Aluminum (1350)" }] },
     { key: "construction", label: "Construction", kind: "select", default: "solid", options: [{ value: "solid", label: "Solid" }, { value: "stranded", label: "Stranded (Class B)" }] },
     { key: "length_ft", label: "Length (ft)", kind: "number", default: 1000, attrs: { step: "any", min: "0", max: "1000000" } },

@@ -53,6 +53,8 @@ const REWRITES = [
   // "10 fence posts" are 10 posts: the kind of post is not their count's
   // noun (2026-12-08: post-hole-concrete read "fence" as the unit).
   [/\b(\d+)\s+(?:fence|deck|mailbox|gate|corner|line|end|pergola)\s+(posts?)\b/gi, (m, n, p) => `${n} ${p}`],
+  // "a 6 foot door opening" is its span (2026-12-12: header-sizing read nothing).
+  [/\b(\d+(?:\.\d+)?)\s*(?:foot|feet|ft|')\s+(?:(?:garage|patio|sliding)\s+)?(?:door|window)\s+opening\b/gi, (m, n) => `opening span ${n} ft`],
   // "a cubic foot of water" is one (2026-12-08).
   [/\b(?:a|one)\s+(cubic|square)\s+(foot|feet|yard|inch|meter)\b/gi, (m, k, u) => `1 ${k} ${u}`],
   [/\b(?:an|one)\s+(acre)\b/gi, (m, u) => `1 ${u}`],
@@ -647,7 +649,9 @@ export function queryFill(query, rows, opts) {
   // An AISC shape names its weight: "W8x18" is 18 lb/ft (spec-v2059). Read
   // only on a tile that asks for that weight, so the depth is never a number.
   if (numberRows.some((r) => r.d === "nominal_lb_per_ft")) {
-    query = String(query).replace(/\b(?:w|s|m|hp|mc|c|wt)\s?\d{1,2}(?:\.\d+)?\s*x\s*(\d{1,3}(?:\.\d+)?)\b/gi, (m, wt) => `${wt} plf`);
+    // "3 w10x33 beams" is three pieces.
+    query = String(query).replace(/\b(\d+)\s+(?=(?:w|s|m|hp|mc|c|wt)\s?\d{1,2}(?:\.\d+)?\s*x\s*\d)/gi, (m, k) => `${k} pieces `)
+      .replace(/\b(?:w|s|m|hp|mc|c|wt)\s?\d{1,2}(?:\.\d+)?\s*x\s*(\d{1,3}(?:\.\d+)?)\b/gi, (m, wt) => `${wt} plf`);
   }
   // "a grade 8 bolt" is SAE Grade 8 where the dropdown offers SAE_8 and no
   // other standard is named (2026-12-12: bolt-torque left the grade unread).

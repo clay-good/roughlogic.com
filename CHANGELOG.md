@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Wire gauge, door openings, house ventilation.** "How much does 500 feet of 12 gauge wire
+  weigh" answered for the default 10 AWG; the wire-weight size box is now labeled "Conductor
+  (wire) size", so a gauge fills it, and the agent door no longer reports a number a
+  dropdown used as unread. "A 6 foot door opening" is read as the header span. "What size
+  beam to span 16 feet", "how many cfm for a 2000 sq ft house" and "weight of 3 W10x33 beams"
+  now reach their calculators.
 - **Steel beam weight (spec-v2059, new calculator).** A rolled beam's weight from its
   designation: the number after the x in W8x18 is 18 lb/ft, so weight = lb/ft x length x
   pieces (20 ft of W12x26 is 520 lb). The agent door reads "W8x18" style designations

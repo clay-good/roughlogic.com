@@ -96,3 +96,31 @@ test("a steel beam designation is its weight per foot", async () => {
   assert.equal(Number(noLength.inputs.nominal_lb_per_ft), 18);
   assert.notEqual((await answerQuery({ query: "base plate size for a w10x49 column" })).id, "steel-beam-weight");
 });
+
+// "weight of 3 w10x33 beams 30 ft long" left the 3 unread and refused: a
+// count written before a designation is its pieces.
+test("a count before a beam designation is the number of pieces", async () => {
+  const r = await answerQuery({ query: "weight of 3 w10x33 beams 30 ft long" });
+  assert.equal(r.status, "OK");
+  assert.equal(Number(r.inputs.count), 3);
+  assert.equal(r.result.weight_lb_total, 2970);
+});
+
+// Probe batch 4 (2026-12-12). "500 feet of 12 gauge wire" answered for the
+// default 10 AWG: "Conductor size" gave the reader no word to name it ("size"
+// is a stopword, "AWG" was in a stripped parenthetical). And the "12 awg" the
+// dropdown used was still reported unread.
+test("a wire's gauge picks its size, and a used gauge is not reported unread", async () => {
+  const r = await answerQuery({ query: "how much does 500 feet of 12 gauge wire weigh" });
+  assert.equal(r.id, "wire-weight");
+  assert.equal(r.inputs.size, "12");
+  assert.equal(r.unread, undefined);
+});
+
+test("a door opening is a header span; a beam span and a house's cfm route", async () => {
+  assert.equal(Number((await answerQuery({ query: "what size header for a 6 foot door opening" })).inputs.header_span_ft), 6);
+  assert.equal(Number((await answerQuery({ query: "what size beam to span 16 feet" })).inputs.header_span_ft), 16);
+  const v = await answerQuery({ query: "how many cfm for a 2000 sq ft house" });
+  assert.equal(v.id, "ashrae-622-ventilation");
+  assert.equal(Number(v.inputs.floor_area_ft2), 2000);
+});
