@@ -130,8 +130,6 @@ const RELATED = {
   "sag-vertical-curve": ["vertical-curve-sight-distance","stopping-sight-distance","superelevation","sag-vertical-curve-comfort"],
   "sag-vertical-curve-comfort": ["sag-vertical-curve","vertical-curve-sight-distance","stopping-sight-distance","superelevation"],
   "horizontal-sightline-offset": ["horizontal-curve", "stopping-sight-distance", "superelevation", "vertical-curve-sight-distance"],
-  "final-grade-needed": ["category-weighted-grade", "standards-based-grade", "gpa-calculator"],
-  "category-weighted-grade": ["final-grade-needed", "standards-based-grade", "gpa-calculator"],
   "two-sample-t-test": ["pearson-correlation", "linear-regression", "confidence-interval"],
   "gross-rent-multiplier": ["cap-rate-dscr", "cash-on-cash", "rental-worksheet"],
   "pmi-cancellation-date": ["amortization-schedule", "ltv", "piti"],
@@ -142,9 +140,9 @@ const RELATED = {
   "markup-vs-margin": ["breakeven", "inventory-turnover", "sales-tax-compound"],
   "employer-payroll-tax": ["payroll-withholding", "se-tax", "estimated-tax"],
   "search-probability": ["backcountry-needs", "bearing-conversion", "pacing-distance"],
-  "brine-cure": ["recipe-scale", "sous-vide-pasteurization", "yield-ep"],
-  "bakers-percentage": ["recipe-scale", "plate-cost", "yield-ep"],
-  "dough-water-temperature": ["bakers-percentage", "recipe-scale", "sous-vide-pasteurization"],
+  "brine-cure": ["sous-vide-pasteurization", "yield-ep"],
+  "bakers-percentage": ["plate-cost", "yield-ep"],
+  "dough-water-temperature": ["bakers-percentage", "sous-vide-pasteurization"],
   "power-distro": ["neutral-imbalance", "dmx-planner", "rigging-check"],
   "weir-flow": ["weir-head-from-flow", "detention-time", "pump-eff-w2w", "manning-slope"],
   "weir-head-from-flow": ["weir-flow", "detention-time", "manning-slope", "channel-normal-depth"],
@@ -508,8 +506,6 @@ const RELATED = {
   "ltv": ["piti", "dti", "loan-limits"],
   "dti": ["piti", "ltv"],
   "amortization-schedule": ["piti", "loan-payment"],
-  "readability": ["alternate-readability", "lexile-band"],
-  "gpa-calculator": ["standards-based-grade", "bell-curve-zscore"],
 
   // Group H: References. Cross-cutting reference tiles that pair with
   // a specific calculator group (color-codes pairs with electrical;
@@ -554,12 +550,11 @@ const RELATED = {
   "lighting-throw-for-pool": ["lighting-beam", "dmx-planner", "truss-capacity", "projector-brightness"],
   "winch-fleet-angle": ["block-redirect-max-angle", "counterweight-arbor-load", "truss-capacity"],
 
-  // Group O: Kitchen and Food Service. recipe-scale -> yield-ep ->
-  // plate-cost is the costing workflow; cooling-curve + sous-vide-
+  // Group O: Kitchen and Food Service. yield-ep -> plate-cost is the
+  // costing workflow; cooling-curve + sous-vide-
   // pasteurization are the food-safety pair.
-  "recipe-scale": ["yield-ep", "plate-cost", "pan-conversion"],
-  "yield-ep": ["recipe-scale", "plate-cost"],
-  "as-purchased-quantity": ["yield-ep", "recipe-scale", "plate-cost"],
+  "yield-ep": ["plate-cost"],
+  "as-purchased-quantity": ["yield-ep", "plate-cost"],
   // spec-v1350..v1363: the 2026-08-26 trade-expansion Group O band.
   "ice-machine-sizing": ["pan-conversion","cooling-curve","hot-holding-energy"],
   "warewasher-hot-water": ["kitchen-sanitizer-ppm","hot-holding-energy","steam-kettle-heatup"],
@@ -571,12 +566,12 @@ const RELATED = {
   "dough-ball-scaling": ["bakers-percentage","dough-water-temperature","fermentation-time-q10"],
   "fermentation-time-q10": ["dough-water-temperature","bakers-percentage","dough-ball-scaling"],
   "covers-per-labor-hour": ["prime-cost","food-cost-percentage","menu-engineering"],
-  "par-level-order": ["as-purchased-quantity","food-cost-percentage","recipe-scale"],
+  "par-level-order": ["as-purchased-quantity","food-cost-percentage"],
   "tphc-window": ["cooling-curve","thaw-time","sous-vide-pasteurization"],
   "steam-kettle-heatup": ["pan-conversion","hot-holding-energy","warewasher-hot-water"],
   "hot-holding-energy": ["steam-kettle-heatup","ice-machine-sizing","warewasher-hot-water"],
-  "plate-cost": ["recipe-scale", "yield-ep", "markup"],
-  "pan-conversion": ["recipe-scale", "yield-ep"],
+  "plate-cost": ["yield-ep", "markup"],
+  "pan-conversion": ["yield-ep"],
   "cooling-curve": ["sous-vide-pasteurization"],
   "sous-vide-pasteurization": ["cooling-curve"],
 
@@ -687,22 +682,17 @@ const RELATED = {
   "mortgage-reserves": ["piti", "dti", "closing-costs"],
   "rent-vs-buy": ["piti", "cost-of-waiting", "amortization-schedule"],
 
-  // Group Y: Educators (fill-in). The readability cluster pairs with
-  // lexile-band; the math-class cluster (quadratic-formula, linear-
-  // system-2x2, scientific-notation, significant-figures) pairs
-  // through the numeric helpers; statistics-quickread + confidence-
-  // interval + bell-curve-zscore are the stats trio.
-  "alternate-readability": ["readability", "lexile-band"],
-  "lexile-band": ["readability", "alternate-readability"],
-  "standards-based-grade": ["gpa-calculator", "bell-curve-zscore"],
-  "bell-curve-zscore": ["confidence-interval", "statistics-quickread", "standards-based-grade"],
-  "confidence-interval": ["bell-curve-zscore", "statistics-quickread", "sample-size-for-margin"],
-  "sample-size-for-margin": ["confidence-interval", "statistics-quickread", "bell-curve-zscore"],
-  "statistics-quickread": ["confidence-interval", "bell-curve-zscore"],
-  "pearson-correlation": ["statistics-quickread", "confidence-interval", "bell-curve-zscore"],
+  // Group Y: Educators (fill-in). The math-class cluster (quadratic-
+  // formula, linear-system-2x2, scientific-notation, significant-
+  // figures) pairs through the numeric helpers; statistics-quickread +
+  // confidence-interval + sample-size-for-margin are the stats trio.
+  "alternate-readability": [],
+  "confidence-interval": ["statistics-quickread", "sample-size-for-margin"],
+  "sample-size-for-margin": ["confidence-interval", "statistics-quickread"],
+  "statistics-quickread": ["confidence-interval"],
+  "pearson-correlation": ["statistics-quickread", "confidence-interval"],
   "chi-square-gof": ["statistics-quickread", "confidence-interval", "pearson-correlation"],
   "linear-regression": ["pearson-correlation", "statistics-quickread", "confidence-interval"],
-  "curve-grade-scaler": ["statistics-quickread", "linear-regression"],
   "quadratic-formula": ["linear-system-2x2", "scientific-notation"],
   "linear-system-2x2": ["quadratic-formula", "scientific-notation"],
   "scientific-notation": ["significant-figures", "linear-system-2x2"],
@@ -1358,9 +1348,9 @@ const RELATED = {
   "pour-cost": ["plate-cost","food-cost-percentage","yield-ep"],
   "menu-engineering": ["plate-cost","food-cost-percentage","prime-cost"],
   "kitchen-sanitizer-ppm": ["antimicrobial-dilution","pool-chlorine-dose","food-cost-percentage"],
-  "drink-abv-dilution": ["pour-cost","bakers-percentage","recipe-scale"],
+  "drink-abv-dilution": ["pour-cost","bakers-percentage"],
   "abv-from-gravity": ["drink-abv-dilution", "draft-beer-line-balance", "brine-cure"],
-  "overrun-percent": ["bakers-percentage","yield-ep","recipe-scale"],
+  "overrun-percent": ["bakers-percentage","yield-ep"],
   "draft-beer-line-balance": ["pour-cost","drink-abv-dilution","kitchen-sanitizer-ppm"],
   "reserve-capacity-amp-hours": ["standby-battery-sizing","fuel-range","abyc-dc-wire"],
   "sacrificial-anode-life": ["abyc-dc-wire","prop-slip","reserve-capacity-amp-hours"],

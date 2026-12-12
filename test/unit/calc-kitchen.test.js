@@ -3,28 +3,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  computeRecipeScale, recipeScaleExample, INGREDIENT_DENSITIES_G_PER_CUP,
-  computeYieldEP, yieldEPExample,
-  computeCoolingCurve, coolingCurveExample,
-  computePlateCost, plateCostExample,
-  computePanConversion, panConversionExample, PAN_CAPACITIES_QT,
+  computeYieldEP,
+  yieldEPExample,
+  computeCoolingCurve,
+  coolingCurveExample,
+  computePlateCost,
+  plateCostExample,
+  computePanConversion,
+  panConversionExample,
+  PAN_CAPACITIES_QT,
   KITCHEN_RENDERERS,
 } from "../../calc-kitchen.js";
 import { computeGreaseDuctCleaningInterval, computeWalkInDoorInfiltration } from "../../calc-kitchen.js";
 
 const close = (a, b, tol = 0.01) => Math.abs(a - b) <= tol;
-
-// 222 Recipe scaling
-test("Recipe: example yields factor 2.5", () => { const r = computeRecipeScale(recipeScaleExample.inputs); assert.equal(r.factor, 2.5); });
-test("Recipe: rows scaled", () => { const r = computeRecipeScale(recipeScaleExample.inputs); assert.equal(r.rows[0].quantity, 5); });
-test("Recipe: empty rows errors", () => { const r = computeRecipeScale({ rows: [], original_yield: 12, target_yield: 30 }); assert.ok(r.error); });
-test("Recipe: zero yield errors", () => { const r = computeRecipeScale({ rows: [{ ingredient: "flour_ap", quantity: 1, unit: "cup" }], original_yield: 0, target_yield: 30 }); assert.ok(r.error); });
-test("Recipe: cup -> g for known ingredient", () => { const r = computeRecipeScale({ rows: [{ ingredient: "flour_ap", quantity: 2, unit: "cup" }], original_yield: 12, target_yield: 30 }); assert.equal(r.rows[0].alt_unit, "g"); });
-test("Recipe: egg fractional -> g", () => { const r = computeRecipeScale({ rows: [{ ingredient: "egg_whole", quantity: 1, unit: "egg" }], original_yield: 2, target_yield: 5 }); assert.equal(r.rows[0].alt_unit, "g"); });
-test("Recipe: factor < 1 reduces", () => { const r = computeRecipeScale({ rows: [{ ingredient: "flour_ap", quantity: 4, unit: "cup" }], original_yield: 12, target_yield: 6 }); assert.equal(r.rows[0].quantity, 2); });
-test("Recipe: ingredient densities all positive", () => { for (const k of Object.keys(INGREDIENT_DENSITIES_G_PER_CUP)) assert.ok(INGREDIENT_DENSITIES_G_PER_CUP[k] > 0); });
-test("Recipe: negative qty errors", () => { const r = computeRecipeScale({ rows: [{ ingredient: "flour_ap", quantity: -1, unit: "cup" }], original_yield: 12, target_yield: 30 }); assert.ok(r.error); });
-test("Recipe: row count preserved", () => { const r = computeRecipeScale(recipeScaleExample.inputs); assert.equal(r.rows.length, 4); });
 
 // 223 Yield EP
 test("Yield: example pass", () => { const r = computeYieldEP(yieldEPExample.inputs); assert.ok(r.yield_pct > 0 && r.yield_pct < 100); });
@@ -74,8 +66,7 @@ test("Pan: pans_needed rounds up", () => { const r = computePanConversion({ targ
 test("Pan: every size has 2.5 / 4 / 6 capacities", () => { for (const k of Object.keys(PAN_CAPACITIES_QT)) { const row = PAN_CAPACITIES_QT[k]; assert.ok(row[2.5] > 0 && row[4] > 0 && row[6] > 0); } });
 test("Pan: deeper pan more capacity", () => { const a = computePanConversion({ target_qt: 100, target_servings: 0, portion_oz: 0, pan_size: "full", pan_depth_in: 2.5 }); const b = computePanConversion({ target_qt: 100, target_servings: 0, portion_oz: 0, pan_size: "full", pan_depth_in: 6 }); assert.ok(b.capacity_qt > a.capacity_qt); });
 
-// Renderers
-test("KITCHEN_RENDERERS: 5 ids", () => { for (const id of ["recipe-scale","yield-ep","cooling-curve","plate-cost","pan-conversion"]) assert.equal(typeof KITCHEN_RENDERERS[id], "function", id); });
+test("KITCHEN_RENDERERS: 4 ids", () => { for (const id of ["yield-ep","cooling-curve","plate-cost","pan-conversion"]) assert.equal(typeof KITCHEN_RENDERERS[id], "function", id); });
 
 // ---- References the specs did not write (spec-v1637, spec-v1638) ----
 // The worked-example fixture recomputes each spec's own example, so a spec and

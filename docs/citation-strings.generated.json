@@ -2,7 +2,7 @@
   "_comment": "v10 Phase A.3 generated artifact. DO NOT EDIT BY HAND. Source of truth is docs/citation-discipline.md; regenerate via `npm run docs:citation-strings`. Per spec-v10 §3.3 the runtime citations.js will eventually import these strings; the in-sync unit test holds the contract until then.",
   "_generated_from": "docs/citation-discipline.md",
   "_generator": "scripts/build-citation-strings.mjs",
-  "_row_count": 70,
+  "_row_count": 66,
   "_duplicates": [],
   "strings": {
     "alternate-readability": {
@@ -16,10 +16,6 @@
     "arc-flash-screen": {
       "group": "calc-electrical.js (Group A)",
       "stamp": "Citation: Ralph Lee (1982) closed-form, public, pre-IEEE-1584. NFPA 70E-2024 §130.5 (2027 is now the current edition) requires an arc-flash risk assessment by a qualified person before energized work. Free at nfpa.org/freeaccess for NFPA 70E TOC and Annex D."
-    },
-    "bell-curve-zscore": {
-      "group": "calc-edu.js (Group Y, v12 §9)",
-      "stamp": "Citation: Standard normal CDF via Abramowitz + Stegun, Handbook of Mathematical Functions, formula 26.2.17 (1965; National Bureau of Standards Applied Mathematics Series 55). Public domain. Curve bands per the empirical 68-95-99.7 rule applied to grading: a common pre-CCSS convention. Teacher governs whether a normative curve is appropriate (CCSS-aligned standards-based grading does NOT curve)."
     },
     "box-fill": {
       "group": "calc-electrical.js (Group A)",
@@ -101,10 +97,6 @@
       "group": "calc-electrical.js (Group A)",
       "stamp": "Citation: per NEC 2023 §210.8 (GFCI), §210.12 (AFCI), §406.4 (receptacle requirements). Original plain-English summaries by the project author; no code text reproduced. AHJ governs. Free at nfpa.org/freeaccess."
     },
-    "gpa-calculator": {
-      "group": "calc-edu.js (Group Y, v12 §9)",
-      "stamp": "Citation: Standard US 4.0 / 5.0 GPA scale. Letter-to-point per the common registrar convention (A=4.0, A-=3.7, ..., F=0). Weighted GPA adds the per-course track bonus (honors +0.5, AP / IB / dual-enrollment +1.0) to passing grades only. School registrar governs final transcript; this is a planning aid only."
-    },
     "grease-trap": {
       "group": "calc-plumbing.js (Group B)",
       "stamp": "Citation: per IPC 2027 Section 1003.3 (grease interceptors; Table 1003.3.4.1 [1003.3.5.1 in IPC 2021] rates hydromechanical capacity in pounds of grease, not volume; 1003.3.11.1 sizes a gravity interceptor as peak flow x 30 min plus the grease stored over the service interval, meals/day x Table 1003.3.8 lb/meal x days / 6.4) and PDI G101 by name. Separation volume = peak_flow * retention * loading_factor. AHJ governs. Free at codes.iccsafe.org."
@@ -124,10 +116,6 @@
     "hud-fmr": {
       "group": "calc-realestate.js (Group X, v12 §8)",
       "stamp": "Citation: HUD Office of Policy Development and Research, Fair Market Rents (FY2026, effective 2025-10-01; FY2027 from 2026-10-01, both bundled and selected by today's date). Free at huduser.gov / portal / datasets / fmr. The 40th-percentile rent of recent-mover units in the HUD-defined FMR Area; used for HCV (Section 8) program payment standards, ESG, HOME, and others."
-    },
-    "lexile-band": {
-      "group": "calc-edu.js (Group Y, v12 §9)",
-      "stamp": "Citation: Supplemental Information for Appendix A of the CCSS: New Research on Text Complexity (2012), Figure 1 (the stretch ranges; the June 2010 Appendix A figure differs), and state-DOE bulletins implementing the CCSS stretch ranges (Smarter Balanced / PARCC consortium states). 'Lexile' is a registered trademark of MetaMetrics. Grade-band targets here are summarized from publicly published state-DOE guidance; the MetaMetrics text-measure tool itself is not bundled. Teacher governs final text selection."
     },
     "lighting-density": {
       "group": "calc-electrical.js (Group A)",
@@ -196,10 +184,6 @@
     "rafter": {
       "group": "calc-construction.js (Group E)",
       "stamp": "Citation: per IRC 2024 Table R802.4.1(1)-(2) (rafter spans; Table R802.5.1, cited here until 2026-10-17, is ceiling joists), unchanged from 2021. Rafter = horizontal span * sqrt(1 + (rise/run)^2) by Pythagoras. AHJ governs. Free at codes.iccsafe.org."
-    },
-    "readability": {
-      "group": "calc-edu.js (Group Y, v12 §9)",
-      "stamp": "Citation: Flesch-Kincaid Grade Level per Kincaid, Fishburne, Rogers, and Chissom, 'Derivation of New Readability Formulas,' Naval Technical Training Command Research Branch Report 8-75 (1975), public-domain. Flesch Reading Ease per Flesch, 'A New Readability Yardstick,' Journal of Applied Psychology 32:3 (1948). Syllable counter is a vowel-cluster heuristic with silent-e and -le adjustments; differs from a dictionary syllable count by roughly 5 percent on edge cases (proper nouns, technical jargon)."
     },
     "recirc-loop-sizing": {
       "group": "calc-electrical.js (Group A)",

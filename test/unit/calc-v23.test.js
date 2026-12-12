@@ -51,7 +51,7 @@ import { computeDuctVelocityPressure, computeRefrigerantVelocity, computeRoundDu
 import { computeFireStreamReaction, computeSprinklerKFactor } from "../../calc-fire.js";
 import { computeValveFlowCoefficient } from "../../calc-mechanic.js";
 import { computeOd600CellCount } from "../../calc-lab.js";
-import { computeCurveGradeScaler } from "../../calc-edu.js";
+
 
 // ---------------------------------------------------------------------------
 // C.1 duct-velocity-pressure
@@ -141,20 +141,6 @@ test("od600-cell-count: OD 0.5 * 8e8 * 1 -> 4e8 cells/mL, in linear range", () =
 test("od600-cell-count: above ~0.8 flagged; missing factor rejected", () => {
   assert.strictEqual(computeOd600CellCount({ od600: 1.0, factor_cells_per_od: 8e8, dilution: 1 }).in_linear_range, false);
   assert.ok("error" in computeOd600CellCount({ od600: 0.5, factor_cells_per_od: 0, dilution: 1 }));
-});
-
-// ---------------------------------------------------------------------------
-// Y.1 curve-grade-scaler
-// ---------------------------------------------------------------------------
-test("curve-grade-scaler: square-root of 49 -> 70; flat add clamps at 100", () => {
-  assert.ok(Math.abs(computeCurveGradeScaler({ method: "sqrt", raw_score: 49 }).curved - 70) < 0.001);
-  assert.strictEqual(computeCurveGradeScaler({ method: "flat", raw_score: 90, param: 20 }).curved, 100);
-});
-test("curve-grade-scaler: linear rescale maps class mean to target and anchors 100; negative raw rejected", () => {
-  const lin = computeCurveGradeScaler({ method: "linear", raw_score: 60, param: 75, class_mean: 60 });
-  assert.ok(Math.abs(lin.curved - 75) < 0.001);
-  assert.ok(Math.abs(computeCurveGradeScaler({ method: "linear", raw_score: 100, param: 75, class_mean: 60 }).curved - 100) < 0.001);
-  assert.ok("error" in computeCurveGradeScaler({ method: "flat", raw_score: -5 }));
 });
 
 // ---------------------------------------------------------------------------

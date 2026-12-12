@@ -1148,56 +1148,9 @@ test("seller-net-sheet: zero price rejected", () => {
 // Group Y - Educators
 // ---------------------------------------------------------------------------
 import {
-  computeFinalGradeNeeded, finalGradeNeededExample,
-  computeCategoryWeightedGrade, categoryWeightedGradeExample,
-  computeTwoSampleTTest, twoSampleTTestExample,
+  computeTwoSampleTTest,
+  twoSampleTTestExample,
 } from "../../calc-educationassessment.js";
-
-test("final-grade-needed: current 88, final 25%, target 90 -> 96%", () => {
-  const r = computeFinalGradeNeeded({ current_pct: 88, final_weight_pct: 25, target_pct: 90 });
-  assert.strictEqual(r.needed_pct, 96);
-  assert.strictEqual(r.max_pct, 91);
-});
-test("final-grade-needed: example", () => { assert.strictEqual(computeFinalGradeNeeded(finalGradeNeededExample.inputs).needed_pct, 96); });
-test("final-grade-needed: not achievable above 100", () => {
-  const r = computeFinalGradeNeeded({ current_pct: 70, final_weight_pct: 20, target_pct: 95 });
-  assert.match(r.status, /not achievable/);
-});
-test("final-grade-needed: already secured clamps to 0", () => {
-  const r = computeFinalGradeNeeded({ current_pct: 95, final_weight_pct: 25, target_pct: 60 });
-  assert.strictEqual(r.needed_pct, 0);
-  assert.match(r.status, /secured/);
-});
-test("final-grade-needed: max/min span the final weight", () => {
-  const r = computeFinalGradeNeeded({ current_pct: 88, final_weight_pct: 25, target_pct: 90 });
-  assert.ok(Math.abs(r.max_pct - r.min_pct - 25) < 1e-9);
-});
-test("final-grade-needed: zero final weight rejected", () => {
-  assert.ok("error" in computeFinalGradeNeeded({ current_pct: 88, final_weight_pct: 0, target_pct: 90 }));
-});
-
-test("category-weighted-grade: HW/Quiz/Final -> 82.9% (B)", () => {
-  const r = computeCategoryWeightedGrade({ categories: [{ earned: 92, possible: 100, weight: 20 }, { earned: 85, possible: 100, weight: 30 }, { earned: 78, possible: 100, weight: 50 }] });
-  assert.ok(Math.abs(r.overall_pct - 82.9) < 0.05);
-  assert.strictEqual(r.letter, "B");
-});
-test("category-weighted-grade: example", () => { assert.strictEqual(computeCategoryWeightedGrade(categoryWeightedGradeExample.inputs).letter, "B"); });
-test("category-weighted-grade: normalizes by weight sum", () => {
-  const r = computeCategoryWeightedGrade({ categories: [{ earned: 90, possible: 100, weight: 25 }] });
-  assert.ok(Math.abs(r.overall_pct - 90) < 1e-9);
-  assert.strictEqual(r.weight_normalized, true);
-});
-test("category-weighted-grade: possible=0 excluded", () => {
-  const r = computeCategoryWeightedGrade({ categories: [{ earned: 90, possible: 100, weight: 50 }, { earned: 0, possible: 0, weight: 50 }] });
-  assert.ok(Math.abs(r.overall_pct - 90) < 1e-9);
-});
-test("category-weighted-grade: letter bands", () => {
-  assert.strictEqual(computeCategoryWeightedGrade({ categories: [{ earned: 95, possible: 100, weight: 100 }] }).letter, "A");
-  assert.strictEqual(computeCategoryWeightedGrade({ categories: [{ earned: 55, possible: 100, weight: 100 }] }).letter, "F");
-});
-test("category-weighted-grade: empty rejected", () => {
-  assert.ok("error" in computeCategoryWeightedGrade({ categories: [] }));
-});
 
 test("two-sample-t-test: 82/6/25 vs 78/7/22 -> t 2.09, p 0.043", () => {
   const r = computeTwoSampleTTest({ mean1: 82, sd1: 6, n1: 25, mean2: 78, sd2: 7, n2: 22 });

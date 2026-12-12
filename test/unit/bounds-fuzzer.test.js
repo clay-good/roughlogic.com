@@ -1703,42 +1703,12 @@ test("bounds: calc-water computeChlorineDecayConstant inverts k = ln(C0/C)/t and
 // --------------------------------------------------------------------
 
 import {
-  computeRecipeScale,
   computeYieldEP,
   computeCoolingCurve,
   computePlateCost,
   computePanConversion,
   computeSousVidePasteurization,
 } from "../../calc-kitchen.js";
-
-test("bounds: calc-kitchen computeRecipeScale pins factor = target / original and scales every row exactly", () => {
-  const rows = [
-    { ingredient: "flour_ap", quantity: 2, unit: "cup" },
-    { ingredient: "sugar_granulated", quantity: 1, unit: "cup" },
-    { ingredient: "butter", quantity: 0.5, unit: "cup" },
-  ];
-  for (const original_yield of [4, 12, 24]) {
-    for (const target_yield of [6, 12, 36, 100]) {
-      const r = computeRecipeScale({ rows, original_yield, target_yield });
-      assert.ok(!r.error, `o=${original_yield} t=${target_yield}: ${JSON.stringify(r)}`);
-      const expected_factor = target_yield / original_yield;
-      assert.ok(Math.abs(r.factor - expected_factor) < 1e-12, `factor o=${original_yield} t=${target_yield}`);
-      for (let i = 0; i < rows.length; i++) {
-        assert.ok(
-          Math.abs(r.rows[i].quantity - rows[i].quantity * expected_factor) < 1e-12,
-          `row ${i} o=${original_yield} t=${target_yield}`,
-        );
-      }
-    }
-  }
-});
-
-test("bounds: calc-kitchen computeRecipeScale rejects empty rows / non-positive yields / negative quantity (documented)", () => {
-  assert.ok("error" in computeRecipeScale({ rows: [], original_yield: 12, target_yield: 24 }));
-  assert.ok("error" in computeRecipeScale({ rows: [{ ingredient: "x", quantity: 1, unit: "cup" }], original_yield: 0, target_yield: 24 }));
-  assert.ok("error" in computeRecipeScale({ rows: [{ ingredient: "x", quantity: 1, unit: "cup" }], original_yield: 12, target_yield: 0 }));
-  assert.ok("error" in computeRecipeScale({ rows: [{ ingredient: "x", quantity: -1, unit: "cup" }], original_yield: 12, target_yield: 24 }));
-});
 
 test("bounds: calc-kitchen computeYieldEP pins yield_pct = ((AP - trim) * (1 - loss)) / AP * 100 and ep_cost = AP_cost / yield_fraction", () => {
   for (const ap_weight of [5, 10, 25]) {
@@ -5507,11 +5477,11 @@ test("bounds: calc-fire computeConfinedSpaceVent rejects unknown contaminant / n
 // Thirty-three new rows close all 34 calc-edu corpus rows (18 compute
 // + counter functions + 13 renderers exercised via name mention in
 // this header): renderAlternateReadability, renderBaseConvert,
-// renderBellCurve, renderConfidenceInterval, renderGPA,
-// renderLexileBand, renderLinearSystem2x2, renderPeriodicElement,
-// renderQuadratic, renderReadability, renderSampleSizeForMargin,
+// renderConfidenceInterval,
+// renderLinearSystem2x2, renderPeriodicElement,
+// renderQuadratic, renderSampleSizeForMargin,
 // renderScientificNotation,
-// renderSigFigs, renderStandardsBasedGrade, renderStatistics,
+// renderSigFigs, renderStatistics,
 // renderPearson (spec-v17 Y.4), renderChiSquareGof (spec-v17 Y.3),
 // renderLinearRegression (spec-v17 Y.2). The renderers are DOM-wiring
 // wrappers around the compute functions pinned below.
@@ -5538,7 +5508,6 @@ import {
   countWords,
   countSyllables,
   countSyllablesInWord,
-  computeReadability,
   computeStatistics,
   computeQuadratic,
   computeScientificNotation,
@@ -5549,15 +5518,11 @@ import {
   computeConfidenceInterval,
   computeSampleSizeForMargin,
   computeLinearSystem2x2,
-  computeLexileBand,
-  computeStandardsBasedGrade,
-  computeBellCurve,
   computeAlternateReadability,
   computePeriodicElement,
   computePearson,
   computeChiSquareGof,
   computeLinearRegression,
-  computeCurveGradeScaler, renderCurveGradeScaler,
 } from "../../calc-edu.js";
 
 test("bounds: calc-edu text counters (countSentences / countWords / countSyllables / countSyllablesInWord) pin the documented sentence-split / word-tokenize / vowel-cluster heuristic", () => {
@@ -5578,30 +5543,6 @@ test("bounds: calc-edu text counters (countSentences / countWords / countSyllabl
   assert.strictEqual(countSyllables("the quick brown fox"), 4, "1 + 1 + 1 + 1 vowel groups");
   assert.strictEqual(countSyllables(""), 0);
   assert.strictEqual(countSyllables(null), 0);
-});
-
-test("bounds: calc-edu computeReadability pins Kincaid 1975 FKGL and Flesch 1948 FRE on a deterministic synthetic input", () => {
-  // "Cat sat. Dog ran." -> sentences=2, words=4, syllables=4. wps=2, spw=1.
-  // FKGL = 0.39*2 + 11.8*1 - 15.59 = 0.78 + 11.8 - 15.59 = -3.01.
-  // FRE  = 206.835 - 1.015*2 - 84.6*1 = 206.835 - 2.03 - 84.6 = 120.205.
-  const r = computeReadability({ text: "Cat sat. Dog ran." });
-  assert.ok(!r.error, JSON.stringify(r));
-  assert.strictEqual(r.sentences, 2);
-  assert.strictEqual(r.words, 4);
-  assert.strictEqual(r.syllables, 4);
-  assert.strictEqual(r.words_per_sentence, 2);
-  assert.strictEqual(r.syllables_per_word, 1);
-  assert.ok(Math.abs(r.flesch_kincaid_grade_level - (-3.01)) < 1e-9, "FKGL identity");
-  assert.ok(Math.abs(r.flesch_reading_ease - 120.205) < 1e-9, "FRE identity");
-  assert.strictEqual(r.reliable, false, "4 words < 50 -> not reliable");
-  // Empty-words case returns the documented zero/null shape with note.
-  const empty = computeReadability({ text: "" });
-  assert.strictEqual(empty.flesch_kincaid_grade_level, null);
-  assert.strictEqual(empty.flesch_reading_ease, null);
-  assert.strictEqual(empty.reliable, false);
-  // Non-string rejected.
-  assert.ok("error" in computeReadability({ text: 42 }));
-  assert.ok("error" in computeReadability({}));
 });
 
 test("bounds: calc-edu computeStatistics pins mean / median / mode / sample-vs-population SD on the spec dataset [2, 4, 4, 4, 5, 5, 7, 9]", () => {
@@ -5923,74 +5864,6 @@ test("bounds: calc-edu computeLinearSystem2x2 pins Cramer's-rule unique / infini
   assert.ok("error" in computeLinearSystem2x2({ a1: "x", b1: 1, c1: 2, a2: 1, b2: 1, c2: 1 }));
   assert.ok("error" in computeLinearSystem2x2({ a1: 0, b1: 0, c1: 0, a2: 1, b2: 1, c2: 1 }));
   assert.ok("error" in computeLinearSystem2x2({ a1: 1, b1: 1, c1: 1, a2: 0, b2: 0, c2: 0 }));
-});
-
-test("bounds: calc-edu computeLexileBand returns the CCSS Appendix A K-12 bands and pins the per-grade lookup + unknown-grade rejection", () => {
-  // Empty input returns all bands; selected = null.
-  const all = computeLexileBand({ grade: "" });
-  assert.ok(Array.isArray(all.bands) && all.bands.length === 13, "13 bands K..12");
-  assert.strictEqual(all.selected, null);
-  // Spec example: grade 5 -> typical "830L - 1010L".
-  const g5 = computeLexileBand({ grade: "5" });
-  assert.strictEqual(g5.selected.typical, "830L - 1010L");
-  // K is supported.
-  const k = computeLexileBand({ grade: "K" });
-  assert.ok(k.selected && /Beginning Reader/.test(k.selected.typical));
-  // Case-insensitive.
-  const lc = computeLexileBand({ grade: "k" });
-  assert.strictEqual(lc.selected.grade, "K");
-  // Unknown grade rejected.
-  assert.ok("error" in computeLexileBand({ grade: "13" }));
-  assert.ok("error" in computeLexileBand({ grade: "not-a-grade" }));
-});
-
-test("bounds: calc-edu computeStandardsBasedGrade pins the weighted overall = sum(level*weight) / sum(weight) identity and the 3.5/3.0/2.5/2.0 letter ladder", () => {
-  // Spec example: 4 rows -> overall = 29/9 = 3.222; letter = B.
-  const r = computeStandardsBasedGrade({ rows: "5.NBT.A.1 4 major\n5.NBT.A.2 3 major\n5.NBT.B.5 3 supporting\n5.NBT.B.6 2 additional" });
-  assert.ok(!r.error, JSON.stringify(r));
-  assert.ok(Math.abs(r.overall_mastery - 29/9) < 1e-9, "weighted-sum identity");
-  assert.strictEqual(r.letter_equivalent, "B");
-  assert.strictEqual(r.standards_count, 4);
-  assert.strictEqual(r.level_counts[4], 1);
-  assert.strictEqual(r.level_counts[3], 2);
-  assert.strictEqual(r.level_counts[2], 1);
-  // Letter-band ladder pins.
-  const a = computeStandardsBasedGrade({ rows: "X 4 major" });
-  assert.strictEqual(a.letter_equivalent, "A", "4.0 >= 3.5 -> A");
-  const c = computeStandardsBasedGrade({ rows: "X 3 additional\nY 2 additional" });
-  assert.strictEqual(c.letter_equivalent, "C", "2.5 >= 2.5 -> C");
-  const d = computeStandardsBasedGrade({ rows: "X 2 additional\nY 2 additional\nZ 2 additional" });
-  assert.strictEqual(d.letter_equivalent, "D", "2.0 -> D");
-  const f = computeStandardsBasedGrade({ rows: "X 1 additional" });
-  assert.strictEqual(f.letter_equivalent, "F", "1.0 -> F");
-  // Documented rejections.
-  assert.ok("error" in computeStandardsBasedGrade({ rows: "" }));
-  assert.ok("error" in computeStandardsBasedGrade({ rows: "x 5 major" }), "level > 4 rejected");
-  assert.ok("error" in computeStandardsBasedGrade({ rows: "x" }), "incomplete line rejected");
-});
-
-test("bounds: calc-edu computeBellCurve pins z = (x - mu) / sigma + A&S 26.2.17 percentile + the 68-95-99.7 letter ladder", () => {
-  // Spec example: raw=85, mu=75, sd=10 -> z=1, percentile ~84.13, band A.
-  const r = computeBellCurve({ raw_score: 85, mean: 75, sd: 10 });
-  assert.ok(!r.error, JSON.stringify(r));
-  assert.strictEqual(r.z_score, 1);
-  assert.ok(Math.abs(r.percentile - 84.13447) < 0.01, "A&S CDF at z=1 ~ 84.13%");
-  assert.strictEqual(r.curve_letter, "A", "z in [1, 2) -> A");
-  // z = 2.5 -> A+; z = 0.5 -> B; z = -0.5 -> C; z = -1.5 -> D; z = -3 -> F.
-  assert.strictEqual(computeBellCurve({ raw_score: 100, mean: 75, sd: 10 }).curve_letter, "A+");
-  assert.strictEqual(computeBellCurve({ raw_score: 80, mean: 75, sd: 10 }).curve_letter, "B");
-  assert.strictEqual(computeBellCurve({ raw_score: 70, mean: 75, sd: 10 }).curve_letter, "C");
-  assert.strictEqual(computeBellCurve({ raw_score: 60, mean: 75, sd: 10 }).curve_letter, "D");
-  assert.strictEqual(computeBellCurve({ raw_score: 45, mean: 75, sd: 10 }).curve_letter, "F");
-  // z = 0 -> 50th percentile.
-  const med = computeBellCurve({ raw_score: 75, mean: 75, sd: 10 });
-  assert.strictEqual(med.z_score, 0);
-  assert.ok(Math.abs(med.percentile - 50) < 1e-6);
-  // Documented rejections.
-  assert.ok("error" in computeBellCurve({ raw_score: "x", mean: 75, sd: 10 }));
-  assert.ok("error" in computeBellCurve({ raw_score: 80, mean: "x", sd: 10 }));
-  assert.ok("error" in computeBellCurve({ raw_score: 80, mean: 75, sd: 0 }));
-  assert.ok("error" in computeBellCurve({ raw_score: 80, mean: 75, sd: -1 }));
 });
 
 test("bounds: calc-edu computeAlternateReadability pins SMOG / Coleman-Liau / Gunning Fog / ARI formulas on a deterministic 'big elephants' / monosyllabic dataset", () => {
@@ -10217,18 +10090,8 @@ test("bounds: calc-lab computeOd600CellCount pins cells/mL = OD*factor*dilution 
   assert.ok("error" in computeOd600CellCount({ od600: 0.5, factor_cells_per_od: 8e8, dilution: Infinity }));
 });
 
-test("bounds: calc-edu computeCurveGradeScaler pins flat/sqrt/linear + clamp + rejects negative raw", () => {
-  assert.ok(Math.abs(computeCurveGradeScaler({ method: "sqrt", raw_score: 49 }).curved - 70) < 0.001);
-  assert.strictEqual(computeCurveGradeScaler({ method: "flat", raw_score: 80, param: 30 }).curved, 100); // clamped
-  const lin = computeCurveGradeScaler({ method: "linear", raw_score: 60, param: 75, class_mean: 60 });
-  assert.ok(Math.abs(lin.curved - 75) < 0.001); // raw at the mean lands on the target
-  assert.ok(Math.abs(computeCurveGradeScaler({ method: "linear", raw_score: 100, param: 75, class_mean: 60 }).curved - 100) < 0.001); // 100 anchored
-  assert.ok("error" in computeCurveGradeScaler({ method: "flat", raw_score: -1 }));
-  assert.ok("error" in computeCurveGradeScaler({ method: "linear", raw_score: 60, param: 75, class_mean: 0 }));
-});
-
 test("bounds: v23 export-function renderers are callable functions (DOM-bound sentinel)", () => {
-  for (const fn of [renderDuctVelocityPressure, renderRoundDuctAirflow, renderRefrigerantVelocity, renderRefrigerantLineSize, renderPitotTraverseCfm, renderPitotTraverseAverage, renderDpFlowMeter, renderGasDpFlowMeter, renderOrificePressureLoss, renderOrificeDischargeCoefficient, renderFireStreamReaction, renderSprinklerKFactor, renderOd600CellCount, renderCurveGradeScaler]) {
+  for (const fn of [renderDuctVelocityPressure, renderRoundDuctAirflow, renderRefrigerantVelocity, renderRefrigerantLineSize, renderPitotTraverseCfm, renderPitotTraverseAverage, renderDpFlowMeter, renderGasDpFlowMeter, renderOrificePressureLoss, renderOrificeDischargeCoefficient, renderFireStreamReaction, renderSprinklerKFactor, renderOd600CellCount]) {
     assert.strictEqual(typeof fn, "function", "render symbol must be a function");
   }
 });
@@ -10904,7 +10767,7 @@ test("bounds: spec-v1231 computeSumOfYearsDigitsDepreciation pins schedule, salv
 });
 import { computePrimerTm as _t1, computeCfuPlateCount as _t2 } from "../../calc-labmolecular.js";
 import { computeGrossRentMultiplier as _x1, computePmiCancellationDate as _x2, computeSellerNetSheet as _x3 } from "../../calc-realestate.js";
-import { computeFinalGradeNeeded as _y1, computeCategoryWeightedGrade as _y2, computeTwoSampleTTest as _y3, computePairedTTest as _v1234, computeOneSampleTTest as _v1236 } from "../../calc-educationassessment.js";
+import { computeTwoSampleTTest as _y3, computePairedTTest as _v1234, computeOneSampleTTest as _v1236 } from "../../calc-educationassessment.js";
 import { computeOneWayAnova as _v1261 } from "../../calc-educationassessment.js";
 import { computeChiSquareIndependence as _v1262 } from "../../calc-educationassessment.js";
 import { computeSpearman as _v1263 } from "../../calc-educationassessment.js";
@@ -61289,7 +61152,6 @@ test("hardening slice 29 (second pass: classroom statistics)", async () => {
   // blanks are not zeros
   assert.ok(ED.computeConfidenceInterval({ mode: "mean", n: 36, mean: 50, sd: "", confidence_pct: 95 }).error);
   assert.ok(ED.computeConfidenceInterval({ mode: "mean", n: 36, mean: 50, sd: 6, confidence_pct: 94.6 }).error);
-  assert.ok(ED.computeBellCurve({ raw_score: "", mean: 75, sd: 10 }).error);
 });
 
 test("hardening slice 30 (second pass: gel selection, frac-out limits)", async () => {
@@ -61524,10 +61386,7 @@ test("hardening slice 38 (deferred findings re-run: rigging legs, blank readings
   assert.ok(S.computeBatteryRuntime({ amp_hours: 100, system_V: 12, dod_percent: 80, load_W: 120, peukert_k: 0.8 }).error);
   assert.ok(S.computePvCircuitAmpacity({ module_isc_a: 10, parallel_strings: 2.5 }).error);
   // names that are not options
-  assert.ok(E.computeCurveGradeScaler({ method: "bell", raw_score: 49, param: 10 }).error);
-  assert.equal(E.computeCurveGradeScaler({ raw_score: 49, param: 10 }).curved, 59);
   assert.ok(E.computeCodonTable({ sequence: "AUG", sequence_type: "bogus" }).error);
-  assert.ok(E.computeGPA({ courses: "A 5 __proto__\nB 3 regular" }).error);
   assert.ok(C.computeSuperelevation({ mode: "x", V_mph: 60, R_ft: 1500, f: 0.12 }).error);
   assert.ok(C.computeHorizontalSightlineOffset({ mode: "S", R_ft: 1000, M_ft: 15 }).error);
   assert.ok(C.computeHorizontalCurve({ mode: "bogus", radius_ft: 500, delta_deg: 30 }).error);
@@ -61621,12 +61480,6 @@ test("hardening slice 40 (deferred findings: vent relation range, grade float, R
   const { computeRtdResistanceToTemp } = await import("../../calc-instrumentation.js");
   assert.ok(Math.abs(computeRtdResistanceToTemp({ resistance_ohms: 390.481, r0_ohms: 100 }).temperature_c - 850) < 0.05);
   assert.ok(Math.abs(computeRtdResistanceToTemp({ resistance_ohms: 18.52, r0_ohms: 100 }).temperature_c + 200) < 0.05);
-  // 90 on paper is an A
-  const { computeCategoryWeightedGrade } = await import("../../calc-educationassessment.js");
-  const g = computeCategoryWeightedGrade({ categories: [{ earned: 87, possible: 100, weight: 0.1 }, { earned: 90, possible: 100, weight: 0.2 }, { earned: 91, possible: 100, weight: 0.3 }] });
-  assert.ok(Math.abs(g.overall_pct - 90) < 1e-9);
-  assert.equal(g.letter, "A");
-  assert.equal(computeCategoryWeightedGrade({ categories: [{ earned: 89.9, possible: 100, weight: 1 }] }).letter, "B");
   // a block cannot hold more readings than it has
   const op = await run("opacity-six-minute", { peak_reading_pct: 10 });
   assert.ok(op.readings_at_peak_allowed <= op.reading_count);
@@ -61770,8 +61623,6 @@ test("hardening slice 50 group 1 (blank stations and temperatures, string length
     ["sample-size-for-margin", { proportion: 0 }],
     ["sample-size-for-margin", { proportion: 1 }],
     ["scientific-notation", { value: "0x1F" }],
-    ["standards-based-grade", { rows: "5.NBT.A.1 2.5 major" }],
-    ["standards-based-grade", { rows: "5.NBT.A.1 0x3 major" }],
     ["chlorine-cylinder-withdrawal", { room_temp_f: null }],
     ["flocculator-paddle-power", { slip_factor: null }],
     ["flocculation-g-value", { water_temp_c: null }],
@@ -63170,13 +63021,7 @@ test("bounds: spec-v2042 computeSolarPayback pins $21,000 net and the error seam
   }
 });
 
-import { computeAquariumVolume as _aqv2043, computePondLinerSize as _pls2044 } from "../../calc-plumbing.js";
-test("bounds: spec-v2043 computeAquariumVolume pins 50.8 gal and the error seams", () => {
-  assert.equal(Math.round(_aqv2043({}).gallons * 10) / 10, 50.8);
-  for (const bad of [{ length_in: 0 }, { width_in: 601 }, { height_in: 0 }, { glass_thickness_in: -0.1 }, { glass_thickness_in: 4 }, { freeboard_in: -1 }, { height_in: 1 }, { width_in: 0.4 }]) {
-    assert.ok("error" in _aqv2043(bad), JSON.stringify(bad));
-  }
-});
+import { computePondLinerSize as _pls2044 } from "../../calc-plumbing.js";
 test("bounds: spec-v2044 computePondLinerSize pins 16 x 14 ft and the error seams", () => {
   assert.equal(_pls2044({}).liner_area_sqft, 224);
   for (const bad of [{ pond_length_ft: 0 }, { pond_width_ft: 1001 }, { max_depth_ft: 0 }, { max_depth_ft: 51 }, { overlap_ft: -1 }, { overlap_ft: 11 }]) {
@@ -63240,14 +63085,6 @@ test("bounds: spec-v2050 computePercentOf pins 15% of 240 = 36 and the error sea
   }
 });
 
-import { computeTurkeyThawTime as _ttt2051 } from "../../calc-kitchen.js";
-test("bounds: spec-v2051 computeTurkeyThawTime pins a 20 lb turkey and the error seams", () => {
-  const r = _ttt2051({ weight_lb: 20 });
-  assert.ok(r.fridge_days_low === 4 && r.fridge_days_high === 5 && r.plan_days === 5 && r.cold_water_hours === 10);
-  assert.ok("error" in _ttt2051({}), "a missing weight is refused, never defaulted");
-  for (const bad of [0, -5, 61, "abc"]) assert.ok("error" in _ttt2051({ weight_lb: bad }), String(bad));
-  assert.equal(_ttt2051({ weight_lb: 60 }).plan_days, 15);
-});
 
 import { computeSolarPanelsForBattery as _spb2052 } from "../../calc-elecdesign.js";
 test("bounds: spec-v2052 computeSolarPanelsForBattery pins 100 Ah at 12 V and the error seams", () => {

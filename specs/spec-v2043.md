@@ -1,6 +1,8 @@
 # roughlogic.com Specification v2043 -- Aquarium Gallons and Filled Weight (`calc-plumbing.js`, Group M, 1 New Tile)
 
-> **Status: LANDED 2026-12-08 (proposed 2026-12-08). Single-tile spec.** In scope under the spec-v106 trades-only
+> **Status: CUT 2026-12-12 (proposed 2026-12-08, landed 2026-12-08, removed 2026-12-12 by `spec-v2056`). Single-tile spec.**
+> Out of scope: a home aquarium is a hobby, not a trade. Original text preserved below.
+> In scope under the spec-v106 trades-only
 > charter: Group M water volumes, rendered in `calc-plumbing.js`, no new dependency.
 >
 > **The gap.** The website ranker answered "how many gallons in my fish tank" with `liquid-weight`. `pool-volume`

@@ -1,8 +1,8 @@
 {
- "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2344 of 2344 tiles.",
+ "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2333 of 2333 tiles.",
  "_updated": "2026-09-18",
  "_schema": "Each row: { tile_id, source_publisher, source_title, source_edition_or_year, source_section_or_page, verified_by, verified_on (ISO date), inputs (object), outputs (object: { name: { value, tolerance: { abs?, pct? } } }) }. Tolerance defaults per spec-v10 §5.3: code-table 1 percent or 1 unit-of-least-precision; first-principles 0.5 percent; standard-rounded sizes exact match.",
- "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2344 of 2344 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
+ "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2333 of 2333 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
  "rows": [
   {
    "tile_id": "ohms-law",
@@ -10501,27 +10501,6 @@
    }
   },
   {
-   "tile_id": "curve-grade-scaler",
-   "source_publisher": "Standard psychometric score scaling",
-   "source_title": "Flat / square-root / linear-rescale grade curves, clamped to [0,100]",
-   "source_edition_or_year": "score-scaling practice",
-   "source_section_or_page": "square-root curve: raw 49 -> 10 * sqrt(49) = 70",
-   "verified_by": "rl",
-   "verified_on": "2026-06-06",
-   "inputs": {
-    "method": "sqrt",
-    "raw_score": 49
-   },
-   "outputs": {
-    "curved": {
-     "value": 70,
-     "tolerance": {
-      "abs": 0.01
-     }
-    }
-   }
-  },
-  {
    "tile_id": "pipe-sizing",
    "source_publisher": "IPC / UPC fixture-unit tables (project bundled)",
    "source_title": "Hunter's Curve fixture-unit demand: total_wsfu -> gpm via Hunter's lookup; recommended supply / drainage size from per-fixture units",
@@ -12714,49 +12693,6 @@
      "value": 72,
      "tolerance": {
       "abs": 0.01
-     }
-    }
-   }
-  },
-  {
-   "tile_id": "recipe-scale",
-   "source_publisher": "Project (first-principles)",
-   "source_title": "Recipe scaling factor: factor = target_yield / original_yield; row.quantity *= factor",
-   "source_edition_or_year": "n/a; standard culinary recipe-scaling identity",
-   "source_section_or_page": "Original yield 12 -> target 30 -> factor 2.5; 2 cup flour scales to 5 cup (per-row quantity asserted via the rows array)",
-   "verified_by": "rl",
-   "verified_on": "2026-08-25",
-   "inputs": {
-    "rows": [
-     {
-      "ingredient": "flour_ap",
-      "quantity": 2,
-      "unit": "cup"
-     },
-     {
-      "ingredient": "sugar_granulated",
-      "quantity": 1,
-      "unit": "cup"
-     },
-     {
-      "ingredient": "egg_whole",
-      "quantity": 2,
-      "unit": "egg"
-     },
-     {
-      "ingredient": "butter",
-      "quantity": 0.5,
-      "unit": "cup"
-     }
-    ],
-    "original_yield": 12,
-    "target_yield": 30
-   },
-   "outputs": {
-    "factor": {
-     "value": 2.5,
-     "tolerance": {
-      "abs": 0.001
      }
     }
    }
@@ -15850,44 +15786,6 @@
    }
   },
   {
-   "tile_id": "gpa-calculator",
-   "source_publisher": "Standard US 4.0 / 5.0 scale (AACRAO transcript convention)",
-   "source_title": "Unweighted + weighted GPA across a 5-course mixed-track semester",
-   "source_edition_or_year": "Universal",
-   "source_section_or_page": "Five courses: A in AP Calc (5 cr), B+ honors English (4 cr), A- regular Bio (4 cr), B regular History (3 cr), A regular PE (1 cr). Unweighted (4*5 + 3.3*4 + 3.7*4 + 3*3 + 4*1)/17 = 61/17 = 3.588. Weighted (5*5 + 3.8*4 + 3.7*4 + 3*3 + 4*1)/17 = 68/17 = 4.000.",
-   "verified_by": "rl",
-   "verified_on": "2026-05-13",
-   "inputs": {
-    "courses": "A 5 ap\nB+ 4 honors\nA- 4 regular\nB 3 regular\nA 1 regular"
-   },
-   "outputs": {
-    "unweighted_gpa": {
-     "value": 3.588,
-     "tolerance": {
-      "abs": 0.005
-     }
-    },
-    "weighted_gpa": {
-     "value": 4,
-     "tolerance": {
-      "abs": 0.005
-     }
-    },
-    "total_credits": {
-     "value": 17,
-     "tolerance": {
-      "abs": 0
-     }
-    },
-    "course_count": {
-     "value": 5,
-     "tolerance": {
-      "abs": 0
-     }
-    }
-   }
-  },
-  {
    "tile_id": "confidence-interval",
    "source_publisher": "Wald (1943); standard inferential statistics",
    "source_title": "95% Wald CI for a binomial proportion",
@@ -16006,85 +15904,6 @@
    }
   },
   {
-   "tile_id": "lexile-band",
-   "source_publisher": "CCSS Appendix A Supplement (2012); state-DOE bulletins (public)",
-   "source_title": "Grade-to-Lexile band reference with CCSS stretch alignment",
-   "source_edition_or_year": "Current CCSS",
-   "source_section_or_page": "Grade 5 typical band 830L - 1010L",
-   "verified_by": "rl",
-   "verified_on": "2026-05-16",
-   "inputs": {
-    "grade": "5"
-   },
-   "outputs": {}
-  },
-  {
-   "tile_id": "standards-based-grade",
-   "source_publisher": "Marzano + Heflebower (2014); Achieve the Core (public)",
-   "source_title": "Weighted overall mastery from per-standard levels and priority",
-   "source_edition_or_year": "Current",
-   "source_section_or_page": "Worked example: 4 standards (4 major / 3 major / 3 supporting / 2 additional) -> overall 3.222, letter B",
-   "verified_by": "rl",
-   "verified_on": "2026-05-16",
-   "inputs": {
-    "rows": "5.NBT.A.1 4 major\n5.NBT.A.2 3 major\n5.NBT.B.5 3 supporting\n5.NBT.B.6 2 additional"
-   },
-   "outputs": {
-    "overall_mastery": {
-     "value": 3.222,
-     "tolerance": {
-      "abs": 0.005
-     }
-    },
-    "letter_equivalent": {
-     "value": "B",
-     "tolerance": {
-      "abs": 0
-     }
-    },
-    "standards_count": {
-     "value": 4,
-     "tolerance": {
-      "abs": 0
-     }
-    }
-   }
-  },
-  {
-   "tile_id": "bell-curve-zscore",
-   "source_publisher": "Abramowitz + Stegun (AMS 55, 1965), formula 26.2.17 (public domain)",
-   "source_title": "z-score and percentile from raw / mean / sd; curve letter band",
-   "source_edition_or_year": "AMS 55 §26.2 (1965)",
-   "source_section_or_page": "z = (85 - 75)/10 = 1.0; percentile ~ 84.13%; band: A",
-   "verified_by": "rl",
-   "verified_on": "2026-05-16",
-   "inputs": {
-    "raw_score": 85,
-    "mean": 75,
-    "sd": 10
-   },
-   "outputs": {
-    "z_score": {
-     "value": 1,
-     "tolerance": {
-      "abs": 1e-09
-     }
-    },
-    "percentile": {
-     "value": 84.13,
-     "tolerance": {
-      "abs": 0.01
-     }
-    },
-    "curve_letter": {
-     "value": "A",
-     "tolerance": {
-      "abs": 0
-     }
-    }
-   }
-  },
-  {
    "tile_id": "alternate-readability",
    "source_publisher": "McLaughlin (1969) / Coleman + Liau (1975) / Gunning (1952) / Smith + Senter (1967)",
    "source_title": "SMOG / Coleman-Liau / Gunning Fog / ARI readability formulas",
@@ -16126,32 +15945,6 @@
      "value": 1.83,
      "tolerance": {
       "abs": 0.001
-     }
-    }
-   }
-  },
-  {
-   "tile_id": "readability",
-   "source_publisher": "Kincaid et al. (1975); Flesch (1948); both public-domain U.S. government / journal publications",
-   "source_title": "Flesch-Kincaid Grade Level + Flesch Reading Ease; deterministic syllable counter",
-   "source_edition_or_year": "Naval Technical Training Command Research Branch Report 8-75 (1975) / J. Applied Psychology 32:3 (1948)",
-   "source_section_or_page": "7-sentence 64-word example paragraph from the renderer's attachExampleButton; it computes FKGL ~7.9 and FRE ~54.8 (108 syllables); this row checks the sentence and word counts only, not either score, so the ~5 percent syllable-counter variance does not reach it.",
-   "verified_by": "rl",
-   "verified_on": "2026-05-12",
-   "inputs": {
-    "text": "The quick brown fox jumps over the lazy dog. This sentence contains words of varying length. Some are short. Others are considerably longer. The readability formulas were developed for the United States Navy by Kincaid and colleagues in 1975. Their goal was to estimate the grade level needed to read a passage of running prose. The formulas remain widely used today by educators and writers."
-   },
-   "outputs": {
-    "sentences": {
-     "value": 7,
-     "tolerance": {
-      "abs": 0
-     }
-    },
-    "words": {
-     "value": 66,
-     "tolerance": {
-      "abs": 3
      }
     }
    }
@@ -24567,70 +24360,6 @@
      "value": 22000,
      "tolerance": {
       "abs": 1
-     }
-    }
-   }
-  },
-  {
-   "tile_id": "final-grade-needed",
-   "source_publisher": "Weighted-average syllabus arithmetic",
-   "source_title": "needed = (target - current*(1-w_f))/w_f",
-   "source_edition_or_year": "public algebra",
-   "source_section_or_page": "current 88%, final weight 25%, target 90% -> 96% needed",
-   "verified_by": "rl",
-   "verified_on": "2026-06-06",
-   "inputs": {
-    "current_pct": 88,
-    "final_weight_pct": 25,
-    "target_pct": 90
-   },
-   "outputs": {
-    "needed_pct": {
-     "value": 96,
-     "tolerance": {
-      "abs": 0.01
-     }
-    },
-    "max_pct": {
-     "value": 91,
-     "tolerance": {
-      "abs": 0.01
-     }
-    }
-   }
-  },
-  {
-   "tile_id": "category-weighted-grade",
-   "source_publisher": "Weighted-mean arithmetic + standard US letter bands",
-   "source_title": "overall = sum(cat% * weight) / sum(weight)",
-   "source_edition_or_year": "public algebra",
-   "source_section_or_page": "HW 92% @20%, Quiz 85% @30%, Final 78% @50% -> 82.9% (B)",
-   "verified_by": "rl",
-   "verified_on": "2026-06-06",
-   "inputs": {
-    "categories": [
-     {
-      "earned": 92,
-      "possible": 100,
-      "weight": 20
-     },
-     {
-      "earned": 85,
-      "possible": 100,
-      "weight": 30
-     },
-     {
-      "earned": 78,
-      "possible": 100,
-      "weight": 50
-     }
-    ]
-   },
-   "outputs": {
-    "overall_pct": {
-     "value": 82.9,
-     "tolerance": {
-      "abs": 0.05
      }
     }
    }
@@ -115375,50 +115104,6 @@
    }
   },
   {
-   "tile_id": "turkey-thaw-time",
-   "source_publisher": "USDA Food Safety and Inspection Service",
-   "source_title": "The Big Thaw: Safe Defrosting Methods; Let's Talk Turkey",
-   "source_edition_or_year": "2024",
-   "source_section_or_page": "Refrigerator thawing, about 24 hours per 4 to 5 pounds: a 20 lb turkey takes 20/5 = 4 to 20/4 = 5 days (120 hr); cold water, about 30 minutes per pound: 20 x 0.5 = 10 hr",
-   "verified_by": "rl",
-   "verified_on": "2026-12-08",
-   "inputs": {
-    "weight_lb": 20
-   },
-   "outputs": {
-    "fridge_days_low": {
-     "value": 4,
-     "tolerance": {
-      "abs": 1e-09
-     }
-    },
-    "fridge_days_high": {
-     "value": 5,
-     "tolerance": {
-      "abs": 1e-09
-     }
-    },
-    "fridge_hours": {
-     "value": 120,
-     "tolerance": {
-      "abs": 1e-09
-     }
-    },
-    "plan_days": {
-     "value": 5,
-     "tolerance": {
-      "abs": 1e-09
-     }
-    },
-    "cold_water_hours": {
-     "value": 10,
-     "tolerance": {
-      "abs": 1e-09
-     }
-    }
-   }
-  },
-  {
    "tile_id": "solar-panels-for-battery",
    "source_publisher": "IEEE",
    "source_title": "IEEE 1562, Guide for Array and Battery Sizing in Stand-Alone Photovoltaic Systems",
@@ -115642,48 +115327,6 @@
      "value": 6,
      "tolerance": {
       "abs": 0
-     }
-    }
-   }
-  },
-  {
-   "tile_id": "aquarium-volume",
-   "source_publisher": "first-principles (231 cu in per US gallon; 8.34 lb/gal water; glass 156 lb/cu ft)",
-   "source_title": "aquarium water volume and filled weight",
-   "source_edition_or_year": "volume arithmetic",
-   "source_section_or_page": "48 x 13 x 21 in, 1/4 in glass, 1 in gap: 47.5 x 12.5 x 19.75 / 231 = 50.76 gal; nominal 56.73 gal; glass 783.69 cu in = 70.75 lb; filled 494.12 lb",
-   "verified_by": "rl",
-   "verified_on": "2026-12-08",
-   "inputs": {
-    "length_in": 48,
-    "width_in": 13,
-    "height_in": 21,
-    "glass_thickness_in": 0.25,
-    "freeboard_in": 1
-   },
-   "outputs": {
-    "gallons": {
-     "value": 50.7643,
-     "tolerance": {
-      "abs": 0.001
-     }
-    },
-    "nominal_gallons": {
-     "value": 56.7273,
-     "tolerance": {
-      "abs": 0.001
-     }
-    },
-    "glass_lb": {
-     "value": 70.7496,
-     "tolerance": {
-      "abs": 0.001
-     }
-    },
-    "filled_lb": {
-     "value": 494.1242,
-     "tolerance": {
-      "abs": 0.01
      }
     }
    }
@@ -167174,34 +166817,6 @@
      "value": 0.01,
      "tolerance": {
       "abs": 1e-05
-     }
-    }
-   }
-  },
-  {
-   "tile_id": "recipe-scale",
-   "source_publisher": "Institute of Child Nutrition (USDA-funded, University of Mississippi)",
-   "source_title": "CACFP iTrain Simple Lesson Plan: Adjusting Standardized Recipes",
-   "source_edition_or_year": "2021 (PDF created 2021-11-02)",
-   "source_section_or_page": "PDF p. 7 (script) and p. 10 handout 'Example 1: Increasing a recipe from 25 servings to 35 servings': '35 / 25 = 1.4 ... 3 cups X 1.4 = 4.2 cups' (then rounded to 4 1/4 cups for measuring). Tile factor 1.4 exact; scaled row 4.2 cups (array output, not fixture-checked).",
-   "verified_by": "rl",
-   "verified_on": "2026-10-03",
-   "inputs": {
-    "rows": [
-     {
-      "ingredient": "tomatoes",
-      "quantity": 3,
-      "unit": "cup"
-     }
-    ],
-    "original_yield": 25,
-    "target_yield": 35
-   },
-   "outputs": {
-    "factor": {
-     "value": 1.4,
-     "tolerance": {
-      "abs": 0.0001
      }
     }
    }

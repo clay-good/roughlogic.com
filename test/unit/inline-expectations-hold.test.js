@@ -20,7 +20,7 @@
 // `computeAlternateReadability` both return `sentences`), and matching on
 // shared fixture inputs collapses on the reference tiles, which all take `{}`.
 // So this gate uses the one exact rule, `fooExample` -> `computeFoo`, plus a
-// recorded exception table for the 35 it cannot reach -- taken from the
+// recorded exception table for the 33 it cannot reach -- taken from the
 // per-module test that already imports both and calls them together, and from
 // compute-map.js for three whose names differ by an acronym's case
 // (computeGFCIReference) or a suffix. Every claim is now read and enforced, and
@@ -144,7 +144,7 @@ test("every inline expected / expectedRange this gate can reach holds", async ()
       if (NEEDS_A_SHARD.has(name)) continue;
       examples++;
 
-      // The exact rule, then the recorded exception for the 35 that break it.
+      // The exact rule, then the recorded exception for the 33 that break it.
       // No fuzzy relaxation: a near-miss picks a sibling.
       const base = name.replace(/Example$/, "");
       let fnName = "compute" + base[0].toUpperCase() + base.slice(1);
@@ -184,7 +184,8 @@ test("every inline expected / expectedRange this gate can reach holds", async ()
     }
   }
 
-  assert.ok(examples > 150, `only ${examples} examples carried an inline expectation; did the shape change?`);
+  // A sanity floor, not a ratchet: 149 since spec-v2056 cut eleven tiles.
+  assert.ok(examples > 140, `only ${examples} examples carried an inline expectation; did the shape change?`);
   assert.deepEqual(violated, [], "an inline expectation its own compute does not satisfy");
   // THE SHAPE ZOO IS CLOSED. These declarations were in twelve ad-hoc shapes,
   // because nothing had ever read them generically. Eight examples carried the
@@ -192,8 +193,6 @@ test("every inline expected / expectedRange this gate can reach holds", async ()
   // conventions above rather than parsed around:
   //
   //   tipOutExample            A / B / C      -> splits.N.name + splits.N.share
-  //   lexileBandExample        selected_typical -> "selected.typical"
-  //   readabilityExample       fkgl_* / fre_* -> the real output names
   //   statisticsExample        sd_sample_value -> sd_sample_approx
   //   wireAmpacityExample      bare { min, max } -> { ampacity_A: { ... } }
   //   inspectionChecklistExample  count       -> trades_key_count
@@ -208,7 +207,7 @@ test("every inline expected / expectedRange this gate can reach holds", async ()
   // Held at zero: a thirteenth shape is a failure here, not a silent skip.
   assert.equal(unreadable.length, 0, `an inline expectation this schema cannot read -- translate it to a documented convention rather than widening the parser:\n${unreadable.join("\n")}`);
   // Both counts are now ZERO: every inline expectation on every worked example
-  // is read and enforced. The 35 the naming rule could not reach are paired in
+  // is read and enforced. The 33 the naming rule could not reach are paired in
   // test/fixtures/example-compute-exceptions.js, each row taken from where the
   // repo already records the pairing rather than guessed. None of their claims
   // failed once reached, which is a clean result for the per-module tests that

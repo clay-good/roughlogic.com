@@ -1,5 +1,7 @@
 # roughlogic.com Specification v12 - Profession Expansion, UI/UX Hardening, and Data-Refresh Automation
 
+> **Later cut by `spec-v2056` (not a trade): `readability`, `gpa-calculator`, `lexile-band`, `standards-based-grade`.**
+>
 > **Implementation status (drafted 2026-05-12, landed 2026-05-16, status confirmed 2026-05-17): landed.** v12 is the
 > largest expansion since v5 by tile count and the first since v9 by
 > spec scope. It introduces five new groups (U Veterinary, V EMS /

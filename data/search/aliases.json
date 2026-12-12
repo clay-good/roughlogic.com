@@ -3439,36 +3439,6 @@
    "kind": "adjacent"
   },
   {
-   "term": "final grade needed",
-   "target": "final-grade-needed",
-   "kind": "industry"
-  },
-  {
-   "term": "what do i need on the final",
-   "target": "final-grade-needed",
-   "kind": "redirect"
-  },
-  {
-   "term": "grade calculator final",
-   "target": "final-grade-needed",
-   "kind": "adjacent"
-  },
-  {
-   "term": "weighted grade",
-   "target": "category-weighted-grade",
-   "kind": "industry"
-  },
-  {
-   "term": "category grade",
-   "target": "category-weighted-grade",
-   "kind": "redirect"
-  },
-  {
-   "term": "course grade calculator",
-   "target": "category-weighted-grade",
-   "kind": "adjacent"
-  },
-  {
    "term": "t-test",
    "target": "two-sample-t-test",
    "kind": "industry"
@@ -9654,46 +9624,6 @@
    "kind": "question"
   },
   {
-   "term": "turkey thaw time",
-   "target": "turkey-thaw-time",
-   "kind": "question"
-  },
-  {
-   "term": "thaw a turkey",
-   "target": "turkey-thaw-time",
-   "kind": "question"
-  },
-  {
-   "term": "defrost a turkey",
-   "target": "turkey-thaw-time",
-   "kind": "question"
-  },
-  {
-   "term": "how long to defrost a turkey",
-   "target": "turkey-thaw-time",
-   "kind": "question"
-  },
-  {
-   "term": "thawing a turkey",
-   "target": "turkey-thaw-time",
-   "kind": "question"
-  },
-  {
-   "term": "turkey in cold water",
-   "target": "turkey-thaw-time",
-   "kind": "question"
-  },
-  {
-   "term": "thaw turkey in the fridge",
-   "target": "turkey-thaw-time",
-   "kind": "question"
-  },
-  {
-   "term": "pound turkey to thaw",
-   "target": "turkey-thaw-time",
-   "kind": "question"
-  },
-  {
    "term": "how much salt to raise",
    "target": "pool-salt-dose",
    "kind": "question"
@@ -10641,26 +10571,6 @@
   {
    "term": "what size battery cable for my car",
    "target": "lv-dc-drop",
-   "kind": "question"
-  },
-  {
-   "term": "how many gallons in my fish tank",
-   "target": "aquarium-volume",
-   "kind": "question"
-  },
-  {
-   "term": "how many gallons is my aquarium",
-   "target": "aquarium-volume",
-   "kind": "question"
-  },
-  {
-   "term": "aquarium gallons calculator",
-   "target": "aquarium-volume",
-   "kind": "question"
-  },
-  {
-   "term": "how much does a full aquarium weigh",
-   "target": "aquarium-volume",
    "kind": "question"
   },
   {
@@ -13266,21 +13176,6 @@
   {
    "term": "optical density cells",
    "target": "od600-cell-count",
-   "kind": "adjacent"
-  },
-  {
-   "term": "grade curve",
-   "target": "curve-grade-scaler",
-   "kind": "industry"
-  },
-  {
-   "term": "curve grades",
-   "target": "curve-grade-scaler",
-   "kind": "redirect"
-  },
-  {
-   "term": "square root curve",
-   "target": "curve-grade-scaler",
    "kind": "adjacent"
   },
   {
@@ -41664,61 +41559,6 @@
    "kind": "question"
   },
   {
-   "term": "scale a recipe from 4 to 10 servings",
-   "target": "recipe-scale",
-   "kind": "question"
-  },
-  {
-   "term": "double a recipe measurements",
-   "target": "recipe-scale",
-   "kind": "question"
-  },
-  {
-   "term": "convert recipe cups to grams",
-   "target": "recipe-scale",
-   "kind": "question"
-  },
-  {
-   "term": "batch up a recipe for 50 portions",
-   "target": "recipe-scale",
-   "kind": "question"
-  },
-  {
-   "term": "how much flour if i triple the recipe",
-   "target": "recipe-scale",
-   "kind": "question"
-  },
-  {
-   "term": "recipe conversion factor for servings",
-   "target": "recipe-scale",
-   "kind": "question"
-  },
-  {
-   "term": "half a recipe with odd measurements",
-   "target": "recipe-scale",
-   "kind": "question"
-  },
-  {
-   "term": "scale ingredients by batch size",
-   "target": "recipe-scale",
-   "kind": "question"
-  },
-  {
-   "term": "grams instead of cups when scaling a recipe",
-   "target": "recipe-scale",
-   "kind": "question"
-  },
-  {
-   "term": "resize a recipe for a bigger pan",
-   "target": "recipe-scale",
-   "kind": "question"
-  },
-  {
-   "term": "multiply recipe ingredients",
-   "target": "recipe-scale",
-   "kind": "question"
-  },
-  {
    "term": "edible portion cost per pound",
    "target": "yield-ep",
    "kind": "question"
@@ -42291,66 +42131,6 @@
   {
    "term": "income needed to pass debt ratio",
    "target": "dti",
-   "kind": "question"
-  },
-  {
-   "term": "what grade level is my writing",
-   "target": "readability",
-   "kind": "question"
-  },
-  {
-   "term": "how hard is this text to read",
-   "target": "readability",
-   "kind": "question"
-  },
-  {
-   "term": "reading ease score for a paragraph",
-   "target": "readability",
-   "kind": "question"
-  },
-  {
-   "term": "how many words per sentence in my document",
-   "target": "readability",
-   "kind": "question"
-  },
-  {
-   "term": "count syllables and sentences in text",
-   "target": "readability",
-   "kind": "question"
-  },
-  {
-   "term": "what reading grade for a safety sheet",
-   "target": "readability",
-   "kind": "question"
-  },
-  {
-   "term": "is my manual written too high a grade",
-   "target": "readability",
-   "kind": "question"
-  },
-  {
-   "term": "how to check reading level of a document",
-   "target": "readability",
-   "kind": "question"
-  },
-  {
-   "term": "flesch grade level of my text",
-   "target": "readability",
-   "kind": "question"
-  },
-  {
-   "term": "what school grade can read this passage",
-   "target": "readability",
-   "kind": "question"
-  },
-  {
-   "term": "reading level score for a handout",
-   "target": "readability",
-   "kind": "question"
-  },
-  {
-   "term": "how readable is my instructions text",
-   "target": "readability",
    "kind": "question"
   },
   {
@@ -97419,61 +97199,6 @@
    "kind": "question"
   },
   {
-   "term": "grade point average from letter grades and credits",
-   "target": "gpa-calculator",
-   "kind": "question"
-  },
-  {
-   "term": "weighted gpa with ap and honors",
-   "target": "gpa-calculator",
-   "kind": "question"
-  },
-  {
-   "term": "unweighted 4.0 scale average",
-   "target": "gpa-calculator",
-   "kind": "question"
-  },
-  {
-   "term": "5.0 scale gpa with honors bump",
-   "target": "gpa-calculator",
-   "kind": "question"
-  },
-  {
-   "term": "compute my semester gpa",
-   "target": "gpa-calculator",
-   "kind": "question"
-  },
-  {
-   "term": "ap bonus points on gpa",
-   "target": "gpa-calculator",
-   "kind": "question"
-  },
-  {
-   "term": "credit hour weighted grade average",
-   "target": "gpa-calculator",
-   "kind": "question"
-  },
-  {
-   "term": "cumulative gpa from courses",
-   "target": "gpa-calculator",
-   "kind": "question"
-  },
-  {
-   "term": "honors half point gpa boost",
-   "target": "gpa-calculator",
-   "kind": "question"
-  },
-  {
-   "term": "letter grades to grade point average",
-   "target": "gpa-calculator",
-   "kind": "question"
-  },
-  {
-   "term": "gpa across all my classes",
-   "target": "gpa-calculator",
-   "kind": "question"
-  },
-  {
    "term": "sample size for a margin of error",
    "target": "sample-size-for-margin",
    "kind": "question"
@@ -97606,171 +97331,6 @@
   {
    "term": "two by two linear solve",
    "target": "linear-system-2x2",
-   "kind": "question"
-  },
-  {
-   "term": "lexile range for a grade level",
-   "target": "lexile-band",
-   "kind": "question"
-  },
-  {
-   "term": "reading level target by grade",
-   "target": "lexile-band",
-   "kind": "question"
-  },
-  {
-   "term": "ccss stretch lexile band",
-   "target": "lexile-band",
-   "kind": "question"
-  },
-  {
-   "term": "what lexile should a fifth grader read",
-   "target": "lexile-band",
-   "kind": "question"
-  },
-  {
-   "term": "grade to lexile score range",
-   "target": "lexile-band",
-   "kind": "question"
-  },
-  {
-   "term": "text complexity band by grade",
-   "target": "lexile-band",
-   "kind": "question"
-  },
-  {
-   "term": "lexile targets kindergarten to twelfth",
-   "target": "lexile-band",
-   "kind": "question"
-  },
-  {
-   "term": "appropriate lexile for a grade",
-   "target": "lexile-band",
-   "kind": "question"
-  },
-  {
-   "term": "reading measure target range",
-   "target": "lexile-band",
-   "kind": "question"
-  },
-  {
-   "term": "stretch band lexile by grade",
-   "target": "lexile-band",
-   "kind": "question"
-  },
-  {
-   "term": "grade level reading lexile goal",
-   "target": "lexile-band",
-   "kind": "question"
-  },
-  {
-   "term": "overall mastery from standard levels",
-   "target": "standards-based-grade",
-   "kind": "question"
-  },
-  {
-   "term": "convert 1 to 4 proficiency to a letter",
-   "target": "standards-based-grade",
-   "kind": "question"
-  },
-  {
-   "term": "weighted mastery across standards",
-   "target": "standards-based-grade",
-   "kind": "question"
-  },
-  {
-   "term": "priority standards major supporting additional",
-   "target": "standards-based-grade",
-   "kind": "question"
-  },
-  {
-   "term": "standards based letter equivalent",
-   "target": "standards-based-grade",
-   "kind": "question"
-  },
-  {
-   "term": "proficiency scale to a grade",
-   "target": "standards-based-grade",
-   "kind": "question"
-  },
-  {
-   "term": "mastery level 3 means what letter",
-   "target": "standards-based-grade",
-   "kind": "question"
-  },
-  {
-   "term": "roll up per standard scores",
-   "target": "standards-based-grade",
-   "kind": "question"
-  },
-  {
-   "term": "nwea mastery conversion to grade",
-   "target": "standards-based-grade",
-   "kind": "question"
-  },
-  {
-   "term": "proficiency levels averaged to a mark",
-   "target": "standards-based-grade",
-   "kind": "question"
-  },
-  {
-   "term": "standard by standard grade rollup",
-   "target": "standards-based-grade",
-   "kind": "question"
-  },
-  {
-   "term": "z score from mean and standard deviation",
-   "target": "bell-curve-zscore",
-   "kind": "question"
-  },
-  {
-   "term": "percentile from a standard normal",
-   "target": "bell-curve-zscore",
-   "kind": "question"
-  },
-  {
-   "term": "how many standard deviations above the mean",
-   "target": "bell-curve-zscore",
-   "kind": "question"
-  },
-  {
-   "term": "curve a raw score to a letter",
-   "target": "bell-curve-zscore",
-   "kind": "question"
-  },
-  {
-   "term": "68 95 99.7 grade bands",
-   "target": "bell-curve-zscore",
-   "kind": "question"
-  },
-  {
-   "term": "normal distribution percentile of a value",
-   "target": "bell-curve-zscore",
-   "kind": "question"
-  },
-  {
-   "term": "z equals x minus mu over sigma",
-   "target": "bell-curve-zscore",
-   "kind": "question"
-  },
-  {
-   "term": "where a score falls on the bell curve",
-   "target": "bell-curve-zscore",
-   "kind": "question"
-  },
-  {
-   "term": "percentile rank normal curve",
-   "target": "bell-curve-zscore",
-   "kind": "question"
-  },
-  {
-   "term": "standard normal probability below a value",
-   "target": "bell-curve-zscore",
-   "kind": "question"
-  },
-  {
-   "term": "curve grade from z score",
-   "target": "bell-curve-zscore",
    "kind": "question"
   },
   {
@@ -98031,166 +97591,6 @@
   {
    "term": "predict from a fitted line",
    "target": "linear-regression",
-   "kind": "question"
-  },
-  {
-   "term": "add points to everyone grade curve",
-   "target": "curve-grade-scaler",
-   "kind": "question"
-  },
-  {
-   "term": "square root curve on test scores",
-   "target": "curve-grade-scaler",
-   "kind": "question"
-  },
-  {
-   "term": "rescale class to a target average",
-   "target": "curve-grade-scaler",
-   "kind": "question"
-  },
-  {
-   "term": "flat bump to all grades",
-   "target": "curve-grade-scaler",
-   "kind": "question"
-  },
-  {
-   "term": "curve scores up to a mean",
-   "target": "curve-grade-scaler",
-   "kind": "question"
-  },
-  {
-   "term": "linear rescale grade curve",
-   "target": "curve-grade-scaler",
-   "kind": "question"
-  },
-  {
-   "term": "boost a class grade distribution",
-   "target": "curve-grade-scaler",
-   "kind": "question"
-  },
-  {
-   "term": "sqrt curve raw scores",
-   "target": "curve-grade-scaler",
-   "kind": "question"
-  },
-  {
-   "term": "shift grades to hit a target mean",
-   "target": "curve-grade-scaler",
-   "kind": "question"
-  },
-  {
-   "term": "apply a curve to exam scores",
-   "target": "curve-grade-scaler",
-   "kind": "question"
-  },
-  {
-   "term": "flat add versus square root curve",
-   "target": "curve-grade-scaler",
-   "kind": "question"
-  },
-  {
-   "term": "score i need on the final to pass",
-   "target": "final-grade-needed",
-   "kind": "question"
-  },
-  {
-   "term": "what final exam grade for an a in the class",
-   "target": "final-grade-needed",
-   "kind": "question"
-  },
-  {
-   "term": "minimum final to reach a target grade",
-   "target": "final-grade-needed",
-   "kind": "question"
-  },
-  {
-   "term": "highest course grade i can still earn",
-   "target": "final-grade-needed",
-   "kind": "question"
-  },
-  {
-   "term": "grade needed on the last exam",
-   "target": "final-grade-needed",
-   "kind": "question"
-  },
-  {
-   "term": "final weight to hit my goal grade",
-   "target": "final-grade-needed",
-   "kind": "question"
-  },
-  {
-   "term": "can i still get a b after this test",
-   "target": "final-grade-needed",
-   "kind": "question"
-  },
-  {
-   "term": "required final score for a c",
-   "target": "final-grade-needed",
-   "kind": "question"
-  },
-  {
-   "term": "target course grade from remaining final",
-   "target": "final-grade-needed",
-   "kind": "question"
-  },
-  {
-   "term": "worst case course grade after the final",
-   "target": "final-grade-needed",
-   "kind": "question"
-  },
-  {
-   "term": "course grade from weighted categories",
-   "target": "category-weighted-grade",
-   "kind": "question"
-  },
-  {
-   "term": "homework tests quizzes weighted average",
-   "target": "category-weighted-grade",
-   "kind": "question"
-  },
-  {
-   "term": "overall percent from category weights",
-   "target": "category-weighted-grade",
-   "kind": "question"
-  },
-  {
-   "term": "letter grade partway through the term",
-   "target": "category-weighted-grade",
-   "kind": "question"
-  },
-  {
-   "term": "grade with categories worth different percents",
-   "target": "category-weighted-grade",
-   "kind": "question"
-  },
-  {
-   "term": "weight each category into a final mark",
-   "target": "category-weighted-grade",
-   "kind": "question"
-  },
-  {
-   "term": "current grade normalized by weights",
-   "target": "category-weighted-grade",
-   "kind": "question"
-  },
-  {
-   "term": "class percentage from weighted buckets",
-   "target": "category-weighted-grade",
-   "kind": "question"
-  },
-  {
-   "term": "combine graded categories into a grade",
-   "target": "category-weighted-grade",
-   "kind": "question"
-  },
-  {
-   "term": "syllabus weighted grade so far",
-   "target": "category-weighted-grade",
-   "kind": "question"
-  },
-  {
-   "term": "category percent times weight total",
-   "target": "category-weighted-grade",
    "kind": "question"
   },
   {
@@ -109697,11 +109097,6 @@
    "term": "refrigerated thawing",
    "target": "thaw-time",
    "kind": "industry"
-  },
-  {
-   "term": "how long to thaw a turkey",
-   "target": "turkey-thaw-time",
-   "kind": "question"
   },
   {
    "term": "walk in thaw time",

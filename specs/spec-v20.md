@@ -4,7 +4,8 @@
 > `federal-post-judgment-interest`, `lease-rent-proration`, `vet-body-surface-area`,
 > `vet-corrected-reticulocyte`, `vet-fluid-deficit`, `vet-anion-gap`, `cockcroft-gault-crcl`,
 > `winters-expected-pco2`, `aa-gradient`, `fena`, `isa-temp-correction`, `weight-shift-cg`, and
-> `landing-takeoff-da-correction`.**
+> `landing-takeoff-da-correction`; and later cut by `spec-v2056` (not a trade):
+> `final-grade-needed` and `category-weighted-grade`.**
 > All **55 new tiles** have landed and the catalog advanced **460 → 515**.
 > v20 is the third of the three-spec set (v18 hardening, v19 citation
 > integrity, v20 expansion). It inherits everything from spec.md through

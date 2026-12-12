@@ -110,27 +110,7 @@ export const CITATIONS = {
 
 
 
-  "final-grade-needed": {
-    formula: "needed = (target - current*(1 - w_f)) / w_f, w_f = final_weight/100; max = current*(1-w_f) + 100*w_f; min = current*(1-w_f).",
-    edition: "Standard weighted-average arithmetic (the common syllabus weighted-category convention); the instructor's gradebook governs, by name.",
-    freeAccess: "Pure public algebra.",
-    governance: GOVERNANCE.general,
-    editionNote: "Needed above 100% is not achievable with a perfect final; needed below 0 means the target is already secured (clamped to 0).",
-    assumptions: [
-      { name: "Weighted average", value: "the final and the graded-so-far portion combine by weight", source: "syllabus convention" },
-    ],
-  },
 
-  "category-weighted-grade": {
-    formula: "category% = earned/possible*100; overall = sum(category% * weight) / sum(weight). Letter bands A >= 90, B >= 80, C >= 70, D >= 60.",
-    edition: "Pure weighted-mean arithmetic; standard US letter bands, by name; the instructor's gradebook governs.",
-    freeAccess: "Pure public algebra; bands vary by school.",
-    governance: GOVERNANCE.general,
-    editionNote: "Normalizing by the sum of weights handles a partially-complete term; a category with possible = 0 is excluded.",
-    assumptions: [
-      { name: "Letter bands", value: "A >= 90, B >= 80, C >= 70, D >= 60 (standard US)", source: "common gradebook" },
-    ],
-  },
 
   "two-sample-t-test": {
     formula: "t = (m1-m2)/sqrt(s1^2/n1 + s2^2/n2); Welch df = (s1^2/n1 + s2^2/n2)^2 / [ (s1^2/n1)^2/(n1-1) + (s2^2/n2)^2/(n2-1) ]; p from the Student-t CDF.",
@@ -3445,16 +3425,6 @@ export const CITATIONS = {
     ],
   },
 
-  "curve-grade-scaler": {
-    formula: "Flat: new = raw + k. Square-root: new = 10 * sqrt(raw). Linear rescale: a = (100 - target)/(100 - mean), b = 100(1 - a), new = raw*a + b (class mean -> target, 100 anchored at 100). All clamped to [0, 100].",
-    edition: "Standard psychometric score-scaling methods (flat, square-root, linear rescale), by practice.",
-    freeAccess: "Public; the scaling formulas are standard classroom and psychometric practice.",
-    governance: GOVERNANCE.education,
-    editionNote: "Single-edition (standard grade-curve transforms; estimate only - the instructor's gradebook and academic-integrity policy govern final grades).",
-    assumptions: [
-      { name: "Clamp", value: "the curved score is clamped to [0, 100]; the square-root curve only raises scores below 100", source: "score-scaling practice" },
-    ],
-  },
 
   // ---- v23 Part II batch 2 (15 new tiles) ----
 
@@ -5596,17 +5566,6 @@ export const CITATIONS = {
   // variant from spec §2.5 applies: "The thermometer on the food is the
   // verdict. Local health department governs."
 
-  "recipe-scale": {
-    formula: "Linear scaling of every ingredient by factor = target_yield / original_yield. A gram weight for every cup measure of a listed ingredient and for any fractional egg, via USDA FoodData Central reference weights (flour ~ 125 g/cup, sugar ~ 200 g/cup, butter ~ 227 g/cup, etc.).",
-    edition: "USDA FoodData Central, accessed " + "at build time" + ".",
-    freeAccess: "Free at fdc.nal.usda.gov.",
-    governance: GOVERNANCE.food,
-    editionNote: "Single-edition (USDA FoodData Central reference weights; semi-annual recheck).",
-    assumptions: [
-      { name: "Reference-weight table", value: "USDA FoodData Central 'Foundation Foods' density entries", source: "USDA FoodData Central" },
-      { name: "Egg weight", value: "50 g per large egg (USDA)", source: "USDA grading standards for shell eggs" },
-    ],
-  },
   "as-purchased-quantity": {
     formula: "ap_quantity = ep_quantity_needed / (yield_pct / 100); ap_units = purchase_unit_size > 0 ? ap_quantity / purchase_unit_size : n/a (purchase_unit_size in the EP unit, lb or each).",
     edition: "As-purchased quantity from edible-portion needed (standard culinary math; CIA The Professional Chef; Labensky, On Cooking; ServSafe), by name; the actual yield varies with grade, season, and trimming, so a yield test on the real product governs.",
@@ -5665,17 +5624,6 @@ export const CITATIONS = {
       { name: "Unfrozen conductivity", value: "conduction is through the THAWED outer layer, whose k is roughly a third of the frozen value", source: "food refrigeration practice" },
       { name: "Permitted methods", value: "FDA Food Code section 3-501.13: refrigeration at 41 F or below; running water at 70 F or below reaching 41 F within four hours; microwave immediately followed by cooking; or as part of cooking", source: "FDA Food Code section 3-501.13" },
       { name: "Cross-check", value: "USDA rule of thumb, roughly 24 hours of refrigerator thawing per 4 to 5 pounds", source: "USDA Food Safety and Inspection Service" },
-    ],
-  },
-  "turkey-thaw-time": {
-    formula: "fridge_days = weight_lb / 5 to weight_lb / 4 (24 hours per 4 to 5 lb); plan_days = ceil(weight_lb / 4); cold_water_hours = weight_lb x 0.5 (30 minutes per lb).",
-    edition: "USDA Food Safety and Inspection Service consumer thawing guidance (The Big Thaw; Let's Talk Turkey), by name: refrigerator thawing at 40 F or below and cold-water thawing with the water changed every 30 minutes.",
-    freeAccess: "The FSIS guidance is free on fsis.usda.gov and is cited by name, not mirrored. The turkey's weight is the user's value.",
-    governance: GOVERNANCE.food,
-    editionNote: "A rule of thumb for a whole turkey, not a heat-transfer model: a large or tightly packed bird, or a refrigerator warmer than 40 F, can take longer. The Refrigerated Thawing Time calculator runs Plank's equation for a product of known size and properties. Older FSIS material gave 24 hours per 5 pounds; the current guidance is 4 to 5 pounds.",
-    assumptions: [
-      { name: "Refrigerator thawing", value: "about 24 hours for every 4 to 5 pounds, at 40 F or below; keeps 1 to 2 more days once thawed", source: "USDA FSIS" },
-      { name: "Cold-water thawing", value: "about 30 minutes per pound, in leak-proof wrapping, the water changed every 30 minutes, then cooked immediately", source: "USDA FSIS" },
     ],
   },
   "fryer-oil-turnover": {
@@ -8258,19 +8206,6 @@ export const CITATIONS = {
   },
 
   // v12 Group Y: Educators / K-12.
-  "readability": {
-    formula: "Flesch-Kincaid Grade Level: 0.39 * (words/sentences) + 11.8 * (syllables/words) - 15.59. Flesch Reading Ease: 206.835 - 1.015 * (words/sentences) - 84.6 * (syllables/words).",
-    edition: "Kincaid, Fishburne, Rogers, and Chissom, 'Derivation of New Readability Formulas for Navy Enlisted Personnel,' Naval Technical Training Command Research Branch Report 8-75 (1975). Flesch, 'A New Readability Yardstick,' Journal of Applied Psychology 32:3 (1948).",
-    freeAccess: "Public-domain U.S. government publication. Free at dtic.mil (DTIC report search).",
-    governance: GOVERNANCE.education,
-    editionNote: "Formula is fixed by the 1975 / 1948 papers. The runtime's deterministic syllable counter (vowel-cluster heuristic with silent-e and -le adjustments) differs from a dictionary syllable count by roughly 5% on edge cases (proper nouns, technical jargon).",
-    assumptions: [
-      { name: "Sentence boundary", value: "split on a period / question mark / exclamation followed by whitespace", source: "convention; abbreviations like 'Mr.' will over-segment" },
-      { name: "Word boundary", value: "any maximal run of letters; apostrophes preserved internally", source: "convention" },
-      { name: "Syllable count", value: "vowel-cluster heuristic, floor of 1 per word", source: "deterministic approximation; differs from a dictionary count by ~5%" },
-      { name: "Validity range", value: "running prose of >= 50 words", source: "Kincaid 1975 Section 3 (shorter passages produce noisier scores)" },
-    ],
-  },
   "statistics-quickread": {
     formula: "Standard descriptive statistics. mean = sum / n; sample variance = sum((x_i - mean)^2) / (n-1); population variance = sum((x_i - mean)^2) / n; standard deviation = sqrt(variance).",
     edition: "Classical descriptive statistics; physical / mathematical fact. The sample-vs-population distinction is the Bessel-correction convention (Bessel 1838).",
@@ -8338,18 +8273,6 @@ export const CITATIONS = {
       { name: "Safe range", value: "absolute value below 2^53; larger numbers lose precision", source: "IEEE-754 limit" },
     ],
   },
-  "gpa-calculator": {
-    formula: "unweighted_gpa = sum(letter_points * credits) / sum(credits). weighted_gpa = sum((letter_points + track_bonus) * credits) / sum(credits). Letter points: A=4.0, A-=3.7, B+=3.3, B=3.0, B-=2.7, C+=2.3, C=2.0, C-=1.7, D+=1.3, D=1.0, D-=0.7, F=0. Track bonus: honors +0.5, AP / IB / dual-enrollment +1.0. Bonus applies to passing grades (D- or higher) per common registrar convention.",
-    edition: "Standard US 4.0 / 5.0 GPA scale. Letter-to-point mapping and track-bonus convention follow AACRAO (American Association of Collegiate Registrars and Admissions Officers) guidance.",
-    freeAccess: "Universal registrar convention; published in school-district handbooks and the AACRAO transcript guide. No code citation required.",
-    governance: GOVERNANCE.education,
-    editionNote: "Some districts use slightly different mappings (e.g., 4.3 for A+, no bonus on dual-enrollment courses, or +0.33 for honors). The school registrar governs final transcript GPA; this tile is a planning aid.",
-    assumptions: [
-      { name: "Bonus on passing only", value: "honors / AP +0.5 / +1.0 added only on D- or higher", source: "common-registrar convention" },
-      { name: "Letter set", value: "A through F with plus / minus modifiers; no A+ premium above 4.0", source: "AACRAO" },
-      { name: "Track names", value: "regular / honors / ap (covers IB / dual-enrollment via the ap weighting)", source: "convention" },
-    ],
-  },
   "confidence-interval": {
     formula: "Proportion: phat +/- z * sqrt(phat*(1-phat)/n). Mean: xbar +/- z * (sd / sqrt(n)). z critical values (two-tailed) from the standard normal: 80% = 1.2816, 90% = 1.6449, 95% = 1.9600, 98% = 2.3263, 99% = 2.5758.",
     edition: "Standard inferential statistics. Wald CI per Wald, Abraham, 'Tests of statistical hypotheses concerning several parameters when the number of observations is large,' Trans. Amer. Math. Soc. 54 (1943).",
@@ -8383,39 +8306,6 @@ export const CITATIONS = {
     assumptions: [
       { name: "Field", value: "real coefficients; complex coefficients are not supported", source: "scope" },
       { name: "Consistency check", value: "cross-multiplication form avoids division by zero (a1*c2 == a2*c1 and b1*c2 == b2*c1)", source: "standard equivalence test" },
-    ],
-  },
-  "lexile-band": {
-    formula: "Reference render: grade-to-Lexile bands (K, 1-12) with both the 'typical reader' midrange and the CCSS Appendix A stretch ranges.",
-    edition: "Supplemental Information for Appendix A of the CCSS: New Research on Text Complexity (2012), Figure 1, the stretch ranges (they replace the June 2010 Appendix A figure). State-DOE bulletins from Smarter Balanced / PARCC consortium states implementing the CCSS stretch alignment.",
-    freeAccess: "CCSS Appendix A free at corestandards.org. State bulletins free at the respective state-DOE sites.",
-    governance: GOVERNANCE.education,
-    editionNote: "'Lexile' is a registered trademark of MetaMetrics, Inc. The MetaMetrics measure itself is licensed; only the grade-to-band targets summarized from publicly published state-DOE guidance are bundled. The CCSS framework explicitly directs educators to combine quantitative (Lexile) with qualitative + reader-and-task analyses; this tile is one of three inputs to text selection.",
-    assumptions: [
-      { name: "Stretch alignment", value: "post-2012 CCSS stretch ranges (1185L at the top of grades 6-8, etc.); pre-2012 'typical reader' ranges are also surfaced", source: "CCSS Appendix A Supplement (2012), Figure 1" },
-      { name: "BR (Beginning Reader)", value: "Lexile assigns 'BR' below 0L for emergent readers; the tile labels K with BR through 230L", source: "MetaMetrics convention" },
-    ],
-  },
-  "standards-based-grade": {
-    formula: "Per row: parse '<standard> <level 1-4> [major|supporting|additional]'. priority weight: major=3, supporting=2, additional=1 (Achieve the Core focus guidance). overall = sum(level * weight) / sum(weight). Letter band: 3.5+ A; 3.0+ B; 2.5+ C; 2.0+ D; below D F.",
-    edition: "Marzano + Heflebower, 'A Handbook for Developing and Using Proficiency Scales' (2014). Achieve the Core 'focus by grade level' major / supporting / additional cluster guidance. AAS / NWEA published 4-point-to-letter conversion convention.",
-    freeAccess: "Achieve the Core focus documents free at achievethecore.org. NWEA published conversion table free at nwea.org.",
-    governance: GOVERNANCE.education,
-    editionNote: "Standards-based grading deliberately decouples mastery from points-out-of-100; the letter equivalent here is a translation aid for transcript reporting only. School district policy governs whether a letter equivalent is required and which conversion table is used.",
-    assumptions: [
-      { name: "Priority weights", value: "major=3, supporting=2, additional=1 per Achieve the Core focus guidance", source: "Achieve the Core convention" },
-      { name: "Letter conversion", value: "3.5+ A, 3.0+ B, 2.5+ C, 2.0+ D, <2.0 F", source: "AAS / NWEA convention" },
-    ],
-  },
-  "bell-curve-zscore": {
-    formula: "z = (raw - mean) / sd. percentile = standard-normal-CDF(z) * 100, via the Abramowitz + Stegun 26.2.17 approximation (~7.5e-8 absolute error). Curve bands: z >= 2 A+; 1 to 2 A; 0 to 1 B; -1 to 0 C; -2 to -1 D; below -2 F.",
-    edition: "Abramowitz + Stegun, Handbook of Mathematical Functions, formula 26.2.17 (1965; National Bureau of Standards Applied Mathematics Series 55). Empirical 68-95-99.7 rule for the curve bands; pre-CCSS norm-referenced grading convention.",
-    freeAccess: "AMS 55 is public domain; free at dlmf.nist.gov and nist.gov/pml.",
-    governance: GOVERNANCE.education,
-    editionNote: "Grading on a curve is a normative grading convention. Standards-based grading (Y.13 in this group) deliberately rejects curving; the two tiles solve different problems. Teacher governs which framework applies.",
-    assumptions: [
-      { name: "Population vs sample SD", value: "the tile takes a single SD; the user picks whether it is the population or sample value", source: "convention" },
-      { name: "Approximation", value: "Abramowitz + Stegun 26.2.17 is accurate to ~7.5e-8 absolute error in the standard-normal CDF", source: "AMS 55 §26.2" },
     ],
   },
   "pearson-correlation": {
@@ -16586,17 +16476,6 @@ export const CITATIONS = {
     editionNote: "A rectangular space measured inside. An irregular room is split into rectangles and summed; a sloped ceiling uses the average height.",
     assumptions: [
       { name: "US gallon", value: "231 cubic inches", source: "NIST Handbook 44 Appendix C" },
-    ],
-  },
-  "aquarium-volume": {
-    formula: "gallons = (L - 2t) x (W - 2t) x (H - t - gap) / 231; nominal = L x W x H / 231; liters = gal x 3.78541; water lb = gal x 8.34; glass cu in = L x W x t + 2 x L x (H - t) x t + 2 x (W - 2t) x (H - t) x t; glass lb = cu in x 156 / 1,728; filled = water + glass.",
-    edition: "Volume and weight arithmetic (the project's own); 231 cubic inches per US gallon is the statutory definition, and soda-lime glass is about 2.5 g/cc (156 lb per cubic foot).",
-    freeAccess: "The definitions are public (NIST Handbook 44 Appendix C for the gallon).",
-    governance: GOVERNANCE.general,
-    editionNote: "Uses outside dimensions and an entered glass thickness; acrylic tanks are lighter (about 74 lb per cubic foot). Gravel, rock, the stand and the lid are not included.",
-    assumptions: [
-      { name: "Glass density", value: "156 lb per cubic foot", source: "soda-lime glass, about 2.5 g/cc" },
-      { name: "Water", value: "8.34 lb per US gallon", source: "water at about 60 F" },
     ],
   },
   "pond-liner-size": {

@@ -9,17 +9,17 @@
     {
       "file": "a.json",
       "name": "Tile descriptions after the opening sentence, a runtime shard (generated)",
-      "gzip_size_bytes": 20550
+      "gzip_size_bytes": 20458
     },
     {
       "file": "b.json",
       "name": "Tile descriptions after the opening sentence, b runtime shard (generated)",
-      "gzip_size_bytes": 33249
+      "gzip_size_bytes": 33139
     },
     {
       "file": "c.json",
       "name": "Tile descriptions after the opening sentence, c runtime shard (generated)",
-      "gzip_size_bytes": 65369
+      "gzip_size_bytes": 65340
     },
     {
       "file": "d.json",
@@ -39,7 +39,7 @@
     {
       "file": "g.json",
       "name": "Tile descriptions after the opening sentence, g runtime shard (generated)",
-      "gzip_size_bytes": 27766
+      "gzip_size_bytes": 27727
     },
     {
       "file": "h.json",
@@ -64,7 +64,7 @@
     {
       "file": "l.json",
       "name": "Tile descriptions after the opening sentence, l runtime shard (generated)",
-      "gzip_size_bytes": 21475
+      "gzip_size_bytes": 21352
     },
     {
       "file": "m.json",
@@ -94,17 +94,17 @@
     {
       "file": "r.json",
       "name": "Tile descriptions after the opening sentence, r runtime shard (generated)",
-      "gzip_size_bytes": 42518
+      "gzip_size_bytes": 42479
     },
     {
       "file": "s.json",
       "name": "Tile descriptions after the opening sentence, s runtime shard (generated)",
-      "gzip_size_bytes": 77333
+      "gzip_size_bytes": 77271
     },
     {
       "file": "t.json",
       "name": "Tile descriptions after the opening sentence, t runtime shard (generated)",
-      "gzip_size_bytes": 41710
+      "gzip_size_bytes": 41663
     },
     {
       "file": "u.json",
@@ -133,26 +133,26 @@
     }
   ],
   "hashes": {
-    "a.json": "bfe1d5d37e587ca2e50038900170f0c295dfd2b25f1be24a07a0341e06e61745",
-    "b.json": "afac7718934b6b3b5f7a223f565c5bc13d071d156a6a3cc3d0e10693359b6018",
-    "c.json": "e73368ed1b511877b23599a239302af81a57d1fee7f0a745e5de27c3e59df04b",
+    "a.json": "874f5258e0655d114de85544331abc0e4ca8bc7f3c1516f3546cfbf6f4512320",
+    "b.json": "759c6659ba3b487f12f83e7d5cb18aa83b162215f0541bf29b13a9bb41fb69c8",
+    "c.json": "934106875819d45293525f73f9c1269455674999ed3951d6a413ddccedd2d01d",
     "d.json": "0a50ff0db42a4e80f11b7da38c8f0a01cf6f943a66bff8c4ebbc717027156aa7",
     "e.json": "3a18d3747a5859f504ba41f10fd6209d4617ddb70a2aa6081d81ddf512173fc0",
     "f.json": "24d651f9b485812526f9a4033580205e4b2184aa57265b0aba7e9771bb18c430",
-    "g.json": "60a2253366ea0ba4f830cce0c82f64189b4ca45caab6f7875c36d1d2bf09064a",
+    "g.json": "f0eb8f51cb1af359f0f384e63a7d053e8872cd253b93a63c814613f417e3d050",
     "h.json": "287fc40d9b7000446ebcca050941a294e6103fb19dac6db6ed978cab270f951e",
     "i.json": "6f1e9f58f0bf86d821e00ad2db32e11196159e090ebd0f8093852392fa64d45f",
     "j.json": "7fe0c51a0a5377d9802e7347c23f24683d18ced4cbcb77af4d7e364f721b6d89",
     "k.json": "922a5b28e6ca5a5e8f9d3e03831ea7018d90dff67babae6344f27e0064457063",
-    "l.json": "1f59130038062929fad6361575c0499d407ae12cfe5d983032ceb497e40013fe",
+    "l.json": "01cf7ca1fae8d570c004ea8539fbc91258c22b75a6a2f39c4ec3381de761f5af",
     "m.json": "9d63b87efce42633e55341d60967b040ce7947165b531b5961e228ab528e32e2",
     "n.json": "e2ae0436152f5f7f44abd8b30c8a71d2a8dd78505798d4741f260728c1842551",
     "o.json": "d61f0064b6371561e933c719893d6075da6ba7752ff67b47e6f1f8a433bad323",
     "p.json": "43fcb0aa4ec26c48f1edac4f24455a544bca280d803cbe5ed5e4143a7e1e0b90",
     "q.json": "a83d9062334d0d6fd4ff7ddffcbf0778411f275d092c331e78c04f57565af3a7",
-    "r.json": "cb45bd94a3a7be4b6d8521186d2c8388657ca249064ee792954e22310b3b1e88",
-    "s.json": "ecb0ca37ab96ba5edcfb2b33a427817fe71202682afa40b1cfe9f80708ae77fa",
-    "t.json": "16a564236d64ed1ff99b47c63f987d5aa4fcaf3b00a58d48958fc7d64f01b117",
+    "r.json": "6314adf03f5384626f8fc533f7cc477bac068525636e5f5b5972bd93c8ce99fa",
+    "s.json": "f8055a5c6ecf987e9b6a0610bd35ce7168e37e7a6d9a3af47614e217e4f10f42",
+    "t.json": "92f9d88f1ba410cd89da9929051411448d99795f3694ce18b109a2137a0dc8df",
     "u.json": "617b1d19902262d547a53359ff4308d79df9de7f34885e1cdf21fd1824c6eff1",
     "v.json": "e627b8815d9a4bd7878a83d660f5d7dd6e865f6a4c866d5557ec3236cf8eb6bf",
     "w.json": "7b43ad531f24716114f0d5ea366883358f717f67244311eec7bcd96cd2e4dc60",

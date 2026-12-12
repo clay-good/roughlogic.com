@@ -6,6 +6,16 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Eleven calculators that nobody bills for were removed** (spec-v2056; catalog 2,344 ->
+  2,333). The catalog is for the trades, and these answered household, hobby or classroom
+  questions: turkey thawing, recipe scaling, aquarium gallons, and the grading family
+  (Flesch-Kincaid readability, GPA, Lexile band, standards-based grade, bell curve, curve
+  scaler, final grade needed, category-weighted grade). Their pages, search phrases and
+  registry rows went with them. Alternate readability and the statistics tiles stay.
+- **"How many gallons in a 48x13x21 aquarium" was answered as a floor load.** The size
+  reader took 48 by 13 as a footprint in feet, dropped the 21, and said the floor was fine.
+  A third side is now read as a plan's depth only where the calculator asks for a depth,
+  thickness or height; otherwise the size is left alone.
 - **Everyday trade questions with a size in the middle.** "How many solar panels to power
   a 2000 sq ft house", "how much propane does a 100000 btu furnace use" and "what size
   furnace for a 2000 sq ft house" each had a curated phrase that the size broke apart; an

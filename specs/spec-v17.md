@@ -1,5 +1,7 @@
 # roughlogic.com Specification v17 — Allied-Profession Deepening, Part III of III
 
+> **Later cut by `spec-v2056` (not a trade): `bell-curve-zscore`.**
+>
 > **Implementation status: CLOSED (opened 2026-06-05 after the v16 close;
 > closed 2026-06-08).** v17 is the third of three sibling specs (v15,
 > v16, v17) that together add new tiles to the catalog. v17 deepens the

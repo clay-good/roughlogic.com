@@ -79,7 +79,7 @@
     {
       "file": "m.json",
       "name": "Field descriptors, m runtime shard (generated)",
-      "gzip_size_bytes": 8004
+      "gzip_size_bytes": 7922
     },
     {
       "file": "n.json",
@@ -89,7 +89,7 @@
     {
       "file": "o.json",
       "name": "Field descriptors, o runtime shard (generated)",
-      "gzip_size_bytes": 5228
+      "gzip_size_bytes": 5194
     },
     {
       "file": "p.json",
@@ -119,7 +119,7 @@
     {
       "file": "y.json",
       "name": "Field descriptors, y runtime shard (generated)",
-      "gzip_size_bytes": 1299
+      "gzip_size_bytes": 1034
     },
     {
       "file": "z.json",
@@ -142,15 +142,15 @@
     "j.json": "b9b18b8cb062d010267960368d0cd396f398c79167dec195fd344cebd223acb0",
     "k.json": "c4828dd8900b168a46020e2bf0375ac8cbfa594919addecf38d50dc2b5cceb8e",
     "l.json": "40abb78a147d511dc86581ef120bd6c060d5ed1f7ee25e3db94e847299d1cfb1",
-    "m.json": "93519ef19b54e46a0a8b867dc0dde2d35cf63a353cb74690f1270c00fc6d0839",
+    "m.json": "9d327159bf3a3a9ad7ccf79c6eaf02d7f553faa6f8babd65816f52be2312e653",
     "n.json": "04544599f978be62c117da09bf9f76e86d63fea0a6586060228ec8881054f237",
-    "o.json": "f952ff51bc0ede4e9e751da2e1c3c4da9147a17f794ad5f1595d563885b5c311",
+    "o.json": "33750c5969b8881832618a6351e2065c59072331de790789eb0e3b03fd32e688",
     "p.json": "6c7cf8709e43c9b209d4cf0a2f6ae0a7e10d125e18c3a467c0e554d4be9e0175",
     "q.json": "fbe3e86c1fe443c36af9e768c3382f88734b4e9f8209d70c4a072d64612593e4",
     "r.json": "47ceb2eceebe2290d8d7bbd0b9f5f8f5971e7957fdac1cddba3e980b912ba132",
     "t.json": "330182a9203c7c30d32fa543ae0ba35c7651fc53a0fec743d7ee45abe963b2a1",
     "x.json": "16e774dcdd2fec54e898899d0d7a2750dec3f04ab1523715f9ffd46b0c8d0b98",
-    "y.json": "c541b1fb097ce848d58adc46bb841a9ef77bb3f0392f09c55615045cda041be6",
+    "y.json": "36979c692e95531d886926cdbb6d1304fec090192b459bb52ca111662f42fa96",
     "z.json": "d205b2f38195a11eca44a1c74350f5a116760453b8a718d111f9593ab3edd6f0"
   }
 }

@@ -246,7 +246,7 @@ export const TOOL_MODULES = (() => {
     // v9
     "recirc-loop-sizing",
     // v16
-    "water-heater-recovery", "household-water-use", "shower-hot-water-time", "faucet-drip-waste", "aquarium-volume", "pond-liner-size", "water-heater-input", "wh-expansion-tank", "sanitary-dfu", "trap-primer",
+    "water-heater-recovery", "household-water-use", "shower-hot-water-time", "faucet-drip-waste", "pond-liner-size", "water-heater-input", "wh-expansion-tank", "sanitary-dfu", "trap-primer",
     "backflow-sizing",
     // v23
     "trap-seal-loss", "water-meter-sizing",
@@ -1719,13 +1719,12 @@ export const TOOL_MODULES = (() => {
   // v4 Group O: Kitchen and Food Service.
   declare("./calc-kitchen.js", "KITCHEN_RENDERERS", [
     "grease-duct-cleaning-interval", "walk-in-door-infiltration", "kitchen-makeup-air-deficit",
-    "recipe-scale", "yield-ep", "as-purchased-quantity", "cooling-curve",
+    "yield-ep", "as-purchased-quantity", "cooling-curve",
     // trade expansion v1350-v1363
     "ice-machine-sizing",
     "warewasher-hot-water",
     "freezing-time-plank",
     "thaw-time",
-    "turkey-thaw-time",
     "fryer-oil-turnover",
     "keg-yield",
     "beverage-co2-duration",
@@ -1856,33 +1855,25 @@ export const TOOL_MODULES = (() => {
   ]);
   // v12 Group Y: Educators / K-12 (spec-v12.md §9).
   declare("./calc-edu.js", "EDU_RENDERERS", [
-    "readability",
     "statistics-quickread",
     "quadratic-formula",
     "scientific-notation",
     "significant-figures",
     "codon-table",
     "base-converter",
-    "gpa-calculator",
     "confidence-interval",
     "sample-size-for-margin",
     "linear-system-2x2",
-    "lexile-band",
-    "standards-based-grade",
-    "bell-curve-zscore",
     "alternate-readability",
     "periodic-element",
     // v17
     "pearson-correlation",
     "chi-square-gof",
     "linear-regression",
-    // v23
-    "curve-grade-scaler",
-  
   ]);
   // spec-v1875: education assessment and statistical inference.
   declare("./calc-educationassessment.js", "EDUCATIONASSESSMENT_RENDERERS", [
-    "final-grade-needed", "category-weighted-grade", "two-sample-t-test", "paired-t-test", "one-sample-t-test", "one-way-anova", "chi-square-independence", "spearman-rank-correlation", "two-proportion-z-test",
+    "two-sample-t-test", "paired-t-test", "one-sample-t-test", "one-way-anova", "chi-square-independence", "spearman-rank-correlation", "two-proportion-z-test",
   ]);
   // Group Z (Rigging and Heavy Lift): the lift-planning core (spec-v65), a
   // new module behind RIGGING_RENDERERS. All seven carry GOVERNANCE.rigging.

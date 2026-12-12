@@ -1,17 +1,11 @@
-// spec-v12 Group Y: Educators / K-12 starter (utility Y.1).
+// spec-v12 Group Y: Educators / K-12 starter. The Flesch-Kincaid,
+// GPA, Lexile, standards-based grade, bell-curve and grade-curve tiles
+// were cut by spec-v2056 (not a trade); the statistics, math and
+// science tiles remain.
 //
-// Pure deterministic readability math over public-domain federal
-// research (Kincaid et al., "Derivation of New Readability Formulas
-// for Navy Enlisted Personnel," Naval Technical Training Command,
-// Research Branch Report 8-75, 1975; public-domain U.S. government
-// publication). The runtime computes:
-//
-//   - Flesch-Kincaid Grade Level (FKGL)
-//   - Flesch Reading Ease (FRE)
-//   - Word / sentence / syllable counts and per-sentence ratios
-//
-// The math is the exact published formula. The only judgment call
-// is the deterministic syllable counter: a vowel-cluster heuristic
+// The word, sentence and syllable counters below serve the alternate
+// readability formulas. The only judgment call is the deterministic
+// syllable counter: a vowel-cluster heuristic
 // with the standard adjustments for silent trailing -e, the -le
 // suffix after a consonant, and double-vowel digraphs. Different
 // implementations differ by ~5 percent on edge cases (proper nouns,
@@ -99,128 +93,6 @@ export function countSyllables(text) {
   let total = 0;
   for (const w of m) total += countSyllablesInWord(w);
   return total;
-}
-
-// --- Compute ---
-
-// dims: in { text: dimensionless } out: { fkgl: dimensionless, fre: dimensionless, words: dimensionless, sentences: dimensionless, syllables: dimensionless, flesch_kincaid_grade_level: dimensionless, flesch_reading_ease: dimensionless, syllables_per_word: dimensionless, words_per_sentence: dimensionless }
-export function computeReadability({ text }) {
-  if (typeof text !== "string") {
-    return { error: "Text input is required." };
-  }
-  const sentences = countSentences(text);
-  const words = countWords(text);
-  const syllables = countSyllables(text);
-  if (sentences === 0 || words === 0) {
-    return {
-      sentences, words, syllables,
-      words_per_sentence: 0,
-      syllables_per_word: 0,
-      flesch_kincaid_grade_level: null,
-      flesch_reading_ease: null,
-      reliable: false,
-      note: "Need at least one sentence and one word to score.",
-    };
-  }
-  const wps = words / sentences;
-  const spw = syllables / words;
-  // Kincaid 1975 Eq. 1: FKGL = 0.39 * (words/sentences) + 11.8 * (syllables/words) - 15.59
-  const fkgl = 0.39 * wps + 11.8 * spw - 15.59;
-  // Flesch 1948 Reading Ease: 206.835 - 1.015 * wps - 84.6 * spw
-  const fre = 206.835 - 1.015 * wps - 84.6 * spw;
-  // The Kincaid 1975 paper notes the formula's validity range is on
-  // running prose of at least ~50 words. Below that the metric is
-  // noisy; we expose a reliable flag so the renderer can label it.
-  const reliable = words >= 50;
-  return {
-    sentences,
-    words,
-    syllables,
-    words_per_sentence: wps,
-    syllables_per_word: spw,
-    flesch_kincaid_grade_level: fkgl,
-    flesch_reading_ease: fre,
-    reliable,
-  };
-}
-
-export const readabilityExample = {
-  inputs: {
-    text:
-      "The quick brown fox jumps over the lazy dog. " +
-      "This sentence contains words of varying length. " +
-      "Some are short. Others are considerably longer. " +
-      "The readability formulas were developed for the United States Navy by Kincaid and colleagues in 1975. " +
-      "Their goal was to estimate the grade level needed to read a passage of running prose. " +
-      "The formulas remain widely used today by educators and writers.",
-  },
-  // Expected scores computed by hand against the published formula
-  // (Kincaid 1975 Eq. 1 and Flesch 1948 Reading Ease). Tolerance
-  // bands track the deterministic syllable-counter's known ~5 percent
-  // edge-case variance.
-  expected: {
-    sentences: 7,
-    words_min: 60, words_max: 70,
-    // Normalised 2026-11-26: fkgl / fre were abbreviations the compute does
-    // not use, so these four bounds named nothing and went unchecked.
-    flesch_kincaid_grade_level_min: 5.0, flesch_kincaid_grade_level_max: 11.0,
-    flesch_reading_ease_min: 50.0, flesch_reading_ease_max: 85.0,
-  },
-};
-
-// --- Renderer ---
-
-// dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
-export function renderReadability(inputRegion, outputRegion, citationEl) {
-  citationEl.textContent =
-    "Citation: Flesch-Kincaid Grade Level per Kincaid, Fishburne, Rogers, and Chissom, 'Derivation of New Readability Formulas,' Naval Technical Training Command Research Branch Report 8-75 (1975), public-domain. Flesch Reading Ease per Flesch, 'A New Readability Yardstick,' Journal of Applied Psychology 32:3 (1948). Syllable counter is a vowel-cluster heuristic with silent-e and -le adjustments; differs from a dictionary syllable count by roughly 5 percent on edge cases (proper nouns, technical jargon).";
-
-  const T = makeTextarea("Text to score (paste or type a paragraph)", "rd-text", {
-    rows: "8",
-    maxlength: "50000",
-    placeholder: "Paste the text whose readability you want to estimate. At least one full sentence is required; at least 50 words for a reliable score.",
-  });
-  inputRegion.appendChild(T.wrap);
-  attachExampleButton(inputRegion, () => {
-    T.input.value = readabilityExample.inputs.text;
-    update();
-  });
-
-  const oFKGL = makeOutputLine(outputRegion, "Flesch-Kincaid Grade Level", "rd-out-fkgl");
-  const oFRE = makeOutputLine(outputRegion, "Flesch Reading Ease (0-100)", "rd-out-fre");
-  const oWords = makeOutputLine(outputRegion, "Words", "rd-out-words");
-  const oSentences = makeOutputLine(outputRegion, "Sentences", "rd-out-sentences");
-  const oSyllables = makeOutputLine(outputRegion, "Syllables", "rd-out-syllables");
-  const oWPS = makeOutputLine(outputRegion, "Words per sentence", "rd-out-wps");
-  const oSPW = makeOutputLine(outputRegion, "Syllables per word", "rd-out-spw");
-  const oReliable = makeOutputLine(outputRegion, "Reliability", "rd-out-reliable");
-
-  const update = debounce(() => {
-    const r = computeReadability({ text: T.input.value || "" }); stepsFor(outputRegion, inputRegion, ["text"], r);
-    if (r.error) {
-      for (const o of [oFKGL, oFRE, oWords, oSentences, oSyllables, oWPS, oSPW, oReliable]) o.textContent = "-";
-      oReliable.textContent = r.error;
-      return;
-    }
-    oWords.textContent = String(r.words);
-    oSentences.textContent = String(r.sentences);
-    oSyllables.textContent = String(r.syllables);
-    oWPS.textContent = fmt(r.words_per_sentence, 2);
-    oSPW.textContent = fmt(r.syllables_per_word, 2);
-    if (r.flesch_kincaid_grade_level == null) {
-      oFKGL.textContent = "-";
-      oFRE.textContent = "-";
-      oReliable.textContent = r.note || "-";
-      return;
-    }
-    oFKGL.textContent = fmt(r.flesch_kincaid_grade_level, 1);
-    oFRE.textContent = fmt(r.flesch_reading_ease, 1);
-    oReliable.textContent = r.reliable
-      ? "Reliable (>= 50 words)"
-      : "Approximate (< 50 words; formula derived for longer passages)";
-  }, DEBOUNCE_MS);
-
-  T.input.addEventListener("input", update);
 }
 
 // ====================================================================
@@ -863,129 +735,6 @@ export function renderBaseConvert(inputRegion, outputRegion, citationEl) {
 }
 
 // ====================================================================
-// Y.4 GPA calculator (unweighted + weighted)
-// ====================================================================
-//
-// Standard US 4.0 / 5.0 scale. Each course contributes
-//   credit_hours * letter_to_point(letter, weighted)
-// to a sum; GPA = sum / total_credits.
-//
-// Letter to point (unweighted): A=4.0, A-=3.7, B+=3.3, B=3.0, B-=2.7,
-//   C+=2.3, C=2.0, C-=1.7, D+=1.3, D=1.0, D-=0.7, F=0.
-// Weighted bonus: honors +0.5, AP/IB/dual-enrollment +1.0; only added
-// to a passing grade (D- or higher per common school-registrar
-// convention).
-
-const GPA_LETTER_POINTS = {
-  "A+": 4.0, "A": 4.0, "A-": 3.7,
-  "B+": 3.3, "B": 3.0, "B-": 2.7,
-  "C+": 2.3, "C": 2.0, "C-": 1.7,
-  "D+": 1.3, "D": 1.0, "D-": 0.7,
-  "F": 0.0,
-};
-const GPA_WEIGHT_BONUS = { regular: 0, honors: 0.5, ap: 1.0 };
-
-function parseGpaCourseList(raw) {
-  // Free-text course list. One course per line. Format options:
-  //   <letter> <credits> [regular|honors|ap]
-  //   letter,credits[,track]
-  // Empty / blank lines and whole-line comments (starting with "#") skipped.
-  if (typeof raw !== "string") return [];
-  const out = [];
-  for (const rawLine of raw.split(/\r?\n/)) {
-    const line = rawLine.split("#")[0].trim();
-    if (line.length === 0) continue;
-    const parts = line.split(/[\s,]+/).filter((p) => p.length > 0);
-    if (parts.length < 2) { out.push({ error: "Need letter and credits.", line: rawLine }); continue; }
-    const letter = parts[0].toUpperCase();
-    const credits = Number(parts[1]);
-    const track = (parts[2] || "regular").toLowerCase();
-    out.push({ letter, credits, track, line: rawLine });
-  }
-  return out;
-}
-
-// dims: in { courses: dimensionless } out: { credits: dimensionless, course_count: dimensionless, total_credits: dimensionless, unweighted_gpa: dimensionless, weighted_gpa: dimensionless }
-export function computeGPA({ courses }) {
-  const rows = Array.isArray(courses) ? courses : parseGpaCourseList(courses);
-  if (rows.length === 0) return { error: "Enter at least one course (letter and credits per line)." };
-  if (rows.length > 200) return { error: "Course list capped at 200 rows; trim the list." };
-  let sumUnweighted = 0;
-  let sumWeighted = 0;
-  let totalCredits = 0;
-  const detail = [];
-  for (const r of rows) {
-    if (r.error) return { error: r.error + " (line: '" + r.line + "')" };
-    if (!Object.hasOwn(GPA_LETTER_POINTS, r.letter)) {
-      return { error: "Unknown letter grade '" + r.letter + "'. Use A, A-, B+, ..., F." };
-    }
-    if (!Number.isFinite(r.credits) || r.credits <= 0 || r.credits > 20) {
-      return { error: "Credits must be a positive number up to 20 (got '" + r.credits + "')." };
-    }
-    if (!Object.hasOwn(GPA_WEIGHT_BONUS, r.track)) {
-      return { error: "Track must be regular, honors, or ap (got '" + r.track + "')." };
-    }
-    const unw = GPA_LETTER_POINTS[r.letter];
-    // Bonus only on passing grades (D- and above per common registrar policy).
-    const bonus = unw >= 0.7 ? GPA_WEIGHT_BONUS[r.track] : 0;
-    const w = unw + bonus;
-    sumUnweighted += unw * r.credits;
-    sumWeighted += w * r.credits;
-    totalCredits += r.credits;
-    detail.push({ letter: r.letter, credits: r.credits, track: r.track, unweighted_points: unw, weighted_points: w });
-  }
-  return {
-    unweighted_gpa: sumUnweighted / totalCredits,
-    weighted_gpa: sumWeighted / totalCredits,
-    total_credits: totalCredits,
-    course_count: rows.length,
-    detail,
-  };
-}
-
-export const gpaExample = {
-  // Five courses: A in AP Calc (5 cr), B+ in honors English (4 cr),
-  // A- in regular Biology (4 cr), B in regular History (3 cr),
-  // A in regular PE (1 cr).
-  // Unweighted: (4.0*5 + 3.3*4 + 3.7*4 + 3.0*3 + 4.0*1) / 17
-  //           = (20 + 13.2 + 14.8 + 9 + 4) / 17 = 61.0 / 17 = 3.588.
-  // Weighted: AP A bonus +1.0 -> 5.0*5 = 25; honors B+ +0.5 -> 3.8*4
-  // = 15.2; regular A- 3.7*4 = 14.8; regular B 3.0*3 = 9; regular A
-  // 4.0*1 = 4. Sum = 68.0 / 17 = 4.000.
-  inputs: { courses: "A 5 ap\nB+ 4 honors\nA- 4 regular\nB 3 regular\nA 1 regular" },
-  expected: { unweighted_gpa: 3.588, weighted_gpa: 4.000, total_credits: 17 },
-};
-
-// dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
-export function renderGPA(inputRegion, outputRegion, citationEl) {
-  citationEl.textContent =
-    "Citation: Standard US 4.0 / 5.0 GPA scale. Letter-to-point per the common registrar convention (A=4.0, A-=3.7, ..., F=0). Weighted GPA adds the per-course track bonus (honors +0.5, AP / IB / dual-enrollment +1.0) to passing grades only. School registrar governs final transcript; this is a planning aid only.";
-  const C = makeTextarea("Courses (one per line: letter credits [regular|honors|ap])", "gpa-c", {
-    rows: 6,
-    placeholder: "A 5 ap\nB+ 4 honors\nA- 4 regular",
-  });
-  inputRegion.appendChild(C.wrap);
-  attachExampleButton(inputRegion, () => { C.input.value = gpaExample.inputs.courses; update(); });
-  const oUnw = makeOutputLine(outputRegion, "Unweighted GPA (4.0 scale)", "gpa-out-unw");
-  const oW = makeOutputLine(outputRegion, "Weighted GPA (5.0 scale)", "gpa-out-w");
-  const oCr = makeOutputLine(outputRegion, "Total credits", "gpa-out-cr");
-  const oN = makeOutputLine(outputRegion, "Course count", "gpa-out-n");
-  const update = debounce(() => {
-    const r = computeGPA({ courses: C.input.value || "" }); stepsFor(outputRegion, inputRegion, ["courses"], r);
-    if (r.error) {
-      oUnw.textContent = r.error;
-      for (const o of [oW, oCr, oN]) o.textContent = "-";
-      return;
-    }
-    oUnw.textContent = fmt(r.unweighted_gpa, 3);
-    oW.textContent = fmt(r.weighted_gpa, 3);
-    oCr.textContent = fmt(r.total_credits, 1);
-    oN.textContent = String(r.course_count);
-  }, DEBOUNCE_MS);
-  C.input.addEventListener("input", update);
-}
-
-// ====================================================================
 // Y.6 Confidence interval (Wald for proportions and means)
 // ====================================================================
 //
@@ -1241,295 +990,12 @@ export function renderLinearSystem2x2(inputRegion, outputRegion, citationEl) {
 // --- Renderer registry (matches the v4+ TOOL_MODULES convention) ---
 
 // ====================================================================
-// Y.3 Lexile band by grade reference
-// ====================================================================
-//
-// Grade-to-Lexile band reference. The Lexile measure itself is a
-// MetaMetrics registered trademark; the grade-to-band targets here
-// are summarized from publicly published state-DOE bulletins that
-// adopted the Common Core / CCSS "stretch text" alignment after
-// 2012. The bands are the stretch ranges from the 2012 Supplement to
-// CCSS Appendix A (Figure 1; 1185L at the top of grades 6-8, etc.) plus the standard "typical-reader"
-// ranges per state-DOE published guidance.
-//
-// Teacher governs final text selection. The Lexile measure is one
-// of several text-complexity tools (qualitative + quantitative +
-// reader-and-task; see CCSS Appendix A §III).
-
-// The stretch column is the CCSS Appendix A (2012 supplement) "stretch"
-// band for the grade BAND: 2-3 420-820L, 4-5 740-1010L, 6-8 925-1185L,
-// 9-10 1050-1335L, 11-CCR 1185-1385L; K-1 carry none. Until 2026-09-19
-// grades 1-5 repeated the typical column and grades 7, 8 and 10 carried
-// invented ranges.
-const LEXILE_BANDS = [
-  { grade: "K",  typical: "BR (Beginning Reader) to 230L",   stretch: "none set by CCSS for K-1" },
-  { grade: "1",  typical: "190L - 530L",   stretch: "none set by CCSS for K-1" },
-  { grade: "2",  typical: "420L - 650L",   stretch: "420L - 820L" },
-  { grade: "3",  typical: "520L - 820L",   stretch: "420L - 820L" },
-  { grade: "4",  typical: "740L - 940L",   stretch: "740L - 1010L" },
-  { grade: "5",  typical: "830L - 1010L",  stretch: "740L - 1010L" },
-  { grade: "6",  typical: "925L - 1070L",  stretch: "925L - 1185L" },
-  { grade: "7",  typical: "970L - 1120L",  stretch: "925L - 1185L" },
-  { grade: "8",  typical: "1010L - 1185L", stretch: "925L - 1185L" },
-  { grade: "9",  typical: "1050L - 1260L", stretch: "1050L - 1335L" },
-  { grade: "10", typical: "1080L - 1335L", stretch: "1050L - 1335L" },
-  { grade: "11", typical: "1185L - 1385L", stretch: "1185L - 1385L" },
-  { grade: "12", typical: "1185L - 1385L", stretch: "1185L - 1385L" },
-];
-
-// dims: in { grade: dimensionless } out: { selected: dimensionless }
-export function computeLexileBand({ grade }) {
-  if (grade == null || grade === "") {
-    return { bands: LEXILE_BANDS, selected: null };
-  }
-  const key = String(grade).trim().toUpperCase();
-  const row = LEXILE_BANDS.find((b) => b.grade === key);
-  if (!row) return { error: "Grade must be K or 1 to 12." };
-  return { bands: LEXILE_BANDS, selected: row };
-}
-
-export const lexileBandExample = {
-  inputs: { grade: "5" },
-  // Normalised 2026-11-26: `selected_typical` -> the nested `selected.typical`.
-  expected: { "selected.typical": "830L - 1010L" },
-};
-
-// dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
-export function renderLexileBand(inputRegion, outputRegion, citationEl) {
-  citationEl.textContent =
-    "Citation: Supplemental Information for Appendix A of the CCSS: New Research on Text Complexity (2012), Figure 1 (the stretch ranges; the June 2010 Appendix A figure differs), and state-DOE bulletins implementing the CCSS stretch ranges (Smarter Balanced / PARCC consortium states). 'Lexile' is a registered trademark of MetaMetrics. Grade-band targets here are summarized from publicly published state-DOE guidance; the MetaMetrics text-measure tool itself is not bundled. Teacher governs final text selection.";
-  const G = makeText("Grade (K or 1 to 12, optional)", "lex-g", { placeholder: "e.g. 5" });
-  inputRegion.appendChild(G.wrap);
-  attachExampleButton(inputRegion, () => { G.input.value = lexileBandExample.inputs.grade; update(); });
-  const oSel = makeOutputLine(outputRegion, "Selected grade band", "lex-out-sel");
-  const oTable = makeOutputLine(outputRegion, "All grades K to 12", "lex-out-table");
-  const update = debounce(() => {
-    const r = computeLexileBand({ grade: G.input.value || "" }); stepsFor(outputRegion, inputRegion, ["grade"], r);
-    if (r.error) { oSel.textContent = r.error; oTable.textContent = "-"; return; }
-    oSel.textContent = r.selected
-      ? "Grade " + r.selected.grade + ": typical " + r.selected.typical + "; CCSS stretch " + r.selected.stretch
-      : "(enter a grade above)";
-    oTable.textContent = r.bands.map((b) => "G" + b.grade + " " + b.typical).join("  |  ");
-  }, DEBOUNCE_MS);
-  G.input.addEventListener("input", update);
-  update();
-}
-
-// ====================================================================
-// Y.13 Standards-based grade calculator
-// ====================================================================
-//
-// Inputs: list of standards with per-standard mastery level (1-4).
-// Optional priority weights ("major" / "supporting" / "additional",
-// defaulting to 3 / 2 / 1 per the published Achieve the Core
-// "focus" guidance). Output: weighted overall mastery (1-4 scale),
-// the equivalent traditional-letter band per the AAS / NWEA
-// published conversion (4.0 = A+; 3.5 = A; 3.0 = B; 2.5 = C;
-// 2.0 = D; <2 = F), and counts in each level.
-
-const SBG_LEVEL_DESCRIPTORS = {
-  4: "Advanced / extending: applies the standard in novel contexts",
-  3: "Proficient / meets: independent grade-level work",
-  2: "Approaching / developing: partial grade-level work with support",
-  1: "Beginning / not yet: minimal evidence of grade-level work",
-};
-
-const SBG_PRIORITY_WEIGHTS = { major: 3, supporting: 2, additional: 1 };
-
-const SBG_LETTER_BANDS = [
-  { min: 3.5, letter: "A" }, { min: 3.0, letter: "B" },
-  { min: 2.5, letter: "C" }, { min: 2.0, letter: "D" },
-  { min: 0,   letter: "F" },
-];
-
-function parseSBGLine(raw) {
-  // Format: "<standard> <level> [major|supporting|additional]"; comma OR whitespace separated.
-  // Comment lines starting with '#' are skipped.
-  const s = String(raw || "").trim();
-  if (s.length === 0 || s.startsWith("#")) return null;
-  const parts = s.split(/[,\s]+/).filter(Boolean);
-  if (parts.length < 2) return { error: "Each line: <standard> <level 1-4> [major|supporting|additional]." };
-  // Allow the standard to contain spaces if quoted: "5.NBT.A.1" or single-word identifier.
-  // Simpler: last 1 or 2 tokens are level + optional priority; everything else is the standard.
-  let priority = "additional";
-  let pTokens = parts.slice();
-  if (pTokens.length >= 3 && /^(major|supporting|additional)$/i.test(pTokens[pTokens.length - 1])) {
-    priority = pTokens.pop().toLowerCase();
-  }
-  const levelTok = pTokens.pop();
-  // Until 2026-10-14 a level of 2.5 or "0x3" was accepted; a level is a whole 1-4.
-  if (!/^[1-4]$/.test(levelTok)) return { error: "Mastery level must be 1, 2, 3, or 4." };
-  const level = Number(levelTok);
-  const standard = pTokens.join(" ");
-  if (standard.length === 0) return { error: "Missing standard identifier." };
-  return { standard, level, priority };
-}
-
-// dims: in { rows: dimensionless } out: { standards_count: dimensionless, overall_mastery: dimensionless }
-export function computeStandardsBasedGrade({ rows }) {
-  const lines = String(rows || "").split(/\r?\n/);
-  const parsed = [];
-  for (let i = 0; i < lines.length; i++) {
-    const result = parseSBGLine(lines[i]);
-    if (result == null) continue;
-    if (result.error) return { error: "Line " + (i + 1) + ": " + result.error };
-    parsed.push(result);
-  }
-  if (parsed.length === 0) return { error: "Enter at least one standard line." };
-  let weighted_sum = 0;
-  let weight_total = 0;
-  const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
-  for (const r of parsed) {
-    const w = SBG_PRIORITY_WEIGHTS[r.priority] || 1;
-    weighted_sum += r.level * w;
-    weight_total += w;
-    counts[r.level] = (counts[r.level] || 0) + 1;
-  }
-  const overall = weighted_sum / weight_total;
-  const letter = SBG_LETTER_BANDS.find((b) => overall >= b.min).letter;
-  return {
-    overall_mastery: overall,
-    letter_equivalent: letter,
-    standards_count: parsed.length,
-    level_counts: counts,
-    level_descriptors: SBG_LEVEL_DESCRIPTORS,
-  };
-}
-
-export const standardsBasedExample = {
-  inputs: {
-    rows: [
-      "5.NBT.A.1 4 major",
-      "5.NBT.A.2 3 major",
-      "5.NBT.B.5 3 supporting",
-      "5.NBT.B.6 2 additional",
-    ].join("\n"),
-  },
-  // weighted = 4*3 + 3*3 + 3*2 + 2*1 = 12 + 9 + 6 + 2 = 29; weight_total = 3+3+2+1 = 9.
-  // overall = 29 / 9 = 3.222; letter = B.
-  expected: { overall_mastery_approx: 3.222, letter_equivalent: "B" },
-};
-
-// dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
-export function renderStandardsBasedGrade(inputRegion, outputRegion, citationEl) {
-  citationEl.textContent =
-    "Citation: Marzano + Heflebower, 'A Handbook for Developing and Using Proficiency Scales' (2014); Achieve the Core 'focus by grade level' major / supporting / additional cluster guidance for CCSS-aligned weighting. Letter-equivalent band per the AAS / NWEA published 4-point-to-letter conversion convention. School registrar / district administrator governs the transcript letter grade.";
-  const T = makeTextarea("Standards (one per line: '<standard> <level 1-4> [major|supporting|additional]')", "sbg-t", { placeholder: "5.NBT.A.1 4 major", rows: "4" });
-  inputRegion.appendChild(T.wrap);
-  attachExampleButton(inputRegion, () => { T.input.value = standardsBasedExample.inputs.rows; update(); });
-  const oOverall = makeOutputLine(outputRegion, "Overall mastery (1 - 4)", "sbg-out-overall");
-  const oLetter = makeOutputLine(outputRegion, "Letter equivalent", "sbg-out-letter");
-  const oCount = makeOutputLine(outputRegion, "Standards count", "sbg-out-count");
-  const oLevels = makeOutputLine(outputRegion, "Level counts (1 / 2 / 3 / 4)", "sbg-out-levels");
-  const update = debounce(() => {
-    const r = computeStandardsBasedGrade({ rows: T.input.value || "" }); stepsFor(outputRegion, inputRegion, ["rows"], r);
-    if (r.error) {
-      oOverall.textContent = r.error;
-      for (const o of [oLetter, oCount, oLevels]) o.textContent = "-";
-      return;
-    }
-    oOverall.textContent = fmt(r.overall_mastery, 2);
-    oLetter.textContent = r.letter_equivalent;
-    oCount.textContent = String(r.standards_count);
-    oLevels.textContent = "L1 " + r.level_counts[1] + " / L2 " + r.level_counts[2] + " / L3 " + r.level_counts[3] + " / L4 " + r.level_counts[4];
-  }, DEBOUNCE_MS);
-  T.input.addEventListener("input", update);
-}
-
-// ====================================================================
-// Y.14 Bell-curve z-score and percentile
-// ====================================================================
-//
-// Inputs: raw score, sample mean, sample SD. Output: z = (x - mu) / sigma,
-// percentile from the standard normal CDF (Abramowitz & Stegun 26.2.17
-// approximation, accurate to ~7.5e-8), and a typical "curve" letter
-// band per the published 68-95-99.7 rule (>= mu + 1 sigma -> A;
-// mu - 1 sigma to mu + 1 sigma -> B / C bands centered on the mean;
-// mu - 1 to mu - 2 sigma -> D; below mu - 2 sigma -> F). This is the
-// canonical "grading on a curve" reference; teacher governs whether
-// to apply it.
-
-function stdNormalCDF(z) {
-  // Abramowitz & Stegun 26.2.17 (1965). Accurate to ~7.5e-8.
-  const sign = z < 0 ? -1 : 1;
-  const a = Math.abs(z);
-  const t = 1 / (1 + 0.2316419 * a);
-  const d = 0.3989422804014327 * Math.exp(-(a * a) / 2);
-  const p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
-  return 0.5 + sign * (0.5 - p);
-}
-
-const BELLCURVE_BANDS = [
-  { min_sigma: 2,    letter: "A+", note: ">= mean + 2 sigma (top ~2.3%)" },
-  { min_sigma: 1,    letter: "A",  note: "mean + 1 to mean + 2 sigma (~13.6%)" },
-  { min_sigma: 0,    letter: "B",  note: "mean to mean + 1 sigma (~34.1%)" },
-  { min_sigma: -1,   letter: "C",  note: "mean - 1 sigma to mean (~34.1%)" },
-  { min_sigma: -2,   letter: "D",  note: "mean - 2 to mean - 1 sigma (~13.6%)" },
-  { min_sigma: -Infinity, letter: "F",  note: "below mean - 2 sigma (~2.3%)" },
-];
-
-// dims: in { raw: dimensionless, mean: dimensionless, sd: dimensionless } out: { z: dimensionless, percentile: dimensionless, z_score: dimensionless }
-export function computeBellCurve({ raw_score, mean, sd }) {
-  for (const v of [raw_score, mean, sd]) if (v === undefined || v === null || v === "") return { error: "Enter the raw score, the mean and the standard deviation." };
-  const x = Number(raw_score);
-  const mu = Number(mean);
-  const sigma = Number(sd);
-  if (!Number.isFinite(x)) return { error: "Enter a numeric raw score." };
-  if (!Number.isFinite(mu)) return { error: "Enter a numeric sample mean." };
-  if (!Number.isFinite(sigma) || sigma <= 0) return { error: "Enter a positive sample standard deviation." };
-  const z = (x - mu) / sigma;
-  const percentile = stdNormalCDF(z) * 100;
-  const band = BELLCURVE_BANDS.find((b) => z >= b.min_sigma);
-  return {
-    z_score: z,
-    percentile,
-    curve_letter: band.letter,
-    curve_band_note: band.note,
-  };
-}
-
-export const bellCurveExample = {
-  inputs: { raw_score: 85, mean: 75, sd: 10 },
-  // z = (85 - 75) / 10 = 1.0; percentile = stdNormalCDF(1) ~ 84.13%; band: A.
-  expected: { z_score: 1.0, percentile_approx: 84.13, curve_letter: "A" },
-};
-
-// dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
-export function renderBellCurve(inputRegion, outputRegion, citationEl) {
-  citationEl.textContent =
-    "Citation: Standard normal CDF via Abramowitz + Stegun, Handbook of Mathematical Functions, formula 26.2.17 (1965; National Bureau of Standards Applied Mathematics Series 55). Public domain. Curve bands per the empirical 68-95-99.7 rule applied to grading: a common pre-CCSS convention. Teacher governs whether a normative curve is appropriate (CCSS-aligned standards-based grading does NOT curve).";
-  const X = makeNumber("Raw score", "bc-x", { step: "any" });
-  const MU = makeNumber("Sample mean", "bc-mu", { step: "any" });
-  const SD = makeNumber("Sample standard deviation", "bc-sd", { step: "any", min: "0" });
-  for (const f of [X, MU, SD]) inputRegion.appendChild(f.wrap);
-  attachExampleButton(inputRegion, () => {
-    X.input.value = String(bellCurveExample.inputs.raw_score);
-    MU.input.value = String(bellCurveExample.inputs.mean);
-    SD.input.value = String(bellCurveExample.inputs.sd);
-    update();
-  });
-  const oZ = makeOutputLine(outputRegion, "z-score", "bc-out-z");
-  const oP = makeOutputLine(outputRegion, "Percentile", "bc-out-p");
-  const oL = makeOutputLine(outputRegion, "Curve letter", "bc-out-l");
-  const oN = makeOutputLine(outputRegion, "Band note", "bc-out-n");
-  const update = debounce(() => {
-    const r = computeBellCurve({ raw_score: X.input.value, mean: MU.input.value, sd: SD.input.value }); stepsFor(outputRegion, inputRegion, ["raw_score", "mean", "sd"], r);
-    if (r.error) { oZ.textContent = r.error; for (const o of [oP, oL, oN]) o.textContent = "-"; return; }
-    oZ.textContent = fmt(r.z_score, 3);
-    oP.textContent = fmt(r.percentile, 2) + " %";
-    oL.textContent = r.curve_letter;
-    oN.textContent = r.curve_band_note;
-  }, DEBOUNCE_MS);
-  for (const el of [X.input, MU.input, SD.input]) el.addEventListener("input", update);
-}
-
-// ====================================================================
 // Y.2 Alternate readability formulas (SMOG, Coleman-Liau, Gunning Fog,
 // ARI)
 // ====================================================================
 //
-// Same text input as Y.1. The formulas are all public-domain. The
-// syllable counter and word / sentence counters from Y.1 are reused;
+// A pasted passage of text. The formulas are all public-domain. The
+// syllable counter and word / sentence counters above are reused;
 // the polysyllable counter (>= 3 syllables) is added here for SMOG.
 
 function countPolysyllables(text) {
@@ -1584,8 +1050,16 @@ export function computeAlternateReadability({ text }) {
 }
 
 export const alternateReadabilityExample = {
-  inputs: { text: readabilityExample.inputs.text },
-  // Run against the same sample paragraph used in Y.1. All four formulas
+  inputs: {
+    text:
+      "The quick brown fox jumps over the lazy dog. " +
+      "This sentence contains words of varying length. " +
+      "Some are short. Others are considerably longer. " +
+      "The readability formulas were developed for the United States Navy by Kincaid and colleagues in 1975. " +
+      "Their goal was to estimate the grade level needed to read a passage of running prose. " +
+      "The formulas remain widely used today by educators and writers.",
+  },
+  // A sample paragraph of running prose. All four formulas
   // should land in middle-grade range for 60-70 words of running prose.
   expected: { sentences: 7 },
 };
@@ -1596,7 +1070,7 @@ export function renderAlternateReadability(inputRegion, outputRegion, citationEl
     "Citation: SMOG per McLaughlin, 'SMOG Grading: A New Readability Formula,' Journal of Reading 12:8 (1969). Coleman-Liau per Coleman and Liau, 'A computer readability formula designed for machine scoring,' Journal of Applied Psychology 60:2 (1975). Gunning Fog per Gunning, 'The Technique of Clear Writing' (1952). Automated Readability Index (ARI) per Smith and Senter, 'Automated Readability Index,' AMRL-TR-66-220, U.S. Air Force Aerospace Medical Research Laboratories (1967), public-domain federal publication.";
   const T = makeTextarea("Text to score (paste or type a paragraph)", "rd2-text", { rows: "8" });
   inputRegion.appendChild(T.wrap);
-  attachExampleButton(inputRegion, () => { T.input.value = readabilityExample.inputs.text; update(); });
+  attachExampleButton(inputRegion, () => { T.input.value = alternateReadabilityExample.inputs.text; update(); });
   const oSMOG = makeOutputLine(outputRegion, "SMOG grade", "rd2-out-smog");
   const oCL = makeOutputLine(outputRegion, "Coleman-Liau index", "rd2-out-cl");
   const oFog = makeOutputLine(outputRegion, "Gunning Fog index", "rd2-out-fog");
@@ -2155,20 +1629,15 @@ export function renderSampleSizeForMargin(inputRegion, outputRegion, citationEl)
 }
 
 export const EDU_RENDERERS = {
-  "readability": renderReadability,
   "statistics-quickread": renderStatistics,
   "quadratic-formula": renderQuadratic,
   "scientific-notation": renderScientificNotation,
   "significant-figures": renderSigFigs,
   "codon-table": renderCodonTable,
   "base-converter": renderBaseConvert,
-  "gpa-calculator": renderGPA,
   "confidence-interval": renderConfidenceInterval,
   "sample-size-for-margin": renderSampleSizeForMargin,
   "linear-system-2x2": renderLinearSystem2x2,
-  "lexile-band": renderLexileBand,
-  "standards-based-grade": renderStandardsBasedGrade,
-  "bell-curve-zscore": renderBellCurve,
   "alternate-readability": renderAlternateReadability,
   "periodic-element": renderPeriodicElement,
   // v17
@@ -2176,67 +1645,3 @@ export const EDU_RENDERERS = {
   "chi-square-gof": renderChiSquareGof,
   "linear-regression": renderLinearRegression,
 };
-
-// =====================================================================
-// v23 Y.1: Grade-curve scaler (flat add / square-root / linear rescale)
-// =====================================================================
-// flat:   new = raw + k. sqrt: new = 10*sqrt(raw). linear: rescale so the
-// class mean maps to a target mean while 100 stays anchored at 100
-// (a = (100 - target)/(100 - mean); b = 100*(1 - a); new = raw*a + b).
-// Every method clamps the result to [0, 100].
-//
-// dims: in { method: dimensionless, raw_score: dimensionless, param: dimensionless, class_mean: dimensionless } out: { curved: dimensionless, slope: dimensionless, intercept: dimensionless, raw: dimensionless }
-export function computeCurveGradeScaler({ method = "flat", raw_score = 0, param = 0, class_mean = 0 } = {}) {
-  const raw = Number(raw_score);
-  // The field declares max="100" and class_mean / param below already refuse
-  // their own range; raw_score did not. A 201 typed for 20.1 was clamped to a
-  // curved 100 -- full marks off a typo, where the square-root curve on 20.1
-  // gives 45.
-  if (!Number.isFinite(raw) || raw < 0 || raw > 100) return { error: "Raw score must be between 0 and 100." };
-  if (method !== undefined && method !== null && method !== "" && !["flat", "sqrt", "linear"].includes(method)) return { error: "Unknown curve method; use flat or sqrt or linear." };
-  const clamp = (x) => Math.max(0, Math.min(100, x));
-  if (method === "sqrt") {
-    const curved = 10 * Math.sqrt(raw);
-    return { method, curved: clamp(curved), raw, note: raw >= 100 ? "Square-root curve only raises scores below 100." : "Square-root curve: new = 10 x sqrt(raw)." };
-  }
-  if (method === "linear") {
-    const mean = Number(class_mean) || 0;
-    const target = Number(param) || 0;
-    if (!(mean > 0 && mean < 100 && Number.isFinite(mean))) return { error: "Class mean must be between 0 and 100." };
-    if (!(target > 0 && target <= 100 && Number.isFinite(target))) return { error: "Target mean must be in (0, 100]." };
-    const a = (100 - target) / (100 - mean);
-    const b = 100 * (1 - a);
-    return { method, curved: clamp(raw * a + b), slope: a, intercept: b, raw, note: "Linear rescale: class mean -> target, 100 anchored at 100." };
-  }
-  // flat add
-  const k = Number(param) || 0;
-  return { method: "flat", curved: clamp(raw + k), raw, note: "Flat add: new = raw + " + k + " (clamped to [0, 100])." };
-}
-
-export const curveGradeScalerExample = { inputs: { method: "sqrt", raw_score: 49, param: 0, class_mean: 0 } };
-
-// dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
-export function renderCurveGradeScaler(inputRegion, outputRegion, citationEl) {
-  citationEl.textContent = "Citation: Standard psychometric score-scaling methods (public): flat add, square-root, and linear rescale-to-target-mean. Estimate only - the instructor's gradebook and academic-integrity policy govern final grades.";
-  const method = makeSelect("Method", "cgs-method", [
-    { value: "flat", label: "Flat add (raw + k)", selected: true },
-    { value: "sqrt", label: "Square-root (10 x sqrt(raw))" },
-    { value: "linear", label: "Linear rescale to target mean" },
-  ]);
-  const raw = makeNumber("Raw score (0-100)", "cgs-raw", { step: "any", min: "0", max: "100" });
-  const param = makeNumber("Points to add (flat) or target mean (linear)", "cgs-param", { step: "any" });
-  const mean = makeNumber("Class mean (linear only)", "cgs-mean", { step: "any", min: "0", max: "100" });
-  for (const f of [method, raw, param, mean]) inputRegion.appendChild(f.wrap);
-  attachExampleButton(inputRegion, () => { method.select.value = "sqrt"; raw.input.value = "49"; param.input.value = ""; mean.input.value = ""; update(); });
-  const oCurved = makeOutputLine(outputRegion, "Curved score", "cgs-out");
-  const oNote = makeOutputLine(outputRegion, "Note", "cgs-out-note");
-  function readNum(i) { if (i.value === "") return 0; const n = Number(i.value); return Number.isFinite(n) ? n : 0; }
-  const update = debounce(() => {
-    const r = computeCurveGradeScaler({ method: method.select.value, raw_score: readNum(raw.input), param: readNum(param.input), class_mean: readNum(mean.input) }); stepsFor(outputRegion, inputRegion, ["method", "raw_score", "param", "class_mean"], r);
-    if (r.error) { oCurved.textContent = r.error; oNote.textContent = ""; return; }
-    oCurved.textContent = fmt(r.curved, 1);
-    oNote.textContent = r.method === "linear" ? r.note + " (slope " + fmt(r.slope, 3) + ", intercept " + fmt(r.intercept, 1) + ")" : r.note;
-  }, DEBOUNCE_MS);
-  for (const f of [method.select, raw.input, param.input, mean.input]) f.addEventListener("input", update);
-}
-EDU_RENDERERS["curve-grade-scaler"] = renderCurveGradeScaler;

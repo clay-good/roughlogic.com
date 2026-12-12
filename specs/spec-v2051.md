@@ -1,6 +1,8 @@
 # roughlogic.com Specification v2051 -- Turkey Thawing Time (`calc-kitchen.js`, Group O, 1 New Tile)
 
-> **Status: LANDED 2026-12-08 (proposed 2026-12-08). Single-tile spec.** Group O, beside the Plank-equation
+> **Status: CUT 2026-12-12 (proposed 2026-12-08, landed 2026-12-08, removed 2026-12-12 by `spec-v2056`). Single-tile spec.**
+> Out of scope: home turkey thawing is not a trade. Original text preserved below.
+> Group O, beside the Plank-equation
 > Refrigerated Thawing Time tile in `calc-kitchen.js`; no new dependency.
 >
 > **The gap.** "How long to thaw a 20 lb turkey" found no calculator at the agent door, and the website sent it

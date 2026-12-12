@@ -287,15 +287,16 @@ test("Group O audit coverage: every kitchen tile id has a CITATIONS entry", asyn
   const re = /\{ id: "([a-z0-9-]+)"/g;
   let m;
   while ((m = re.exec(groupOBlock)) !== null) ids.push(m[1]);
-  // 10 + the 13 Group O tiles of the spec-v1776..v1788 brewing band.
-  assert.ok(ids.length === 23, "expected 23 Group O tile ids, got " + ids.length);
+  // 9 (recipe-scale cut by spec-v2056) + the 13 Group O tiles of the
+  // spec-v1776..v1788 brewing band.
+  assert.ok(ids.length === 22, "expected 22 Group O tile ids, got " + ids.length);
   for (const id of ids) {
     assert.ok(CITATIONS[id], "Group O tile '" + id + "' missing CITATIONS entry");
   }
 });
 
 test("Group O citations all carry the food-service governance variant", () => {
-  for (const id of ["recipe-scale", "yield-ep", "cooling-curve", "plate-cost", "pan-conversion"]) {
+  for (const id of ["yield-ep", "cooling-curve", "plate-cost", "pan-conversion"]) {
     assert.equal(CITATIONS[id].governance, GOVERNANCE.food, id + " should use food governance");
   }
 });
@@ -304,8 +305,7 @@ test("Group O cooling-curve cites FDA Food Code 2026 by section", () => {
   assert.match(CITATIONS["cooling-curve"].edition, /FDA Food Code 2026.*3-501\.14/);
 });
 
-test("Group O recipe-scale and yield-ep cite USDA FoodData Central by name", () => {
-  assert.match(CITATIONS["recipe-scale"].edition, /USDA FoodData Central/);
+test("Group O yield-ep cites USDA FoodData Central by name", () => {
   assert.match(CITATIONS["yield-ep"].edition, /USDA FoodData Central/);
 });
 

@@ -47,7 +47,6 @@ export const BESPOKE_OUTPUT_UNITS = {
   "bearing-equivalent-load": {"equivalent_load_lbf":{"prefix":"","suffix":" lbf","digits":0}},
   "bearing-l10-life": {"l10_hr":{"prefix":"","suffix":" hr","digits":0}},
   "beer-lambert": {"concentration":{"prefix":"","suffix":" M"}},
-  "bell-curve-zscore": {"percentile":{"prefix":"","suffix":" %","digits":2}},
   "belt-center-distance": {"center_distance_in":{"prefix":"","suffix":" in","digits":3}},
   "belt-hp-transmitted": {"power_hp":{"prefix":"","suffix":" HP","digits":2},"belt_speed_fpm":{"prefix":"","suffix":" ft/min","digits":0},"effective_tension_lb":{"prefix":"","suffix":" lb","digits":1}},
   "belt-pulley": {"belt_length_in":{"prefix":"","suffix":" in","digits":2}},

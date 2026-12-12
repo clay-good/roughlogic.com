@@ -2,104 +2,104 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "50b837851eebcbbd",
-      "date": "2026-12-10"
+      "sha": "c7b5089bd3717edb",
+      "date": "2026-12-12"
     },
     "/tools/": {
-      "sha": "6b509e0e74083678",
-      "date": "2026-12-10"
+      "sha": "7c91ce56d5fe8d14",
+      "date": "2026-12-12"
     },
     "/errata/": {
-      "sha": "bfbf917eda6da494",
-      "date": "2026-12-09"
+      "sha": "5407761e3f26aa37",
+      "date": "2026-12-12"
     },
     "/collections/disaster-response/": {
-      "sha": "5c276c44248925aa",
-      "date": "2026-12-10"
+      "sha": "f83f41fa0b790964",
+      "date": "2026-12-12"
     },
     "/groups/accounting/": {
-      "sha": "68746ae356ddad10",
-      "date": "2026-12-10"
+      "sha": "e3b0561162baba9c",
+      "date": "2026-12-12"
     },
     "/groups/agriculture/": {
-      "sha": "c132ab05d829f27f",
-      "date": "2026-12-10"
+      "sha": "b891a121d9cde565",
+      "date": "2026-12-12"
     },
     "/groups/construction/": {
-      "sha": "0834007842cd80dc",
-      "date": "2026-12-10"
+      "sha": "840ac463c25434d8",
+      "date": "2026-12-12"
     },
     "/groups/cross-trade/": {
-      "sha": "cf3e1ca8f2309be4",
-      "date": "2026-12-10"
+      "sha": "be7a7bfa5dd71c40",
+      "date": "2026-12-12"
     },
     "/groups/educators/": {
-      "sha": "3612c2d39ab42e84",
-      "date": "2026-12-10"
+      "sha": "af60dc8cd20d00e7",
+      "date": "2026-12-12"
     },
     "/groups/electrical/": {
-      "sha": "39e854f2318bc79e",
-      "date": "2026-12-10"
+      "sha": "a687f339e9054a26",
+      "date": "2026-12-12"
     },
     "/groups/field/": {
-      "sha": "7fd8fc4ff3ffd5ef",
-      "date": "2026-12-10"
+      "sha": "06210d027fa6cae4",
+      "date": "2026-12-12"
     },
     "/groups/fire-ground/": {
-      "sha": "2ffa20558849b99e",
-      "date": "2026-12-10"
+      "sha": "4e7514c54dd70957",
+      "date": "2026-12-12"
     },
     "/groups/historical/": {
-      "sha": "846970d567c6010b",
-      "date": "2026-12-10"
+      "sha": "e15cdca9a7b569a9",
+      "date": "2026-12-12"
     },
     "/groups/hvac/": {
-      "sha": "a5c81b075f0a0e2a",
-      "date": "2026-12-10"
+      "sha": "4ad9815b41413026",
+      "date": "2026-12-12"
     },
     "/groups/kitchen/": {
-      "sha": "aeaf0933579cca8c",
-      "date": "2026-12-10"
+      "sha": "d139b4d58316e90a",
+      "date": "2026-12-12"
     },
     "/groups/lab/": {
-      "sha": "3b64528ddd09b9f0",
-      "date": "2026-12-10"
+      "sha": "9f9c2613f8444380",
+      "date": "2026-12-12"
     },
     "/groups/mechanic/": {
-      "sha": "8f1a450215be6933",
-      "date": "2026-12-10"
+      "sha": "afc2c60f822f1070",
+      "date": "2026-12-12"
     },
     "/groups/plumbing/": {
-      "sha": "8e8b079ef93b78ec",
-      "date": "2026-12-10"
+      "sha": "c3322739aed42987",
+      "date": "2026-12-12"
     },
     "/groups/real-estate/": {
-      "sha": "dc44f3132fc81499",
-      "date": "2026-12-10"
+      "sha": "18ab66920506b510",
+      "date": "2026-12-12"
     },
     "/groups/references/": {
-      "sha": "dfe94c4420e0e73a",
-      "date": "2026-12-10"
+      "sha": "4c67e5bea78090bc",
+      "date": "2026-12-12"
     },
     "/groups/restoration/": {
-      "sha": "d2ef25a72f7d148b",
-      "date": "2026-12-10"
+      "sha": "bb2c14c8e2fc3f16",
+      "date": "2026-12-12"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "b61bd7095702d11a",
-      "date": "2026-12-10"
+      "sha": "e167b413db1831df",
+      "date": "2026-12-12"
     },
     "/groups/stage/": {
-      "sha": "82bbbe5fc1513226",
-      "date": "2026-12-10"
+      "sha": "e7916830cd151e92",
+      "date": "2026-12-12"
     },
     "/groups/trucking/": {
-      "sha": "190b8b08085ea52a",
-      "date": "2026-12-10"
+      "sha": "7531c473270d3e90",
+      "date": "2026-12-12"
     },
     "/groups/water/": {
-      "sha": "37f650805ca305fa",
-      "date": "2026-12-10"
+      "sha": "799b7c8fdbdfaf89",
+      "date": "2026-12-12"
     },
     "/tools/aav-install-check/": {
       "sha": "e7fee2df40f2e807",
@@ -266,8 +266,8 @@
       "date": "2026-10-20"
     },
     "/tools/alternate-readability/": {
-      "sha": "92518dd1ac1e80ea",
-      "date": "2026-10-17"
+      "sha": "9cb9b27092091872",
+      "date": "2026-12-12"
     },
     "/tools/alternator-charging-load/": {
       "sha": "876142b5f8797704",
@@ -337,10 +337,6 @@
       "sha": "bbbf35b7e19a45ec",
       "date": "2026-10-17"
     },
-    "/tools/aquarium-volume/": {
-      "sha": "505953208db1780b",
-      "date": "2026-12-08"
-    },
     "/tools/arc-flash-screen/": {
       "sha": "d1a80c3a40559cf3",
       "date": "2026-10-20"
@@ -358,8 +354,8 @@
       "date": "2026-10-17"
     },
     "/tools/as-purchased-quantity/": {
-      "sha": "ff98ad7d4fa25d03",
-      "date": "2026-11-07"
+      "sha": "368c838931b89c24",
+      "date": "2026-12-12"
     },
     "/tools/asce-live-load-reduction/": {
       "sha": "bc08280e9f5d1160",
@@ -466,8 +462,8 @@
       "date": "2026-10-17"
     },
     "/tools/bakers-percentage/": {
-      "sha": "efde2f3eab07441a",
-      "date": "2026-10-17"
+      "sha": "4b71456613fe0e2b",
+      "date": "2026-12-12"
     },
     "/tools/balance-point/": {
       "sha": "17c49aed807c7103",
@@ -526,8 +522,8 @@
       "date": "2026-10-17"
     },
     "/tools/base-converter/": {
-      "sha": "01c4f972e3a64284",
-      "date": "2026-10-17"
+      "sha": "bf14377d93037e78",
+      "date": "2026-12-12"
     },
     "/tools/baseboard-length-for-load/": {
       "sha": "db93f15a92e1222f",
@@ -627,10 +623,6 @@
     },
     "/tools/beer-lambert/": {
       "sha": "4016d311317a078d",
-      "date": "2026-10-17"
-    },
-    "/tools/bell-curve-zscore/": {
-      "sha": "4d0c84abd0851001",
       "date": "2026-10-17"
     },
     "/tools/belt-center-distance/": {
@@ -910,8 +902,8 @@
       "date": "2026-10-17"
     },
     "/tools/brine-cure/": {
-      "sha": "a57dfc02fa309584",
-      "date": "2026-10-17"
+      "sha": "2a3f0b6b36d1ba9f",
+      "date": "2026-12-12"
     },
     "/tools/broad-crested-weir/": {
       "sha": "5c09b658f1809537",
@@ -1072,10 +1064,6 @@
     "/tools/category-deterioration/": {
       "sha": "5771ecf7c734be4d",
       "date": "2026-11-26"
-    },
-    "/tools/category-weighted-grade/": {
-      "sha": "6dc3b255652b180c",
-      "date": "2026-10-17"
     },
     "/tools/cathodic-anode-count-life/": {
       "sha": "82191a6be487a772",
@@ -1834,8 +1822,8 @@
       "date": "2026-10-17"
     },
     "/tools/confidence-interval/": {
-      "sha": "994b77f86f3bc187",
-      "date": "2026-10-17"
+      "sha": "f6fa6fe0fcb3571e",
+      "date": "2026-12-12"
     },
     "/tools/confined-space-purge/": {
       "sha": "89300bad608675cb",
@@ -2091,10 +2079,6 @@
     },
     "/tools/curve-deflection-stakeout/": {
       "sha": "02055d74025fa016",
-      "date": "2026-10-17"
-    },
-    "/tools/curve-grade-scaler/": {
-      "sha": "3b29b032b4d31f64",
       "date": "2026-10-17"
     },
     "/tools/curve-number-runoff/": {
@@ -2398,8 +2382,8 @@
       "date": "2026-10-17"
     },
     "/tools/dough-water-temperature/": {
-      "sha": "3ba14d16804c3b01",
-      "date": "2026-10-17"
+      "sha": "24399248f3b60778",
+      "date": "2026-12-12"
     },
     "/tools/dovetail-over-pins/": {
       "sha": "4761e1289e8ab431",
@@ -2470,8 +2454,8 @@
       "date": "2026-10-17"
     },
     "/tools/drink-abv-dilution/": {
-      "sha": "f9fdedeac994310d",
-      "date": "2026-10-17"
+      "sha": "6dcd84a3ee135bca",
+      "date": "2026-12-12"
     },
     "/tools/drinking-fountain-check/": {
       "sha": "2353fb0fed800980",
@@ -3081,10 +3065,6 @@
       "sha": "593eeb36330f5ffb",
       "date": "2026-10-17"
     },
-    "/tools/final-grade-needed/": {
-      "sha": "6abe3e9acc387d27",
-      "date": "2026-10-17"
-    },
     "/tools/fine-aggregate-grading/": {
       "sha": "843dd6e40e14023d",
       "date": "2026-12-08"
@@ -3623,10 +3603,6 @@
     },
     "/tools/governor-tripping-speed/": {
       "sha": "52061c8524279a7b",
-      "date": "2026-10-17"
-    },
-    "/tools/gpa-calculator/": {
-      "sha": "7d8785bb0fc38544",
       "date": "2026-10-17"
     },
     "/tools/gpa-rate/": {
@@ -4493,10 +4469,6 @@
       "sha": "ab3591fe630b0759",
       "date": "2026-10-17"
     },
-    "/tools/lexile-band/": {
-      "sha": "eb93b6322b6ee721",
-      "date": "2026-10-17"
-    },
     "/tools/lfg-flare-capacity/": {
       "sha": "015d08837dfb85e7",
       "date": "2026-10-17"
@@ -5318,8 +5290,8 @@
       "date": "2026-12-08"
     },
     "/tools/one-way-anova/": {
-      "sha": "ad9dcb1f68c42e1b",
-      "date": "2026-10-17"
+      "sha": "d0eb809bd7a8ec6e",
+      "date": "2026-12-12"
     },
     "/tools/opacity-six-minute/": {
       "sha": "240d5f9501d74ea0",
@@ -5414,8 +5386,8 @@
       "date": "2026-12-09"
     },
     "/tools/overrun-percent/": {
-      "sha": "934f755f36dcf8cb",
-      "date": "2026-10-17"
+      "sha": "4ec6e10c528ddcaf",
+      "date": "2026-12-12"
     },
     "/tools/oversize-permit-screen/": {
       "sha": "cec74ced7d8a10d5",
@@ -5462,8 +5434,8 @@
       "date": "2026-10-17"
     },
     "/tools/pan-conversion/": {
-      "sha": "c1e624aa2131b9c0",
-      "date": "2026-10-17"
+      "sha": "1206493b3faf8eaf",
+      "date": "2026-12-12"
     },
     "/tools/panel-rebalance/": {
       "sha": "fa944aa8602357fb",
@@ -5474,8 +5446,8 @@
       "date": "2026-10-17"
     },
     "/tools/par-level-order/": {
-      "sha": "8ae13d8a08a13347",
-      "date": "2026-10-17"
+      "sha": "20eb0b7b921eb1c5",
+      "date": "2026-12-12"
     },
     "/tools/parabolic-segment/": {
       "sha": "b90fbd733987caa1",
@@ -5526,8 +5498,8 @@
       "date": "2026-10-17"
     },
     "/tools/pearson-correlation/": {
-      "sha": "948287f8b705eb8a",
-      "date": "2026-10-17"
+      "sha": "8da41282131dfe40",
+      "date": "2026-12-12"
     },
     "/tools/pearson-square-ration/": {
       "sha": "09fbbba8178022a1",
@@ -5746,8 +5718,8 @@
       "date": "2026-10-17"
     },
     "/tools/plate-cost/": {
-      "sha": "fb455a46837db673",
-      "date": "2026-12-08"
+      "sha": "9454a01b0f34f4c6",
+      "date": "2026-12-12"
     },
     "/tools/plating-tank-current/": {
       "sha": "b02b075d762c15b7",
@@ -5882,8 +5854,8 @@
       "date": "2026-12-09"
     },
     "/tools/pool-salt-dose/": {
-      "sha": "d02ed5103639b248",
-      "date": "2026-12-08"
+      "sha": "bf3d84985b71cfff",
+      "date": "2026-12-12"
     },
     "/tools/pool-tile-coping-perimeter/": {
       "sha": "c69adce90513d2cd",
@@ -6401,10 +6373,6 @@
       "sha": "49919fd9fca134e7",
       "date": "2026-10-17"
     },
-    "/tools/readability/": {
-      "sha": "f8e3c6fb3b602a23",
-      "date": "2026-10-17"
-    },
     "/tools/ready-mix-concrete-order/": {
       "sha": "d03f76defc497da8",
       "date": "2026-10-17"
@@ -6448,10 +6416,6 @@
     "/tools/recessed-light-layout/": {
       "sha": "15d4c791eec2c081",
       "date": "2026-12-08"
-    },
-    "/tools/recipe-scale/": {
-      "sha": "90e66072441cda09",
-      "date": "2026-10-17"
     },
     "/tools/recirc-loop-sizing/": {
       "sha": "d6a7998522f5f57e",
@@ -6914,8 +6878,8 @@
       "date": "2026-10-17"
     },
     "/tools/sample-size-for-margin/": {
-      "sha": "c11d68ab1034c0fd",
-      "date": "2026-10-17"
+      "sha": "7fce3a91833462d0",
+      "date": "2026-12-12"
     },
     "/tools/sand-permeability-vent/": {
       "sha": "df52dac72ecb2353",
@@ -7590,8 +7554,8 @@
       "date": "2026-11-26"
     },
     "/tools/sous-vide-pasteurization/": {
-      "sha": "5bbd083b0f645dfb",
-      "date": "2026-12-08"
+      "sha": "72d809974b078ffc",
+      "date": "2026-12-12"
     },
     "/tools/spa-drain-interval/": {
       "sha": "2e0aae919caf04da",
@@ -7622,8 +7586,8 @@
       "date": "2026-10-17"
     },
     "/tools/spearman-rank-correlation/": {
-      "sha": "9d80bd7b28b9262a",
-      "date": "2026-10-17"
+      "sha": "2296e826b2ecb602",
+      "date": "2026-12-12"
     },
     "/tools/specific-energy/": {
       "sha": "0c3de0e7e1809fa9",
@@ -7849,10 +7813,6 @@
       "sha": "c754f4058b53d818",
       "date": "2026-10-17"
     },
-    "/tools/standards-based-grade/": {
-      "sha": "cea0ea0fc4ac5169",
-      "date": "2026-10-17"
-    },
     "/tools/standby-battery-runtime/": {
       "sha": "a0b92f0d21ee0b8d",
       "date": "2026-10-17"
@@ -7890,8 +7850,8 @@
       "date": "2026-10-17"
     },
     "/tools/statistics-quickread/": {
-      "sha": "bf43398112febfef",
-      "date": "2026-10-17"
+      "sha": "6aa0fab2b6f6b39a",
+      "date": "2026-12-12"
     },
     "/tools/steam-boiler-blowdown/": {
       "sha": "7de5912a8b4ecb32",
@@ -8757,10 +8717,6 @@
       "sha": "6594102a72c08395",
       "date": "2026-12-08"
     },
-    "/tools/turkey-thaw-time/": {
-      "sha": "dbeaaa606d588fff",
-      "date": "2026-12-08"
-    },
     "/tools/turn-radius-bank/": {
       "sha": "9872394c9d35210f",
       "date": "2026-10-17"
@@ -8786,8 +8742,8 @@
       "date": "2026-12-08"
     },
     "/tools/two-source-blend/": {
-      "sha": "e5c191fcfe5b376c",
-      "date": "2026-12-08"
+      "sha": "38c49b007350bdcb",
+      "date": "2026-12-12"
     },
     "/tools/two-stage-interstage-pressure/": {
       "sha": "fec3d9714462d572",
@@ -9466,8 +9422,8 @@
       "date": "2026-10-17"
     },
     "/tools/yield-ep/": {
-      "sha": "aacf2ddb21a94e72",
-      "date": "2026-10-17"
+      "sha": "5999ac8b22e215fc",
+      "date": "2026-12-12"
     },
     "/tools/zonal-add-a-hole/": {
       "sha": "4f8aa3be4aeb2119",

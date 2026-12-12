@@ -1194,8 +1194,14 @@ export function queryFill(query, rows, opts) {
       // 32 ft2 of garden a yard of topsoil has to fill (2026-11-23). Matched
       // at a word boundary, so "bedroom" still reads as the room it is.
       /\b(?:floor|room|slab|patio|deck|kitchen|bathroom|bedroom|garage|basement|space|bed)s?\s*$/.test(text.slice(0, m.index + m[1].length));
-      if (a > 0 && b > 0 && (surface || Math.max(a, b) > NOMINAL_LUMBER_MAX_IN)) {
-        const start = m.index + m[1].length, end = start + m[0].length - m[1].length - (m[4] || "").length;
+      const start = m.index + m[1].length, end = start + m[0].length - m[1].length - (m[4] || "").length;
+      // Never two sides of three where no box takes the third: "a 48x13x21
+      // aquarium" read 48 by 13 FEET as a floor-load footprint, dropped the 21
+      // and answered "within 40 psf" (2026-12-12). A third side is a plan's
+      // depth only on a tile that asks for a depth, thickness or height.
+      const strandedThird = /^\s*(?:by|x)\s*\d/.test(text.slice(end)) &&
+        !numberRows.some((r) => rowUnit(r) && unitFamily(rowUnit(r)) === "length" && ["depth", "thickness", "height"].some((w) => termsByRow.get(r.d).has(w)));
+      if (a > 0 && b > 0 && !strandedThird && (surface || Math.max(a, b) > NOMINAL_LUMBER_MAX_IN)) {
         const inPair = quantities.map((q, i) => (q.index >= start && q.index < end ? i : -1)).filter((i) => i >= 0);
         // A plan's length or width is the surface's own: "Length", "Room
         // length", "Slab width". Not an item's ("Trim stock length", "Total

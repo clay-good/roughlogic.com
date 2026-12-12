@@ -1662,8 +1662,8 @@ test("monotonicity: computeBackcountryNeeds trip_kcal is strictly increasing in 
 import { computeVoltageDrop } from "../../calc-electrical.js";
 import { computeBatteryRuntime } from "../../calc-solar.js"; // spec-v88: relocated from calc-electrical.js
 import { computeBaseboardOutput } from "../../calc-hvac.js";
-import { computeRecipeScale } from "../../calc-kitchen.js";
-import { computeBellCurve } from "../../calc-edu.js";
+
+
 
 test("monotonicity: computeVoltageDrop drop_V is strictly increasing in length_ft (Group A consumer pin)", () => {
   // Group A. Drop is linear in length at fixed AWG / current / phase.
@@ -1735,50 +1735,6 @@ test("monotonicity: computeBaseboardOutput total_btu_hr is strictly increasing i
   const b = computeBaseboardOutput({ water_temp_F: 180, flow_gpm: 1, length_ft: 16, model: "slant_fin_baseline" });
   assert.ok(Math.abs(b.btu_total - 2 * a.btu_total) < 1e-9,
     `btu_total(16ft) = ${b.btu_total} != 2 * btu_total(8ft) = ${2 * a.btu_total}`);
-});
-
-test("monotonicity: computeRecipeScale scales every row's quantity by target/original ratio (linear pin)", () => {
-  // Group O. Per-row scaled quantity = original * (target / original_yield).
-  // Pin both that the ratio is monotonic in target_yield at fixed
-  // original_yield, and that the doubling identity holds (2x target ->
-  // 2x output quantity).
-  const rows = [{ ingredient: "flour", quantity: 500, unit: "g" }];
-  let prev = -Infinity;
-  for (const target_yield of [12, 24, 48, 96, 192]) {
-    const r = computeRecipeScale({ rows, original_yield: 12, target_yield });
-    const scaled = r.rows[0].quantity;
-    assert.ok(Number.isFinite(scaled), `expected scaled qty at target=${target_yield}: ${JSON.stringify(r)}`);
-    assert.ok(scaled > prev, `scaled at target=${target_yield} = ${scaled} not greater than prev=${prev}`);
-    prev = scaled;
-  }
-  // factor field is target/original; pin to 2.0 at 2x.
-  const a = computeRecipeScale({ rows, original_yield: 12, target_yield: 12 });
-  const b = computeRecipeScale({ rows, original_yield: 12, target_yield: 24 });
-  assert.equal(a.factor, 1);
-  assert.equal(b.factor, 2);
-  assert.ok(Math.abs(b.rows[0].quantity - 2 * a.rows[0].quantity) < 1e-9,
-    `2x target should yield 2x quantity: got ${b.rows[0].quantity} vs 2*${a.rows[0].quantity}`);
-});
-
-test("monotonicity: computeBellCurve percentile is strictly increasing in raw_score at fixed mean/sd (Group Y CDF pin)", () => {
-  // Group Y Educators. The standard-normal CDF is strictly monotone
-  // increasing in z; pinning the percentile monotonicity in raw_score
-  // catches a future edit that flipped the sign of z or swapped the CDF.
-  let prev = -Infinity;
-  for (const raw_score of [55, 65, 75, 85, 95]) {
-    const r = computeBellCurve({ raw_score, mean: 75, sd: 10 });
-    assert.ok(Number.isFinite(r.percentile), `error at x=${raw_score}: ${JSON.stringify(r)}`);
-    assert.ok(r.percentile > prev, `percentile at x=${raw_score} = ${r.percentile} not greater than prev=${prev}`);
-    prev = r.percentile;
-  }
-  // At the mean, z = 0 and percentile should be 50 exactly (CDF symmetry).
-  const atMean = computeBellCurve({ raw_score: 75, mean: 75, sd: 10 });
-  // A&S 26.2.17 is a 7-digit approximation; tolerance matches the formula's
-  // documented accuracy floor per spec-v14 §14.1 (Group Y at 5% ceiling).
-  assert.ok(Math.abs(atMean.percentile - 50) < 1e-6,
-    `percentile at mean should be ~50, got ${atMean.percentile}`);
-  // z-score at the mean should be exactly 0.
-  assert.equal(atMean.z_score, 0);
 });
 
 test("monotonicity: computeSPL L2_dB is strictly decreasing in d2 at fixed L1/d1 (inverse-square pin)", () => {
@@ -6837,7 +6793,7 @@ import { computeWireAmpacity } from "../../calc-electrical.js";
 import { computeSepticTank } from "../../calc-septic.js";
 import { computeDuctSize } from "../../calc-hvac.js";
 import { computePcrMix } from "../../calc-lab.js";
-import { computeLexileBand } from "../../calc-edu.js";
+
 
 test("monotonicity: computeWireAmpacity ampacity_A is strictly decreasing as ambient_C rises at fixed AWG/material/insulation (dT shrinks pin); strictly increasing as awg integer shrinks 14 -> 4/0 (bigger cross-section pin); strictly non-increasing in bundle_count (IEEE 835 bundling-derate pin)", () => {
   // Group A. I^2 = h * P * dT / r_per_m, so ampacity strictly decreases as
@@ -7051,63 +7007,6 @@ test("monotonicity: computePcrMix scaling_factor and total_master_mix are strict
   assert.ok(badN.error, `expected error for n=0, got ${JSON.stringify(badN)}`);
   const badC = computePcrMix({ number_of_reactions: 10, components: [], fudge_factor_pct: 10 });
   assert.ok(badC.error, `expected error for empty components, got ${JSON.stringify(badC)}`);
-});
-
-test("monotonicity: computeLexileBand selected_typical band lower bound is monotone non-decreasing as grade rises K -> 12 (CCSS Appendix A complexity-band progression pin); lookup-only error for invalid grades", () => {
-  // Group Y. The published CCSS Appendix A typical bands shift upward as
-  // grade advances. The lower bound of each typical band is monotone
-  // non-decreasing across K -> 12 (per the bundled LEXILE_BANDS table).
-  const grades = ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
-  let prevLow = -Infinity;
-  function parseLower(typical) {
-    if (/^BR/.test(typical)) return 0; // Beginning Reader floor for K
-    const m = typical.match(/(\d+)L/);
-    return m ? Number(m[1]) : NaN;
-  }
-  for (const grade of grades) {
-    const r = computeLexileBand({ grade });
-    assert.ok(!r.error, `error at grade=${grade}: ${JSON.stringify(r)}`);
-    assert.ok(r.selected && typeof r.selected.typical === "string",
-      `selected at grade=${grade}: ${JSON.stringify(r)}`);
-    const low = parseLower(r.selected.typical);
-    assert.ok(Number.isFinite(low),
-      `cannot parse lower bound from ${r.selected.typical}`);
-    assert.ok(low >= prevLow,
-      `lower bound at grade=${grade} = ${low} not >= prev=${prevLow}`);
-    prevLow = low;
-  }
-  // Closed-form pin from lexileBandExample: grade 5 -> typical "830L - 1010L".
-  const g5 = computeLexileBand({ grade: "5" });
-  assert.equal(g5.selected.grade, "5");
-  assert.equal(g5.selected.typical, "830L - 1010L");
-  // K-grade pin: typical includes "BR (Beginning Reader)".
-  const gK = computeLexileBand({ grade: "K" });
-  assert.equal(gK.selected.grade, "K");
-  assert.ok(/BR/.test(gK.selected.typical),
-    `K typical: ${gK.selected.typical}`);
-  // 11-12 plateau pin: grades 11 and 12 share the same typical/stretch
-  // (college-and-career ready band per CCSS).
-  const g11 = computeLexileBand({ grade: "11" });
-  const g12 = computeLexileBand({ grade: "12" });
-  assert.equal(g11.selected.typical, g12.selected.typical);
-  assert.equal(g11.selected.stretch, g12.selected.stretch);
-  assert.equal(g11.selected.typical, "1185L - 1385L");
-  // Stretch >= typical for upper grades (CCSS expanded ranges).
-  const g6 = computeLexileBand({ grade: "6" });
-  assert.notEqual(g6.selected.stretch, g6.selected.typical);
-  // Empty-grade -> bands returned, selected null.
-  const noGrade = computeLexileBand({});
-  assert.equal(noGrade.selected, null);
-  assert.ok(Array.isArray(noGrade.bands) && noGrade.bands.length === 13,
-    `bands length: ${noGrade.bands && noGrade.bands.length}`);
-  // Case-insensitive pin: lowercase "k" should map to "K".
-  const lowerK = computeLexileBand({ grade: "k" });
-  assert.equal(lowerK.selected.grade, "K");
-  // Bounds pin: unknown grade -> error.
-  const bad = computeLexileBand({ grade: "13" });
-  assert.ok(bad.error, `expected error for grade=13, got ${JSON.stringify(bad)}`);
-  const badStr = computeLexileBand({ grade: "preschool" });
-  assert.ok(badStr.error, `expected error for grade=preschool, got ${JSON.stringify(badStr)}`);
 });
 
 // --- spec-v14 §10.3 Phase F forty-eighth monotonicity batch ------------
@@ -9434,7 +9333,7 @@ import { computeServiceLoadStandard } from "../../calc-electrical.js";
 import { computeSepticDrainfield } from "../../calc-septic.js";
 import { computeBeltAndPulley } from "../../calc-hvac.js";
 import { computeStairs } from "../../calc-construction.js";
-import { computeReadability } from "../../calc-edu.js";
+
 
 test("monotonicity: computeServiceLoadStandard total_VA is strictly non-decreasing in area_ft2 (NEC 220.12 3 VA/ft^2 lighting); strictly non-decreasing in range_W, dryer_W, hvac_cooling/heating_W; 4+-appliance 0.75x demand pin (NEC 220.53); HVAC = max(cooling, heating) pin (NEC 220.60); required_A = total_VA / service_voltage", () => {
   // Group A. Strictly non-decreasing in area_ft2 (more general lighting load).
@@ -9684,56 +9583,6 @@ test("monotonicity: computeStairs risers is monotone non-decreasing in total_ris
   // Bounds pin: total_rise_in <= 0 -> error.
   const bad = computeStairs({ total_rise_in: 0 });
   assert.ok(bad.error, `expected error for rise=0, got ${JSON.stringify(bad)}`);
-});
-
-test("monotonicity: computeReadability flesch_kincaid_grade_level is strictly increasing in syllables_per_word at fixed words_per_sentence (11.8*spw linear pin); strictly increasing in words_per_sentence at fixed spw (0.39*wps linear pin); flesch_reading_ease is strictly decreasing in both spw and wps (inverse-difficulty pin); reliable flag tips at >= 50 words; sentences/words/syllables counts grow with input text", () => {
-  // Group Y. Use generated text where we control sentence count.
-  // Shorter sentences with monosyllabic words -> lower FKGL.
-  const easyText = ("Cats run. Dogs run. Birds fly. Fish swim. The sun is hot. The moon is cool. ").repeat(10);
-  const easy = computeReadability({ text: easyText });
-  assert.ok(easy.words >= 50, `easy words: ${easy.words}`);
-  assert.equal(easy.reliable, true);
-  assert.ok(Number.isFinite(easy.flesch_kincaid_grade_level),
-    `easy FKGL: ${easy.flesch_kincaid_grade_level}`);
-  // Long sentences with polysyllabic words -> higher FKGL.
-  const hardText = ("The reverberating multidimensional electromagnetic phenomena demonstrated by atypical configurations of supplementary infrastructure facilities incorporate sophisticated computational methodologies and represent significant technological advancements over previously established paradigms. " ).repeat(5);
-  const hard = computeReadability({ text: hardText });
-  assert.ok(hard.flesch_kincaid_grade_level > easy.flesch_kincaid_grade_level,
-    `hard FKGL ${hard.flesch_kincaid_grade_level} not > easy ${easy.flesch_kincaid_grade_level}`);
-  // Flesch Reading Ease moves the opposite way (lower = harder).
-  assert.ok(hard.flesch_reading_ease < easy.flesch_reading_ease,
-    `hard FRE ${hard.flesch_reading_ease} not < easy ${easy.flesch_reading_ease}`);
-  // Reliability pin: < 50 words -> reliable=false; >= 50 -> reliable=true.
-  const tiny = computeReadability({ text: "The cat sat on the mat." });
-  assert.ok(tiny.words < 50);
-  assert.equal(tiny.reliable, false);
-  const big = computeReadability({ text: "The cat sat on the mat. ".repeat(20) });
-  assert.ok(big.words >= 50);
-  assert.equal(big.reliable, true);
-  // Empty / whitespace-only pin: 0 sentences or 0 words -> FKGL/FRE = null.
-  const empty = computeReadability({ text: "" });
-  assert.equal(empty.flesch_kincaid_grade_level, null);
-  assert.equal(empty.flesch_reading_ease, null);
-  assert.equal(empty.reliable, false);
-  // Counts monotone with text size pin: doubling text yields more
-  // sentences / words / syllables.
-  const single = computeReadability({ text: "The quick brown fox jumps over the lazy dog." });
-  const doubled = computeReadability({ text: "The quick brown fox jumps over the lazy dog. ".repeat(2) });
-  assert.ok(doubled.words >= single.words);
-  assert.ok(doubled.sentences >= single.sentences);
-  assert.ok(doubled.syllables >= single.syllables);
-  // Closed-form pin: FKGL = 0.39 * wps + 11.8 * spw - 15.59 (Kincaid 1975).
-  const ref = computeReadability({ text: "The cat sat on the mat. The dog ran fast." });
-  const expectedFkgl = 0.39 * ref.words_per_sentence + 11.8 * ref.syllables_per_word - 15.59;
-  assert.ok(Math.abs(ref.flesch_kincaid_grade_level - expectedFkgl) < 1e-9,
-    `FKGL = ${ref.flesch_kincaid_grade_level}, expected ${expectedFkgl}`);
-  // FRE closed form: 206.835 - 1.015 * wps - 84.6 * spw (Flesch 1948).
-  const expectedFre = 206.835 - 1.015 * ref.words_per_sentence - 84.6 * ref.syllables_per_word;
-  assert.ok(Math.abs(ref.flesch_reading_ease - expectedFre) < 1e-9,
-    `FRE = ${ref.flesch_reading_ease}, expected ${expectedFre}`);
-  // Bounds pin: non-string text -> error.
-  const bad = computeReadability({ text: 123 });
-  assert.ok(bad.error, `expected error for non-string text, got ${JSON.stringify(bad)}`);
 });
 
 // --- spec-v14 §10.3 Phase F fifty-eighth monotonicity batch ------------
@@ -11681,7 +11530,7 @@ test("monotonicity: computeHeatStress heat_index_F (Rothfusz, T>=80 F) strictly 
 // (reference tables) with no input the output varies monotonically in.
 
 import { compute1031Timeline } from "../../calc-realestate.js";
-import { computeStandardsBasedGrade } from "../../calc-edu.js";
+
 
 test("monotonicity: compute1031Timeline identification_deadline_iso (+45 calendar days) and exchange_deadline_iso (+180 calendar days) both land strictly later as the sale-close date advances; fixed offsets pinned (2026-01-01 -> 2026-02-15 / 2026-06-30; worked example 2026-03-01 -> 2026-04-15 / 2026-08-28); the next-April-15 federal return due date governs when the 180-day landing crosses it (2026-11-01 -> earliest 2027-04-15, april_15_governs true); non-ISO / missing date -> error", () => {
   // Group X. Both deadlines are addDaysIso(sale, 45|180); a later sale gives
@@ -11723,45 +11572,6 @@ test("monotonicity: compute1031Timeline identification_deadline_iso (+45 calenda
   assert.ok(compute1031Timeline({ sale_close_iso: "03/01/26" }).error, "expected error for a two-digit year");
   assert.equal(compute1031Timeline({ sale_close_iso: "03/01/2026" }).identification_deadline_iso, "2026-04-15");
   assert.ok(compute1031Timeline({}).error, "expected error for missing date");
-});
-
-test("monotonicity: computeStandardsBasedGrade overall_mastery = sum(level * priority_weight) / sum(priority_weight) (major 3 / supporting 2 / additional 1) strictly increasing as one standard's mastery level rises 1->4 with the rest held fixed; a level-4 major outweighs a level-2 additional 3:1 so the mean is pulled toward the major; worked example (4*3 + 3*3 + 3*2 + 2*1) = 29 over weight 9 = 3.2222 -> letter B; empty input / out-of-range level -> error", () => {
-  // Group Y. Weighted mean of 1-4 mastery levels; monotone in any one level.
-  // Single major standard: overall equals the level exactly (the weight cancels).
-  for (const lvl of [1, 2, 3, 4]) {
-    assert.equal(computeStandardsBasedGrade({ rows: `a ${lvl} major` }).overall_mastery, lvl);
-  }
-  // Strictly increasing in one standard's level with a second standard fixed.
-  let prev = -Infinity;
-  for (const lvl of [1, 2, 3, 4]) {
-    const r = computeStandardsBasedGrade({ rows: `a ${lvl} major\nb 3 supporting` });
-    assert.ok(Number.isFinite(r.overall_mastery), `overall at level=${lvl}: ${JSON.stringify(r)}`);
-    assert.ok(r.overall_mastery > prev, `overall at level=${lvl} = ${r.overall_mastery} not greater than prev=${prev}`);
-    // Closed-form pin: (lvl*3 + 3*2) / (3 + 2).
-    assert.ok(Math.abs(r.overall_mastery - (lvl * 3 + 3 * 2) / (3 + 2)) < 1e-9, `closed form at level=${lvl}: ${r.overall_mastery}`);
-    prev = r.overall_mastery;
-  }
-  // Priority weighting: a level-4 major + level-2 additional weights the major
-  // 3x the additional -> (4*3 + 2*1)/4 = 3.5, pulled toward the major.
-  const mixed = computeStandardsBasedGrade({ rows: "a 4 major\nb 2 additional" });
-  assert.ok(Math.abs(mixed.overall_mastery - 3.5) < 1e-9, `mixed weighting: ${mixed.overall_mastery}`);
-  // Swap the roles and the mean is pulled the other way: (4*1 + 2*3)/4 = 2.5.
-  const swapped = computeStandardsBasedGrade({ rows: "a 4 additional\nb 2 major" });
-  assert.ok(Math.abs(swapped.overall_mastery - 2.5) < 1e-9, `swapped weighting: ${swapped.overall_mastery}`);
-  assert.ok(swapped.overall_mastery < mixed.overall_mastery, `swapped ${swapped.overall_mastery} not below mixed ${mixed.overall_mastery}`);
-  // Letter bands at the integer levels: 1 -> F, 2 -> D, 3 -> B, 4 -> A.
-  assert.equal(computeStandardsBasedGrade({ rows: "a 1 major" }).letter_equivalent, "F");
-  assert.equal(computeStandardsBasedGrade({ rows: "a 2 major" }).letter_equivalent, "D");
-  assert.equal(computeStandardsBasedGrade({ rows: "a 3 major" }).letter_equivalent, "B");
-  assert.equal(computeStandardsBasedGrade({ rows: "a 4 major" }).letter_equivalent, "A");
-  // Worked-example pin (standardsBasedExample): 29 / 9 = 3.2222..., letter B.
-  const ref = computeStandardsBasedGrade({ rows: ["5.NBT.A.1 4 major", "5.NBT.A.2 3 major", "5.NBT.B.5 3 supporting", "5.NBT.B.6 2 additional"].join("\n") });
-  assert.ok(Math.abs(ref.overall_mastery - 29 / 9) < 1e-9, `example overall: ${ref.overall_mastery}`);
-  assert.equal(ref.letter_equivalent, "B");
-  assert.equal(ref.standards_count, 4);
-  // Bounds pins.
-  assert.ok(computeStandardsBasedGrade({ rows: "" }).error, "expected error for empty input");
-  assert.ok(computeStandardsBasedGrade({ rows: "a 9 major" }).error, "expected error for out-of-range level");
 });
 
 // Cross-tile physical consistency: three separate real-estate tiles independently

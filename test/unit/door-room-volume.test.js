@@ -19,7 +19,16 @@ test("door: room volume from three sides", async () => {
 });
 
 test("door: three sides in inches fill an inch tile", async () => {
+  const r = await answerQuery({ query: "how much epoxy for a 48x24x2 river table" });
+  assert.equal(r.id, "epoxy-pour-volume");
+  assert.deepEqual([r.inputs.length_in, r.inputs.width_in, r.inputs.depth_in].map(Number), [48, 24, 2]);
+});
+
+// "a 48x13x21 aquarium" read 48 by 13 FEET as a floor-load footprint, dropped
+// the 21 and answered "within 40 psf" (2026-12-12): two sides of three are a
+// plan only where a depth, thickness or height box takes the third. With no
+// calculator for the box, saying so beats that answer.
+test("door: two of three sides are not a plan", async () => {
   const r = await answerQuery({ query: "how many gallons in a 48x13x21 aquarium" });
-  assert.equal(r.id, "aquarium-volume");
-  assert.deepEqual([r.inputs.length_in, r.inputs.width_in, r.inputs.height_in].map(Number), [48, 13, 21]);
+  assert.notEqual(r.status, "OK", JSON.stringify(r.inputs));
 });

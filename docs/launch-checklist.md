@@ -197,7 +197,7 @@ Spec-v10 is platform-only: zero new tiles, zero new groups, zero new runtime dep
 
 - **A.1**: [scripts/check-citation-freshness.mjs](../scripts/check-citation-freshness.mjs) + [scripts/sources-cycle.json](../scripts/sources-cycle.json) wired into `npm run lint`. Tracks NEC, ICC family (IPC / IRC / IBC / IMC / IFC / IFGC), ASHRAE 62.1 / 62.2 / 90.1, FDA Food Code, NOAA WMM, AASHTO Green Book. Hard-fails on missing `edition` / `asOf` or expired date-bounded models; warns on stale editions / >365d asOf / WMM expiring within 6 months. **Status**: pass.
 - **A.2**: [scripts/check-free-access.mjs](../scripts/check-free-access.mjs) probe (`npm run check:free-access`; monthly in [.github/workflows/free-access-probe.yml](../.github/workflows/free-access-probe.yml), which runs it with `--strict` so a genuinely dead link reddens that scheduled run while a bot-walled host does not). It stays out of `npm run lint` and the build, because a publisher's outage must not block a release -- but being opt-in had meant being run by nobody, which is how two dead links survived. Scans citations.js for URLs under 10 tracked publisher hosts, **every `free_access_url` in scripts/sources-cycle.json, and every `free_access` string in data/**, and HEADs each, falling back to GET when a host refuses or drops the HEAD. Warns rather than fails. Three surfaces, because until 2026-09-09 only the first was probed: the ledger's NEC row had been pointing at a 404 (`nfpa.org/free-access`, where the citations all use the working `nfpa.org/freeaccess`), and the loan-limits shard's `free_access` had been sending readers to `fhfa.gov/data/loan-limit-values`, also a hard 404 (FHFA moved it to `/data/conforming-loan-limit`). A redirect that lands on a not-found path is a **soft 404** and warns even though the status is 200 -- that is how the retired AASHTO product-ID URL was reading as healthy. Hosts known to 403 or drop the connection on every automated fetch (codes.iccsafe.org, ssa.gov, beckman.com, iupac.org and publications.iupac.org, each opened in a browser on 2026-09-09 and serving its real page) still warn, but the line says so, so nobody re-diagnoses a bot wall as a broken link. **Status**: pass.
-- **A.3**: [scripts/build-citation-strings.mjs](../scripts/build-citation-strings.mjs) parses the per-tile tables in [citation-discipline.md](citation-discipline.md) and emits [citation-strings.generated.json](citation-strings.generated.json) (**70 rows / 70 tiles** as of 2026-08-30). `--check` mode in `npm run lint` rejects out-of-sync edits. The runtime-audit test ([../test/unit/citation-runtime-audit.test.js](../test/unit/citation-runtime-audit.test.js)) holds **70 of 70** markdown rows aligned to the renderer source verbatim (the two long-standing orphans cook-temps / vent-sizing were removed from the discipline doc 2026-05-11). **Status**: pass.
+- **A.3**: [scripts/build-citation-strings.mjs](../scripts/build-citation-strings.mjs) parses the per-tile tables in [citation-discipline.md](citation-discipline.md) and emits [citation-strings.generated.json](citation-strings.generated.json) (**66 rows / 70 tiles** as of 2026-08-30). `--check` mode in `npm run lint` rejects out-of-sync edits. The runtime-audit test ([../test/unit/citation-runtime-audit.test.js](../test/unit/citation-runtime-audit.test.js)) holds **66 of 70** markdown rows aligned to the renderer source verbatim (the two long-standing orphans cook-temps / vent-sizing were removed from the discipline doc 2026-05-11). **Status**: pass.
 
 ### Phase B - Limitation-banner standardization (§4)
 
@@ -266,7 +266,7 @@ Spec-v10 is platform-only: zero new tiles, zero new groups, zero new runtime dep
 - Test count: 2,708 (v0.9.0 baseline) -> **3,036 passing** (+328 across v10 + the 2026-05-12 v9 §F.2 timer batch + v9 §F.1 magnetic-declination + the doc-reconciliation passes + the 2026-05-12 integrity-FOLDERS regression test). Lint clean. Build clean. `npm run data:verify` reports all shards OK (120 entries including the new field/wmm shard). `npm run audit` reports all 4 stages OK.
 - Home-view payload: 45,364 B (v0.9.0) -> **48,850 B** (47.7% of 100 KB cap; integrity.js +62 B from the 2026-05-12 hardcoded-FOLDERS drift fix). Per-asset sub-budgets: HTML 9.2%, CSS 30.6%, JS 95.5% (next non-trivial home-view JS addition needs a per-tile split or refactor).
 - Module sizes (gzipped): citations.js at 93.6% of cap (the highest-utilization shipped module); several calc modules within 10% of their per-module cap (calc-restoration 98.6%, calc-trucking 98.4%, calc-water 96.3%, calc-plumbing 90.8%, calc-construction 89.4%); tile-meta.js 66.5%. The `WARN: N module(s) within 10% of their cap` advisory is informational only; the cap is raised with a CHANGELOG note when a new tile pushes a module over.
-- Citation alignment floor: 70 of 70 markdown rows match the renderer verbatim (the two long-standing orphans cook-temps / vent-sizing were removed from the discipline doc 2026-05-11).
+- Citation alignment floor: 66 of 70 markdown rows match the renderer verbatim (the two long-standing orphans cook-temps / vent-sizing were removed from the discipline doc 2026-05-11).
 - Worked-example runner: **302 / 302 TOOLS tile_ids covered = 100.0%**; runner reports `ran 307 / skipped 0`; lint at fail-on-missing with zero warnings + zero errors.
 
 ### Remaining v10 work
@@ -434,17 +434,17 @@ than sitting here misinforming a reader for three months.
 
 | Figure | Live |
 | --- | --- |
-| Calculators (tiles) in `TOOLS` | **2344 live tiles** |
+| Calculators (tiles) in `TOOLS` | **2333 live tiles** |
 | Active catalog groups | **21 live groups** |
 | `calc-*.js` modules | **123 live calc modules** |
-| Sitemap URLs (one per tile, one per group hub, home, catalog hub, corrections log) | **2369 live sitemap URLs** |
+| Sitemap URLs (one per tile, one per group hub, home, catalog hub, corrections log) | **2358 live sitemap URLs** |
 
 ### Gates
 
 | Figure | Live |
 | --- | --- |
 | Static gates in the `npm run lint` chain | **70 live lint gates** |
-| Unit-test suite files under `test/unit/` | **1761 live unit suites** |
+| Unit-test suite files under `test/unit/` | **1759 live unit suites** |
 | Playwright spec files under `test/integration/` | **30 live integration specs** |
 
 CI defines three jobs. `test` (lint, unit tests, data-integrity

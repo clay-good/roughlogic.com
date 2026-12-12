@@ -61,8 +61,6 @@ const FIELD_METER = new Set([
 // Every tile id + its group. Source of truth: TOOLS in app.js.
 // Lint check-tile-meta.mjs verifies this stays in sync.
 const _TILES = [
-  ["final-grade-needed", "Y"],
-  ["category-weighted-grade", "Y"],
   ["two-sample-t-test", "Y"], ["paired-t-test", "Y"], ["one-sample-t-test", "Y"], ["one-way-anova", "Y"], ["chi-square-independence", "Y"], ["spearman-rank-correlation", "Y"], ["two-proportion-z-test", "Y"],
   ["gross-rent-multiplier", "X"],
   ["pmi-cancellation-date", "X"],
@@ -202,7 +200,7 @@ const _TILES = [
   ["hydrostatic-test", "B"], ["grease-trap", "B"], ["grease-interceptor-flow-capacity", "B"], ["glycol-mix", "B"], ["hydronic-system-volume", "B"],
   ["expansion-tank", "B"], ["backflow-loss", "B"], ["water-hammer-surge", "B"],
   ["pump-operating-point", "B"], ["septic-drainfield", "B"], ["septic-drainfield-capacity", "B"], ["pipe-expansion-loop", "B"],
-  ["water-heater-recovery", "B"], ["household-water-use", "B"], ["shower-hot-water-time", "B"], ["faucet-drip-waste", "B"], ["aquarium-volume", "M"], ["pond-liner-size", "M"], ["water-heater-input", "B"], ["solar-thermal-collector", "B"], ["wh-expansion-tank", "B"],
+  ["water-heater-recovery", "B"], ["household-water-use", "B"], ["shower-hot-water-time", "B"], ["faucet-drip-waste", "B"], ["pond-liner-size", "M"], ["water-heater-input", "B"], ["solar-thermal-collector", "B"], ["wh-expansion-tank", "B"],
   ["sanitary-dfu", "B"], ["trap-primer", "B"], ["backflow-sizing", "B"],
   ["cross-connection-air-gap", "B"], ["hydronic-fill-pressure", "B"], ["solder-joint-quantity", "B"], ["pipe-insulation-takeoff", "B"], ["heat-trace-sizing", "B"], ["pipe-purge-volume", "B"],
   ["septic-dose-tank", "B"], ["septic-pumpout-interval", "B"], ["septic-tank-for-interval", "B"], ["septic-lpp-orifice", "B"], ["septic-lpp-squirt-head", "B"], ["leach-field-aggregate", "B"],
@@ -337,14 +335,13 @@ const _TILES = [
   ["outdoor-stage-wind", "N"],
   ["spl-atmospheric", "N"],
 
-  ["recipe-scale", "O"], ["yield-ep", "O"], ["as-purchased-quantity", "O"], ["cooling-curve", "O"],
+ ["yield-ep", "O"], ["as-purchased-quantity", "O"], ["cooling-curve", "O"],
   ["plate-cost", "O"], ["pan-conversion", "O"], ["sous-vide-pasteurization", "O"],
   // spec-v1350..v1363: the 2026-08-26 trade-expansion Group O band.
   ["ice-machine-sizing", "O"],
   ["warewasher-hot-water", "O"],
   ["freezing-time-plank", "O"],
   ["thaw-time", "O"],
-  ["turkey-thaw-time", "O"],
   ["fryer-oil-turnover", "O"],
   ["keg-yield", "O"],
   ["beverage-co2-duration", "O"],
@@ -408,24 +405,18 @@ const _TILES = [
   ["rent-vs-buy", "X"],
 
   // v12 Group Y: Educators / K-12.
-  ["readability", "Y"],
   ["statistics-quickread", "Y"],
   ["quadratic-formula", "Y"],
   ["scientific-notation", "Y"],
   ["significant-figures", "Y"],
   ["codon-table", "Y"],
   ["base-converter", "Y"],
-  ["gpa-calculator", "Y"],
   ["confidence-interval", "Y"],
   ["sample-size-for-margin", "Y"],
   ["linear-system-2x2", "Y"],
-  ["lexile-band", "Y"],
-  ["standards-based-grade", "Y"],
-  ["bell-curve-zscore", "Y"],
   ["alternate-readability", "Y"],
   ["periodic-element", "Y"], ["pearson-correlation", "Y"],
   ["chi-square-gof", "Y"], ["linear-regression", "Y"],
-  ["curve-grade-scaler", "Y"],
 
   // v23 Part II batch 2 (15 new tiles)
   ["trap-seal-loss", "B"], ["water-meter-sizing", "B"],

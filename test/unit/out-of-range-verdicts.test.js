@@ -86,16 +86,6 @@ test("a value past its own declared bound does not buy a more permissive answer"
   }
   const longTerm = await run({ id: "mortgage-point-breakeven", inputs: { ...mort, term_years: 101 } });
   assert.match(longTerm.result.error, /above 50 years/);
-
-  // A raw score of 201 typed for 20.1 was clamped to a curved 100 -- full marks
-  // off a typo, where the square-root curve on 20.1 gives 45.
-  const curve = await ex("curve-grade-scaler");
-  const over = await run({ id: "curve-grade-scaler", inputs: { ...curve, raw_score: 201 } });
-  assert.match(over.result.error, /between 0 and 100/);
-  // The bound is inclusive, and the example still answers.
-  const at100 = await run({ id: "curve-grade-scaler", inputs: { ...curve, raw_score: 100 } });
-  assert.equal(at100.result.curved, 100);
-  assert.equal((await run({ id: "curve-grade-scaler", inputs: curve })).result.curved, 70);
 });
 
 test("a negative meter reading is not a dry material", async () => {

@@ -686,7 +686,7 @@ test("computeAmortizationSchedule: bit-stable monthly payment at $300k / 6.5%% /
 import { computeFireFriction } from "../../calc-fire.js";
 import { computePumpEfficiency } from "../../calc-water.js";
 import { computeBeerLambert } from "../../calc-lab.js";
-import { computeBellCurve } from "../../calc-edu.js";
+
 import { computeBaseboardOutput } from "../../calc-hvac.js";
 
 test("computeFireFriction: bit-stable at the spec example (2.5 in / 250 gpm / 200 ft)", () => {
@@ -713,16 +713,6 @@ test("computeBeerLambert: bit-stable concentration at the spec example (A=0.5, l
   // path-length default drift.
   const r = computeBeerLambert({ absorbance: 0.5, path_length_cm: 1, epsilon: 50000 });
   assert.equal(bits(r.concentration), "3ee4f8b588e368f1", `concentration=${r.concentration}`);
-});
-
-test("computeBellCurve: bit-stable z-score + percentile at the spec example (x=85, mu=75, sd=10)", () => {
-  // Group Y. z = (85-75)/10 = 1.0 (exact). percentile = stdNormalCDF(1)*100
-  // = 84.13447404368685. Pins both the z-score arithmetic and the
-  // Abramowitz & Stegun 26.2.17 CDF approximation against a future swap
-  // (e.g., to a 26.2.19 variant or a different polynomial expansion).
-  const r = computeBellCurve({ raw_score: 85, mean: 75, sd: 10 });
-  assert.equal(bits(r.z_score), "3ff0000000000000", `z_score=${r.z_score}`);
-  assert.equal(bits(r.percentile), "4055089b3904f2f0", `percentile=${r.percentile}`);
 });
 
 test("computeBaseboardOutput: bit-stable btu_per_ft + btu_total at the slant_fin_baseline 180 F / 1 gpm / 10 ft example", () => {
@@ -800,7 +790,7 @@ test("computeGPA: bit-stable boom-sprayer GPA at the spec example (0.4 gpm, 20 i
 import { computeStandingWater } from "../../calc-restoration.js";
 import { computeFuelRange } from "../../calc-mechanic.js";
 import { computeSPL } from "../../calc-stage.js";
-import { computeRecipeScale, recipeScaleExample } from "../../calc-kitchen.js";
+
 
 test("computeStandingWater: bit-stable at the spec example (500 ft^2 / 1 in depth)", () => {
   // Group D. 500 ft^2 * (1/12) ft = 41.666... ft^3; x 1728/231 =
@@ -830,17 +820,6 @@ test("computeSPL: bit-stable L2_dB at the spec example (110 dB SPL at 1 m -> 30 
   // dB) and the per-doubling 6.0206 dB drop.
   const r = computeSPL({ L1_dB: 110, d1: 1, d2: 30, mode: "free_field" });
   assert.equal(bits(r.L2_dB), "40541d48e841c348", `L2_dB=${r.L2_dB}`);
-});
-
-test("computeRecipeScale: bit-stable factor + first-row scaled quantity at the spec example", () => {
-  // Group O. factor = target / original = 10 / 4 = 2.5 (exact in IEEE-
-  // 754, bit pattern `4004000000000000`). First row (flour_ap, 2 cup)
-  // scales to 5 cups (exact) and the alt_quantity at the flour density
-  // is the same integer rescaled. Pins the row-quantity scaling chain.
-  const r = computeRecipeScale(recipeScaleExample.inputs);
-  assert.equal(bits(r.factor), "4004000000000000", `factor=${r.factor}`);
-  assert.equal(r.rows[0].quantity, 5, `scaled_quantity=${r.rows[0].quantity}`);
-  assert.equal(r.rows[0].alt_quantity, 625, `alt_quantity=${r.rows[0].alt_quantity}`);
 });
 
 // --- Phase E ratchet 2026-05-25 (fifth batch): within-group depth pins --
@@ -1003,7 +982,6 @@ test("computeStatistics: bit-stable mean + median + sd_sample at the spec exampl
   // Group Y. Bessel-corrected sample SD (n-1 denominator) vs population
   // SD (n denominator). Pins the n-1 Bessel correction against a future
   // refactor that swapped the denominator; complements the
-  // computeBellCurve pin (Group Y) which only pinned the CDF approx.
   const r = computeStatistics(statisticsExample.inputs);
   assert.equal(bits(r.mean), "4014000000000000", `mean=${r.mean}`);
   assert.equal(bits(r.median), "4012000000000000", `median=${r.median}`);

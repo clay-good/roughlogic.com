@@ -1,6 +1,5 @@
-// Unit tests for calc-edu.js (spec-v12 Group Y, utility Y.1
-// Flesch-Kincaid readability). The math is the exact published
-// formula; the syllable counter is a deterministic vowel-cluster
+// Unit tests for calc-edu.js (spec-v12 Group Y). The readability math
+// is the exact published formula; the syllable counter is a deterministic vowel-cluster
 // heuristic that admits ~5 percent edge-case variance against a
 // dictionary count. Tests assert the formula directly and bound
 // the syllable count within the known range.
@@ -12,8 +11,6 @@ import {
   countWords,
   countSyllablesInWord,
   countSyllables,
-  computeReadability,
-  readabilityExample,
   computeStatistics,
   statisticsExample,
   computeQuadratic,
@@ -28,18 +25,10 @@ import {
   codonExample,
   computeBaseConvert,
   baseConvertExample,
-  computeGPA,
-  gpaExample,
   computeConfidenceInterval,
   confidenceIntervalExample,
   computeLinearSystem2x2,
   linearSystem2x2Example,
-  computeLexileBand,
-  lexileBandExample,
-  computeStandardsBasedGrade,
-  standardsBasedExample,
-  computeBellCurve,
-  bellCurveExample,
   computeAlternateReadability,
   alternateReadabilityExample,
   computePeriodicElement,
@@ -92,74 +81,6 @@ test("countSyllablesInWord: vowel-cluster heuristic", () => {
 test("countSyllables: sums across words", () => {
   assert.equal(countSyllables("cat dog"), 2);
   assert.equal(countSyllables("running quickly"), 4); // run-ning quick-ly
-});
-
-test("computeReadability: Kincaid 1975 single-sentence worked example", () => {
-  // Hand-computed: "The quick brown fox jumps." => 5 words, 1 sentence.
-  // Syllables: the(1) quick(1) brown(1) fox(1) jumps(1) = 5. wps=5, spw=1.
-  // FKGL = 0.39*5 + 11.8*1 - 15.59 = 1.95 + 11.8 - 15.59 = -1.84.
-  // FRE  = 206.835 - 1.015*5 - 84.6*1 = 206.835 - 5.075 - 84.6 = 117.16.
-  const r = computeReadability({ text: "The quick brown fox jumps." });
-  assert.equal(r.sentences, 1);
-  assert.equal(r.words, 5);
-  assert.equal(r.syllables, 5);
-  assert.ok(Math.abs(r.flesch_kincaid_grade_level - (-1.84)) < 0.01, "FKGL " + r.flesch_kincaid_grade_level);
-  assert.ok(Math.abs(r.flesch_reading_ease - 117.16) < 0.01, "FRE " + r.flesch_reading_ease);
-  assert.equal(r.reliable, false);
-});
-
-test("computeReadability: bundled example paragraph scores in expected bands", () => {
-  const r = computeReadability(readabilityExample.inputs);
-  const e = readabilityExample.expected;
-  assert.equal(r.sentences, e.sentences);
-  assert.ok(r.words >= e.words_min && r.words <= e.words_max, "words " + r.words);
-  assert.ok(r.flesch_kincaid_grade_level >= e.flesch_kincaid_grade_level_min && r.flesch_kincaid_grade_level <= e.flesch_kincaid_grade_level_max,
-    "FKGL " + r.flesch_kincaid_grade_level);
-  assert.ok(r.flesch_reading_ease >= e.flesch_reading_ease_min && r.flesch_reading_ease <= e.flesch_reading_ease_max,
-    "FRE " + r.flesch_reading_ease);
-  assert.equal(r.reliable, true);
-});
-
-test("computeReadability: empty text returns zero scores + reliable=false", () => {
-  const r = computeReadability({ text: "" });
-  assert.equal(r.sentences, 0);
-  assert.equal(r.words, 0);
-  assert.equal(r.flesch_kincaid_grade_level, null);
-  assert.equal(r.reliable, false);
-});
-
-test("computeReadability: short text marked unreliable but still scored", () => {
-  const r = computeReadability({ text: "Cat sat." });
-  assert.equal(r.sentences, 1);
-  assert.equal(r.words, 2);
-  assert.ok(typeof r.flesch_kincaid_grade_level === "number");
-  assert.equal(r.reliable, false);
-});
-
-test("computeReadability: non-string input rejected", () => {
-  const r = computeReadability({ text: null });
-  assert.ok(r.error);
-});
-
-test("computeReadability: FRE inversely correlated with FKGL on the same text", () => {
-  // Simple text: short words, short sentences -> high FRE, low FKGL.
-  const easy = computeReadability({ text: "Cat. Dog. Bird. Fish. Run. Jump. Eat. Sleep. Go. Stop." });
-  // Complex text: long words, long sentences -> low FRE, high FKGL.
-  const hard = computeReadability({
-    text:
-      "Communications infrastructure typically necessitates redundancy mechanisms in mission-critical configurations. " +
-      "Reliability engineering practitioners systematically evaluate component-level failure probabilities against composite-system availability targets.",
-  });
-  assert.ok(hard.flesch_kincaid_grade_level > easy.flesch_kincaid_grade_level,
-    "hard FKGL " + hard.flesch_kincaid_grade_level + " > easy FKGL " + easy.flesch_kincaid_grade_level);
-  assert.ok(hard.flesch_reading_ease < easy.flesch_reading_ease,
-    "hard FRE " + hard.flesch_reading_ease + " < easy FRE " + easy.flesch_reading_ease);
-});
-
-test("readability renderer exposed in EDU_RENDERERS", async () => {
-  const mod = await import("../../calc-edu.js");
-  assert.ok(typeof mod.EDU_RENDERERS.readability === "function",
-    "renderReadability must be registered in EDU_RENDERERS");
 });
 
 // --- Y.5 Statistics quick-read ---
@@ -401,42 +322,6 @@ test("computeBaseConvert: invalid digit-for-base / out-of-range base rejected", 
 
 // --- Y.4 GPA calculator ---
 
-test("computeGPA: worked example 5-course mixed-track semester -> unweighted 3.588, weighted 4.000", () => {
-  const r = computeGPA(gpaExample.inputs);
-  assert.ok(Math.abs(r.unweighted_gpa - 3.588) < 0.005, "unweighted " + r.unweighted_gpa);
-  assert.ok(Math.abs(r.weighted_gpa - 4.000) < 0.005, "weighted " + r.weighted_gpa);
-  assert.equal(r.total_credits, 17);
-  assert.equal(r.course_count, 5);
-});
-
-test("computeGPA: unweighted == weighted when all courses are regular track", () => {
-  const r = computeGPA({ courses: "A 3 regular\nB 3 regular\nC 3 regular" });
-  assert.ok(Math.abs(r.unweighted_gpa - r.weighted_gpa) < 1e-9);
-});
-
-test("computeGPA: F course gets no honors/AP bonus even on AP track", () => {
-  const r = computeGPA({ courses: "F 4 ap" });
-  assert.equal(r.unweighted_gpa, 0);
-  assert.equal(r.weighted_gpa, 0);
-});
-
-test("computeGPA: unknown letter / bad credits / bad track rejected", () => {
-  assert.ok(computeGPA({ courses: "Z 3 regular" }).error);
-  assert.ok(computeGPA({ courses: "A -3 regular" }).error);
-  assert.ok(computeGPA({ courses: "A 3 bogus" }).error);
-  assert.ok(computeGPA({ courses: "" }).error);
-  assert.ok(computeGPA({ courses: "A" }).error);
-});
-
-test("computeGPA: comment / blank lines skipped; comma separators accepted", () => {
-  const r = computeGPA({ courses: "# transcript spring 2026\nA,4,ap\n\n  \nB+,3,regular" });
-  // (4+1)*4 + 3.3*3 = 20 + 9.9 = 29.9; /7 = 4.271 weighted; unweighted (4*4 + 3.3*3)/7 = 25.9/7 = 3.700.
-  assert.equal(r.course_count, 2);
-  assert.equal(r.total_credits, 7);
-  assert.ok(Math.abs(r.unweighted_gpa - 3.700) < 0.005);
-  assert.ok(Math.abs(r.weighted_gpa - 4.271) < 0.005);
-});
-
 // --- Y.6 Confidence interval ---
 
 test("computeConfidenceInterval: 95% Wald proportion worked example phat=0.6 n=100 -> [0.504, 0.696]", () => {
@@ -517,12 +402,12 @@ test("computeLinearSystem2x2: degenerate / non-numeric rows rejected", () => {
   assert.ok(computeLinearSystem2x2({ a1: "abc", b1: 1, c1: 2, a2: 3, b2: 4, c2: 5 }).error);
 });
 
-test("all ten Group Y renderers exposed in EDU_RENDERERS", () => {
+test("all eight Group Y renderers exposed in EDU_RENDERERS", () => {
   for (const key of [
-    "readability", "statistics-quickread", "quadratic-formula",
+    "statistics-quickread", "quadratic-formula",
     "scientific-notation", "significant-figures", "codon-table",
     "base-converter",
-    "gpa-calculator", "confidence-interval", "linear-system-2x2",
+    "confidence-interval", "linear-system-2x2",
   ]) {
     assert.ok(typeof EDU_RENDERERS[key] === "function", key + " must be registered");
   }
@@ -530,102 +415,9 @@ test("all ten Group Y renderers exposed in EDU_RENDERERS", () => {
 
 // --- Y.3 Lexile band by grade ---
 
-test("computeLexileBand: grade 5 returns the canonical 830L - 1010L typical band", () => {
-  const r = computeLexileBand(lexileBandExample.inputs);
-  assert.equal(r.selected.typical, "830L - 1010L");
-  assert.equal(r.selected.grade, "5");
-});
-
-test("computeLexileBand: K is the lower bound with BR through 230L", () => {
-  const r = computeLexileBand({ grade: "K" });
-  assert.match(r.selected.typical, /BR/);
-});
-
-test("computeLexileBand: returns the full 13-row band table when no grade is supplied", () => {
-  const r = computeLexileBand({});
-  assert.equal(r.bands.length, 13);
-  assert.equal(r.selected, null);
-});
-
-test("computeLexileBand: grade 13 / unknown rejected", () => {
-  assert.ok(computeLexileBand({ grade: "13" }).error);
-  assert.ok(computeLexileBand({ grade: "PreK" }).error);
-});
-
 // --- Y.13 Standards-based grade ---
 
-test("computeStandardsBasedGrade: worked example 4 standards -> overall 3.222, letter B", () => {
-  const r = computeStandardsBasedGrade(standardsBasedExample.inputs);
-  assert.ok(Math.abs(r.overall_mastery - 3.222) < 0.005);
-  assert.equal(r.letter_equivalent, "B");
-  assert.equal(r.standards_count, 4);
-  assert.equal(r.level_counts[3], 2);
-  assert.equal(r.level_counts[4], 1);
-});
-
-test("computeStandardsBasedGrade: priority weighting differentiates major from additional", () => {
-  const major_only = computeStandardsBasedGrade({ rows: "S1 4 major\nS2 1 major" });
-  const mixed     = computeStandardsBasedGrade({ rows: "S1 4 major\nS2 1 additional" });
-  // Major + major = (4*3 + 1*3) / 6 = 15/6 = 2.5.
-  assert.ok(Math.abs(major_only.overall_mastery - 2.5) < 0.005);
-  // Major + additional = (4*3 + 1*1) / 4 = 13/4 = 3.25.
-  assert.ok(Math.abs(mixed.overall_mastery - 3.25) < 0.005);
-});
-
-test("computeStandardsBasedGrade: comment line and missing priority handled", () => {
-  const r = computeStandardsBasedGrade({ rows: "# header\nS1 3\nS2 4" });
-  // Default priority additional -> weight 1 each. overall = (3 + 4)/2 = 3.5; letter A.
-  assert.equal(r.standards_count, 2);
-  assert.equal(r.letter_equivalent, "A");
-});
-
-test("computeStandardsBasedGrade: invalid level / empty / bad row rejected", () => {
-  assert.ok(computeStandardsBasedGrade({ rows: "" }).error);
-  assert.ok(computeStandardsBasedGrade({ rows: "S1 5 major" }).error);
-  assert.ok(computeStandardsBasedGrade({ rows: "S1 abc major" }).error);
-  assert.ok(computeStandardsBasedGrade({ rows: "only-one-token" }).error);
-});
-
 // --- Y.14 Bell curve / z-score ---
-
-test("computeBellCurve: 85 / mean 75 / sd 10 -> z = 1.0; percentile ~ 84.13; letter A", () => {
-  const r = computeBellCurve(bellCurveExample.inputs);
-  assert.equal(r.z_score, 1);
-  assert.ok(Math.abs(r.percentile - 84.13) < 0.05);
-  assert.equal(r.curve_letter, "A");
-});
-
-test("computeBellCurve: x = mean -> z = 0; percentile 50; letter B (mean to +1 sigma band)", () => {
-  const r = computeBellCurve({ raw_score: 50, mean: 50, sd: 5 });
-  assert.equal(r.z_score, 0);
-  assert.ok(Math.abs(r.percentile - 50) < 1e-6);
-  assert.equal(r.curve_letter, "B");
-});
-
-test("computeBellCurve: z = -2.5 -> percentile ~ 0.62; letter F (below mean - 2 sigma)", () => {
-  const r = computeBellCurve({ raw_score: 25, mean: 50, sd: 10 });
-  assert.equal(r.z_score, -2.5);
-  assert.ok(Math.abs(r.percentile - 0.621) < 0.1);
-  assert.equal(r.curve_letter, "F");
-});
-
-test("computeBellCurve: z = 2.5 in the A+ band", () => {
-  const r = computeBellCurve({ raw_score: 75, mean: 50, sd: 10 });
-  assert.equal(r.z_score, 2.5);
-  assert.equal(r.curve_letter, "A+");
-});
-
-test("computeBellCurve: SD <= 0 rejected; non-numeric rejected", () => {
-  assert.ok(computeBellCurve({ raw_score: 50, mean: 50, sd: 0 }).error);
-  assert.ok(computeBellCurve({ raw_score: 50, mean: 50, sd: -5 }).error);
-  assert.ok(computeBellCurve({ raw_score: "abc", mean: 50, sd: 10 }).error);
-});
-
-test("all thirteen Group Y renderers exposed in EDU_RENDERERS after Y.3 / Y.13 / Y.14", () => {
-  for (const key of ["lexile-band", "standards-based-grade", "bell-curve-zscore"]) {
-    assert.ok(typeof EDU_RENDERERS[key] === "function", key + " must be registered");
-  }
-});
 
 // --- Y.2 Alternate readability ---
 

@@ -35,10 +35,6 @@ const _finiteGuard = (o) => {
 };
 
 
-// --- 222: Recipe Scaling ---
-//
-// Scales each ingredient row by target / original yield.
-
 // Compact renderer factory, copied verbatim from calc-masonry.js (same
 // ui-fields imports) per the new-module convention; only the inner render
 // function's name differs, so the schema-coverage gates read it unchanged.
@@ -101,68 +97,6 @@ function _simpleRenderer(spec) {
   return _kiRender;
 }
 
-
-// One large egg, about 50 g (USDA). Until 2026-10-03 the per-egg weight sat in the per-CUP table, so
-// a cup of whole egg converted to 50 g instead of about 243.
-const EGG_G = 50;
-
-export const INGREDIENT_DENSITIES_G_PER_CUP = {
-  flour_ap: 125,
-  sugar_granulated: 200,
-  sugar_brown_packed: 213,
-  butter: 227,
-  milk: 244,
-  water: 237,
-  oil: 218,
-  egg_whole: 243, // grams per CUP of beaten whole egg (USDA); one large egg is EGG_G below
-  honey: 340,
-  rice_dry: 185,
-  oats: 90,
-};
-
-// dims: in { rows: dimensionless, original_yield: dimensionless, target_yield: dimensionless }
-//        out: { factor: dimensionless, rows: dimensionless }
-// (Yields are dimensionless serving counts; rows is an array of caller-typed
-// ingredient records. Per spec-v14 §7.1 the array input is conservatively
-// dimensionless.)
-export function computeRecipeScale({ rows = [], original_yield = 0, target_yield = 0 }) {
-  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
-  if (!Array.isArray(rows) || rows.length === 0) return { error: "Provide at least one ingredient row." };
-  if (!(original_yield > 0)) return { error: "Original yield must be positive." };
-  if (!(target_yield > 0)) return { error: "Target yield must be positive." };
-  const factor = target_yield / original_yield;
-  const out = [];
-  for (const r of rows) {
-    const qty = Number(r.quantity) || 0;
-    if (qty < 0) return { error: "Quantity must be non-negative." };
-    const scaled_qty = qty * factor;
-    let alt_qty = null;
-    let alt_unit = null;
-    if (r.unit === "egg" && Math.abs(scaled_qty - Math.round(scaled_qty)) > 0.1) {
-      alt_qty = scaled_qty * EGG_G;
-      alt_unit = "g";
-    } else if (r.unit === "cup" && r.ingredient && INGREDIENT_DENSITIES_G_PER_CUP[r.ingredient]) {
-      const density = INGREDIENT_DENSITIES_G_PER_CUP[r.ingredient];
-      alt_qty = scaled_qty * density;
-      alt_unit = "g";
-    }
-    out.push({ ingredient: r.ingredient, quantity: scaled_qty, unit: r.unit, alt_quantity: alt_qty, alt_unit });
-  }
-  return { factor, rows: out };
-}
-
-export const recipeScaleExample = {
-  inputs: {
-    rows: [
-      { ingredient: "flour_ap", quantity: 2, unit: "cup" },
-      { ingredient: "sugar_granulated", quantity: 1, unit: "cup" },
-      { ingredient: "egg_whole", quantity: 2, unit: "egg" },
-      { ingredient: "butter", quantity: 0.5, unit: "cup" },
-    ],
-    original_yield: 12,
-    target_yield: 30,
-  },
-};
 
 // --- 223: Yield Percentage and Edible Portion ---
 
@@ -362,62 +296,6 @@ function _r(spec) {
     scope: spec.scope ?? null,
   };
   return _rlRender;
-}
-
-function renderRecipeScale(inputRegion, outputRegion, citationEl) {
-  citationEl.textContent = "Notice: Bakers' percentages and yeast / leavening do not scale linearly. Verify critical ratios. Citation: USDA FoodData Central reference weights, public domain.";
-  attachExampleButton(inputRegion, () => fillExample(recipeScaleExample.inputs));
-  const list = document.createElement("div"); inputRegion.appendChild(list);
-  const rows = [];
-  for (let i = 0; i < 6; i++) {
-    const wrap = document.createElement("div"); wrap.className = "field";
-    const ing = document.createElement("select");
-    ing.setAttribute("aria-label", "Ingredient " + (i + 1)); ing.id = "rs-i" + i + "-ing";
-    const noneOpt = document.createElement("option"); noneOpt.value = ""; noneOpt.textContent = "(none)";
-    ing.appendChild(noneOpt);
-    for (const k of Object.keys(INGREDIENT_DENSITIES_G_PER_CUP)) {
-      const o = document.createElement("option"); o.value = k; o.textContent = k.replace(/_/g, " "); ing.appendChild(o);
-    }
-    const qtyF = makeRowField("Ingredient " + (i + 1) + " quantity", "rs-i" + i + "-qty", { step: "any", min: "0" });
-    const qty = qtyF.input;
-    const unit = document.createElement("select");
-    unit.setAttribute("aria-label", "Unit for ingredient " + (i + 1)); unit.id = "rs-i" + i + "-unit";
-    for (const u of ["cup", "tbsp", "tsp", "egg", "g", "oz", "ml"]) {
-      const o = document.createElement("option"); o.value = u; o.textContent = u; unit.appendChild(o);
-    }
-    wrap.appendChild(ing); wrap.appendChild(qtyF.wrap); wrap.appendChild(unit);
-    list.appendChild(wrap);
-    [ing, qty, unit].forEach((el) => el.addEventListener("input", update));
-    rows.push({ ing, qty, unit });
-  }
-  const orig = makeNumber("Original yield", "rs-orig", { step: "any", min: "0" });
-  const targ = makeNumber("Target yield", "rs-targ", { step: "any", min: "0" });
-  for (const f of [orig, targ]) inputRegion.appendChild(f.wrap);
-  const oF = makeOutputLine(outputRegion, "Scale factor", "rs-out-f");
-  const oR = makeOutputLine(outputRegion, "Scaled rows", "rs-out-r");
-  function fillExample(v) {
-    for (let i = 0; i < rows.length; i++) {
-      const r = v.rows[i];
-      if (r) { rows[i].ing.value = r.ingredient; rows[i].qty.value = r.quantity; rows[i].unit.value = r.unit; }
-    }
-    orig.input.value = v.original_yield; targ.input.value = v.target_yield;
-    update();
-  }
-  function update() {
-    const inputRows = rows.map((r) => ({ ingredient: r.ing.value, quantity: Number(r.qty.value) || 0, unit: r.unit.value })).filter((r) => r.quantity > 0);
-    if (inputRows.length === 0) { oF.textContent = "-"; oR.textContent = "-"; return; }
-    const r = computeRecipeScale({ rows: inputRows, original_yield: Number(orig.input.value) || 0, target_yield: Number(targ.input.value) || 0 }); stepsFor(outputRegion, inputRegion, ["rows", "original_yield", "target_yield"], r);
-    if (r.error) { oF.textContent = r.error; oR.textContent = "-"; return; }
-    oF.textContent = fmt(r.factor, 3);
-    oR.textContent = r.rows.map((row) => {
-      let s = (row.ingredient || "?") + ": " + fmt(row.quantity, 3) + " " + row.unit;
-      if (row.alt_quantity !== null) s += " (~" + fmt(row.alt_quantity, 1) + " " + row.alt_unit + ")";
-      return s;
-    }).join("; ");
-  }
-  // Until 2026-10-08 the original and target yields had no listener: the scale factor
-  // only refreshed when an ingredient row changed.
-  for (const el of [orig.input, targ.input]) el.addEventListener("input", update);
 }
 
 const renderYieldEP = _r({
@@ -722,7 +600,6 @@ function renderSousVidePasteurization(inputRegion, outputRegion, citationEl) {
 }
 
 export const KITCHEN_RENDERERS = {
-  "recipe-scale":   renderRecipeScale,
   "yield-ep":       renderYieldEP,
   "cooling-curve":  renderCoolingCurve,
   "plate-cost":     renderPlateCost,
@@ -840,9 +717,9 @@ KITCHEN_RENDERERS["brine-cure"] = renderBrineCure;
 // The bakery / pizzeria formulation method: flour is 100%, every other
 // ingredient is its weight as a percent of total flour, and hydration is
 // water as a percent of flour. From flour weight + percentages, compute
-// each ingredient weight, total dough weight, and per-piece weight. This
-// is the method recipe-scale explicitly does NOT do (its renderer warns
-// "bakers' percentages do not scale linearly"). First-principles arithmetic.
+// each ingredient weight, total dough weight, and per-piece weight.
+// Bakers' percentages do not scale linearly by yield, which is why a dough
+// is formulated from them. First-principles arithmetic.
 // =====================================================================
 
 // dims: in { flour_g: M, hydration_pct: dimensionless, salt_pct: dimensionless, yeast_pct: dimensionless, other_pct: dimensionless, pieces: dimensionless } out: { water_g: M, salt_g: M, yeast_g: M, total_dough_g: M, total_pct: dimensionless, hydration_pct: dimensionless, pieces: dimensionless, flour_g: M, other_g: M, per_piece_g: M, total_dough_oz: M, water_oz: M }
@@ -1638,45 +1515,6 @@ KITCHEN_RENDERERS["thaw-time"] = _r({
     { key: "n", id: "thwt-out-n", label: "Note", value: (r) => r.note },
   ],
   compute: computeThawTime,
-});
-
-// ===================== spec-v2051: turkey thawing time (USDA) =====================
-// How long a frozen whole turkey takes to thaw by the USDA FSIS rules of thumb:
-// in a refrigerator at 40 F or below, about 24 hours for every 4 to 5 pounds;
-// in cold water, about 30 minutes per pound, the water changed every 30 minutes.
-// dims: in { weight_lb: M } out: { fridge_days_low: T, fridge_days_high: T, fridge_hours: T, plan_days: T, cold_water_hours: T }
-export function computeTurkeyThawTime({ weight_lb } = {}) {
-  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
-  if (weight_lb == null || weight_lb === "") return { error: "Enter the turkey's weight (lb)." };
-  const w = Number(weight_lb);
-  if (!(w > 0)) return { error: "Turkey weight must be positive (lb)." };
-  if (w > 60) return { error: "A turkey above 60 lb is outside the USDA thawing guidance." };
-  const fridge_days_low = w / 5;
-  const fridge_days_high = w / 4;
-  const fridge_hours = fridge_days_high * 24;
-  const plan_days = Math.ceil(fridge_days_high - 1e-9);
-  const cold_water_hours = w * 0.5;
-  return {
-    fridge_days_low, fridge_days_high, fridge_hours, plan_days, cold_water_hours,
-    note: "USDA FSIS: in a refrigerator at 40 F or below, allow about 24 hours for every 4 to 5 pounds, so this turkey needs " + fmt(fridge_days_low, 1) + " to " + fmt(fridge_days_high, 1) + " days; move it to the refrigerator " + plan_days + (plan_days === 1 ? " day" : " days") + " before cooking. A turkey thawed in the refrigerator keeps 1 to 2 more days there. In cold water, allow about 30 minutes per pound, " + fmt(cold_water_hours, 1) + " hours, with the bird in leak-proof wrapping, fully submerged and the water changed every 30 minutes; cook it right after a cold-water or microwave thaw. Never thaw on the counter. A turkey can also be cooked from frozen, taking about 50% longer.",
-  };
-}
-
-export const turkeyThawTimeExample = { inputs: { weight_lb: 20 } };
-
-KITCHEN_RENDERERS["turkey-thaw-time"] = _simpleRenderer({
-  citation: "Citation: USDA Food Safety and Inspection Service, The Big Thaw and Let's Talk Turkey consumer guidance, by name: refrigerator thawing at 40 F or below, about 24 hours per 4 to 5 pounds; cold-water thawing about 30 minutes per pound, the water changed every 30 minutes. The thermometer in the cooked bird (165 F) is the verdict.",
-  example: turkeyThawTimeExample.inputs,
-  fields: [
-    { key: "weight_lb", label: "Frozen turkey weight (lb)", kind: "number", attrs: { step: "any", min: "0", max: "60" } },
-  ],
-  outputs: [
-    { key: "f", id: "ttt-out-f", label: "In the refrigerator", value: (r) => fmt(r.fridge_days_low, 1) + " to " + fmt(r.fridge_days_high, 1) + " days (up to " + fmt(r.fridge_hours, 0) + " hr)" },
-    { key: "p", id: "ttt-out-p", label: "Start thawing", value: (r) => r.plan_days + (r.plan_days === 1 ? " day" : " days") + " before cooking" },
-    { key: "w", id: "ttt-out-w", label: "In cold water", value: (r) => fmt(r.cold_water_hours, 1) + " hr, water changed every 30 minutes" },
-    { key: "n", id: "ttt-out-n", label: "Note", value: (r) => r.note },
-  ],
-  compute: computeTurkeyThawTime,
 });
 
 // ===================== spec-v1354: fryer oil turnover, life, and annual cost =====================

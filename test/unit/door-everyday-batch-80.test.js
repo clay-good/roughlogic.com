@@ -15,12 +15,6 @@ test("a pool's gallonage reaches the pool-volume tile", async () => {
   }
 });
 
-// ... and must not take the aquarium's own question, which was already right.
-test("an aquarium's volume is untouched", async () => {
-  const r = await answerQuery({ query: "how many gallons does my aquarium hold" });
-  assert.equal(r.id, "aquarium-volume", `reached ${r.id}`);
-});
-
 // "how many christmas lights on one circuit" reached multi-load-vd, a voltage
 // drop calculation. circuit-capacity-watts answers it literally: its
 // description is "how many watts a breaker and circuit can carry, and how many

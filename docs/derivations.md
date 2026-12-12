@@ -2078,22 +2078,16 @@ cross-check.
 | calc-earthwork.js | `computeWaterForCompaction` | `{ volume_bcy, dry_density_pcf, omc_pct, field_pct } = {}` | _ | _ | _ |
 | calc-edu.js | `computeAlternateReadability` | `{ text }` | _ | _ | _ |
 | calc-edu.js | `computeBaseConvert` | `{ value, from_base, to_base }` | _ | _ | _ |
-| calc-edu.js | `computeBellCurve` | `{ raw_score, mean, sd }` | _ | _ | _ |
 | calc-edu.js | `computeChiSquareGof` | `{ observed, expected, expected_type = "counts", alpha = 0.05 }` | _ | _ | _ |
 | calc-edu.js | `computeConfidenceInterval` | `{ mode, n, proportion, mean, sd, confidence_pct }` | _ | _ | _ |
-| calc-edu.js | `computeCurveGradeScaler` | `{ method = "flat", raw_score = 0, param = 0, class_mean = 0 } = {}` | _ | _ | _ |
-| calc-edu.js | `computeGPA` | `{ courses }` | _ | _ | _ |
-| calc-edu.js | `computeLexileBand` | `{ grade }` | _ | _ | _ |
 | calc-edu.js | `computeLinearRegression` | `{ x_values, y_values, predict_x = null, alpha = 0.05 }` | _ | _ | _ |
 | calc-edu.js | `computeLinearSystem2x2` | `{ a1, b1, c1, a2, b2, c2 }` | _ | _ | _ |
 | calc-edu.js | `computePearson` | `{ x_values, y_values, alpha = 0.05 }` | _ | _ | _ |
 | calc-edu.js | `computePeriodicElement` | `{ query }` | _ | _ | _ |
 | calc-edu.js | `computeQuadratic` | `{ a, b, c }` | _ | _ | _ |
-| calc-edu.js | `computeReadability` | `{ text }` | _ | _ | _ |
 | calc-edu.js | `computeSampleSizeForMargin` | `{ proportion, target_moe, confidence_pct }` | _ | _ | _ |
 | calc-edu.js | `computeScientificNotation` | `{ value }` | _ | _ | _ |
 | calc-edu.js | `computeSigFigs` | `{ value, target_sig_figs }` | _ | _ | _ |
-| calc-edu.js | `computeStandardsBasedGrade` | `{ rows }` | _ | _ | _ |
 | calc-edu.js | `computeStatistics` | `{ values }` | _ | _ | _ |
 | calc-edu.js | `countSentences` | `text` | _ | _ | _ |
 | calc-edu.js | `countSigFigs` | `raw` | _ | _ | _ |
@@ -2102,27 +2096,19 @@ cross-check.
 | calc-edu.js | `countWords` | `text` | _ | _ | _ |
 | calc-edu.js | `renderAlternateReadability` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderBaseConvert` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
-| calc-edu.js | `renderBellCurve` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderChiSquareGof` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderConfidenceInterval` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
-| calc-edu.js | `renderCurveGradeScaler` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
-| calc-edu.js | `renderGPA` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
-| calc-edu.js | `renderLexileBand` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderLinearRegression` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderLinearSystem2x2` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderPearson` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderPeriodicElement` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderQuadratic` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
-| calc-edu.js | `renderReadability` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderSampleSizeForMargin` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderScientificNotation` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderSigFigs` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
-| calc-edu.js | `renderStandardsBasedGrade` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `renderStatistics` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-edu.js | `roundToSigFigs` | `value, n` | _ | _ | _ |
-| calc-educationassessment.js | `computeCategoryWeightedGrade` | `{ categories = [] } = {}` | _ | _ | _ |
 | calc-educationassessment.js | `computeChiSquareIndependence` | `{ table_text = "", alpha = 0.05 } = {}` | _ | _ | _ |
-| calc-educationassessment.js | `computeFinalGradeNeeded` | `{ current_pct = 0, final_weight_pct = 0, target_pct = 0 } = {}` | _ | _ | _ |
 | calc-educationassessment.js | `computeOneSampleTTest` | `{ sample_mean = 0, sample_sd = 0, n = 0, hypothesized_mean = 0, tail = "two",...` | _ | _ | _ |
 | calc-educationassessment.js | `computeOneWayAnova` | `{ groups_text = "", alpha = 0.05 } = {}` | _ | _ | _ |
 | calc-educationassessment.js | `computePairedTTest` | `{ mean_diff = 0, sd_diff = 0, n_pairs = 0, tail = "two", alpha = 0.05 } = {}` | _ | _ | _ |
@@ -2755,12 +2741,10 @@ cross-check.
 | calc-kitchen.js | `computePlateCost` | `{ ingredients = [], target_food_cost_pct = 30 }` | _ | _ | _ |
 | calc-kitchen.js | `computePourCost` | `{ bottle_cost = 0, bottle_size_ml = 0, pour_size_oz = 0, target_pour_cost_pct...` | _ | _ | _ |
 | calc-kitchen.js | `computePrimeCost` | `{ food_cost = 0, beverage_cost = 0, labor_cost = 0, total_sales = 0 } = {}` | _ | _ | _ |
-| calc-kitchen.js | `computeRecipeScale` | `{ rows = [], original_yield = 0, target_yield = 0 }` | _ | _ | _ |
 | calc-kitchen.js | `computeSousVidePasteurization` | `{ category = "beef", thickness_in = 0, bath_temperature_F = 0, initial_temper...` | _ | _ | _ |
 | calc-kitchen.js | `computeSteamKettleHeatup` | `{ gallons = 0, specific_gravity = 1.0, specific_heat = 1.0, start_temp_f = 60...` | _ | _ | _ |
 | calc-kitchen.js | `computeThawTime` | `{ a_ft = 0, shape = "sphere", density_pcf = 0, latent_heat_btu_lb = 0, thaw_p...` | _ | _ | _ |
 | calc-kitchen.js | `computeTphcWindow` | `{ mark_time = "10:30", window_option = "cold_6", start_temp_f = 41, ambient_f...` | _ | _ | _ |
-| calc-kitchen.js | `computeTurkeyThawTime` | `{ weight_lb } = {}` | _ | _ | _ |
 | calc-kitchen.js | `computeWalkInDoorInfiltration` | `{ door_width_ft = 0, door_height_ft = 0, full_open_cfm = 0, openings_per_hour...` | _ | _ | _ |
 | calc-kitchen.js | `computeWarewasherHotWater` | `{ rinse_gpm = 0, supply_temp_f = 140, rinse_temp_f = 180, racks_per_hour = 0,...` | _ | _ | _ |
 | calc-kitchen.js | `computeYieldEP` | `{ ap_weight = 0, trim_weight = 0, cooking_loss_pct = 0, ap_cost_per_lb = 0 }` | _ | _ | _ |
@@ -3138,7 +3122,6 @@ cross-check.
 | calc-pipefit.js | `computeSteamPipeCapacity` | `{ nps = "2", spec_vol_ft3lb = 0, vel_ceiling_fpm = 0, steam_basis = "entered"...` | _ | _ | _ |
 | calc-pipefit.js | `computeSteamPipeVelocity` | `{ steam_flow_lbhr = 0, spec_vol_ft3lb = 0, vel_ceiling_fpm = 0, steam_basis =...` | _ | _ | _ |
 | calc-pipefit.js | `computeSteamTrapSizing` | `{ heat_duty_btuhr = 0, hfg_btulb = 0, safety_factor = 2, steam_basis = "enter...` | _ | _ | _ |
-| calc-plumbing.js | `computeAquariumVolume` | `{ length_in = 48, width_in = 13, height_in = 21, glass_thickness_in = 0.25, f...` | _ | _ | _ |
 | calc-plumbing.js | `computeBackflow` | `` | _ | _ | _ |
 | calc-plumbing.js | `computeBackflowLoss` | `{ device_class = "RP", flow_gpm = 0, pipe_size_in = "1" }` | _ | _ | _ |
 | calc-plumbing.js | `computeBackflowSizing` | `{ service_flow_gpm = 0, hazard = "high", assembly_type = "RP", pipe_size_in =...` | _ | _ | _ |
@@ -4016,7 +3999,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2600.
+Row count: 2583.
 
 <!-- END function-corpus-v14 -->
 
@@ -6105,12 +6088,11 @@ per spec-v14 §13.1 second paragraph.
 | `vapor-pressure-deficit` | Vapor Pressure Deficit at the Leaf | Project (first-principles); the crop's published VPD band governs | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `weed-fabric-edging` | Weed Barrier Fabric, Staples and Edging | first-principles (rectangular layout ...; 20 x 6 ft bed, 3 x 50 ft fabric, 6 in overlap, 2 ft stapl... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
-### Group M Water and wastewater (93 tiles)
+### Group M Water and wastewater (92 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
 | `aeration-oxygen-demand` | Activated-Sludge Oxygen and Blower Air Demand | WEF aeration design; 2000 lb BOD, factor 1.1, 200 lb NH3, 20% SOTE, alpha 0.5,... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
-| `aquarium-volume` | Aquarium Gallons and Filled Weight | first-principles (231 cu in per US ga...; 48 x 13 x 21 in, 1/4 in glass, 1 in gap: 47.5 x 12.5 x 19... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `backflow-test-psi` | Backflow Assembly Test Pass Criteria | USC FCCCHR Manual / AWWA C511; #1 check 8 psid, relief 4 psid -> buffer 4 psid, pass | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `bod-tss-loading-removal` | BOD/TSS Mass Loading and Percent Removal | wastewater operations (pounds formula); spec-v406 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `boil-water-altitude` | Boil-Water Time and Boiling Point at Altitude | Project (first-principles); EPA 3 min above 5,000 ft, CDC above 6,500 ft | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+4 more) |
@@ -6249,7 +6231,7 @@ per spec-v14 §13.1 second paragraph.
 | `winch-fleet-angle` | Winch Drum Fleet Angle | Winch drum fleet angle (Wire Rope Use...; 6 in offset over a 240 in lead -> atan(0.025) = 1.43 deg,... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `wireless-intermod` | Two-Transmitter Intermodulation Screen | Project (first-principles); 2f1-f2, 2f2-f1, 3f1-2f2, 3f2-2f1 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 
-### Group O Kitchen (50 tiles)
+### Group O Kitchen (48 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -6292,13 +6274,11 @@ per spec-v14 §13.1 second paragraph.
 | `pour-cost` | Beverage Pour Cost and Drink Price | First-principles bar cost control; US...; spec-v90 section 2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `prime-cost` | Restaurant Prime Cost | Standard restaurant P&L prime-cost de...; spec-v90 section 2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `proof-gallon-yield` | Distillation Charge, Cut, and Proof Gallon Yield | Project (first-principles); the TTB gauging tables govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
-| `recipe-scale` | Recipe Scaling | Project (first-principles); Original yield 12 -> target 30 -> factor 2.5; 2 cup flour... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `sous-vide-pasteurization` | Sous-Vide Pasteurization Time | FDA Food Code 3-401.11(B)(2) / one-te...; one-term slab centerline with a finite film (h = 95 W/m2K... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `sparge-water-volume` | Sparge Water and Pre-Boil Volume | Project (first-principles); the brewery's own measured runoff governs | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `steam-kettle-heatup` | Steam Kettle Heat-Up Time and Steam Demand | Project (first-principles); 945.6 BTU/lb at 15 psig | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `thaw-time` | Refrigerated Thawing Time | ASHRAE; Plank's equation reversed, sphere constants 1/6 and 1/24 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `tphc-window` | Time as a Public Health Control Window | FDA; 3-501.19 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
-| `turkey-thaw-time` | Turkey Thawing Time | USDA Food Safety and Inspection Service; Refrigerator thawing, about 24 hours per 4 to 5 pounds: a... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `walk-in-door-infiltration` | Walk-In Door Infiltration Load and Frost | Project (first-principles); the standards named in the tile citation govern | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `warewasher-hot-water` | Warewasher Hot-Water Demand and Booster Sizing | Project (first-principles); 500.4 BTU/hr per gpm-degree F | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `yeast-pitch-rate` | Yeast Pitch Rate and Cell Count | Project (first-principles); a viability count on the day governs | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
@@ -6460,22 +6440,16 @@ per spec-v14 §13.1 second paragraph.
 | `section-121-exclusion` | Home-Sale Capital-Gains Exclusion (§121) | 26 USC 121 / IRS Pub 523 (public); Worked example MFJ: sale $850k, costs $45k, basis $300k +... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `seller-net-sheet` | Seller Net Proceeds Sheet | TILA-RESPA Closing Disclosure (12 CFR...; $400,000 sale, $250,000 payoff, 5.5% commission, 0.5% tra... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
-### Group Y Educators (29 tiles)
+### Group Y Educators (21 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
 | `alternate-readability` | Alternate Readability Formulas (SMOG / Coleman-Liau / Gunning Fog / ARI) | McLaughlin (1969) / Coleman + Liau (1...; Run against the Y.1 sample paragraph (7 sentences ~ 60-70... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `base-converter` | Number Base Converter (2-36) | Standard positional-notation conversion; Worked example FF (hex) -> 11111111 (binary); decimal 255 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
-| `bell-curve-zscore` | Bell Curve / z-Score and Percentile | Abramowitz + Stegun (AMS 55, 1965), f...; z = (85 - 75)/10 = 1.0; percentile ~ 84.13%; band: A | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
-| `category-weighted-grade` | Weighted Category Grade | Weighted-mean arithmetic + standard U...; HW 92% @20%, Quiz 85% @30%, Final 78% @50% -> 82.9% (B) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `chi-square-gof` | Chi-Square Goodness-of-Fit | OpenIntro / Numerical Recipes; chi2 = (15^2 + 5^2 + 5^2 + 15^2)/25 = (225+25+25+225)/25 ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `chi-square-independence` | Chi-Square Test of Independence (Contingency Table) | scipy.stats.chi2_contingency (cross-v...; all expected cells 60x40/120 = 20; chi2 = 4x(10^2/20) = 2... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `codon-table` | Genetic Codon Table (DNA / RNA) | Standard genetic code (universal); Worked example AUGGCCUAA -> 3 codons: Met/START, Ala, STOP | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `confidence-interval` | Confidence Interval (Proportion or Mean) | Wald (1943); standard inferential sta...; phat = 0.6, n = 100, z = 1.96 -> SE = sqrt(0.6*0.4/100) =... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
-| `curve-grade-scaler` | Grade-Curve Scaler | Standard psychometric score scaling; square-root curve: raw 49 -> 10 * sqrt(49) = 70 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
-| `final-grade-needed` | Final-Exam Grade Needed | Weighted-average syllabus arithmetic; current 88%, final weight 25%, target 90% -> 96% needed | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
-| `gpa-calculator` | GPA Calculator (Weighted + Unweighted) | Standard US 4.0 / 5.0 scale (AACRAO t...; Five courses: A in AP Calc (5 cr), B+ honors English (4 c... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
-| `lexile-band` | Lexile Band by Grade (CCSS Stretch) | CCSS Appendix A Supplement (2012); st...; Grade 5 typical band 830L - 1010L | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `linear-regression` | Linear Regression (slope, intercept, R^2) | OpenIntro; Sxx=10, Sxy=6, Syy=6 -> slope=0.6, intercept=4-0.6*3=2.2;... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `linear-system-2x2` | System of Two Linear Equations | Cramer (1750); standard linear algebra; 2x + 3y = 8; x - y = 1. det = 2*(-1) - 1*3 = -5. x = (8*(... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `one-sample-t-test` | One-Sample t-Test (Mean vs Target) | OpenIntro Statistics Ch. 7 (single mean); mean 16.1, SD 0.3, n 25 vs target 16.0 -> t = 0.1/(0.3/sq... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
@@ -6484,12 +6458,10 @@ per spec-v14 §13.1 second paragraph.
 | `pearson-correlation` | Pearson Correlation (r, R^2, significance) | OpenIntro / Numerical Recipes; Sxy=6, Sxx=10, Syy=6 -> r = 6/sqrt(60) = 0.7746; R^2 = 0.... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `periodic-element` | Periodic Element Reference (Electronegativity / Configuration / Oxidation) | IUPAC / NIST / Pauling (1960) / Green...; Fe (iron, Z=26): period 4 / group 8 / d-block; Pauling EN... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `quadratic-formula` | Quadratic Formula and Discriminant | Classical algebra; Worked example: x^2 - 3x + 2 = 0 -> roots 1 and 2; discri... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
-| `readability` | Readability Scores (Flesch-Kincaid) | Kincaid et al. (1975); Flesch (1948);...; 7-sentence 64-word example paragraph from the renderer's ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `sample-size-for-margin` | Sample Size for a Target Margin of Error | Cochran (1977); standard survey sampling; p = 0.5, E = 0.03, z = 1.96 -> n = 1.96^2 * 0.25 / 0.03^2... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `scientific-notation` | Scientific Notation and Significant Figures | NIST SP 811 (Guide for the Use of the...; Worked example: 0.00347 -> mantissa 3.47, exponent -3, 3 ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `significant-figures` | Significant Figures (count + round) | NIST SP 811 §7 (public); Worked example 0.00347 -> 3 sig figs; rounded to 2 -> 0.0035 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `spearman-rank-correlation` | Spearman Rank Correlation (rho) | scipy.stats.spearmanr (cross-verified); scipy.stats.spearmanr returns statistic=0.628060456318677... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
-| `standards-based-grade` | Standards-Based Grade (Mastery 1-4) | Marzano + Heflebower (2014); Achieve ...; Worked example: 4 standards (4 major / 3 major / 3 suppor... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `statistics-quickread` | Statistics Quick-Read | Standard descriptive statistics (clas...; Wikipedia worked example list 2, 4, 4, 4, 5, 5, 7, 9 -> m... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 | `two-proportion-z-test` | Two-Proportion z-Test | statsmodels proportions_ztest / scipy...; p_pool = 75/200 = 0.375; SE = sqrt(0.375*0.625*0.02) = 0.... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `two-sample-t-test` | Two-Sample t-Test | OpenIntro Statistics Ch. 7 (Welch's t...; 82/6/25 vs 78/7/22 -> t ~2.09, df ~41.7, two-sided p ~0.043 | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
@@ -6533,6 +6505,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2344. Fixture-covered or reference-cadence: 2344 / 2344.
+Tile count: 2333. Fixture-covered or reference-cadence: 2333 / 2333.
 
 <!-- END tile-index-v14 -->

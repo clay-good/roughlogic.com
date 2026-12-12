@@ -55,22 +55,22 @@ test("a bespoke-renderer tile still names its answers from its printed captions"
   // No schema means no format closure, so no display string -- but the caption
   // the calculator prints above each number is extracted for its own page, and
   // the door reports it keyed by the compute result key.
-  const d = await describe({ id: "final-grade-needed" });
+  const d = await describe({ id: "statistics-quickread" });
   // The subject here is the ANSWER side: this renderer carries no output
   // descriptors, so the captions it prints are what names its numbers. Its
   // input source is deliberately not asserted -- it became schema-covered when
   // the extractor learned to keep a partial map, and that is an improvement,
   // not a change to what this test is about.
   assert.equal(d.outputs_source, "captions");
-  const needed = d.outputs.find((o) => o.key === "needed_pct");
-  assert.equal(needed.label, "Needed final score");
-  assert.equal(needed.unit, null, "an extracted display affix is not a unit and is not reported as one");
+  const count = d.outputs.find((o) => o.key === "count");
+  assert.equal(count.label, "Count");
+  assert.equal(count.unit, null, "an extracted display affix is not a unit and is not reported as one");
 
-  const r = await run({ id: "final-grade-needed" });
-  const row = r.outputs.find((o) => o.key === "needed_pct");
-  assert.equal(row.label, "Needed final score");
+  const r = await run({ id: "statistics-quickread" });
+  const row = r.outputs.find((o) => o.key === "count");
+  assert.equal(row.label, "Count");
   assert.equal(row.display, null, "a bespoke renderer has no format closure");
-  assert.ok("needed_pct" in r.result, "and the key joins straight onto the raw result");
+  assert.ok("count" in r.result, "and the key joins straight onto the raw result");
 });
 
 test("a captioned output is never a key the result does not carry", async () => {
@@ -1020,7 +1020,7 @@ test("omitting a required input is named in a warning", async () => {
   // The documented fallback, pinned so the 16 tiles it accounts for are never
   // read as defects again.
   assert.ok(singleInput > 10, `single-input tiles exist and are skipped above (${singleInput})`);
-  const only = await run({ id: "readability", inputs: {} });
+  const only = await run({ id: "alternate-readability", inputs: {} });
   assert.ok(only.usedExample, "no inputs at all means the worked example runs");
   assert.deepEqual(only.warnings, [], "and a verified example is in-range by construction, so it warns about nothing");
 });
