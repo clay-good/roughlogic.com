@@ -6,6 +6,10 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **One number, one box.** "How many 2x4 studs for a 20 ft wall" read the one 20 as both
+  the wall length and a 20 ft plate stock, where the plate stock should have stayed at its
+  16 ft default. A numeric dropdown option no longer takes a number another box already
+  used, unless the question writes it twice.
 - **Fence posts, bolt torque.** "How many fence posts for 200 feet at 8 foot spacing" put
   the 200 ft in the post-spacing box and left the 8 unread; a spacing written after its
   number now keeps the box, as "8 ft apart" already did. "Torque for a 1/2 inch grade 8

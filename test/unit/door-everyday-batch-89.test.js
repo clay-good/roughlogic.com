@@ -32,3 +32,16 @@ test("a bolt torque question reaches bolt torque with its grade", async () => {
   // A strength question still goes to proof load.
   assert.equal((await answerQuery({ query: "how strong is a 1/2 inch grade 8 bolt" })).id, "bolt-proof-load");
 });
+
+// "how many 2x4 studs for a 20 ft wall" filled the wall length AND the 20 ft
+// plate-stock dropdown from the one 20: the rewrite "wall length 20 ft" put
+// "length" beside it, which named "Plate stock length". One number, one box.
+test("one written number does not also pick a numeric dropdown option", async () => {
+  const r = await answerQuery({ query: "how many 2x4 studs for a 20 ft wall" });
+  assert.equal(r.id, "wood-stud-wall-takeoff");
+  assert.equal(Number(r.inputs.wall_length_ft), 20);
+  assert.equal(r.inputs.plate_stock_ft, undefined);
+  // Written twice, it is two values.
+  const two = await answerQuery({ query: "studs for a 20 ft wall with 20 ft plate stock" });
+  assert.equal(two.inputs.plate_stock_ft, "20");
+});

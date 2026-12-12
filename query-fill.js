@@ -2331,6 +2331,14 @@ export function queryFill(query, rows, opts) {
       const token = String(opt).toLowerCase().trim();
       if (!token) continue;
       const needsName = token.length < 3 || /^[\d.]+$/.test(token);
+      // One number, one box: a numeric option is not a second reading of a
+      // number a field already took. "20 ft wall" filled the wall length AND
+      // the 20 ft plate stock, named by "length" from the wall's own label
+      // (2026-12-12).
+      if (/^[\d.]+$/.test(token)) {
+        const written = (optText.match(new RegExp(`(^|[^\\d.])${token.replace(/\./g, "\\.")}(?![\\d.])`, "g")) || []).length;
+        if (Object.values(filled).filter((v) => String(v) === token).length >= written) continue;
+      }
       // A hyphen in an option is also written as a space: "hazen williams" is
       // the option hazen-williams (2026-11-23). An underscore too ("natural
       // gas"), unless the spaced phrase is the tile's own wording: end_chill
