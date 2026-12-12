@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Gravel by the yard (spec-v2058).** The aggregate calculator takes a volume in cubic yards
+  in place of area and depth, so "how much does a yard of gravel weigh" answers (1.35 tons
+  of crushed stone). Before, it answered nothing, and "3 yards of crushed stone" put 108 in
+  into the depth box: a word like "crushed", "pea" or "road" before the material hid the
+  yards-of-material reading.
 - **AC disconnect rating (spec-v2057).** HVAC Equipment Circuit now gives the disconnect
   rating beside the MCA and breaker: at least 115% of the summed rated-load currents (NEC
   440.12) and the next common switch size, so a 40 A compressor needs at least 46 A, a 60 A

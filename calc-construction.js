@@ -1775,14 +1775,18 @@ export const AGGREGATE_DENSITIES_PCF = {
   sand: 100, pea_gravel: 110, crushed_stone: 100, road_base: 130,
 };
 
-// dims: in { area_ft2: L^2, depth_in: L, material: dimensionless } out: { tons: M, cubic_yards: L^3, pcf: M L^-3 }
-export function computeAggregate({ area_ft2 = 0, depth_in = 0, material = "crushed_stone" }) {
+// dims: in { area_ft2: L^2, depth_in: L, material: dimensionless, volume_yd3: L^3 } out: { tons: M, cubic_yards: L^3, pcf: M L^-3 }
+export function computeAggregate({ area_ft2 = 0, depth_in = 0, material = "crushed_stone", volume_yd3 = 0 }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
-  if (!(area_ft2 > 0)) return { error: "Area must be positive." };
-  if (!(depth_in > 0)) return { error: "Depth must be positive." };
+  // spec-v2058: a volume already in cubic yards ("how much does a yard of
+  // gravel weigh") skips the area and depth.
+  if (Number(volume_yd3) < 0) return { error: "Volume cannot be negative." };
+  const byVolume = Number(volume_yd3) > 0;
+  if (!byVolume && !(area_ft2 > 0)) return { error: "Enter the area and depth, or the volume in cubic yards." };
+  if (!byVolume && !(depth_in > 0)) return { error: "Depth must be positive." };
   const pcf = AGGREGATE_DENSITIES_PCF[material];
   if (!Number.isFinite(pcf)) return { error: "Unknown material." };
-  const volume_ft3 = area_ft2 * (depth_in / 12);
+  const volume_ft3 = byVolume ? Number(volume_yd3) * 27 : area_ft2 * (depth_in / 12);
   const cubic_yards = volume_ft3 / 27;
   const tons = (volume_ft3 * pcf) / 2000;
   return { cubic_yards, tons, pcf };
@@ -2339,11 +2343,12 @@ const _v815renderAsphaltTackCoatQuantity = _simpleRenderer({
 });
 
 const renderAggregate = _simpleRenderer({
-  citation: "Citation: Cubic yards from area * depth / 27; tons from volume * pcf / 2000. Densities from public engineering tables.",
+  citation: "Citation: Cubic yards from area * depth / 27 (or entered directly); tons from volume * pcf / 2000. Densities from public engineering tables.",
   example: aggregateExample.inputs,
   fields: [
     { key: "area_ft2", label: "Area (ft²)", kind: "number" },
     { key: "depth_in", label: "Depth (in)", kind: "number" },
+    { key: "volume_yd3", label: "Or volume (yd³, replaces area and depth)", kind: "number" },
     { key: "material", label: "Material", kind: "select", options: Object.keys(AGGREGATE_DENSITIES_PCF).map((k) => ({ value: k, label: k.replace(/_/g, " ") })) },
   ],
   outputs: [

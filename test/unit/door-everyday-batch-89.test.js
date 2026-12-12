@@ -69,3 +69,17 @@ test("an AC disconnect question answers, and RLA names the compressor", async ()
   assert.equal(Number(rla.inputs.compressor_rla_A), 20);
   assert.equal(rla.inputs.fan_fla_A, undefined);
 });
+
+// "how much does a yard of gravel weigh" reached aggregate, which took only an
+// area and a depth, and "3 yards of crushed stone" put 108 in into the depth:
+// "crushed" stood between the yards and the material word.
+test("a yard of gravel is a volume, with or without its kind in front", async () => {
+  const one = await answerQuery({ query: "how much does a yard of gravel weigh" });
+  assert.equal(one.status, "OK");
+  assert.equal(Number(one.inputs.volume_yd3), 1);
+  const three = await answerQuery({ query: "how much does 3 yards of crushed stone weigh" });
+  assert.equal(three.id, "aggregate");
+  assert.equal(Number(three.inputs.volume_yd3), 3);
+  assert.equal(three.inputs.depth_in == null || three.inputs.depth_in === "", true);
+  assert.equal((await answerQuery({ query: "how much does a yard of road base weigh" })).inputs.material, "road_base");
+});

@@ -61,7 +61,9 @@ const REWRITES = [
     (m, a, b, t, w) => `${a}x${b} ${w} ${t} inches thick`],
   // "a yard of concrete" is one cubic yard: bulk material is sold by the
   // cubic yard and called a yard (2026-12-08: concrete-weight read nothing).
-  [/\b(?:a|one)\s+(?:cubic\s+)?yard\s+of\s+(?=(?:concrete|gravel|dirt|topsoil|soil|mulch|sand|stone|rock|fill|compost)\b)/gi, () => "1 cubic yard of "],
+  // ...with or without a kind in front: "crushed stone", "pea gravel", "road
+  // base" (2026-12-12: "3 yards of crushed stone" read as a 108 in depth).
+  [/\b(?:a|one)\s+(?:cubic\s+)?yard\s+of\s+(?=(?:(?:crushed|pea|river|road|washed|clean|bank|fill|lava|decomposed)\s+)?(?:concrete|gravel|dirt|topsoil|soil|mulch|sand|stone|rock|fill|compost|base)\b)/gi, () => "1 cubic yard of "],
   // "0.75 gallons an hour", "gal/hr" is a gph rate (2026-12-08: generator
   // fuel runtime filled the tank capacity with it).
   [/\b(\d+(?:\.\d+)?)\s*(?:gallons?|gals?)\s*(?:per|an|a|each|every|\/)\s*(?:hour|hr|h)\b/gi, (m, n) => `${n} gph`],
@@ -130,7 +132,7 @@ const REWRITES = [
     (m, n, u) => `${n} cu ${u.replace(/^(foot|feet)$/, "ft").replace(/^inch(es)?$/, "in").replace(/^yards?$/, "yd")}`],
   // A yard of concrete, gravel or mulch is a cubic yard: the trades drop the
   // "cubic" (2026-12-08: "3 yards of concrete" was read as a length).
-  [/\b(\d+(?:\.\d+)?)\s*(?:yards?|yds?)\s+(?=(?:of\s+)?(?:concrete|gravel|mulch|topsoil|soil|dirt|fill|sand|stone|rock|compost|asphalt|base)\b)/g,
+  [/\b(\d+(?:\.\d+)?)\s*(?:yards?|yds?)\s+(?=(?:of\s+)?(?:(?:crushed|pea|river|road|washed|clean|bank|fill|lava|decomposed)\s+)?(?:concrete|gravel|mulch|topsoil|soil|dirt|fill|sand|stone|rock|compost|asphalt|base)\b)/g,
     (m, n) => `${n} cu yd `],
   // Wire gauge, in all three spellings people use. The `#12` rule deliberately
   // emits only `12 awg` and lets the rule below add the name, so a query

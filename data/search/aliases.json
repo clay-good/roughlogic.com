@@ -10169,6 +10169,26 @@
    "kind": "question"
   },
   {
+   "term": "tons of gravel for",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
+   "term": "tons of crushed stone for",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
+   "term": "yard of road base weigh",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
+   "term": "yards of crushed stone weigh",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
    "term": "how many 2x4 for a",
    "target": "wood-stud-wall-takeoff",
    "kind": "question"
