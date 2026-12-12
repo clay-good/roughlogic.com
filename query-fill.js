@@ -153,7 +153,7 @@ const REWRITES = [
   // "a 10x10 paver patio": the material word sits between the plan and its
   // surface; moved after it, the plan reads as feet (2026-12-08: the 10s
   // filled the paver's own size in inches).
-  [/\b(\d+(?:\.\d+)?\s*(?:x|by)\s*\d+(?:\.\d+)?)\s+(paver|brick|stone|flagstone|concrete|gravel|tile|wood|composite)\s+(patio|walkway|path|driveway|deck|slab|floor)\b/gi,
+  [/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?\s*(?:x|by)\s*\d+(?:\.\d+)?)\s+(paver|brick|stone|flagstone|concrete|gravel|tile|wood|composite)\s+(patio|walkway|path|driveway|deck|slab|floor)\b/gi,
     (m, plan, mat, surf) => `${plan} ${surf} of ${mat}`],
   // A stick with its length, "2x4x8" or "2x6x16": thickness, width, then
   // feet. Read as the size and a length so the size rule below still sees
@@ -563,7 +563,7 @@ export function queryFill(query, rows, opts) {
   // sheets, 552 lb, for one).
   const sheetSide = (w) => numberRows.some((r) => rowUnit(r) === "ft" && /\b(sheet|panel)\b/i.test(r.l || "") && new RegExp("\\b" + w + "\\b", "i").test(r.l || ""));
   if (sheetSide("width") && sheetSide("length")) {
-    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)(?:\s*(?:ft|feet|foot|'))?(?=\s+(?:sheets?|panels?)\b)/gi,
+    query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)(?:\s*(?:ft|feet|foot|'))?(?=\s+(?:sheets?|panels?)\b)/gi,
       (m, a, b) => `${a} ft wide, ${b} ft long`);
   }
   // "loan payment 25000 at 7%", "mortgage payment on 300000": on a tile with
@@ -605,7 +605,7 @@ export function queryFill(query, rows, opts) {
   // (2026-12-08: joist-count answered the 16 ft default run instead).
   const ftRow = (re) => numberRows.some((r) => rowUnit(r) === "ft" && re.test(r.l || ""));
   if (ftRow(/^run\b/i) && ftRow(/\bspan\b/i)) {
-    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:deck|floor|room|porch|addition)\b)/i,
+    query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:deck|floor|room|porch|addition)\b)/i,
       (m, a, b) => `run ${Math.max(a, b)} ft, span ${Math.min(a, b)} ft`)
       .replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')\s+wide(?=\s+(?:deck|floor|room|porch|addition)\b)/i, (m, n) => `run ${n} ft`);
   }
@@ -614,7 +614,7 @@ export function queryFill(query, rows, opts) {
   // in the rule above (2026-12-08: deck-board-takeoff read neither). Written
   // without "deck" or "board": the tile's name words are not field names.
   if (ftRow(/\bacross the boards\b/i) && ftRow(/\bboard run\b/i)) {
-    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:deck|porch|floor|dock)\b)/i,
+    query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:deck|porch|floor|dock)\b)/i,
       (m, a, b) => `${Math.max(a, b)} ft long and ${Math.min(a, b)} ft wide`);
   }
   // "from 20 to 80 percent" on a tile with a Start and a Target percent box
@@ -693,7 +693,7 @@ export function queryFill(query, rows, opts) {
   // ("2x6 wall") is thinner than 5 (2026-12-08: masonry-count read nothing).
   const wallArea = numberRows.filter((r) => rowUnit(r) === "ft2" && /\bwall\b/i.test(r.l || ""));
   if (wallArea.length === 1 && !numberRows.some((r) => rowUnit(r) === "ft" && /\b(length|width)\b/i.test(r.l || ""))) {
-    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+walls?\b)/i,
+    query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+walls?\b)/i,
       (m, a, b) => (Math.min(a, b) >= 5 ? `${Math.round(a * b * 1e6) / 1e6} sq ft` : m));
   }
   // "30 squares" of roofing is 3,000 sq ft on a tile with one roof-area box
@@ -710,7 +710,7 @@ export function queryFill(query, rows, opts) {
   // length and width boxes, a deck, floor or fence surface is the area; the
   // room boxes are for walls (2026-12-08: paint-coverage read a room).
   if (numberRows.filter((r) => rowUnit(r) === "ft2" && /^area\b/i.test(r.l || "")).length === 1 && numberRows.some((r) => /\broom length\b/i.test(r.l || ""))) {
-    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:deck|floor|patio|porch|fence|driveway|slab)s?\b)/i,
+    query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:deck|floor|patio|porch|fence|driveway|slab)s?\b)/i,
       (m, a, b) => `area ${Math.round(a * b * 1e6) / 1e6} sq ft,`);
   }
   // "a 5x8 shower wall", "a 10 ft by 8 ft wall": on a tile with one plain
@@ -718,7 +718,7 @@ export function queryFill(query, rows, opts) {
   // (2026-12-08: tile-count read 5 in as a tile width, paint-coverage took
   // only the 8 ft height).
   if (!wallArea.length && numberRows.filter((r) => rowUnit(r) === "ft2" && /^area\b/i.test(r.l || "")).length === 1) {
-    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:(?:shower|tub|bathroom|kitchen|accent|feature|backsplash)\s+)?walls?\b)/i,
+    query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:(?:shower|tub|bathroom|kitchen|accent|feature|backsplash)\s+)?walls?\b)/i,
       (m, a, b) => (Math.min(a, b) >= 3 ? `area ${Math.round(a * b * 1e6) / 1e6} sq ft,` : m));
   }
   // "water in a 4 inch pipe per foot": one foot of a tile's one Length box.
@@ -760,7 +760,7 @@ export function queryFill(query, rows, opts) {
   const roofPlan = numberRows.find((r) => rowUnit(r) === "ft2" && /\bfootprint\b/i.test(r.l || ""));
   if (roofSloped && roofPlan) {
     query = String(query)
-      .replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:house|home|building|garage|shed|roof)\b)/i, (m, a, b) => `${roofPlan.l} ${a * b} sq ft,`)
+      .replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:house|home|building|garage|shed|roof)\b)/i, (m, a, b) => `${roofPlan.l} ${a * b} sq ft,`)
       .replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:sq\.?\s*ft|square\s+feet|square\s+foot|sf|ft2)\s+(?=(?:house|home|building|garage|shed|footprint)\b)/i, (m, n) => `${roofPlan.l} ${n} sq ft, `)
       .replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:sq\.?\s*ft|square\s+feet|square\s+foot|sf|ft2)\s+(?:of\s+)?(?=roof\b)/i, (m, n) => `${roofSloped.l} ${n} sq ft `);
   }
@@ -829,9 +829,12 @@ export function queryFill(query, rows, opts) {
   // tile with one fence-run length in feet (2026-12-08: no field took it).
   const fenceRun = numberRows.filter((r) => rowUnit(r) === "ft" && /\bfence\b/i.test(r.l || ""));
   if (fenceRun.length === 1) {
-    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')?\s+(?=(?:back\s*|front\s*|side\s*)?(?:yard|lot|property|field|pasture|garden|enclosure|pen|paddock|dog\s+run)\b)/gi,
+    query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')?\s+(?=(?:back\s*|front\s*|side\s*)?(?:yard|lot|property|field|pasture|garden|enclosure|pen|paddock|dog\s+run)\b)/gi,
       (m, a, b) => `${fenceRun[0].l.toLowerCase()} ${2 * (Number(a) + Number(b))} ft, the `);
   }
+  // The two-side rules above never start inside a longer size: "drywall for a
+  // 12x14x8 room" read "14x8 room" as the room and dropped the 12; and the
+  // comma below keeps "8 ft room" from reading the 8 as a room box's (2026-12-12).
   // "10x10x8", "3 ft by 2 ft by 2 ft": three sides on a tile that asks for a
   // length, width and height (or depth) are those three, in that order
   // (2026-12-08: room volume filled two of them or none).
@@ -839,13 +842,18 @@ export function queryFill(query, rows, opts) {
     const side = (w) => numberRows.filter((r) => ["ft", "in"].includes(rowUnit(r)) && new RegExp("\\b" + w + "\\b", "i").test(r.l || ""));
     const [ls, ws] = [side("length"), side("width")];
     const hs = side("height").length ? side("height") : side("depth");
-    if (ls.length === 1 && ws.length === 1 && hs.length === 1) {
+    // A pool's one depth is both ends, as "a pool 5 ft deep" already reads
+    // (2026-12-12: "a 10x20x5 pool" lost its 5).
+    const ends = hs.length === 2 && hs.some((r) => /^shallow/i.test(r.l || "")) && hs.some((r) => /^deep/i.test(r.l || "")) && !/\bshallow\b/i.test(query);
+    if (ls.length === 1 && ws.length === 1 && (hs.length === 1 || ends)) {
       const N = "(\\d+(?:\\.\\d+)?)\\s*(ft|feet|foot|in|inch|inches|'|\")?";
       const re = new RegExp(`\\b${N}\\s*(?:x|by)\\s*${N}\\s*(?:x|by)\\s*${N}`, "gi");
       query = String(query).replace(re, (m, a, ua, b, ub, c, uc) => {
         const u = (x) => (x ? (/^(in|inch|inches|")$/i.test(x) ? "in" : "ft") : null);
         const unit = u(uc) || u(ub) || u(ua) || rowUnit(ls[0]);
-        return `length ${a} ${u(ua) || unit}, width ${b} ${u(ub) || unit}, ${/height/i.test(hs[0].l) ? "height" : "depth"} ${c} ${u(uc) || unit} `;
+        const third = ends ? `shallow-end depth ${c} ${u(uc) || unit}, deep-end depth ${c} ${u(uc) || unit}`
+          : `${/height/i.test(hs[0].l) ? "height" : "depth"} ${c} ${u(uc) || unit}`;
+        return `length ${a} ${u(ua) || unit}, width ${b} ${u(ub) || unit}, ${third}, `;
       });
     }
   }
@@ -1259,18 +1267,23 @@ export function queryFill(query, rows, opts) {
         // "30 by 40 by 2 ft": the third side is the depth. A tile that takes
         // the plan as an area and asks for one depth or thickness gets both
         // (2026-11-23; the area was left empty and only the 2 ft filled).
-        const third = text.slice(end).match(/^\s*(?:by|x)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|in\b|inch|inches)/);
+        const third = text.slice(end).match(/^\s*(?:by|x)\s*(\d+(?:\.\d+)?)\s*(ft|feet|foot|in\b|inch|inches)/);
         if (third) {
           const thirdQi = quantities.findIndex((q) => q.index >= end && q.index < end + third[0].length);
           const deep = numberRows.filter((r) => rowUnit(r) && unitFamily(rowUnit(r)) === "length" &&
             ["depth", "thickness"].some((w) => termsByRow.get(r.d).has(w)));
-          const value = thirdQi >= 0 && deep.length === 1 ? valueFor(quantities[thirdQi], deep[0], text, labelWords) : null;
+          // Glued, "10x20x3 inch" gives the scanner no 3 at all (a digit after
+          // a letter is an identifier's), so the depth is read from the match
+          // itself (2026-12-12: mulch for a 10x20x3 inch bed filled nothing).
+          const at = end + third[0].indexOf(third[1]);
+          const thirdQty = thirdQi >= 0 ? quantities[thirdQi] : { value: third[1], unit: third[2], index: at, end: at + third[0].length - third[0].indexOf(third[1]) };
+          const value = deep.length === 1 ? valueFor(thirdQty, deep[0], text, labelWords) : null;
           if (value !== null && !done && !len.length && !wid.length && areas.length === 1) {
             filled[areas[0].d] = String(Math.round(a * b * 1e6) / 1e6); done = true;
           }
           if (value !== null && done) {
             filled[deep[0].d] = value;
-            for (const i of [...inPair, thirdQi]) { suppressed.add(i); claimed.add(i); }
+            for (const i of [...inPair, thirdQi]) if (i >= 0) { suppressed.add(i); claimed.add(i); }
           }
         }
         // A room's perimeter, on a tile that takes one and no length or width:
@@ -2208,6 +2221,10 @@ export function queryFill(query, rows, opts) {
       const foreign = (w) => w && !TERM_STOPWORDS.has(w) && !NON_UNIT_WORDS.has(w) && !ASKING.has(w) && !optionWordsInText.has(w) && canonicalUnit(w) === null &&
         !t.has(w) && !t.has(w.replace(/s$/, ""));
       if (foreign(before && before[1]) || foreign(after && after[1])) return;
+      // A conversion yields to a figure already written in the box's own unit:
+      // "100 feet of 2 inch pipe" became a 1,200 in diameter while the 2 inch
+      // went unread (2026-12-12).
+      if (quantities.some((o, oi) => oi !== qi && !claimed.has(oi) && sameUnit(rowUnit(candidates[0]), canonicalUnit(rawUnitOf(o, text)) || ""))) return;
       // Feet into an inch diameter or thickness box needs that measure said:
       // "a pump for 10 gpm at 50 feet" is a head, not a 600 in pipe (2026-12-08).
       if (rowUnit(candidates[0]) === "in" && qtyUnit === "ft" && /\b(diameter|thickness|bore)\b/i.test(candidates[0].l || "") &&

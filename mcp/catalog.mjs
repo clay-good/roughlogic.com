@@ -2154,8 +2154,8 @@ export async function answerQuery({ query } = {}) {
       const n = Object.keys(f.filled).length;
       // One number fills one box: "12 awg" is not also a 12 V system.
       const numeric = Object.values(f.filled).filter((v) => /^-?\d/.test(String(v))).length;
-      if (numeric > (q.match(/\d+(?:\.\d+)?/g) || []).length) return { n, unread: 0, complete: false };
-      return { n, unread: (f.unmatched || []).length, complete: n > 0 && !missing.length && !(f.unmatched || []).length && !(f.converted || []).length };
+      if (numeric > (q.match(/\d+(?:\.\d+)?/g) || []).length) return { n, numeric, unread: 0, complete: false };
+      return { n, numeric, unread: (f.unmatched || []).length, complete: n > 0 && !missing.length && !(f.unmatched || []).length && !(f.converted || []).length };
     };
     // Only when the first pick left a number unread: "12 awg ... 100 feet 15
     // amps" is the voltage-drop tile asking for its voltage, not a 12 V system.
@@ -2174,7 +2174,11 @@ export async function answerQuery({ query } = {}) {
     for (const r of results.slice(1, 3)) {
       if (!named(r)) continue;
       const other = await read(r);
-      if (other && other.complete && other.n > first.n) return r;
+      // Numbers read, not boxes filled: a mode dropdown the question never set
+      // counted as a fill, so "gallons in 100 feet of 2 inch pipe" stayed on a
+      // pipe's maximum flow, its 100 ft unread, while Pipe Volume read both
+      // numbers (2026-12-12).
+      if (other && other.complete && other.numeric > first.numeric) return r;
     }
     return chosen;
   })() : chosen;

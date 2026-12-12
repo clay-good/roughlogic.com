@@ -6,6 +6,16 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **"How many gallons of water in 100 feet of 2 inch pipe" was answered with a pipe's
+  maximum flow -- through a 1,200 inch pipe.** The 100 feet was converted into the
+  inside-diameter box while the 2 inch, already in inches, went unread. A converted value
+  now yields to one written in the box's own unit, and the question reaches Pipe Volume,
+  which reads both numbers. A dropdown the question never set no longer counts as a
+  number read when the door weighs one calculator against another.
+- **Sizes with three sides kept one side and lost another.** "Drywall for a 12x14x8 room"
+  took 14 by 8 as the room; "a 10x20x5 pool" lost its depth; "mulch for a 10x20x3 inch bed"
+  filled nothing. Each now reads all three: the room's wall height, the pool's depth at
+  both ends, and the bed's depth.
 - **Eleven calculators that nobody bills for were removed** (spec-v2056; catalog 2,344 ->
   2,333). The catalog is for the trades, and these answered household, hobby or classroom
   questions: turkey thawing, recipe scaling, aquarium gallons, and the grading family
