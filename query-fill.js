@@ -2203,6 +2203,23 @@ export function queryFill(query, rows, opts) {
             fullWords(other).some((w) => !mine.has(stem(w)) && inSaid(w)));
         });
         if (whole.length === 1) hits.splice(0, hits.length, whole[0]);
+        // ...and where no label is written whole, the one field with a word of
+        // its own written, when no rival has one: "mean diameter 0.6 in" beside
+        // "Wire diameter d" and "Mean coil diameter" filled nothing, "diameter"
+        // being both's and "mean" only one's (2026-12-13).
+        // Never between indexed siblings ("Span 1".."Span 4"), which the
+        // sibling pass places by position.
+        else if (!whole.length && new Set(hits.map((k) => fullWords(k).join(" "))).size === hits.length) {
+          const stem = (w) => w.replace(/s$/, "");
+          const own = hits.filter((k) => {
+            const others = new Set(hits.filter((o) => o !== k).flatMap((o) => fullWords(o).map(stem)));
+            // ...and no rival written whole: "loan extra principal 100" writes
+            // all of "Principal", so it stays a tie to refuse.
+            return fullWords(k).some((w) => !others.has(stem(w)) && inSaid(w)) &&
+              !hits.some((o) => o !== k && fullWords(o).length && fullWords(o).every(inSaid));
+          });
+          if (own.length === 1) hits.splice(0, hits.length, own[0]);
+        }
         // More than one written whole is not a tie to break here -- they may be
         // the indexed or repeated boxes the sibling pass places by position --
         // but the ones NOT written whole are already ruled out, and that pass

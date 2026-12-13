@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A word only one box has decides between two boxes.** "Mean diameter 0.6 in" filled nothing
+  beside "Wire diameter" and "Mean coil diameter": both say "diameter", and nothing else broke the
+  tie. Now the one box with a word of its own written takes the number, when no rival has one
+  and no rival's whole label is written ("loan extra principal 100" is still asked, since all of
+  "Principal" is there). Boxes that differ only by a number ("Span 1", "Span 2") are still placed
+  in order. 10 more fields are recovered in the default measure and 13 in the named one, with no
+  wrong values.
 - **A count at the end of a question no longer flips how the rest is read.** "Spring rate 0.08 in
   wire 0.6 in mean diameter 10 active coils" put 0.6 in the wire diameter and dropped the 0.08:
   the question reader decides from the last number whether each number is named by the words

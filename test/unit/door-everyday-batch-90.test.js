@@ -485,3 +485,14 @@ test("a spring's wire and mean diameter stay apart before a coil count", async (
   assert.equal(r.id, "helical-spring-rate");
   assert.deepEqual([r.inputs.wire_diameter_in, r.inputs.mean_coil_diameter_in, r.inputs.active_coils], [0.08, 0.6, 10]);
 });
+
+// 2026-12-13: the one box with a word of its own written takes the number.
+test("mean diameter names the mean coil diameter, not the wire", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const dir = new URL("../../data/fields/", import.meta.url);
+  const T = {};
+  for (const f of readdirSync(dir)) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL(f, dir), "utf8")).tiles);
+  assert.deepEqual(queryFill("wire 0.08 in, mean diameter 0.6 in", T["helical-spring-rate"]).filled, { wire_diameter_in: "0.08", mean_coil_diameter_in: "0.6" });
+  assert.deepEqual(queryFill("diameter 0.6 in", T["helical-spring-rate"]).filled, {});
+});
