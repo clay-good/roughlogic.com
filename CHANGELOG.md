@@ -6,6 +6,10 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Watt-hours and amp-hours are units.** "Daily load (Wh/day)" was read without a unit, so
+  "daily load 5 kwh" filled 5 Wh instead of 5,000. Wh now converts to and from kWh, and Ah to
+  and from mAh ("20000 mah" is 20 Ah). Three more label spellings are also recognized: "cubic ft"
+  for cubic feet, and "lb per cu ft" and "lb/ft³" for density.
 - **Unitless rating boxes.**
   - "a 15 amp circuit with 60 watt bulbs" now fills the watts per light and answers 24 lights.
   - "400 watt panels" now fills the solar module rating.

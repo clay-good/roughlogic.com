@@ -1088,3 +1088,13 @@ test("60 watt bulbs, 400 watt panels and 480 to 208 fill their boxes", async () 
   const t = await answerQuery({ query: "what size transformer for 45 kva at 480 to 208" });
   assert.deepEqual([Number(t.inputs.primary_V), Number(t.inputs.secondary_V)], [480, 208]);
 });
+
+// 2026-12-13: watt-hour and amp-hour labels read their unit, so kWh and mAh convert.
+test("kwh fills a Wh box and mah fills an Ah box, converted", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  assert.equal(queryFill("daily load 5 kwh", T["off-grid-battery"]).filled.daily_load_wh, "5000");
+  assert.equal(queryFill("20000 mah battery", T["battery-runtime"]).filled.amp_hours, "20");
+});

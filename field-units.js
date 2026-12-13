@@ -54,7 +54,7 @@ const UNIT_SPELLINGS = {
   in4: ["in⁴", "in4", "in^4"],
   // volume
   in3: ["in³", "in3", "in^3", "cu in", "cubic inches"],
-  ft3: ["ft³", "ft3", "ft^3", "cu ft", "cuft", "cubic feet", "cubic foot"],
+  ft3: ["ft³", "ft3", "ft^3", "cu ft", "cuft", "cubic feet", "cubic foot", "cubic ft"],
   yd3: ["yd³", "yd3", "yd^3", "cu yd", "cubic yards"],
   cy: ["cy", "cubic yard", "cubic yards"],
   // Metric volume (2026-12-13): "how many cubic metres of concrete" read nothing.
@@ -83,7 +83,7 @@ const UNIT_SPELLINGS = {
   psig: ["psig"],
   psf: ["psf"],
   ksi: ["ksi"],
-  pcf: ["pcf", "lb/ft3", "lb/ft^3", "lb/cu ft"],
+  pcf: ["pcf", "lb/ft3", "lb/ft^3", "lb/cu ft", "lb/ft³", "lb per cu ft", "lb/cubic ft", "lb per cubic ft", "lb per cubic foot", "pounds per cubic foot"],
   // Compound rates labels already state (2026-11-23). Each is its own family,
   // so they fill only a field in exactly that unit and never convert.
   lbhr: ["lbhr", "lb/hr", "lb/h", "lbs/hr", "pph"],
@@ -148,7 +148,12 @@ const UNIT_SPELLINGS = {
   a: ["a", "amp", "amps", "ampere", "amperes", "amperio", "amperios"],
   w: ["w", "watt", "watts", "vatio", "vatios"],
   kw: ["kw", "kilowatt", "kilowatts"],
-  kwh: ["kwh"],
+  kwh: ["kwh", "kilowatt-hours", "kilowatt hours", "kilowatt-hour", "kilowatt hour"],
+  // Watt-hours and amp-hours (2026-12-13): "Daily load (Wh/day)" read no unit,
+  // so "daily load 5 kwh" filled 5 Wh. A per-day label is that day's energy.
+  wh: ["wh", "wh/day", "watt-hours", "watt hours", "watt-hour", "watt hour"],
+  ah: ["ah", "amp-hours", "amp hours", "amp-hour", "amp hour", "amphours"],
+  mah: ["mah", "milliamp-hours", "milliamp hours"],
   kva: ["kva"],
   va: ["va"],
   hp: ["hp", "horsepower"],
@@ -338,7 +343,8 @@ const UNIT_FAMILIES = {
   current: { a: 1, ma: 0.001, ka: 1000 },
   power: { w: 1, kw: 1000, hp: 745.699872 },
   apparentpower: { va: 1, kva: 1000 },
-  energy: { kwh: 1 },
+  energy: { kwh: 1, wh: 0.001 },
+  charge: { ah: 1, mah: 0.001 },
   resistance: { ohm: 1 },
   wiresize: { awg: 1 },
   heat: { btu: 1 },
