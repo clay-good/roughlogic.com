@@ -824,6 +824,11 @@ export function queryFill(query, rows, opts) {
     const lenRow = numberRows.find((r) => /linear feet/i.test(r.l));
     if (lenRow) query = query.replace(/\b(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:ft|feet|foot|lf|linear\s+feet)\s+of\b/gi, `, ${lenRow.l} $1, of`);
   }
+  // NEC 430.248/430.250 columns are MOTOR voltages; a 120/240/480 V system
+  // reads the 115/230/460 column (the tables' own notes), where only those
+  // are offered (2026-12-12: "480 volts" matched nothing).
+  const motorV = selectRows.find((r) => r.o.includes("460") && r.o.includes("230") && !r.o.includes("480") && !r.o.includes("240"));
+  if (motorV) query = String(query).replace(/\b(120|240|480)(\s*(?:v|volts?|vac)\b)/gi, (_m, v, u) => ({ 120: "115", 240: "230", 480: "460" })[v] + u);
   // A refrigerant is spelled as its dropdown spells it (R_410A, R-410A).
   const refrig = selectRows.find((r) => r.o.some((v) => /^r[-_]?410a$/i.test(v)));
   if (refrig) {

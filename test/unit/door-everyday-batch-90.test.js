@@ -316,3 +316,18 @@ test("fractional hp, rebar diameters and bagged-concrete brands are read", async
   assert.equal(bags.id, "concrete-premix-bags");
   assert.equal(bags.status, "OK");
 });
+
+// spec-v2061: every NEC 430.248/430.250 size, and a 480 V system on the 460 V column.
+test("motor FLC answers every NEC table size and a system voltage", async () => {
+  for (const [q, a] of [
+    ["3/4 hp motor amps at 230 volts single phase", 6.9],
+    ["1/3 hp motor amps at 115 volts single phase", 7.2],
+    ["15 hp motor amps at 460 volts three phase", 21],
+    ["100 hp motor fla at 480 volts three phase", 124],
+    ["1 hp motor at 120v single phase", 16],
+  ]) {
+    const r = await answerQuery({ query: q });
+    assert.equal(r.status, "OK", q);
+    assert.equal(r.result.fla_A, a, q);
+  }
+});

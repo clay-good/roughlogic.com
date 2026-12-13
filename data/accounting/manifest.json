@@ -1,20 +1,20 @@
 {
   "name": "accounting",
-  "version": "2026-12-11",
-  "fetched": "2026-12-11",
+  "version": "2026-12-13",
+  "fetched": "2026-12-13",
   "edition": "IRS Pub 946 (MACRS), Pub 15-T (payroll percentage method), annual Rev. Proc. (Section 179 cap), SSA wage-base announcement (SE tax), IRS Form 1040-ES schedule (estimated tax), IRS standard mileage rate notice. U.S. Census ARTS 2022 (benchmarked) industry aggregates (inventory turnover; ARTS has no later data year, having folded into the Annual Integrated Economic Survey). Per-year entries with verified-on date; verified 2026-09-09.",
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-13",
   "refresh_cadence": "annual",
   "shards": [
     {
       "file": "macrs-tables.json",
       "name": "IRS Pub 946 Tables A-1 (200%/150% DB, half-year)",
-      "gzip_size_bytes": 538
+      "gzip_size_bytes": 539
     },
     {
       "file": "section-179-limits.json",
       "name": "Section 179 cap and phase-out, per-year",
-      "gzip_size_bytes": 546
+      "gzip_size_bytes": 547
     },
     {
       "file": "se-tax-parameters.json",
@@ -34,7 +34,7 @@
     {
       "file": "inventory-benchmarks.json",
       "name": "Industry-median inventory turnover (Census ARTS / SBA)",
-      "gzip_size_bytes": 509
+      "gzip_size_bytes": 510
     },
     {
       "file": "pub-15-t-tables.json",
@@ -43,12 +43,12 @@
     }
   ],
   "hashes": {
-    "macrs-tables.json": "3223adea7db762e499151986cee62935f0d959d0e586d033c06687e0a9f1cea4",
-    "section-179-limits.json": "44d6dd76d218bb27bef7694990d70176a8ee39456795f15f7fe0699b1119b71e",
-    "se-tax-parameters.json": "559d937c06381a24f383b5aad5fa12dc4ff05114e30e99880b54c1326d98e08f",
-    "estimated-tax-due-dates.json": "ea3e61b145d5813131488e556b1de6d52787d58932b7bb9c2389589380cea82d",
-    "standard-mileage-rates.json": "0c7c2991195cfca3e4059cc0dd9fd392580e438427febe85bf006a9174d3ea61",
-    "inventory-benchmarks.json": "3bbcb634be458924d33e027ed21faac6f171654b27253cfb8962bae8737328a3",
-    "pub-15-t-tables.json": "6dfaeb04a1f8946bc599e3055b3b183f7209b8180071b83e9a305af930110dbe"
+    "macrs-tables.json": "9c87946360643441a59a3b947c07c92088ca674efd2051c4ccccac43426b3e5e",
+    "section-179-limits.json": "74a4ff38ed86a912fc6be74833b94fde9ef505d89aa803620398af5e2c158242",
+    "se-tax-parameters.json": "6bbca5f80813e4a4627f288378e353e79e9491c00099b9b0631fbda0b9e08f30",
+    "estimated-tax-due-dates.json": "1e754d870a4897bb966986f1c73ce29c2b27fe2718122436913367039cb4467d",
+    "standard-mileage-rates.json": "32090f50b01d226a80274321bbc5e8547f9a44d072d7dc970200fb10d6731c83",
+    "inventory-benchmarks.json": "85d5de14636b695c33119621527ff943b3b82ac560bcc70b730d92b07b19e926",
+    "pub-15-t-tables.json": "a7405bae95c503408343297fad6960033648a8ebfede9b4d7903a51150d10837"
   }
 }

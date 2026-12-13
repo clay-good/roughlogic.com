@@ -1,9 +1,9 @@
 {
   "name": "electrical",
-  "version": "2026-12-11",
-  "fetched": "2026-12-11",
+  "version": "2026-12-13",
+  "fetched": "2026-12-13",
   "edition": "NEC 2023 (NFPA 70); IEEE 802.3bt-2018 PoE; ANSI/IEEE C57 (transformer step series); NEMA MG-1 (motor code letters); IECC 2024 Table C405.3.2(1) (lighting power density; the IECC 2021 table is kept as an edition option); Eaton/Bussmann SPD (point-to-point C-values); manufacturer cable specs as of 2026-09-02.",
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-13",
   "refresh_cadence": "annual",
   "shards": [
     {
@@ -19,7 +19,7 @@
     {
       "file": "motor-fla.json",
       "name": "Motor full-load amps",
-      "gzip_size_bytes": 396
+      "gzip_size_bytes": 602
     },
     {
       "file": "conduit-fill-tables.json",
@@ -65,7 +65,7 @@
   "hashes": {
     "conductor-properties.json": "6338b2a4c733be44dcd577674fa83c01af00d8389a5ac4fae2d1ea7a45a1eb05",
     "ampacity-physics.json": "ee06e7a3364d01736b4bce7d45538133f7c50e706148a3b598dc3ea38e6e50bc",
-    "motor-fla.json": "28215fa1458ee5d210d587892ba24e79a20257d661977852256ffbe1661de0af",
+    "motor-fla.json": "87a930e55888beb91fe31317b243ddb6fa0add0e9c38733e1466b6e1f411bfc6",
     "conduit-fill-tables.json": "f9f57a6fbfd9c5c778e89044911e17006bd538194e956de54f9011eea2b77da8",
     "demand-factors.json": "8f5b31ced991aacda0509bf32e752555f643a411c8d75afc910a576a16275de4",
     "lighting-density.json": "74ff9a218ac6b2d71531af016ab51e766de1e703751d0e7c75283e96a3fa899e",

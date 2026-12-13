@@ -403,21 +403,36 @@ export const breakerSizeExample = {
 // published values). Refresh from data/electrical/motor-fla.json at build.
 //
 // Every value below agrees with NEC 2023 Table 430.248 (single-phase) and
-// Table 430.250 (three-phase) for the sizes bundled -- checked entry by entry
-// on 2026-10-03; until then the prose said they were NOT the table values,
+// Table 430.250 (three-phase): the full tables since spec-v2061 (2026-12-12;
+// 1/6 to 10 hp single-phase, 1/2 to 100 hp three-phase), checked entry by entry
+// on 2026-10-03 for the first seven sizes; until then the prose said they were NOT the table values,
 // which was false. NEC 430.6(A)(1) requires the table value of the ADOPTED
 // edition for sizing conductors and overcurrent protection, and 430.6(A)(2)
 // the nameplate FLA for the overload device, so the tile still sends the
 // reader to the table and the nameplate. Until 2026-09-02 the citation said
 // these values stood "in lieu of" the tables, the opposite of what 430.6 says.
 export const MOTOR_FLA_TABLE = {
+  "0.1667": { single_115V: 4.4, single_230V: 2.2 },
+  0.25: { single_115V: 5.8, single_230V: 2.9 },
+  "0.3333": { single_115V: 7.2, single_230V: 3.6 },
   0.5: { single_115V: 9.8, single_230V: 4.9, three_208V: 2.4, three_230V: 2.2, three_460V: 1.1 },
+  0.75: { single_115V: 13.8, single_230V: 6.9, three_208V: 3.5, three_230V: 3.2, three_460V: 1.6 },
   1: { single_115V: 16, single_230V: 8, three_208V: 4.6, three_230V: 4.2, three_460V: 2.1 },
-  2: { single_230V: 12, three_208V: 7.5, three_230V: 6.8, three_460V: 3.4 },
-  5: { single_230V: 28, three_208V: 16.7, three_230V: 15.2, three_460V: 7.6 },
-  10: { three_208V: 30.8, three_230V: 28, three_460V: 14 },
+  1.5: { single_115V: 20, single_230V: 10, three_208V: 6.6, three_230V: 6, three_460V: 3 },
+  2: { single_115V: 24, single_230V: 12, three_208V: 7.5, three_230V: 6.8, three_460V: 3.4 },
+  3: { single_115V: 34, single_230V: 17, three_208V: 10.6, three_230V: 9.6, three_460V: 4.8 },
+  5: { single_115V: 56, single_230V: 28, three_208V: 16.7, three_230V: 15.2, three_460V: 7.6 },
+  7.5: { single_115V: 80, single_230V: 40, three_208V: 24.2, three_230V: 22, three_460V: 11 },
+  10: { single_115V: 100, single_230V: 50, three_208V: 30.8, three_230V: 28, three_460V: 14 },
+  15: { three_208V: 46.2, three_230V: 42, three_460V: 21 },
+  20: { three_208V: 59.4, three_230V: 54, three_460V: 27 },
   25: { three_208V: 74.8, three_230V: 68, three_460V: 34 },
+  30: { three_208V: 88, three_230V: 80, three_460V: 40 },
+  40: { three_208V: 114, three_230V: 104, three_460V: 52 },
   50: { three_208V: 143, three_230V: 130, three_460V: 65 },
+  60: { three_208V: 169, three_230V: 154, three_460V: 77 },
+  75: { three_208V: 211, three_230V: 192, three_460V: 96 },
+  100: { three_208V: 273, three_230V: 248, three_460V: 124 },
 };
 
 // dims: in { hp: M L^2 T^-3, voltage: M L^2 T^-3 I^-1, phase: dimensionless } out: { fla_A: I }
@@ -918,8 +933,7 @@ export function renderMotorFLA(inputRegion, outputRegion, citationEl, params) {
   attachExampleButton(inputRegion, () => fillExample({ hp: 5, voltage: "230", phase: "three" }));
 
   const hp = makeSelect("Horsepower", "mf-hp", [
-    { value: "0.5", label: "1/2" }, { value: "1", label: "1" }, { value: "2", label: "2" },
-    { value: "5", label: "5" }, { value: "10", label: "10" }, { value: "25", label: "25" }, { value: "50", label: "50" },
+    { value: "0.1667", label: "1/6" }, { value: "0.25", label: "1/4" }, { value: "0.3333", label: "1/3" }, { value: "0.5", label: "1/2" }, { value: "0.75", label: "3/4" }, { value: "1", label: "1" }, { value: "1.5", label: "1-1/2" }, { value: "2", label: "2" }, { value: "3", label: "3" }, { value: "5", label: "5" }, { value: "7.5", label: "7-1/2" }, { value: "10", label: "10" }, { value: "15", label: "15" }, { value: "20", label: "20" }, { value: "25", label: "25" }, { value: "30", label: "30" }, { value: "40", label: "40" }, { value: "50", label: "50" }, { value: "60", label: "60" }, { value: "75", label: "75" }, { value: "100", label: "100" },
   ]);
   const voltage = makeSelect("Voltage", "mf-v", [
     { value: "115", label: "115" }, { value: "230", label: "230" }, { value: "208", label: "208" }, { value: "460", label: "460" },

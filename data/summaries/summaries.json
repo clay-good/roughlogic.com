@@ -18,7 +18,7 @@
     "pump-sizing": "Required pump head and flow rate to deliver water at a target rate against the system's resistance.",
     "static-pressure-piping": "Pressure loss in a piping system from elevation and friction.",
     "gas-pipe-sizing": "Required gas pipe size for a given BTU load, run length, gas type, and allowable pressure drop.",
-    "slope": "Slope expressed as fraction (1/4 inch per foot), degrees, and percent.",
+    "slope": "Slope expressed as fraction (1/4 inch per foot), degrees, and percent; with a pipe size, the IPC Table 704.1 minimum (1/4 in/ft to 2-1/2 in, 1/8 for 3 to 6 in, 1/16 for 8 in and larger).",
     "pressure-conversion": "Bidirectional conversion between PSI, head feet, inches of water column, kPa, and bar.",
     "backflow": "Common backflow scenarios and the typical preventer types used to prevent each.",
     "manual-j-cooling": "A simplified estimator of the sensible and latent cooling load for a building. A code-compliant load calculation requires Manual J.",

@@ -1,15 +1,15 @@
 {
   "name": "summaries",
-  "version": "2026-12-11",
-  "fetched": "2026-12-11",
+  "version": "2026-12-13",
+  "fetched": "2026-12-13",
   "edition": "Original plain-English summaries by the project author; MIT-licensed creative work. Last revision 2026-09-02.",
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-13",
   "refresh_cadence": "annual",
   "shards": [
     {
       "file": "summaries.json",
       "name": "Original plain-English summaries",
-      "gzip_size_bytes": 3028
+      "gzip_size_bytes": 3092
     },
     {
       "file": "v2-references.json",
@@ -23,7 +23,7 @@
     }
   ],
   "hashes": {
-    "summaries.json": "9034915769ced61e3bcefc8a0078c17f8f2150e73ae4ea422283d558a90260ce",
+    "summaries.json": "409f763534d8e8fadb79798564792d6f42b4ace5f78d21488bb73174a455d69e",
     "v2-references.json": "bfca065b89dac5735a55d296482c4119ac9732e880fd199c24816e8c6fff86f4",
     "v3-references.json": "8e42d88b1e5b0dc2fa979ad343d91c4358b1f2aa780c241d1e74caac92d8f71a"
   }
