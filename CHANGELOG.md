@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **More everyday trade questions are read.**
+  - "blown insulation ... at r38": the lower-case "r38" was unread. It now fills the target
+    R-value.
+  - "lumens for a 12x12 kitchen" now fills a 144 sq ft room area.
+  - "siding for a 30x40 house with 10 ft walls" now fills the gross wall area: 2 x (30 + 40) x 10
+    = 1,400 sq ft.
 - **Search phrases.** "how many btu for a 1000 square foot room" reached a sound-level calculator
   or nothing, and "what size ac for 1000 sq ft" reached nothing. Both now go to the Manual J
   cooling load calculator. "yards of dirt in a 3x3x2.5 hole" now goes to excavation. Broader

@@ -920,3 +920,18 @@ test("btu for a room and yards of dirt in a hole route", async () => {
   const h = await answerQuery({ query: "how many yards of dirt in a 3x3x2.5 hole" });
   assert.deepEqual([h.id, h.inputs.depth_ft], ["excavation", 2.5]);
 });
+
+// 2026-12-13 trade batch 43: lower-case R-value, lumens per room, house wall area.
+test("r38, lumens for a room, and a house's wall area are read", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { activeRows } = await import("../../query-fill.js");
+  const fill = async (id, q) => {
+    const r = await answerQuery({ query: q });
+    assert.equal(r.id, id, q);
+    return r.inputs;
+  };
+  assert.equal(Number((await fill("blown-insulation-coverage", "how many bags of blown insulation for 1000 sq ft at r38")).target_r), 38);
+  assert.equal(Number((await fill("siding-takeoff", "how many square feet of siding for a 30x40 house with 10 ft walls")).wall_area_sf), 1400);
+  assert.equal(Number((await fill("lumen-method", "how many lumens for a 12x12 kitchen")).area_sqft), 144);
+  assert.ok(queryFill && activeRows);
+});

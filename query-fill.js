@@ -789,7 +789,8 @@ export function queryFill(query, rows, opts) {
   // "to R38" / "R-38" is the R-value where exactly one box asks for one
   // (2026-12-12: blown insulation left "R38" unread and asked for it).
   const rValueRows = numberRows.filter((r) => /\bR-value\b/i.test(r.l || ""));
-  if (rValueRows.length === 1) query = String(query).replace(/\bR-?\s?(\d{1,3}(?:\.\d+)?)\b/g, (m, n) => `${rValueRows[0].l} ${n}`);
+  // ...typed lower case too: "at r38" (2026-12-13).
+  if (rValueRows.length === 1) query = String(query).replace(/\b[Rr]-?\s?(\d{1,3}(?:\.\d+)?)\b/g, (m, n) => `${rValueRows[0].l} ${n}`);
   // A conduit's trade size names the conduit, it is not a length: "1/2 inch
   // emt" filled a 0.5 in stub height and offset (2026-12-12). Where a bender
   // take-up dropdown is keyed by size it picks that; where no box asks for a
@@ -1449,6 +1450,12 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/(?:\bon|\bfor)?\s*\d+(?:\/\d+|\.\d+)?\s*(?:"|-?\s*in(?:ch)?\.?)?\s+(?:thick\s+)?(?:steel|plate|aluminum|stainless|metal|sheet)\b/gi, " ");
     query = query.replace(/(?:^|\s)(0?\.0\d{2}|0\d{2})\s*(?:"|-?\s*in(?:ch)?\.?)?\s*(?:mig|wire|flux[\s-]?core|er70s-?6?|solid)\b/i, (m, n) => ` ${wireRow.l} ${n.startsWith(".") || n.startsWith("0.") ? n : "0." + n.slice(1)} in,`);
   }
+  // A house's plan and wall height are its gross wall area: "a 30x40 house
+  // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
+  // nothing on siding).
+  const grossWall = numberRows.find((r) => /^gross wall area$/i.test(r.l || "") && rowUnit(r) === "ft2");
+  if (grossWall) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft\s+|foot\s+)?(?:house|home|building|garage|shed|barn|shop)\s+(?:with\s+)?(\d+(?:\.\d+)?)\s*(?:ft|foot|feet|')\s*(?:high\s+|tall\s+)?walls?\b|\b(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft\s+|foot\s+)?(?:house|home|building|garage|shed|barn|shop)\s+(?:with\s+)?walls?\s+(\d+(?:\.\d+)?)\s*(?:ft|foot|feet|')\s*(?:high|tall)?/i,
+    (m, a, b, h, a2, b2, h2) => `, ${grossWall.l} ${+(2 * (+(a || a2) + +(b || b2)) * +(h || h2)).toFixed(4)} sq ft,`);
   // "at 30 footcandles" is the target illuminance (2026-12-13).
   const fcRow = numberRows.find((r) => r.d === "target_fc");
   if (fcRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:foot[\s-]?candles?|fc)\b/i, (m, n) => `, ${fcRow.l} ${n},`);
@@ -2047,7 +2054,7 @@ export function queryFill(query, rows, opts) {
                     (/^\s+(?:room|kitchen|bathroom|bedroom|basement|garage|laundry|hallway)s?$/.test(m4) && /\b(carpet|flooring|floor|laminate|vinyl|hardwood|underlayment|tiles?|tiling)\b/.test(text)) ||
                     // ...and a building's, for the lights over its floor
                     // ("lights for a 50x100 warehouse", 2026-12-13).
-                    (/^\s+(?:room|kitchen|garage|warehouse|building|shop|office|store|gym|barn|hall|classroom)s?$/.test(m4) && /\b(lights?|fixtures?|luminaires?|foot[\s-]?candles?|lighting|troffers?|high[\s-]?bays?)\b/.test(text))) &&
+                    (/^\s+(?:room|kitchen|garage|warehouse|building|shop|office|store|gym|barn|hall|classroom)s?$/.test(m4) && /\b(lights?|lumens?|fixtures?|luminaires?|foot[\s-]?candles?|lighting|troffers?|high[\s-]?bays?)\b/.test(text))) &&
                    // A flat ceiling's tiles cover the room's plan too (2026-12-08).
                    !/\b(walls?|paint|primer)\b/.test(text) && (!/\bceilings?\b/.test(text) || /\bceiling\s+(?:tiles?|panels?|grid)\b/.test(text))) {
           // A room's plan is its floor, but a question about a room may be about
