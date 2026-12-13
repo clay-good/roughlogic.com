@@ -6,6 +6,14 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Compound weights and volumes, and quarts.**
+  - **Wrong value fixed:** "5 lb 8 oz" filled 5 lb in 174 weight boxes. It now reads as 5.5 lb,
+    unless the ounces are 16 or more or a comma separates the parts.
+  - **Wrong value fixed:** "2 gal 2 qt" filled 2 gal in 76 boxes. It now reads as 2.5 gallons.
+  - Quarts (qt) and pints (by name) are now units. "10 quarts" read nothing in 74 boxes.
+  - **Wrong value fixed:** "Tank 10 liters" filled a 10 gallon tank. A "solve for" dropdown that
+    offers the box's name moved the number without its unit. A compatible unit now moves with the
+    number (2.64 gal).
 - **Compound durations.**
   - **Wrong value fixed:** "1 hr 30 min", "1 hour and 30 minutes" and "1:30 hours" filled only
     their first part. That was 1 hour, or 3,600 s in a seconds box, across 135 time boxes.

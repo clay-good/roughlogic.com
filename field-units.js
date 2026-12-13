@@ -63,6 +63,9 @@ const UNIT_SPELLINGS = {
   l: ["l", "liter", "liters", "litre", "litres"],
   ml: ["ml", "milliliter", "milliliters"],
   floz: ["fl oz", "fl. oz", "floz", "fluid ounce", "fluid ounces"],
+  // US quarts and pints (2026-12-13: "10 quarts" read nothing, or 10 gal).
+  qt: ["qt", "qts", "quart", "quarts"],
+  pint: ["pint", "pints"],
   // mass / force
   lb: ["lb", "lbs", "lbf", "pound", "pounds", "libra", "libras"],
   kg: ["kg", "kilogram", "kilograms"],
@@ -316,7 +319,7 @@ export function labelLead(label) {
 const UNIT_FAMILIES = {
   length: { in: 1, ft: 12, yd: 36, mi: 63360, mil: 0.001, micron: 0.0000393700787, mm: 0.0393700787, cm: 0.393700787, m: 39.3700787, km: 39370.0787 },
   area: { in2: 1, ft2: 144, yd2: 1296, m2: 1550.0031, acre: 6272640 },
-  volume: { in3: 1, ft3: 1728, yd3: 46656, cy: 46656, m3: 61023.7441, gal: 231, l: 61.0237441, ml: 0.0610237441, floz: 1.8046875 },
+  volume: { in3: 1, ft3: 1728, yd3: 46656, cy: 46656, m3: 61023.7441, gal: 231, qt: 57.75, pint: 28.875, l: 61.0237441, ml: 0.0610237441, floz: 1.8046875 },
   mass: { lb: 1, kg: 2.20462262, g: 0.00220462262, oz: 0.0625, ton: 2000, tonne: 2204.62262, kip: 1000 },
   pressure: { psi: 1, psig: 1, psf: 0.00694444444, ksi: 1000, kpa: 0.145037738, pa: 0.000145037738, ksf: 6.94444444, bar: 14.5037738, inwc: 0.0361272893, inhg: 0.491154077 },
   moment: { "lb-ft": 1, "kip-ft": 1000 },

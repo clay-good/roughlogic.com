@@ -1007,3 +1007,18 @@ test("1 hr 30 min, 1:30 hours and an hour and a half are 1.5 hours", async () =>
   const r = await answerQuery({ query: "how long will a 100ah battery last at 1 hr 30 min rated" });
   assert.ok(!r.inputs || r.inputs.rated_hours === undefined || Number(r.inputs.rated_hours) === 1.5);
 });
+
+// 2026-12-13 compound weight and volume lenses, and a solve-for move that
+// dropped the unit.
+test("5 lb 8 oz, 2 gal 2 qt and quarts read whole; tank 10 liters is not 10 gal", async () => {
+  const { spellNumbers, queryFill } = await import("../../query-fill.js");
+  assert.equal(spellNumbers("5 lb 8 oz"), "5.5 lb"); // 174 boxes filled 5
+  assert.equal(spellNumbers("5 lb, 8 oz"), "5 lb, 8 oz");
+  assert.equal(spellNumbers("2 gal 2 qt"), "2.5 gallons"); // 76 boxes filled 2
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const close = (a, b) => Math.abs(Number(a) - b) < 1e-6;
+  assert.ok(close(queryFill("Tank 10 liters", T["fuel-range"]).filled.tank_gal, 2.64172052381)); // was 10
+  assert.ok(close(queryFill("Tank 10 quarts", T["fuel-range"]).filled.tank_gal, 2.5));
+});

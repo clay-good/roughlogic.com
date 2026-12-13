@@ -622,6 +622,11 @@ export function spellNumbers(text, keep) {
   t = t.replace(/\ban\s+hour\s+and\s+a\s+half\b/gi, "1.5 hours")
     .replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*${HR}\\b\\s*(?:and\\s+)?(\\d+(?:\\.\\d+)?)\\s*${MIN}\\b`, "gi"), (m, h, mi) => (+mi < 60 ? `${+(+h + mi / 60).toFixed(6)} hours` : m))
     .replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*(?:minutes?|mins?)\\b\\s*(?:and\\s+)?(\\d+(?:\\.\\d+)?)\\s*${SEC}\\b`, "gi"), (m, mi, se) => (+se < 60 ? `${+(+mi + se / 60).toFixed(6)} minutes` : m))
+    // ...and a volume in gallons and quarts ("2 gal 2 qt" filled 2 gal).
+    .replace(/\b(\d+(?:\.\d+)?)\s*(?:gal(?:lons?)?)\s*(?:and\s+)?([0-3](?:\.\d+)?)\s*(?:qts?|quarts?)\b/gi, (m, g, q) => `${+(+g + q / 4).toFixed(6)} gallons`)
+    // ...and so is a weight in pounds and ounces: "5 lb 8 oz" filled 5 lb in
+    // 174 weight boxes (2026-12-13).
+    .replace(/\b(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?|#)\s*(?:and\s+)?(\d+(?:\.\d+)?)\s*(?:oz|ounces?)\b(?!\s*(?:per|\/|a\s))/gi, (m, l, oz) => (+oz < 16 ? `${+(+l + oz / 16).toFixed(6)} lb` : m))
     .replace(new RegExp(`\\b(\\d+):([0-5]\\d)\\s*(${HR}|${MIN})\\b`, "gi"), (m, a, b, u) => `${+(+a + b / 60).toFixed(6)} ${/^h/i.test(u) ? "hours" : "minutes"}`);
   return t
     .replace(/\bhalf\s+a\s+dozen\b/gi, "6").replace(/\b(?:a\s+)?dozen\b/gi, "12")
@@ -1046,7 +1051,10 @@ export function queryFill(query, rows, opts) {
         .replace(new RegExp(`\\b${t}\\s+(?:of\\s+|=\\s*|is\\s+)?${N}(?![\\d.])`, "gi"), (m, v, off, all) => {
           const next = (String(all).slice(off + m.length).match(/^\s*([a-z][a-z/]*)/i) || [])[1];
           const u = next && canonicalUnit(next);
-          return u && !(rowUnit(box) && unitsCompatible(u, rowUnit(box))) ? m : take(m, v);
+          if (u && !(rowUnit(box) && unitsCompatible(u, rowUnit(box)))) return m;
+          // ...and a unit the box CAN hold moves with the number: "tank 10
+          // liters" filled a 10 gal tank (2026-12-13).
+          return take(m, u ? `${v} ${next}` : v);
         });
       if (moved.length) query = `${query.trim()}, ${moved.join(", ")}`;
       if (box.l.toLowerCase() === t && new RegExp(`\\b${t}\\s+(?:of\\s+|=\\s*|is\\s+)?\\d|\\d\\s*${t}\\b`, "i").test(query)) valueNamed.add(t);
