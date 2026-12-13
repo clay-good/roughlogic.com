@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { answerQuery } from "../../mcp/catalog.mjs";
+import { queryFill } from "../../query-fill.js";
 
 // Probing everyday trade questions at the agent door, 2026-12-12 (third batch).
 
@@ -570,4 +571,21 @@ test("fuel burn rate questions and siding by the wall", async () => {
   const s = await answerQuery({ query: "how many squares of siding for 2000 sq ft of walls with 200 sq ft of windows" });
   assert.deepEqual([s.id, s.inputs.wall_area_sf, s.inputs.opening_area_sf], ["siding-takeoff", 2000, 200]);
   assert.notEqual((await answerQuery({ query: "how many bundles of siding for a 1500 sq ft house" })).status, "OK");
+});
+
+// 2026-12-13: tons of AC, stairs by height, stucco by area.
+test("a 2 ton ac in btu, a stair's rise by its height, stucco by the area", async () => {
+  assert.equal((await answerQuery({ query: "how many btu is a 2 ton ac" })).result.value, 24000);
+  assert.equal((await answerQuery({ query: "how many tons is a 36000 btu unit" })).result.value, 3);
+  assert.equal((await answerQuery({ query: "convert 2 tons to pounds" })).inputs.from, "ton_short");
+  const s = await answerQuery({ query: "how many stairs for a deck 30 inches high" });
+  assert.deepEqual([s.id, s.inputs.total_rise_in, s.inputs.preferred_riser_height_in], ["stairs", 30, undefined]);
+  assert.equal((await answerQuery({ query: "how many steps for a 9 foot floor to floor height" })).inputs.total_rise_in, 108);
+  assert.notEqual((await answerQuery({ query: "how many stairs for a 9 ft ceiling" })).status, "OK");
+  assert.equal((await answerQuery({ query: "how much stucco for 1000 sq ft" })).result.bags, 96);
+});
+
+test("a shared label word reads the word after it", () => {
+  const rows = [{ d: "total_rise_in", l: "Total rise", u: "in", k: "number" }, { d: "total_run_in", l: "Total run", u: "in", k: "number" }];
+  assert.deepEqual(queryFill("108 inch total rise 140 inch total run", rows).filled, { total_rise_in: "108", total_run_in: "140" });
 });

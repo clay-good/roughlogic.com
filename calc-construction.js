@@ -10922,6 +10922,11 @@ CONSTRUCTION_RENDERERS["siding-takeoff"] = _v883renderSidingTakeoff;
 // dims: in { area_sf: L^2, total_thickness_in: L, bag_yield_sf_in: L^3, waste_pct: dimensionless } out: { bags: dimensionless, raw_bags: dimensionless }
 export function computeStuccoCoverage({ area_sf = 1000, total_thickness_in = 0.875, bag_yield_sf_in = 10.1, waste_pct = 10 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  // Blanks are the figures the page states (the door sends null, which skips
+  // the defaults above; 2026-12-13). The area is still required.
+  if (total_thickness_in === null || total_thickness_in === "") total_thickness_in = 0.875;
+  if (bag_yield_sf_in === null || bag_yield_sf_in === "") bag_yield_sf_in = 10.1;
+  if (waste_pct === null || waste_pct === "") waste_pct = 10;
   if (!(area_sf > 0)) return { error: "Area must be positive (ft^2)." };
   if (!(total_thickness_in > 0)) return { error: "Total thickness must be positive (in)." };
   if (!(bag_yield_sf_in > 0)) return { error: "Bag yield must be positive (square-foot-inches)." };

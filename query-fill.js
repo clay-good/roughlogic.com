@@ -1188,6 +1188,14 @@ export function queryFill(query, rows, opts) {
     if (vol.length === 1) query = String(query).replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:-\s*)?(?:gal|gals|gallons?)\s+(?=(?:above[-\s]ground\s+|in[-\s]ground\s+|swimming\s+|hot\s+)?(?:pool|tank|tub|spa|pond|cistern|aquarium)\b)/i, (m, n) => `${vol[0].l} ${n} gal `);
     if (bucket.length === 1) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:-\s*)?(?:gal|gals|gallons?)\s+(?=bucket\b)/i, (m, n) => `${bucket[0].l} ${n} gal `);
   }
+  // A floor-to-floor height is a stair's total rise (2026-12-13). A ceiling
+  // height is not: the floor framing above it adds to the rise.
+  const riseRow = numberRows.find((r) => r.d === "total_rise_in");
+  if (riseRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:-\s*)?(ft|feet|foot|'|in|inch(?:es)?|")\s+(?:floor[\s-]+to[\s-]+floor|finished\s+floor\s+to\s+finished\s+floor)(?:\s+(?:height|rise))?\b|\bfloor[\s-]+to[\s-]+floor(?:\s+(?:height|rise))?\s+(?:of\s+)?(\d+(?:\.\d+)?)\s*(ft|feet|foot|'|in|inch(?:es)?|")/gi,
+    (m, a, ua, b, ub) => `, ${riseRow.l} ${a || b} ${/^(?:ft|feet|foot|')$/i.test(ua || ub) ? "ft" : "in"},`);
+  // "a deck 30 inches high": the height of what the stair climbs to.
+  if (riseRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:-\s*)?(ft|feet|foot|'|in|inch(?:es)?|")\s+(?:high|tall|off\s+the\s+ground|above\s+(?:grade|the\s+ground))\b/gi,
+    (m, a, u) => `, ${riseRow.l} ${a} ${/^(?:ft|feet|foot|')$/i.test(u) ? "ft" : "in"},`);
   // A house's floor area is not its wall area: "siding for a 1500 sq ft
   // house" leaves Gross wall area to be asked (2026-12-13).
   if (numberRows.some((r) => r.d === "wall_area_sf")) {
@@ -1907,6 +1915,21 @@ export function queryFill(query, rows, opts) {
     return numberRows.filter((r) => rowUnit(r) && unitsCompatible(unit, rowUnit(r)) &&
       (termsByRow.get(r.d).has(w) || termsByRow.get(r.d).has(w.replace(/s$/, ""))));
   };
+  // The one box the word after a number names -- or, when that word is shared
+  // ("108 inch total rise": Total rise and Total run), the word after it too
+  // (2026-12-13). Returns { row, cut } or null.
+  const nameAfter = (qty, after) => {
+    const t = after.match(/^\s+([a-z]+)\b(?:\s+([a-z]+)\b)?/i);
+    if (!t) return null;
+    const a = namesRow(t[1], qty);
+    if (a.length === 1) return { row: a[0], cut: t.index + t[0].indexOf(t[1]) + t[1].length };
+    // ...or names nothing ("total" is no index word) and the next one does.
+    if (t[2] && (a.length > 1 || (!a.length && /^(?:total|overall|the|of|in)$/i.test(t[1])))) {
+      const b = namesRow(t[2], qty).filter((r) => !a.length || a.includes(r));
+      if (b.length === 1) return { row: b[0], cut: t[0].length };
+    }
+    return null;
+  };
   let namesAfter = false;
   if (live.length >= 2) {
     const first = quantities[live[0]], last = quantities[live[live.length - 1]];
@@ -1924,10 +1947,9 @@ export function queryFill(query, rows, opts) {
       const words = [noun, w].concat(after ? [after[1], after[1].replace(/(?<=[a-z]{3})s$/, "")] : []);
       return numberRows.filter((r) => (!rowUnit(r) || rowUnit(r) === "count") && words.some((x) => termsByRow.get(r.d).has(x))).length === 1;
     };
-    namesAfter = (Boolean(tail) && namesRow(tail[1], last).length === 1 || countAfter()) && !lead.some((w) => namesRow(w, first).length);
+    namesAfter = (Boolean(tail) && Boolean(nameAfter(last, text.slice(last.end))) || countAfter()) && !lead.some((w) => namesRow(w, first).length);
   } else if (live.length === 1) {
-    const tail = text.slice(quantities[live[0]].end).match(/^\s+([a-z]+)\b/i);
-    namesAfter = Boolean(tail) && namesRow(tail[1], quantities[live[0]]).length === 1;
+    namesAfter = Boolean(nameAfter(quantities[live[0]], text.slice(quantities[live[0]].end)));
   }
   quantities.forEach((qty, qi) => {
     // A lumber size is not described by the word after it: "4x4 post" is no
@@ -1999,9 +2021,8 @@ export function queryFill(query, rows, opts) {
       terms = new Set(["spacing", "center"]);
     }
     if (!terms && namesAfter) {
-      const n = after.match(/^\s+([a-z]+)\b/i);
-      const hit = n ? namesRow(n[1], qty) : [];
-      if (hit.length === 1) { backOf.set(qi, { cut: n[0].length, keys: [hit[0].d], dimension: false }); return; }
+      const hit = nameAfter(qty, after);
+      if (hit) { backOf.set(qi, { cut: hit.cut, keys: [hit.row.d], dimension: false }); return; }
     }
     if (!terms) {
       // "12 inch tile": a size followed by the name of an item whose two sides

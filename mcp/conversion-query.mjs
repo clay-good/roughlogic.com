@@ -134,6 +134,9 @@ export function parseConversion(query) {
     .replace(/\bdeg(?:rees?)?\s+(?=[a-z])/g, "degrees ")
     .replace(/[?!.]+\s*$/, "")
     .replace(/\s+(?:please|pls)$/, "")
+    // "a 2 ton ac" is 2 tons of cooling (2026-12-13).
+    .replace(/\b(?:an?\s+)?(\d+(?:\.\d+)?)[\s-]*tons?\s+(?:ac|a\/c|air\s+conditioners?|units?|systems?|heat\s+pumps?|condensers?|mini[\s-]?splits?)\b/g, "$1 tons")
+    .replace(/\b(?:an?\s+)?(\d[\d,]*(?:\.\d+)?)\s*btus?\s+(?:ac|a\/c|air\s+conditioners?|units?|systems?|heat\s+pumps?|mini[\s-]?splits?)\b/g, "$1 btu")
     .replace(/\s+/g, " ")
     .trim();
   for (const shape of SHAPES) {

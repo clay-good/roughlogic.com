@@ -13129,6 +13129,46 @@
    "kind": "question"
   },
   {
+   "term": "how much stucco",
+   "target": "stucco-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "stucco for",
+   "target": "stucco-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "bags of stucco",
+   "target": "stucco-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "stucco needed for",
+   "target": "stucco-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "how much plaster for exterior walls",
+   "target": "stucco-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "floor to floor",
+   "target": "stairs",
+   "kind": "question"
+  },
+  {
+   "term": "how many steps for",
+   "target": "stairs",
+   "kind": "question"
+  },
+  {
+   "term": "how many stairs for",
+   "target": "stairs",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

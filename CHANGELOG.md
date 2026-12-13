@@ -6,6 +6,14 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Tons of AC, stairs by height, and stucco by area.** "How many btu is a 2 ton ac" and "how
+  many tons is a 36000 btu unit" reach the unit converter (24,000 BTU/h; 3 tons). "How many
+  stairs for a deck 30 inches high" put the 30 in the preferred riser height. Now a height, or a
+  floor-to-floor height, is the stair's total rise. A ceiling height still asks, because the floor
+  framing adds to it. "108 inch total rise 140 inch total run" had the rise and run swapped. "How
+  much stucco for 1000 sq ft" matched nothing; it now answers with the page's stated 7/8 in coat
+  (96 bags).
+  The question reader's size cap goes from 65,000 to 70,000 B gzipped (it was at 65,477).
 - **New: Fuel Burn Rate from a BTU Rating (spec-v2070, 2,336 calculators).** "Propane gallons per
   hour for 100000 btu" was answered by Water Heater Recovery, in gallons of water. The new tile
   divides the nameplate input by the fuel's heat content (propane 91,500 BTU/gal, heating oil
