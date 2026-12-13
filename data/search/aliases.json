@@ -13324,6 +13324,31 @@
    "kind": "question"
   },
   {
+   "term": "how many squares is a",
+   "target": "roofing-squares",
+   "kind": "question"
+  },
+  {
+   "term": "how many roofing squares",
+   "target": "roofing-squares",
+   "kind": "question"
+  },
+  {
+   "term": "what size furnace for",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "how many btu furnace for",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "furnace size for",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

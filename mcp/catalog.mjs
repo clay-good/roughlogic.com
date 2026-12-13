@@ -2241,7 +2241,11 @@ export async function answerQuery({ query } = {}) {
     // counts only when the box is named for it.
     const countsOther = next && /^[a-z]{3,}$/i.test(next) && !String(numberRows[0] ? numberRows[0].l : "").toLowerCase().includes(next.toLowerCase().replace(/s$/, ""))
       && !/^(?:as|in|to|into|is|equals?|for|of|and|or|the|a|an|at|on|from|percent|decimal|fraction)$/i.test(next);
-    if (!Object.keys(filled).length && numberRows.length === 1 && nums.length === 1 && !(next && canonicalUnit(next)) && !countsOther &&
+    // A two-word unit ("1000 sq ft") is a unit too: a basement's floor area
+    // filled a dehumidifier's cubic feet (2026-12-13).
+    const next2 = nums.length === 1 ? (qn.slice(qn.indexOf(nums[0]) + nums[0].length).match(/^\s*([a-z]+\.?\s+[a-z]+)/i) || [])[1] : null;
+    const unitAfter = (next && (canonicalUnit(next) || /^(?:sq|square|cu|cubic|lin|linear|board)$/i.test(next))) || (next2 && canonicalUnit(next2));
+    if (!Object.keys(filled).length && numberRows.length === 1 && nums.length === 1 && !unitAfter && !countsOther &&
         (queryNamesTile(q, top.name) || queryIsCuratedAliasFor(q, top.id, (await load()).aliases))) {
       filled[numberRows[0].d] = nums[0];
       const at = unmatched.findIndex((u) => String(u).startsWith(nums[0]) || (frac && String(u).includes(frac.split(/[\s-]+/).pop())));

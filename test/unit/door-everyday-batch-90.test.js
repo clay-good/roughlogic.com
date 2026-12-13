@@ -649,3 +649,16 @@ test("pipe weight by schedule, plate in steel, displacement alone, belt length",
   assert.deepEqual([b.status, b.id, b.inputs.center_distance_in], ["OK", "belt-pulley", 20]);
   assert.ok(Math.abs(b.result.belt_length_in - 54.25) < 0.01);
 });
+
+// 2026-12-13 seventh sweep: a lone "sq ft" is never cubic feet; roofing squares.
+test("a floor area never fills a volume box; squares of roof", async () => {
+  const d = await answerQuery({ query: "what size dehumidifier for a 1000 sq ft basement" });
+  assert.notEqual(d.status, "OK"); // it read 1000 sq ft as 1000 cubic feet
+  assert.equal((await answerQuery({ query: "dehumidifier for 1000 cubic feet" })).inputs.room_cubic_feet, 1000);
+  assert.equal((await answerQuery({ query: "decimal to fraction 0.6875" })).inputs.value_in, 0.6875);
+  const r = await answerQuery({ query: "how many bundles of shingles for a 30 square roof" });
+  assert.deepEqual([r.status, r.id, r.inputs.roof_area_ft2], ["OK", "roofing-squares", 3000]);
+  const p = await answerQuery({ query: "how many squares is a 40x30 roof with 6/12 pitch" });
+  assert.deepEqual([p.status, p.inputs.footprint_ft2, p.inputs.pitch_rise], ["OK", 1200, 6]);
+  assert.equal((await answerQuery({ query: "what size furnace for 2000 sq ft" })).id, "manual-j-heating");
+});

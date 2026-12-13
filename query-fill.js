@@ -1262,6 +1262,9 @@ export function queryFill(query, rows, opts) {
         (m, a, b) => `, ${driveRow.l} ${a} in, ${drivenRow.l} ${b} in,`);
     if (centerRow) query = String(query).replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)${IN}\\s+(?:apart|on\\s+center|center\\s+to\\s+center|centers?|center\\s+distance)\\b`, "i"), (m, n) => `, ${centerRow.l} ${n} in,`);
   }
+  // "a 30 square roof" is 3,000 sq ft of roof (a roofing square is 100 sq ft).
+  const roofAreaRow = numberRows.find((r) => r.d === "roof_area_ft2");
+  if (roofAreaRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)[\s-]*squares?\s+(?:of\s+)?(?:roof|roofing|shingles?)\b/i, (m, n) => `, ${roofAreaRow.l} ${+(n * 100).toFixed(2)} sq ft,`);
   // "with 4 people" is the household's occupants (2026-12-13: septic asked).
   const occRow = numberRows.find((r) => !rowUnit(r) && /\b(?:occupants|residents|persons)\b/i.test(r.l || ""));
   if (occRow) query = String(query).replace(/\b(\d{1,3})\s+(?:people|persons?|occupants|residents|household\s+members)\b/gi, (m, n) => `, ${occRow.l} ${n},`);

@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Seventh question sweep.** "What size dehumidifier for a 1000 sq ft basement" answered for 1,000
+  cubic feet. The door's lone-number fallback checked only the next word for a unit, and "sq"
+  alone isn't one. Two-word units ("sq ft", "cubic feet") now block it, and the question asks for
+  the room's volume. Also:
+  - "A 30 square roof" is 3,000 sq ft of roof.
+  - "How many squares is a", "how many bundles of shingles" and "what size furnace for" reach
+    Roofing Squares and the Manual J heating load.
 - **Sixth question sweep: shop and engine questions.**
   - **Metal Weight:** reads "2 inch schedule 40 pipe" (and Sch 80, STD, XS) as a round tube with
     that pipe's ASME B36.10 outside diameter and wall. 10 ft of 2 in Sch 40 is 36.6 lb; the
