@@ -6,6 +6,16 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Metric units typed with a space.**
+  - **Wrong values fixed:** "3 m" filled 3 ft in 305 length boxes, "20 m2" filled 20 sq ft in
+    148 area boxes, and "2 m3" filled 2 cu ft in 48 volume boxes. The scanner reads a
+    one-letter unit only when it is glued to the number ("3m").
+  - These now convert. On a calculator that also has a minutes box, a spaced "m" could mean
+    minutes, so the number stays unread.
+  - L/s (airflow, 2.11888 cfm) and km/h (speed) are now units. "100 l/s" had filled 100 cfm in
+    4 boxes.
+  - query-fill.js reached 78,116 B gzipped (97.6% of 80,000), so its cap is raised to 85,000
+    (scripts/check-module-sizes.mjs).
 - **Compound weights and volumes, and quarts.**
   - **Wrong value fixed:** "5 lb 8 oz" filled 5 lb in 174 weight boxes. It now reads as 5.5 lb,
     unless the ounces are 16 or more or a comma separates the parts.

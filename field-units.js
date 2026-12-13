@@ -139,6 +139,7 @@ const UNIT_SPELLINGS = {
   gph: ["gph", "gal/hr", "gal/h", "gal per hour", "gallons per hour"],
   gpd: ["gpd"],
   cfm: ["cfm"],
+  lps: ["l/s", "lps", "liters per second", "litres per second"],
   cfs: ["cfs"],
   mgd: ["mgd"],
   lpm: ["lpm", "l/min"],
@@ -159,6 +160,9 @@ const UNIT_SPELLINGS = {
   ton_ref: ["tons refrigeration", "tons ref"],
   // rate / speed
   mph: ["mph"],
+  // Metric speed and airflow (2026-12-13: "50 km/h" and "100 l/s" read nothing
+  // or filled as mph / cfm).
+  kmh: ["km/h", "kmh", "kph", "km/hr", "kilometers per hour"],
   // Surface feet per minute is a cutting speed in ft/min (2026-11-23).
   // "feet per minute" spelled out since 2026-12-08, the counterpart of fps's
   // own "feet per second": a duct velocity is read aloud that way.
@@ -327,7 +331,7 @@ const UNIT_FAMILIES = {
   ratio: { pct: 1 },
   money: { usd: 1, cents: 0.01 },
   liquidflow: { gpm: 1, gph: 0.0166666667, gpd: 0.000694444444, mgd: 694.444444, lpm: 0.264172052 },
-  airflow: { cfm: 1, cfs: 60 },
+  airflow: { cfm: 1, cfs: 60, lps: 2.11888 },
   fueleconomy: { mpg: 1 },
   gasflow: { cfh: 1 },
   voltage: { v: 1 },
@@ -339,7 +343,7 @@ const UNIT_FAMILIES = {
   wiresize: { awg: 1 },
   heat: { btu: 1 },
   heatrate: { btuh: 1 },
-  speed: { mph: 1, fpm: 0.0113636364, fps: 0.681818182, kt: 1.15077945 },
+  speed: { mph: 1, fpm: 0.0113636364, fps: 0.681818182, kt: 1.15077945, kmh: 0.621371192 },
   rotation: { rpm: 1 },
   time: { s: 1, min: 60, hr: 3600, day: 86400, wk: 604800, mo: 2629800, yr: 31557600 },
   density: { pcf: 1 },

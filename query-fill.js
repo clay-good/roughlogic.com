@@ -1516,6 +1516,18 @@ export function queryFill(query, rows, opts) {
   if (fuelUnit && fuelAmt && !/\bfuel[_\s]unit\b/i.test(query))
     query = query.replace(/\b(\d+(?:\.\d+)?)\s*(gal(?:lons?)?|l(?:iters?|itres?)?)\b(?!\s*(?:a|per|\/)\s*ac)/i,
       (m, n, u) => `, ${fuelAmt.l} ${n}, ${fuelUnit.l} ${/^g/i.test(u) ? "gallon" : "liter"},`);
+  // A metric unit typed with a space: the scanner takes a one-letter unit only
+  // glued ("3m"), so "3 m" filled 3 FEET in 305 length boxes, and "20 m2" /
+  // "2 m3" filled square and cubic feet (2026-12-13). m2/m3 always mean area
+  // and volume; a bare "m" is metres only where a length box exists and no
+  // minutes box does ("5 m" may be minutes).
+  query = query.replace(/\b(\d+(?:\.\d+)?)\s+m(?:2|²)(?![a-z0-9])/gi, "$1 square meters")
+    .replace(/\b(\d+(?:\.\d+)?)\s+m(?:3|³)(?![a-z0-9])/gi, "$1 cubic meters");
+  // Where a minutes box exists too the "m" is ambiguous, and an unreadable
+  // unit leaves the number unread rather than filling it in the box's unit.
+  if (numberRows.some((r) => ["ft", "in", "yd", "mi"].includes(rowUnit(r))))
+    query = query.replace(/\b(\d+(?:\.\d+)?)\s+m(?![a-z0-9/²³^])/gi,
+      numberRows.some((r) => rowUnit(r) === "min") ? "$1 munclear" : "$1 meters");
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).

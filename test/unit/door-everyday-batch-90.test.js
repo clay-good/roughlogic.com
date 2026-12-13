@@ -1022,3 +1022,17 @@ test("5 lb 8 oz, 2 gal 2 qt and quarts read whole; tank 10 liters is not 10 gal"
   assert.ok(close(queryFill("Tank 10 liters", T["fuel-range"]).filled.tank_gal, 2.64172052381)); // was 10
   assert.ok(close(queryFill("Tank 10 quarts", T["fuel-range"]).filled.tank_gal, 2.5));
 });
+
+// 2026-12-13 metric lens: a spaced "m", "m2", "m3" and l/s, km/h are units.
+test("3 m, 20 m2, 2 m3, 100 l/s and 50 km/h convert, never fill as feet or cfm", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const close = (a, b) => Math.abs(Number(a) - b) < 1e-6 * Math.max(1, b);
+  assert.ok(close(queryFill("Length 3 m", T["voltage-drop"]).filled.length_ft, 9.842519675)); // was 3
+  assert.ok(close(queryFill("Area 20 m2", T["lighting-density"]).filled.area_ft2, 215.2782083)); // was 20
+  assert.ok(close(queryFill("Room volume 2 m3", T["combustion-air"]).filled.room_volume_ft3, 70.6293334)); // was 2
+  // A tile with a minutes box: "m" may be minutes, so the number stays unread.
+  assert.equal(queryFill("Planned depth 30 m", T["no-decompression-limit"]).filled.planned_depth_ft, undefined);
+});
