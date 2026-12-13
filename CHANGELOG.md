@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A dropdown choice written in full is the one selected.** "Installed ducts inside
+  conditioned space" selected plain "installed", "double braided nylon" plain nylon rope, "plain
+  and ground" spring ends plain ends, and "max flow for a velocity" the velocity mode: a shorter
+  option inside the longer one won, with a different allowance, rating or answer. When every
+  word of a multi-word option is written, that option now wins over the shorter ones it
+  contains. 72 more options are now selected by their own label, and a new suite check holds
+  that no option's own label ever selects a different one.
+  The question reader (query-fill.js) grew to 55,084 B gzipped, so its size cap rises from
+  55,000 to 58,000; it still loads only with the search box.
 - **Superheat and subcooling questions read the gauges.** "What is my subcooling at 300 psi
   and 90 degree liquid line on R-22" answered a negative superheat, because "subcooling" never
   set the mode; it now answers 40.8 F of subcooling. Suction and head pressures written in psi,

@@ -698,6 +698,10 @@ export function queryFill(query, rows, opts) {
   if (selectRows.some((r) => r.o.includes("subcool") && r.o.includes("superheat"))) {
     query = String(query).replace(/\bsub-?cool(?:ing|ed)?\b/gi, "subcool");
   }
+  // Ducts "(entirely) in conditioned space" are the `-inside` configurations.
+  if (selectRows.some((r) => r.o.includes("installed-inside"))) {
+    query = String(query).replace(/\b(?:entirely\s+)?in(?:side)?\s+(?:the\s+)?conditioned\s+space\b/gi, "inside conditioned space");
+  }
   // A refrigerant is spelled as its dropdown spells it (R_410A, R-410A).
   const refrig = selectRows.find((r) => r.o.some((v) => /^r[-_]?410a$/i.test(v)));
   if (refrig) {
@@ -2405,6 +2409,39 @@ export function queryFill(query, rows, opts) {
         if (said.includes(" " + lab + " " + tok + " ")) { filled[row.d] = String(opt); break; }
       }
     }
+  }
+
+  // A multi-word option whose every word the question wrote outranks a
+  // shorter option it contains: "installed ducts inside conditioned space"
+  // filled `installed`, not `installed-inside`; "plain and ground" filled
+  // `plain`; "double braided nylon" filled `nylon` -- a different leakage
+  // allowance, spring end and rope rating (2026-12-12). Words only (an option
+  // with a digit is left to the literal pass); a stem may be inflected
+  // ("braid" / "braided"); the option with the most words wins, a tie fills
+  // nothing, and two fields claiming the same option fill neither.
+  {
+    const qWords = optText.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+    const has = (w) => qWords.some((q) => q === w || (w.length >= 4 && q.startsWith(w) && q.length - w.length <= 3));
+    const picks = new Map();
+    for (const row of selectRows) {
+      if (row.d in filled) continue;
+      const full = row.o.map((o) => ({ o: String(o), w: String(o).toLowerCase().split(/[-_ ]+/).filter(Boolean) }))
+        .filter((x) => x.w.length >= 2 && x.w.every((w) => /^[a-z]+$/.test(w)) && x.w.every(has));
+      if (!full.length) continue;
+      const most = Math.max(...full.map((x) => x.w.length));
+      const top = full.filter((x) => x.w.length === most);
+      if (top.length !== 1) continue;
+      // It outranks only options it contains: an unrelated option also
+      // written ("proximity" beside "pass-over") leaves it to the literal pass.
+      const rival = row.o.some((o) => {
+        const w = String(o).toLowerCase().split(/[-_ ]+/).filter(Boolean);
+        return String(o) !== top[0].o && w.length && w.every(has) && !w.every((x) => top[0].w.includes(x));
+      });
+      if (!rival) picks.set(row.d, top[0].o);
+    }
+    const claimed = new Map();
+    for (const v of picks.values()) claimed.set(v, (claimed.get(v) || 0) + 1);
+    for (const [k, v] of picks) if (claimed.get(v) === 1) filled[k] = v;
   }
 
   for (const row of selectRows) {
