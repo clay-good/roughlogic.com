@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Fourteenth question sweep: home-project takeoffs.**
+  - **Thinset:** "how many bags of thinset for 300 sq ft" asked for a bag weight, although the
+    page says a blank bag is 50 lb. A blank now means 50 lb (6 bags). "1/2 inch trowel", "1/4 inch
+    trowel" and "1/4 x 3/8 trowel" pick the notch; the 1/2 inch notch had been unread, so the
+    answer used the 1/4 x 3/8 default. Questions such as "how much thinset for" now reach the
+    thinset calculator instead of tile count.
+  - **Fence rails:** "100 ft of 3 rail fence" now reads the 100 ft run.
+  - **Fertilizer:** a grade such as "24-0-6" fills N, P and K, and "1 lb nitrogen" fills the
+    rate. "10000 sq ft at 1 lb nitrogen with 24-0-6" answers 41.7 lb.
 - **Thirteenth question sweep: shop, auto, plumbing and money.**
   - **Showers:** "what size tankless water heater for 2 showers" filled a 2 gal/hr heater
     recovery. A label's "gal per hour" (and "gal/hr", "gallons per hour") now reads as gph, so a

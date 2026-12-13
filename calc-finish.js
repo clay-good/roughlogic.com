@@ -111,6 +111,9 @@ export function computeThinsetCoverage({ area_sqft = 0, trowel = "quarter_three_
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (waste_pct < 0) return { error: "Waste must be non-negative." };
   if (!(area_sqft > 0)) return { error: "Area must be positive." };
+  // A blank bag is the 50-lb bag the page states (whenBlank: 50); the door
+  // sends null for blank, which skipped the signature default (2026-12-13).
+  if (bag_weight_lb === null || bag_weight_lb === "") bag_weight_lb = 50;
   if (!(bag_weight_lb > 0)) return { error: "Bag weight must be positive." };
   // The trowel-notch coverage table is per 50-lb bag; a different bag weight
   // carries proportionally more/less mortar, so scale the table value by

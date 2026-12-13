@@ -13449,6 +13449,21 @@
    "kind": "question"
   },
   {
+   "term": "how much thinset for",
+   "target": "thinset-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "how many bags of thinset",
+   "target": "thinset-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "thinset do i need",
+   "target": "thinset-coverage",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

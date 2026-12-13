@@ -771,3 +771,16 @@ test("showers, plate, gas price, taxed amount and a monthly payment read right",
   const p = await answerQuery({ query: "what is my monthly payment on 300000 at 7 percent for 30 years" });
   assert.deepEqual([p.id, Math.round(p.result.monthly_payment)], ["loan-payment", 1996]);
 });
+
+// 2026-12-13 fourteenth sweep: home-project takeoffs.
+test("thinset, rail fence and fertilizer grades read right", async () => {
+  const a = await answerQuery({ query: "how many bags of thinset for 300 sq ft" });
+  assert.deepEqual([a.status, a.id, a.result.bags], ["OK", "thinset-coverage", 6]); // asked for a bag weight
+  const b = await answerQuery({ query: "how much thinset do i need for 150 sq ft with a 1/2 inch trowel" });
+  assert.deepEqual([b.inputs.trowel, b.result.bags], ["half", 4]); // 165 / 45
+  const c = await answerQuery({ query: "how many rails for 100 ft of 3 rail fence" });
+  assert.deepEqual([c.inputs.length_ft, c.inputs.rails_per_section], ["100", "3"]);
+  const d = await answerQuery({ query: "how much fertilizer for 10000 sq ft at 1 lb nitrogen with 24-0-6" });
+  assert.deepEqual([d.status, d.inputs.p_pct, d.inputs.k_pct], ["OK", 0, 6]);
+  assert.ok(Math.abs(d.result.product_lb - 41.6667) < 1e-3);
+});

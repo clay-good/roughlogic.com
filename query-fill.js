@@ -1286,6 +1286,24 @@ export function queryFill(query, rows, opts) {
   const zoneRow = numberRows.find((r) => r.d === "zone_gpm");
   if (zoneRow) query = String(query).replace(/\b(\d+)\s+(?:rotors?|heads?|sprinklers?|sprays?|nozzles?|emitters?)\s+(?:at|@|of|each\s+at|flowing)\s+(\d+(?:\.\d+)?)\s*gpm(?:\s+each)?\b/i,
     (m, n, g) => `, ${zoneRow.l} ${+(n * g).toFixed(4)} gpm,`);
+  // A trowel by its notch: "1/2 inch trowel" is the half-inch notch, not a
+  // number for any box (2026-12-13: it went unread and the answer used the
+  // 1/4 x 3/8 default).
+  if (selectRows.some((r) => r.d === "trowel" && (r.o || []).includes("half"))) {
+    query = String(query).replace(/\b(?:1\/4\s*(?:"|-?\s*in(?:ch)?)?\s*(?:x|by)\s*3\/8|3\/8)\s*(?:"|-?\s*in(?:ch)?)?\s*(?:square[\s-]*)?(?:notch(?:ed)?\s*)?trowel\b/i, " trowel quarter_three_eighths ")
+      .replace(/\b1\/2\s*(?:"|-?\s*in(?:ch)?)?\s*(?:square[\s-]*)?(?:notch(?:ed)?\s*)?trowel\b/i, " trowel half ")
+      .replace(/\b1\/4\s*(?:"|-?\s*in(?:ch)?)?\s*(?:square[\s-]*)?(?:notch(?:ed)?\s*)?trowel\b/i, " trowel quarter ");
+  }
+  // A fertilizer grade "24-0-6" is its N, P and K percent, and "1 lb (of)
+  // nitrogen" is the rate (2026-12-13: only the 24 was read).
+  const nRow = numberRows.find((r) => r.d === "n_pct"), pRow = numberRows.find((r) => r.d === "p_pct"), kRow = numberRows.find((r) => r.d === "k_pct");
+  if (nRow && pRow && kRow) query = String(query).replace(/\b(\d{1,2})-(\d{1,2})-(\d{1,2})\b/, (m, n, p, k) => `, ${nRow.l} ${n}, ${pRow.l} ${p}, ${kRow.l} ${k},`);
+  const nLbRow = numberRows.find((r) => r.d === "n_lb_per_1000");
+  if (nLbRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\s+(?:of\s+)?(?:actual\s+)?(?:n|nitrogen)\b(?:\s+per\s+(?:1,?000|thousand)(?:\s+(?:sq(?:uare)?\.?\s*(?:ft|feet)))?)?/i, (m, n) => `, ${nRate.l} ${n},`);
+  // "100 ft of 3 rail fence" is the run; the rail count rides inside it
+  // (2026-12-13: the run went unread).
+  const runRow = numberRows.find((r) => r.d === "length_ft" && /fence/i.test(r.l || ""));
+  if (runRow) query = String(query).replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:ft|feet|foot|lf|linear\s+(?:ft|feet))\s+of\s+(?=\d+[\s-]*rail\b)/i, (m, n) => `${runRow.l} ${n} ft, `);
   // Gas by the gallon: "3.50 gas", "$3.50 gas", "gas at 3.50" (2026-12-13:
   // the price went unread and the trip cost came back empty).
   const gasRow = numberRows.find((r) => /^fuel_price/.test(r.d));
