@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A line's static pressure is not a pitot reading.** "What is the flow rate of a 3/4 inch pipe
+  at 60 psi" answered 117 gpm from the fire-hydrant pitot formula. A house line delivers far less,
+  because pipe friction governs its flow. The pitot box now takes a pressure only when the
+  question says pitot, hydrant, nozzle, flow test or velocity pressure. Hydrant questions answer
+  as before.
 - **Wrong pipe sizes and units right after a label.**
   - "What pipe size for 20 gpm over 100 feet" put the 100 ft run into the inside diameter as
     1,200 in. A length in feet, yards or miles no longer fills a diameter or bore box, unless the

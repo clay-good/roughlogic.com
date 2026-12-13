@@ -523,6 +523,11 @@ function valueFor(qty, row, text, labelWords) {
   // Refuse: we do not know whether it agrees, and guessing here is exactly
   // how a temperature ends up in a pressure field.
   if (fieldUnit && raw && !prose && !qtyUnit) return null;
+  // A PITOT reading is the velocity pressure of a flowing stream, not the
+  // static pressure in a line: "flow rate of a 3/4 inch pipe at 60 psi"
+  // answered 117 gpm from the hydrant formula (2026-12-13). Only where the
+  // reader names the pitot, the hydrant, a nozzle or a flowing outlet.
+  if (/\bpitot\b/i.test(row.l || "") && !/\b(?:pitot|hydrant|nozzle|butt|flowing|flow test|velocity pressure|playpipe)\b/i.test(String(text || ""))) return null;
   // A pipe or bore DIAMETER is never typed in feet or yards: "what pipe size
   // for 20 gpm over 100 feet" put the run into Inside diameter as 1,200 in
   // (2026-12-13). Feet are the run; the box stays empty.

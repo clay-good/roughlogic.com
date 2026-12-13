@@ -1123,3 +1123,12 @@ test("feet never fill a diameter; a label-adjacent number keeps its unit", async
   const feed = T["crusher-reduction-ratio"].find((r) => r.d === "feed_size_in");
   assert.equal(queryFill(`${feed.l} 2 ft`, T["crusher-reduction-ratio"]).filled.feed_size_in, "24"); // was 2
 });
+
+// 2026-12-13: a house line's static psi is not a hydrant pitot reading.
+test("a pipe at 60 psi is not a pitot reading; a hydrant question still answers", async () => {
+  const p = await answerQuery({ query: "what is the flow rate of a 3/4 inch pipe at 60 psi" });
+  assert.notEqual(p.id === "hydrant-flow" && p.status === "OK", true); // was 117 gpm
+  const h = await answerQuery({ query: "how many gpm from a 2.5 inch hydrant outlet at 40 psi pitot" });
+  assert.equal(h.id, "hydrant-flow");
+  assert.equal(Math.round(h.result.flow_gpm), 1061);
+});
