@@ -12549,6 +12549,36 @@
    "kind": "question"
   },
   {
+   "term": "what size gutter for a",
+   "target": "gutter-downspout",
+   "kind": "question"
+  },
+  {
+   "term": "what size gutters for a",
+   "target": "gutter-downspout",
+   "kind": "question"
+  },
+  {
+   "term": "how much underlayment for",
+   "target": "roof-underlayment-rolls",
+   "kind": "question"
+  },
+  {
+   "term": "rolls of underlayment for",
+   "target": "roof-underlayment-rolls",
+   "kind": "question"
+  },
+  {
+   "term": "what size solar breaker for",
+   "target": "pv-interconnection-busbar",
+   "kind": "question"
+  },
+  {
+   "term": "how big a solar breaker can i",
+   "target": "pv-interconnection-busbar",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

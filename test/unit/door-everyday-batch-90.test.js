@@ -331,3 +331,18 @@ test("motor FLC answers every NEC table size and a system voltage", async () => 
     assert.equal(r.result.fla_A, a, q);
   }
 });
+
+// 2026-12-12 sweep: a wall by its length and height, a markup job, and
+// gutters / underlayment / the 120% rule by their everyday names.
+test("a wall's length and height, a markup job and roofing names are read", async () => {
+  const wall = await answerQuery({ query: "how many concrete blocks for a 40 ft long 4 ft high wall" });
+  assert.equal(Number(wall.inputs.wall_area_ft2), 160);
+  assert.ok(wall.inputs.mortar_joint_in == null || Number(wall.inputs.mortar_joint_in) < 1); // never the 480 in it once read
+  const job = await answerQuery({ query: "what should i charge for a 5000 dollar job with 20 percent margin" });
+  assert.equal(job.status, "OK");
+  assert.equal(job.result.selling_price, 6250); // 5000 / (1 - 0.20)
+  assert.equal((await answerQuery({ query: "what size gutter for a 2000 sq ft roof" })).id, "gutter-downspout");
+  assert.equal((await answerQuery({ query: "how much underlayment for 500 sq ft" })).id, "roof-underlayment-rolls");
+  assert.equal((await answerQuery({ query: "what size solar breaker for a 200 amp panel with a 200 amp bus" })).id, "pv-interconnection-busbar");
+  assert.notEqual((await answerQuery({ query: "what size breaker for a 30 amp panel with a 100 amp main" })).id, "pv-interconnection-busbar");
+});

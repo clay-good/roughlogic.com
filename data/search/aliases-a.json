@@ -281,6 +281,8 @@
     {"term":"standard method load calc","target":"service-load-standard","kind":"question"},
     {"term":"add a heat pump to my","target":"existing-load-220-87","kind":"question"},
     {"term":"add a load to my existing service","target":"existing-load-220-87","kind":"question"},
+    {"term":"what size solar breaker for","target":"pv-interconnection-busbar","kind":"question"},
+    {"term":"how big a solar breaker can i","target":"pv-interconnection-busbar","kind":"question"},
     {"term":"what size conduit for wires","target":"conduit-fill","kind":"question"},
     {"term":"how many wires in a 1/2 emt","target":"conduit-fill","kind":"question"},
     {"term":"what gauge wire for 40 amp","target":"conductor-size-for-amps","kind":"question"},

@@ -686,6 +686,16 @@ export function queryFill(query, rows, opts) {
     const cost = numberRows.find((r) => r.d === "cost");
     if (cost) query = query.replace(/\$?(\d[\d,]*(?:\.\d+)?)\s+(?:in\s+)?costs?\b/gi, (m, n) => `${cost.l} ${n}`);
   }
+  // The markup tile has a Cost and one bare Value whose meaning the mode sets:
+  // "a 5000 dollar job" is the cost, "20 percent margin" the value.
+  const mval = numberRows.find((r) => r.d === "value" && r.l === "Value");
+  const mcost = numberRows.find((r) => r.d === "cost");
+  if (mval && mcost && selectRows.some((r) => r.o.includes("margin_percent") && r.o.includes("markup_percent"))) {
+    query = String(query)
+      .replace(/\$?(\d[\d,]*(?:\.\d+)?)\s*(?:dollars?|usd)?\s+(?:job|cost)\b|\bcosts?\s+(?:of\s+)?\$?(\d[\d,]*(?:\.\d+)?)/gi, (m, a, b) => `, ${mcost.l} ${a || b},`)
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:%|percent)\s+(margin|markup)\b|\b(margin|markup)\s+(?:of\s+)?(\d+(?:\.\d+)?)\s*(?:%|percent)/gi,
+        (m, a, w1, w2, b) => `, ${w1 || w2}, ${mval.l} ${a || b},`);
+  }
   const lawn = numberRows.find((r) => r.d === "lawn_ft2");
   if (lawn && numberRows.some((r) => r.d === "pallet_ft2")) {
     query = String(query).replace(/\bpallets?\s+(?:of\s+sod\s+)?(?:for|to\s+cover)\s+(\d[\d,]*(?:\.\d+)?)/gi, (m, n) => `pallets for ${lawn.l} ${n}`);
@@ -916,6 +926,9 @@ export function queryFill(query, rows, opts) {
   if (wallArea.length === 1 && !numberRows.some((r) => rowUnit(r) === "ft" && /\b(length|width)\b/i.test(r.l || ""))) {
     query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+walls?\b)/i,
       (m, a, b) => (Math.min(a, b) >= 5 ? `${Math.round(a * b * 1e6) / 1e6} sq ft` : m));
+    // ...and "40 ft long, 4 ft high" (2026-12-12: the 40 ft became a 480 in mortar joint).
+    query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s*(?:long|wide)\b,?\s*(?:and|by|x)?\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s*(?:high|tall)\b/gi,
+      (m, a, b) => `${Math.round(a * b * 1e6) / 1e6} sq ft`);
   }
   // "30 squares" of roofing is 3,000 sq ft on a tile with one roof-area box
   // (2026-12-08: roofing-squares read nothing).

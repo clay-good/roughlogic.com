@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A wall by its length and height, a markup job, and roofing names.** "Concrete blocks for a 40
+  ft long 4 ft high wall" put the 40 ft into the mortar joint as 480 inches; it now reads a 160
+  sq ft wall. "What should I charge for a 5000 dollar job with 20 percent margin" read neither
+  number; it now answers $6,250. "What size gutter", "how much underlayment" and "what size
+  solar breaker" (the 120% busbar rule) matched nothing and now reach their calculators.
 - **Motor full-load current covers the whole NEC table (spec-v2061).** Only seven horsepower
   sizes were bundled, so a 3/4, 1/3, 15 or 7-1/2 hp motor had no answer. The table is now all of
   NEC 2023 Table 430.248 (single-phase 115, 200, 208 and 230 V, 1/6 to 10 hp) and Table 430.250
