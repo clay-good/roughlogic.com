@@ -124,3 +124,14 @@ test("drip edge and fence post concrete reach their tiles", async () => {
   assert.equal((await answerQuery({ query: "how much drip edge for a 30x40 house" })).id, "drip-edge-takeoff");
   assert.equal((await answerQuery({ query: "how many bags of concrete for a fence post" })).id, "post-hole-concrete");
 });
+
+// wsfu-demand read a blank (or 0) fixture-unit total as 0 and printed 3 gpm,
+// extrapolated below the curve's first point. No fixtures has no demand.
+test("a blank or zero WSFU total is refused, not 3 gpm", async () => {
+  const { run } = await import("../../mcp/catalog.mjs");
+  for (const wsfu of [null, 0]) {
+    const r = await run({ id: "wsfu-demand", inputs: { wsfu, system_type: "flush_valve" } });
+    assert.ok(r.result.error, String(wsfu));
+  }
+  assert.equal((await run({ id: "wsfu-demand", inputs: { wsfu: 120, system_type: "flush_valve" } })).result.gpm, 73);
+});

@@ -3919,8 +3919,11 @@ PLUMBING_RENDERERS["pipe-velocity"] = _v26renderPipeVelocity;
 export function computeWsfuDemand({ wsfu, system_type = "flush_tank", curve = null } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!curve && system_type !== "flush_tank" && system_type !== "flush_valve") return { error: "System type must be flush_tank or flush_valve." };
+  // A blank total is not 0 fixture units, and 0 has no demand to size: the
+  // curve extrapolated below its first point and printed 3 gpm (2026-12-12).
+  if (wsfu === null || wsfu === undefined || String(wsfu).trim() === "") return { error: "Enter the total water-supply fixture units (WSFU) from the fixture schedule." };
   const fu = Number(wsfu);
-  if (!Number.isFinite(fu) || fu < 0) return { error: "WSFU must be a non-negative finite number." };
+  if (!Number.isFinite(fu) || fu <= 0) return { error: "WSFU must be a positive number." };
   const c = curve || (system_type === "flush_valve" ? WSFU_FLUSH_VALVE : WSFU_FLUSH_TANK);
   if (!Array.isArray(c) || c.length < 2) return { error: "Curve must have at least two breakpoints." };
   for (let i = 1; i < c.length; i++) {

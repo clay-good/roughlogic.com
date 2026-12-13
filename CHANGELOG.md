@@ -6,6 +6,9 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Water demand refuses a blank fixture-unit total.** With no WSFU given (or 0) it printed
+  3 gpm, extrapolated below the start of the demand curve. It now asks for the total from the
+  fixture schedule.
 - **Contractor money questions read their numbers.** "30 an hour" fills the one wage or rate
   box, "if I charge 150" the selling price, and a "10000 job" its price, so "profit margin on a
   10000 job with 7000 cost" answers 30%. The markup calculator no longer answers a 0% margin
