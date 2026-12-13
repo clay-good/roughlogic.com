@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Temperature scales in words.** "72 degrees fahrenheit", "22 celsius" and "72 deg" were unread
+  in every temperature box. "22 centigrade" filled 22 as °F in 52 boxes, and a bare "22 C" filled
+  22 °F in 18 boxes, including glycol protection, supply dry-bulb and delta-T. All of these now
+  convert. A difference such as a rise, swing or delta-T converts as a difference: 22 °C of rise is
+  39.6 °F.
 - **Hours a day in every spelling.** "8 hrs/day", "8 hr/day" and "8 hours daily" were unread in
   every hours-per-day box. A box labeled "a day" instead of "per day", such as the AC calculator's
   "Hours the compressor runs a day", refused "8 hours a day". Both now fill. The same applies to

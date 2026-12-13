@@ -1241,3 +1241,16 @@ test("8 hrs/day and 8 hours daily fill an hours-a-day box", async () => {
     assert.equal(queryFill(q, T["ac-energy-use"]).filled.hours_per_day, "8", q); // "runs a day"
   }
 });
+
+// 2026-12-13: temperature scales in words and a bare C.
+test("72 degrees fahrenheit, 22 celsius, 22 centigrade and 22 C fill a temperature box", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const rows = T["glycol-mix"];
+  for (const [q, want] of [["Target protection 72 degrees fahrenheit", "72"], ["Target protection 72 deg", "72"], ["Target protection 22 celsius", "71.6"], ["Target protection 22 centigrade", "71.6"], ["Target protection 22 C", "71.6"]])
+    assert.equal(queryFill(q, rows).filled.target_burst_F, want, q);
+  // A difference converts as a difference: 22 C of rise is 39.6 F.
+  assert.equal(queryFill("Temperature rise 22 C", T["pool-heater-size"]).filled[T["pool-heater-size"].find((r) => r.u === "degf").d], "39.6");
+});

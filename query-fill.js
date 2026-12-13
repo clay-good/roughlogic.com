@@ -725,6 +725,12 @@ export function queryFill(query, rows, opts) {
   query = String(query).replace(/\u2212(?=\s?\d)/g, "-")
     .replace(/(^|[^\d\s]\s*|^\s*)\b(?:minus|negative)\s+(\d)/gi, "$1-$2")
     .replace(/\b(\d+(?:\.\d+)?)\s*(?:°\s*)?(?:degrees?\s*)?(?:f\b|fahrenheit\s*)?\s*below\s+(?:zero|0)\b/gi, "-$1 degrees");
+  // Scales in words: "72 degrees fahrenheit", "22 celsius", "22 centigrade",
+  // "72 deg" were unread in every temperature box, and "22 centigrade"
+  // filled 22 as F (2026-12-13).
+  query = query.replace(/\b(-?\d+(?:\.\d+)?)\s*(?:°\s*|deg(?:rees?|s)?\.?\s*)?fahrenheit\b/gi, "$1°F")
+    .replace(/\b(-?\d+(?:\.\d+)?)\s*(?:°\s*|deg(?:rees?|s)?\.?\s*)?(?:celsius|centigrade)\b/gi, "$1°C")
+    .replace(/\b(-?\d+(?:\.\d+)?)\s*degs?\.?(?=\s|$|[,;?!])(?!\s*[fc]\b)/gi, "$1 degrees");
   // A plan with foot marks: "20'x20'", "20 ft. x 20 ft." read nothing
   // (2026-12-13).
   // Only the mark and "ft." forms: "4 ft by 4 ft by 4 inch" already reads.
@@ -1636,6 +1642,11 @@ export function queryFill(query, rows, opts) {
   query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\s*(?:\/\s*(?:day|d)\b|\s+(?:daily|each\s+day|every\s+day)\b)/gi, "$1 hours per day")
     .replace(/\b(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\s*\/\s*(?:week|wk)\b/gi, "$1 hours per week")
     .replace(/\b(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\s*\/\s*(?:year|yr)\b/gi, "$1 hours per year");
+  // A bare C after a number on a tile with a temperature box is Celsius:
+  // "22 C" filled 22 as F into 18 boxes (glycol protection, supply
+  // dry-bulb, delta-T), 2026-12-13.
+  if (rows.some((r) => /^deg[fc]$/.test(String(r.u || ""))) && !rows.some((r) => /^(?:c|cup|cups|coulomb)$/i.test(String(r.u || ""))))
+    query = query.replace(/\b(-?\d+(?:\.\d+)?)\s+C\b(?![\w'-])/g, "$1°C");
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).
