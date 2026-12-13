@@ -11,7 +11,7 @@
 
 ## 2. The change
 
-The table is now the whole of NEC 2023 Table 430.248 (single-phase, 115 and 230 V: 1/6 to 10 hp) and
+The table is now the whole of NEC 2023 Table 430.248 (single-phase, 115, 208 and 230 V: 1/6 to 10 hp) and
 Table 430.250 (three-phase induction, 208, 230 and 460 V: 1/2 to 100 hp), 21 horsepower rows. The 26
 values bundled before are unchanged and agree with the new rows entry by entry.
 
@@ -26,6 +26,8 @@ and "1/3 hp" or "3/4 hp" is read as that rating.
 | 1/3 hp, 115 V single | 7.2 A |
 | 2 hp, 115 V single (new column) | 24 A |
 | 10 hp, 230 V single (new) | 50 A |
+| 5 hp, 208 V single (new column) | 30.8 A |
+| 1/2 hp, 208 V single | 5.4 A |
 | 7-1/2 hp, 208 V three | 24.2 A |
 | 15 hp, 460 V three | 21 A |
 | 100 hp, 460 V (480 V system) three | 124 A |

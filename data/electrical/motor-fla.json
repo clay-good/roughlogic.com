@@ -5,21 +5,25 @@
     {
       "hp": 0.1667,
       "single_115V": 4.4,
+      "single_208V": 2.4,
       "single_230V": 2.2
     },
     {
       "hp": 0.25,
       "single_115V": 5.8,
+      "single_208V": 3.2,
       "single_230V": 2.9
     },
     {
       "hp": 0.3333,
       "single_115V": 7.2,
+      "single_208V": 4,
       "single_230V": 3.6
     },
     {
       "hp": 0.5,
       "single_115V": 9.8,
+      "single_208V": 5.4,
       "single_230V": 4.9,
       "three_208V": 2.4,
       "three_230V": 2.2,
@@ -28,6 +32,7 @@
     {
       "hp": 0.75,
       "single_115V": 13.8,
+      "single_208V": 7.6,
       "single_230V": 6.9,
       "three_208V": 3.5,
       "three_230V": 3.2,
@@ -36,6 +41,7 @@
     {
       "hp": 1,
       "single_115V": 16,
+      "single_208V": 8.8,
       "single_230V": 8,
       "three_208V": 4.6,
       "three_230V": 4.2,
@@ -44,6 +50,7 @@
     {
       "hp": 1.5,
       "single_115V": 20,
+      "single_208V": 11,
       "single_230V": 10,
       "three_208V": 6.6,
       "three_230V": 6,
@@ -52,6 +59,7 @@
     {
       "hp": 2,
       "single_115V": 24,
+      "single_208V": 13.2,
       "single_230V": 12,
       "three_208V": 7.5,
       "three_230V": 6.8,
@@ -60,6 +68,7 @@
     {
       "hp": 3,
       "single_115V": 34,
+      "single_208V": 18.7,
       "single_230V": 17,
       "three_208V": 10.6,
       "three_230V": 9.6,
@@ -68,6 +77,7 @@
     {
       "hp": 5,
       "single_115V": 56,
+      "single_208V": 30.8,
       "single_230V": 28,
       "three_208V": 16.7,
       "three_230V": 15.2,
@@ -76,6 +86,7 @@
     {
       "hp": 7.5,
       "single_115V": 80,
+      "single_208V": 44,
       "single_230V": 40,
       "three_208V": 24.2,
       "three_230V": 22,
@@ -84,6 +95,7 @@
     {
       "hp": 10,
       "single_115V": 100,
+      "single_208V": 55,
       "single_230V": 50,
       "three_208V": 30.8,
       "three_230V": 28,

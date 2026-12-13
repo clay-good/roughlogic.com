@@ -11,6 +11,10 @@ test("spec-v2061: the motor FLC table is the whole of NEC 430.248 / 430.250", ()
   assert.equal(fla(0.1667, 230, "single"), 2.2);
   assert.equal(fla(2, 115, "single"), 24);
   assert.equal(fla(10, 230, "single"), 50);
+  // The 208 V single-phase column (230 V x 1.10, as the table is built).
+  assert.equal(fla(0.5, 208, "single"), 5.4);
+  assert.equal(fla(5, 208, "single"), 30.8);
+  assert.equal(fla(10, 208, "single"), 55);
   assert.equal(fla(7.5, 208, "three"), 24.2);
   assert.equal(fla(15, 460, "three"), 21);
   assert.equal(fla(100, 460, "three"), 124);
