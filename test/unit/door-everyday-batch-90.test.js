@@ -1215,3 +1215,17 @@ test("btu per hour, ft per min and mg per l fill their boxes", async () => {
     assert.equal(queryFill(`${row.l} 7 ${spoken}`, rows).filled[row.d], "7", `${id} ${spoken}`);
   }
 });
+
+// 2026-12-13: a rate spelled out in words is its unit.
+test("gallons per minute, pounds per square inch, miles per hour, parts per million", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const one = (u) => Object.entries(T).find(([, rows]) => rows.filter((r) => r.k === "number" && r.u === u).length === 1);
+  for (const [u, spoken] of [["gpm", "gallons per minute"], ["psi", "pounds per square inch"], ["mph", "miles per hour"], ["cfm", "cubic feet per minute"], ["pcf", "pounds per cubic foot"], ["ppm", "parts per million"]]) {
+    const [id, rows] = one(u);
+    const row = rows.find((r) => r.k === "number" && r.u === u);
+    assert.equal(queryFill(`${row.l} 7 ${spoken}`, rows).filled[row.d], "7", `${id} ${spoken}`);
+  }
+});

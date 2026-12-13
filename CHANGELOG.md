@@ -6,6 +6,22 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Rates spelled out in words are read.** Some long forms were left unread by every box that
+  takes them:
+
+  | Typed | Boxes that left it unread |
+  |---|---|
+  | "gallons per minute" | 72 |
+  | "pounds per square inch" | 110 |
+  | "pounds per cubic foot" | 84 |
+  | "cubic feet per minute" | 57 |
+  | "miles per hour" | 50 |
+  | "pounds per square foot" | 39 |
+  | "parts per million" | 8 |
+
+  Some others had similar gaps (lb per hr, cfs, lpm). The reader now reads each side of
+  "A per B", including square, cubic and linear, and the pair fills a box when it is a known unit.
+  "Parts per million" is no longer read as the number 1,000,000.
 - **"A per B" is read as the unit A/B.** Some rates were read as their first word only, so the
   box that takes them refused them:
 

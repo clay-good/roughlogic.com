@@ -469,6 +469,29 @@ function rawUnitOf(qty, text) {
   // per min", "50 lb per hr" and "0.3 mg per l" were read as their first word
   // and refused by every btuh / fpm / lb/hr / mg/l box -- 44, 40, 16 and 14.
   if (spoken && /^per$/i.test(spoken[2]) && spoken[3]) candidates.push(`${raw}/${spoken[3]}`.toLowerCase());
+  // ...and each side spelled out: "gallons per minute" is gal/min = gpm,
+  // "pounds per square inch" lb/in2 = psi, "cubic feet per minute" ft3/min =
+  // cfm, "miles per hour" mi/hr = mph. Each side is read on its own and the
+  // pair must be a spelling the table declares (2026-12-13: 72 gpm, 110 psi,
+  // 57 cfm and 50 mph boxes refused the long form).
+  {
+    const MOD = "(?:square|sq\\.?|cubic|cu\\.?|linear|lin\\.?)\\s+";
+    const lf = String(text).slice(qty.index).match(new RegExp(`^[\\d.,/]+\\s*(${MOD})?([a-z]+)\\s+per\\s+(${MOD})?([a-z]+(?:\\s+hours?)?)\\b`, "i"));
+    if (lf) {
+      const side = (mod, w) => {
+        const word = String(w).toLowerCase(), m = String(mod || "").trim().toLowerCase().replace(/\.$/, "");
+        const base = canonicalUnit(word) || canonicalUnit(word.replace(/s$/, "")) || { milligrams: "mg", milligram: "mg" }[word] || null;
+        if (!base) return null;
+        if (/^(?:linear|lin)$/.test(m)) return base;
+        if (/^(?:square|sq)$/.test(m)) return canonicalUnit(`sq ${word}`) || canonicalUnit(`square ${word}`);
+        if (/^(?:cubic|cu)$/.test(m)) return canonicalUnit(`cu ${word}`) || canonicalUnit(`cubic ${word}`);
+        return base;
+      };
+      const a = side(lf[1], lf[2]), b = side(lf[3], lf[4]);
+      // Returned outright: "gallons" (7 letters) tied "gal/min" on length.
+      if (a && b && canonicalUnit(`${a}/${b}`)) return `${a}/${b}`;
+    }
+  }
   candidates.sort((a, b) => b.length - a.length);
   for (const c of candidates) if (canonicalUnit(c)) return c;
   return exp ? null : raw;
@@ -647,7 +670,8 @@ const NW = "one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirt
 // tile's own label words, which stay words: "confinement on three sides" is a
 // label, not a 3 (2026-12-13).
 export function spellNumbers(text, keep) {
-  let t = String(text);
+  // "parts per million" is a unit, not the number 1,000,000 (2026-12-13).
+  let t = String(text).replace(/\bparts?\s+per\s+million\b/gi, "ppm").replace(/\bparts?\s+per\s+billion\b/gi, "ppb");
   if (keep !== false) // ...but "three phase", "two pole", "three way" name a kind, not a count.
   t = t.replace(new RegExp(`\\b(?:${NW})(?:[\\s-]+(?:and\\s+)?(?:${NW}))*\\b(?![\\s-]+(?:phase|ph|pole|way|wire|gang|prong|stage|speed|ply|piece)s?\\b)`, "gi"), (m) => {
     const ws = m.toLowerCase().split(/[\s-]+/).filter((w) => w !== "and");

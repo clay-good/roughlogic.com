@@ -79,9 +79,9 @@ const UNIT_SPELLINGS = {
   "kip-ft": ["kip-ft", "kipft"],
   "lb-ft": ["lb-ft", "ft-lb", "ftlb", "lbft"],
   // pressure / stress
-  psi: ["psi"],
+  psi: ["psi", "lb/in2"],
   psig: ["psig"],
-  psf: ["psf"],
+  psf: ["psf", "lb/ft2"],
   ksi: ["ksi"],
   pcf: ["pcf", "lb/ft3", "lb/ft^3", "lb/cu ft", "lb/ft³", "lb per cu ft", "lb/cubic ft", "lb per cubic ft", "lb per cubic foot", "pounds per cubic foot"],
   // Compound rates labels already state (2026-11-23). Each is its own family,
@@ -131,16 +131,16 @@ const UNIT_SPELLINGS = {
   // Welding shielding gas and fuel gas by the hour (2026-12-13): "25 cfh" read
   // nothing on the cylinder-runtime tile. Its own family: a gas cylinder's
   // flow is not a duct's airflow.
-  cfh: ["cfh", "scfh", "cubic feet per hour", "cubic foot per hour"],
+  cfh: ["cfh", "scfh", "cubic feet per hour", "cubic foot per hour", "ft3/hr"],
   // flow
-  gpm: ["gpm"],
+  gpm: ["gpm", "gal/min"],
   // "gal per hour" in a label hid the unit, so "2 showers" filled a heater's
   // recovery (2026-12-13).
   gph: ["gph", "gal/hr", "gal/h", "gal per hour", "gallons per hour"],
-  gpd: ["gpd"],
-  cfm: ["cfm"],
+  gpd: ["gpd", "gal/day"],
+  cfm: ["cfm", "ft3/min"],
   lps: ["l/s", "lps", "liters per second", "litres per second"],
-  cfs: ["cfs"],
+  cfs: ["cfs", "ft3/s"],
   mgd: ["mgd"],
   lpm: ["lpm", "l/min"],
   // electrical
@@ -164,7 +164,7 @@ const UNIT_SPELLINGS = {
   btuh: ["btu/hr", "btu/h", "btuh", "btu/hour"],
   ton_ref: ["tons refrigeration", "tons ref"],
   // rate / speed
-  mph: ["mph"],
+  mph: ["mph", "mi/hr"],
   // Metric speed and airflow (2026-12-13: "50 km/h" and "100 l/s" read nothing
   // or filled as mph / cfm).
   kmh: ["km/h", "kmh", "kph", "km/hr", "kilometers per hour"],
@@ -186,7 +186,7 @@ const UNIT_SPELLINGS = {
   mo: ["mo", "mos", "month", "months"],
   yr: ["yr", "yrs", "year", "years"],
   // concentration / level
-  ppm: ["ppm"],
+  ppm: ["ppm", "parts per million"],
   "mg/l": ["mg/l", "mgl"],
   db: ["db", "dba", "dbа"],
   hz: ["hz", "hertz"],
