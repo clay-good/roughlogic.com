@@ -11,8 +11,8 @@
 
 ## 2. The change
 
-The table is now the whole of NEC 2023 Table 430.248 (single-phase, 115, 208 and 230 V: 1/6 to 10 hp) and
-Table 430.250 (three-phase induction, 208, 230 and 460 V: 1/2 to 100 hp), 21 horsepower rows. The 26
+The table is now the whole of NEC 2023 Table 430.248 (single-phase, 115, 200, 208 and 230 V: 1/6 to 10 hp) and
+Table 430.250 (three-phase induction, 200, 208, 230 and 460 V: 1/2 to 100 hp), 21 horsepower rows. The 26
 values bundled before are unchanged and agree with the new rows entry by entry.
 
 At the door, a 120, 240 or 480 V system reads the 115, 230 or 460 V column, as the tables' own notes direct,
@@ -31,5 +31,7 @@ and "1/3 hp" or "3/4 hp" is read as that rating.
 | 7-1/2 hp, 208 V three | 24.2 A |
 | 15 hp, 460 V three | 21 A |
 | 100 hp, 460 V (480 V system) three | 124 A |
+| 1/2 hp, 200 V single | 5.6 A |
+| 100 hp, 200 V three | 285 A |
 
 Pinned in `test/unit/calc-electrical-motor-fla-full.test.js` and `door-everyday-batch-90`.

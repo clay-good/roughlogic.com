@@ -8,8 +8,8 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 - **Motor full-load current covers the whole NEC table (spec-v2061).** Only seven horsepower
   sizes were bundled, so a 3/4, 1/3, 15 or 7-1/2 hp motor had no answer. The table is now all of
-  NEC 2023 Table 430.248 (single-phase 115, 208 and 230 V, 1/6 to 10 hp) and Table 430.250 (three-phase, 1/2 to 100
-  hp); the values already offered are unchanged. A 120, 240 or 480 V system reads the 115, 230
+  NEC 2023 Table 430.248 (single-phase 115, 200, 208 and 230 V, 1/6 to 10 hp) and Table 430.250
+  (three-phase 200, 208, 230 and 460 V, 1/2 to 100 hp); the values already offered are unchanged. A 120, 240 or 480 V system reads the 115, 230
   or 460 V column, as the tables direct.
 - **Fractional horsepower, rebar diameters and bagged-concrete brands are read.** "A 1/2 hp
   motor at 115 volts" left the horsepower unread; it now answers 9.8 A (NEC Table 430.248).

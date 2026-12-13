@@ -19,7 +19,7 @@
     {
       "file": "motor-fla.json",
       "name": "Motor full-load amps",
-      "gzip_size_bytes": 650
+      "gzip_size_bytes": 779
     },
     {
       "file": "conduit-fill-tables.json",
@@ -65,7 +65,7 @@
   "hashes": {
     "conductor-properties.json": "6338b2a4c733be44dcd577674fa83c01af00d8389a5ac4fae2d1ea7a45a1eb05",
     "ampacity-physics.json": "ee06e7a3364d01736b4bce7d45538133f7c50e706148a3b598dc3ea38e6e50bc",
-    "motor-fla.json": "a0a4b2802bcd92202112ed8d9c78cac69b63f6eaab140653c9aef8d76283badb",
+    "motor-fla.json": "61c0e91fb6a0a0e90ee421a432a160094312883d2e3753ae33bc4a2ebef44318",
     "conduit-fill-tables.json": "f9f57a6fbfd9c5c778e89044911e17006bd538194e956de54f9011eea2b77da8",
     "demand-factors.json": "8f5b31ced991aacda0509bf32e752555f643a411c8d75afc910a576a16275de4",
     "lighting-density.json": "74ff9a218ac6b2d71531af016ab51e766de1e703751d0e7c75283e96a3fa899e",
