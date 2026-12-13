@@ -357,16 +357,19 @@ function ipcMinDrainSlope(size_in) {
   return size_in <= 2.5 ? 0.25 : size_in < 8 ? 0.125 : 0.0625;
 }
 
-// dims: in { rise: L, run: L, units: dimensionless, pipe_size_in: L } out: { percent: dimensionless, degrees: dimensionless, fraction: dimensionless, in_per_ft: dimensionless, min_in_per_ft: dimensionless, min_percent: dimensionless, meets_minimum: dimensionless }
-export function computeSlope({ rise, run, units = "in_per_ft", pipe_size_in = null }) {
+// dims: in { rise: L, run: L, units: dimensionless, pipe_size_in: L, length_ft: L } out: { percent: dimensionless, degrees: dimensionless, fraction: dimensionless, in_per_ft: dimensionless, min_in_per_ft: dimensionless, min_percent: dimensionless, meets_minimum: dimensionless, fall_in: L, min_fall_in: L }
+export function computeSlope({ rise, run, units = "in_per_ft", pipe_size_in = null, length_ft = null }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   // spec-v2060: a pipe size adds the IPC Table 704.1 minimum slope, and with a
   // slope entered, whether it meets it. A size alone answers the minimum.
+  // ...and a pipe run in feet turns either slope into a total fall in inches.
+  const L = length_ft == null || length_ft === "" ? null : Number(length_ft);
+  if (L != null && !(L > 0)) return { error: "Pipe run must be greater than 0 ft." };
   let min = null;
   if (pipe_size_in != null && pipe_size_in !== "") {
     if (!IPC_704_1_SIZES.includes(String(Number(pipe_size_in)))) return { error: "Pipe size must be a nominal size: " + IPC_704_1_SIZES.join(", ") + " in." };
     const m = ipcMinDrainSlope(Number(pipe_size_in));
-    min = { pipe_size_in: Number(pipe_size_in), min_in_per_ft: m, min_percent: (m / 12) * 100 };
+    min = { pipe_size_in: Number(pipe_size_in), min_in_per_ft: m, min_percent: (m / 12) * 100, ...(L != null ? { min_fall_in: m * L } : {}) };
     if (rise == null || rise === "") return min;
   }
   // A negative entry was accepted and changed the answer until 2026-11-15.
@@ -386,9 +389,10 @@ export function computeSlope({ rise, run, units = "in_per_ft", pipe_size_in = nu
   const fraction = in_per_ft / 12;
   const percent = fraction * 100;
   const degrees = Math.atan(fraction) * (180 / Math.PI);
-  if (!min) return { in_per_ft, percent, degrees, fraction };
+  const fall = L != null ? { length_ft: L, fall_in: in_per_ft * L } : {};
+  if (!min) return { in_per_ft, percent, degrees, fraction, ...fall };
   const meets_minimum = in_per_ft >= min.min_in_per_ft - 1e-9 * min.min_in_per_ft;
-  return { in_per_ft, percent, degrees, fraction, ...min, meets_minimum };
+  return { in_per_ft, percent, degrees, fraction, ...fall, ...min, meets_minimum };
 }
 
 export const slopeExample = {
@@ -604,20 +608,23 @@ export function renderSlope(inputRegion, outputRegion, citationEl) {
   const rise = makeNumber("Rise", "sl-r", { step: "any" });
   const run = makeNumber("Run (same units as rise)", "sl-rn", { step: "any", min: "0" });
   const size = makeSelect("Drain pipe size (optional, for the IPC minimum)", "sl-size", [{ value: "", label: "(none)", selected: true }, ...IPC_704_1_SIZES.map((v) => ({ value: v, label: v + " in" }))]);
-  for (const f of [rise, run, size]) inputRegion.appendChild(f.wrap);
-  attachExampleButton(inputRegion, () => { rise.input.value = "1"; run.input.value = "4"; size.select.value = ""; update(); });
+  const len = makeNumber("Pipe run (ft, optional, for the total fall)", "sl-len", { step: "any", min: "0" });
+  for (const f of [rise, run, size, len]) inputRegion.appendChild(f.wrap);
+  attachExampleButton(inputRegion, () => { rise.input.value = "1"; run.input.value = "4"; size.select.value = ""; len.input.value = ""; update(); });
   const oI = makeOutputLine(outputRegion, "Inches per foot", "sl-out-i");
   const oP = makeOutputLine(outputRegion, "Percent", "sl-out-p");
   const oD = makeOutputLine(outputRegion, "Degrees", "sl-out-d");
   const oM = makeOutputLine(outputRegion, "IPC 704.1 minimum", "sl-out-m");
+  const oF = makeOutputLine(outputRegion, "Total fall over the run", "sl-out-f");
   const update = debounce(() => {
     const blank = rise.input.value.trim() === "" && size.select.value !== "";
-    const r = computeSlope({ rise: Number(rise.input.value) || 0, run: Number(run.input.value) || 0, units: "rise_run", pipe_size_in: size.select.value === "" ? null : size.select.value, ...(blank ? { rise: null } : {}) }); stepsFor(outputRegion, inputRegion, ["rise", "run", "units", "pipe_size_in"], r);
-    if (r.error) { oI.textContent = r.error; oP.textContent = "-"; oD.textContent = "-"; oM.textContent = "-"; return; }
+    const r = computeSlope({ rise: Number(rise.input.value) || 0, run: Number(run.input.value) || 0, units: "rise_run", pipe_size_in: size.select.value === "" ? null : size.select.value, length_ft: Number(len.input.value) || null, ...(blank ? { rise: null } : {}) }); stepsFor(outputRegion, inputRegion, ["rise", "run", "units", "pipe_size_in", "length_ft"], r);
+    if (r.error) { oI.textContent = r.error; oP.textContent = "-"; oD.textContent = "-"; oM.textContent = "-"; oF.textContent = "-"; return; }
     oI.textContent = r.in_per_ft == null ? "-" : fmt(r.in_per_ft, 3); oP.textContent = r.percent == null ? "-" : fmt(r.percent, 2) + " %"; oD.textContent = r.degrees == null ? "-" : fmt(r.degrees, 2);
     oM.textContent = r.min_in_per_ft == null ? "-" : fmt(r.min_in_per_ft, 4) + " in per ft for " + r.pipe_size_in + " in pipe" + (r.meets_minimum == null ? "" : r.meets_minimum ? " (meets it)" : " (below it)");
+    oF.textContent = r.fall_in != null ? fmt(r.fall_in, 2) + " in" + (r.min_fall_in != null ? " (minimum " + fmt(r.min_fall_in, 2) + " in)" : "") : r.min_fall_in != null ? "minimum " + fmt(r.min_fall_in, 2) + " in" : "-";
   }, DEBOUNCE_MS);
-  for (const el of [rise.input, run.input, size.select]) el.addEventListener("input", update);
+  for (const el of [rise.input, run.input, size.select, len.input]) el.addEventListener("input", update);
 }
 
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }

@@ -23,6 +23,15 @@ meets_minimum     = in_per_ft >= min_in_per_ft          (only when a slope is en
 
 A size alone answers the minimum. A size between the table's rows (3.5 in) is refused, not rounded.
 
+An optional **Pipe run (ft)** turns a slope into the fall a plumber sets the ends by:
+
+```
+fall_in     = in_per_ft x length_ft       (when a slope is entered)
+min_fall_in = min_in_per_ft x length_ft   (when a pipe size is entered)
+```
+
+A run of 0 or less is refused.
+
 ## 3. Verification
 
 | Input | Result |
@@ -33,5 +42,8 @@ A size alone answers the minimum. A size between the table's rows (3.5 in) is re
 | 1/8 in/ft on 2 in pipe | below the minimum |
 | 1/8 in/ft on 3 in pipe | meets it (exactly at the limit) |
 | rise 1, run 4, no size | 3 in/ft (unchanged) |
+| 3 in pipe, 40 ft run | minimum fall 1/8 x 40 = 5 in |
+| 1/4 in/ft, 40 ft run | fall 10 in |
+| 1/4 in/ft, 4 in pipe, 60 ft | fall 15 in, minimum 7.5 in, meets it |
 
 Pinned in `test/unit/calc-plumbing-slope-min.test.js` and `door-everyday-batch-90`.

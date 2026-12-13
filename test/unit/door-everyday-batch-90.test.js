@@ -293,3 +293,12 @@ test("a drain pipe size answers its IPC 704.1 minimum slope", async () => {
   assert.equal(check.status, "OK");
   assert.equal(check.result.meets_minimum, false);
 });
+
+test("a drain's run gives its total fall", async () => {
+  const r = await answerQuery({ query: "how much fall for a 3 inch drain over 40 feet" });
+  assert.equal(r.status, "OK");
+  assert.equal(r.result.min_fall_in, 5); // 1/8 in/ft x 40 ft
+  const s = await answerQuery({ query: "1/4 inch per foot over 60 ft for a 4 inch sewer" });
+  assert.equal(s.result.fall_in, 15);
+  assert.equal(s.result.meets_minimum, true);
+});

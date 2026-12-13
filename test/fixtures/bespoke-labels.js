@@ -826,7 +826,7 @@ export const BESPOKE_LABELS = {
   "sine-bar": {"solve_for":"Solve for","bar_length_in":"Sine bar length (in: roll-center distance)","stack_height_in":"Gauge-block stack height (in)","target_angle_deg":"Target angle (deg)"},
   "sling-angle": {"load_lb":"Load (lb)","sling_config":"Sling configuration","included_angle_deg":"Included angle (deg)","n_legs":"Legs","dd_ratio":"D/d ratio (bend efficiency, optional)","sling_rated_capacity_lb":"Sling rated capacity (lb, optional)"},
   "sling-d-d-efficiency": {"rated_wll_lb":"Catalog WLL, straight pull (lb)","bend_dia_in":"Bend diameter D (in) - pin / load","sling_dia_in":"Sling diameter d (in)"},
-  "slope": {"rise":"Rise","run":"Run (same units as rise)","pipe_size_in":"Drain pipe size (optional, for the IPC minimum)"},
+  "slope": {"rise":"Rise","run":"Run (same units as rise)","pipe_size_in":"Drain pipe size (optional, for the IPC minimum)","length_ft":"Pipe run (ft, optional, for the total fall)"},
   "slope-from-level": {"value":"Value","from":"From"},
   "slope-stake-cut-fill": {"existing_elev_ft":"Existing ground elevation (ft)","design_elev_ft":"Design (finished grade) elevation (ft)","slope_ratio_h":"Slope ratio H (H:V, e.g. 2 for 2:1)","offset_at_hinge_ft":"Offset to hinge from CL (ft, optional)"},
   "sluice-gate-flow": {"gate_opening_ft":"Gate opening a (ft)","gate_width_ft":"Gate width b (ft)","upstream_depth_ft":"Upstream depth y1, above floor (ft)","contraction_coeff":"Contraction coeff Cc (0 = default 0.61)"},

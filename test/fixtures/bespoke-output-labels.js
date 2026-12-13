@@ -821,7 +821,7 @@ export const BESPOKE_OUTPUT_LABELS = {
   "sine-bar": {"angle_deg":"Angle","stack_height_in":"Gauge-block stack","notes":"Notes"},
   "sling-angle": {"tension_per_leg_lb":"Tension per leg","angle_factor":"Angle factor"},
   "sling-d-d-efficiency": {"ratio":"D/d ratio","efficiency":"Bend efficiency","reduced_wll_lb":"Reduced WLL"},
-  "slope": {"in_per_ft":"Inches per foot","percent":"Percent","degrees":"Degrees","min_in_per_ft":"IPC 704.1 minimum"},
+  "slope": {"in_per_ft":"Inches per foot","percent":"Percent","degrees":"Degrees","min_in_per_ft":"IPC 704.1 minimum","fall_in":"Total fall over the run"},
   "slope-from-level": {"degrees":"Degrees","percent":"Percent","in_per_ft":"Inches per foot"},
   "slope-stake-cut-fill": {"catch_offset_ft":"Catch offset"},
   "sluice-gate-flow": {"flow_cfs":"Flow (cfs)","discharge_coeff":"Discharge coefficient Cd","note":"Note"},

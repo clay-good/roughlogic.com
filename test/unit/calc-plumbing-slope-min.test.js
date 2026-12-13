@@ -23,3 +23,13 @@ test("spec-v2060: an entered slope is checked against the minimum", () => {
   assert.equal(plain.in_per_ft, 3);
   assert.equal(plain.meets_minimum, undefined);
 });
+
+test("spec-v2060: a pipe run turns a slope into a total fall", () => {
+  assert.equal(computeSlope({ pipe_size_in: 3, length_ft: 40 }).min_fall_in, 5); // 1/8 x 40
+  assert.equal(computeSlope({ rise: 0.25, length_ft: 40 }).fall_in, 10);
+  const both = computeSlope({ rise: 0.25, pipe_size_in: 4, length_ft: 60 });
+  assert.equal(both.fall_in, 15);
+  assert.equal(both.min_fall_in, 7.5);
+  assert.equal(both.meets_minimum, true);
+  assert.match(computeSlope({ pipe_size_in: 4, length_ft: 0 }).error, /greater than 0/);
+});
