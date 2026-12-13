@@ -617,8 +617,8 @@ export function spellNumbers(text, keep) {
   return t
     .replace(/\bhalf\s+a\s+dozen\b/gi, "6").replace(/\b(?:a\s+)?dozen\b/gi, "12")
     .replace(/\b(\d+)\s+and\s+(?:a\s+)?half\b/gi, (m, n) => String(+n + 0.5))
-    .replace(/\b(?:a|one)\s+half\s+(?=(?:an?\s+)?(?:inch|foot|ft|mile|gallon|yard|pound|hour|cup|ton)s?\b)/gi, "0.5 ").replace(/\bhalf\s+an?\s+(?=(?:inch|foot|mile|gallon|yard|pound|hour|cup|ton)\b)/gi, "0.5 ")
-    .replace(/\b(?:a|one)\s+quarter\s+(?=(?:inch|mile|pound|hour|ton|cup|gallon)s?\b)/gi, "0.25 ")
+    .replace(/\b(?:a|one)\s+half\s+(?=(?:an?\s+)?(?:inch|foot|ft|mile|gallon|yard|pound|hour|cup|ton|acre)s?\b)/gi, "0.5 ").replace(/\bhalf\s+an?\s+(?=(?:inch|foot|mile|gallon|yard|pound|hour|cup|ton|acre)\b)/gi, "0.5 ")
+    .replace(/\b(?:a|one)\s+quarter\s+(?=(?:inch|mile|pound|hour|ton|cup|gallon|acre)s?\b)/gi, "0.25 ")
     // ...attached ("350k"; "layer 1 k" is a conductivity), and not "2K paint"
     // (two-component) or "4k tv".
     .replace(/(\d+(?:\.\d+)?)k\b(?![\w.])(?!\s*(?:paint|clear|coat|primer|epoxy|urethane|resin|tv|monitor|video|display|resolution)\b)/gi, (m, n) => String(+(n * 1000).toFixed(6)))
@@ -1462,6 +1462,16 @@ export function queryFill(query, rows, opts) {
   }
   const assetRow = numberRows.find((r) => /^Asset cost$/i.test(r.l || ""));
   if (assetRow) query = query.replace(/\$?\b(\d[\d,]*(?:\.\d+)?)\s*(?:dollars?\s+)?(?=(?:truck|van|car|vehicle|trailer|machine|tractor|excavator|skid\s+steer|loader|forklift|equipment|tool|computer|asset|building)s?\b)/i, (m, n) => `, ${assetRow.l} $${n}, `);
+  // "a 100 ft footing 2 ft wide" names the footing's length first: the 100
+  // went unread (2026-12-13). Only where the element's own words follow.
+  if (numberRows.some((r) => r.d === "length_ft"))
+    query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|foot|feet|')\s+(?:long\s+)?(?:(?:continuous|strip|wall|grade)\s+)?(footing|trench|curb|grade\s+beam)s?\b(?!\s+\d+(?:\.\d+)?\s*(?:ft|foot|feet|')?\s+long\b)/i, (m, n, el) => `${el} ${n} ft long`);
+  // A gable rafter runs half the building: "a 24 ft wide house" or "a 24 ft
+  // span" is a 12 ft run (2026-12-13: the 24 went unread). Only where the
+  // box is the rafter's horizontal run.
+  const runRow2 = numberRows.find((r) => r.d === "horizontal_span_ft" && /^Horizontal run$/i.test(r.l || ""));
+  if (runRow2) query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|foot|feet|')\s*(?:wide\s+(?:house|home|building|garage|shed|barn|roof|structure)|(?:building\s+)?span|(?:building|house)\s+width)\b/i,
+    (m, n) => `, ${runRow2.l} ${+(n / 2).toFixed(4)} ft,`);
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).

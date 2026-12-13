@@ -6,6 +6,14 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Landscaping, roofing and concrete questions.**
+  - "a half acre" and "a quarter acre" are now read as 21,780 and 10,890 sq ft. They had read
+    nothing.
+  - "a 100 ft footing 2 ft wide" now reads the 100 as the footing's length. This also applies to a
+    trench, a curb or a grade beam.
+  - "how long should a rafter be for a 24 ft wide house" now reaches the rafter calculator with a
+    12 ft run, half the building width. This applies only where the box is the rafter's
+    horizontal run.
 - **Money written in words.**
   - **Wrong reading fixed:** "2000 in materials" was read as 2,000 inches and left the material
     cost empty.

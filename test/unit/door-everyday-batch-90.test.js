@@ -946,3 +946,14 @@ test("2000 in materials, 5000 a month overhead, and a 40000 truck are money", as
   const d = await answerQuery({ query: "depreciation on a 40000 truck over 5 years" });
   assert.equal(Number(d.inputs.cost), 40000);
 });
+
+// 2026-12-13 landscaping/roofing/concrete batch.
+test("half/quarter acre, a footing's length first, and a rafter's run from the building width", async () => {
+  assert.equal(Number((await answerQuery({ query: "how many pallets of sod for a half acre" })).inputs.lawn_ft2), 21780);
+  assert.equal(Number((await answerQuery({ query: "how much fertilizer for a quarter acre lawn" })).inputs.area_ft2), 10890);
+  const f = await answerQuery({ query: "how many yards of concrete for a 100 ft footing 2 ft wide 1 ft deep" });
+  assert.deepEqual([f.status, f.inputs.length_ft], ["OK", 100]);
+  const r = await answerQuery({ query: "how long should a rafter be for a 24 ft wide house with a 6/12 pitch" });
+  assert.deepEqual([r.id, r.inputs.horizontal_span_ft], ["rafter", 12]); // half the width
+  assert.ok(Math.abs(r.result.rafter_length_ft - 12 * Math.sqrt(1 + 0.25)) < 1e-9);
+});

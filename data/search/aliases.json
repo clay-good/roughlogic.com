@@ -13514,6 +13514,11 @@
    "kind": "question"
   },
   {
+   "term": "how long should a rafter be",
+   "target": "rafter",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"
