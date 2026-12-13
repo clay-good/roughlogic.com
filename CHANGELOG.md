@@ -6,6 +6,10 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Signs in words.** "Minus 10 degrees", "negative 10", a typographic minus ("−10°F") and
+  "10 below zero" all filled +10 into a temperature box, across about 355 reading boxes: a
+  20-degree error in heating, freeze and density answers. They now read -10. A figure before
+  "minus" ("100 minus 20") is arithmetic and is left alone, and an en dash is not a sign.
 - **Percents into fraction boxes.**
   - A percent typed for a box that holds a fraction was read as the whole number: "power factor
     80%" filled 80, not 0.8. Through the door, 134 such boxes answered from 80 without a warning,

@@ -593,6 +593,13 @@ const OPTION_PHRASES = [
 export function queryFill(query, rows, opts) {
   const empty = { filled: {}, missing: [], unmatched: [] };
   if (!Array.isArray(rows) || !rows.length) return empty;
+  // A sign in words is a sign: "minus 10 degrees", "negative 10", the
+  // typographic minus "\u221210" and "10 below zero" all filled +10, a 20-degree
+  // error in a heating or freeze answer (2026-12-13). "100 minus 20" (a
+  // figure before it) is arithmetic and is left alone.
+  query = String(query).replace(/\u2212(?=\s?\d)/g, "-")
+    .replace(/(^|[^\d\s]\s*|^\s*)\b(?:minus|negative)\s+(\d)/gi, "$1-$2")
+    .replace(/\b(\d+(?:\.\d+)?)\s*(?:°\s*)?(?:degrees?\s*)?(?:f\b|fahrenheit\s*)?\s*below\s+(?:zero|0)\b/gi, "-$1 degrees");
   // A plan in metres is the same plan in feet: "a 4m x 5m room" read only the
   // 4 (as a length), and "a 6m x 4m slab" nothing (2026-12-13).
   query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)?\s*(?:x|by|\u00d7)\s*(\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)\b(?!\s*(?:[23\u00b2\u00b3^]|squared|cubed))/gi,

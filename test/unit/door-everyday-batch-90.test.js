@@ -864,3 +864,16 @@ test("efficiency 0.85 fills an efficiency percent box as 85", async () => {
   assert.equal(queryFill("battery charge time efficiency 85%", T["battery-charge-time"]).filled.efficiency_pct, "85");
   assert.equal(queryFill("cattle stocking utilization 0.4", T["cattle-stocking-rate"]).filled.utilization_pct, "40");
 });
+
+// 2026-12-13 sign lens: a sign in words is a sign.
+test("minus, negative, the typographic minus and below zero keep the sign", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync("data/fields")) { if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync("data/fields/" + f)).tiles); }
+  const rows = T["turbine-density-correction"];
+  for (const p of ["minus 10 degrees", "negative 10 degrees", "−10°F", "10 below zero"])
+    assert.equal(queryFill(`air temperature ${p}`, rows).filled.air_temp_f, "-10", p); // read +10
+  // An en dash is punctuation, not a sign.
+  assert.notEqual(queryFill("air temperature – 10 degrees", rows).filled.air_temp_f, "-10");
+});
