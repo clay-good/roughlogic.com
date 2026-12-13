@@ -6,6 +6,9 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **query-fill size cap raised from 85,000 to 90,000 bytes (gzip).** Today's question-reader fixes
+  took it to 81,751 B, 96.2% of the old cap, and CI builds run about 0.2% larger. It loads with
+  the search box, not the home view, and is still one algorithm, so it is not split.
 - **Rates spelled out in words are read.** Some long forms were left unread by every box that
   takes them:
 
