@@ -2,11 +2,11 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "07969db2bd2977cd",
+      "sha": "06fdbe9d0e27a931",
       "date": "2026-12-13"
     },
     "/tools/": {
-      "sha": "3b70ccdeed81de4f",
+      "sha": "a9a03daaadfc03a8",
       "date": "2026-12-13"
     },
     "/errata/": {
@@ -14,91 +14,91 @@
       "date": "2026-12-12"
     },
     "/collections/disaster-response/": {
-      "sha": "397a7f445eb9810e",
+      "sha": "0f558e2450ac68ba",
       "date": "2026-12-13"
     },
     "/groups/accounting/": {
-      "sha": "f629c51868d6eacb",
+      "sha": "bdece103e7178116",
       "date": "2026-12-13"
     },
     "/groups/agriculture/": {
-      "sha": "6cd350a83df710f7",
+      "sha": "7ad142387e701b9b",
       "date": "2026-12-13"
     },
     "/groups/construction/": {
-      "sha": "2ce0e5dc4cf1a787",
+      "sha": "743d012057e8df69",
       "date": "2026-12-13"
     },
     "/groups/cross-trade/": {
-      "sha": "ac34ed11bd6f4b9f",
+      "sha": "43b29f6a0867ad1a",
       "date": "2026-12-13"
     },
     "/groups/educators/": {
-      "sha": "d58462da6659ec1f",
+      "sha": "b174a1cdd113b247",
       "date": "2026-12-13"
     },
     "/groups/electrical/": {
-      "sha": "91b4219526538699",
+      "sha": "793debfb02cd9cde",
       "date": "2026-12-13"
     },
     "/groups/field/": {
-      "sha": "c826c8d93327bf6c",
+      "sha": "5d4daeae2a0fcc28",
       "date": "2026-12-13"
     },
     "/groups/fire-ground/": {
-      "sha": "e5370fe028c6c3d5",
+      "sha": "8771266a3796064a",
       "date": "2026-12-13"
     },
     "/groups/historical/": {
-      "sha": "f1e52a51e2429220",
+      "sha": "fcb16a6da07c4b81",
       "date": "2026-12-13"
     },
     "/groups/hvac/": {
-      "sha": "a5aa863fcc5f4b53",
+      "sha": "bb3769d5300b79e3",
       "date": "2026-12-13"
     },
     "/groups/kitchen/": {
-      "sha": "43655e58b43ba060",
+      "sha": "0f6f0e1fe20c0189",
       "date": "2026-12-13"
     },
     "/groups/lab/": {
-      "sha": "1cc6198da7016eb5",
+      "sha": "9d31c48c1098f2cc",
       "date": "2026-12-13"
     },
     "/groups/mechanic/": {
-      "sha": "71be136cece1cffa",
+      "sha": "4a1486728742d9f3",
       "date": "2026-12-13"
     },
     "/groups/plumbing/": {
-      "sha": "f434ff545565c84f",
+      "sha": "c009d5c552034555",
       "date": "2026-12-13"
     },
     "/groups/real-estate/": {
-      "sha": "0b54dd18dc247322",
+      "sha": "e1aaa8138bbcf582",
       "date": "2026-12-13"
     },
     "/groups/references/": {
-      "sha": "42cf0962da329a73",
+      "sha": "f674fe008045af49",
       "date": "2026-12-13"
     },
     "/groups/restoration/": {
-      "sha": "624dc8f0dd98d1fd",
+      "sha": "61717653c9ca2ec3",
       "date": "2026-12-13"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "a670ac55c6997861",
+      "sha": "f20361694035af27",
       "date": "2026-12-13"
     },
     "/groups/stage/": {
-      "sha": "1b240335b6a4dd49",
+      "sha": "e878a4ed5251c575",
       "date": "2026-12-13"
     },
     "/groups/trucking/": {
-      "sha": "eb124757bba0385c",
+      "sha": "44f0b49b8853a7c6",
       "date": "2026-12-13"
     },
     "/groups/water/": {
-      "sha": "a6fcd4b4a57ac1eb",
+      "sha": "216a786738c64e5c",
       "date": "2026-12-13"
     },
     "/tools/aav-install-check/": {
@@ -3349,6 +3349,10 @@
       "sha": "b6f746186d34bd6e",
       "date": "2026-12-08"
     },
+    "/tools/fuel-burn-rate/": {
+      "sha": "6f73a9567fe44ebb",
+      "date": "2026-12-13"
+    },
     "/tools/fuel-economy-fillup/": {
       "sha": "f5386531883fee05",
       "date": "2026-12-08"
@@ -3442,8 +3446,8 @@
       "date": "2026-11-16"
     },
     "/tools/gas-pipe-max-flow/": {
-      "sha": "a883156d1742ba75",
-      "date": "2026-10-17"
+      "sha": "748c017a69dc6945",
+      "date": "2026-12-13"
     },
     "/tools/gas-pipe-pressure-drop/": {
       "sha": "eb45ec9ff4e436b1",
@@ -9038,8 +9042,8 @@
       "date": "2026-11-26"
     },
     "/tools/water-heater-recovery/": {
-      "sha": "918280a50c599a80",
-      "date": "2026-10-17"
+      "sha": "cd66403f67c043fc",
+      "date": "2026-12-13"
     },
     "/tools/water-heater-storage-sizing/": {
       "sha": "6972615d07b32eab",

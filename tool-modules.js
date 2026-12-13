@@ -337,7 +337,7 @@ export const TOOL_MODULES = (() => {
     "gas-altitude-derate", "gas-fuel-conversion",
     "wobbe-index", "gas-appliance-connection",
     "propane-vaporization-rate", "propane-fill-outage", "propane-regulator-sizing",
-    "lp-container-separation", "propane-run-time",
+    "lp-container-separation", "propane-run-time", "fuel-burn-rate",
     // spec-v206 medical-gas system demand and diversity (NFPA 99).
     "medgas-demand",
   ]);

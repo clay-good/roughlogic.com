@@ -1,8 +1,8 @@
 {
- "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2335 of 2335 tiles.",
+ "_comment": "v10 Phase C.1 worked-example registry (spec-v10 §5.1). One or more rows per tile recording a worked example from a primary public source: tile id, source citation, inputs, expected outputs with tolerance. The v10 unit-test runner reads the registry and asserts each tile's output matches within tolerance. The migration this file was created for is COMPLETE: coverage is 2336 of 2336 tiles.",
  "_updated": "2026-09-18",
  "_schema": "Each row: { tile_id, source_publisher, source_title, source_edition_or_year, source_section_or_page, verified_by, verified_on (ISO date), inputs (object), outputs (object: { name: { value, tolerance: { abs?, pct? } } }) }. Tolerance defaults per spec-v10 §5.3: code-table 1 percent or 1 unit-of-least-precision; first-principles 0.5 percent; standard-rounded sizes exact match.",
- "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2335 of 2335 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
+ "_coverage_target": "Spec-v10 §5.2 declares this file the migration target, and that target is MET: coverage is 2336 of 2336 tiles. check-worked-examples.mjs graduated to fail-on-missing on 2026-05-18 (spec-v14 Phase B closeout), so a tile that lands without a row fails CI immediately, with no grace window. This text claimed the lint did not yet fail on missing rows until 2026-11-26, long after the 80 percent trigger it named had been passed, which told a contributor the opposite of what the lint does. The 80 percent FAIL_BELOW_PCT threshold remains only as a regression backstop. New tiles ship a row with their PR per the contributor checklist.",
  "rows": [
   {
    "tile_id": "ohms-law",
@@ -114901,6 +114901,56 @@
      "value": 277.7778,
      "tolerance": {
       "abs": 0.001
+     }
+    }
+   }
+  },
+  {
+   "tile_id": "fuel-burn-rate",
+   "source_publisher": "first-principles (input rating over the fuel's higher heating value)",
+   "source_title": "fuel per hour = BTU/h / BTU per gallon; No. 2 heating oil 138,500 BTU/gal (EIA)",
+   "source_edition_or_year": "EIA Energy Explained, units and calculators (heat content)",
+   "source_section_or_page": "138,500 BTU/h on No. 2 heating oil: 138500 / 138500 = 1.000 gal/h",
+   "verified_by": "rl",
+   "verified_on": "2026-12-13",
+   "inputs": {
+    "input_btuh": 138500,
+    "fuel": "heating_oil"
+   },
+   "outputs": {
+    "fuel_per_hr": {
+     "value": 1,
+     "tolerance": {
+      "abs": 0.000001
+     }
+    }
+   }
+  },
+  {
+   "tile_id": "fuel-burn-rate",
+   "source_publisher": "first-principles (input rating over the fuel's higher heating value)",
+   "source_title": "fuel per hour = BTU/h / BTU per gallon; propane 91,500 BTU/gal (EIA)",
+   "source_edition_or_year": "EIA Energy Explained, units and calculators (heat content)",
+   "source_section_or_page": "100,000 BTU/h on propane: 100000 / 91500 = 1.093 gal/h; a 500 gal tank at 60% = 300 gal = 274.5 firing hours",
+   "verified_by": "rl",
+   "verified_on": "2026-12-13",
+   "inputs": {
+    "input_btuh": 100000,
+    "fuel": "propane",
+    "tank_gal": 500,
+    "gauge_pct": 60
+   },
+   "outputs": {
+    "fuel_per_hr": {
+     "value": 1.0929,
+     "tolerance": {
+      "abs": 0.001
+     }
+    },
+    "hours_on_tank": {
+     "value": 274.5,
+     "tolerance": {
+      "abs": 0.01
      }
     }
    }

@@ -2294,6 +2294,7 @@ export const COMPUTE_MAP = {
   "propane-regulator-sizing": { module: "../../calc-gas.js", fn: "computePropaneRegulatorSizing" },
   "lp-container-separation": { module: "../../calc-gas.js", fn: "computeLpContainerSeparation" },
   "propane-run-time": { module: "../../calc-gas.js", fn: "computePropaneRunTime" },
+  "fuel-burn-rate": { module: "../../calc-gas.js", fn: "computeFuelBurnRate" },
   "sub-slab-suction-field": { module: "../../calc-containment.js", fn: "computeSubSlabSuctionField" },
   "acid-waste-neutralization": { module: "../../calc-containment.js", fn: "computeAcidWasteNeutralization" },
   "fume-hood-face-velocity": { module: "../../calc-containment.js", fn: "computeFumeHoodFaceVelocity" },

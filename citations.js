@@ -26412,6 +26412,18 @@ export const CITATIONS = {
       { name: "Relief direction is a flag, not a distance", value: "no horizontal measurement addresses it", source: "the AHJ" },
     ],
   },
+  "fuel-burn-rate": {
+    formula: "fuel per hour = input rating (BTU/h) / higher heating value (BTU per gal or ft^3); fuel in a tank = size x gauge reading, or a propane cylinder's pounds / 4.23 lb/gal; firing hours = fuel in the tank / fuel per hour.",
+    edition: "Heat contents: propane 91,500 BTU/gal and 4.23 lb/gal (GPA 2145 relative density 0.5072); No. 2 heating oil 138,500 BTU/gal and kerosene 135,000 BTU/gal (DOE/EIA conversion factors); natural gas 1,036 BTU/ft^3 (EIA average heat content).",
+    freeAccess: "EIA publishes the fuel heat contents free (Energy Explained, Units and calculators); the input rating is on the appliance nameplate.",
+    governance: GOVERNANCE.general,
+    editionNote: "The hours are FIRING hours. A burner that runs flat out uses the whole rating; a furnace or boiler cycles, so its days on a tank are longer by the inverse of its duty cycle (Propane Run Time). The input rating is what the burner consumes, before its efficiency. The supplier's heat content varies with the propane-butane mix and the gas's composition, and an entered figure replaces the standard one.",
+    assumptions: [
+      { name: "Higher heating values", value: "propane 91,500 BTU/gal, No. 2 oil 138,500, kerosene 135,000, natural gas 1,036 BTU/ft^3", source: "DOE/EIA" },
+      { name: "Propane density", value: "4.23 lb/gal liquid at 60 F (a 20-lb cylinder holds 4.7 gal)", source: "GPA 2145" },
+      { name: "Gauge reading", value: "percent of the tank's water capacity", source: "NFPA 58 fixed and float gauges" },
+    ],
+  },
   "propane-run-time": {
     formula: "energy = gallons x heat content; continuous run time = energy / connected load; the realistic figure divides by the duty cycle; the schedule runs to the delivery trigger; and the degree-day estimate is gallons-per-degree-day times degree days per day.",
     edition: "Run time from an entered load, duty cycle and delivery history. Consumption is very nearly proportional to heating degree days, and the customer's own record is the honest input.",

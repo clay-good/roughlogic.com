@@ -28,9 +28,11 @@ test("a ton-rated heat pump reaches the air conditioner energy tile", async () =
   assert.equal(r.inputs.tons, 3);
 });
 
-test("a pound-rated propane tank reaches the propane run-time tile", async () => {
+// spec-v2070: a cylinder by its pounds is Fuel Burn Rate's (Propane Run Time
+// takes a tank in gallons and a duty cycle).
+test("a pound-rated propane tank reaches a propane tile", async () => {
   const r = await answerQuery({ query: "how long will a 20 lb propane tank last on a patio heater" });
-  assert.equal(r.id, "propane-run-time", `reached ${r.id}`);
+  assert.equal(r.id, "fuel-burn-rate", `reached ${r.id}`);
 });
 
 test("the unit word is kept when no noun follows it", async () => {

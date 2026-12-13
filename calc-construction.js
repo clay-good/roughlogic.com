@@ -10875,6 +10875,9 @@ CONSTRUCTION_RENDERERS["traffic-taper-length"] = _v882renderTrafficTaperLength;
 // dims: in { wall_area_sf: L^2, opening_area_sf: L^2, waste_pct: dimensionless, exposure_in: L } out: { net_area_sf: L^2, squares: dimensionless, linear_ft: L }
 export function computeSidingTakeoff({ wall_area_sf = 2000, opening_area_sf = 0, waste_pct = 12, exposure_in = 4 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  // A blank exposure is the 4 in reveal the page states (the door sends null,
+  // which skips the default above; 2026-12-13).
+  if (exposure_in === null || exposure_in === "") exposure_in = 4;
   if (!(wall_area_sf > 0)) return { error: "Wall area must be positive (ft^2)." };
   if (!(exposure_in > 0)) return { error: "Exposure must be positive (in)." };
   if (opening_area_sf < 0) return { error: "Opening area cannot be negative (ft^2)." };

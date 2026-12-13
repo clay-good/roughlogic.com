@@ -554,3 +554,20 @@ test("how many wires fit in a standard box", async () => {
   const f = await answerQuery({ query: "box fill 6 12 gauge wires 4 x 1-1/2 square box 1 device" });
   assert.deepEqual([f.result.fill_in3, f.result.pass], [18, true]);
 });
+
+// spec-v2070: fuel per hour from a BTU rating; siding by its wall area.
+test("fuel burn rate questions and siding by the wall", async () => {
+  const p = await answerQuery({ query: "propane gallons per hour for 100000 btu" });
+  assert.deepEqual([p.status, p.id], ["OK", "fuel-burn-rate"]);
+  assert.ok(Math.abs(p.result.fuel_per_hr - 100000 / 91500) < 1e-9);
+  const c = await answerQuery({ query: "how long will a 20 lb propane tank last on a 40000 btu burner" });
+  assert.ok(Math.abs(c.result.hours_on_tank - 10.8156) < 1e-3);
+  assert.equal((await answerQuery({ query: "how many gallons of propane in a 500 gallon tank at 60 percent" })).result.fuel_in_tank, 300);
+  const o = await answerQuery({ query: "gallons of oil per hour for a 140000 btu furnace" });
+  assert.equal(o.inputs.fuel, "heating_oil");
+  assert.equal((await answerQuery({ query: "how much natural gas does a 100000 btu furnace use per hour" })).inputs.fuel, "natural_gas");
+  assert.equal((await answerQuery({ query: "cost per hour to run a 60000 btu propane heater at $3 a gallon" })).inputs.price_per_unit, 3);
+  const s = await answerQuery({ query: "how many squares of siding for 2000 sq ft of walls with 200 sq ft of windows" });
+  assert.deepEqual([s.id, s.inputs.wall_area_sf, s.inputs.opening_area_sf], ["siding-takeoff", 2000, 200]);
+  assert.notEqual((await answerQuery({ query: "how many bundles of siding for a 1500 sq ft house" })).status, "OK");
+});

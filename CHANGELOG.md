@@ -6,6 +6,16 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **New: Fuel Burn Rate from a BTU Rating (spec-v2070, 2,336 calculators).** "Propane gallons per
+  hour for 100000 btu" was answered by Water Heater Recovery, in gallons of water. The new tile
+  divides the nameplate input by the fuel's heat content (propane 91,500 BTU/gal, heating oil
+  138,500, kerosene 135,000, natural gas 1,036 BTU/ft3): 1.09 gal/h. Add a tank and gauge reading
+  or a 20-lb cylinder for the firing hours (40,000 BTU/h empties a 20-lb cylinder in about 11
+  hours), and a price for the cost per hour.
+- **Siding questions reach the siding takeoff.** "Bundles of siding for a 1500 sq ft house" was
+  answered with roofing squares. It now asks for the wall area (a house's floor area is not its
+  wall area), "200 sq ft of windows" is read as the openings, and a blank exposure uses the 4 in the
+  page states instead of refusing.
 - **Box Fill says how many conductors fit (spec-v2069).** "How many 12 gauge wires in a 4 x 1-1/2
   square box" matched nothing. Leave the conductor count blank and Box Fill now gives the most
   that fit after the clamp, device and grounding allowances: 9 for #12 in that box, 6 with a

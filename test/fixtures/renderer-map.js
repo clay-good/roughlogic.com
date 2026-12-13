@@ -358,6 +358,7 @@ export const RENDERER_MAP = {
   "propane-regulator-sizing": { module: "../../calc-gas.js", exportName: "GAS_RENDERERS" },
   "lp-container-separation": { module: "../../calc-gas.js", exportName: "GAS_RENDERERS" },
   "propane-run-time": { module: "../../calc-gas.js", exportName: "GAS_RENDERERS" },
+  "fuel-burn-rate": { module: "../../calc-gas.js", exportName: "GAS_RENDERERS" },
   "medgas-demand": { module: "../../calc-gas.js", exportName: "GAS_RENDERERS" },
   "manual-j-cooling": { module: "../../calc-hvac.js", exportName: "HVAC_RENDERERS" },
   "manual-j-heating": { module: "../../calc-hvac.js", exportName: "HVAC_RENDERERS" },

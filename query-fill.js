@@ -554,6 +554,10 @@ const OPTION_PHRASES = [
   ["fuel", "LPG", /\b(?:lpg|propane|autogas)\b/i],
   ["fuel", "CNG", /\b(?:cng|compressed\s+natural\s+gas)\b/i],
   ["fuel", "diesel_2", /\bdiesel\b/i],
+  // Fuel Burn Rate (spec-v2070): No. 2 heating oil is diesel's grade.
+  ["fuel", "heating_oil", /\b(?:oil|diesel)\b/i],
+  ["fuel", "kerosene", /\bkerosene\b/i],
+  ["fuel", "natural_gas", /\bnatural\s+gas\b/i],
   ["occupancy_class", "classroom", /\b(?:schools?|university|universities|college|classrooms?)\b/i],
   ["occupancy_class", "industrial", /\b(?:manufacturing|factory|factories|industrial|plant)\b/i],
   ["occupancy_class", "parking_garage", /\bparking\s+(?:garage|deck|structure)s?\b/i],
@@ -1183,6 +1187,16 @@ export function queryFill(query, rows, opts) {
     const bucket = galRows.filter((r) => /\bbucket\b/i.test(r.l || ""));
     if (vol.length === 1) query = String(query).replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:-\s*)?(?:gal|gals|gallons?)\s+(?=(?:above[-\s]ground\s+|in[-\s]ground\s+|swimming\s+|hot\s+)?(?:pool|tank|tub|spa|pond|cistern|aquarium)\b)/i, (m, n) => `${vol[0].l} ${n} gal `);
     if (bucket.length === 1) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:-\s*)?(?:gal|gals|gallons?)\s+(?=bucket\b)/i, (m, n) => `${bucket[0].l} ${n} gal `);
+  }
+  // A house's floor area is not its wall area: "siding for a 1500 sq ft
+  // house" leaves Gross wall area to be asked (2026-12-13).
+  if (numberRows.some((r) => r.d === "wall_area_sf")) {
+    query = String(query).replace(/\b\d[\d,]*(?:\.\d+)?\s*(?:sq\.?\s*ft|square\s+f(?:ee|oo)t|sf|ft2)\.?\s+(?=(?:house|home|ranch|colonial|building)\b)/gi, "");
+  }
+  // "200 sq ft of windows" is the openings to deduct (2026-12-13).
+  const openRow = numberRows.find((r) => r.d === "opening_area_sf");
+  if (openRow) {
+    query = String(query).replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:sq\.?\s*ft|square\s+f(?:ee|oo)t|sf|ft2)\.?\s+(?:of\s+)?(?:windows?|doors?|openings?)(?:\s+and\s+doors?)?\b/gi, (m, n) => `, ${openRow.l} ${n.replace(/,/g, "")} sq ft,`);
   }
   // "a 30x40 roof", "a 2400 sq ft house" on a tile with a sloped Roof area box
   // and a plan footprint box: sides, and the area of a house, are the plan

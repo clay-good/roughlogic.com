@@ -63130,3 +63130,13 @@ test("bounds: spec-v2068 computeRoomSupplyCfm pins the airflow and the error sea
     assert.ok("error" in _rsc({ room_sensible_btuh: 6000, ...bad }), JSON.stringify(bad));
   }
 });
+
+import { computeFuelBurnRate as _fbr } from "../../calc-gas.js";
+test("bounds: spec-v2070 computeFuelBurnRate pins the rate and the error seams", () => {
+  assert.ok(Math.abs(_fbr({ input_btuh: 91500 }).fuel_per_hr - 1) < 1e-12);
+  assert.ok(Math.abs(_fbr({ input_btuh: 1e8, fuel: "natural_gas" }).fuel_per_hr - 1e8 / 1036) < 1e-6);
+  assert.ok(Math.abs(_fbr({ input_btuh: 1, tank_gal: 1, gauge_pct: 100 }).hours_on_tank - 91500) < 1e-6);
+  for (const bad of [{ input_btuh: 0 }, { input_btuh: 1e8 + 1 }, { input_btuh: 1, gauge_pct: 100.01 }, { input_btuh: 1, gauge_pct: 0 }]) {
+    assert.ok("error" in _fbr(bad), JSON.stringify(bad));
+  }
+});

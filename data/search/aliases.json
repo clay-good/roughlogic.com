@@ -9855,7 +9855,7 @@
   },
   {
    "term": "how long will a propane tank last on a heater",
-   "target": "propane-run-time",
+   "target": "fuel-burn-rate",
    "kind": "question"
   },
   {
@@ -10940,7 +10940,7 @@
   },
   {
    "term": "how much propane does a grill use",
-   "target": "propane-run-time",
+   "target": "fuel-burn-rate",
    "kind": "question"
   },
   {
@@ -12200,7 +12200,7 @@
   },
   {
    "term": "how much propane does a furnace use",
-   "target": "propane-run-time",
+   "target": "fuel-burn-rate",
    "kind": "question"
   },
   {
@@ -12931,6 +12931,201 @@
   {
    "term": "wires in a 4 x",
    "target": "box-fill",
+   "kind": "question"
+  },
+  {
+   "term": "propane gallons per hour",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "gallons per hour of propane",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "gallons of propane per hour",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "propane per hour",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how much propane does a",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "propane does a",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how much fuel does a furnace use",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "oil furnace use per hour",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "gallons of oil per hour",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "heating oil per hour",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "kerosene per hour",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how much gas does a furnace use",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "gallons per hour does a",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "btu to gallons of propane",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "btu to gallons per hour",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "lb propane tank last",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "pound propane tank last",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "propane cylinder last",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "propane tank last on a",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "gallons of propane in a",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how much propane is in a",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "fuel burn rate",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "burner fuel consumption",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "cost per hour to run a propane",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "cost to run a propane heater",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "how much natural gas does a",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "natural gas does a",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "natural gas per hour",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "cubic feet of gas per hour",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "oil per hour",
+   "target": "fuel-burn-rate",
+   "kind": "question"
+  },
+  {
+   "term": "bundles of siding",
+   "target": "siding-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "boxes of siding",
+   "target": "siding-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "squares of siding",
+   "target": "siding-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "how much siding for a",
+   "target": "siding-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "how much siding do i need",
+   "target": "siding-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "siding for a house",
+   "target": "siding-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "vinyl siding for",
+   "target": "siding-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "how many squares of siding",
+   "target": "siding-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "siding for a",
+   "target": "siding-takeoff",
    "kind": "question"
   },
   {

@@ -1371,3 +1371,79 @@ GAS_RENDERERS["propane-run-time"] = _simpleRenderer({
     { key: "note", label: "Note", value: (r) => r.note },
   ],
 });
+
+// spec-v2070: fuel burn rate from an appliance's input rating. "How many
+// gallons of propane per hour does a 100,000 BTU furnace use" is the input
+// divided by the fuel's heat content; a tank's gallons (gauge reading x size)
+// or a propane cylinder's pounds over that rate is the firing time.
+// Higher heating values, US practice: propane 91,500 BTU/gal (above) and
+// 4.23 lb/gal (GPA 2145 relative density 0.5072 x 8.337 lb/gal water); No. 2
+// heating oil 138,500 BTU/gal and kerosene 135,000 BTU/gal (DOE/EIA
+// conversion factors); natural gas 1,036 BTU/ft3 (EIA average heat content).
+const _FUEL_HHV = {
+  propane: { btu: _LP_BTU_PER_GAL, unit: "gal" },
+  heating_oil: { btu: 138500, unit: "gal" },
+  kerosene: { btu: 135000, unit: "gal" },
+  natural_gas: { btu: 1036, unit: "ft3" },
+};
+const _LP_LB_PER_GAL = 4.23;
+// dims: in { input_btuh: M L^2 T^-3, fuel: dimensionless, tank_gal: L^3, gauge_pct: dimensionless, cylinder_lb: M, price_per_unit: dimensionless, btu_per_unit: M L^2 T^-2 } out: { fuel_per_hr: L^3 T^-1, lb_per_hr: M T^-1, therms_per_hr: M L^2 T^-3, fuel_in_tank: L^3, hours_on_tank: T, cost_per_hr: T^-1, tank_btu: M L^2 T^-2 }
+export function computeFuelBurnRate({ input_btuh = null, fuel = "propane", tank_gal = null, gauge_pct = 100, cylinder_lb = null, price_per_unit = null, btu_per_unit = null } = {}) {
+  const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  const f = _FUEL_HHV[fuel];
+  if (!f) return { error: "Fuel must be one of: " + Object.keys(_FUEL_HHV).join(", ") + "." };
+  const has = (v) => v !== null && v !== undefined && v !== "";
+  // A blank gauge is a full tank (null skips the default above).
+  if (!has(gauge_pct)) gauge_pct = 100;
+  const hhv = has(btu_per_unit) ? Number(btu_per_unit) : f.btu;
+  if (!(hhv > 0)) return { error: "Heat content must be greater than zero." };
+  if (has(cylinder_lb) && fuel !== "propane") return { error: "A cylinder by its pounds is propane; for another fuel enter the tank in gallons." };
+  if (has(cylinder_lb) && has(tank_gal)) return { error: "Enter the tank in gallons or the cylinder in pounds, not both." };
+  if (has(tank_gal) && fuel === "natural_gas") return { error: "Natural gas comes by pipe, not from a tank." };
+  if (has(tank_gal) && !(Number(tank_gal) > 0)) return { error: "Tank size must be greater than zero (gal)." };
+  if (has(cylinder_lb) && !(Number(cylinder_lb) > 0)) return { error: "Cylinder size must be greater than zero (lb)." };
+  if (!(Number(gauge_pct) > 0 && Number(gauge_pct) <= 100)) return { error: "The gauge reading must be greater than zero and no more than 100 percent." };
+  const fuel_in_tank = has(tank_gal) ? Number(tank_gal) * Number(gauge_pct) / 100 : has(cylinder_lb) ? Number(cylinder_lb) / _LP_LB_PER_GAL : null;
+  if (!has(input_btuh)) {
+    if (fuel_in_tank === null) return { error: "Enter the appliance's input rating (BTU/h), or a tank to see what it holds." };
+    return { fuel_in_tank, unit: f.unit, tank_btu: fuel_in_tank * hhv, note: "Fuel in the tank = size x gauge reading (a propane tank's gauge reads percent of the WATER capacity, and it is filled to about 80). Enter the appliance's input rating for the hours it runs." };
+  }
+  if (!(Number(input_btuh) > 0)) return { error: "Input rating must be greater than zero (BTU/h)." };
+  if (Number(input_btuh) > 1e8) return { error: "Input rating above 100,000,000 BTU/h is beyond one appliance." };
+  if (has(price_per_unit) && !(Number(price_per_unit) >= 0)) return { error: "Price cannot be negative." };
+  const fuel_per_hr = Number(input_btuh) / hhv;
+  return {
+    fuel_per_hr, unit: f.unit, therms_per_hr: Number(input_btuh) / 100000,
+    lb_per_hr: fuel === "propane" ? fuel_per_hr * _LP_LB_PER_GAL : null,
+    fuel_in_tank, hours_on_tank: fuel_in_tank !== null ? fuel_in_tank / fuel_per_hr : null,
+    cost_per_hr: has(price_per_unit) ? fuel_per_hr * Number(price_per_unit) : null,
+    note: "Fuel per hour = input rating / heat content (" + hhv.toLocaleString("en-US") + " BTU per " + (f.unit === "gal" ? "gallon" : "cubic foot") + "). The input rating is on the appliance's nameplate, and it is what the burner consumes, before its efficiency. The hours are FIRING hours: a burner that runs flat out (a grill, a torch, a construction heater) uses it all, but a furnace cycles, so its days on a tank are longer by the inverse of its duty cycle (Propane Run Time works that out). A propane tank's gauge reads percent of the water capacity, filled to about 80; a 20-lb cylinder holds about 4.7 gallons. The supplier's heat content governs.",
+  };
+}
+// The example is the rate alone, so a blank tank, price or (for oil) propane
+// weight reads as optional: those outputs are null here too.
+export const fuelBurnRateExample = { inputs: { input_btuh: 138500, fuel: "heating_oil" } };
+GAS_RENDERERS["fuel-burn-rate"] = _simpleRenderer({
+  compute: computeFuelBurnRate,
+  example: fuelBurnRateExample.inputs,
+  citation: "Citation: fuel per hour = input rating / higher heating value. Propane 91,500 BTU/gal and 4.23 lb/gal (GPA 2145 density); No. 2 heating oil 138,500 and kerosene 135,000 BTU/gal (DOE/EIA); natural gas 1,036 BTU/ft3 (EIA average heat content). The supplier's figure governs.",
+  fields: [
+    { key: "input_btuh", label: "Input rating (BTU/h, from the nameplate)", required: true },
+    { key: "fuel", label: "Fuel", kind: "select", default: "propane", options: [
+      { value: "propane", label: "Propane (LP)" }, { value: "heating_oil", label: "No. 2 heating oil / diesel" },
+      { value: "kerosene", label: "Kerosene" }, { value: "natural_gas", label: "Natural gas" },
+    ] },
+    { key: "tank_gal", label: "Tank size (gal, optional)" },
+    { key: "gauge_pct", label: "Tank gauge reading (%)", whenBlank: 100, attrs: { step: "any", min: "0", max: "100" } },
+    { key: "cylinder_lb", label: "Or a propane cylinder (lb, e.g. 20)" },
+    { key: "price_per_unit", label: "Fuel price per gallon or per cubic foot ($, optional)" },
+    { key: "btu_per_unit", label: "Heat content (BTU per gal or ft3; blank: the standard figure)" },
+  ],
+  outputs: [
+    { key: "fuel_per_hr", label: "Fuel per hour", value: (r) => r.fuel_per_hr == null ? "-" : fmt(r.fuel_per_hr, 2) + (r.unit === "gal" ? " gal/h" : " ft3/h") + (r.lb_per_hr != null ? " (" + fmt(r.lb_per_hr, 2) + " lb/h)" : "") + ", " + fmt(r.therms_per_hr, 2) + " therms/h" },
+    { key: "fuel_in_tank", label: "In the tank", value: (r) => r.fuel_in_tank == null ? "-" : fmt(r.fuel_in_tank, 1) + " gal" },
+    { key: "hours_on_tank", label: "Firing hours on the tank", value: (r) => r.hours_on_tank == null ? "-" : fmt(r.hours_on_tank, 1) + " hours" },
+    { key: "cost_per_hr", label: "Cost per hour", value: (r) => r.cost_per_hr == null ? "-" : "$" + fmt(r.cost_per_hr, 2) },
+    { key: "note", label: "Note", value: (r) => r.note },
+  ],
+});

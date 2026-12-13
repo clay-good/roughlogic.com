@@ -8,7 +8,7 @@ import { answerQuery } from "../../mcp/catalog.mjs";
 // a length does.
 test("an area or a btu rating inside a curated phrase", async () => {
   assert.equal((await answerQuery({ query: "how many solar panels to power a 2000 sq ft house" })).id, "pv-array-sizing");
-  assert.equal((await answerQuery({ query: "how much propane does a 100000 btu furnace use per hour" })).id, "propane-run-time");
+  assert.equal((await answerQuery({ query: "how much propane does a 100000 btu furnace use per hour" })).id, "fuel-burn-rate"); // spec-v2070
   assert.equal((await answerQuery({ query: "what size furnace for a 2000 sq ft house in minnesota" })).id, "manual-j-heating");
 });
 

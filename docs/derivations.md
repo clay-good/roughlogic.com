@@ -2458,6 +2458,7 @@ cross-check.
 | calc-floodfight.js | `computeRoofSnowIceWeight` | `{ layer1_depth_in = 0, layer1_type = "wet", layer2_depth_in = 0, layer2_type ...` | _ | _ | _ |
 | calc-floodfight.js | `computeSandbagLeveeQuantity` | `{ height_ft = 0, length_ft = 0, fill_weight_lb = 40 } = {}` | _ | _ | _ |
 | calc-floodfight.js | `computeStormPanelPlywood` | `{ opening_width_in = 0, opening_height_in = 0, overlap_in = 4, thickness_in =...` | _ | _ | _ |
+| calc-gas.js | `computeFuelBurnRate` | `{ input_btuh = null, fuel = "propane", tank_gal = null, gauge_pct = 100, cyli...` | _ | _ | _ |
 | calc-gas.js | `computeGasAltitudeDerate` | `{ nameplate_input_btuh = 0, elevation_ft = 0, derate_pct_per_1000 = 4, thresh...` | _ | _ | _ |
 | calc-gas.js | `computeGasApplianceConnection` | `{ appliance = "furnace", shutoff_same_room = "yes", shutoff_distance_ft = 0, ...` | _ | _ | _ |
 | calc-gas.js | `computeGasFuelConversion` | `{ appliance_input_btuh = 0, hv_from = 1030, hv_to = 2500, sg_from = 0.60, sg_...` | _ | _ | _ |
@@ -4001,7 +4002,7 @@ cross-check.
 | pure-math.js | `threePhasePower` | `{ V_LL, I_L, pf }` | _ | _ | _ |
 | pure-math.js | `voltageDrop` | `{ phase, material, awg, length_ft, current_A }` | _ | _ | _ |
 
-Row count: 2585.
+Row count: 2586.
 
 <!-- END function-corpus-v14 -->
 
@@ -4348,7 +4349,7 @@ per spec-v14 §13.1 second paragraph.
 | `working-space-110-26` | Working-Space Clearance Lookup (NEC 110.26) | NEC 2023 (NFPA 70); 480Y/277 V (151-600 V) Condition 2 -> 3.5 ft depth; width... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `yaw-error-loss` | Wind Turbine Yaw Misalignment Power Loss | Project (first-principles); the manufacturer's yaw calibration procedure governs | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
 
-### Group B Plumbing (158 tiles)
+### Group B Plumbing (159 tiles)
 
 | tile_id | name | citation source | fixture |
 | --- | --- | --- | --- |
@@ -4388,6 +4389,7 @@ per spec-v14 §13.1 second paragraph.
 | `flash-steam-pct` | Flash Steam Percentage Across a Pressure Drop | Steam thermodynamics; ASME steam tabl...; spec-v157 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `flow-continuity` | Flow Continuity Velocity at a Size Change | fluid mechanics; spec-v372 section 2.1 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `friction-loss` | Friction Loss | Project (first-principles); 10 gpm through 100 ft of 1 in SCH40 PVC -> ~5.49 ft head ... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
+| `fuel-burn-rate` | Fuel Burn Rate from a BTU Rating | first-principles (input rating over t...; 138,500 BTU/h on No. 2 heating oil: 138500 / 138500 = 1.0... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `gas-altitude-derate` | High-Altitude Appliance Input Derate | NFPA 54 (National Fuel Gas Code) / IF...; spec-v111 section 2.1 pinned example (100k at 6,000 ft ->... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 | `gas-appliance-connection` | Gas Appliance Connection Check (IFGC 408.4 / 409.5 / 411.1.3.1) | International Code Council; 'Where a sediment trap is not incorporated as part of the... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+1 more) |
 | `gas-appliance-demand` | Gas Appliance Connected Load (CFH) | IFGC 2021 Section 402 / NFPA 54; furnace 100,000 + WH 40,000 + range 65,000 + dryer 35,000... | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) |
@@ -6509,6 +6511,6 @@ per spec-v14 §13.1 second paragraph.
 | `wire-rope-strength` | Wire-Rope Breaking-Strength Estimate and WLL | Wire Rope Users Manual rule-of-thumb ...; spec-v117 section 2.2 pinned example | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+3 more) |
 | `wire-rope-stretch` | Wire Rope Elastic Stretch Under Load | Project (first-principles); dL = P L /(A_m E_r) | [test/fixtures/worked-examples.json](../test/fixtures/worked-examples.json) (+2 more) |
 
-Tile count: 2335. Fixture-covered or reference-cadence: 2335 / 2335.
+Tile count: 2336. Fixture-covered or reference-cadence: 2336 / 2336.
 
 <!-- END tile-index-v14 -->

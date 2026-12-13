@@ -18,7 +18,7 @@ test("a propane tank's capacity reaches the tank-capacity tile", async () => {
 // a different tile and was already right.
 test("how long a tank lasts still reaches the run-time tile", async () => {
   const r = await answerQuery({ query: "how long will a 20 lb propane tank last on a grill" });
-  assert.equal(r.id, "propane-run-time", `reached ${r.id}`);
+  assert.equal(r.id, "fuel-burn-rate", `reached ${r.id}`); // spec-v2070
 });
 
 // "how much lumber in a tree" reached lumber-spans, a span table. timber-cruise
