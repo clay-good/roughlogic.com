@@ -2621,7 +2621,7 @@ cross-check.
 | calc-hvacairside.js | `computeMoistAirEnthalpy` | `{ t_db_f = null, w_lb_lb = 0 } = {}` | _ | _ | _ |
 | calc-hvacairside.js | `computeSensibleHeatAirflow` | `{ q_btuh = null, cfm = null, dt_f = null, factor = 1.08 } = {}` | _ | _ | _ |
 | calc-hvacairside.js | `computeVibrationIsolation` | `{ equipment_rpm = 0, static_deflection_in = 0 } = {}` | _ | _ | _ |
-| calc-hvacservice.js | `computeAcEnergyUse` | `{ tons, seer2 = 13.4, hours_per_day = 8, rate_cents_per_kwh = 0 } = {}` | _ | _ | _ |
+| calc-hvacservice.js | `computeAcEnergyUse` | `{ tons, seer2 = 13.4, hours_per_day = 8, rate_cents_per_kwh = 0, voltage_v = ...` | _ | _ | _ |
 | calc-hvacservice.js | `computeAirPurifierCadr` | `{ area_ft2 = 300, ceiling_ft = 8, unit_cadr_cfm = null } = {}` | _ | _ | _ |
 | calc-hvacservice.js | `computeAshrae622Ventilation` | `{ floor_area_ft2 = 0, bedrooms = 0, infil_credit_cfm = 0, system_type = "unba...` | _ | _ | _ |
 | calc-hvacservice.js | `computeAtticInsulationRValue` | `{ zone = "4AB", existing = "none", r_per_inch = null, area_ft2 = null } = {}` | _ | _ | _ |

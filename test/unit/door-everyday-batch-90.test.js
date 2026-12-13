@@ -444,3 +444,14 @@ test("conduit size from a count of one wire size", async () => {
   assert.deepEqual([c.inputs.conduit, c.inputs.awg, c.result.smallest_trade_size], ["PVC_40", "4/0", "2"]);
   assert.notEqual((await answerQuery({ query: "what size schedule 80 pvc for 3 #6 thhn" })).status, "OK");
 });
+
+// spec-v2067: an AC's running amps; a plain SEER read as SEER2.
+test("an AC's running amps, with SEER read as SEER2", async () => {
+  const a = await answerQuery({ query: "how many amps does a 3 ton ac draw" });
+  assert.equal(a.id, "ac-energy-use");
+  assert.ok(Math.abs(a.result.running_amps - 11.19) < 0.01);
+  assert.ok(a.defaulted.includes("voltage_v"));
+  const b = await answerQuery({ query: "how many amps does a 3 ton ac draw at 208 volts with a 16 seer" });
+  assert.deepEqual([b.inputs.seer2, b.inputs.voltage_v], [15.2, 208]);
+  assert.equal((await answerQuery({ query: "3 ton ac at 15.2 seer2 energy use" })).inputs.seer2, 15.2);
+});

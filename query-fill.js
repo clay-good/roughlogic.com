@@ -725,6 +725,14 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d{1,3})\s+(?:#\s*|no\.?\s*|number\s+)?(\d{1,2}(?:\/0)?)(?:\s*awg)?\s+(?=(?:thhn|thwn(?:-2)?|xhhw(?:-2)?|wires?|conductors?|cu|copper|al)\b)/i, take)
       .replace(/\b(\d{1,3})\s+(?:#\s*|no\.?\s*|number\s+)(\d{1,2}(?:\/0)?)\b/i, take);
   }
+  // A plain SEER where the box asks for SEER2 is that rating times 0.95 (the
+  // DOE Appendix M1 external-static delta seer-eer applies), 2026-12-13.
+  const seer2Row = numberRows.find((r) => r.d === "seer2");
+  if (seer2Row && !numberRows.some((r) => r.d === "seer")) {
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*seer\b(?!\s*2)|\bseer\s+(?:of\s+)?(\d+(?:\.\d+)?)\b(?!\s*seer2)/gi,
+      (m, a, b) => `, ${seer2Row.l} ${+(Number(a || b) * 0.95).toFixed(2)},`)
+      .replace(/\b(\d+(?:\.\d+)?)\s*seer2\b|\bseer2\s+(?:of\s+)?(\d+(?:\.\d+)?)\b/gi, (m, a, b) => `, ${seer2Row.l} ${a || b},`);
+  }
   // Concrete by its everyday words (2026-12-12): a sonotube, pier or post
   // hole is a column ("8 inch tubes 4 ft deep" read 48 in of slab), and
   // "4 ft by 4 ft by 4 inch pad" is a slab's length, width and thickness.

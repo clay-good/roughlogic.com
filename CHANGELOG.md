@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **AC Energy Use gives the running amps (spec-v2067).** "How many amps does a 3 ton AC draw"
+  matched nothing. The calculator already worked out the running kW from the size and SEER2; it
+  now takes a supply voltage (240 V unless you say otherwise) and gives the average running
+  current: about 11.2 A for 3 tons at 13.4 SEER2. The note says the nameplate MCA, not this
+  estimate, sizes the wire and breaker. "16 SEER" is read as 15.2 SEER2 and "15.2 seer2" as
+  written. "How much refrigerant for a 35 ft line set" reaches the line-set charge adder.
 - **Conduit Fill finds the smallest trade size (spec-v2066).** "What size conduit for 3 #6
   THHN" read nothing: the calculator only checked a size you had already picked, and took its
   wires as a list no sentence could fill. Leave the trade size blank and it tries each size

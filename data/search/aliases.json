@@ -12704,6 +12704,36 @@
    "kind": "question"
   },
   {
+   "term": "ton ac draw",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "amps does a ton ac",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "how many watts does a ton ac",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "ton air conditioner draw",
+   "target": "ac-energy-use",
+   "kind": "question"
+  },
+  {
+   "term": "how much refrigerant for a line set",
+   "target": "refrigerant-lineset-charge-adjust",
+   "kind": "question"
+  },
+  {
+   "term": "ft line set",
+   "target": "refrigerant-lineset-charge-adjust",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"
