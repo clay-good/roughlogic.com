@@ -487,6 +487,14 @@ function isLabelWord(raw, labelWords) {
 
 const FRACTION_BOX = /\b(efficiency|eff|eta|power factor|pf\d?|fraction|share|utilization|load factor|demand factor|diversity|derate|light-loss factor|llf|bifaciality|fill factor|coverage fraction|capacity factor|duty cycle|availability|occupancy rate|vent fraction|drift fraction)\b|\bas a (?:fraction|decimal)\b/i;
 const TEMP_DIFFERENCE = /\b(rise|difference|delta|differential|increase|drop|change|split|range|approach|superheat|subcool(?:ing)?|offset|dt|delta t)\b|\u0394t/i;
+// "a 0.5 ft diameter force main", "diameter of 2 ft": the reader said the
+// feet ARE the diameter (2026-12-13).
+function diameterSaid(qty, text) {
+  const t = String(text || "");
+  if (typeof qty.index !== "number") return false;
+  return /^\s*(?:inside\s+|outside\s+)?(?:diameter|dia\b|across|round|bore|i\.?d\.?\b)/i.test(t.slice(qty.end).replace(/^\s*(?:ft|feet|foot|yd|yards?|mi|miles?)\.?/i, "")) ||
+    /\b(?:diameter|dia|bore|across)\s*(?:of|is|=)?\s*$/i.test(t.slice(0, qty.index));
+}
 function valueFor(qty, row, text, labelWords) {
   const fieldUnit = rowUnit(row);
   // Square feet into a square-inch cross-section needs that said: "grout for
@@ -515,6 +523,11 @@ function valueFor(qty, row, text, labelWords) {
   // Refuse: we do not know whether it agrees, and guessing here is exactly
   // how a temperature ends up in a pressure field.
   if (fieldUnit && raw && !prose && !qtyUnit) return null;
+  // A pipe or bore DIAMETER is never typed in feet or yards: "what pipe size
+  // for 20 gpm over 100 feet" put the run into Inside diameter as 1,200 in
+  // (2026-12-13). Feet are the run; the box stays empty.
+  if ((fieldUnit === "in" || fieldUnit === "mm") && /^(?:ft|yd|mi)$/.test(qtyUnit || "") &&
+      /\b(?:diameter|bore|dia|o\.?d\.?|i\.?d\.?|pipe size|nominal size)\b/i.test(String(row.l || "") + " " + row.d.replace(/_/g, " ")) && !diameterSaid(qty, text)) return null;
   // A percent into a box that holds the same quantity as a FRACTION: "80%
   // efficient" is 0.8 in "Efficiency as a fraction", not 80 (2026-12-13: 134
   // fraction boxes answered from 80 without a word, 337 more refused).
@@ -1378,7 +1391,7 @@ export function queryFill(query, rows, opts) {
     for (const [row, word] of [[boreRow, "bore"], [strokeRow, "stroke"]]) {
       query = String(query)
         .replace(new RegExp(`\\b${N}\\s+${word}\\b`, "i"), (m, n) => `, ${row.l} ${n} in,`)
-        .replace(new RegExp(`\\b${word}\\s+(?:of\\s+|is\\s+|=\\s*)?${N}(?![\\d.])`, "i"), (m, n) => `, ${row.l} ${n} in,`);
+        .replace(new RegExp(`\\b${word}\\s+(?:of\\s+|is\\s+|=\\s*)?${N}(?![\\d.])(?!\\s*(?:ft|feet|foot|'|mm|cm|m)\\b)`, "i"), (m, n) => `, ${row.l} ${n} in,`);
     }
     if (cylRow) query = String(query)
       .replace(/\b(\d{1,2})[\s-]*(?:cylinders?|cyl)\b/i, (m, n) => `, ${cylRow.l} ${n},`)
@@ -3508,7 +3521,20 @@ export function queryFill(query, rows, opts) {
     if (key in filled || claimed.has(qi)) continue;
     const qty = quantities[qi];
     if (!qty || !Number.isFinite(Number(qty.value))) continue;
-    filled[key] = String(qty.value);
+    // Its unit still counts: "Bore 2 ft" filled a 2 INCH bore here, raw
+    // (2026-12-13). Another family, or feet into a diameter, is no reading;
+    // a convertible unit converts.
+    const row = rows.find((r) => r.d === key);
+    const fu = row && rowUnit(row), qu = canonicalUnit(rawUnitOf(qty, text) || "");
+    let v = String(qty.value);
+    if (fu && qu && qu !== fu) {
+      if (!unitsCompatible(qu, fu) || ((fu === "in" || fu === "mm") && /^(?:ft|yd|mi)$/.test(qu) &&
+          /\b(?:diameter|bore|dia|o\.?d\.?|i\.?d\.?|pipe size|nominal size)\b/i.test(String(row.l || "") + " " + row.d.replace(/_/g, " ")) && !diameterSaid(qty, text))) continue;
+      const c = convertUnit(qty.value, qu, fu);
+      if (c === null) continue;
+      v = String(Number(c.toPrecision(12)));
+    }
+    filled[key] = v;
     claimed.add(qi);
   }
 

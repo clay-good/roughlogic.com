@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Wrong pipe sizes and units right after a label.**
+  - "What pipe size for 20 gpm over 100 feet" put the 100 ft run into the inside diameter as
+    1,200 in. A length in feet, yards or miles no longer fills a diameter or bore box, unless the
+    reader calls it the diameter ("a 0.5 ft diameter force main", "bore 2 ft").
+  - A number typed right after a box's label now keeps its unit: "Feed size 2 ft" was read as
+    2 in and is now 24 in, and a unit from another family is refused.
+  - The engine bore and stroke rule no longer reads "bore 2 ft" as 2 inches. It is now 24 in.
 - **"12 volts running a load" reads the volts.** A word ending in -ing right after a number
   blocks it from a box that doesn't name that activity. That rule is meant for "11 hour driving",
   but it also dropped volts, amps and watts. Electrical ratings are now exempt.

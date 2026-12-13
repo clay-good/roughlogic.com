@@ -1108,3 +1108,18 @@ test("12 volts running a load is still the system voltage", async () => {
   const f = queryFill("a 100 ah battery at 12 volts running a 300 watt load", T["battery-runtime"]).filled;
   assert.deepEqual([f.amp_hours, f.system_V, f.load_W], ["100", "12", "300"]);
 });
+
+// 2026-12-13 plumbing batch: a run in feet is never a pipe diameter, and a
+// number right after a label keeps its unit.
+test("feet never fill a diameter; a label-adjacent number keeps its unit", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const p = queryFill("what pipe size for 20 gpm over 100 feet", T["pipe-velocity"]).filled;
+  assert.deepEqual([p.flow_gpm, p.diameter_in], ["20", undefined]); // was 1200 in
+  assert.equal(queryFill("Bore 2 ft", T["compressor-displacement"]).filled.bore_in, "24"); // was 2 in: a named bore converts
+  assert.equal(queryFill("bore of 4 and stroke 3.5", T["compressor-displacement"]).filled.bore_in, "4");
+  const feed = T["crusher-reduction-ratio"].find((r) => r.d === "feed_size_in");
+  assert.equal(queryFill(`${feed.l} 2 ft`, T["crusher-reduction-ratio"]).filled.feed_size_in, "24"); // was 2
+});
