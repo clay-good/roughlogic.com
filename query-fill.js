@@ -524,6 +524,20 @@ function valueFor(qty, row, text, labelWords) {
   if (fieldUnit === "pct" && !raw && qty.value > 0 && qty.value <= 1 &&
       /\b(efficiency|eff|power factor|utilization|load factor|demand factor|derate|light-loss|duty cycle|capacity factor)\b/i.test(String(row.l || "") + " " + row.d.replace(/_/g, " ")))
     return String(Number((qty.value * 100).toPrecision(12)));
+  // A one-letter unit typed with a space ("500 g", "10 l", "90 s", "5 h",
+  // "500 w") is not taken by the scanner, so the number arrived bare and
+  // filled the box in the BOX's unit: 500 lb, 10 gal, 90 hours in ~500
+  // boxes (2026-12-13). Where the letter is a unit the box converts from,
+  // convert. A spaced "a" is amps only at the end of a phrase ("3 times a
+  // day" is an article).
+  if (fieldUnit && !raw && typeof qty.index === "number") {
+    const sp = String(text || "").slice(qty.index).match(/^[\d.,/]+ ([glhswva])(?![a-z0-9])(\s+[a-z])?/i);
+    const u = sp && !(sp[1].toLowerCase() === "a" && sp[2]) ? canonicalUnit(sp[1].toLowerCase()) : null;
+    if (u && u !== fieldUnit && unitsCompatible(u, fieldUnit)) {
+      const c = convertUnit(qty.value, u, fieldUnit);
+      if (c !== null) return String(Number(c.toPrecision(12)));
+    }
+  }
   // Neither side declares a unit, or only one does: a plain number. Allowed,
   // but it never wins on its own -- see the phases below.
   if (!fieldUnit || !qtyUnit) return String(qty.value);

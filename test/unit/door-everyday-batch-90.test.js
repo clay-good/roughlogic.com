@@ -1036,3 +1036,19 @@ test("3 m, 20 m2, 2 m3, 100 l/s and 50 km/h convert, never fill as feet or cfm",
   // A tile with a minutes box: "m" may be minutes, so the number stays unread.
   assert.equal(queryFill("Planned depth 30 m", T["no-decompression-limit"]).filled.planned_depth_ft, undefined);
 });
+
+// 2026-12-13 spaced one-letter unit lens: "500 g", "10 l", "90 s", "5 h",
+// "500 w" convert instead of filling in the box's own unit.
+test("a spaced one-letter unit converts; a spaced article is not amps", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const close = (a, b) => Math.abs(Number(a) - b) < 1e-6 * Math.max(1, b);
+  const tank = T["generator-fuel-runtime"].find((r) => r.d === "tank_capacity_gal").l;
+  assert.ok(close(queryFill(`${tank} 10 l`, T["generator-fuel-runtime"]).filled.tank_capacity_gal, 2.6417205238)); // was 10
+  const kw = T["power-triangle"].find((r) => r.d === "kw").l;
+  assert.ok(close(queryFill(`${kw} 500 w`, T["power-triangle"]).filled.kw, 0.5)); // was 500
+  const hrs = T["battery-runtime"].find((r) => r.d === "rated_hours").l;
+  assert.ok(close(queryFill(`${hrs} 90 s`, T["battery-runtime"]).filled.rated_hours, 0.025)); // was 90
+});

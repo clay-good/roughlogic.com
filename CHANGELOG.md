@@ -6,6 +6,14 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **One-letter units typed with a space.**
+  - **Wrong values fixed:** "500 g" filled 500 lb in 170 boxes, and "10 l" filled 10 gal in 73.
+    Likewise, "90 s" filled 90 hours in 66 boxes, "5 h" filled 5 minutes in 49, and "500 w"
+    filled 500 kW in 24.
+  - The number reached the box bare and was read in the box's own unit. A spaced g, l, h, s, w, v
+    or a that converts to the box's unit now converts.
+  - A spaced "a" counts as amps only at the end of a phrase, so in "3 times a day" it stays an
+    article.
 - **Metric units typed with a space.**
   - **Wrong values fixed:** "3 m" filled 3 ft in 305 length boxes, "20 m2" filled 20 sq ft in
     148 area boxes, and "2 m3" filled 2 cu ft in 48 volume boxes. The scanner reads a
