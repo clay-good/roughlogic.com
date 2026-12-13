@@ -1488,6 +1488,17 @@ export function queryFill(query, rows, opts) {
   // tank went unread (2026-12-13, a wrong value).
   const gpaRow = numberRows.find((r) => /_gpa$/.test(r.d));
   if (gpaRow) query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:gal(?:lons?)?\s*(?:per|an?|\/)\s*ac(?:re)?s?\b|gpa\b)/i, (m, n) => `, ${gpaRow.l} ${n}, `);
+  // A mix ratio written "50:1" or "50 to 1" is 50 (2026-12-13: it filled a
+  // ratio of 1). Only into a box keyed ratio/target_ratio.
+  const ratioRow = numberRows.find((r) => /^(?:target_)?ratio$/.test(r.d));
+  if (ratioRow) query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?::|to)\s*1\b(?![.\d])/i, (m, n) => `, ${ratioRow.l} ${n}, `);
+  // ...and "2.5 gallons" is the fuel amount in the fuel-unit dropdown's
+  // gallon.
+  const fuelUnit = selectRows.find((r) => r.d === "fuel_unit");
+  const fuelAmt = numberRows.find((r) => r.d === "fuel_amount");
+  if (fuelUnit && fuelAmt && !/\bfuel[_\s]unit\b/i.test(query))
+    query = query.replace(/\b(\d+(?:\.\d+)?)\s*(gal(?:lons?)?|l(?:iters?|itres?)?)\b(?!\s*(?:a|per|\/)\s*ac)/i,
+      (m, n, u) => `, ${fuelAmt.l} ${n}, ${fuelUnit.l} ${/^g/i.test(u) ? "gallon" : "liter"},`);
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).
@@ -3383,13 +3394,22 @@ export function queryFill(query, rows, opts) {
   // with no sign anything is wrong. So when a unit select is left unfilled,
   // every UNITLESS number this query filled is dropped. Fields that carry
   // their own unit are unaffected -- they were checked on the way in.
-  const unitSelects = selectRows.filter((r) => /\bunits?\b/i.test(r.d) || /\bunits?\b/i.test(r.l));
+  // A select is a unit select by its KEY, and not when it picks a masonry
+  // unit's kind or answers yes/no: the drinking fountain's "Bi-level unit
+  // ...?" and mortar's unit_kind dropped the fountain and brick counts
+  // (2026-12-13).
+  const unitSelects = selectRows.filter((r) => /units?\b/i.test(r.d) && !/^unit_(?:type|kind)$/.test(r.d) &&
+    !(r.o || []).some((o) => /^(?:yes|no)$/i.test(String(o))));
   if (unitSelects.some((r) => !(r.d in filled))) {
     for (const r of numberRows) {
-      // ...except a number whose key names its own fixed unit: tank-mix's
-      // "Spray volume" is spray_volume_gpa, gallons per acre whatever the
-      // product-unit select says (2026-12-13: it could never fill).
-      if (!rowUnit(r) && r.d in filled && !/_gpa$/.test(r.d)) delete filled[r.d];
+      // ...and never a number no unit select can govern: one whose key names
+      // its own fixed unit (tank-mix's spray_volume_gpa, gallons per acre
+      // whatever the product-unit select says; mg/L hardness) or a pH
+      // (2026-12-13: each could never fill). Counts, ratios and duty cycles
+      // stay vetoed: freed, "8 injectors at 80% duty" filled 80 injectors
+      // and "50:1" a ratio of 1.
+      if (/_gpa$|_mgl$|^ph$/.test(r.d)) continue;
+      if (!rowUnit(r) && r.d in filled) delete filled[r.d];
     }
   }
 

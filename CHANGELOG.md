@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Units dropdowns.**
+  - **Wrong value fixed:** "how much oil for 50:1 mix" filled a mix ratio of 1. "50:1" and
+    "50 to 1" now fill 50. "2.5 gallons" now fills the fuel amount and its unit (6.4 oz).
+  - Questions read fully are cleared when a unit dropdown is left blank. This guard now treats a
+    dropdown as a unit only by its key. The drinking fountain's yes/no "Bi-level unit?" and
+    mortar's brick/block kind no longer count, so the fountain and brick counts fill.
+  - pH and mg/L boxes beside a temperature-unit dropdown now fill.
+  - Counts, ratios and duty cycles stay guarded. Freed, "8 injectors at 80% duty" put 80 in the
+    injector count.
 - **Farm and water questions.**
   - **Wrong value fixed:** "how many acres can i spray with a 300 gallon tank at 20 gallons per
     acre" filled a 20 gallon tank and left the 300 unread. Gallons per acre ("gpa") now fill the

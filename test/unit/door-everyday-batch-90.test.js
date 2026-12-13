@@ -977,3 +977,19 @@ test("a 300 gallon tank at 20 gallons per acre reads both, and rain runoff route
   const r = await answerQuery({ query: "how much rain runs off a 2000 sq ft roof in a 1 inch rain" });
   assert.deepEqual([r.id, r.inputs.catchment_ft2], ["rainwater-yield", 2000]);
 });
+
+// 2026-12-13 unit-select veto lens: only real unit dropdowns veto, and only
+// numbers they can govern; "50:1" is a ratio of 50.
+test("the units-dropdown veto spares pH, mg/L, fountain and brick counts; 50:1 is 50", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const lsi = queryFill("ph 7.5 calcium hardness 250 alkalinity 100", T["langelier-index"]).filled;
+  assert.deepEqual([lsi.ph, lsi.ca_mgl, lsi.alk_mgl], ["7.5", "250", "100"]);
+  assert.equal(queryFill("2 drinking fountains, wheelchair spout 36 in", T["drinking-fountain-check"]).filled.units_provided, "2");
+  assert.equal(queryFill("how much mortar for 500 units", T["mortar-mix"]).filled.unit_count, "500");
+  assert.equal(queryFill("max hp for 8 injectors at 80% duty", T["injector-max-hp"]).filled.n_cyl, undefined); // still vetoed: not 80
+  const t = await answerQuery({ query: "how much oil for 50:1 mix in 2.5 gallons" });
+  assert.deepEqual([t.inputs.ratio, t.inputs.fuel_amount, t.result.oil_oz], [50, 2.5, 6.4]); // ratio was 1
+});
