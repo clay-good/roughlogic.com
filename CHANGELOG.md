@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Trade words choose their setting.** "Single phase" matched no option on seven calculators
+  whose phase choices are 1 and 3, so a single-phase generator or motor was answered as the
+  default phase. "Duct board" now selects fiberboard duct, not galvanized steel's friction;
+  "double check" and "RPZ" select their backflow assemblies; "Type II hood" reaches the kitchen
+  hood calculator, not the lab fume hood; and "timber shoring" reaches the shoring tables. A
+  "10 ft hood" is a 10 ft length, no longer 10 by 10, and the article in "a 10 ft trench" is no
+  longer read as soil type A beside the "type C" the reader wrote.
 - **A number beside a solve-for word fills that box.** "What temperature rise can a 199 kbtu
   tankless give" chose "solve for kBTU", the very value it was handed, and "flow through a valve
   with cv 20" read the 20 as the flow. A word that is both a solve-for option and a box, written

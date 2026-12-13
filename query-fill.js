@@ -773,6 +773,21 @@ export function queryFill(query, rows, opts) {
     if (cities.length < 3) continue;
     for (const [o, m] of cities) query = String(query).replace(new RegExp(`\\b${m[1]}\\b`, "i"), o);
   }
+  // A phase dropdown offering 1 and 3 is set by "single phase" / "3-phase":
+  // the words matched no option, and the answer ran on the default phase.
+  const phaseRow = selectRows.find((r) => /phase/i.test(r.l) && r.o.length === 2 && r.o.includes("1") && r.o.includes("3"));
+  if (phaseRow) {
+    query = String(query)
+      .replace(/\b(?:single|one|1)[\s-]*ph(?:ase)?\b/gi, `${phaseRow.l} 1`)
+      .replace(/\b(?:three|3)[\s-]*ph(?:ase)?\b/gi, `${phaseRow.l} 3`);
+  }
+  // Backflow assemblies by name; duct board is the fiberboard duct.
+  if (selectRows.some((r) => r.o.includes("RP") && r.o.includes("DC"))) {
+    query = String(query).replace(/\bdouble[\s-]*check(?:\s+valve)?\b/gi, "DC")
+      .replace(/\b(?:reduced[\s-]*pressure(?:\s+(?:zone|principle))?|rpz|rpba)\b/gi, "assembly RP")
+      .replace(/\bpressure\s+vacuum\s+breaker\b/gi, "PVB").replace(/\batmospheric\s+vacuum\s+breaker\b/gi, "AVB");
+  }
+  if (selectRows.some((r) => r.o.includes("fiberboard"))) query = String(query).replace(/\b(?:duct[\s-]*board|fiberglass\s+duct(?:\s+board)?)\b/gi, "fiberboard");
   // A refrigerant is spelled as its dropdown spells it (R_410A, R-410A).
   const refrig = selectRows.find((r) => r.o.some((v) => /^r[-_]?410a$/i.test(v)));
   if (refrig) {
@@ -1725,6 +1740,10 @@ export function queryFill(query, rows, opts) {
         ["width", "height", "length"].some((w) => termsByRow.get(r.d).has(w)));
       const sides = pair.map((r) => ["width", "height", "length"].filter((w) => termsByRow.get(r.d).has(w)));
       if (pair.length === 2 && sides.every((x) => x.length === 1) && sides[0][0] !== sides[1][0]) {
+        // A length-and-width pair named by one size is that LENGTH: "a 10 ft
+        // hood" is a 10 ft run of hood, not a 10 by 10 one (2026-12-12).
+        const run = sides.findIndex((x) => x[0] === "length");
+        if (run >= 0 && sides[1 - run][0] === "width") { backOf.set(qi, { cut: n[0].length, keys: [pair[run].d], dimension: false }); return; }
         backOf.set(qi, { cut: n[0].length, keys: pair.map((r) => r.d), square: true, dimension: false });
       }
       return;
@@ -2551,6 +2570,9 @@ export function queryFill(query, rows, opts) {
       for (const m of optText.matchAll(re)) {
         const pos = m.index + m[1].length;
         if (ownsUnit && /\d\s*$/.test(optText.slice(0, pos))) continue;
+        // The article is not option A: "a 10 ft trench in type c soil" read
+        // both A and C and chose neither (2026-12-12).
+        if (token === "a" && !/\b(?:type|class|exposure|category|zone|group|grade|soil|risk|seismic|site|occupancy)\s*$/i.test(optText.slice(0, pos))) continue;
         at = pos;
         break;
       }

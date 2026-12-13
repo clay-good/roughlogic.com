@@ -227,3 +227,28 @@ test("a quadrant bearing and a bare azimuth convert", async () => {
   assert.equal(br.result.quadrant, "SW");
   assert.equal(br.result.quadrant_angle_deg, 45);
 });
+
+// Trade words for a dropdown choice the option value does not spell
+// (2026-12-12): each answered OK on the DEFAULT choice before.
+test("trade words select their dropdown choice", async () => {
+  const gen = await answerQuery({ query: "generator conductor size for a single phase 100 amp generator" });
+  assert.equal(String(gen.inputs.phase), "1");
+  const lrk = await answerQuery({ query: "locked rotor kva for a single phase 5 hp motor code g" });
+  assert.equal(String(lrk.inputs.phase), "1");
+  const duct = await answerQuery({ query: "duct size for 800 cfm in duct board" });
+  assert.equal(duct.inputs.material, "fiberboard");
+  const dc = await answerQuery({ query: "backflow size for a 2 inch double check assembly" });
+  assert.equal(dc.inputs.assembly_type, "DC");
+  const rp = await answerQuery({ query: "rpz backflow size for 1 inch high hazard" });
+  assert.equal(rp.inputs.assembly_type, "RP");
+  // A Type II hood is a kitchen hood, and a 10 ft hood is 10 ft long -- not 10 by 10.
+  const hood = await answerQuery({ query: "type ii hood exhaust cfm for a 10 ft hood" });
+  assert.equal(hood.id, "hood-exhaust");
+  assert.equal(hood.inputs.hood_class, "II");
+  assert.equal(Number(hood.inputs.length_ft), 10);
+  assert.ok(hood.inputs.width_ft == null);
+  // The article "a" is not soil type A.
+  const shore = await answerQuery({ query: "timber shoring for a 10 ft deep trench in type c soil" });
+  assert.equal(shore.id, "osha-timber-trench-shoring");
+  assert.equal(shore.inputs.soil_type, "C");
+});

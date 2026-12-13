@@ -12389,6 +12389,36 @@
    "kind": "question"
   },
   {
+   "term": "timber shoring for a",
+   "target": "osha-timber-trench-shoring",
+   "kind": "question"
+  },
+  {
+   "term": "timber shoring for trench",
+   "target": "osha-timber-trench-shoring",
+   "kind": "question"
+  },
+  {
+   "term": "type ii hood exhaust",
+   "target": "hood-exhaust",
+   "kind": "question"
+  },
+  {
+   "term": "type i hood exhaust",
+   "target": "hood-exhaust",
+   "kind": "question"
+  },
+  {
+   "term": "type 2 hood exhaust",
+   "target": "hood-exhaust",
+   "kind": "question"
+  },
+  {
+   "term": "type 1 hood exhaust",
+   "target": "hood-exhaust",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"
