@@ -252,3 +252,16 @@ test("trade words select their dropdown choice", async () => {
   assert.equal(shore.id, "osha-timber-trench-shoring");
   assert.equal(shore.inputs.soil_type, "C");
 });
+
+// "load calc" is Manual J at the door; an electrical service load calc
+// named as one reached the cooling load (2026-12-12).
+test("an electrical load calc reaches the service-load calculators", async () => {
+  for (const [q, id] of [
+    ["200 amp service load calc for a 2000 sq ft house", "service-load"],
+    ["dwelling unit load calculation 2000 sq ft", "service-load"],
+    ["standard method load calc 1800 sq ft", "service-load-standard"],
+    ["can i add a heat pump to my 100 amp service", "existing-load-220-87"],
+    ["manual j load calc for a 2000 sq ft house", "manual-j-cooling"],
+    ["cooling load calc 1500 sq ft", "manual-j-cooling"],
+  ]) assert.equal((await answerQuery({ query: q })).id, id, q);
+});

@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **An electrical load calc reaches the service-load calculators.** "200 amp service load calc
+  for a 2000 sq ft house", "dwelling unit load calculation" and "standard method load calc" were
+  sent to the Manual J cooling load; they now reach the NEC Article 220 service-load
+  calculators, and "can I add a heat pump to my 100 amp service" reaches the NEC 220.87
+  existing-load method. An HVAC "load calc" still reaches Manual J.
 - **Trade words choose their setting.** "Single phase" matched no option on seven calculators
   whose phase choices are 1 and 3, so a single-phase generator or motor was answered as the
   default phase. "Duct board" now selects fiberboard duct, not galvanized steel's friction;

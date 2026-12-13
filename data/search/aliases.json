@@ -12419,6 +12419,41 @@
    "kind": "question"
   },
   {
+   "term": "service load calc",
+   "target": "service-load",
+   "kind": "question"
+  },
+  {
+   "term": "amp service load calc",
+   "target": "service-load",
+   "kind": "question"
+  },
+  {
+   "term": "dwelling unit load calc",
+   "target": "service-load",
+   "kind": "question"
+  },
+  {
+   "term": "electrical load calc",
+   "target": "service-load",
+   "kind": "question"
+  },
+  {
+   "term": "standard method load calc",
+   "target": "service-load-standard",
+   "kind": "question"
+  },
+  {
+   "term": "add a heat pump to my",
+   "target": "existing-load-220-87",
+   "kind": "question"
+  },
+  {
+   "term": "add a load to my existing service",
+   "target": "existing-load-220-87",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"
