@@ -825,3 +825,15 @@ test("a temperature span fills a rise box beside other temperatures, in the box'
   assert.equal(queryFill("from 50 to 120 degrees", T["secondary-glycol-loop"]).filled.delta_t_f, "70");
   assert.equal(queryFill("from 50 to 120 F", T["motor-overload-sizing"]).filled.rise_C, "38.888889"); // read 21.1 C
 });
+
+// 2026-12-13: a temperature DIFFERENCE converts by the scale alone.
+test("a 20 C rise is a 36 F rise, while a 25 C reading is 77 F", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync("data/fields")) { if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync("data/fields/" + f)).tiles); }
+  assert.equal(queryFill("temperature rise 20 °C", T["pool-heater-btu"]).filled.dT_F, "36"); // was 68
+  assert.equal(queryFill("design delta-t 10 degrees c", T["chilled-water-delta-t"]).filled.design_delta_t_f, "18");
+  assert.equal(queryFill("dew point at 25 degrees c and 50 percent humidity", T["psychrometric"]).filled.temperature_F, "77");
+  assert.equal(queryFill("embrittlement range low 250 degrees c", T["tempering-temperature"]).filled.embrittlement_low_f, "482");
+});

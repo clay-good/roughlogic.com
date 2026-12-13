@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Temperature differences in the other scale.** A rise, delta-T, approach, superheat or swing
+  given in Celsius was converted like a reading: "a 20 C rise" filled 68 F, not 36 F. All 54
+  such boxes were wrong, and every calculator using one over-sized its answer. A difference
+  now converts by the scale alone (x 9/5 or x 5/9), while a reading still converts with the
+  offset (25 C is 77 F). "Embrittlement range low/high" are readings and keep the offset.
 - **Unit-edge question sweep.**
   - **Temperature spans:** "from 70 to 82" on a calculator whose one temperature box is a rise
     or difference filled the 82, not the 12-degree rise; a pool heat-up computed too much heat.

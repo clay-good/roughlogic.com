@@ -485,6 +485,7 @@ function isLabelWord(raw, labelWords) {
   return Boolean(raw) && labelWords instanceof Set && labelWords.has(raw);
 }
 
+const TEMP_DIFFERENCE = /\b(rise|difference|delta|differential|increase|drop|change|split|range|approach|superheat|subcool(?:ing)?|offset|dt|delta t)\b|\u0394t/i;
 function valueFor(qty, row, text, labelWords) {
   const fieldUnit = rowUnit(row);
   // Square feet into a square-inch cross-section needs that said: "grout for
@@ -520,6 +521,13 @@ function valueFor(qty, row, text, labelWords) {
   // float would silently truncate precision they deliberately typed --
   // 0.015452412 came back as 0.015452 before this early return existed.
   if (qtyUnit === fieldUnit) return String(qty.value);
+  // A temperature DIFFERENCE converts by the scale alone: a 20 C rise is a
+  // 36 F rise, not the 68 F a 20 C reading is. All 54 rise/delta/approach
+  // boxes took 68 (2026-12-13).
+  if (/^deg[fc]$/.test(qtyUnit) && /^deg[fc]$/.test(fieldUnit) && TEMP_DIFFERENCE.test(String(row.l || "") + " " + row.d.replace(/_/g, " ")) &&
+      // ...but "Embrittlement range low" is a temperature, the end of a range.
+      !/\brange\s+(?:low|high)\b/i.test(String(row.l || "")))
+    return String(Number((qty.value * (fieldUnit === "degf" ? 9 / 5 : 5 / 9)).toPrecision(12)));
   const converted = convertUnit(qty.value, qtyUnit, fieldUnit);
   if (converted === null) return null;
   // Trim the float noise a conversion introduces (144.00000009216 for 1 psi in
