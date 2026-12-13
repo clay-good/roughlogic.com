@@ -565,7 +565,7 @@ export const BESPOKE_OUTPUT_UNITS = {
   "sewage-force-main-velocity": {"d_max_scour_in":{"prefix":"","suffix":" in","digits":2}},
   "shackle-eyebolt-wll": {"derated_capacity_lb":{"prefix":"","suffix":" lb","digits":0}},
   "shadow-length": {"shadow_length_ft":{"prefix":"","suffix":" ft","digits":2},"shadow_ratio":{"prefix":"","suffix":" x height","digits":2}},
-  "shielding-gas-runtime": {"gas_used_ft3":{"prefix":"","suffix":" ft3","digits":1},"runtime_hr_per_cyl":{"prefix":"","suffix":" hr","digits":1},"cylinders_needed":{"prefix":"","suffix":" cylinder(s)"}},
+  "shielding-gas-runtime": {"runtime_hr_per_cyl":{"prefix":"","suffix":" hr","digits":1},"gas_used_ft3":{"prefix":"","suffix":" ft3","digits":1},"cylinders_needed":{"prefix":"","suffix":" cylinder(s)"}},
   "short-circuit-pp": {"I_sca_secondary_A":{"prefix":"","suffix":" A","digits":0},"I_sca_panel_A":{"prefix":"","suffix":" A","digits":0}},
   "shr-latent": {"Q_sensible_btu_hr":{"prefix":"","suffix":" Btu/hr","digits":0},"Q_latent_btu_hr":{"prefix":"","suffix":" Btu/hr","digits":0},"W_ra_gpp":{"prefix":"","suffix":" gr/lb","digits":1},"W_sa_gpp":{"prefix":"","suffix":" gr/lb","digits":1}},
   "shrink-fit": {"delta_t_f":{"prefix":"","suffix":" degF","digits":0},"heat_to_f":{"prefix":"","suffix":" degF","digits":0}},

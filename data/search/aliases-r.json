@@ -49,6 +49,8 @@
     {"term":"how many hours to frame","target":"labor-hours-estimate","kind":"question"},
     {"term":"how many man hours to","target":"labor-hours-estimate","kind":"question"},
     {"term":"how many labor hours for","target":"labor-hours-estimate","kind":"question"},
+    {"term":"what is my profit if i sell for","target":"markup-vs-margin","kind":"question"},
+    {"term":"profit if i sell","target":"markup-vs-margin","kind":"question"},
     {"term":"rule of 72","target":"compound-interest","kind":"question"},
     {"term":"how much should i save for retirement","target":"compound-interest","kind":"question"},
     {"term":"compound interest","target":"compound-interest","kind":"industry"},

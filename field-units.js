@@ -120,6 +120,10 @@ const UNIT_SPELLINGS = {
   // Fuel economy (2026-12-13): with no unit an MPG box took whichever number
   // sat after its label, so "15 mpg 30 gallon tank" filled MPG 30, tank 15.
   mpg: ["mpg", "mi/gal", "miles per gallon"],
+  // Welding shielding gas and fuel gas by the hour (2026-12-13): "25 cfh" read
+  // nothing on the cylinder-runtime tile. Its own family: a gas cylinder's
+  // flow is not a duct's airflow.
+  cfh: ["cfh", "scfh", "cubic feet per hour", "cubic foot per hour"],
   // flow
   gpm: ["gpm"],
   gph: ["gph"],
@@ -315,6 +319,7 @@ const UNIT_FAMILIES = {
   liquidflow: { gpm: 1, gph: 0.0166666667, gpd: 0.000694444444, mgd: 694.444444, lpm: 0.264172052 },
   airflow: { cfm: 1, cfs: 60 },
   fueleconomy: { mpg: 1 },
+  gasflow: { cfh: 1 },
   voltage: { v: 1 },
   current: { a: 1, ma: 0.001, ka: 1000 },
   power: { w: 1, kw: 1000, hp: 745.699872 },

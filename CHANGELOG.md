@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Threads, gas cylinders and a profit.** "What size drill for a 3/8-16 tap" and "torque for a
+  1/2-13 bolt" now read the size and pitch (only standard UNC/UNF pairs, so a range like 10-20 is
+  never a thread). "How long will an 80 cubic foot argon tank last at 25 cfh" matched nothing; cfh
+  is now a unit, the cylinder size is read, and Shielding-Gas Cylinder Runtime answers 3.2 hours
+  with the arc-on time left blank (it was required). "What is my profit if I sell for 5000 and it
+  costs 3800" reaches Markup vs Margin ($1,200), and "price 5000 cost 3800" no longer fills the
+  cost with 5000.
 - **Four everyday numbers land in their own boxes.** "Overtime for 50 hours at 25 an hour" put
   the 50 in the double-time threshold (the only box marked in hours); the Total hours box now
   says "(hr)", and "double time after 60 hours" always names the threshold. "1 lb of nitrogen per

@@ -530,3 +530,17 @@ test("hours worked, a nitrogen rate, a fuel price and a loan term land in their 
   assert.equal((await answerQuery({ query: "how much does it cost to drive 300 miles at 25 mpg and 3.50 a gallon" })).inputs.fuel_price_per_gallon, 3.5);
   assert.equal((await answerQuery({ query: "how much is a 250000 loan at 7 percent for 30 years per month" })).inputs.term_months, 360);
 });
+
+// 2026-12-13: threads by size and pitch, gas cylinders, and a profit.
+test("a thread by its size-pitch, a cylinder's runtime, and a profit", async () => {
+  const t = await answerQuery({ query: "what size drill for a 3/8-16 tap" });
+  assert.deepEqual([t.id, t.inputs.major_dia_in, t.inputs.tpi], ["tap-drill-size", 0.375, 16]);
+  assert.equal((await answerQuery({ query: "tap drill for #10-24" })).inputs.major_dia_in, 0.19);
+  assert.equal((await answerQuery({ query: "what torque for a 1/2-13 grade 8 bolt" })).inputs.diameter_in, "0.5");
+  const g = await answerQuery({ query: "how long will a 80 cubic foot argon tank last at 25 cfh" });
+  assert.equal(g.id, "shielding-gas-runtime");
+  assert.equal(g.result.runtime_hr_per_cyl, 3.2);
+  const p = await answerQuery({ query: "what is my profit if i sell for 5000 and it costs 3800" });
+  assert.deepEqual([p.id, p.result.profit_per_unit], ["markup-vs-margin", 1200]);
+  assert.deepEqual((await answerQuery({ query: "markup vs margin price 5000 cost 3800" })).inputs, { cost: 3800, price: 5000 });
+});

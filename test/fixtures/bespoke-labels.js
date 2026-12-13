@@ -814,7 +814,7 @@ export const BESPOKE_LABELS = {
   "shackle-eyebolt-wll": {"leg_load_lb":"Leg load (lb)","rated_wll_lb":"Catalog WLL of the hardware (lb)","angle_deg":"Angle of pull off axis (deg)","hardware":"Hardware"},
   "shadow-length": {"object_height_ft":"Object height (ft)","sun_altitude_deg":"Sun altitude above horizon (deg)"},
   "sheet-metal-gauge": {"gauge":"Gauge number","material":"Material"},
-  "shielding-gas-runtime": {"flow_cfh":"Gas flow (cfh)","arc_on_min":"Arc-on time (min)","cylinder_ft3":"Usable gas per cylinder (ft3)","gas_cost":"Cost per cylinder ($, optional)"},
+  "shielding-gas-runtime": {"flow_cfh":"Gas flow (cfh)","arc_on_min":"Arc-on time (min, optional: blank gives the runtime only)","cylinder_ft3":"Usable gas per cylinder (ft3)","gas_cost":"Cost per cylinder ($, optional)"},
   "shock-approach-boundary": {"nominal_v_ac":"Nominal voltage (phase-to-phase, AC)"},
   "short-circuit-pp": {"utility_kVA":"Utility transformer kVA","utility_Z_pct":"Utility transformer %Z","secondary_V":"Secondary V","phase":"Phase","C_value":"Conductor C-value (from shard)","length_ft":"Run length (ft)","parallel_sets":"Parallel sets"},
   "shower-compartment-check": {"width_in":"Finished interior width (in)","depth_in":"Finished interior depth (in)","base_min_area_sqin":"Base minimum area (sq in; IPC 900)","base_min_dim_in":"Base minimum least dimension (in; IPC 30)","exception_min_area_sqin":"Exception minimum area (sq in; IPC 1300)","exception_min_dim_in":"Exception minimum least dimension (in; IPC 25)"},

@@ -721,7 +721,9 @@ export function queryFill(query, rows, opts) {
       // jobs), so the box's name goes first and the noun goes.
       .replace(/\$?(\d[\d,]*(?:\.\d+)?)\s+job\b/gi, (m, n) => `${price.l} ${n}`);
     const cost = numberRows.find((r) => r.d === "cost");
-    if (cost) query = query.replace(/\$?(\d[\d,]*(?:\.\d+)?)\s+(?:in\s+)?costs?\b/gi, (m, n) => `${cost.l} ${n}`);
+    // ...but not a number a price word already names: "price 5000 cost 3800"
+    // filled the cost with 5000 (2026-12-13).
+    if (cost) query = query.replace(/(?<!\b(?:price|selling|sell(?:s|ing)?\s+(?:it\s+)?for|charge|charging)\s+\$?)(?<![\d.,])\$?(\d[\d,]*(?:\.\d+)?)\s+(?:in\s+)?costs?\b/gi, (m, n) => `${cost.l} ${n}`);
   }
   // The markup tile has a Cost and one bare Value whose meaning the mode sets:
   // "a 5000 dollar job" is the cost, "20 percent margin" the value.
@@ -742,6 +744,25 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:%|percent)\s+(?:gross\s+)?(margin|markup)\b|\b(margin|markup)\s+(?:of\s+|is\s+)?(\d+(?:\.\d+)?)\s*(?:%|percent)/gi,
       (m, a, w1, w2, b) => `, ${box(w1 || w2)} ${a || b},`);
   }
+  // A thread written as its size and pitch, "1/2-13", "3/8-16", "#10-24":
+  // the diameter and the threads per inch (2026-12-13). Only a pair in the
+  // ASME B1.1 UNC/UNF series, so "10-20" (a range) is never a thread.
+  const thDia = numberRows.find((r) => ["diameter_in", "major_dia_in"].includes(r.d));
+  if (thDia) {
+    const UN = { "1/4": [20, 28], "5/16": [18, 24], "3/8": [16, 24], "7/16": [14, 20], "1/2": [13, 20], "9/16": [12, 18], "5/8": [11, 18], "3/4": [10, 16], "7/8": [9, 14], "1": [8, 12, 14],
+      "#4": [40, 48], "#5": [40, 44], "#6": [32, 40], "#8": [32, 36], "#10": [24, 32], "#12": [24, 28] };
+    const tpiRow = numberRows.find((r) => r.d === "tpi");
+    query = String(query).replace(/(?<![\d/.#])(#\d{1,2}|\d\/\d{1,2}|1)\s*-\s*(\d{1,2})(?![\d/.])/g, (m, size, tpi) => {
+      if (!(UN[size] || []).includes(Number(tpi))) return m;
+      const dia = size.startsWith("#") ? 0.06 + 0.013 * Number(size.slice(1)) : size.includes("/") ? Number(size.split("/")[0]) / Number(size.split("/")[1]) : 1;
+      return `, ${thDia.l} ${+dia.toFixed(4)}${rowUnit(thDia) ? " in" : ""}${tpiRow ? `, ${tpiRow.l} ${tpi} tpi` : ""},`;
+    });
+  }
+  // "an 80 cubic foot argon tank": a gas cylinder by its size, where the
+  // following word would otherwise claim the number (2026-12-13). One
+  // cylinder box only (a cutting rig has an oxygen and a fuel cylinder).
+  const cylBoxes = numberRows.filter((r) => rowUnit(r) === "ft3" && /\b(?:cylinder|bottle|tank)\b/i.test(r.l || ""));
+  if (cylBoxes.length === 1) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:cu\.?\s*ft|cubic\s+f(?:oo|ee)t|ft3|cf)\s+(?:[a-z]+\s+)?(?:tank|cylinder|bottle)s?\b/gi, (m, n) => `, ${cylBoxes[0].l} ${n} ft3,`);
   // "1 lb of nitrogen per 1000 sq ft" is the nitrogen rate, not a 1000%
   // nitrogen fertilizer (2026-12-13).
   const nRate = numberRows.find((r) => r.d === "n_lb_per_1000");

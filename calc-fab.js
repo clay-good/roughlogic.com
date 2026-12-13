@@ -643,10 +643,14 @@ export function computeShieldingGasRuntime({ flow_cfh, arc_on_min, cylinder_ft3,
   const cyl = Number(cylinder_ft3);
   const cost = Number(gas_cost) || 0;
   if (!(flow > 0)) return { error: "Gas flow must be positive (cfh)." };
-  if (!(arcOn > 0)) return { error: "Arc-on time must be positive (min)." };
+  // A blank arc-on time asks only how long a cylinder lasts (2026-12-13:
+  // "how long will an 80 cubic foot argon tank last at 25 cfh").
+  const noJob = arc_on_min == null || arc_on_min === "";
+  if (!noJob && !(arcOn > 0)) return { error: "Arc-on time must be positive (min)." };
   if (!(cyl > 0)) return { error: "Cylinder volume must be positive (ft3)." };
-  const gasUsed = flow * arcOn / 60;
   const runtimePerCyl = cyl / flow;
+  if (noJob) return { runtime_hr_per_cyl: runtimePerCyl, note: "A cylinder lasts its usable volume / the flow setting, in hours of arc-on time (gas flows only while the arc is on, plus pre- and post-flow). Enter the job's arc-on time for the gas used, cylinders needed and cost." };
+  const gasUsed = flow * arcOn / 60;
   const cylindersNeeded = Math.ceil(gasUsed / cyl - 1e-9);
   const jobGasCost = cost > 0 ? (gasUsed / cyl) * cost : null;
   return {
@@ -752,7 +756,7 @@ export function computeWeldCostPerFoot({ deposit_lb_per_ft, deposition_eff_pct =
 function _v85renderShieldingGasRuntime(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: torch / regulator maker's flow charts and the AWS welding cost / consumable references, by name. Gas used = flow x arc-on / 60; runtime per cylinder = cylinder volume / flow. Compressed-gas and hot-work hazards govern; follow the equipment maker's instructions and your site's hot-work permit.";
   const flow = makeNumber("Gas flow (cfh)", "sgr-flow", { step: "any", min: "0" });
-  const arcOn = makeNumber("Arc-on time (min)", "sgr-arc", { step: "any", min: "0" });
+  const arcOn = makeNumber("Arc-on time (min, optional: blank gives the runtime only)", "sgr-arc", { step: "any", min: "0" });
   const cyl = makeNumber("Usable gas per cylinder (ft3)", "sgr-cyl", { step: "any", min: "0", value: "251" });
   cyl.input.value = "251";
   const cost = makeNumber("Cost per cylinder ($, optional)", "sgr-cost", { step: "any", min: "0", value: "0" });
@@ -766,13 +770,14 @@ function _v85renderShieldingGasRuntime(inputRegion, outputRegion, citationEl) {
   const update = debounce(() => {
     const r = computeShieldingGasRuntime({
       flow_cfh: Number(flow.input.value) || 0,
-      arc_on_min: Number(arcOn.input.value) || 0,
+      arc_on_min: arcOn.input.value === "" ? null : Number(arcOn.input.value),
       cylinder_ft3: Number(cyl.input.value) || 0,
       gas_cost: cost.input.value === "" ? 0 : Number(cost.input.value),
     }); stepsFor(outputRegion, inputRegion, ["flow_cfh", "arc_on_min", "cylinder_ft3", "gas_cost"], r);
     if (r.error) { oUsed.textContent = r.error; for (const o of [oRun, oCyl, oCost]) o.textContent = "-"; return; }
-    oUsed.textContent = fmt(r.gas_used_ft3, 1) + " ft3";
     oRun.textContent = fmt(r.runtime_hr_per_cyl, 1) + " hr";
+    if (r.gas_used_ft3 == null) { oUsed.textContent = "(enter the arc-on time)"; oCyl.textContent = "-"; oCost.textContent = "-"; return; }
+    oUsed.textContent = fmt(r.gas_used_ft3, 1) + " ft3";
     oCyl.textContent = r.cylinders_needed + " cylinder(s)";
     oCost.textContent = r.job_gas_cost === null ? "n/a (enter a cylinder cost)" : "$" + fmt(r.job_gas_cost, 2);
   }, DEBOUNCE_MS);

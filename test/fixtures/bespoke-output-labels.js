@@ -810,7 +810,7 @@ export const BESPOKE_OUTPUT_LABELS = {
   "shackle-eyebolt-wll": {"required_wll_lb":"Required WLL","derate":"Derate at this angle","derated_capacity_lb":"Derated capacity","verdict":"Verdict"},
   "shadow-length": {"shadow_length_ft":"Shadow length","shadow_ratio":"Shadow-to-height ratio","note":"Note"},
   "sheet-metal-gauge": {"thickness_in":"Decimal thickness","note":"Note"},
-  "shielding-gas-runtime": {"gas_used_ft3":"Gas used","runtime_hr_per_cyl":"Runtime per cylinder","cylinders_needed":"Cylinders needed","job_gas_cost":"Gas cost for the job"},
+  "shielding-gas-runtime": {"runtime_hr_per_cyl":"Runtime per cylinder","gas_used_ft3":"Gas used","cylinders_needed":"Cylinders needed","job_gas_cost":"Gas cost for the job"},
   "shock-approach-boundary": {"limited_movable":"Limited approach - movable conductor","limited_fixed":"Limited approach - fixed circuit part","restricted":"Restricted approach","note":"Note"},
   "short-circuit-pp": {"I_sca_secondary_A":"I_sca at secondary","f_factor":"f-factor","M_factor":"M multiplier","I_sca_panel_A":"I_sca at panel"},
   "shower-compartment-check": {"passes":"Verdict","area_sqin":"Area and least dimension","base_area_ok":"Base path (900 and 30)","exc_area_ok":"Exception path (1300 and 25)","base_other_needed_in":"What the other side would have to reach","note":"Note"},
