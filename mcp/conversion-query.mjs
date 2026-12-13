@@ -7,8 +7,8 @@
 //
 // Only a question that is NOTHING BUT a conversion is read: the whole text must
 // match, so "how many gallons in a 10 foot round pool" is never taken for one.
-// Both units must name one category; "tons to btu" (a mass and an energy)
-// is left to the ranker.
+// Both units must name one category, except HVAC's "btu" (per hour) and
+// "tons" (of cooling) beside a power, read below.
 
 // [category, converter key, spellings]. A spelling is matched whole.
 const UNIT_WORDS = [
@@ -140,9 +140,18 @@ export function parseConversion(query) {
     const m = text.match(shape.re);
     if (!m) continue;
     const value = shape.one && m[shape.one] ? 1 : readNumber(m[shape.v]);
-    const from = BY_SPELLING.get(m[shape.from]);
-    const to = BY_SPELLING.get(m[shape.to]);
+    let from = BY_SPELLING.get(m[shape.from]);
+    let to = BY_SPELLING.get(m[shape.to]);
     if (!Number.isFinite(value) || !from || !to) return null;
+    // HVAC shorthand, read only where the units would otherwise not meet: a
+    // "btu" beside a power is btu per hour, and "tons" beside a power or a btu
+    // are tons of cooling. "how many btu is 3 tons" and "convert 1500 watts to
+    // btu" were NO_MATCH (2026-12-12); "tons to pounds" is still a mass.
+    if (from.category !== to.category) {
+      const asPower = (u, other) => (u.key === "btu" && other.category === "power" ? { category: "power", key: "btu_h" }
+        : u.key === "ton_short" && (other.category === "power" || other.key === "btu") ? { category: "power", key: "ton_refrigeration" } : u);
+      for (let pass = 0; pass < 2; pass++) { const f = asPower(from, to); to = asPower(to, from); from = f; }
+    }
     if (from.category !== to.category || from.key === to.key) return null;
     return { category: from.category, value, from: from.key, to: to.key };
   }

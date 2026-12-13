@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Superheat and subcooling questions read the gauges.** "What is my subcooling at 300 psi
+  and 90 degree liquid line on R-22" answered a negative superheat, because "subcooling" never
+  set the mode; it now answers 40.8 F of subcooling. Suction and head pressures written in psi,
+  and refrigerants written "r410a" or "R-22", now fill their boxes. "How many btu is 3 tons"
+  and "1500 watts to btu" convert as HVAC means them (36,000 btu/hr; 5,118 btu/hr). Electrical
+  burial depth, solar system size, lumens, MCA and line-set charge questions reach their
+  calculators.
 - **Water demand refuses a blank fixture-unit total.** With no WSFU given (or 0) it printed
   3 gpm, extrapolated below the start of the demand curve. It now asks for the total from the
   fixture schedule.

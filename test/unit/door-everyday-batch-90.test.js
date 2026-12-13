@@ -135,3 +135,39 @@ test("a blank or zero WSFU total is refused, not 3 gpm", async () => {
   }
   assert.equal((await run({ id: "wsfu-demand", inputs: { wsfu: 120, system_type: "flush_valve" } })).result.gpm, 73);
 });
+
+// HVAC shorthand in a conversion: "btu" beside a power is btu per hour, and
+// "tons" beside a power or a btu are tons of cooling. Both were NO_MATCH.
+test("btu and tons convert the way HVAC says them", async () => {
+  assert.equal((await answerQuery({ query: "how many btu is 3 tons" })).result.value, 36000);
+  assert.equal((await answerQuery({ query: "how many btu in a ton" })).result.value, 12000);
+  assert.equal(Math.round((await answerQuery({ query: "convert 1500 watts to btu" })).result.value), 5118);
+  const { parseConversion } = await import("../../mcp/conversion-query.mjs");
+  assert.equal(parseConversion("2 tons to pounds").category, "mass");
+});
+
+// Gauge readings: the pressure boxes carry no unit, so "120 psi suction
+// pressure" filled nothing and "r410a" missed its option. And "subcooling"
+// left the mode on superheat: "what is my subcooling" answered a NEGATIVE
+// superheat.
+test("superheat and subcooling read the gauge, the refrigerant and the mode", async () => {
+  const sh = await answerQuery({ query: "what is the superheat if suction pressure is 120 psi and suction line temp is 55 on r410a" });
+  assert.equal(sh.id, "superheat-subcool");
+  assert.equal(sh.inputs.refrigerant, "R-410A");
+  assert.equal(Math.round(sh.result.superheat_F), 14);
+  const sc = await answerQuery({ query: "subcooling with 350 psi head pressure and 95 degree liquid line r410a" });
+  assert.equal(sc.inputs.mode, "subcool");
+  assert.equal(Math.round(sc.result.subcool_F), 13);
+  const mine = await answerQuery({ query: "what is my subcooling at 300 psi and 90 degree liquid line on r22" });
+  assert.equal(mine.inputs.mode, "subcool");
+  assert.equal(mine.inputs.refrigerant, "R-22");
+});
+
+test("electrical burial depth, solar size and lumens reach their tiles; a gas line does not hit the NEC table", async () => {
+  assert.equal((await answerQuery({ query: "how deep to bury pvc conduit under a driveway" })).id, "burial-depth-300-5");
+  assert.notEqual((await answerQuery({ query: "how deep to bury a gas line" })).id, "burial-depth-300-5");
+  const pv = await answerQuery({ query: "what size solar system for 1000 kwh a month" });
+  assert.equal(pv.id, "pv-array-sizing");
+  assert.equal(Number(pv.inputs.target_annual_kwh), 12000);
+  assert.equal((await answerQuery({ query: "how many lumens for a 10x12 kitchen" })).id, "lumen-method");
+});

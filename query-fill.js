@@ -689,6 +689,32 @@ export function queryFill(query, rows, opts) {
   if (lawn && numberRows.some((r) => r.d === "pallet_ft2")) {
     query = String(query).replace(/\bpallets?\s+(?:of\s+sod\s+)?(?:for|to\s+cover)\s+(\d[\d,]*(?:\.\d+)?)/gi, (m, n) => `pallets for ${lawn.l} ${n}`);
   }
+  // Refrigerant gauges (2026-12-12): the pressure boxes carry no unit, so
+  // "120 psi suction pressure" filled nothing, and "r410a" missed R_410A. A
+  // suction / low-side reading is the suction box, a head / high-side / liquid
+  // reading the liquid box, each with its gauge unit.
+  // "subcooling" is the subcool mode: left unread, the mode stayed on
+  // superheat and answered a subcooling question with a negative superheat.
+  if (selectRows.some((r) => r.o.includes("subcool") && r.o.includes("superheat"))) {
+    query = String(query).replace(/\bsub-?cool(?:ing|ed)?\b/gi, "subcool");
+  }
+  // A refrigerant is spelled as its dropdown spells it (R_410A, R-410A).
+  const refrig = selectRows.find((r) => r.o.some((v) => /^r[-_]?410a$/i.test(v)));
+  if (refrig) {
+    query = String(query).replace(/\br[-_\s]?(410a|32|454b|22|134a|407c|404a)\b/gi, (m, n) => {
+      const opt = refrig.o.find((v) => v.replace(/[-_]/g, "").toLowerCase() === "r" + n.toLowerCase());
+      return opt || m;
+    });
+  }
+  for (const [box, unitBox, side] of [["suction_pressure", "suction_unit", "suction|low[\\s-]*side"], ["liquid_pressure", "liquid_unit", "head|high[\\s-]*side|liquid|discharge"]]) {
+    const row = numberRows.find((r) => r.d === box);
+    const unit = selectRows.find((r) => r.d === unitBox);
+    if (!row || !unit) continue;
+    const say = (n, u) => `${row.l} ${n}${u && unit.o.includes(u.toLowerCase()) ? `, ${unit.l} ${u.toLowerCase()}` : ""}`;
+    query = String(query)
+      .replace(new RegExp(`(\\d+(?:\\.\\d+)?)\\s*(psig|psia|psi)?\\s+(?:of\\s+)?(?:${side})\\s+pressure\\b`, "gi"), (m, n, u) => say(n, u === "psi" ? "psig" : u))
+      .replace(new RegExp(`\\b(?:${side})\\s+pressure\\s+(?:is\\s+|of\\s+|at\\s+)?(\\d+(?:\\.\\d+)?)\\s*(psig|psia|psi)?\\b`, "gi"), (m, n, u) => say(n, u === "psi" ? "psig" : u));
+  }
   // An AISC shape names its weight: "W8x18" is 18 lb/ft (spec-v2059). Read
   // only on a tile that asks for that weight, so the depth is never a number.
   if (numberRows.some((r) => r.d === "nominal_lb_per_ft")) {

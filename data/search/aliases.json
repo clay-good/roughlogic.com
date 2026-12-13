@@ -12304,6 +12304,71 @@
    "kind": "question"
   },
   {
+   "term": "what is the superheat if",
+   "target": "superheat-subcool",
+   "kind": "question"
+  },
+  {
+   "term": "superheat with",
+   "target": "superheat-subcool",
+   "kind": "question"
+  },
+  {
+   "term": "subcooling with",
+   "target": "superheat-subcool",
+   "kind": "question"
+  },
+  {
+   "term": "what is the subcooling if",
+   "target": "superheat-subcool",
+   "kind": "question"
+  },
+  {
+   "term": "deep to bury uf",
+   "target": "burial-depth-300-5",
+   "kind": "question"
+  },
+  {
+   "term": "how deep to bury wire",
+   "target": "burial-depth-300-5",
+   "kind": "question"
+  },
+  {
+   "term": "how deep to bury conduit",
+   "target": "burial-depth-300-5",
+   "kind": "question"
+  },
+  {
+   "term": "how deep to bury pvc conduit",
+   "target": "burial-depth-300-5",
+   "kind": "question"
+  },
+  {
+   "term": "how deep to bury electrical",
+   "target": "burial-depth-300-5",
+   "kind": "question"
+  },
+  {
+   "term": "what size solar system for",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "how many lumens for a",
+   "target": "lumen-method",
+   "kind": "question"
+  },
+  {
+   "term": "what is the mca for",
+   "target": "hvac-equipment-circuit",
+   "kind": "question"
+  },
+  {
+   "term": "refrigerant to add for",
+   "target": "refrigerant-lineset-charge-adjust",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"
@@ -52411,11 +52476,6 @@
   {
    "term": "ngr for a 4160 system",
    "target": "neutral-grounding-resistor",
-   "kind": "question"
-  },
-  {
-   "term": "how deep to bury pvc conduit",
-   "target": "burial-depth-300-5",
    "kind": "question"
   },
   {
