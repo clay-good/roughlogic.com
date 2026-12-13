@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Lumber Spans finds the smallest size for a span (spec-v2062).** "What size joist for a 14 ft
+  span" read nothing: the calculator only answered how far one chosen size spans. An optional
+  required span now tries 2x4 to 2x12 with the same species, load and spacing and returns the
+  first that reaches it with its full check (a 2x10 for 14 ft in Douglas fir No. 2 at 50 psf), or
+  says none does. A species written by name ("douglas fir", "SPF", "southern pine", "hem fir")
+  selects its grade.
 - **A wall by its length and height, a markup job, and roofing names.** "Concrete blocks for a 40
   ft long 4 ft high wall" put the 40 ft into the mortar joint as 480 inches; it now reads a 160
   sq ft wall. "What should I charge for a 5000 dollar job with 20 percent margin" read neither

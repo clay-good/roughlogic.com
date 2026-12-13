@@ -510,7 +510,7 @@ export const BESPOKE_OUTPUT_LABELS = {
   "loop-signal-scaling": {"engineering_value":"Engineering value","percent_of_span":"Percent of span","status":"Signal status"},
   "loop-voltage-budget": {"verdict":"Verdict","voltage_at_transmitter_v":"Voltage at transmitter (20 mA)","max_loop_resistance_ohms":"Max total loop resistance"},
   "ltv": {"ltv_percent":"LTV (percent)","pmi_required":"PMI required?","band":"Band"},
-  "lumber-spans": {"allowable_span_ft":"Allowable span","by_bending_ft":"By bending","by_deflection_ft":"By deflection","governing":"Governing","deflection_in":"Deflection at allowable span"},
+  "lumber-spans": {"smallest_size":"Smallest size for the required span","allowable_span_ft":"Allowable span","by_bending_ft":"By bending","by_deflection_ft":"By deflection","governing":"Governing","deflection_in":"Deflection at allowable span"},
   "lux-to-footcandle": {"footcandles":"Footcandles","lux":"Lux","average":"Note"},
   "lv-cable-pull-footage": {"total_ft":"Total cable footage","boxes":"Cable boxes to order"},
   "lv-dc-drop": {"drop_V":"Drop","percent":"Percent","application_tolerance_percent":"Application threshold","acceptable":"Status","nac":"NAC end-of-line"},

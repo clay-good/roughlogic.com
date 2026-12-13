@@ -308,9 +308,24 @@ export const LUMBER_NOMINAL_TO_ACTUAL = {
   "2x12": { b_in: 1.5, d_in: 11.25 },
 };
 
-// dims: in { species_grade: dimensionless, nominal_size: dimensionless, total_load_psf: M L^-1 T^-2, tributary_width_in: L, deflection_limit: dimensionless, live_load_psf: M L^-1 T^-2 } out: { governing: dimensionless, allowable_span_ft: L, by_bending_ft: L, by_deflection_ft: L, F_b_psi: M L^-1 T^-2, E_psi: M L^-1 T^-2, deflection_in: L, allowable_deflection_in: L, deflection_ratio: dimensionless }
-export function computeLumberSpan({ species_grade, nominal_size, total_load_psf, tributary_width_in = 16, deflection_limit = 360, live_load_psf = 0 }) {
+// dims: in { species_grade: dimensionless, nominal_size: dimensionless, total_load_psf: M L^-1 T^-2, tributary_width_in: L, deflection_limit: dimensionless, live_load_psf: M L^-1 T^-2 } out: { governing: dimensionless, allowable_span_ft: L, by_bending_ft: L, by_deflection_ft: L, F_b_psi: M L^-1 T^-2, E_psi: M L^-1 T^-2, deflection_in: L, allowable_deflection_in: L, deflection_ratio: dimensionless, required_span_ft: L, smallest_size: dimensionless }
+export function computeLumberSpan({ species_grade, nominal_size, total_load_psf, tributary_width_in = 16, deflection_limit = 360, live_load_psf = 0, required_span_ft = null }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  // spec-v2062: "what size joist for a 14 ft span" -- the smallest nominal
+  // size whose allowable span reaches the required one, with that size's
+  // full check. The nominal size picked is then ignored.
+  if (required_span_ft != null && required_span_ft !== "") {
+    const need = Number(required_span_ft);
+    if (!(need > 0)) return { error: "Required span must be greater than 0 ft." };
+    let last = null;
+    for (const size of Object.keys(LUMBER_NOMINAL_TO_ACTUAL)) {
+      const r = computeLumberSpan({ species_grade, nominal_size: size, total_load_psf, tributary_width_in, deflection_limit, live_load_psf });
+      if (r.error) return r;
+      last = size;
+      if (r.allowable_span_ft >= need - 1e-9 * need) return { ...r, required_span_ft: need, smallest_size: size };
+    }
+    return { error: "No size up to " + last + " spans " + need + " ft at this load and spacing; close the spacing, add a beam, or use engineered lumber." };
+  }
   const props = LUMBER_SPECIES_GRADES[species_grade];
   if (!props) return { error: "Unknown species/grade." };
   const dim = LUMBER_NOMINAL_TO_ACTUAL[nominal_size];
@@ -720,14 +735,16 @@ export function renderLumberSpans(inputRegion, outputRegion, citationEl) {
   const dl = makeNumber("Deflection limit (L/x)", "ls-dl", { step: "1", min: "120", value: "360" });
   dl.input.value = "360";
   const ll = makeNumber("Live load for the deflection check (psf; blank = total)", "ls-ll", { step: "any", min: "0" });
-  for (const f of [sp, sz, tl, tw, dl, ll]) inputRegion.appendChild(f.wrap);
-  attachExampleButton(inputRegion, () => { sp.select.value = "DF-L_No2"; sz.select.value = "2x10"; tl.input.value = "50"; tw.input.value = "16"; dl.input.value = "360"; update(); });
+  const rs = makeNumber("Required span (ft, optional: finds the smallest size)", "ls-rs", { step: "any", min: "0" });
+  for (const f of [sp, sz, tl, tw, dl, ll, rs]) inputRegion.appendChild(f.wrap);
+  attachExampleButton(inputRegion, () => { sp.select.value = "DF-L_No2"; sz.select.value = "2x10"; tl.input.value = "50"; tw.input.value = "16"; dl.input.value = "360"; rs.input.value = ""; update(); });
   const oS = makeOutputLine(outputRegion, "Allowable span", "ls-out-s");
   const oB = makeOutputLine(outputRegion, "By bending", "ls-out-b");
   const oD = makeOutputLine(outputRegion, "By deflection", "ls-out-d");
   const oG = makeOutputLine(outputRegion, "Governing", "ls-out-g");
   // v8 §C.4: actual deflection at the allowable span (inches).
   const oDef = makeOutputLine(outputRegion, "Deflection at allowable span", "ls-out-def");
+  const oSm = makeOutputLine(outputRegion, "Smallest size for the required span", "ls-out-sm");
   const update = debounce(() => {
     const r = computeLumberSpan({
       species_grade: sp.select.value,
@@ -736,15 +753,17 @@ export function renderLumberSpans(inputRegion, outputRegion, citationEl) {
       tributary_width_in: Number(tw.input.value) || 0,
       deflection_limit: dl.input.value === "" ? 360 : Number(dl.input.value),
       live_load_psf: Number(ll.input.value) || 0,
-    }); stepsFor(outputRegion, inputRegion, ["species_grade", "nominal_size", "total_load_psf", "tributary_width_in", "deflection_limit", "live_load_psf"], r);
-    if (r.error) { oS.textContent = r.error; oB.textContent = "-"; oD.textContent = "-"; oG.textContent = "-"; oDef.textContent = "-"; return; }
+      required_span_ft: Number(rs.input.value) || null,
+    }); stepsFor(outputRegion, inputRegion, ["species_grade", "nominal_size", "total_load_psf", "tributary_width_in", "deflection_limit", "live_load_psf", "required_span_ft"], r);
+    if (r.error) { oS.textContent = r.error; oB.textContent = "-"; oD.textContent = "-"; oG.textContent = "-"; oDef.textContent = "-"; oSm.textContent = "-"; return; }
+    oSm.textContent = r.smallest_size ? r.smallest_size + " (spans " + fmt(r.allowable_span_ft, 2) + " ft against " + fmt(r.required_span_ft, 2) + " ft)" : "-";
     oS.textContent = fmt(r.allowable_span_ft, 2) + " ft";
     oB.textContent = fmt(r.by_bending_ft, 2) + " ft";
     oD.textContent = fmt(r.by_deflection_ft, 2) + " ft";
     oG.textContent = r.governing;
     oDef.textContent = fmt(r.deflection_in, 3) + " in (limit " + fmt(r.allowable_deflection_in, 3) + " in)";
   }, DEBOUNCE_MS);
-  for (const el of [sp.select, sz.select, tl.input, tw.input, dl.input, ll.input]) el.addEventListener("input", update);
+  for (const el of [sp.select, sz.select, tl.input, tw.input, dl.input, ll.input, rs.input]) el.addEventListener("input", update);
 }
 
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }

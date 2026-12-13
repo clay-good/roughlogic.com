@@ -839,6 +839,18 @@ export function queryFill(query, rows, opts) {
   // are offered (2026-12-12: "480 volts" matched nothing).
   const motorV = selectRows.find((r) => r.o.includes("460") && r.o.includes("230") && !r.o.includes("480") && !r.o.includes("240"));
   if (motorV) query = String(query).replace(/\b(120|240|480)(\s*(?:v|volts?|vac)\b)/gi, (_m, v, u) => ({ 120: "115", 240: "230", 480: "460" })[v] + u);
+  // A species by its trade name selects its grade option ("douglas fir" ->
+  // DF-L_No2; No. 1 only when written).
+  const spRow = selectRows.find((r) => r.o.includes("DF-L_No2") && r.o.includes("SPF_No2"));
+  if (spRow) {
+    const one = /(?:#|\bno\.?\s*|\bnumber\s+)1\b/i.test(String(query)) && spRow.o.includes("DF-L_No1");
+    query = String(query)
+      // Never inside an option already written ("DF-L_No2").
+      .replace(/\b(?:douglas[\s-]+fir(?:[\s-]+larch)?|doug[\s-]+fir|df(?:-l)?)(?![\w-])/gi, one ? "DF-L_No1" : "DF-L_No2")
+      .replace(/\b(?:spruce[\s-]+pine[\s-]+fir|spf)(?![\w-])/gi, "SPF_No2")
+      .replace(/\b(?:southern\s+(?:yellow\s+)?pine|syp)(?![\w-])/gi, "SYP_No2")
+      .replace(/(?<![\w-])hem[\s-]*fir(?![\w-])/gi, "Hem-Fir_No2");
+  }
   // A refrigerant is spelled as its dropdown spells it (R_410A, R-410A).
   const refrig = selectRows.find((r) => r.o.some((v) => /^r[-_]?410a$/i.test(v)));
   if (refrig) {
@@ -2704,6 +2716,11 @@ export function queryFill(query, rows, opts) {
     const open = map.filter(([, n]) => !(n.d in filled));
     if (open.length === 1 && map.length - open.length >= 1) filled[r.d] = String(open[0][0]);
   }
+
+  // A size the reader names is the member asked about: "how much can a 2x10
+  // hold at 12 ft span" is that 2x10, not a search for the smallest size
+  // (spec-v2062's required span).
+  if ("nominal_size" in filled && "required_span_ft" in filled) delete filled.required_span_ft;
 
   // --- The unit-select veto ------------------------------------------------
   // 22 tiles put the unit in a SELECT beside the number rather than in the

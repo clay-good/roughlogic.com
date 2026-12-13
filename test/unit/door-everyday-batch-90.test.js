@@ -346,3 +346,16 @@ test("a wall's length and height, a markup job and roofing names are read", asyn
   assert.equal((await answerQuery({ query: "what size solar breaker for a 200 amp panel with a 200 amp bus" })).id, "pv-interconnection-busbar");
   assert.notEqual((await answerQuery({ query: "what size breaker for a 30 amp panel with a 100 amp main" })).id, "pv-interconnection-busbar");
 });
+
+// spec-v2062: "what size joist for a 14 ft span" read nothing.
+test("a required span finds the smallest joist", async () => {
+  const r = await answerQuery({ query: "what size joist for a 14 ft span at 50 psf douglas fir" });
+  assert.equal(r.status, "OK");
+  assert.equal(r.inputs.species_grade, "DF-L_No2");
+  assert.equal(r.result.smallest_size, "2x10");
+  assert.equal((await answerQuery({ query: "what size #1 douglas fir joist for 17 ft at 50 psf" })).inputs.species_grade, "DF-L_No1");
+  // A size the reader names is the member asked about, not a search.
+  const named = await answerQuery({ query: "how much weight can a 2x10 joist hold at 12 foot span" });
+  assert.equal(named.inputs.nominal_size, "2x10");
+  assert.ok(named.inputs.required_span_ft == null);
+});
