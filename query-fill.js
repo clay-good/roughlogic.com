@@ -590,9 +590,48 @@ const OPTION_PHRASES = [
   ["room_ceiling", "exclude", /\bwalls?\s+only\b|\b(?:no|without\s+(?:the|a)?)\s*ceilings?\b/i],
 ];
 
+// Numbers written in words or shorthand, as digits (2026-12-13): "15 percent
+// of 2.5k" took 2.5, "a 350k loan" and "a ten by ten slab" read nothing, and
+// "1 1/4 x 6 x 8" filled a 4 in board. "one" alone is left (it is as often a
+// pronoun, and "one 20 amp circuit" would gain a stray 1), and a mixed number
+// before "inch" is left too: trade sizes ("1-1/4 inch emt") match as written.
+const NUM_WORDS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const NW = "one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million";
+// `keep`: false skips the words (the door's routing pass), or a Set of a
+// tile's own label words, which stay words: "confinement on three sides" is a
+// label, not a 3 (2026-12-13).
+export function spellNumbers(text, keep) {
+  let t = String(text);
+  if (keep !== false) // ...but "three phase", "two pole", "three way" name a kind, not a count.
+  t = t.replace(new RegExp(`\\b(?:${NW})(?:[\\s-]+(?:and\\s+)?(?:${NW}))*\\b(?![\\s-]+(?:phase|ph|pole|way|wire|gang|prong|stage|speed|ply|piece)s?\\b)`, "gi"), (m) => {
+    const ws = m.toLowerCase().split(/[\s-]+/).filter((w) => w !== "and");
+    if ((ws.length === 1 && ws[0] === "one") || (keep && ws.every((w) => keep.has(w)))) return m;
+    let total = 0, cur = 0;
+    for (const w of ws) {
+      if (w === "hundred") cur = (cur || 1) * 100;
+      else if (w === "thousand" || w === "million") { total += (cur || 1) * (w === "thousand" ? 1e3 : 1e6); cur = 0; }
+      else cur += w === "one" ? 1 : NUM_WORDS[w];
+    }
+    return String(total + cur);
+  });
+  return t
+    .replace(/\bhalf\s+a\s+dozen\b/gi, "6").replace(/\b(?:a\s+)?dozen\b/gi, "12")
+    .replace(/\b(\d+)\s+and\s+(?:a\s+)?half\b/gi, (m, n) => String(+n + 0.5))
+    .replace(/\b(?:a|one)\s+half\s+(?=(?:an?\s+)?(?:inch|foot|ft|mile|gallon|yard|pound|hour|cup|ton)s?\b)/gi, "0.5 ").replace(/\bhalf\s+an?\s+(?=(?:inch|foot|mile|gallon|yard|pound|hour|cup|ton)\b)/gi, "0.5 ")
+    .replace(/\b(?:a|one)\s+quarter\s+(?=(?:inch|mile|pound|hour|ton|cup|gallon)s?\b)/gi, "0.25 ")
+    // ...attached ("350k"; "layer 1 k" is a conductivity), and not "2K paint"
+    // (two-component) or "4k tv".
+    .replace(/(\d+(?:\.\d+)?)k\b(?![\w.])(?!\s*(?:paint|clear|coat|primer|epoxy|urethane|resin|tv|monitor|video|display|resolution)\b)/gi, (m, n) => String(+(n * 1000).toFixed(6)))
+    .replace(/\$\s*(\d+(?:\.\d+)?)\s*(?:m|mm|million)\b/gi, (m, n) => "$" + +(n * 1e6).toFixed(6))
+    .replace(/(\d+(?:\.\d+)?)\s+million\b/gi, (m, n) => String(+(n * 1e6).toFixed(6)))
+    .replace(/\b(\d+)[\s-]+(\d+)\/(\d+)(?=\s*(?:x|by|hp|horsepower|ft|feet|foot|lbs?|pounds?|gallons?|yards?|miles?|hours?|hrs?|tons?|cups?)\b)/gi,
+      (m, a, b, c) => (+c ? String(+(+a + b / c).toFixed(6)) : m));
+}
+
 export function queryFill(query, rows, opts) {
   const empty = { filled: {}, missing: [], unmatched: [] };
   if (!Array.isArray(rows) || !rows.length) return empty;
+  query = spellNumbers(query, new Set(rows.flatMap((r) => [String(r.l || ""), ...(Array.isArray(r.o) ? r.o.map(String) : [])]).join(" ").toLowerCase().split(/[^a-z]+/)));
   // A sign in words is a sign: "minus 10 degrees", "negative 10", the
   // typographic minus "\u221210" and "10 below zero" all filled +10, a 20-degree
   // error in a heating or freeze answer (2026-12-13). "100 minus 20" (a

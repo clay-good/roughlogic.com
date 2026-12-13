@@ -877,3 +877,24 @@ test("minus, negative, the typographic minus and below zero keep the sign", asyn
   // An en dash is punctuation, not a sign.
   assert.notEqual(queryFill("air temperature – 10 degrees", rows).filled.air_temp_f, "-10");
 });
+
+// 2026-12-13 number-words lens: words and shorthand become digits.
+test("numbers in words and shorthand read as digits, labels and kinds stay words", async () => {
+  const p = await answerQuery({ query: "what is 15 percent of 2.5k" });
+  assert.deepEqual([p.inputs.number, p.result.result ?? p.result.value ?? p.result.part], [2500, p.result.result ?? p.result.value ?? p.result.part]); // took 2.5
+  assert.equal(p.inputs.number, 2500);
+  const l = await answerQuery({ query: "monthly payment on a 350k loan at 6.5 percent for 30 years" });
+  assert.equal(l.inputs.principal, 350000);
+  const c = await answerQuery({ query: "how many yards of concrete for a ten by ten slab four inches thick" });
+  assert.deepEqual([c.status, c.inputs.length_ft, c.inputs.thickness_in], ["OK", 10, 4]);
+  const e = await answerQuery({ query: "cost to run a fifteen hundred watt heater eight hours a day at 15 cents" });
+  assert.deepEqual([e.inputs.watts, e.inputs.hours_per_day], [1500, 8]);
+  const h = await answerQuery({ query: "what is a half inch in mm" });
+  assert.ok(Math.abs(h.result.value - 12.7) < 1e-9);
+  const { spellNumbers } = await import("../../query-fill.js");
+  assert.equal(spellNumbers("150 amps 480 three phase"), "150 amps 480 three phase"); // a kind, not a 3
+  assert.equal(spellNumbers("one 20 amp circuit"), "one 20 amp circuit");
+  assert.equal(spellNumbers("2K paint mix"), "2K paint mix");
+  assert.equal(spellNumbers("1-1/4 inch emt"), "1-1/4 inch emt"); // trade sizes match as written
+  assert.equal(spellNumbers("confined on three sides", new Set(["three", "sides"])), "confined on three sides");
+});

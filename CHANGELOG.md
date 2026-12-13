@@ -6,6 +6,19 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Numbers in words and shorthand.**
+  - **Wrong value fixed:** "what is 15 percent of 2.5k" answered 15% of 2.5.
+  - "2.5k", "350k", "$1.2M" and "N million" are now read as numbers. So are "ten by ten", "fifteen
+    hundred", "two hundred thousand", "a dozen", "two and a half", "a half inch" and "a quarter
+    mile". A mixed number before x, hp, ft or lb ("1 1/2 hp") is read too.
+  - These stay as written: a word that is the calculator's own label or dropdown option
+    ("confinement on three sides", a Tail of "one"/"two"), a kind ("three phase", "two pole",
+    "three way"), a lone "one", a trade size before "inch" ("1-1/4 inch emt"), "2K paint", and
+    "zero".
+  - The door converts only shorthand before routing; word numbers are converted when a
+    calculator's boxes are filled.
+  - query-fill.js reached 74,664 B gzipped (99.6% of 75,000), so the cap is raised to 80,000
+    (scripts/check-module-sizes.mjs). CI builds run about 0.2% larger, which would have failed.
 - **Signs in words.** "Minus 10 degrees", "negative 10", a typographic minus ("−10°F") and
   "10 below zero" all filled +10 into a temperature box, across about 355 reading boxes: a
   20-degree error in heating, freeze and density answers. They now read -10. A figure before

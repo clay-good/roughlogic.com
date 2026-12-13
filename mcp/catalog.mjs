@@ -1936,7 +1936,10 @@ function sameTokens(query, tool) {
 }
 
 export async function answerQuery({ query } = {}) {
-  const q = String(query || "").trim();
+  // Numbers in words or shorthand become digits before routing, so the
+  // converter and the ranker see "2500", not "2.5k" (2026-12-13).
+  const { spellNumbers } = await import(new URL("../query-fill.js", import.meta.url).href);
+  const q = spellNumbers(String(query || "").trim(), false);
   if (!q) return { status: "NO_MATCH", query: q, message: "Pass a plain-language question." };
 
   const { byId, aliases: aliasRows, aliasExact, aliasPhrases } = await load();
