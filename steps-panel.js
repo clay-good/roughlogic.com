@@ -11,6 +11,11 @@ import { fmt } from "./ui-fields.js";
 export function stepNum(v) {
   if (Number.isInteger(v)) return fmt(v, 0);
   const a = Math.abs(v);
+  // Below 0.001 four decimals keep too little: a p-value of 0.0000149, a steel
+  // CTE of 6.5e-6 /F and a 1e-5 dilution all printed "0" (40 rows, 2026-12-12).
+  // Three significant figures there; float noise (a closure sum of -2.7e-14)
+  // is still 0.
+  if (a < 0.001) return a < 1e-12 ? "0" : v.toFixed(Math.min(20, 2 - Math.floor(Math.log10(a)))).replace(/\.?0+$/, "");
   const s = fmt(v, a >= 1000 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : 4);
   return s.includes(".") ? s.replace(/\.?0+$/, "") : s;
 }

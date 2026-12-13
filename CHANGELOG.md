@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Show the steps no longer prints a small number as 0.** Values under 0.001 were cut to four
+  decimals, so 40 rows across the catalog read "0": a p-value of 0.0000149 in one-way ANOVA,
+  every steel expansion coefficient (0.0000065 per degree F), a 1e-5 plate dilution, and a
+  kinematic viscosity. They now keep three significant figures, on the page and at the
+  agent door alike; float noise from a sum that closes still prints 0.
 - **run_calculator: an empty string is a blank box.** "" in a number input reached the
   calculator and was read as 0 on 478 prefilled inputs, the same silent zero as null. A ""
   list of gas pipe sizes printed "larger than undefined". An empty string now means what a

@@ -443,3 +443,18 @@ test("the page's steps panel draws when a reader opens it", async () => {
   assert.match(text, /Worked values/, "and the worked values");
   assert.match(text, /120/, "including the number the compute returned");
 });
+
+// A value under 0.001 printed "0" at four decimals: a p-value of 0.0000149, a
+// steel expansion coefficient of 6.5e-6 /F, a 1e-5 plate dilution (40 rows
+// across the catalog, 2026-12-12). It keeps three significant figures; float
+// noise from a sum that closes is still 0.
+test("stepNum keeps a small value instead of printing 0", async () => {
+  const { stepNum } = await import("../../steps-panel.js");
+  assert.equal(stepNum(0.00001), "0.00001");
+  assert.equal(stepNum(0.000014930551), "0.0000149");
+  assert.equal(stepNum(6.5e-6), "0.0000065");
+  assert.equal(stepNum(-0.0000063), "-0.0000063");
+  assert.equal(stepNum(-2.6669e-14), "0");
+  assert.equal(stepNum(0.0012), "0.0012");
+  assert.equal(stepNum(12.5), "12.5");
+});
