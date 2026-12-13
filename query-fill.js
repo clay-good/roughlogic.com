@@ -1272,6 +1272,17 @@ export function queryFill(query, rows, opts) {
   // "a 30 square roof" is 3,000 sq ft of roof (a roofing square is 100 sq ft).
   const roofAreaRow = numberRows.find((r) => r.d === "roof_area_ft2");
   if (roofAreaRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)[\s-]*squares?\s+(?:of\s+)?(?:roof|roofing|shingles?)\b/i, (m, n) => `, ${roofAreaRow.l} ${+(n * 100).toFixed(2)} sq ft,`);
+  // "with 1/8 joints", "3/16 inch grout lines", "3/8 mortar joint": the one
+  // joint box, in inches (2026-12-13: tile-count answered 1/8 and 3/16 alike
+  // at its default joint).
+  const jointRows = numberRows.filter((r) => rowUnit(r) === "in" && /\bjoint\b/i.test(r.d.replace(/_/g, " ")) && !/per\s+joint/i.test(r.l || ""));
+  if (jointRows.length === 1) {
+    const F = "(\\d+\\/\\d+|\\d*\\.\\d+|\\d+)";
+    const fr = (t) => /\//.test(t) ? +(t.split("/")[0] / t.split("/")[1]).toFixed(5) : Number(t);
+    query = String(query)
+      .replace(new RegExp(`\\b${F}\\s*(?:"|in(?:ch(?:es)?)?\\.?)?\\s+(?:(?:grout|mortar|bed|head)\\s+)?(?:joints?|grout\\s+lines?|lines?\\s+of\\s+grout)\\b`, "i"), (m, n) => `, ${jointRows[0].l} ${fr(n)} in,`)
+      .replace(new RegExp(`\\b(?:(?:grout|mortar)\\s+)?joints?\\s+(?:of|at|width|width\\s+of|is)\\s+${F}\\s*(?:"|in(?:ch(?:es)?)?\\.?)?(?![\\d/])`, "i"), (m, n) => `, ${jointRows[0].l} ${fr(n)} in,`);
+  }
   // "at 208 single phase": a standard service voltage written before the
   // phase is that voltage (2026-12-13: amps-watts-kva left it unread and
   // answered at its 240 V default).

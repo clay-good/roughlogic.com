@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A sweep for answers given around an unread number.** All 726 probe questions were re-asked,
+  keeping each answer that left a number unread. One was wrong: "grout for 100 sq ft of 12x24
+  tile with 3/16 joints" read no joint and answered at the default, the same as 1/8. A joint
+  without its unit ("1/8 joint", "3/16 inch grout lines", "joints of 1/4") is now the joint in
+  inches, on any calculator with one joint box. The other 13 unread numbers were chatter. For
+  example, an 80 lb bag size, when Concrete already gives 60 and 80 lb bag counts.
 - **Ninth question sweep: electrical service.**
   - **Amps, Watts and kVA:** "Amps for 5000 watts at 208 single phase" answered at the page's 240
     V default; a standard service voltage written before "single/three phase" is now that voltage.

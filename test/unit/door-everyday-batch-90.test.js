@@ -693,3 +693,12 @@ test("kVA at a stated voltage, and the box for some wires and a switch", async (
   // A box the question names is asked for, never sized around.
   assert.equal((await answerQuery({ query: "box fill for a 4x4 box with 6 #12 wires" })).status, "MISSING_INPUTS");
 });
+
+// 2026-12-13 unread-and-defaulted sweep: a grout joint without "inch".
+test("a joint without its unit is the joint, in inches", async () => {
+  const a = await answerQuery({ query: "how much grout for 100 sq ft of 12x24 tile with 1/8 joint" });
+  const b = await answerQuery({ query: "how much grout for 100 sq ft of 12x24 tile with 3/16 joints" });
+  assert.deepEqual([a.inputs.grout_joint_width_in, b.inputs.grout_joint_width_in], [0.125, 0.1875]);
+  assert.ok(Math.abs(b.result.grout_lb / a.result.grout_lb - 1.5) < 1e-9); // was the same at the default joint
+  assert.equal((await answerQuery({ query: "how many bricks for a 10x8 wall with 3/8 mortar joint" })).inputs.mortar_joint_in, "0.375");
+});
