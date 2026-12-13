@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Shop questions.**
+  - "a 20 ft 4 inch schedule 40 steel pipe" now reads the 20 ft as the stock length (about
+    216 lb). The length had been unread.
+  - In bend allowance, "0.125 aluminum ... a 0.25 radius" now fills the sheet thickness and the
+    inside radius.
+  - "what rpm for a 1/2 inch drill" now answers through speeds and feeds.
 - **Landscaping, roofing and concrete questions.**
   - "a half acre" and "a quarter acre" are now read as 21,780 and 10,890 sq ft. They had read
     nothing.

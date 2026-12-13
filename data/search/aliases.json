@@ -13519,6 +13519,11 @@
    "kind": "question"
   },
   {
+   "term": "what rpm for a",
+   "target": "speeds-feeds",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

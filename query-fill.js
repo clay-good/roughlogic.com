@@ -1472,6 +1472,17 @@ export function queryFill(query, rows, opts) {
   const runRow2 = numberRows.find((r) => r.d === "horizontal_span_ft" && /^Horizontal run$/i.test(r.l || ""));
   if (runRow2) query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|foot|feet|')\s*(?:wide\s+(?:house|home|building|garage|shed|barn|roof|structure)|(?:building\s+)?span|(?:building|house)\s+width)\b/i,
     (m, n) => `, ${runRow2.l} ${+(n / 2).toFixed(4)} ft,`);
+  // Shop stock (2026-12-13): "a 20 ft 4 inch schedule 40 pipe" left the 20 ft
+  // unread among the inch boxes; "0.125 aluminum ... a 0.25 radius" left the
+  // sheet thickness and bend radius unread.
+  const stockLen = numberRows.find((r) => r.d === "length_in" && /^Length$/i.test(r.l || ""));
+  if (stockLen) query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|foot|feet|')\s+(?=(?:(?:long|piece|stick|length)\s+(?:of\s+)?)?[^?]{0,80}?\b(?:pipe|tube|tubing|bar|rod|angle|channel|beam|flat\s?bar|i-beam)s?\b)/i, (m, n) => `, ${stockLen.l} ${n} ft, `);
+  const sheetThk = numberRows.find((r) => r.d === "thickness_in" && /^Thickness$/i.test(r.l || ""));
+  const radiusRow = numberRows.find((r) => r.d === "inside_radius_in");
+  if (sheetThk && radiusRow) {
+    query = query.replace(/(?<![\d.\/])(0?\.\d+|\d+\/\d+)\s*(?:"|in(?:ch)?\.?)?\s+(?:thick\s+)?(?=(?:aluminum|aluminium|steel|stainless|copper|brass|sheet|plate|mild\s+steel|cold\s+rolled)\b)/i, (m, n) => `, ${sheetThk.l} ${n} in, `)
+      .replace(/(?<![\d.\/])(0?\.\d+|\d+\/\d+)\s*(?:"|in(?:ch)?\.?)?\s+(?:inside\s+)?(?:bend\s+)?radius\b/i, (m, n) => `, ${radiusRow.l} ${n} in, `);
+  }
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).

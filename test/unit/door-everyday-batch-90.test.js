@@ -957,3 +957,15 @@ test("half/quarter acre, a footing's length first, and a rafter's run from the b
   assert.deepEqual([r.id, r.inputs.horizontal_span_ft], ["rafter", 12]); // half the width
   assert.ok(Math.abs(r.result.rafter_length_ft - 12 * Math.sqrt(1 + 0.25)) < 1e-9);
 });
+
+// 2026-12-13 shop batch: stock length, sheet thickness, bend radius, drill rpm.
+test("a pipe's length, a sheet's thickness and bend radius, and drill rpm are read", async () => {
+  const p = await answerQuery({ query: "how much does a 20 ft 4 inch schedule 40 steel pipe weigh" });
+  assert.equal(p.inputs.length_in, 240);
+  assert.ok(Math.abs(p.result.weight_total_lb - 216) < 1); // 10.79 lb/ft x 20
+  const b = await answerQuery({ query: "what is the bend allowance for 0.125 aluminum at 90 degrees with a 0.25 radius" });
+  assert.deepEqual([b.inputs.thickness_in, b.inputs.inside_radius_in], [0.125, 0.25]);
+  const r = await answerQuery({ query: "what rpm for a 1/2 inch drill in steel" });
+  assert.deepEqual([r.id, r.status], ["speeds-feeds", "OK"]);
+  assert.notEqual((await answerQuery({ query: "what is the compression ratio for a refrigeration compressor" })).id, "displacement-cr");
+});
