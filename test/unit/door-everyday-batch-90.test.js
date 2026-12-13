@@ -734,3 +734,16 @@ test("a shape with no dimension refuses, and strays stay out", async () => {
   assert.equal(g.inputs?.core_spacing_in, undefined); // the 8 inch block is not a spacing
   assert.equal((await answerQuery({ query: "how long to run a sprinkler zone with 4 rotors at 3 gpm" })).inputs.zone_gpm, "12");
 });
+
+// 2026-12-13 zero-from-blank lens: a picked mode never answers all zeros.
+test("a blank value in a picked mode asks rather than answering zero", async () => {
+  const { computeElevationPressureLoss } = await import("../../calc-fire.js");
+  const { computeSineBar } = await import("../../calc-layout.js");
+  assert.match(computeElevationPressureLoss({ mode: "floors" }).error, /floors/);
+  assert.equal(computeElevationPressureLoss({ mode: "feet", value: 0 }).exact_psi, 0); // an explicit 0 still answers
+  assert.match(computeSineBar({ solve_for: "angle", bar_length_in: 5 }).error, /stack/);
+  assert.equal(computeSineBar({ solve_for: "angle", bar_length_in: 5, stack_height_in: 0 }).angle_deg, 0);
+  const r = await answerQuery({ query: "pressure lost going up 3 floors" });
+  assert.deepEqual([r.status, r.id, r.inputs.value], ["OK", "elevation-pressure-loss", 3]);
+  assert.ok(Math.abs(r.result.exact_psi - 13.02) < 1e-9);
+});

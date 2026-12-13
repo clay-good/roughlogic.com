@@ -2458,10 +2458,17 @@ export async function answerQuery({ query } = {}) {
       if (trial && trial.result && trial.result.error) refusal = trial.result.error;
     } catch { /* fall through to naming what is missing */ }
   }
+  // A result whose every computed number is zero is no answer either, unless
+  // the worked example's are too: a mode the question picked once took
+  // "0 cubic yards" for a column with no size (2026-12-13).
+  const allZero = (r) => {
+    const outs = Object.entries(r || {}).filter(([k, v]) => typeof v === "number" && !rows.some((x) => x.d === k));
+    return outs.length > 0 && outs.every(([k, v]) => v === 0 && !exampleZero.has(k));
+  };
   if (missingRequired.length && choseMode) {
     try {
       const trial = await run({ id: top.id, inputs: coerceForCompute(filled, rows, await inputDefaults(top.id)) });
-      if (trial && trial.result && !trial.result.error && !(trial.warnings || []).some((w) => w && (w.rule === "min" || w.rule === "max") && w.key in filled)) {
+      if (trial && trial.result && !trial.result.error && !allZero(trial.result) && !(trial.warnings || []).some((w) => w && (w.rule === "min" || w.rule === "max") && w.key in filled)) {
         const left = ignoredValue();
         return left.length ? unreadRefusal(left)
           : { ...trial, status: "OK", query: q, name: top.name, via: "registry", ...(await disclose()) };

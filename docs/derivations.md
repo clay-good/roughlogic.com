@@ -2383,7 +2383,7 @@ cross-check.
 | calc-fire.js | `computeAerialLadderReach` | `{ angle_deg, extension_ft }` | _ | _ | _ |
 | calc-fire.js | `computeBrakingDistance` | `{ speed_mph, friction_coefficient, grade_percent = 0, reaction_time_s = 1.5 }` | _ | _ | _ |
 | calc-fire.js | `computeConfinedSpaceVent` | `{ length_ft = 0, width_ft = 0, height_ft = 0, volume_ft3 = null, blower_cfm =...` | _ | _ | _ |
-| calc-fire.js | `computeElevationPressureLoss` | `{ mode = "floors", value = 0, floor_height_ft = 10, direction = "up" } = {}` | _ | _ | _ |
+| calc-fire.js | `computeElevationPressureLoss` | `{ mode = "floors", value = null, floor_height_ft = 10, direction = "up" } = {}` | _ | _ | _ |
 | calc-fire.js | `computeExtinguisherCoverage` | `{ floor_area_sf = 0, hazard_class = "A", travel_distance_ft = 0, area_cap_sf ...` | _ | _ | _ |
 | calc-fire.js | `computeFdcSupplyCheck` | `{ fdc_pressure_psi = 0, total_flow_gpm = 0, lines = 2, line_length_ft = 0, fr...` | _ | _ | _ |
 | calc-fire.js | `computeFireFriction` | `{ hose_diameter, gpm, length_ft }` | _ | _ | _ |
@@ -2792,7 +2792,7 @@ cross-check.
 | calc-layout.js | `computeDecimalToFraction` | `{ value_in = 0, denominator = 16 } = {}` | _ | _ | _ |
 | calc-layout.js | `computeEqualSpacing` | `{ run_in = 0, item_width_in = 0, mode = "max-gap", max_gap_in = 0, count = 0 ...` | _ | _ | _ |
 | calc-layout.js | `computePolygonMiter` | `{ sides = 0, size_mode = "side", size_in = 0 } = {}` | _ | _ | _ |
-| calc-layout.js | `computeSineBar` | `{ solve_for = "angle", bar_length_in = 5, stack_height_in = 0, target_angle_d...` | _ | _ | _ |
+| calc-layout.js | `computeSineBar` | `{ solve_for = "angle", bar_length_in = 5, stack_height_in = null, target_angl...` | _ | _ | _ |
 | calc-layout.js | `computeThreadPitch` | `{ thread_standard = "inch", tpi = 0, pitch_mm = 0, starts = 1 } = {}` | _ | _ | _ |
 | calc-layout.js | `computeTriangleAsa` | `{ angle_a_deg = 0, angle_b_deg = 0, included_side_c = 0 } = {}` | _ | _ | _ |
 | calc-layout.js | `computeTriangleSas` | `{ side_a = 0, side_b = 0, included_angle_deg = 0 } = {}` | _ | _ | _ |

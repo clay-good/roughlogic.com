@@ -1860,9 +1860,11 @@ FIRE_RENDERERS["sprinkler-k-factor"] = renderSprinklerKFactor;
 // --- v20 F.1: Elevation pressure loss/gain (`elevation-pressure-loss`) ---
 // Exact P = 0.434 * dH_ft; rule of thumb ~5 psi/floor (~10-ft floors).
 // dims: in { mode: dimensionless, value: dimensionless, floor_height_ft: L, direction: dimensionless } out: { exact_psi: M*L^-1*T^-2, rule_psi: M*L^-1*T^-2, elevation_ft: L }
-export function computeElevationPressureLoss({ mode = "floors", value = 0, floor_height_ft = 10, direction = "up" } = {}) {
+export function computeElevationPressureLoss({ mode = "floors", value = null, floor_height_ft = 10, direction = "up" } = {}) {
   if (mode !== "floors" && mode !== "feet") return { error: "Mode must be floors or feet." };
   if (direction !== "up" && direction !== "down") return { error: "Direction must be up or down." };
+  // A blank is no answer, not 0 psi (2026-12-13; an explicit 0 still is one).
+  if (value === null || value === undefined || value === "") return { error: mode === "floors" ? "Enter the number of floors." : "Enter the elevation change (ft)." };
   const v = Number(value) || 0;
   const fh = Number(floor_height_ft) || 0;
   if (!Number.isFinite(v) || v < 0) return { error: "Elevation change / floor count must be non-negative." };

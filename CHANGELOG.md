@@ -6,6 +6,14 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Zero-from-blank lens.** Every calculator was run in each of its modes with the numbers left
+  blank, looking for answers of all zeros like Concrete's "0 cubic yards". Two remained:
+  - Elevation Pressure Loss gave 0 psi for a blank floor count.
+  - Sine Bar gave 0 degrees for a blank stack.
+
+  Both now ask for the value; an explicit 0 still answers. The door also no longer accepts an
+  all-zero result in a mode the question picked, unless the worked example is zero too. "Pressure
+  lost going up 3 floors" now answers 13.0 psi.
 - **Eleventh question sweep: solar, fire, gas, concrete, landscape.**
   - **Concrete:** "How many sonotubes can i fill with a yard of concrete" answered **0 cubic
     yards**. A shape with a blank or zero dimension now refuses ("Enter every dimension of the

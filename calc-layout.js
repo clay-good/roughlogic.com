@@ -459,12 +459,15 @@ LAYOUT_RENDERERS["decimal-to-fraction"] = _v33renderDecimalToFraction;
 // 5 in or 10 in) set on a gauge-block stack of height H tilts to angle theta
 // where sin(theta) = H / L; so theta = arcsin(H/L) and H = L * sin(theta).
 // dims: in { solve_for: dimensionless, bar_length_in: L, stack_height_in: L, target_angle_deg: dimensionless } out: { bar_length_in: L, stack_height_in: L, angle_deg: dimensionless }
-export function computeSineBar({ solve_for = "angle", bar_length_in = 5, stack_height_in = 0, target_angle_deg = 0 } = {}) {
+export function computeSineBar({ solve_for = "angle", bar_length_in = 5, stack_height_in = null, target_angle_deg = null } = {}) {
   const _g = _finiteGuard({ bar_length_in, stack_height_in, target_angle_deg }); if (_g) return _g;
   const L = Number(bar_length_in) || 0;
   if (!(L > 0)) return { error: "Sine bar length must be positive (in)." };
   if (!["angle", "stack"].includes(String(solve_for))) return { error: "Unknown solve-for; use angle or stack." };
   const mode = String(solve_for) === "stack" ? "stack" : "angle";
+  // A blank is no answer, not a 0 degree angle (2026-12-13).
+  if (mode === "angle" && (stack_height_in === null || stack_height_in === "")) return { error: "Enter the gauge-block stack height (in)." };
+  if (mode === "stack" && (target_angle_deg === null || target_angle_deg === "")) return { error: "Enter the target angle (degrees)." };
   let angle_deg, stack_in;
   if (mode === "stack") {
     const ang = Number(target_angle_deg) || 0;
