@@ -12679,6 +12679,31 @@
    "kind": "question"
   },
   {
+   "term": "what size ac unit for",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
+   "term": "what size air conditioner for a",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
+   "term": "how many tons of ac for",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
+   "term": "how much primer for",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "gallons of primer for",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

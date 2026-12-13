@@ -211,7 +211,7 @@ export const floodCutQuantityExample = {
 
 function renderFloodCutQuantity(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: IICRC S500-2021 structural-removal principle by name (not reproduced). 4x8 drywall sheet = 32 ft^2. The cut height is a field decision driven by the highest moisture reading; Category 3 may require removing all wet porous material.";
-  const run = makeNumber("Affected wall run (linear ft)", "fcq-run", { step: "any", min: "0" });
+  const run = makeNumber("Affected wall run (ft)", "fcq-run", { step: "any", min: "0" });
   const cut = makeNumber("Cut height (in)", "fcq-cut", { step: "any", min: "0", value: "24" });
   cut.input.value = "24";
   const two = makeCheckbox("Cavity wet on both wall faces", "fcq-two");

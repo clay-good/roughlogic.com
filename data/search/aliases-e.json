@@ -688,6 +688,8 @@
     {"term":"how far apart can deck posts be","target":"deck-beam-post","kind":"question"},
     {"term":"deck post spacing","target":"deck-beam-post","kind":"question"},
     {"term":"how far can a deck beam span","target":"deck-beam-post","kind":"question"},
+    {"term":"how much primer for","target":"paint-coverage","kind":"question"},
+    {"term":"gallons of primer for","target":"paint-coverage","kind":"question"},
     {"term":"how many studs for a 20 foot wall","target":"wood-stud-wall-takeoff","kind":"question"},
     {"term":"what size header for a 6 foot opening","target":"header-sizing","kind":"question"},
     {"term":"what size header for a door opening","target":"header-sizing","kind":"question"},

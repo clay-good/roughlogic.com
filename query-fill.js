@@ -530,6 +530,17 @@ export function activeRows(rows, filled) {
   return rows.filter((r) => !Array.isArray(r.w) || r.w[1].includes(String((filled && filled[r.w[0]]) ?? r.w[2])));
 }
 
+const CHECKBOX_WORDS = {
+  primer_needed: /\b(?:primer|priming|prime\s+(?:it|coat|the))\b/i,
+  continuous: /\bcontinuous(?:\s+(?:load|duty))?\b/i,
+  surcharge: /\b(?:surcharge|spoil\s+pile|equipment\s+(?:near|beside|next\s+to)|traffic\s+(?:near|beside))\b/i,
+  has_insulation: /\b(?:insulation|insulated|batts?)\b/i,
+  insulated: /\b(?:insulation|insulated|batts?)\b/i,
+  has_baseboard: /\bbaseboards?\b/i,
+  two_sided: /\bboth\s+(?:sides|faces)\b/i,
+  closed_system: /\b(?:closed\s+system|check\s+valve|prv|pressure[\s-]+reducing\s+valve|backflow\s+preventer)\b/i,
+};
+
 export function queryFill(query, rows, opts) {
   const empty = { filled: {}, missing: [], unmatched: [] };
   if (!Array.isArray(rows) || !rows.length) return empty;
@@ -695,6 +706,22 @@ export function queryFill(query, rows, opts) {
       .replace(/\$?(\d[\d,]*(?:\.\d+)?)\s*(?:dollars?|usd)?\s+(?:job|cost)\b|\bcosts?\s+(?:of\s+)?\$?(\d[\d,]*(?:\.\d+)?)/gi, (m, a, b) => `, ${mcost.l} ${a || b},`)
       .replace(/\b(\d+(?:\.\d+)?)\s*(?:%|percent)\s+(margin|markup)\b|\b(margin|markup)\s+(?:of\s+)?(\d+(?:\.\d+)?)\s*(?:%|percent)/gi,
         (m, a, w1, w2, b) => `, ${w1 || w2}, ${mval.l} ${a || b},`);
+  }
+  // Concrete by its everyday words (2026-12-12): a sonotube, pier or post
+  // hole is a column ("8 inch tubes 4 ft deep" read 48 in of slab), and
+  // "4 ft by 4 ft by 4 inch pad" is a slab's length, width and thickness.
+  const shapeRow = selectRows.find((r) => r.d === "shape" && r.o.includes("column") && r.o.includes("slab"));
+  if (shapeRow) {
+    query = String(query);
+    if (/\b(?:sono[\s-]?tubes?|piers?|post\s+holes?|(?:form\s+)?tubes?|caissons?)\b/i.test(query)) {
+      query = query
+        .replace(/\b(\d+(?:\.\d+)?)\s*(?:"|in(?:ch(?:es)?)?\.?)\s*(?:diameter\s+|round\s+|wide\s+)?(?:sono[\s-]?tubes?|piers?|post\s+holes?|(?:form\s+)?tubes?|holes?|caissons?)\b/gi, (m, d) => `, column, diameter ${d} in,`)
+        .replace(/\b(\d+(?:\.\d+)?)\s*(?:"|in(?:ch(?:es)?)?\.?)\s*(?:wide|across|in\s+diameter|diameter)\b/gi, (m, d) => `, diameter ${d} in,`)
+        .replace(/\b(\d+(?:\.\d+)?)\s*(ft|feet|foot|')\s*(?:deep|tall|high|long)\b/gi, (m, h) => `, height ${h} ft,`)
+        .replace(/\b(?:sono[\s-]?tubes?|piers?|post\s+holes?|caissons?)\b/gi, "column");
+    }
+    query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:"|in(?:ch(?:es)?)?\.?)(?:\s+(?:thick|deep))?(?=\s+(?:pad|slab|patio|floor|walk|sidewalk|driveway)\b)/gi,
+      (m, l, w, t) => `, slab, length ${l} ft, width ${w} ft, thickness ${t} in,`);
   }
   // A production-rate tile's unitless "Quantity of work" is the job's size in
   // whatever unit it is written ("frame a 2000 sq ft house", 2026-12-12).
@@ -2848,6 +2875,24 @@ export function queryFill(query, rows, opts) {
       const m = re.exec(text);
       if (m) filled[r.d] = m[1];
     }
+  }
+
+  // A checkbox by the everyday word for it (2026-12-12: "how much primer for
+  // 400 sq ft" answered 0 gallons of primer with the box left off). Keyed by
+  // the box's own key, and only words that mean that box and nothing else;
+  // "no primer" / "without insulation" leave it off.
+  for (const r of rows) {
+    if (r.k !== "checkbox" || r.d in filled) continue;
+    const re = CHECKBOX_WORDS[r.d];
+    if (!re) continue;
+    const m = re.exec(String(query));
+    if (!m) continue;
+    const before = String(query).slice(Math.max(0, m.index - 16), m.index);
+    if (/\b(?:no|not|without|w\/o|skip|minus)\s+(?:\w+\s+)?$/i.test(before)) continue;
+    // "Surcharge near trench false" states the box, the other way.
+    const after = String(query).slice(m.index + m[0].length, m.index + m[0].length + 40);
+    if (/^(?:\s+[a-z]+){0,4}?\s*[:=]?\s*(?:false|no|off|0(?![\d.]))\b/i.test(after)) continue;
+    filled[r.d] = "true";
   }
 
   return {

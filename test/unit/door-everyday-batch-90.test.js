@@ -413,3 +413,21 @@ test("labor hours ask for the production rate and read a crew", async () => {
   assert.equal(b.inputs.crew_size, 4);
   assert.ok(Math.abs(b.result.worker_hours - 2000 / (40 * 0.85)) < 1e-9);
 });
+
+// 2026-12-12 sweep: concrete tubes and pads, checkbox words, a wall run.
+test("tubes, pads, primer, continuous loads and a flood-cut wall run are read", async () => {
+  const tube = await answerQuery({ query: "how many sonotubes of concrete for 8 inch tubes 4 ft deep" });
+  assert.equal(tube.inputs.shape, "column");
+  assert.deepEqual([tube.inputs.diameter_in, tube.inputs.height_ft], [8, 4]);
+  assert.ok(tube.inputs.thickness_in == null); // once read as 48 in of slab
+  const pad = await answerQuery({ query: "how many bags of concrete for a 4 ft by 4 ft by 4 inch pad" });
+  assert.deepEqual([pad.inputs.length_ft, pad.inputs.width_ft, pad.inputs.thickness_in], [4, 4, 4]);
+  const primer = await answerQuery({ query: "how much primer for 400 sq ft" });
+  assert.equal(primer.id, "paint-coverage");
+  assert.ok(primer.result.primer_gallons > 0); // once 0 with the box left off
+  assert.equal((await answerQuery({ query: "paint for 400 sq ft without primer" })).result.primer_gallons, 0);
+  assert.equal((await answerQuery({ query: "breaker size for a 30 amp continuous load" })).result.next_standard_A, 40);
+  const fc = await answerQuery({ query: "flood cut for 40 ft of wall with insulation" });
+  assert.equal(fc.inputs.wall_run_lf, 40);
+  assert.ok(fc.inputs.cut_height_in == null || Number(fc.inputs.cut_height_in) !== 480);
+});

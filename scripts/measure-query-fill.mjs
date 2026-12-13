@@ -120,6 +120,12 @@ function phrase(rows, inputs) {
 
 function sameValue(got, want) {
   if (got === undefined) return false;
+  // A checkbox reads the same at the door as "true", true or 1 (and "false",
+  // false or 0): mcp/catalog.mjs coerces each spelling to the boolean.
+  const bool = (v) => (v === true || /^(?:true|1)$/i.test(String(v)) ? 1 : v === false || /^(?:false|0)$/i.test(String(v)) ? 0 : null);
+  if (typeof want === "boolean" || typeof got === "boolean" || /^(?:true|false)$/i.test(String(got))) {
+    if (bool(got) !== null && bool(want) !== null) return bool(got) === bool(want);
+  }
   const a = Number(got), b = Number(want);
   if (Number.isFinite(a) && Number.isFinite(b)) {
     // The fill converts into the field's own unit, so equality is numeric with

@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Concrete tubes and pads, checkbox words, and a flood-cut wall run.** "Sonotubes for 8 inch
+  tubes 4 ft deep" put 48 in into a slab thickness; a tube, pier or post hole now chooses the
+  column shape with its diameter and depth. "A 4 ft by 4 ft by 4 inch pad" reads all three sizes.
+  "How much primer for 400 sq ft" answered 0 gallons of primer with the primer box left off;
+  a short list of unambiguous words now ticks a checkbox (primer, a continuous load, insulation,
+  baseboard, both sides, a surcharge, a closed system), and "no"/"without" leaves it off. Flood
+  Cut Quantity read "40 ft of wall" as a 480 in cut height because its wall-run box said "linear
+  ft"; it now says ft. "What size AC unit" and "how many tons of AC" reach the cooling-load
+  calculator.
 - **Breakeven works from the overhead and the margin (spec-v2065).** "What is the break even on a
   50000 overhead with 30 percent margin" matched nothing, and the calculator only worked in units
   and a unit price. An optional gross margin now gives break-even revenue as fixed costs divided by
