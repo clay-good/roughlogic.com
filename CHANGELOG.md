@@ -6,6 +6,9 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Torque written with a space.** "300 lb ft", "250 ft lbs" and "40 foot pounds" were read as
+  pounds and left unread. "How much horsepower does 300 lb ft of torque at 5000 rpm make" now
+  answers 285.6 hp. This applies only on calculators with a torque box.
 - **Automotive and shop questions.**
   - "How far can I drive on a quarter tank with a 20 gallon tank at 18 mpg" answered OK from the
     hose fill-time calculator, using its default bucket test and ignoring the mpg. The alias

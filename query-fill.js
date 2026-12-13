@@ -1597,6 +1597,10 @@ export function queryFill(query, rows, opts) {
   // target, which filled Motor RPM instead (2026-12-13).
   const motorRpm = numberRows.find((r) => r.d === "motor_rpm" && !rowUnit(r));
   if (motorRpm) query = query.replace(/\b(\d+(?:\.\d+)?)\s*rpm\s+(?:electric\s+)?motor\b/i, (m, n) => `${motorRpm.l} ${n}, motor`);
+  // Torque written with a space: "300 lb ft", "250 ft lbs", "40 foot pounds"
+  // (2026-12-13: read as 300 lb and left unread). Only where a box takes torque.
+  if (numberRows.some((r) => rowUnit(r) === "lb-ft"))
+    query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:(?:lbs?|pounds?)[\s.-]*(?:ft|feet|foot)|(?:ft|foot|feet)[\s.-]*(?:lbs?|pounds?))\.?(?!\s*(?:per|\/))\b/gi, "$1 lb-ft");
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).

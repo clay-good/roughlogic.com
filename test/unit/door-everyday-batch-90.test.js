@@ -1193,3 +1193,11 @@ test("a quarter tank's range; a target rpm is not the motor rpm", async () => {
   assert.notEqual(queryFill("what pulley size to slow a 1725 rpm motor to 600 rpm", T["belt-pulley"]).filled.motor_rpm, "600");
   assert.equal(queryFill("a 1750 rpm motor with a 2 inch and 6 inch pulley", T["belt-pulley"]).filled.motor_rpm, "1750");
 });
+
+// 2026-12-13: torque written with a space ("300 lb ft", "250 ft lbs").
+test("300 lb ft of torque at 5000 rpm is 285.6 hp", async () => {
+  const r = await answerQuery({ query: "how much horsepower does 300 lb ft of torque at 5000 rpm make" });
+  assert.equal(r.status, "OK");
+  assert.equal(r.inputs.torque_lbft, 300);
+  assert.equal(Math.round(r.result.hp * 10) / 10, 285.6); // 300 x 5000 / 5252
+});
