@@ -544,3 +544,13 @@ test("a thread by its size-pitch, a cylinder's runtime, and a profit", async () 
   assert.deepEqual([p.id, p.result.profit_per_unit], ["markup-vs-margin", 1200]);
   assert.deepEqual((await answerQuery({ query: "markup vs margin price 5000 cost 3800" })).inputs, { cost: 3800, price: 5000 });
 });
+
+// spec-v2069: how many conductors fit in a box.
+test("how many wires fit in a standard box", async () => {
+  const a = await answerQuery({ query: "how many 12 gauge wires in a 4 x 1-1/2 square box" });
+  assert.deepEqual([a.status, a.id, a.result.max_conductors], ["OK", "box-fill", 9]);
+  assert.equal((await answerQuery({ query: "how many #14 wires fit in a 4x2-1/8 square box" })).result.max_conductors, 15);
+  assert.equal((await answerQuery({ query: "how many 12 gauge wires in a 4 x 1-1/2 square box with a receptacle and clamps" })).result.max_conductors, 6);
+  const f = await answerQuery({ query: "box fill 6 12 gauge wires 4 x 1-1/2 square box 1 device" });
+  assert.deepEqual([f.result.fill_in3, f.result.pass], [18, true]);
+});

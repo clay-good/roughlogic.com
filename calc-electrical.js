@@ -322,8 +322,8 @@ export const NEC_314_16A_BOX_IN3 = {
   "handy_4x2.125x1.875": 13.0, "handy_4x2.125x2.125": 14.0,
 };
 
-// dims: in { box_volume_in3: L^3, standard_box: dimensionless, conductors_by_size: dimensionless, devices: dimensionless, internal_clamps: dimensionless, largest_awg_for_clamp_and_device: dimensionless } out: { fill_in3: L^3, free_in3: L^3, pass: dimensionless, box_volume_in3: L^3, grounding_in3: L^3 }
-export function computeBoxFill({ box_volume_in3, standard_box = null, conductors_by_size, devices = 0, internal_clamps = false, largest_awg_for_clamp_and_device = null, grounding_conductors = 0 }) {
+// dims: in { box_volume_in3: L^3, standard_box: dimensionless, conductors_by_size: dimensionless, count: dimensionless, devices: dimensionless, internal_clamps: dimensionless, largest_awg_for_clamp_and_device: dimensionless } out: { fill_in3: L^3, free_in3: L^3, pass: dimensionless, box_volume_in3: L^3, grounding_in3: L^3, max_conductors: dimensionless, per_conductor_in3: L^3, allowance_in3: L^3 }
+export function computeBoxFill({ box_volume_in3 = null, standard_box = null, conductors_by_size = null, count: wire_count = null, devices = 0, internal_clamps = false, largest_awg_for_clamp_and_device = null, grounding_conductors = 0 }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (standard_box !== null && standard_box !== undefined && standard_box !== "" && standard_box !== "custom") {
     if (!Object.hasOwn(NEC_314_16A_BOX_IN3, String(standard_box))) return { error: "Standard box must be one of: " + Object.keys(NEC_314_16A_BOX_IN3).join(", ") + "." };
@@ -337,7 +337,28 @@ export function computeBoxFill({ box_volume_in3, standard_box = null, conductors
   if (["box_volume_in3", "devices"].some((k) => Number(arguments[0]?.[k]) < 0)) return { error: "Box volume and device count cannot be negative." };
   box_volume_in3 = Number(box_volume_in3);
   if (!(box_volume_in3 > 0)) return { error: "Box volume must be positive (cubic inches)." };
-  if (!conductors_by_size || typeof conductors_by_size !== "object") return { error: "Enter the conductors by size." };
+  // spec-v2069: conductors of one size, given flat (the page's Conductor AWG
+  // and Conductor count) -- or, with no count, the most that fit: "how many
+  // 12 gauge wires in a 4 x 1-1/2 square box" is Table 314.16(A)'s own
+  // question (21.0 / 2.25 = 9).
+  if (!conductors_by_size || typeof conductors_by_size !== "object") {
+    const a = largest_awg_for_clamp_and_device;
+    if (a === null || a === undefined || a === "") return { error: "Enter the conductors by size, or pick the conductor AWG." };
+    if (BOX_FILL_PER_CONDUCTOR_IN3[a] === undefined) return { error: "Unknown AWG for box fill: " + a };
+    if (wire_count === null || wire_count === undefined || wire_count === "") {
+      const per = BOX_FILL_PER_CONDUCTOR_IN3[a];
+      const nEgc = Number(grounding_conductors) || 0;
+      if (nEgc < 0 || !Number.isInteger(nEgc)) return { error: "Equipment grounding conductors is a whole number, zero or more." };
+      if (!Number.isInteger(Number(devices))) return { error: "Device count is a whole number." };
+      const allowance_in3 = (internal_clamps ? per : 0) + 2 * per * devices + (nEgc === 0 ? 0 : per * (1 + 0.25 * Math.max(0, nEgc - 4)));
+      const max_conductors = Math.max(0, Math.floor((box_volume_in3 - allowance_in3) / per + 1e-9));
+      return {
+        max_conductors, per_conductor_in3: per, box_volume_in3, ...(allowance_in3 > 0 ? { allowance_in3 } : {}),
+        note: "Most " + a + " AWG conductors that fit = (box volume - allowances) / " + per + " in^3 each, rounded down (NEC 314.16(B)(1), Table 314.16(B)). Allowances: internal clamps one conductor, each device yoke two, and the equipment grounding conductors one (plus a quarter for each beyond four). A conductor that passes through unbroken counts once; a pigtail or a conductor that starts and ends in the box does not count. Enter a count to check a fill.",
+      };
+    }
+    conductors_by_size = { [a]: wire_count };
+  }
   // The clamp, device and grounding allowances are taken on the LARGEST conductor present.
   // Until 2026-10-10 an omitted size meant 14 AWG whatever was in the box, and the 314.16(B)(5)
   // grounding allowance the citation names was not computed at all.
@@ -851,7 +872,7 @@ export function renderBoxFill(inputRegion, outputRegion, citationEl, params) {
     { value: "18", label: "18" }, { value: "16", label: "16" }, { value: "14", label: "14" },
     { value: "12", label: "12" }, { value: "10", label: "10" }, { value: "8", label: "8" }, { value: "6", label: "6" },
   ]);
-  const count = makeNumber("Conductor count", "bf-count", { step: "1", min: "0" });
+  const count = makeNumber("Conductor count (blank: the most that fit)", "bf-count", { step: "1", min: "0" });
   const devices = makeNumber("Device count", "bf-dev", { step: "1", min: "0" });
   const clamps = makeCheckbox("Internal clamps present", "bf-clamps");
   const egc = makeNumber("Equipment grounding conductors (not in the count above)", "bf-egc", { step: "1", min: "0" });
@@ -869,13 +890,14 @@ export function renderBoxFill(inputRegion, outputRegion, citationEl, params) {
     const r = computeBoxFill({
       box_volume_in3: Number(vol.input.value) || 0,
       standard_box: std.select.value,
-      conductors_by_size: { [a]: Number(count.input.value) || 0 },
+      count: count.input.value === "" ? null : Number(count.input.value),
       devices: Number(devices.input.value) || 0,
       internal_clamps: clamps.input.checked,
       largest_awg_for_clamp_and_device: a,
       grounding_conductors: Number(egc.input.value) || 0,
-    }); stepsFor(outputRegion, inputRegion, ["standard_box", "box_volume_in3", "conductors_by_size", "devices", "internal_clamps", "largest_awg_for_clamp_and_device", "grounding_conductors"], r);
+    }); stepsFor(outputRegion, inputRegion, ["standard_box", "box_volume_in3", "count", "devices", "internal_clamps", "largest_awg_for_clamp_and_device", "grounding_conductors"], r);
     if (r.error) { outFill.textContent = r.error; outPass.textContent = "-"; return; }
+    if (r.max_conductors != null) { outFill.textContent = "Most that fit: " + r.max_conductors + (r.max_conductors === 1 ? " conductor" : " conductors") + (r.allowance_in3 ? " (" + fmt(r.allowance_in3, 2) + " in^3 of allowances)" : ""); outPass.textContent = "-"; return; }
     outFill.textContent = fmt(r.fill_in3, 2) + " in^3 of " + fmt(r.box_volume_in3, 2) + " in^3 (free " + fmt(r.free_in3, 2) + " in^3)";
     outPass.textContent = r.pass ? "Pass" : "Fail";
   }, DEBOUNCE_MS);

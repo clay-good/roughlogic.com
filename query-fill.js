@@ -539,6 +539,7 @@ const CHECKBOX_WORDS = {
   has_baseboard: /\bbaseboards?\b/i,
   two_sided: /\bboth\s+(?:sides|faces)\b/i,
   closed_system: /\b(?:closed\s+system|check\s+valve|prv|pressure[\s-]+reducing\s+valve|backflow\s+preventer)\b/i,
+  internal_clamps: /\b(?:internal\s+)?(?:cable\s+)?clamps?\b/i,
 };
 
 // A dropdown option by the everyday words for it, where the option's own
@@ -776,7 +777,7 @@ export function queryFill(query, rows, opts) {
   if (numberRows.some((r) => ["mo", "yr"].includes(rowUnit(r)))) query = String(query).replace(/\b(\d+(?:\.\d+)?\s*(?:years?|yrs?))\s+(?:per|a|each)\s+month\b/gi, "$1,");
   // "3 #6 THHN", "4 number 10 wires", "4 4/0": a count of conductors of one
   // size (spec-v2066). The count goes to the conductor count, the size to AWG.
-  const awgSel = selectRows.find((r) => r.d === "awg" && r.o.includes("12"));
+  const awgSel = selectRows.find((r) => (r.d === "awg" || r.d === "largest_awg_for_clamp_and_device") && r.o.includes("12"));
   const condCount = numberRows.find((r) => r.d === "count" && /conductor/i.test(r.l || ""));
   if (awgSel && condCount) {
     // The raceway by its trade name (PVC is the Schedule 40 column).
@@ -788,8 +789,26 @@ export function queryFill(query, rows, opts) {
     // The size is set directly and its number taken out of the text: "8"
     // beside "3/4 emt", or "4/0" read as a fraction, never reached the select.
     const take = (m, n, a) => { if (!awgSel.o.includes(a) || presetSelect[awgSel.d]) return m; presetSelect[awgSel.d] = a; return `, ${condCount.l} ${n}, `; };
-    query = String(query).replace(/\b(\d{1,3})\s+(?:#\s*|no\.?\s*|number\s+)?(\d{1,2}(?:\/0)?)(?:\s*awg)?\s+(?=(?:thhn|thwn(?:-2)?|xhhw(?:-2)?|wires?|conductors?|cu|copper|al)\b)/i, take)
+    query = String(query).replace(/\b(\d{1,3})\s+(?:#\s*|no\.?\s*|number\s+)?(\d{1,2}(?:\/0)?)(?:\s*(?:awg|gauge|ga))?\s+(?=(?:thhn|thwn(?:-2)?|xhhw(?:-2)?|wires?|conductors?|cu|copper|al)\b)/i, take)
       .replace(/\b(\d{1,3})\s+(?:#\s*|no\.?\s*|number\s+)(\d{1,2}(?:\/0)?)\b/i, take);
+    // A size with no count, "how many 12 gauge wires" (2026-12-13).
+    // ...or "#14 wires".
+    if (!presetSelect[awgSel.d]) query = query.replace(/(?:#\s*|\bno\.?\s*|\bnumber\s+|\b)(\d{1,2}(?:\/0)?)\s*(?:awg|gauge|ga)\b|#\s*(\d{1,2}(?:\/0)?)(?=\s+(?:thhn|thwn(?:-2)?|xhhw(?:-2)?|wires?|conductors?|cu|copper|al)\b)/i, (m, a, b) => { const v = a || b; if (!awgSel.o.includes(v)) return m; presetSelect[awgSel.d] = v; return " "; });
+  }
+  // "with 6 #12 and a device": one device yoke (2026-12-13: the fill was
+  // checked with none).
+  const devRow = numberRows.find((r) => r.d === "devices" && /device/i.test(r.l || ""));
+  if (devRow) query = String(query).replace(/\b(?:a|an|one|single)\s+(?:device|receptacle|switch|outlet|gfci|duplex)\b/gi, `, ${devRow.l} 1,`);
+  // A standard box by its size, "4 x 1-1/2 square box" (NEC Table 314.16(A)).
+  const boxSel = selectRows.find((r) => r.d === "standard_box" && r.o.includes("square_4x1.5"));
+  if (boxSel) {
+    const DEPTH = { "1-1/4": "1.25", "1.25": "1.25", "1 1/4": "1.25", "1-1/2": "1.5", "1.5": "1.5", "1 1/2": "1.5", "2-1/8": "2.125", "2.125": "2.125", "2 1/8": "2.125" };
+    query = String(query).replace(/\b(4(?:-11\/16)?)\s*(?:in(?:ch)?|")?\s*(?:x|by)\s*(1[- ]1\/4|1\.25|1[- ]1\/2|1\.5|2[- ]1\/8|2\.125)\s*(?:in(?:ch)?|")?(?:\s+deep)?\s+(square|round|octagon)\b/i, (m, w, d, kind) => {
+      const opt = `${/^oct/i.test(kind) ? "round" : kind.toLowerCase()}_${w === "4" ? "4" : "4.6875"}x${DEPTH[d.replace(/\s+/, " ")] || DEPTH[d]}`;
+      if (!boxSel.o.includes(opt)) return m;
+      presetSelect[boxSel.d] = opt;
+      return " box ";
+    });
   }
   // A plain SEER where the box asks for SEER2 is that rating times 0.95 (the
   // DOE Appendix M1 external-static delta seer-eer applies), 2026-12-13.

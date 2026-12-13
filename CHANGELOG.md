@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Box Fill says how many conductors fit (spec-v2069).** "How many 12 gauge wires in a 4 x 1-1/2
+  square box" matched nothing. Leave the conductor count blank and Box Fill now gives the most
+  that fit after the clamp, device and grounding allowances: 9 for #12 in that box, 6 with a
+  device and clamps, matching NEC Table 314.16(A). The question reader takes "12 gauge", "#14
+  wires", standard box sizes, "a receptacle" and "clamps".
 - **Threads, gas cylinders and a profit.** "What size drill for a 3/8-16 tap" and "torque for a
   1/2-13 bolt" now read the size and pitch (only standard UNC/UNF pairs, so a range like 10-20 is
   never a thread). "How long will an 80 cubic foot argon tank last at 25 cfh" matched nothing; cfh

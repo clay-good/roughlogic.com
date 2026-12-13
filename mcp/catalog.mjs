@@ -2424,12 +2424,17 @@ export async function answerQuery({ query } = {}) {
   // An output the tile's own worked example leaves null is optional, not a
   // failure: markup-vs-margin's total_profit is null with no unit count, and
   // "markup if i charge 150 and it costs 100" was refused for it (2026-12-12).
-  let exampleNull = new Set();
+  // ...and so is a zero it returns: box-fill's grounding allowance is 0 with
+  // no ground wires, in its own example too (2026-12-13).
+  let exampleNull = new Set(), exampleZero = new Set();
   try {
     const ex = await run({ id: top.id, inputs: {} });
-    if (ex && ex.usedExample && ex.result && !ex.result.error) exampleNull = new Set(Object.keys(ex.result).filter((k) => ex.result[k] === null));
+    if (ex && ex.usedExample && ex.result && !ex.result.error) {
+      exampleNull = new Set(Object.keys(ex.result).filter((k) => ex.result[k] === null));
+      exampleZero = new Set(Object.keys(ex.result).filter((k) => ex.result[k] === 0));
+    }
   } catch { /* no example: every output must answer */ }
-  const answers = (r) => r && !r.error && Object.entries(r).every(([k, v]) => (v === null && exampleNull.has(k)) || (v !== null && v !== undefined && (typeof v !== "number" || (Number.isFinite(v) && v !== 0))));
+  const answers = (r) => r && !r.error && Object.entries(r).every(([k, v]) => (v === null && exampleNull.has(k)) || (v === 0 && exampleZero.has(k)) || (v !== null && v !== undefined && (typeof v !== "number" || (Number.isFinite(v) && v !== 0))));
   const numericKey = (k) => rows.some((r) => r.d === k && (r.k === "number" || r.k === undefined));
   // What the trial said when it did not answer. A calculator that refuses in
   // its own words has told the agent more than the field index can: "Enter the

@@ -12894,6 +12894,46 @@
    "kind": "question"
   },
   {
+   "term": "wires in a 4 inch square box",
+   "target": "box-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in a square box",
+   "target": "box-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires fit in a",
+   "target": "box-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in a box",
+   "target": "box-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in a junction box",
+   "target": "box-fill",
+   "kind": "question"
+  },
+  {
+   "term": "how many conductors in a box",
+   "target": "box-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in a 4x",
+   "target": "box-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in a 4 x",
+   "target": "box-fill",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"
