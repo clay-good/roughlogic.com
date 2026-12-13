@@ -6,6 +6,10 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A post's height is its unbraced length.** "A 4x4 post 8 feet tall" left the wood column
+  calculator's unbraced length empty. It now fills 96 in. This applies only on column calculators
+  whose box is labeled "Unbraced length" and that have no moment or bending box. A beam's
+  unbraced length is the distance between lateral braces, not its height.
 - **A wood member's nominal size is its dressed section.** "How much weight can a 2x4 hold" filled
   the wood column calculator with 2 x 4 in, a third more area than a real 1.5 x 3.5 in stick.
   Sawn-lumber member calculators with a width and depth box now take the dressed size. That covers

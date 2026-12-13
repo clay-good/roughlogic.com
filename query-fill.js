@@ -1579,6 +1579,12 @@ export function queryFill(query, rows, opts) {
   if (devW) query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:w|watts?)\s+(?=(?:led\s+)?(?:bulbs?|lights?|lamps?|fixtures?|devices?)\b)/i, (m, n) => `, ${devW.l} ${n}, `);
   const priV = numberRows.find((r) => r.d === "primary_V"), secV = numberRows.find((r) => r.d === "secondary_V");
   if (priV && secV) query = query.replace(/\b(\d{3,5})\s*(?:v|volts?)?\s*(?:to|-|\/)\s*(\d{3,5})\s*(?:v|volts?)?\b/i, (m, a, b) => `, ${priV.l} ${a}, ${secV.l} ${b}, `);
+  // A column's or post's height is its unbraced length: "a 4x4 post 8 feet
+  // tall" (2026-12-13: the 8 went unread). Not on a beam's tile, where the
+  // unbraced length is between lateral braces.
+  const lenRow = numberRows.find((r) => /^unbraced length\b(?!\s+lb\b)/i.test(r.l || ""));
+  if (lenRow && !rows.some((r) => /\b(?:moment|bending|mmax|fb)\b/i.test(String(r.l || ""))))
+    query = query.replace(/\b(\d+(?:\.\d+)?)\s*(ft|feet|foot|'|in|inch(?:es)?|")\s+(?:tall|high)\b/i, (m, n, u) => `, ${lenRow.l} ${n} ${/^(?:in|inch|inches|")$/i.test(u) ? "in" : "ft"}, `);
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).

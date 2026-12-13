@@ -1157,3 +1157,14 @@ test("joist hold -> lumber spans; a 2x4 column is 1.5 x 3.5", async () => {
   const g = queryFill("a 2x6", T["glulam-volume-factor"]).filled;
   assert.notEqual(g.width_in, "1.5"); // glulam is not dressed lumber
 });
+
+// 2026-12-13: a post's height is its unbraced length; a beam's is not.
+test("a 4x4 post 8 feet tall is 96 in unbraced", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const c = queryFill("how much weight can a 4x4 post hold 8 feet tall", T["column-buckling-wood"]).filled;
+  assert.deepEqual([c.b_in, c.d_in, c.le_in], ["3.5", "3.5", "96"]);
+  assert.equal(queryFill("a beam 8 feet tall", T["steel-beam-ltb"]).filled.lb_ft, undefined);
+});
