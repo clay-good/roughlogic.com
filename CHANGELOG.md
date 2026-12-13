@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A number beside a solve-for word fills that box.** "What temperature rise can a 199 kbtu
+  tankless give" chose "solve for kBTU", the very value it was handed, and "flow through a valve
+  with cv 20" read the 20 as the flow. A word that is both a solve-for option and a box, written
+  next to a number, now names that number, and the open box is solved for. The valve takes a
+  blank specific gravity as its shown 1.0, a city ("in Chicago") selects its tankless climate
+  zone, a quadrant bearing written "N 45 E" or "S 30.5 E" converts to azimuth (149.5°), and a
+  bare "azimuth 225" converts to S 45° W.
 - **Solve-for questions pick what they ask for.** "What is the range of a truck with a 30
   gallon tank at 18 mpg" was answered as the time to fill a 30 gallon tank with a hose; it now
   reaches the fuel range calculator and answers 540 miles (a blank load factor is its 1.0, not a refusal). "Maximum loan for a 10 percent debt yield on 100000 NOI"

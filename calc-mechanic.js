@@ -745,7 +745,7 @@ export const MECHANIC_RENDERERS = {
 export function computeValveFlowCoefficient({ solve_for = "flow", fluid = "liquid", specific_gravity = 1, cv = 0, flow_gpm = 0, dp_psi = 0 } = {}) {
   if (arguments[0]?.solve_for !== undefined && !["flow", "cv", "dp"].includes(arguments[0].solve_for)) return { error: "Solve for must be flow, cv or dp." };
   if (arguments[0]?.fluid !== undefined && !["liquid", "gas"].includes(arguments[0].fluid)) return { error: "Fluid must be liquid or gas." };
-  const SG = Number(specific_gravity) || 0;
+  const SG = specific_gravity == null ? 1 : Number(specific_gravity) || 0; // a blank box is the shown 1.0
   const Cv = Number(cv) || 0;
   const Q = Number(flow_gpm) || 0;
   const dP = Number(dp_psi) || 0;

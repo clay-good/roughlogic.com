@@ -533,6 +533,7 @@ export function activeRows(rows, filled) {
 export function queryFill(query, rows, opts) {
   const empty = { filled: {}, missing: [], unmatched: [] };
   if (!Array.isArray(rows) || !rows.length) return empty;
+  const valueNamed = new Set(); // solve-for option words that name a written number
   // Settle the mode first: a slab has no stem thickness for "4 in thick".
   if (rows.some((r) => Array.isArray(r.w))) {
     const mode = queryFill(query, rows.filter((r) => !Array.isArray(r.w)), opts);
@@ -728,6 +729,50 @@ export function queryFill(query, rows, opts) {
       .replace(/\b(\d+\/\d+|\d*\.\d+|\d+)\s*(?:inch|in\b|")?\s*(?:thick\s+)?(?=(?:steel\s+|mild\s+)?(?:plate|sheet|material)\b)/gi, "Material thickness $1 in ");
   }
   if (selectRows.some((r) => r.o.includes("rmin"))) query = String(query).replace(/\b(?:min(?:imum)?)\s+(?:curve\s+)?radius\b/gi, "rmin");
+  // A solve-for option written beside a number names that number, not the
+  // unknown: "a 199 kbtu tankless" chose "solve for kBTU" and left the burner
+  // box empty; "cv 20" chose "solve for Cv" (2026-12-12). The number goes to
+  // the box the option stands for, by that box's own label.
+  for (const r of selectRows) {
+    if (!/\b(solve|find|unknown|calculate)\b/i.test(r.l)) continue;
+    for (const o of r.o) {
+      const t = String(o).toLowerCase();
+      const box = /^[a-z]{2,}$/.test(t) && numberRows.find((n) => n.d === t || n.d.startsWith(t + "_"));
+      if (!box) continue;
+      // "18 mpg" already fills an MPG box by its unit; only a box the word
+      // cannot reach by unit ("Burner input", "Cv") needs the move.
+      const asUnit = canonicalUnit(t);
+      if (asUnit && rowUnit(box) && unitsCompatible(asUnit, rowUnit(box))) continue;
+      // Moved to the end: a first number's window is every word before it, so
+      // "flow through a valve with cv 20" read the 20 as the flow.
+      const N = "(?<![\\d./,])(\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)(?![\\d./]|,\\d)";
+      const moved = [];
+      const take = (_m, v) => { moved.push(`${box.l} ${v}`); return " "; };
+      query = String(query)
+        // "18 mpg" beside a box labelled MPG already reads in place.
+        .replace(new RegExp(`\\b${N}\\s*${t}\\b`, "gi"), (m, v) => (box.l.toLowerCase() === t ? m : take(m, v)))
+        .replace(new RegExp(`\\b${t}\\s+(?:of\\s+|=\\s*|is\\s+)?${N}(?![\\d.])`, "gi"), take);
+      if (moved.length) query = `${query.trim()}, ${moved.join(", ")}`;
+      if (box.l.toLowerCase() === t && new RegExp(`\\b${t}\\s+(?:of\\s+|=\\s*|is\\s+)?\\d|\\d\\s*${t}\\b`, "i").test(query)) valueNamed.add(t);
+    }
+  }
+  // A quadrant bearing is written "N 45 E": the quadrant is the two letters,
+  // the angle the number between, and the reader is converting it (2026-12-12).
+  const quadRow = selectRows.find((r) => r.o.includes("NE") && r.o.includes("SW"));
+  const qAngle = numberRows.find((r) => r.d === "quadrant_angle_deg");
+  if (quadRow && qAngle && selectRows.some((r) => r.o.includes("bearing_to_azimuth"))) {
+    query = String(query).replace(/\b([ns])\s*(\d+(?:\.\d+)?)\s*(?:°|deg(?:rees?)?)?\s*([ew])\b/gi,
+      (_m, a, v, b) => `bearing_to_azimuth, ${quadRow.l} ${(a + b).toUpperCase()}, ${qAngle.l} ${v}`);
+    // "azimuth 225" -- the tile's own name word is kept out of the naming
+    // contest, so a bare azimuth needs its degrees said.
+    query = query.replace(/\bazimuth\s+(?:of\s+|=\s*|is\s+)?(\d+(?:\.\d+)?)(?!\s*(?:°|deg|[\d.]))/gi, "azimuth $1 deg");
+  }
+  // A city that names a climate-zone option ("in chicago" -> 5A_Chicago_IL).
+  for (const r of selectRows) {
+    const cities = r.o.map((o) => [o, /^\d[A-C]?_([A-Za-z]+)_[A-Z]{2}$/.exec(String(o))]).filter(([, m]) => m);
+    if (cities.length < 3) continue;
+    for (const [o, m] of cities) query = String(query).replace(new RegExp(`\\b${m[1]}\\b`, "i"), o);
+  }
   // A refrigerant is spelled as its dropdown spells it (R_410A, R-410A).
   const refrig = selectRows.find((r) => r.o.some((v) => /^r[-_]?410a$/i.test(v)));
   if (refrig) {
@@ -1551,7 +1596,7 @@ export function queryFill(query, rows, opts) {
   const optionWordsInText = new Set();
   for (const r of selectRows) for (const o of r.o) {
     const tok = String(o).toLowerCase();
-    if (tok.length > 2 && /[a-z]/.test(tok) && text.includes(tok)) for (const w of tok.split(/[^a-z]+/)) if (w) optionWordsInText.add(w);
+    if (tok.length > 2 && /[a-z]/.test(tok) && text.includes(tok) && !valueNamed.has(tok)) for (const w of tok.split(/[^a-z]+/)) if (w) optionWordsInText.add(w);
   }
   const nameTokCount = new Map();
   for (const t of String((opts && opts.name) || "").toLowerCase().split(/[^a-z]+/)) if (t) nameTokCount.set(t, (nameTokCount.get(t) || 0) + 1);
@@ -1765,7 +1810,7 @@ export function queryFill(query, rows, opts) {
     // the other words of that name still match.
     for (const r of selectRows) for (const o of r.o) {
       const tok = String(o).toLowerCase();
-      if (!/^[a-z]+$/.test(tok) || !toks.includes(tok)) continue;
+      if (!/^[a-z]+$/.test(tok) || !toks.includes(tok) || valueNamed.has(tok)) continue;
       // labelTerms also keeps a stem ("thickness" -> "thicknes"), so drop that too.
       for (const w of [...wanted]) if (tok.startsWith(w) && tok.length - w.length <= 2) wanted.delete(w);
     }
@@ -2479,6 +2524,8 @@ export function queryFill(query, rows, opts) {
       const token = String(opt).toLowerCase().trim();
       if (!token) continue;
       const needsName = token.length < 3 || /^[\d.]+$/.test(token);
+      // "Cv 20" is the Cv box's value, not "solve for Cv".
+      if (valueNamed.has(token) && new RegExp(`\\b${token}\\s+\\d`).test(optText)) continue;
       // One number, one box: a numeric option is not a second reading of a
       // number a field already took. "20 ft wall" filled the wall length AND
       // the 20 ft plate stock, named by "length" from the wall's own label

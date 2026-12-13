@@ -187,12 +187,43 @@ test("solve-for questions pick their mode", async () => {
   // A valve's Cv is not its pressure drop, and "pressure drop across" solves for dp.
   const dp = await answerQuery({ query: "what is the pressure drop across a valve with cv 20 at 40 gpm" });
   assert.equal(dp.inputs.solve_for, "dp");
-  assert.equal(dp.inputs.dp_psi, undefined);
+  assert.ok(dp.inputs.dp_psi == null); // left for the calculator to solve
   // "what size hole" solves for the diameter; "1/4 inch plate" is the thickness.
   const punch = await answerQuery({ query: "what size hole can a 60 ton punch make in 1/4 inch plate" });
   assert.equal(punch.inputs.solve_for, "diameter");
   assert.equal(Number(punch.inputs.thickness_in), 0.25);
-  assert.equal(punch.inputs.diameter_in, undefined);
+  assert.ok(punch.inputs.diameter_in == null); // left for the calculator to solve
   assert.equal((await answerQuery({ query: "what temperature rise can a 199 kbtu tankless give at 5 gpm" })).inputs.solve_for, "dt");
   assert.equal((await answerQuery({ query: "what is the minimum radius for a 60 mph curve with 6 percent superelevation" })).inputs.mode, "rmin");
+});
+
+// A solve-for option word beside a number names that number (2026-12-12):
+// "a 199 kbtu tankless" solved for kBTU and left the burner box blank;
+// "flow through a valve with cv 20" read 20 as the flow.
+test("a solve-for option word beside a number is that box's value", async () => {
+  const flow = await answerQuery({ query: "what flow through a valve with cv 20 at 10 psi drop" });
+  assert.equal(flow.status, "OK");
+  assert.equal(flow.inputs.solve_for, "flow");
+  assert.equal(Number(flow.inputs.cv), 20);
+  assert.ok(Math.abs(flow.result.flow_gpm - 63.2456) < 0.01); // 20 x sqrt(10), blank SG = 1
+  const dp = await answerQuery({ query: "what is the pressure drop across a valve with cv 20 at 40 gpm" });
+  assert.equal(dp.status, "OK");
+  assert.equal(dp.result.dp_psi, 4); // (40 / 20)^2
+  const rise = await answerQuery({ query: "what temperature rise can a 199 kbtu tankless give at 5 gpm in chicago" });
+  assert.equal(rise.status, "OK");
+  assert.equal(rise.inputs.solve_for, "dt");
+  assert.equal(Number(rise.inputs.kbtu_input), 199);
+  assert.equal(rise.inputs.climate_zone, "5A_Chicago_IL");
+});
+
+test("a quadrant bearing and a bare azimuth convert", async () => {
+  const az = await answerQuery({ query: "bearing S 30.5 E to azimuth" });
+  assert.equal(az.status, "OK");
+  assert.equal(az.result.azimuth_deg, 149.5);
+  const sw = await answerQuery({ query: "what is the azimuth of s 30 w" });
+  assert.equal(sw.result.azimuth_deg, 210);
+  const br = await answerQuery({ query: "convert azimuth 225 to bearing" });
+  assert.equal(br.status, "OK");
+  assert.equal(br.result.quadrant, "SW");
+  assert.equal(br.result.quadrant_angle_deg, 45);
 });
