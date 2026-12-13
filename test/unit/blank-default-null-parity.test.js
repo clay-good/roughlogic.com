@@ -54,3 +54,18 @@ test("run_calculator: null on a prefilled field takes the shown default and says
   assert.equal(ohm.result.P, 1200);
   assert.equal(ohm.defaulted, undefined);
 });
+
+// A blank string is the same blank box: "" reached the compute and arithmetic
+// read it as 0 (478 fields), and a "" list printed "larger than undefined".
+test("run_calculator: an empty string is a blank box, of any kind", async () => {
+  const base = { rate_pct: 5, compounding: "monthly", years: 10, monthly_contribution: 0 };
+  const r = await run({ id: "compound-interest", inputs: { ...base, principal: "" } });
+  const shown = await run({ id: "compound-interest", inputs: { ...base, principal: 10000 } });
+  assert.equal(r.result.future_value, shown.result.future_value);
+  assert.deepEqual(r.defaulted, ["principal"]);
+  const ex = (await run({ id: "gas-pipe-sizing", inputs: {} })).inputs;
+  const g = await run({ id: "gas-pipe-sizing", inputs: { ...ex, candidate_sizes: "" } });
+  assert.doesNotMatch(String(g.result.recommended_size), /undefined/);
+  // ohms-law: "" is absent, and absent values are derived.
+  assert.equal((await run({ id: "ohms-law", inputs: { V: 120, I: 10, R: "", P: "" } })).result.R, 12);
+});

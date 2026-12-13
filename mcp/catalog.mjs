@@ -447,10 +447,16 @@ function coerceNumericStrings(schema, inputs, exampleRows, fn) {
       }
       continue;
     }
-    if (typeof value !== "string" || value.trim() === "") continue;
+    if (typeof value !== "string") continue;
     const kind = kinds.get(key);
-    const flag = booleanWord(value);
     const witness = key in example ? typeof example[key] : declared.get(key);
+    // A blank box sent as "" is absent, the catalog's null -- not the 0 that
+    // arithmetic on "" gives (2026-12-12: 478 prefilled fields answered 0).
+    if (value.trim() === "") {
+      if (kind ? kind === "number" : witness === "number") { if (out === inputs) out = { ...inputs }; out[key] = null; }
+      continue;
+    }
+    const flag = booleanWord(value);
     const boolean = kind ? kind === "checkbox" : witness === "boolean";
     if (boolean && flag !== undefined) {
       if (out === inputs) out = { ...inputs };
@@ -1380,7 +1386,11 @@ export async function run({ id, inputs } = {}) {
   let nullDefaulted = [];
   if (!usedExample && args && typeof args === "object") {
     const dflt = await inputDefaults(id);
-    nullDefaulted = Object.keys(args).filter((k) => args[k] === null && dflt.has(k));
+    // A blank string too, in a list or a checkbox (gas-pipe candidate sizes
+    // printed "larger than undefined") -- not in a text box, where the page
+    // itself sends "" and the compute's answer to it is the page's.
+    const textKind = new Set((schema ? schema.inputs : []).filter((f) => f.kind === "text" || f.kind === "textarea").map((f) => f.key));
+    nullDefaulted = Object.keys(args).filter((k) => (args[k] === null || (typeof args[k] === "string" && args[k].trim() === "" && !textKind.has(k))) && dflt.has(k));
     if (nullDefaulted.length) { args = { ...args }; for (const k of nullDefaulted) delete args[k]; }
   }
   // A caller can omit any input. A parameter with no default is then
