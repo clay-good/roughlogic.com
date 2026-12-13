@@ -532,7 +532,9 @@ function valueFor(qty, row, text, labelWords) {
   // per day" (2026-11-23).
   if (qty.offset && !/\b(from|distance|offset|away|setback|base|clearance|spacing)\b/i.test(String(row.l || "") + " " + row.d.replace(/_/g, " "))) return null;
   if (qty.delta && !/\b(rise|difference|delta|split|increase|differential|dt|drop|change)\b/i.test(String(row.l || "") + " " + row.d.replace(/_/g, " "))) return null;
-  if (qty.rate && fieldUnit && !new RegExp("\\bper " + qty.rate + "\\b").test(String(row.l || "").toLowerCase())) return null;
+  // ...a label may say it as "a day", "each day" or "daily" ("Hours the
+  // compressor runs a day" refused "8 hours a day", 2026-12-13).
+  if (qty.rate && fieldUnit && !new RegExp("\\b(?:per|a|an|each|every) " + qty.rate + "\\b|\\b" + ({ day: "daily", week: "weekly", month: "monthly", year: "annual|annually|yearly" }[qty.rate] || "per " + qty.rate) + "\\b").test(String(row.l || "").toLowerCase())) return null;
   if (qty.perQty && !/\bper\b|\/|\brate\b|\bcoverage\b|\beach\b|\bunit (?:cost|price|weight)\b/i.test(String(row.l || "")) && !/_per_|^per_|_p(?:sf|lf|cy|gal)$|rate|coverage|unit_/i.test(row.d)) return null;
   // The word RIGHT AFTER a figure names the box it belongs in, and it outranks
   // a label term anywhere else in the sentence. "What is the daily rate for a
@@ -1629,6 +1631,11 @@ export function queryFill(query, rows, opts) {
   // (2026-12-13: read as 300 lb and left unread). Only where a box takes torque.
   if (numberRows.some((r) => rowUnit(r) === "lb-ft"))
     query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:(?:lbs?|pounds?)[\s.-]*(?:ft|feet|foot)|(?:ft|foot|feet)[\s.-]*(?:lbs?|pounds?))\.?(?!\s*(?:per|\/))\b/gi, "$1 lb-ft");
+  // "8 hrs/day", "8 hr/day", "8 hours daily", "8 hours each day" are "8 hours
+  // per day" (2026-12-13: unread in every hours-per-day box).
+  query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\s*(?:\/\s*(?:day|d)\b|\s+(?:daily|each\s+day|every\s+day)\b)/gi, "$1 hours per day")
+    .replace(/\b(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\s*\/\s*(?:week|wk)\b/gi, "$1 hours per week")
+    .replace(/\b(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\s*\/\s*(?:year|yr)\b/gi, "$1 hours per year");
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).

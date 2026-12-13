@@ -1229,3 +1229,15 @@ test("gallons per minute, pounds per square inch, miles per hour, parts per mill
     assert.equal(queryFill(`${row.l} 7 ${spoken}`, rows).filled[row.d], "7", `${id} ${spoken}`);
   }
 });
+
+// 2026-12-13: per-time shorthand and "a day" labels.
+test("8 hrs/day and 8 hours daily fill an hours-a-day box", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  for (const q of ["8 hrs/day", "8 hours daily", "8 hours a day"]) {
+    assert.equal(queryFill(q, T["appliance-energy-cost"]).filled.hours_per_day, "8", q);
+    assert.equal(queryFill(q, T["ac-energy-use"]).filled.hours_per_day, "8", q); // "runs a day"
+  }
+});

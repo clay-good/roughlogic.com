@@ -6,6 +6,10 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Hours a day in every spelling.** "8 hrs/day", "8 hr/day" and "8 hours daily" were unread in
+  every hours-per-day box. A box labeled "a day" instead of "per day", such as the AC calculator's
+  "Hours the compressor runs a day", refused "8 hours a day". Both now fill. The same applies to
+  /week, /year, weekly and yearly.
 - **query-fill size cap raised from 85,000 to 90,000 bytes (gzip).** Today's question-reader fixes
   took it to 81,751 B, 96.2% of the old cap, and CI builds run about 0.2% larger. It loads with
   the search box, not the home view, and is still one algorithm, so it is not split.
