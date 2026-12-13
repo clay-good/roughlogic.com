@@ -541,11 +541,36 @@ const CHECKBOX_WORDS = {
   closed_system: /\b(?:closed\s+system|check\s+valve|prv|pressure[\s-]+reducing\s+valve|backflow\s+preventer)\b/i,
 };
 
+// A dropdown option by the everyday words for it, where the option's own
+// value is a code no one writes (2026-12-13). [field key, option, phrase]:
+// applied only where that field offers that option, and before the passes
+// that match option values as words -- "how far on a 20 gallon tank" chose
+// fuel-range's solve-for `tank` (the size a tank must be for a range), so
+// the reader got the other question answered. "Not/no/without" just before
+// the phrase leaves the field to the other passes.
+const OPTION_PHRASES = [
+  ["solve_for", "range", /\bhow\s+(?:far|many\s+miles)\b|\b(?:driving\s+)?range\s+(?:on|of|with)\b/i],
+  ["fuel", "LPG", /\b(?:lpg|propane|autogas)\b/i],
+  ["fuel", "CNG", /\b(?:cng|compressed\s+natural\s+gas)\b/i],
+  ["fuel", "diesel_2", /\bdiesel\b/i],
+  ["occupancy_class", "classroom", /\b(?:schools?|university|universities|college|classrooms?)\b/i],
+  ["occupancy_class", "industrial", /\b(?:manufacturing|factory|factories|industrial|plant)\b/i],
+  ["occupancy_class", "parking_garage", /\bparking\s+(?:garage|deck|structure)s?\b/i],
+  ["application", "floor", /\bsub-?floor(?:ing|s)?\b/i],
+  ["room_ceiling", "exclude", /\bwalls?\s+only\b|\b(?:no|without\s+(?:the|a)?)\s*ceilings?\b/i],
+];
+
 export function queryFill(query, rows, opts) {
   const empty = { filled: {}, missing: [], unmatched: [] };
   if (!Array.isArray(rows) || !rows.length) return empty;
   const valueNamed = new Set(); // solve-for option words that name a written number
   const presetSelect = {}; // a select a rewrite settled outright (key -> option)
+  for (const [key, opt, re] of OPTION_PHRASES) {
+    if (key in presetSelect) continue;
+    const row = rows.find((r) => r.d === key && r.k === "select" && Array.isArray(r.o) && r.o.includes(opt));
+    const m = row && re.exec(String(query));
+    if (m && !/\b(?:not|no|without)\s+(?:\w+\s+)?$/i.test(String(query).slice(0, m.index))) presetSelect[key] = opt;
+  }
   // Settle the mode first: a slab has no stem thickness for "4 in thick".
   if (rows.some((r) => Array.isArray(r.w))) {
     const mode = queryFill(query, rows.filter((r) => !Array.isArray(r.w)), opts);
@@ -822,7 +847,11 @@ export function queryFill(query, rows, opts) {
       // "18 mpg" already fills an MPG box by its unit; only a box the word
       // cannot reach by unit ("Burner input", "Cv") needs the move.
       const asUnit = canonicalUnit(t);
-      if (asUnit && rowUnit(box) && unitsCompatible(asUnit, rowUnit(box))) continue;
+      if (asUnit && rowUnit(box) && unitsCompatible(asUnit, rowUnit(box))) {
+        // Still the value's name, not the unknown: "MPG 25" (2026-12-13).
+        if (new RegExp(`\\b${t}\\s+(?:of\\s+|=\\s*|is\\s+)?\\d|\\d\\s*${t}\\b`, "i").test(query)) valueNamed.add(t);
+        continue;
+      }
       // Moved to the end: a first number's window is every word before it, so
       // "flow through a valve with cv 20" read the 20 as the flow.
       const N = "(?<![\\d./,])(\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)(?![\\d./]|,\\d)";
@@ -831,7 +860,13 @@ export function queryFill(query, rows, opts) {
       query = String(query)
         // "18 mpg" beside a box labelled MPG already reads in place.
         .replace(new RegExp(`\\b${N}\\s*${t}\\b`, "gi"), (m, v) => (box.l.toLowerCase() === t ? m : take(m, v)))
-        .replace(new RegExp(`\\b${t}\\s+(?:of\\s+|=\\s*|is\\s+)?${N}(?![\\d.])`, "gi"), take);
+        // ...unless the number names its own unit, one the box cannot hold:
+        // "30 gallon tank 15 mpg" put 15 in the tank (2026-12-13).
+        .replace(new RegExp(`\\b${t}\\s+(?:of\\s+|=\\s*|is\\s+)?${N}(?![\\d.])`, "gi"), (m, v, off, all) => {
+          const next = (String(all).slice(off + m.length).match(/^\s*([a-z][a-z/]*)/i) || [])[1];
+          const u = next && canonicalUnit(next);
+          return u && !(rowUnit(box) && unitsCompatible(u, rowUnit(box))) ? m : take(m, v);
+        });
       if (moved.length) query = `${query.trim()}, ${moved.join(", ")}`;
       if (box.l.toLowerCase() === t && new RegExp(`\\b${t}\\s+(?:of\\s+|=\\s*|is\\s+)?\\d|\\d\\s*${t}\\b`, "i").test(query)) valueNamed.add(t);
     }

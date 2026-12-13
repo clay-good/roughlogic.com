@@ -117,6 +117,9 @@ const UNIT_SPELLINGS = {
   // A utility rate is quoted in cents (2026-11-23): "15 cents per kwh", and a
   // "$0.15" converts into it.
   cents: ["cents", "cent", "¢", "cents per kwh", "cents/kwh", "¢/kwh"],
+  // Fuel economy (2026-12-13): with no unit an MPG box took whichever number
+  // sat after its label, so "15 mpg 30 gallon tank" filled MPG 30, tank 15.
+  mpg: ["mpg", "mi/gal", "miles per gallon"],
   // flow
   gpm: ["gpm"],
   gph: ["gph"],
@@ -199,7 +202,7 @@ function trailingParen(label) {
 // An allowlist, because a bare letter or symbol label is usually a variable:
 // "G" is a gust factor, "Km" a Michaelis constant, "a" a coefficient, and
 // "Tons" on cfm-per-ton are refrigeration tons, not 2,000 lb (2026-11-16).
-const WHOLE_LABEL_UNITS = new Set(["awg", "hp", "horsepower", "cfm", "gpm", "rpm", "mph", "hours", "years", "count"]);
+const WHOLE_LABEL_UNITS = new Set(["awg", "hp", "horsepower", "cfm", "gpm", "rpm", "mph", "mpg", "hours", "years", "count"]);
 
 export function unitFromLabel(label) {
   const inner = trailingParen(label);
@@ -311,6 +314,7 @@ const UNIT_FAMILIES = {
   money: { usd: 1, cents: 0.01 },
   liquidflow: { gpm: 1, gph: 0.0166666667, gpd: 0.000694444444, mgd: 694.444444, lpm: 0.264172052 },
   airflow: { cfm: 1, cfs: 60 },
+  fueleconomy: { mpg: 1 },
   voltage: { v: 1 },
   current: { a: 1, ma: 0.001, ka: 1000 },
   power: { w: 1, kw: 1000, hp: 745.699872 },

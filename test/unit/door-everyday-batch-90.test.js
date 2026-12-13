@@ -455,3 +455,25 @@ test("an AC's running amps, with SEER read as SEER2", async () => {
   assert.deepEqual([b.inputs.seer2, b.inputs.voltage_v], [15.2, 208]);
   assert.equal((await answerQuery({ query: "3 ton ac at 15.2 seer2 energy use" })).inputs.seer2, 15.2);
 });
+
+// 2026-12-13: a dropdown by its everyday word, and MPG read as a unit.
+test("fuel range keeps the tank and the mpg apart and asks the range", async () => {
+  for (const q of ["how far can i go on a 30 gallon tank at 15 mpg", "diesel truck 30 gallon tank 15 mpg range", "15 mpg 30 gallon tank how far"]) {
+    const r = await answerQuery({ query: q });
+    assert.equal(r.id, "fuel-range", q);
+    assert.deepEqual([r.inputs.tank_gal, r.inputs.mpg, r.inputs.solve_for], [30, 15, "range"], q);
+  }
+  const lpg = await answerQuery({ query: "how far can i go on a 20 gallon tank of lpg at 18 mpg" });
+  assert.equal(lpg.inputs.fuel, "LPG");
+  const t = await answerQuery({ query: "what size tank for 400 mile range at 25 mpg" });
+  assert.equal(t.inputs.solve_for, "tank");
+});
+
+test("a dropdown by the word people use for it", async () => {
+  const pick = async (q) => (await answerQuery({ query: q })).inputs;
+  assert.equal((await pick("lighting power density for a school 20000 sq ft")).occupancy_class, "classroom");
+  assert.equal((await pick("lighting power density manufacturing facility 50000 sq ft")).occupancy_class, "industrial");
+  assert.equal((await pick("plywood span for subfloor 3/4 inch 16 inch spacing")).application, "floor");
+  assert.equal((await pick("drywall for walls only 12x14 room 8 ft ceiling")).room_ceiling, "exclude");
+  assert.equal((await pick("drywall 12x14 room 8 ft walls and ceiling")).room_ceiling, undefined);
+});

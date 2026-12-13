@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Fuel range reads the tank and the mpg apart.** "15 mpg 30 gallon tank" filled MPG 30 and a
+  15-gallon tank, and "how far can I go on a 30 gallon tank at 15 mpg" picked the mode that sizes a
+  tank for a target range, so it answered the wrong question. MPG is now a unit the question
+  reader knows, a number that names its own unit is never moved into a box that cannot hold it,
+  and "how far" asks for the range. Some dropdowns are now picked by the words people use for
+  them: LPG/propane, diesel, a school or a factory (lighting density), subfloor (plywood span),
+  and "walls only" (drywall).
+  The question reader's size cap goes from 62,000 to 65,000 B gzipped. It is one algorithm, so it
+  isn't split, and it loads only with the search box.
 - **AC Energy Use gives the running amps (spec-v2067).** "How many amps does a 3 ton AC draw"
   matched nothing. The calculator already worked out the running kW from the size and SEER2; it
   now takes a supply voltage (240 V unless you say otherwise) and gives the average running
