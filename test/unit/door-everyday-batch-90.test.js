@@ -898,3 +898,17 @@ test("numbers in words and shorthand read as digits, labels and kinds stay words
   assert.equal(spellNumbers("1-1/4 inch emt"), "1-1/4 inch emt"); // trade sizes match as written
   assert.equal(spellNumbers("confined on three sides", new Set(["three", "sides"])), "confined on three sides");
 });
+
+// 2026-12-13 number-format lens: foot marks, ranges, stud lengths, round pools.
+test("foot-marked plans, stud lengths, ranges and round pools read right", async () => {
+  const c = await answerQuery({ query: "how many yards of concrete for a 20'x20' slab 4\" thick" });
+  assert.deepEqual([c.status, c.inputs.length_ft, c.inputs.width_ft], ["OK", 20, 20]);
+  const s = await answerQuery({ query: "how many 8' studs for a 24' wall at 16\" oc" });
+  assert.equal(s.inputs.wall_length_ft, 24); // was 8
+  const r = await answerQuery({ query: "how many squares for a roof between 1800 and 2000 sq ft" });
+  assert.notEqual(r.inputs?.footprint_ft2, 2000); // a range is not two values
+  const p = await answerQuery({ query: "how many gallons in an 18 x 52 round above ground pool" });
+  assert.deepEqual([p.inputs.diameter_ft, Math.round(p.result.gallons)], [18, 8249]);
+  const m = await answerQuery({ query: "monthly payment on $250,000.00 at 6.25% for 30 years" });
+  assert.equal(m.id, "loan-payment");
+});

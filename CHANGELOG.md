@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Number formats.**
+  - **Stud length:** "how many 8' studs for a 24' wall" filled an 8 ft wall. A stud's own length
+    is now dropped where no box asks for it.
+  - **Ranges:** "a roof between 1800 and 2000 sq ft" filled 1800 as the roof and 2000 as the
+    footprint. A range now fills nothing, and the door asks.
+  - **Foot marks:** plans written "20'x20'" or "20 ft. x 20 ft." are now read.
+  - **Round pools:** "a 24'x4' round pool" and "an 18 x 52 round above ground pool" are now read
+    as diameter by wall height. A wall over 12 is taken as inches.
+  - "monthly payment on $250,000.00 ..." now reaches the loan payment calculator.
 - **Numbers in words and shorthand.**
   - **Wrong value fixed:** "what is 15 percent of 2.5k" answered 15% of 2.5.
   - "2.5k", "350k", "$1.2M" and "N million" are now read as numbers. So are "ten by ten", "fifteen

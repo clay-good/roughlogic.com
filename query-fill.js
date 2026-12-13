@@ -639,6 +639,23 @@ export function queryFill(query, rows, opts) {
   query = String(query).replace(/\u2212(?=\s?\d)/g, "-")
     .replace(/(^|[^\d\s]\s*|^\s*)\b(?:minus|negative)\s+(\d)/gi, "$1-$2")
     .replace(/\b(\d+(?:\.\d+)?)\s*(?:°\s*)?(?:degrees?\s*)?(?:f\b|fahrenheit\s*)?\s*below\s+(?:zero|0)\b/gi, "-$1 degrees");
+  // A plan with foot marks: "20'x20'", "20 ft. x 20 ft." read nothing
+  // (2026-12-13).
+  // Only the mark and "ft." forms: "4 ft by 4 ft by 4 inch" already reads.
+  query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:'|ft\.)\s*(?:x|by|\u00d7)\s*(\d+(?:\.\d+)?)\s*(?:'|ft\.)?(?=[\s,;?!]|$)(?!\s*(?:x|by)\s*\d)/gi, "$1 x $2 ft")
+    // "between 1800 and 2000 sq ft" is a range, not two values: it filled
+    // 1800 as the roof and 2000 as the footprint. Ask instead.
+    .replace(/\bbetween\s+\$?\d[\d,]*(?:\.\d+)?\s+and\s+\$?\d[\d,]*(?:\.\d+)?/gi, "of some");
+  // An above-ground pool is named diameter by wall height: "a 24'x4' round
+  // pool" is 24 across and 4 deep, not 24 by 4 (2026-12-13).
+  if (rows.some((r) => r.d === "diameter_ft") && rows.some((r) => r.d === "shallow_ft") && rows.some((r) => r.d === "deep_ft"))
+    query = query.replace(/\b(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(?:ft\s+)?(?:(?:above[\s-]ground|swimming)\s+)?round\s+(?:above[\s-]ground\s+)?pool\b|\bround\s+pool\s+(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)(?:\s*ft)?\b/i,
+      // ...and a wall over 12 is inches: an "18 x 52" pool has a 52 in wall.
+      (m, a, b, c, d) => { const h = +(b || d) > 12 ? +((b || d) / 12).toFixed(6) : (b || d); return `round pool, Diameter ${a || c} ft, Shallow-end depth ${h} ft, Deep-end depth ${h} ft,`; });
+  // "8' studs for a 24' wall": a stud's length is the piece, not the wall
+  // (2026-12-13: it filled an 8 ft wall).
+  if (!rows.some((r) => /\bstud\s+length\b|\blength\s+of\s+(?:the\s+)?studs?\b|\bstud\s+height\b/i.test(r.l || "")))
+    query = query.replace(/\b\d+(?:\.\d+)?\s*(?:'|-?\s*(?:ft|foot|feet)\b)\s*(?:long\s+)?(?=studs?\b)/gi, "");
   // A plan in metres is the same plan in feet: "a 4m x 5m room" read only the
   // 4 (as a length), and "a 6m x 4m slab" nothing (2026-12-13).
   query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)?\s*(?:x|by|\u00d7)\s*(\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)\b(?!\s*(?:[23\u00b2\u00b3^]|squared|cubed))/gi,

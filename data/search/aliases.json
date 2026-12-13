@@ -13489,6 +13489,11 @@
    "kind": "question"
   },
   {
+   "term": "monthly payment on",
+   "target": "loan-payment",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"
