@@ -1078,3 +1078,13 @@ test("a rate over a quantity only fills a per box", async () => {
   assert.equal(queryFill(`${row.l} 20 lb per ft`, T[id]).filled[row.d], undefined);
   assert.equal(queryFill(`${row.l} 20 lb`, T[id]).filled[row.d], "20");
 });
+
+// 2026-12-13 home-electrical batch: unitless rating boxes read their watts/volts.
+test("60 watt bulbs, 400 watt panels and 480 to 208 fill their boxes", async () => {
+  const l = await answerQuery({ query: "how many lights on a 15 amp circuit with 60 watt bulbs" });
+  assert.deepEqual([l.inputs.device_w, l.result.devices_continuous], [60, 24]); // 1,440 W / 60 W
+  const p = await answerQuery({ query: "how many solar panels for a 10 kw system with 400 watt panels" });
+  assert.equal(Number(p.inputs.module_w), 400);
+  const t = await answerQuery({ query: "what size transformer for 45 kva at 480 to 208" });
+  assert.deepEqual([Number(t.inputs.primary_V), Number(t.inputs.secondary_V)], [480, 208]);
+});

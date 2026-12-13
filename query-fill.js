@@ -1546,6 +1546,15 @@ export function queryFill(query, rows, opts) {
   if (numberRows.some((r) => ["ft", "in", "yd", "mi"].includes(rowUnit(r))))
     query = query.replace(/\b(\d+(?:\.\d+)?)\s+m(?![a-z0-9/²³^])/gi,
       numberRows.some((r) => rowUnit(r) === "min") ? "$1 munclear" : "$1 meters");
+  // Electrical sizes named by what they rate (2026-12-13): "400 watt panels"
+  // is the module rating, "60 watt bulbs" the watts per light, "480 to 208"
+  // a transformer's primary and secondary. Each box is unitless, so the watts or volts went unread.
+  const modW = numberRows.find((r) => r.d === "module_w");
+  if (modW) query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:w|watts?)\s+(?=(?:solar\s+)?(?:panels?|modules?)\b)/i, (m, n) => `, ${modW.l} ${n}, `);
+  const devW = numberRows.find((r) => r.d === "device_w");
+  if (devW) query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:w|watts?)\s+(?=(?:led\s+)?(?:bulbs?|lights?|lamps?|fixtures?|devices?)\b)/i, (m, n) => `, ${devW.l} ${n}, `);
+  const priV = numberRows.find((r) => r.d === "primary_V"), secV = numberRows.find((r) => r.d === "secondary_V");
+  if (priV && secV) query = query.replace(/\b(\d{3,5})\s*(?:v|volts?)?\s*(?:to|-|\/)\s*(\d{3,5})\s*(?:v|volts?)?\b/i, (m, a, b) => `, ${priV.l} ${a}, ${secV.l} ${b}, `);
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).

@@ -304,6 +304,8 @@
     {"term":"wires in a 1/2 emt","target":"conduit-fill","kind":"question"},
     {"term":"wires in 1/2 conduit","target":"conduit-fill","kind":"question"},
     {"term":"wires in 3/4 conduit","target":"conduit-fill","kind":"question"},
+    {"term":"how much power does a solar panel make","target":"pv-energy-yield","kind":"question"},
+    {"term":"watt panel make per day","target":"pv-energy-yield","kind":"question"},
     {"term":"what size conduit for wires","target":"conduit-fill","kind":"question"},
     {"term":"how many wires in a 1/2 emt","target":"conduit-fill","kind":"question"},
     {"term":"what gauge wire for 40 amp","target":"conductor-size-for-amps","kind":"question"},

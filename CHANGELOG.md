@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Unitless rating boxes.**
+  - "a 15 amp circuit with 60 watt bulbs" now fills the watts per light and answers 24 lights.
+  - "400 watt panels" now fills the solar module rating.
+  - "480 to 208" now fills a transformer's primary and secondary volts.
+  - "how much power does a solar panel make" now goes to the PV energy yield calculator.
 - **A rate over a quantity fills only a "per" box.** "20 lb per ft" and "4 lb per 1000 sq ft"
   filled a plain 20 lb or 4 lb box in 170 calculators, "5 psi per 100 ft" filled a plain psi
   box in 110, and "400 sq ft per gallon" filled an area box in 148. These now fill only a box

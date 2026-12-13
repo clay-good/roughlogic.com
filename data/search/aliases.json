@@ -13539,6 +13539,16 @@
    "kind": "question"
   },
   {
+   "term": "how much power does a solar panel make",
+   "target": "pv-energy-yield",
+   "kind": "question"
+  },
+  {
+   "term": "watt panel make per day",
+   "target": "pv-energy-yield",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"
