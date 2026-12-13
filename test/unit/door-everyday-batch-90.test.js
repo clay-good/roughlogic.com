@@ -1052,3 +1052,17 @@ test("a spaced one-letter unit converts; a spaced article is not amps", async ()
   const hrs = T["battery-runtime"].find((r) => r.d === "rated_hours").l;
   assert.ok(close(queryFill(`${hrs} 90 s`, T["battery-runtime"]).filled.rated_hours, 0.025)); // was 90
 });
+
+// 2026-12-13: a spaced one-letter unit of ANOTHER family is refused, not
+// read in the box's unit ("5 h" filled 5 ft in 305 length boxes).
+test("a spaced unit of another family never fills a box", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const len = T["voltage-drop"].find((r) => r.d === "length_ft").l;
+  assert.equal(queryFill(`${len} 5 h`, T["voltage-drop"]).filled.length_ft, undefined);
+  const amps = T["voltage-drop"].find((r) => r.d === "current_A").l;
+  assert.equal(queryFill(`${amps} 120 v`, T["voltage-drop"]).filled.current_A, undefined);
+  assert.equal(queryFill(`${amps} 20 a`, T["voltage-drop"]).filled.current_A, "20");
+});

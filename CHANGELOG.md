@@ -6,6 +6,10 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A spaced unit from another family is refused.** "5 h" filled 5 ft in 305 length boxes,
+  "500 g" filled 500 hours in 66 hour boxes, and "120 v" filled 120 A in 56 amp boxes. A spaced
+  one-letter unit that cannot convert to the box's unit now leaves the box empty. That number
+  belongs to another box.
 - **One-letter units typed with a space.**
   - **Wrong values fixed:** "500 g" filled 500 lb in 170 boxes, and "10 l" filled 10 gal in 73.
     Likewise, "90 s" filled 90 hours in 66 boxes, "5 h" filled 5 minutes in 49, and "500 w"

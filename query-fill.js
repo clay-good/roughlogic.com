@@ -537,6 +537,9 @@ function valueFor(qty, row, text, labelWords) {
       const c = convertUnit(qty.value, u, fieldUnit);
       if (c !== null) return String(Number(c.toPrecision(12)));
     }
+    // ...and one of ANOTHER family is not this box's number at all: "5 h"
+    // filled 5 ft in 305 length boxes, "120 v" 120 A in 56 amp boxes.
+    if (u && !unitsCompatible(u, fieldUnit)) return null;
   }
   // Neither side declares a unit, or only one does: a plain number. Allowed,
   // but it never wins on its own -- see the phases below.
