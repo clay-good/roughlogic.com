@@ -733,6 +733,15 @@ export function queryFill(query, rows, opts) {
       .replace(/\b(\d+(?:\.\d+)?)\s*(?:%|percent)\s+(margin|markup)\b|\b(margin|markup)\s+(?:of\s+)?(\d+(?:\.\d+)?)\s*(?:%|percent)/gi,
         (m, a, w1, w2, b) => `, ${w1 || w2}, ${mval.l} ${a || b},`);
   }
+  // ...and where markup and margin are boxes of their own ("Markup %",
+  // "Gross margin %": a percent sign is no unit the reader knows), each by its
+  // word (2026-12-13: "what markup for a 30 percent margin" read nothing).
+  const mkRow = numberRows.find((r) => r.d === "markup_pct"), mgRow = numberRows.find((r) => r.d === "margin_pct");
+  if (mkRow && mgRow) {
+    const box = (w) => (/^margin$/i.test(w) ? mgRow : mkRow).l;
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:%|percent)\s+(?:gross\s+)?(margin|markup)\b|\b(margin|markup)\s+(?:of\s+|is\s+)?(\d+(?:\.\d+)?)\s*(?:%|percent)/gi,
+      (m, a, w1, w2, b) => `, ${box(w1 || w2)} ${a || b},`);
+  }
   // "3 #6 THHN", "4 number 10 wires", "4 4/0": a count of conductors of one
   // size (spec-v2066). The count goes to the conductor count, the size to AWG.
   const awgSel = selectRows.find((r) => r.d === "awg" && r.o.includes("12"));
@@ -1139,9 +1148,14 @@ export function queryFill(query, rows, opts) {
   // year (2026-12-08: pv-array-sizing left the monthly use unread). Written
   // as "N annual kwh", since the box's label words can be the tile's name.
   const annualKwh = numberRows.filter((r) => /annual_kwh$/.test(r.d) || (/\bannual\b/i.test(r.l || "") && /kwh/i.test(r.d)));
+  // "at 4.5 sun hours" is the peak-sun-hours box (2026-12-13).
+  const pshRow = numberRows.find((r) => r.d === "psh");
+  if (pshRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:peak[\s-]+)?sun[\s-]+hours?\b|\b(?:peak[\s-]+)?sun[\s-]+hours?\s+(?:of\s+)?(\d+(?:\.\d+)?)\b/gi, (m, a, b) => `, ${pshRow.l} ${a || b},`);
   if (annualKwh.length === 1) {
     query = String(query).replace(/\b(\d[\d,]*(?:\.\d+)?)\s*kwh\s*(?:(?:a|per|each|every)\s*month|monthly|\/\s*mo(?:nth)?)\b/i, (m, n) => `${Number(n.replace(/,/g, "")) * 12} annual kwh`)
-      .replace(/\b(\d[\d,]*(?:\.\d+)?)\s*kwh\s*(?:(?:a|per|each|every)\s*year|annually|yearly|\/\s*yr)\b/i, (m, n) => `${n.replace(/,/g, "")} annual kwh`);
+      .replace(/\b(\d[\d,]*(?:\.\d+)?)\s*kwh\s*(?:(?:a|per|each|every)\s*year|annually|yearly|\/\s*yr)\b/i, (m, n) => `${n.replace(/,/g, "")} annual kwh`)
+      // ...and "30 kwh a day" is 10,950 a year (2026-12-13).
+      .replace(/\b(\d[\d,]*(?:\.\d+)?)\s*kwh\s*(?:(?:a|per|each|every)\s*day|daily|\/\s*day)\b/i, (m, n) => `${+(Number(n.replace(/,/g, "")) * 365).toFixed(6)} annual kwh`);
   }
   // "a 100 ft fence" on a tile with one foot box named for the fence ("Fence
   // run"): the word after the length is that box's first word. A lone number

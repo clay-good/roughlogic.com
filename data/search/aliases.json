@@ -12814,6 +12814,41 @@
    "kind": "question"
   },
   {
+   "term": "how many solar panels",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "solar panels to make",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "solar panels for",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size solar system",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "solar system size for",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "solar panels for a house",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "solar panels for a sq ft house",
+   "target": "pv-array-sizing",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

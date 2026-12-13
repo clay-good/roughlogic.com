@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Markup from a margin, and solar panels from a monthly use.** "What is the markup to get a 30
+  percent margin" read nothing (the boxes are labeled with a % sign, which the question reader
+  doesn't treat as a unit); it now answers 42.9%. "How many solar panels to make 900 kWh a month"
+  matched nothing and "solar panels for a 2000 sq ft house" reached the metal roof panel
+  calculator; both now reach PV Array Sizing, "4.5 sun hours" fills its peak-sun-hours box, and
+  "30 kWh a day" is read as 10,950 kWh a year.
 - **New: Room Supply Airflow (CFM) from the Room Load (spec-v2068).** "How many cfm does a room
   need" matched nothing, and "room cfm 6000 btu 20 degree delta t" was answered as a water flow
   rate. The new calculator takes a room's sensible load and the supply-to-room temperature

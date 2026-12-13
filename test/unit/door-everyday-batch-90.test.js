@@ -506,3 +506,14 @@ test("room cfm comes from the room's load, not a water flow", async () => {
   assert.equal(a.id, "room-supply-cfm");
   assert.notEqual(a.status, "OK"); // the load is asked for, never assumed
 });
+
+// 2026-12-13: markup from a margin, and a solar system from a monthly use.
+test("markup for a margin, and solar panels for a monthly use", async () => {
+  const mk = await answerQuery({ query: "what is the markup to get a 30 percent margin" });
+  assert.equal(mk.id, "markup-vs-margin");
+  assert.ok(Math.abs(mk.result.markup_pct - 300 / 7) < 1e-9); // 42.86%
+  const pv = await answerQuery({ query: "what size solar system for 1200 kwh per month at 4.5 sun hours" });
+  assert.equal(pv.id, "pv-array-sizing");
+  assert.deepEqual([pv.inputs.target_annual_kwh, pv.inputs.psh], [14400, 4.5]);
+  assert.equal((await answerQuery({ query: "how many solar panels to make 900 kwh a month" })).inputs.target_annual_kwh, 10800);
+});
