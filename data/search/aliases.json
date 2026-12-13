@@ -12454,6 +12454,46 @@
    "kind": "question"
   },
   {
+   "term": "how many rafters for",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many 2x4 rafters",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many 2x6 rafters",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many 2x8 rafters",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many 2x10 rafters",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many 2x12 rafters",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "what size gas line for",
+   "target": "gas-pipe-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "what size gas pipe for",
+   "target": "gas-pipe-sizing",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

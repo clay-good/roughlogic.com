@@ -141,6 +141,8 @@
     {"term":"convert psi to bar","target":"pressure-conversion","kind":"question"},
     {"term":"how much propane does a furnace use","target":"propane-run-time","kind":"question"},
     {"term":"temperature rise can a","target":"tankless-gpm","kind":"question"},
+    {"term":"what size gas line for","target":"gas-pipe-sizing","kind":"question"},
+    {"term":"what size gas pipe for","target":"gas-pipe-sizing","kind":"question"},
     {"term":"how many fixture units for a bathroom","target":"sanitary-dfu","kind":"question"},
     {"term":"what size pump for irrigation","target":"pump-sizing","kind":"question"},
     {"term":"thermal expansion","target":"thermal-expansion-volume","kind":"industry"},

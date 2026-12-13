@@ -265,3 +265,19 @@ test("an electrical load calc reaches the service-load calculators", async () =>
     ["cooling load calc 1500 sq ft", "manual-j-cooling"],
   ]) assert.equal((await answerQuery({ query: q })).id, id, q);
 });
+
+// Rafters and gas lines (2026-12-12): "how many 2x6 rafters" reached the
+// REBAR tile, and "what size gas line for" matched nothing.
+test("rafter counts and gas lines reach their calculators and read their lengths", async () => {
+  const raf = await answerQuery({ query: "how many rafters for a 30 ft long roof at 24 inches on center" });
+  assert.equal(raf.id, "joist-count");
+  assert.equal(raf.result.joists, 16); // 30 ft / 2 ft = 15 spaces + 1
+  assert.equal((await answerQuery({ query: "how many 2x6 rafters for a 24 ft wide garage roof 16 inches on center" })).id, "joist-count");
+  const deck = await answerQuery({ query: "how many joists for a 20 ft long deck 12 ft long joists 16 inches on center" });
+  assert.equal(Number(deck.inputs.run_ft), 20);
+  assert.equal(Number(deck.inputs.span_ft), 12);
+  const gas = await answerQuery({ query: "what size gas line for 200000 btu natural gas 50 ft run" });
+  assert.equal(gas.id, "gas-pipe-sizing");
+  assert.equal(Number(gas.inputs.length_ft), 50);
+  assert.equal(gas.result.recommended_size, "1"); // IFGC 402.4(2): 1 in carries 284 cfh at 50 ft
+});

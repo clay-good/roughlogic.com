@@ -788,6 +788,20 @@ export function queryFill(query, rows, opts) {
       .replace(/\bpressure\s+vacuum\s+breaker\b/gi, "PVB").replace(/\batmospheric\s+vacuum\s+breaker\b/gi, "AVB");
   }
   if (selectRows.some((r) => r.o.includes("fiberboard"))) query = String(query).replace(/\b(?:duct[\s-]*board|fiberglass\s+duct(?:\s+board)?)\b/gi, "fiberboard");
+  // "a 50 ft run" of pipe is its length, where one Pipe length box is the
+  // only length and no label says "run" (2026-12-12: gas line left unread).
+  const pipeLen = numberRows.filter((r) => /\bpipe length\b/i.test(r.l));
+  if (pipeLen.length === 1 && !numberRows.some((r) => /\brun\b/i.test(r.l))) {
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s+run\b/gi, `${pipeLen[0].l} $1 ft`);
+  }
+  // Rafters or joists across a "30 ft long" roof or floor are spaced along
+  // that length -- the run box -- unless the joists themselves are long.
+  const spacedAlong = numberRows.find((r) => /spaced along/i.test(r.l));
+  if (spacedAlong) {
+    query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s+long\b(?!\s+(?:joists?|rafters?|boards?))(?:\s+(?:deck|roof|floor|garage|porch|shed|building|house))?/gi, ", run $1 ft,");
+    const span = numberRows.find((r) => /\bspan\b/i.test(r.l) && r !== spacedAlong);
+    if (span) query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s+(?:long\s+)?(?:joists?|rafters?)\b/gi, ", span $1 ft,");
+  }
   // A refrigerant is spelled as its dropdown spells it (R_410A, R-410A).
   const refrig = selectRows.find((r) => r.o.some((v) => /^r[-_]?410a$/i.test(v)));
   if (refrig) {

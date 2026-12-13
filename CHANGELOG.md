@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Rafter counts and gas lines are found and read.** "How many 2x6 rafters for a garage roof"
+  reached the rebar calculator; it now reaches the joist and rafter count, which reads "a 30 ft
+  long roof" as the length the rafters are spaced along and "12 ft long joists" as their span.
+  "What size gas line for 200000 btu, 50 ft run" matched nothing; it now reaches gas pipe sizing
+  and reads the run as the pipe length (1 inch pipe for natural gas).
 - **An electrical load calc reaches the service-load calculators.** "200 amp service load calc
   for a 2000 sq ft house", "dwelling unit load calculation" and "standard method load calc" were
   sent to the Manual J cooling load; they now reach the NEC Article 220 service-load
