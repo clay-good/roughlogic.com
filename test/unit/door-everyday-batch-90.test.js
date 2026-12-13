@@ -912,3 +912,11 @@ test("foot-marked plans, stud lengths, ranges and round pools read right", async
   const m = await answerQuery({ query: "monthly payment on $250,000.00 at 6.25% for 30 years" });
   assert.equal(m.id, "loan-payment");
 });
+
+// 2026-12-13: room AC size and dirt-in-a-hole questions reach their calculators.
+test("btu for a room and yards of dirt in a hole route", async () => {
+  assert.equal((await answerQuery({ query: "how many btu for a 1000 square foot room" })).id, "manual-j-cooling"); // was spl-distance / none
+  assert.equal((await answerQuery({ query: "what size ac for 1000 sq ft" })).id, "manual-j-cooling");
+  const h = await answerQuery({ query: "how many yards of dirt in a 3x3x2.5 hole" });
+  assert.deepEqual([h.id, h.inputs.depth_ft], ["excavation", 2.5]);
+});

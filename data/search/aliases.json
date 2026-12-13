@@ -13494,6 +13494,26 @@
    "kind": "question"
   },
   {
+   "term": "what size ac for",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
+   "term": "how many btu for a",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
+   "term": "how many btu air conditioner for",
+   "target": "manual-j-cooling",
+   "kind": "question"
+  },
+  {
+   "term": "yards of dirt in a",
+   "target": "excavation",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

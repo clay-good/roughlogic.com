@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Search phrases.** "how many btu for a 1000 square foot room" reached a sound-level calculator
+  or nothing, and "what size ac for 1000 sq ft" reached nothing. Both now go to the Manual J
+  cooling load calculator. "yards of dirt in a 3x3x2.5 hole" now goes to excavation. Broader
+  "amps for" phrases were tried and dropped, because they also caught motor and breaker
+  questions.
 - **Number formats.**
   - **Stud length:** "how many 8' studs for a 24' wall" filled an 8 ft wall. A stud's own length
     is now dropped where no box asks for it.
