@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Fractional horsepower, rebar diameters and bagged-concrete brands are read.** "A 1/2 hp
+  motor at 115 volts" left the horsepower unread; it now answers 9.8 A (NEC Table 430.248).
+  "100 ft of 1/2 inch rebar" read nothing; 1/2 inch is bar #4, so it now answers 66.8 lb.
+  "Bags of Quikrete for a 4 by 4 pad" matched nothing; it now reaches the bagged-concrete count.
+  The question reader (query-fill.js) reached 58,054 B gzipped, so its cap rises from 58,000 to
+  62,000; it still loads only with the search box.
 - **Drainage Slope gives the code minimum for a pipe size (spec-v2060).** "What slope for a 4
   inch sewer pipe" answered nothing. An optional drain pipe size now returns the IPC Table 704.1
   minimum (1/4 in per ft to 2-1/2 in, 1/8 for 3 to 6 in, 1/16 for 8 in and larger), and with a

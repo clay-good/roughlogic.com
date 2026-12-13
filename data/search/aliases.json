@@ -12524,6 +12524,31 @@
    "kind": "question"
   },
   {
+   "term": "bags of quikrete for",
+   "target": "concrete-premix-bags",
+   "kind": "question"
+  },
+  {
+   "term": "bags of sakrete for",
+   "target": "concrete-premix-bags",
+   "kind": "question"
+  },
+  {
+   "term": "bags of quikrete for a",
+   "target": "concrete-premix-bags",
+   "kind": "question"
+  },
+  {
+   "term": "how many 80 lb bags for",
+   "target": "concrete-premix-bags",
+   "kind": "question"
+  },
+  {
+   "term": "how many 60 lb bags for",
+   "target": "concrete-premix-bags",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

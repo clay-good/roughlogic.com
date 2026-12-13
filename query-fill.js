@@ -810,6 +810,20 @@ export function queryFill(query, rows, opts) {
       .replace(/\b(\d+\/\d+|\d*\.\d+|\d+)\s*(?:inch(?:es)?|in\.?|")?\s*(?:per|\/|a)\s*(?:foot|ft)\b/gi, ", rise $1,")
       .replace(/\b(\d+(?:\.\d+)?|\d+-\d\/\d)\s*(?:inch|in\.?|")?\s+(?=(?:sewer|drain|waste|sanitary|building|pvc|abs|cast iron)?\s*(?:pipe|drain|line|sewer)\b)/gi, ", Drain pipe size $1, ");
   }
+  // A fractional horsepower is a motor rating: "a 1/2 hp motor" (2026-12-12:
+  // the bare fraction was held back as an ambiguous pair and the hp unread).
+  query = String(query).replace(/(^|[^\d\/.-])(\d)\/(\d{1,2})\s*(hp|horse\s*power)\b/gi,
+    (_m, lead, a, b, u) => `${lead}${+(Number(a) / Number(b)).toFixed(4)} ${u}`);
+  // Rebar by its diameter: "1/2 inch rebar" is bar #4 (sizes are eighths).
+  const barRow = selectRows.find((r) => r.d === "bar_size" && r.o.includes("4") && r.o.includes("5"));
+  if (barRow) {
+    query = String(query).replace(/\b(\d)\/(\d)\s*(?:inch|in\.?|")?\s*(?=(?:rebar|bars?|reinforcing)\b)/gi, (m, a, b) => {
+      const n = (Number(a) / Number(b)) * 8;
+      return Number.isInteger(n) && barRow.o.includes(String(n)) ? `, ${barRow.l} ${n}, ` : m;
+    });
+    const lenRow = numberRows.find((r) => /linear feet/i.test(r.l));
+    if (lenRow) query = query.replace(/\b(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:ft|feet|foot|lf|linear\s+feet)\s+of\b/gi, `, ${lenRow.l} $1, of`);
+  }
   // A refrigerant is spelled as its dropdown spells it (R_410A, R-410A).
   const refrig = selectRows.find((r) => r.o.some((v) => /^r[-_]?410a$/i.test(v)));
   if (refrig) {

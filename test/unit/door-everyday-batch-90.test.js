@@ -302,3 +302,17 @@ test("a drain's run gives its total fall", async () => {
   assert.equal(s.result.fall_in, 15);
   assert.equal(s.result.meets_minimum, true);
 });
+
+// A fractional horsepower, rebar by its diameter, and bagged concrete by
+// brand name (2026-12-12): each read nothing or matched nothing before.
+test("fractional hp, rebar diameters and bagged-concrete brands are read", async () => {
+  const motor = await answerQuery({ query: "how many amps does a 1/2 hp motor draw at 115 volts single phase" });
+  assert.equal(motor.status, "OK");
+  assert.equal(motor.result.fla_A, 9.8); // NEC Table 430.248
+  const bar = await answerQuery({ query: "how much does 100 ft of 1/2 inch rebar weigh" });
+  assert.equal(bar.inputs.bar_size, "4");
+  assert.ok(Math.abs(bar.result.weight_lb - 66.8) < 1e-9); // #4 = 0.668 lb/ft
+  const bags = await answerQuery({ query: "how many bags of quikrete for a 4 by 4 pad 4 inches thick" });
+  assert.equal(bags.id, "concrete-premix-bags");
+  assert.equal(bags.status, "OK");
+});
