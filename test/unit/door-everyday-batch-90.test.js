@@ -79,3 +79,14 @@ test("conduit size, steel plate, air compressor and axle limit questions reach t
     ["what is the gross weight limit for a 5 axle truck", "bridge-formula"],
   ]) assert.equal((await answerQuery({ query: q })).id, id, q);
 });
+
+// "a 4x8 sheet of 1/4 steel plate" filled 4 in THICK and 8 in wide (and the
+// 1/4 as the length). A sheet size is feet; the fraction before "plate" is
+// its thickness.
+test("a 4x8 sheet of 1/4 plate is 48 by 96 inches, 1/4 inch thick", async () => {
+  const r = await answerQuery({ query: "how much does a 4x8 sheet of 1/4 steel plate weigh" });
+  assert.equal(r.id, "metal-weight");
+  assert.equal(Number(r.inputs.width_in), 48);
+  assert.equal(Number(r.inputs.length_in), 96);
+  assert.equal(Number(r.inputs.thickness_in), 0.25);
+});

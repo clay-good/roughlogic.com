@@ -6,6 +6,8 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A "4x8 sheet of 1/4 plate" reads as 48 by 96 inches, 1/4 inch thick.** The metal weight
+  calculator had taken it as 4 inches thick and 8 inches wide.
 - **A conduit's trade size is no longer read as a length.** "1/2 inch emt 90 degree bend take
   up" filled a 0.5 in stub height and answered "mark 0.5 in". The size now picks the bender
   take-up (1/2 EMT = 5 in) and the stub height is asked for; offset and saddle questions drop

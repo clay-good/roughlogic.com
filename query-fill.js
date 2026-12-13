@@ -660,6 +660,16 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/(?<![\d/.-])(1-1\/4|1\/2|3\/4|1)\s*(?:inch|in\b|")?\s*(?=(?:emt|imc|rmc|rigid|conduit)\b)/gi,
       (m, size) => (takeup && takeup.o.includes(TAKEUP[size]) ? `${takeup.l} ${TAKEUP[size]} ` : ""));
   }
+  // A "4x8 sheet" is feet, and "1/4 plate" is its thickness: both had been
+  // read as inches into thickness/width/length (2026-12-12).
+  const plateBox = (k) => numberRows.find((r) => r.d === k && r.u === "in");
+  if (plateBox("thickness_in") && plateBox("width_in") && plateBox("length_in") && selectRows.some((r) => r.o.includes("plate"))) {
+    query = String(query)
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s+(?=sheets?\b)/gi,
+        (m, a, b) => (Number(a) <= 20 && Number(b) <= 20 ? `Width ${Number(a) * 12} in, Length ${Number(b) * 12} in, ` : m))
+      .replace(/\b(\d+\/\d+|\d*\.\d+|\d+)\s*(?:inch|in\b|")?\s*(?:thick\s+)?(?=(?:(?:steel|aluminum|aluminium|stainless|brass|copper|mild)\s+)?plate\b)/gi,
+        (m, t) => `Thickness ${t} in `);
+  }
   // An AISC shape names its weight: "W8x18" is 18 lb/ft (spec-v2059). Read
   // only on a tile that asks for that weight, so the depth is never a number.
   if (numberRows.some((r) => r.d === "nominal_lb_per_ft")) {
