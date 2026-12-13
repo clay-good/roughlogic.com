@@ -667,6 +667,8 @@
     {"term":"what size header for a 6 foot opening","target":"header-sizing","kind":"question"},
     {"term":"what size header for a door opening","target":"header-sizing","kind":"question"},
     {"term":"what size header for a span","target":"header-sizing","kind":"question"},
+    {"term":"what size header for","target":"header-sizing","kind":"question"},
+    {"term":"how much gravel for a","target":"aggregate","kind":"question"},
     {"term":"wire feed speed to deposition rate","target":"wire-feed-deposition","kind":"industry"},
     {"term":"how much does a sheet of drywall weigh","target":"gypsum-board-weight","kind":"question"},
     {"term":"weight of a sheet of 5/8 drywall","target":"gypsum-board-weight","kind":"question"},

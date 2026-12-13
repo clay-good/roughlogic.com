@@ -125,6 +125,8 @@
     {"term":"how big an air purifier do i need","target":"air-purifier-cadr","kind":"question"},
     {"term":"how many therms per month","target":"degree-day-energy","kind":"question"},
     {"term":"cost to run a furnace per month","target":"degree-day-energy","kind":"question"},
+    {"term":"btu needed to heat a","target":"manual-j-heating","kind":"question"},
+    {"term":"btus needed to heat a","target":"manual-j-heating","kind":"question"},
     {"term":"what size air conditioner do i need","target":"manual-j-cooling","kind":"question"},
     {"term":"how many gallons of fuel oil per year","target":"degree-day-energy","kind":"question"},
     {"term":"how much heating oil will i use","target":"degree-day-energy","kind":"question"},

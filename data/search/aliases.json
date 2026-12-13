@@ -12294,6 +12294,51 @@
    "kind": "question"
   },
   {
+   "term": "what size header for",
+   "target": "header-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "btu needed to heat a",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "btus needed to heat a",
+   "target": "manual-j-heating",
+   "kind": "question"
+  },
+  {
+   "term": "how much gravel for a",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
+   "term": "btu to heat a pool",
+   "target": "pool-heater-btu",
+   "kind": "question"
+  },
+  {
+   "term": "btu needed to heat a pool",
+   "target": "pool-heater-btu",
+   "kind": "question"
+  },
+  {
+   "term": "btu to heat a hot tub",
+   "target": "pool-heater-btu",
+   "kind": "question"
+  },
+  {
+   "term": "btu needed to heat a hot tub",
+   "target": "pool-heater-btu",
+   "kind": "question"
+  },
+  {
+   "term": "btu to heat a spa",
+   "target": "pool-heater-btu",
+   "kind": "question"
+  },
+  {
    "term": "kwh to dollars",
    "target": "appliance-energy-cost",
    "kind": "question"

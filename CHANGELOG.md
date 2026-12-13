@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Four more everyday questions reach their calculator.** "What size header for a 6 ft
+  opening", "btu needed to heat a 1500 sq ft house" and "how much gravel for a driveway" now
+  route correctly; they were unanswered or went to the mulch/topsoil volume. A pool or hot tub
+  still goes to the pool heater. "To R38" and "R-38" now fill the target R-value where a
+  calculator has exactly one R-value box.
 - **Show the steps no longer prints a small number as 0.** Values under 0.001 were cut to four
   decimals, so 40 rows across the catalog read "0": a p-value of 0.0000149 in one-way ANOVA,
   every steel expansion coefficient (0.0000065 per degree F), a 1e-5 plate dilution, and a

@@ -54,7 +54,7 @@ const REWRITES = [
   // noun (2026-12-08: post-hole-concrete read "fence" as the unit).
   [/\b(\d+)\s+(?:fence|deck|mailbox|gate|corner|line|end|pergola)\s+(posts?)\b/gi, (m, n, p) => `${n} ${p}`],
   // "a 6 foot door opening" is its span (2026-12-12: header-sizing read nothing).
-  [/\b(\d+(?:\.\d+)?)\s*(?:foot|feet|ft|')\s+(?:(?:garage|patio|sliding)\s+)?(?:door|window)\s+opening\b/gi, (m, n) => `opening span ${n} ft`],
+  [/\b(\d+(?:\.\d+)?)\s*(?:foot|feet|ft|')\s+(?:(?:(?:garage|patio|sliding)\s+)?(?:door|window)\s+)?opening\b/gi, (m, n) => `opening span ${n} ft`],
   // "a cubic foot of water" is one (2026-12-08).
   [/\b(?:a|one)\s+(cubic|square)\s+(foot|feet|yard|inch|meter)\b/gi, (m, k, u) => `1 ${k} ${u}`],
   [/\b(?:an|one)\s+(acre)\b/gi, (m, u) => `1 ${u}`],
@@ -646,6 +646,10 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:,|and|by|x)?\s*(\d+(?:\.\d+)?)\s+(?:right\s+)?triangle\b/i,
       (m, a, b) => `find-diagonal side a ${a}, side b ${b}`);
   }
+  // "to R38" / "R-38" is the R-value where exactly one box asks for one
+  // (2026-12-12: blown insulation left "R38" unread and asked for it).
+  const rValueRows = numberRows.filter((r) => /\bR-value\b/i.test(r.l || ""));
+  if (rValueRows.length === 1) query = String(query).replace(/\bR-?\s?(\d{1,3}(?:\.\d+)?)\b/g, (m, n) => `${rValueRows[0].l} ${n}`);
   // An AISC shape names its weight: "W8x18" is 18 lb/ft (spec-v2059). Read
   // only on a tile that asks for that weight, so the depth is never a number.
   if (numberRows.some((r) => r.d === "nominal_lb_per_ft")) {
