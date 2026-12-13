@@ -75,13 +75,26 @@ export function computeDisplacementCR({
   deck_clearance_in = 0, dome_dish_cc = 0,
 }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
-  if (arguments[0]?.chamber_cc !== undefined && !(Number(arguments[0].chamber_cc) > 0)) return { error: "Combustion chamber volume must be positive (cc)." };
+  if (arguments[0]?.chamber_cc != null && arguments[0].chamber_cc !== "" && !(Number(arguments[0].chamber_cc) > 0)) return { error: "Combustion chamber volume must be positive (cc)." };
   if (!(bore_in > 0 && stroke_in > 0 && cylinders > 0)) return { error: "Bore / stroke / cylinder count must be positive." };
   if (gasket_bore_in < 0 || gasket_thickness_in < 0) return { error: "Gasket bore and thickness cannot be negative (in)." };
   // Per-cylinder swept volume (in^3): pi/4 * bore^2 * stroke
   const cyl_vol_in3 = Math.PI * 0.25 * bore_in * bore_in * stroke_in;
   const total_in3 = cyl_vol_in3 * cylinders;
   const liters = total_in3 * 0.0163871;
+  // Displacement needs no chamber: a blank chamber answers it alone and leaves
+  // the ratio empty (2026-12-13; "displacement for a 4 inch bore 3.5 stroke 8
+  // cylinders" refused for want of head-gasket figures).
+  const chamberGiven = arguments[0]?.chamber_cc != null && arguments[0].chamber_cc !== "";
+  if (!chamberGiven) {
+    return {
+      displacement_in3: total_in3,
+      displacement_l: liters,
+      compression_ratio: null,
+      pump_gas_window: "Enter the combustion chamber volume for the compression ratio.",
+      requires_premium_octane: null,
+    };
+  }
   // Compression ratio uses cc throughout. 1 in^3 = 16.387 cc.
   const cyl_cc = cyl_vol_in3 * 16.387;
   const gasket_cc = gasket_bore_in > 0 && gasket_thickness_in > 0
@@ -571,7 +584,7 @@ const renderDisplacementCR = _simpleRenderer({
     { key: "bore_in", label: "Bore (in)", kind: "number" , attrs: { min: "0" } },
     { key: "stroke_in", label: "Stroke (in)", kind: "number" , attrs: { min: "0" } },
     { key: "cylinders", label: "Cylinders", kind: "number" , attrs: { min: "0" } },
-    { key: "chamber_cc", label: "Combustion chamber (cc)", kind: "number" , attrs: { min: "0" } },
+    { key: "chamber_cc", label: "Combustion chamber (cc; optional, blank gives displacement only)", kind: "number" , attrs: { min: "0" } },
     { key: "gasket_bore_in", label: "Gasket bore (in)", kind: "number" , attrs: { min: "0" } },
     { key: "gasket_thickness_in", label: "Gasket thickness (in)", kind: "number" , attrs: { min: "0" } },
     { key: "deck_clearance_in", label: "Deck clearance (in; negative if the piston sits above the deck)", kind: "number" },
@@ -579,9 +592,9 @@ const renderDisplacementCR = _simpleRenderer({
   ],
   outputs: [
     { key: "ci", id: "dc-out-ci", label: "Displacement", value: (r) => fmt(r.displacement_in3, 1) + " in^3 / " + fmt(r.displacement_l, 2) + " L" },
-    { key: "cr", id: "dc-out-cr", label: "Compression ratio", value: (r) => fmt(r.compression_ratio, 2) + ":1" },
+    { key: "cr", id: "dc-out-cr", label: "Compression ratio", value: (r) => r.compression_ratio == null ? "needs the chamber volume" : fmt(r.compression_ratio, 2) + ":1" },
     { key: "g", id: "dc-out-g", label: "Pump-gas window", value: (r) => r.pump_gas_window },
-    { key: "po", id: "dc-out-po", label: "Premium octane required", value: (r) => r.requires_premium_octane ? "YES - likely requires premium octane" : "no - regular pump gas window" },
+    { key: "po", id: "dc-out-po", label: "Premium octane required", value: (r) => r.requires_premium_octane == null ? "needs the chamber volume" : r.requires_premium_octane ? "YES - likely requires premium octane" : "no - regular pump gas window" },
   ],
   compute: computeDisplacementCR,
  attrs: { min: "0" } });

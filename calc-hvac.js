@@ -1929,7 +1929,7 @@ function renderBeltAndPulley(inputRegion, outputRegion, citationEl) {
   const dr = makeNumber("Drive pulley diameter (in)", "bp-dr", { step: "any", min: "0" });
   const dn = makeNumber("Driven pulley diameter (in)", "bp-dn", { step: "any", min: "0" });
   const c = makeNumber("Center distance (in)", "bp-c", { step: "any", min: "0" });
-  const m = makeNumber("Motor RPM", "bp-m", { step: "any", min: "0" });
+  const m = makeNumber("Motor RPM (optional; blank gives the belt length only)", "bp-m", { step: "any", min: "0" });
   for (const f of [dr, dn, c, m]) inputRegion.appendChild(f.wrap);
   const oL = makeOutputLine(outputRegion, "Belt length", "bp-out-l");
   const oR = makeOutputLine(outputRegion, "Driven RPM", "bp-out-r");

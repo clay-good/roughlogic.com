@@ -4360,7 +4360,9 @@ export function computeMetalWeight({ shape, dia_in, id_in, side_in, width_in, he
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   const len = Number(length_in) || 0;
   const qty = quantity == null || quantity === "" ? 1 : Number(quantity) || 0;
-  const density = Number(density_lb_in3) || 0;
+  // A blank density is the carbon steel the page prefills (2026-12-13: the
+  // door's blank refused "how much does a 4x8 sheet of 1/4 steel plate weigh").
+  const density = density_lb_in3 == null || density_lb_in3 === "" ? 0.2836 : Number(density_lb_in3) || 0;
   if (!(density > 0)) return { error: "Density must be greater than zero." };
   if (!(len > 0)) return { error: "Length must be greater than zero." };
   if (!(qty > 0)) return { error: "Quantity must be greater than zero." };

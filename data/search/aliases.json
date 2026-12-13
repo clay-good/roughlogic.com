@@ -13269,6 +13269,61 @@
    "kind": "question"
   },
   {
+   "term": "schedule 40 pipe weigh",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "schedule 80 pipe weigh",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "sch 40 pipe weigh",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "steel pipe weigh",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of steel pipe",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "weight of schedule 40 pipe",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "how much does pipe weigh",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "what belt length for",
+   "target": "belt-pulley",
+   "kind": "question"
+  },
+  {
+   "term": "what size belt for",
+   "target": "belt-pulley",
+   "kind": "question"
+  },
+  {
+   "term": "belt length for pulleys",
+   "target": "belt-pulley",
+   "kind": "question"
+  },
+  {
+   "term": "engine displacement",
+   "target": "displacement-cr",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

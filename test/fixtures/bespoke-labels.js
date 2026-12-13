@@ -71,7 +71,7 @@ export const BESPOKE_LABELS = {
   "beer-lambert": {"absorbance":"Absorbance (AU)","path_length_cm":"Path length (cm)","epsilon":"Molar extinction coefficient (M^-1 cm^-1)"},
   "belt-center-distance": {"large_pitch_diameter_in":"Large sheave pitch diameter (in)","small_pitch_diameter_in":"Small sheave pitch diameter (in)","belt_pitch_length_in":"Belt pitch length (in, standard)"},
   "belt-hp-transmitted": {"tight_side_tension_lb":"Tight-side tension T1 (lb)","slack_side_tension_lb":"Slack-side tension T2 (lb)","sheave_diameter_in":"Sheave pitch diameter D (in)","sheave_rpm":"Sheave speed N (rpm)"},
-  "belt-pulley": {"drive_dia_in":"Drive pulley diameter (in)","driven_dia_in":"Driven pulley diameter (in)","center_distance_in":"Center distance (in)","motor_rpm":"Motor RPM"},
+  "belt-pulley": {"drive_dia_in":"Drive pulley diameter (in)","driven_dia_in":"Driven pulley diameter (in)","center_distance_in":"Center distance (in)","motor_rpm":"Motor RPM (optional; blank gives the belt length only)"},
   "bend-springback": {"tool_radius_in":"Tool (inside) bend radius (in)","thickness_in":"Material thickness (in)","yield_strength_psi":"Yield strength (psi)","modulus_psi":"Elastic modulus (psi, ~29e6 steel)"},
   "bernoulli-head": {"P_psi":"Gauge pressure (psi)","V_fps":"Velocity (ft/s)","z_ft":"Elevation (ft)","gamma":"Fluid specific weight (lb/ft³, 62.4 water)"},
   "bifacial-pv-gain": {"front_poa_wm2":"Front plane-of-array irradiance (W/m²)","rear_poa_wm2":"Rear plane-of-array irradiance (W/m²)","bifaciality":"Bifaciality coefficient (0-1, from datasheet)","front_power_w":"Front-side nameplate power (W)"},

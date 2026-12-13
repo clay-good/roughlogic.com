@@ -557,6 +557,8 @@ const OPTION_PHRASES = [
   // Fuel Burn Rate (spec-v2070): No. 2 heating oil is diesel's grade.
   ["fuel", "heating_oil", /\b(?:oil|diesel)\b/i],
   ["fuel", "kerosene", /\bkerosene\b/i],
+  // Metal Weight: a scheduled pipe is a round tube (2026-12-13).
+  ["shape", "round-tube", /\bsch(?:edule)?\.?\s*(?:40|80)\b|\b(?:std|xs|extra[\s-]strong)\s+(?:steel\s+)?pipe\b/i],
   ["fuel", "natural_gas", /\bnatural\s+gas\b/i],
   ["occupancy_class", "classroom", /\b(?:schools?|university|universities|college|classrooms?)\b/i],
   ["occupancy_class", "industrial", /\b(?:manufacturing|factory|factories|industrial|plant)\b/i],
@@ -1206,6 +1208,60 @@ export function queryFill(query, rows, opts) {
   // A joist's on-center spacing is its tributary width (Lumber Spans).
   const tribRow = numberRows.find((r) => r.d === "tributary_width_in");
   if (tribRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:"|in(?:ch(?:es)?)?\.?)?\s*(?:on\s+cent(?:er|re)|o\.?c\.?)(?![a-z])/gi, (m, n) => `, ${tribRow.l} ${n} in,`);
+  // "2 inch schedule 40 pipe" is a round tube of that pipe's outside diameter
+  // and wall (ASME B36.10M; 2026-12-13: a pipe's weight reached a chlorine
+  // calculator). [OD, Sch 40 wall, Sch 80 wall], in.
+  const tubeShape = selectRows.find((r) => r.d === "shape" && r.o.includes("round-tube"));
+  const odRow = numberRows.find((r) => r.d === "dia_in"), idRow = numberRows.find((r) => r.d === "id_in");
+  if (tubeShape && odRow && idRow) {
+    const NPS = { "1/2": [0.840, 0.109, 0.147], "3/4": [1.050, 0.113, 0.154], "1": [1.315, 0.133, 0.179], "1-1/4": [1.660, 0.140, 0.191],
+      "1-1/2": [1.900, 0.145, 0.200], "2": [2.375, 0.154, 0.218], "2-1/2": [2.875, 0.203, 0.276], "3": [3.500, 0.216, 0.300],
+      "4": [4.500, 0.237, 0.337], "6": [6.625, 0.280, 0.432], "8": [8.625, 0.322, 0.500], "10": [10.750, 0.365, 0.594], "12": [12.750, 0.406, 0.688] };
+    const norm = (s) => s.replace(/\s+/, "-").replace(/^1\.25$/, "1-1/4").replace(/^1\.5$/, "1-1/2").replace(/^2\.5$/, "2-1/2");
+    query = String(query).replace(/\b(\d+(?:[\s-]\d\/\d)?|\d\/\d|\d+\.\d+)\s*(?:"|in(?:ch(?:es)?)?\.?)?\s*(?:sch(?:edule)?\.?\s*(40|80)|(std|standard|xs|extra[\s-]strong))\s+(?:(?:black\s+|steel\s+|galvanized\s+)*)pipe\b/gi, (m, size, sch, std) => {
+      const row = NPS[norm(size)];
+      if (!row) return m;
+      const wall = sch === "80" || /^(?:xs|extra)/i.test(std || "") ? row[2] : row[1];
+      presetSelect[tubeShape.d] = "round-tube";
+      return `, ${odRow.l} ${row[0]} in, ${idRow.l} ${+(row[0] - 2 * wall).toFixed(3)} in, pipe`;
+    });
+  }
+  // "a 21 ft stick of pipe" is 21 ft of it.
+  if (tubeShape) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(ft|feet|foot|')\s+(?:sticks?|pieces?|lengths?|joints?|random\s+lengths?)\s+of\b/gi, "$1 $2 long of");
+  // The metal by name, at the page's Alloy densities (lb/in^3).
+  const densRow = numberRows.find((r) => r.d === "density_lb_in3");
+  if (densRow) {
+    const ALLOY = [[/\bstainless\b/i, 0.289], [/\balumin(?:um|ium)\b/i, 0.098], [/\bbrass\b/i, 0.307], [/\bcopper\b/i, 0.323], [/\b(?:carbon\s+|mild\s+)?steel\b/i, 0.2836]];
+    const hit = ALLOY.find(([re]) => re.test(String(query)));
+    if (hit) query = String(query) + `, ${densRow.l} ${hit[1]},`;
+  }
+  // An engine by its bore, stroke and cylinders, in either order: "4 inch
+  // bore 3.5 stroke 8 cylinders", "bore of 4 and stroke 3.5", "a v8"
+  // (2026-12-13: the 8 cylinders filled the stroke).
+  const boreRow = numberRows.find((r) => r.d === "bore_in"), strokeRow = numberRows.find((r) => r.d === "stroke_in");
+  const cylRow = numberRows.find((r) => r.d === "cylinders");
+  if (boreRow && strokeRow) {
+    const N = "(\\d+(?:\\.\\d+)?)\\s*(?:\"|in(?:ch(?:es)?)?\\.?)?";
+    for (const [row, word] of [[boreRow, "bore"], [strokeRow, "stroke"]]) {
+      query = String(query)
+        .replace(new RegExp(`\\b${N}\\s+${word}\\b`, "i"), (m, n) => `, ${row.l} ${n} in,`)
+        .replace(new RegExp(`\\b${word}\\s+(?:of\\s+|is\\s+|=\\s*)?${N}(?![\\d.])`, "i"), (m, n) => `, ${row.l} ${n} in,`);
+    }
+    if (cylRow) query = String(query)
+      .replace(/\b(\d{1,2})[\s-]*(?:cylinders?|cyl)\b/i, (m, n) => `, ${cylRow.l} ${n},`)
+      .replace(/\b(?:v|i|inline[\s-]?|straight[\s-]?|flat[\s-]?)(4|6|8|10|12)\b/i, (m, n) => `, ${cylRow.l} ${n},`);
+  }
+  // Two pulleys and their spacing: "6 inch and 3 inch pulleys 20 inches
+  // apart" (2026-12-13). The first named is the drive.
+  const driveRow = numberRows.find((r) => r.d === "drive_dia_in"), drivenRow = numberRows.find((r) => r.d === "driven_dia_in");
+  const centerRow = numberRows.find((r) => r.d === "center_distance_in");
+  if (driveRow && drivenRow) {
+    const IN = "(?:\\s*(?:\"|in(?:ch(?:es)?)?\\.?))?";
+    query = String(query)
+      .replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)${IN}\\s+(?:and|&|to)\\s+(?:an?\\s+)?(\\d+(?:\\.\\d+)?)${IN}\\s+(?:pulleys?|sheaves?)\\b`, "i"),
+        (m, a, b) => `, ${driveRow.l} ${a} in, ${drivenRow.l} ${b} in,`);
+    if (centerRow) query = String(query).replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)${IN}\\s+(?:apart|on\\s+center|center\\s+to\\s+center|centers?|center\\s+distance)\\b`, "i"), (m, n) => `, ${centerRow.l} ${n} in,`);
+  }
   // "with 4 people" is the household's occupants (2026-12-13: septic asked).
   const occRow = numberRows.find((r) => !rowUnit(r) && /\b(?:occupants|residents|persons)\b/i.test(r.l || ""));
   if (occRow) query = String(query).replace(/\b(\d{1,3})\s+(?:people|persons?|occupants|residents|household\s+members)\b/gi, (m, n) => `, ${occRow.l} ${n},`);

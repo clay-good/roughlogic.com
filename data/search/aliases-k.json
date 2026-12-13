@@ -366,6 +366,7 @@
     {"term":"how far can i go on a","target":"fuel-range","kind":"question"},
     {"term":"mpg range","target":"fuel-range","kind":"question"},
     {"term":"miles on a tank","target":"fuel-range","kind":"question"},
+    {"term":"engine displacement","target":"displacement-cr","kind":"question"},
     {"term":"what size air compressor for","target":"air-compressor-cfm-sizing","kind":"question"},
     {"term":"how far can i see to the horizon","target":"horizon-distance","kind":"question"},
     {"term":"distance to the horizon","target":"horizon-distance","kind":"industry"},

@@ -631,3 +631,21 @@ test("voltage drop on copper, septic occupants, beds each, yards and ounces", as
   assert.equal((await answerQuery({ query: "how many ounces in a pound" })).result.value, 16);
   assert.ok(Math.abs((await answerQuery({ query: "what is the head pressure of 50 feet of water" })).result.value - 21.6547) < 1e-3);
 });
+
+// 2026-12-13 sixth sweep: pipe by schedule, steel by default, engines, belts.
+test("pipe weight by schedule, plate in steel, displacement alone, belt length", async () => {
+  const p = await answerQuery({ query: "how much does 10 feet of 2 inch schedule 40 pipe weigh" });
+  assert.deepEqual([p.status, p.id, p.inputs.shape, p.inputs.dia_in, p.inputs.id_in], ["OK", "metal-weight", "round-tube", 2.375, 2.067]);
+  assert.ok(Math.abs(p.result.weight_per_piece_lb - 36.57) < 0.05); // ASME B36.10: 3.65 lb/ft
+  assert.equal((await answerQuery({ query: "weight of 20 ft of 4 inch sch 80 steel pipe" })).inputs.id_in, 3.826);
+  assert.ok(Math.abs((await answerQuery({ query: "how much does a 4x8 sheet of 1/4 steel plate weigh" })).result.weight_per_piece_lb - 326.7) < 0.1);
+  assert.equal((await answerQuery({ query: "weight of a 1 inch aluminum round bar 12 ft long" })).inputs.density_lb_in3, 0.098);
+  const e = await answerQuery({ query: "cubic inches of a v8 with a bore of 4 and stroke of 3.48" });
+  assert.deepEqual([e.status, e.inputs.cylinders, e.inputs.bore_in, e.inputs.stroke_in, e.result.compression_ratio], ["OK", 8, 4, 3.48, null]);
+  assert.ok(Math.abs(e.result.displacement_in3 - 349.85) < 0.01);
+  // A ratio needs the gasket and deck: still asked, never assumed zero.
+  assert.equal((await answerQuery({ query: "compression ratio 4 bore 3.48 stroke 8 cylinders 64 cc chamber" })).status, "MISSING_INPUTS");
+  const b = await answerQuery({ query: "what belt length for 6 inch and 3 inch pulleys 20 inches apart" });
+  assert.deepEqual([b.status, b.id, b.inputs.center_distance_in], ["OK", "belt-pulley", 20]);
+  assert.ok(Math.abs(b.result.belt_length_in - 54.25) < 0.01);
+});

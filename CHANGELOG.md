@@ -6,6 +6,18 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Sixth question sweep: shop and engine questions.**
+  - **Metal Weight:** reads "2 inch schedule 40 pipe" (and Sch 80, STD, XS) as a round tube with
+    that pipe's ASME B36.10 outside diameter and wall. 10 ft of 2 in Sch 40 is 36.6 lb; the
+    question used to reach a chlorine calculator. A blank density is the carbon steel the page
+    prefills, and a named metal (stainless, aluminum, brass, copper) takes the page's alloy
+    density. "A 21 ft stick of" pipe is its length.
+  - **Engine Displacement:** answers without a combustion chamber volume, giving displacement only
+    (a 4.00 x 3.48 V8 is 350 ci), and reads "N bore", "N stroke", "N cylinders" and "V8". The
+    compression ratio still asks for the gasket and deck figures rather than taking them as
+    zero.
+  - **Belt Length:** answers without a motor RPM, and reads "6 inch and 3 inch pulleys 20 inches
+    apart".
 - **Fifth question sweep.** "Voltage drop on 12 awg 100 ft at 15 amps 120v" asked copper or
   aluminum; a blank is now the Copper the page's select opens on. Also newly read:
   - "with 4 people" as a septic tank's occupants.
