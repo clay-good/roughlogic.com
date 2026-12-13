@@ -190,6 +190,7 @@
     {"term":"bales of hay for","target":"hay-needed","kind":"question"},
     {"term":"how much hay for","target":"hay-needed","kind":"question"},
     {"term":"hay do i need","target":"hay-needed","kind":"question"},
+    {"term":"acres can i spray","target":"tank-mix","kind":"question"},
     {"term":"how many yards of fill dirt","target":"mulch-topsoil-volume","kind":"question"},
     {"term":"compost ratio","target":"compost-cn-blend","kind":"question"},
     {"term":"compost c:n ratio","target":"compost-cn-blend","kind":"industry"},

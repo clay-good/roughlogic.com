@@ -1585,6 +1585,18 @@ export function queryFill(query, rows, opts) {
   const lenRow = numberRows.find((r) => /^unbraced length\b(?!\s+lb\b)/i.test(r.l || ""));
   if (lenRow && !rows.some((r) => /\b(?:moment|bending|mmax|fb)\b/i.test(String(r.l || ""))))
     query = query.replace(/\b(\d+(?:\.\d+)?)\s*(ft|feet|foot|'|in|inch(?:es)?|")\s+(?:tall|high)\b/i, (m, n, u) => `, ${lenRow.l} ${n} ${/^(?:in|inch|inches|")$/i.test(u) ? "in" : "ft"}, `);
+  // "a quarter tank" of a 20 gallon tank is 5 gallons (2026-12-13: the
+  // whole tank's range was the answer). Only with the tank's size stated.
+  const tankRow = numberRows.find((r) => r.d === "tank_gal");
+  const part = tankRow && String(query).match(/\b(?:a\s+)?(quarter|half|third|three[\s-]quarters?|three[\s-]fourths?)\s+(?:of\s+a\s+)?tank\b/i);
+  if (part) {
+    const f = /^quarter/i.test(part[1]) ? 0.25 : /^half/i.test(part[1]) ? 0.5 : /^third/i.test(part[1]) ? 1 / 3 : 0.75;
+    query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:gal(?:lons?)?|gallon)\s+tank\b/i, (m, n) => `${tankRow.l} ${Number((Number(n) * f).toPrecision(12))} gal`);
+  }
+  // "a 1725 rpm motor" is the motor's speed; "to 600 rpm" after it is the
+  // target, which filled Motor RPM instead (2026-12-13).
+  const motorRpm = numberRows.find((r) => r.d === "motor_rpm" && !rowUnit(r));
+  if (motorRpm) query = query.replace(/\b(\d+(?:\.\d+)?)\s*rpm\s+(?:electric\s+)?motor\b/i, (m, n) => `${motorRpm.l} ${n}, motor`);
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).

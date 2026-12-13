@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Automotive and shop questions.**
+  - "How far can I drive on a quarter tank with a 20 gallon tank at 18 mpg" answered OK from the
+    hose fill-time calculator, using its default bucket test and ignoring the mpg. The alias
+    "gallon tank at" is removed, and "how far can i drive" now goes to fuel range.
+  - A quarter, half, third or three-quarter tank is now that fraction of the stated tank: 90 miles.
+  - "Acres can i spray" and "how long to empty a" keep their routes.
+  - "A 1725 rpm motor" now fills Motor RPM. A target "to 600 rpm" no longer does.
 - **Stain and primer questions reach paint coverage.** "How many gallons of stain for 400 sq ft of
   deck" and "how many square feet does a gallon of primer cover" matched no calculator. They now
   go to paint coverage.

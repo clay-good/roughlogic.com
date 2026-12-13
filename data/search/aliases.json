@@ -10014,11 +10014,6 @@
    "kind": "question"
   },
   {
-   "term": "gallon tank at",
-   "target": "hose-fill-time",
-   "kind": "question"
-  },
-  {
    "term": "how long does it take to fill a pool",
    "target": "hose-fill-time",
    "kind": "question"
@@ -13581,6 +13576,21 @@
   {
    "term": "gallon of stain cover",
    "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "how far can i drive",
+   "target": "fuel-range",
+   "kind": "question"
+  },
+  {
+   "term": "how long to empty a",
+   "target": "hose-fill-time",
+   "kind": "question"
+  },
+  {
+   "term": "acres can i spray",
+   "target": "tank-mix",
    "kind": "question"
   },
   {

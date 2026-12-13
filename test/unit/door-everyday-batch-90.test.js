@@ -1177,3 +1177,19 @@ test("gallons of stain for a deck reaches paint coverage", async () => {
   const p = await answerQuery({ query: "how many square feet does a gallon of primer cover" });
   assert.equal(p.id, "paint-coverage");
 });
+
+// 2026-12-13 automotive batch: a driving range is not a hose fill, a quarter
+// tank is a quarter of it, and a target rpm is not the motor's.
+test("a quarter tank's range; a target rpm is not the motor rpm", async () => {
+  const r = await answerQuery({ query: "how far can i drive on a quarter tank with a 20 gallon tank at 18 mpg" });
+  assert.equal(r.id, "fuel-range"); // was hose-fill-time, answered from its default bucket test
+  assert.equal(r.result.range_mi, 90);
+  const e = await answerQuery({ query: "how long to empty a 1000 gallon tank at 10 gpm" });
+  assert.equal(e.id, "hose-fill-time");
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  assert.notEqual(queryFill("what pulley size to slow a 1725 rpm motor to 600 rpm", T["belt-pulley"]).filled.motor_rpm, "600");
+  assert.equal(queryFill("a 1750 rpm motor with a 2 inch and 6 inch pulley", T["belt-pulley"]).filled.motor_rpm, "1750");
+});
