@@ -13349,6 +13349,26 @@
    "kind": "question"
   },
   {
+   "term": "an hour yearly",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "an hour per year",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "an hour a year",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "how many gallons of water in a pipe",
+   "target": "pipe-volume",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

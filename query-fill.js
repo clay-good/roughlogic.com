@@ -1285,8 +1285,21 @@ export function queryFill(query, rows, opts) {
   // (2026-12-13: hourly-to-salary read none of them).
   const salaryRow = numberRows.find((r) => r.d === "annual_salary");
   if (salaryRow) {
+    // "18 an hour" is the hourly rate; "my hourly rate" asked about is the
+    // answer, not a box to fill (2026-12-13: both cancelled the salary read).
+    const hourlyRow = numberRows.find((r) => r.d === "hourly_rate");
+    if (hourlyRow) query = String(query)
+      .replace(/\b(?:what(?:'s|\s+is|s)?\s+)?(?:my|the|an?)?\s*hourly\s+(?:rate|wage|pay)\b(?!\s*,?\s*\$?\d)(?=[^\d]*\$?\d[\d,.]*\s*k?\s*(?:dollars?|usd)?\s*(?:(?:a|per|\/)\s*(?:year|yr)|annually|salary|yearly)\b)/i, " ")
+      .replace(/\$?\s*(\d+(?:\.\d+)?)\s*(?:dollars?|bucks|usd)?\s*(?:an|per|\/|a)\s*(?:hour|hr)\b/gi, (m, n) => `, ${hourlyRow.l} ${n},`);
+    // With the rate read and no salary given, "how much a year" is the question.
+    if (hourlyRow && query.includes(`${hourlyRow.l} `) && !/\d\s*k?\s*(?:dollars?|usd)?\s*(?:(?:a|per|\/)\s*(?:year|yr)|annually|salary|yearly)\b/i.test(query))
+      query = query.replace(/\b(?:is\s+)?(?:how\s+much\s+)?(?:(?:a|per)\s+(?:year|yr)|annually|yearly|annual(?:\s+salary)?)\b/gi, " ");
     query = String(query).replace(/\$?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(k)?\s*(?:dollars?|usd)?\s*(?:(?:a|per|\/)\s*(?:year|yr)|annually|salary|yearly)\b/gi,
-      (m, n, k) => `, ${salaryRow.l} ${+(Number(n.replace(/,/g, "")) * (k ? 1000 : 1)).toFixed(2)},`);
+      // A number the hourly rate already holds is not a salary: "18 an hour
+      // annually" is $18/hr, never an $18 salary.
+      (m, n, k, off, all) => hourlyRow && new RegExp(`${hourlyRow.l}\\s*,?\\s*$`, "i").test(all.slice(0, off + m.indexOf(n)))
+        ? m.replace(/(?:(?:a|per|\/)\s*(?:year|yr)|annually|salary|yearly)\s*$/i, " ")
+        : `, ${salaryRow.l} ${+(Number(n.replace(/,/g, "")) * (k ? 1000 : 1)).toFixed(2)},`);
   }
   // A floor-to-floor height is a stair's total rise (2026-12-13). A ceiling
   // height is not: the floor framing above it adds to the rise.

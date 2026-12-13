@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Eighth question sweep: Hourly to Salary.** "What is my hourly rate if i want to make 100000 a
+  year" asked for values: the words "hourly rate" competed with the salary for the number. Now
+  "hourly rate" asked about is the answer, not a box. "18 dollars an hour per year", "$25 an hour salary"
+  and "how much is 22.50 an hour yearly" read the hourly rate, never an $18 salary. "An hour
+  yearly / per year / a year" reaches the tile ("an hour annually" is left out: it pulled
+  "compounded annually" away from Compound Interest).
 - **Seventh question sweep.** "What size dehumidifier for a 1000 sq ft basement" answered for 1,000
   cubic feet. The door's lone-number fallback checked only the next word for a unit, and "sq"
   alone isn't one. Two-word units ("sq ft", "cubic feet") now block it, and the question asks for

@@ -187,6 +187,7 @@
     {"term":"natural gas per hour","target":"fuel-burn-rate","kind":"question"},
     {"term":"cubic feet of gas per hour","target":"fuel-burn-rate","kind":"question"},
     {"term":"oil per hour","target":"fuel-burn-rate","kind":"question"},
+    {"term":"how many gallons of water in a pipe","target":"pipe-volume","kind":"question"},
     {"term":"how many fixture units for a bathroom","target":"sanitary-dfu","kind":"question"},
     {"term":"what size pump for irrigation","target":"pump-sizing","kind":"question"},
     {"term":"thermal expansion","target":"thermal-expansion-volume","kind":"industry"},

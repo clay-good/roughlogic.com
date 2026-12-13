@@ -662,3 +662,20 @@ test("a floor area never fills a volume box; squares of roof", async () => {
   assert.deepEqual([p.status, p.inputs.footprint_ft2, p.inputs.pitch_rise], ["OK", 1200, 6]);
   assert.equal((await answerQuery({ query: "what size furnace for 2000 sq ft" })).id, "manual-j-heating");
 });
+
+// 2026-12-13 eighth sweep: an hourly rate is never a salary, and back.
+test("hourly to salary reads each side once", async () => {
+  const cases = [
+    ["what is 18 dollars an hour per year", "hourly_rate", 18],
+    ["$25 an hour salary", "hourly_rate", 25],
+    ["how much is 22.50 an hour yearly", "hourly_rate", 22.5],
+    ["18 an hour is how much a year", "hourly_rate", 18],
+    ["what is my hourly rate if i want to make 100000 a year", "annual_salary", 100000],
+    ["hourly rate for a 60000 salary", "annual_salary", 60000],
+    ["80k salary to hourly", "annual_salary", 80000],
+  ];
+  for (const [q, key, v] of cases) {
+    const r = await answerQuery({ query: q });
+    assert.deepEqual([r.status, r.id, Object.keys(r.inputs), r.inputs[key]], ["OK", "hourly-to-salary", [key], v], q);
+  }
+});

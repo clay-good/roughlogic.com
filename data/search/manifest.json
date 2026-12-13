@@ -9,7 +9,7 @@
     {
       "file": "aliases.json",
       "name": "Search aliases master (authoring source; runtime loads the per-group aliases-<letter>.json shards)",
-      "gzip_size_bytes": 350728
+      "gzip_size_bytes": 350762
     },
     {
       "file": "aliases-a.json",
@@ -19,7 +19,7 @@
     {
       "file": "aliases-b.json",
       "name": "Search aliases, group B runtime shard (generated from aliases.json)",
-      "gzip_size_bytes": 26010
+      "gzip_size_bytes": 26017
     },
     {
       "file": "aliases-c.json",
@@ -44,7 +44,7 @@
     {
       "file": "aliases-g.json",
       "name": "Search aliases, group G runtime shard (generated from aliases.json)",
-      "gzip_size_bytes": 20632
+      "gzip_size_bytes": 20645
     },
     {
       "file": "aliases-h.json",
@@ -128,14 +128,14 @@
     }
   ],
   "hashes": {
-    "aliases.json": "8c536756bc2a9cdb8a0eca233b037ccf25bae2b0ba5756b79e5c50287b1c870f",
+    "aliases.json": "6001dbcf3ebd682c89148f91de5a07e14823e34c6df4a09883f169f9d71aaa42",
     "aliases-a.json": "06841510797970a349228e91661e110a804c378654070081662c7ba8e75e91dd",
-    "aliases-b.json": "5409d006ced7ddb4bffbbfdd256717d1e5d9d6dacb88d243a7c3e669509d043f",
+    "aliases-b.json": "c49bd64246afacd070936bb46dfbe25504256560b8a99b9cdeca94433165b95c",
     "aliases-c.json": "55643473854f9ae7dc3ac120a217d1968944a28cb1dfce6c3ccae6b68d171978",
     "aliases-d.json": "f2001b65dfa8a9912146b8137c39c10e69fb1b866572bd177596e7bfb8ef9b51",
     "aliases-e.json": "23bb38733d8d227f9ca1a5424cce76f2c174d5bafe99601858ab0495957c3a57",
     "aliases-f.json": "05933080d02e2a55b4eec777b15be4ad08811d6d9ed6675600eeb44b4e0da921",
-    "aliases-g.json": "e4cdd9db03eebb6bdef8e67076a5759d053a20ea2f5bf7a4d848b5c850f3cf18",
+    "aliases-g.json": "22344d11fa44d12899b3bfbb3d8221443ee2bb578d9c3ff68f8800def75ea2b7",
     "aliases-h.json": "524289408a182bcf2c84dc9c2a279946a114495d11410e363cfd891e6844d812",
     "aliases-j.json": "005afbcf34e16d03581245e4d4698449a256ad444dd1a3f9ed8e29c9a0e85273",
     "aliases-k.json": "208ee36bc66ff51c42e8a9e0c8f9e17934207aa8365df2cc07420a103698b5d9",
