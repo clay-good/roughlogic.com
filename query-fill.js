@@ -802,6 +802,14 @@ export function queryFill(query, rows, opts) {
     const span = numberRows.find((r) => /\bspan\b/i.test(r.l) && r !== spacedAlong);
     if (span) query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s+(?:long\s+)?(?:joists?|rafters?)\b/gi, ", span $1 ft,");
   }
+  // Drainage slope (spec-v2060): "1/8 inch per foot" is the slope in the
+  // Rise box (in/ft is the default units), "a 2 inch drain" the pipe size.
+  const drainSize = selectRows.find((r) => r.d === "pipe_size_in" && r.o.includes("2.5"));
+  if (drainSize && numberRows.some((r) => r.d === "rise")) {
+    query = String(query)
+      .replace(/\b(\d+\/\d+|\d*\.\d+|\d+)\s*(?:inch(?:es)?|in\.?|")?\s*(?:per|\/|a)\s*(?:foot|ft)\b/gi, ", rise $1,")
+      .replace(/\b(\d+(?:\.\d+)?|\d+-\d\/\d)\s*(?:inch|in\.?|")?\s+(?=(?:sewer|drain|waste|sanitary|building|pvc|abs|cast iron)?\s*(?:pipe|drain|line|sewer)\b)/gi, ", Drain pipe size $1, ");
+  }
   // A refrigerant is spelled as its dropdown spells it (R_410A, R-410A).
   const refrig = selectRows.find((r) => r.o.some((v) => /^r[-_]?410a$/i.test(v)));
   if (refrig) {

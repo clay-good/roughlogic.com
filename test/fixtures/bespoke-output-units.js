@@ -571,7 +571,6 @@ export const BESPOKE_OUTPUT_UNITS = {
   "sine-bar": {"angle_deg":{"prefix":"","suffix":" deg","digits":4},"stack_height_in":{"prefix":"","suffix":" in","digits":4}},
   "sling-angle": {"tension_per_leg_lb":{"prefix":"","suffix":" lb","digits":0}},
   "sling-d-d-efficiency": {"efficiency":{"prefix":"","suffix":"%","digits":1,"scale":100},"reduced_wll_lb":{"prefix":"","suffix":" lb","digits":0}},
-  "slope": {"percent":{"prefix":"","suffix":" %","digits":2}},
   "sluice-gate-flow": {"flow_cfs":{"prefix":"","suffix":" cfs","digits":2}},
   "smoke-ejector-cfm": {"time_to_one_change_min":{"prefix":"","suffix":" min","digits":1}},
   "smooth-bore-diameter-for-flow": {"bore_in":{"prefix":"","suffix":" in","digits":3},"reaction_lb":{"prefix":"","suffix":" lb","digits":0}},

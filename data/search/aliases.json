@@ -12494,6 +12494,36 @@
    "kind": "question"
   },
   {
+   "term": "what slope for a",
+   "target": "slope",
+   "kind": "question"
+  },
+  {
+   "term": "minimum slope for a",
+   "target": "slope",
+   "kind": "question"
+  },
+  {
+   "term": "minimum fall for a",
+   "target": "slope",
+   "kind": "question"
+  },
+  {
+   "term": "how much fall for a",
+   "target": "slope",
+   "kind": "question"
+  },
+  {
+   "term": "inch per foot enough for a",
+   "target": "slope",
+   "kind": "question"
+  },
+  {
+   "term": "per foot enough for a",
+   "target": "slope",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

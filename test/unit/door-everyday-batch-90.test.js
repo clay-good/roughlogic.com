@@ -281,3 +281,15 @@ test("rafter counts and gas lines reach their calculators and read their lengths
   assert.equal(Number(gas.inputs.length_ft), 50);
   assert.equal(gas.result.recommended_size, "1"); // IFGC 402.4(2): 1 in carries 284 cfh at 50 ft
 });
+
+// spec-v2060: "what slope for a 4 inch sewer pipe" answered nothing.
+test("a drain pipe size answers its IPC 704.1 minimum slope", async () => {
+  const four = await answerQuery({ query: "what slope for a 4 inch sewer pipe" });
+  assert.equal(four.status, "OK");
+  assert.equal(four.result.min_in_per_ft, 0.125);
+  assert.equal((await answerQuery({ query: "minimum slope for a 2 inch drain" })).result.min_in_per_ft, 0.25);
+  assert.equal((await answerQuery({ query: "what slope for an 8 inch sewer line" })).result.min_in_per_ft, 0.0625);
+  const check = await answerQuery({ query: "is 1/8 inch per foot enough for a 2 inch drain" });
+  assert.equal(check.status, "OK");
+  assert.equal(check.result.meets_minimum, false);
+});

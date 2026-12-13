@@ -104,7 +104,7 @@ export const TOOLS = [
   { id: "pump-sizing", name: "Pump Sizing", group: "B", trades: ["plumbing"], desc: "Hydraulic and shaft horsepower from flow, total dynamic head, and pump efficiency." },
   { id: "static-pressure-piping", name: "Static Pressure Loss in Piping", group: "B", trades: ["plumbing"], desc: "Static pressure loss along a pipe run." },
   { id: "gas-pipe-sizing", name: "Gas Pipe Sizing", group: "B", trades: ["plumbing"], desc: "BTU capacity by pipe size, length, gas type." },
-  { id: "slope", name: "Drainage Slope", group: "B", trades: ["plumbing"], desc: "1/4 inch per foot rule and variants." },
+  { id: "slope", name: "Drainage Slope", group: "B", trades: ["plumbing"], desc: "1/4 inch per foot rule and variants, and the IPC minimum slope for a drain pipe size." },
   { id: "pressure-conversion", name: "Pressure Conversion", group: "B", trades: ["plumbing"], desc: "PSI, head feet, inches of water column, kPa, bar." },
   { id: "backflow", name: "Backflow Reference", group: "B", trades: ["plumbing"], desc: "Common backflow scenarios and preventer types." },
   { id: "water-hammer-arrestor", name: "Water Hammer Arrestor Sizing", group: "B", trades: ["plumbing"], desc: "PDI WH-201 designation from total fixture units." },

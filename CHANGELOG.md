@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Drainage Slope gives the code minimum for a pipe size (spec-v2060).** "What slope for a 4
+  inch sewer pipe" answered nothing. An optional drain pipe size now returns the IPC Table 704.1
+  minimum (1/4 in per ft to 2-1/2 in, 1/8 for 3 to 6 in, 1/16 for 8 in and larger), and with a
+  slope entered, whether it meets it: "is 1/8 inch per foot enough for a 2 inch drain" answers
+  no. A slope entered without a size converts exactly as before.
 - **Rafter counts and gas lines are found and read.** "How many 2x6 rafters for a garage roof"
   reached the rebar calculator; it now reaches the joist and rafter count, which reads "a 30 ft
   long roof" as the length the rafters are spaced along and "12 ft long joists" as their span.

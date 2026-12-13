@@ -2,8 +2,8 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "ad5a01f851f2f0b4",
-      "date": "2026-12-12"
+      "sha": "fe1ac9c46aa2c211",
+      "date": "2026-12-13"
     },
     "/tools/": {
       "sha": "4e07454095f688a4",
@@ -70,8 +70,8 @@
       "date": "2026-12-12"
     },
     "/groups/plumbing/": {
-      "sha": "6287c8cb32f4552e",
-      "date": "2026-12-12"
+      "sha": "e7bbe42cce37c135",
+      "date": "2026-12-13"
     },
     "/groups/real-estate/": {
       "sha": "91615302447f0224",
@@ -3130,8 +3130,8 @@
       "date": "2026-10-17"
     },
     "/tools/fixture-clearance-check/": {
-      "sha": "daa2a12f65b156a9",
-      "date": "2026-10-20"
+      "sha": "f657b2072267bcec",
+      "date": "2026-12-13"
     },
     "/tools/flammable-cabinet-storage/": {
       "sha": "12878c0b1bfcba3c",
@@ -7346,8 +7346,8 @@
       "date": "2026-10-17"
     },
     "/tools/slope/": {
-      "sha": "3a87dc8550bfffa2",
-      "date": "2026-10-20"
+      "sha": "5e3ce9830fd70764",
+      "date": "2026-12-13"
     },
     "/tools/slope-avalanche/": {
       "sha": "f3073380f376fe96",
