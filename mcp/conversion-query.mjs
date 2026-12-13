@@ -141,6 +141,9 @@ export function parseConversion(query) {
     .replace(/\b(?:(?:an?\s+)?(\d+(?:\.\d+)?)|an?|one)[\s-]*yards?\s+(?:dumpsters?|roll[\s-]?offs?|containers?|(?:of\s+)?(?:dirt|mulch|gravel|topsoil|soil|concrete|sand|fill))\b/g, (m, n) => `${n || 1} cubic yards`)
     // "cubic feet in ..." asks how many.
     .replace(/^(cubic\s+(?:feet|foot|yards?|inches|meters)|square\s+feet|gallons|liters)\s+(?=in\s)/, "how many $1 ")
+    // "pressure at the bottom of a 30 ft tank", "head pressure from a 30 ft
+    // tall tank": a full tank's water column, in psi (2026-12-13).
+    .replace(/^(?:how\s+much\s+|what\s+is\s+|whats\s+|what's\s+)?(?:the\s+)?(?:water\s+|head\s+|static\s+)?pressure\s+(?:at\s+the\s+bottom\s+of|from|under)\s+(?:a|an|the)\s+(\d+(?:\.\d+)?)\s*(?:feet|foot|ft|')\s+(?:tall\s+|high\s+|deep\s+)?(?:water\s+)?(?:tank|tower|column|standpipe)$/, "$1 feet of water in psi")
     // "the head pressure of 50 feet of water" is that head in psi.
     .replace(/^(?:what\s+is\s+|whats\s+|what's\s+)?(?:the\s+)?(?:head\s+)?pressure\s+(?:of|at|from)\s+(\d+(?:\.\d+)?)\s*(?:feet|ft)\s+of\s+(?:water|head)$/, "$1 feet of water in psi")
     .replace(/\b(?:an?\s+)?(\d[\d,]*(?:\.\d+)?)\s*btus?\s+(?:ac|a\/c|air\s+conditioners?|units?|systems?|heat\s+pumps?|mini[\s-]?splits?)\b/g, "$1 btu")

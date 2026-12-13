@@ -1272,6 +1272,9 @@ export function queryFill(query, rows, opts) {
   // "a 30 square roof" is 3,000 sq ft of roof (a roofing square is 100 sq ft).
   const roofAreaRow = numberRows.find((r) => r.d === "roof_area_ft2");
   if (roofAreaRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)[\s-]*squares?\s+(?:of\s+)?(?:roof|roofing|shingles?)\b/i, (m, n) => `, ${roofAreaRow.l} ${+(n * 100).toFixed(2)} sq ft,`);
+  // "How many square feet of ..." asks for an area; "square" names no box
+  // ("Fasteners per square" took the 30 of a 30x40 building, 2026-12-13).
+  query = String(query).replace(/\bhow\s+many\s+(?:square|sq\.?)\s+(?:feet|foot|ft|yards?|yds?)\s+(?:of\s+)?/i, "how much ");
   // Livestock by the head: "10 cows", "40 head of cattle", "for 150 days"
   // (2026-12-13: hay-needed read neither).
   const headRow = numberRows.find((r) => r.d === "head" && /\banimals?\b/i.test(r.l || ""));
@@ -2197,7 +2200,7 @@ export function queryFill(query, rows, opts) {
     let keys = numberRows.filter((r) => rowUnit(r) && unitsCompatible(unit, rowUnit(r)) &&
       [...termsByRow.get(r.d)].some((t) => terms.has(t)) &&
       // "40 ft of pipe" is the pipe's length, never its OD (2026-12-08: 480 in).
-      !(/^\s+of\s/i.test(m[0]) && /\b(od|id|diameter|dia|thickness|wall)\b/i.test(r.l || ""))).map((r) => r.d);
+      !(/^\s+of\s/i.test(m[0]) && /\b(od|id|diameter|dia|thickness|wall|leg|throat)\b/i.test(r.l || ""))).map((r) => r.d);
     // "9 ft rise" names "Total rise", not "Preferred riser height", which only
     // shares the synonym: the label using the written word itself wins
     // (2026-11-23; the tie dropped the rise and the stair tile filled nothing).

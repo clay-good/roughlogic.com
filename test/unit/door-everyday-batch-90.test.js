@@ -713,3 +713,14 @@ test("10 cows is not 10 bales, and hay is reckoned by the head", async () => {
   const m = await answerQuery({ query: "how much does a cubic yard of manure weigh" });
   assert.deepEqual([m.status, m.id], ["MISSING_INPUTS", "mulch-topsoil-volume"]);
 });
+
+// 2026-12-13 partial misreads: a value that would survive the follow-up.
+test("no stray value is kept for the follow-up question", async () => {
+  const r = await answerQuery({ query: "how many square feet of metal roofing for a 30x40 building" });
+  assert.equal(r.inputs?.fasteners_per_sq, undefined); // "square" took the 30
+  const w = await answerQuery({ query: "how many rods to weld 100 feet of fillet" });
+  assert.equal(w.inputs?.fillet_leg_in, undefined); // 100 ft became a 1,200 in leg
+  const t = await answerQuery({ query: "how much water pressure at the bottom of a 30 ft tank" });
+  assert.deepEqual([t.status, t.id, t.inputs.from, t.inputs.to], ["OK", "unit-converter", "ft_h2o", "psi"]);
+  assert.ok(Math.abs(t.result.value - 12.99) < 0.01);
+});

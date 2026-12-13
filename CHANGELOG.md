@@ -6,6 +6,16 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Partial reads that held a wrong value.** Across 229 questions that asked for more inputs, three
+  had already filled a box wrongly, and that value would have stayed once the follow-up was
+  answered:
+  - "How many **square** feet of metal roofing for a 30x40 building" put 30 in Fasteners per
+    square.
+  - "100 feet **of fillet**" became a 1,200 in fillet leg.
+  - "The pressure at the bottom of a 30 ft tank" became a 30 ft tank diameter.
+
+  Now "how many square feet of" names no box, and a length "of" a weld is never its leg or throat.
+  A tank, tower or column's height in feet converts as a water column: 30 ft is 12.99 psi.
 - **Tenth question sweep: farm and shop.** Two confident wrong answers fixed:
   - "How many bales of hay for 10 cows for the winter" put the 10 cows in a round-bale calculator's
     Number of bales. A bare number followed by a noun that names no box ("10 cows") now counts that
