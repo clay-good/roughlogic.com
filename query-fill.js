@@ -696,6 +696,23 @@ export function queryFill(query, rows, opts) {
       .replace(/\b(\d+(?:\.\d+)?)\s*(?:%|percent)\s+(margin|markup)\b|\b(margin|markup)\s+(?:of\s+)?(\d+(?:\.\d+)?)\s*(?:%|percent)/gi,
         (m, a, w1, w2, b) => `, ${w1 || w2}, ${mval.l} ${a || b},`);
   }
+  // A production-rate tile's unitless "Quantity of work" is the job's size in
+  // whatever unit it is written ("frame a 2000 sq ft house", 2026-12-12).
+  const qWork = numberRows.find((r) => r.d === "quantity" && /quantity of work/i.test(r.l || ""));
+  if (qWork && numberRows.some((r) => r.d === "units_per_worker_hour")) {
+    const crewRow = numberRows.find((r) => r.d === "crew_size");
+    if (crewRow) query = String(query).replace(/\b(\d+)[\s-]*(?:man|person|worker|guy)\s+crew\b|\bcrew\s+of\s+(\d+)\b/gi, (m, a, b) => `, ${crewRow.l} ${a || b},`);
+    query = String(query).replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(sq(?:uare)?\.?\s*(?:ft|feet|foot)|sf|lf|linear\s+(?:ft|feet)|cy|cubic\s+yards?|squares|sheets|units)\b(?!\s*(?:per|an?|\/)\s)/i, (m, n) => `, ${qWork.l} ${n},`);
+  }
+  // Break-even by margin (spec-v2065): "50000 overhead" / "fixed costs of
+  // 50000" is the fixed costs, "30 percent (gross) margin" the margin.
+  const beFixed = numberRows.find((r) => r.d === "fixed_costs");
+  const beMargin = numberRows.find((r) => r.d === "margin_pct");
+  if (beFixed && beMargin) {
+    query = String(query)
+      .replace(/\$?(\d[\d,]*(?:\.\d+)?)\s*(?:dollars?|usd)?\s*(?:(?:in|of)\s+)?(?:a\s+(?:year|month)\s+(?:in\s+)?)?(?:overhead|fixed\s+costs?)\b|\b(?:overhead|fixed\s+costs?)\s+(?:of\s+|is\s+|are\s+)?\$?(\d[\d,]*(?:\.\d+)?)/gi, (m, a, b) => `, ${beFixed.l} ${a || b},`)
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:%|percent)\s+(?:gross\s+|contribution\s+)?margin\b|\b(?:gross\s+|contribution\s+)?margin\s+(?:of\s+|is\s+)?(\d+(?:\.\d+)?)\s*(?:%|percent)/gi, (m, a, b) => `, ${beMargin.l} ${a || b},`);
+  }
   const lawn = numberRows.find((r) => r.d === "lawn_ft2");
   if (lawn && numberRows.some((r) => r.d === "pallet_ft2")) {
     query = String(query).replace(/\bpallets?\s+(?:of\s+sod\s+)?(?:for|to\s+cover)\s+(\d[\d,]*(?:\.\d+)?)/gi, (m, n) => `pallets for ${lawn.l} ${n}`);

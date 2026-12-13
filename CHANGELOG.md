@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Breakeven works from the overhead and the margin (spec-v2065).** "What is the break even on a
+  50000 overhead with 30 percent margin" matched nothing, and the calculator only worked in units
+  and a unit price. An optional gross margin now gives break-even revenue as fixed costs divided by
+  the margin: $50,000 at 30% needs $166,666.67 of sales. A unit price entered still uses the unit
+  method. "How many hours to frame" and "how many man hours" now reach the labor-hours calculator.
+  It used to fill a blank production rate with a placeholder 25 units per worker-hour, and the rate
+  is the whole estimate, so it now asks for the crew's own rate. "A 4 man crew" and "a crew of 3"
+  read as the crew size. calc-accounting.js's gzipped size cap goes from 32,000 to 34,000 B: the
+  margin mode took it to 32,067 B; the module is lazy-loaded and not in the home-view payload.
 - **Deck Beam and Post says how far apart the posts go (spec-v2064).** "How far apart should
   deck posts be" matched nothing, and the calculator needed the spacing as an input. Leaving the
   post spacing blank now lists the largest spacing each built-up beam carries at the deck depth and

@@ -12639,6 +12639,46 @@
    "kind": "question"
   },
   {
+   "term": "what is the break even on",
+   "target": "breakeven",
+   "kind": "question"
+  },
+  {
+   "term": "break even sales with",
+   "target": "breakeven",
+   "kind": "question"
+  },
+  {
+   "term": "break even revenue",
+   "target": "breakeven",
+   "kind": "question"
+  },
+  {
+   "term": "how much do i need to sell to break even",
+   "target": "breakeven",
+   "kind": "question"
+  },
+  {
+   "term": "how much revenue to break even",
+   "target": "breakeven",
+   "kind": "question"
+  },
+  {
+   "term": "how many hours to frame",
+   "target": "labor-hours-estimate",
+   "kind": "question"
+  },
+  {
+   "term": "how many man hours to",
+   "target": "labor-hours-estimate",
+   "kind": "question"
+  },
+  {
+   "term": "how many labor hours for",
+   "target": "labor-hours-estimate",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

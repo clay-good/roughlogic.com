@@ -551,7 +551,7 @@ export const amortizationExample = { inputs: { principal: 250000, annual_rate_pc
 
 // --- 241: Breakeven Analysis ---
 
-// dims: in { fixed_costs: dimensionless, variable_cost_per_unit: dimensionless, sale_price_per_unit: dimensionless, target_units: dimensionless }
+// dims: in { fixed_costs: dimensionless, variable_cost_per_unit: dimensionless, sale_price_per_unit: dimensionless, target_units: dimensionless, margin_pct: dimensionless }
 //        out: { contribution_margin: dimensionless, contribution_margin_ratio: dimensionless, breakeven_units: dimensionless, breakeven_revenue: dimensionless, margin_of_safety_units: dimensionless, margin_of_safety_pct: dimensionless }
 // (Contribution-margin breakeven: BE_units = fixed / (price -
 //  variable). All monetary aggregates and per-unit prices are
@@ -559,10 +559,16 @@ export const amortizationExample = { inputs: { principal: 250000, annual_rate_pc
 //  are dimensionless integers / ratios.)
 export function computeBreakeven({
   fixed_costs = 0, variable_cost_per_unit = 0, sale_price_per_unit = 0,
-  target_units = 0,
+  target_units = 0, margin_pct = null,
 }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(fixed_costs >= 0)) return { error: "Fixed costs cannot be negative." };
+  // spec-v2065: with no price, the margin is the ratio: revenue = fixed / m.
+  const m = margin_pct == null || margin_pct === "" ? null : Number(margin_pct);
+  if (m != null && !(sale_price_per_unit > 0)) {
+    if (!(m > 0 && m < 100)) return { error: "Margin must be between 0 and 100 percent." };
+    return { contribution_margin_ratio: m / 100, breakeven_revenue: fixed_costs / (m / 100) };
+  }
   if (!(variable_cost_per_unit >= 0)) return { error: "Variable cost cannot be negative." };
   if (!(sale_price_per_unit > 0)) return { error: "Sale price must be positive." };
   if (sale_price_per_unit <= variable_cost_per_unit) {
@@ -1109,7 +1115,8 @@ function renderBreakeven(inputRegion, outputRegion, citationEl) {
   const vc = makeNumber("Variable cost per unit (USD)", "be-vc", { step: "any", min: "0" });
   const sp = makeNumber("Sale price per unit (USD)", "be-sp", { step: "any", min: "0" });
   const tu = makeNumber("Target sales volume (units, optional)", "be-tu", { step: "any", min: "0" });
-  for (const f of [fc, vc, sp, tu]) inputRegion.appendChild(f.wrap);
+  const mg = makeNumber("Gross margin (%, optional: with no unit price, break-even revenue)", "be-mg", { step: "any", min: "0" });
+  for (const f of [fc, vc, sp, tu, mg]) inputRegion.appendChild(f.wrap);
   const beU = makeOutputLine(outputRegion, "Breakeven units", "be-out-u");
   const beR = makeOutputLine(outputRegion, "Breakeven revenue", "be-out-r");
   const cm = makeOutputLine(outputRegion, "Contribution margin per unit", "be-out-cm");
@@ -1119,17 +1126,19 @@ function renderBreakeven(inputRegion, outputRegion, citationEl) {
     const r = computeBreakeven({
       fixed_costs: Number(fc.input.value), variable_cost_per_unit: Number(vc.input.value),
       sale_price_per_unit: Number(sp.input.value), target_units: Number(tu.input.value || 0),
-    }); stepsFor(outputRegion, inputRegion, ["fixed_costs", "variable_cost_per_unit", "sale_price_per_unit", "target_units"], r);
+      margin_pct: mg.input.value === "" ? null : Number(mg.input.value),
+    }); stepsFor(outputRegion, inputRegion, ["fixed_costs", "variable_cost_per_unit", "sale_price_per_unit", "target_units", "margin_pct"], r);
     if (r.error) { beU.textContent = r.error; beR.textContent = cm.textContent = cmr.textContent = mos.textContent = ""; return; }
-    beU.textContent = fmt(r.breakeven_units, 2);
+    const byM = r.breakeven_units === undefined;
+    beU.textContent = byM ? "-" : fmt(r.breakeven_units, 2);
     beR.textContent = "$" + fmt(r.breakeven_revenue, 2);
-    cm.textContent = "$" + fmt(r.contribution_margin, 2);
+    cm.textContent = byM ? "-" : "$" + fmt(r.contribution_margin, 2);
     cmr.textContent = fmt(r.contribution_margin_ratio * 100, 2) + "%";
-    mos.textContent = r.margin_of_safety_units == null ? "-" : r.below_breakeven ? "none: the target is below break-even, a loss of $" + fmt(r.loss_at_target, 2) : fmt(r.margin_of_safety_units, 2) + " units (" + fmt(r.margin_of_safety_pct * 100, 2) + "%)";
+    mos.textContent = byM ? "-" : r.margin_of_safety_units == null ? "-" : r.below_breakeven ? "none: the target is below break-even, a loss of $" + fmt(r.loss_at_target, 2) : fmt(r.margin_of_safety_units, 2) + " units (" + fmt(r.margin_of_safety_pct * 100, 2) + "%)";
   }, DEBOUNCE_MS);
-  for (const f of [fc, vc, sp, tu]) f.input.addEventListener("input", update);
+  for (const f of [fc, vc, sp, tu, mg]) f.input.addEventListener("input", update);
   attachExampleButton(inputRegion, () => {
-    fc.input.value = 50000; vc.input.value = 8; sp.input.value = 20; tu.input.value = 6000; update();
+    fc.input.value = 50000; vc.input.value = 8; sp.input.value = 20; tu.input.value = 6000; mg.input.value = ""; update();
   });
 }
 

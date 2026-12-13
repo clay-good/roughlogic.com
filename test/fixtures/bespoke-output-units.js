@@ -66,7 +66,7 @@ export const BESPOKE_OUTPUT_UNITS = {
   "braking-distance": {"braking_distance_ft":{"prefix":"","suffix":" ft","digits":1},"reaction_distance_ft":{"prefix":"","suffix":" ft","digits":1},"total_distance_ft":{"prefix":"","suffix":" ft","digits":1}},
   "break-even-occupancy": {"beo_pct":{"prefix":"","suffix":"%","digits":1}},
   "breaker-sizing": {"required_A":{"prefix":"","suffix":" A","digits":2},"next_standard_A":{"prefix":"","suffix":" A"}},
-  "breakeven": {"breakeven_revenue":{"prefix":"$","suffix":"","digits":2},"contribution_margin":{"prefix":"$","suffix":"","digits":2},"contribution_margin_ratio":{"prefix":"","suffix":"%","digits":2,"scale":100}},
+  "breakeven": {"breakeven_revenue":{"prefix":"$","suffix":"","digits":2},"contribution_margin_ratio":{"prefix":"","suffix":"%","digits":2,"scale":100}},
   "broad-crested-weir": {"flow_cfs":{"prefix":"","suffix":" cfs","digits":2}},
   "buck-boost-sizing": {"load_kva":{"prefix":"","suffix":" kVA","digits":2}},
   "buffer-tank-loop-credit": {"loop_volume_gal":{"prefix":"","suffix":" gal","digits":1}},

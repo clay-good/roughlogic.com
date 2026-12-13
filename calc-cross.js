@@ -3621,10 +3621,14 @@ CROSS_RENDERERS["fuel-economy-fillup"] = _simpleRendererG({
 // the shift length turns crew-hours into working days, and the burdened rate
 // prices them.
 // dims: in { quantity: dimensionless, units_per_worker_hour: T^-1, crew_size: dimensionless, shift_hours: T, productive_pct: dimensionless, labor_rate: dimensionless } out: { worker_hours: T, crew_hours: T, work_days: T, full_days: T, labor_cost: dimensionless, unit_labor_cost: dimensionless }
-export function computeLaborHoursEstimate({ quantity = 2000, units_per_worker_hour = 25, crew_size = 2, shift_hours = 8, productive_pct = 85, labor_rate = 45 } = {}) {
+export function computeLaborHoursEstimate({ quantity = 2000, units_per_worker_hour = null, crew_size = 2, shift_hours = 8, productive_pct = 85, labor_rate = 45 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   const q = Number(quantity), rate = Number(units_per_worker_hour), crew = Number(crew_size), shift = Number(shift_hours), prod = Number(productive_pct), wage = Number(labor_rate);
   if (!(q > 0 && q <= 100000000)) return { error: "Quantity of work must be more than 0 (sq ft, sheets, linear ft or other units)." };
+  // The rate IS the estimate, and it is the crew's own: no default is
+  // assumed for it, so a question without one is asked, never answered from
+  // a placeholder 25 (2026-12-12: "hours to frame a 2000 sq ft house").
+  if (units_per_worker_hour == null || units_per_worker_hour === "") return { error: "Enter the production rate: what one worker installs per hour, from your past jobs or an estimating guide." };
   if (!(rate > 0 && rate <= 1000000)) return { error: "Production rate must be more than 0 units per worker-hour." };
   if (!(Number.isInteger(crew) && crew >= 1 && crew <= 1000)) return { error: "Crew size must be a whole number from 1 to 1,000." };
   if (!(shift > 0 && shift <= 24)) return { error: "Shift length must be more than 0 and at most 24 hours." };
@@ -3648,7 +3652,7 @@ CROSS_RENDERERS["labor-hours-estimate"] = _simpleRendererG({
   example: laborHoursEstimateExample.inputs,
   fields: [
     { key: "quantity", label: "Quantity of work (same unit as the rate below: sq ft, sheets, linear ft)", kind: "number", default: 2000, attrs: { step: "any", min: "0" } },
-    { key: "units_per_worker_hour", label: "Production per worker-hour (same units)", kind: "number", default: 25, attrs: { step: "any", min: "0" } },
+    { key: "units_per_worker_hour", label: "Production per worker-hour (same units)", kind: "number", attrs: { step: "any", min: "0" } },
     { key: "crew_size", label: "Workers on the crew", kind: "number", default: 2, attrs: { step: "1", min: "1", max: "1000" } },
     { key: "shift_hours", label: "Hours per shift", kind: "number", default: 8, attrs: { step: "any", min: "0", max: "24" } },
     { key: "productive_pct", label: "Productive share of the shift (%, 75 to 90)", kind: "number", default: 85, attrs: { step: "any", min: "1", max: "100" } },

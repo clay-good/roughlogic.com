@@ -1935,7 +1935,7 @@ cross-check.
 | calc-cross.js | `computeHoseFillTime` | `{ volume_gal = 20000, bucket_gal = 5, bucket_seconds = 30, hoses = 1, known_g...` | _ | _ | _ |
 | calc-cross.js | `computeHourlyToSalary` | `{ hourly_rate = 25, hours_per_week = 40, weeks_per_year = 52, annual_salary =...` | _ | _ | _ |
 | calc-cross.js | `computeHydraulicCylinder` | `{ bore_in = 0, rod_in = 0, pressure_psi = 0, flow_gpm = 0, direction = "exten...` | _ | _ | _ |
-| calc-cross.js | `computeLaborHoursEstimate` | `{ quantity = 2000, units_per_worker_hour = 25, crew_size = 2, shift_hours = 8...` | _ | _ | _ |
+| calc-cross.js | `computeLaborHoursEstimate` | `{ quantity = 2000, units_per_worker_hour = null, crew_size = 2, shift_hours =...` | _ | _ | _ |
 | calc-cross.js | `computeLadderAngle` | `{ ladder_length_ft = 0, working_height_ft = 0 }` | _ | _ | _ |
 | calc-cross.js | `computeLinearInterpolation` | `{ x1 = 0, y1 = 0, x2 = 0, y2 = 0, x = 0 } = {}` | _ | _ | _ |
 | calc-cross.js | `computeLoanPayment` | `{ principal, apr_percent, term_months }` | _ | _ | _ |

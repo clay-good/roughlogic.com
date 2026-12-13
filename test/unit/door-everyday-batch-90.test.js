@@ -391,3 +391,25 @@ test("deck post spacing is answered per beam", async () => {
   const s = await answerQuery({ query: "what size beam for a 12 ft deep deck with posts 8 ft apart" });
   assert.equal(s.result.beam_label, "(2) 2x10 SYP No2");
 });
+
+// spec-v2065: break-even from overhead and margin.
+test("break-even on overhead at a margin answers revenue", async () => {
+  const r = await answerQuery({ query: "what is the break even on a 50000 overhead with 30 percent margin" });
+  assert.equal(r.status, "OK");
+  assert.equal(r.id, "breakeven");
+  assert.ok(Math.abs(r.result.breakeven_revenue - 166666.67) < 0.01);
+  const y = await answerQuery({ query: "how much do i need to sell to break even with 120,000 a year overhead at a 25% margin" });
+  assert.equal(y.result.breakeven_revenue, 480000);
+});
+
+// The production rate is the estimate: asked, never a placeholder 25.
+test("labor hours ask for the production rate and read a crew", async () => {
+  const a = await answerQuery({ query: "how many hours to frame a 2000 sq ft house" });
+  assert.equal(a.id, "labor-hours-estimate");
+  assert.notEqual(a.status, "OK");
+  assert.equal(Number(a.inputs.quantity), 2000);
+  assert.ok(a.missing.some((m) => m.key === "units_per_worker_hour"));
+  const b = await answerQuery({ query: "labor hours for 2000 sq ft at 40 sq ft per worker hour with a 4 man crew" });
+  assert.equal(b.inputs.crew_size, 4);
+  assert.ok(Math.abs(b.result.worker_hours - 2000 / (40 * 0.85)) < 1e-9);
+});
