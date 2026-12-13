@@ -360,6 +360,7 @@
     {"term":"how much fuel does a boat use","target":"engine-fuel-burn-gph","kind":"question"},
     {"term":"anchor rope length","target":"anchor-rode-scope","kind":"question"},
     {"term":"spray gun cfm requirement","target":"air-compressor-cfm-sizing","kind":"question"},
+    {"term":"what size air compressor for","target":"air-compressor-cfm-sizing","kind":"question"},
     {"term":"how far can i see to the horizon","target":"horizon-distance","kind":"question"},
     {"term":"distance to the horizon","target":"horizon-distance","kind":"industry"},
     {"term":"how far away is the horizon","target":"horizon-distance","kind":"question"},

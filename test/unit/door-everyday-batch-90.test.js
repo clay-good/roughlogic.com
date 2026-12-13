@@ -47,3 +47,35 @@ test("R38 and R-38 fill the one R-value box", async () => {
     assert.equal(Number(r.inputs.target_r), r38, q);
   }
 });
+
+// "1/2 inch emt" is a conduit's trade size, not a length: it filled a 0.5 in
+// stub height and the door ANSWERED "mark 0.5 in" for a take-up question.
+// Where a take-up dropdown is keyed by size it picks it; elsewhere the size
+// is dropped, and conduit fill still reads it as its trade size.
+test("a conduit trade size picks the take-up and never becomes a length", async () => {
+  const a = await answerQuery({ query: "1/2 inch emt 90 degree bend take up" });
+  assert.equal(a.id, "conduit-90-stub");
+  assert.equal(a.status, "MISSING_INPUTS");
+  assert.equal(Number(a.inputs.deduct_in), 5);
+  assert.equal(a.inputs.height_in, undefined);
+  const b = await answerQuery({ query: "10 inch stub up on 3/4 emt" });
+  assert.equal(Number(b.inputs.height_in), 10);
+  assert.equal(Number(b.inputs.deduct_in), 6);
+  const c = await answerQuery({ query: "how to bend a 1/2 inch emt offset" });
+  assert.equal(c.id, "conduit-offset");
+  assert.notEqual(c.status, "OK");
+  const d = await answerQuery({ query: "how many wires in a 3/4 inch emt" });
+  assert.equal(d.id, "conduit-fill");
+  assert.equal(d.inputs.trade_size, "3/4");
+});
+
+// Over-specific aliases ("how many wires in a 1/2 emt", "how much does steel
+// plate weigh") missed the everyday spellings.
+test("conduit size, steel plate, air compressor and axle limit questions reach their tiles", async () => {
+  for (const [q, id] of [
+    ["what size conduit for 3 #6 wires", "conduit-fill"],
+    ["how much does a 1 inch steel plate weigh per square foot", "metal-weight"],
+    ["what size air compressor for a 1/2 impact", "air-compressor-cfm-sizing"],
+    ["what is the gross weight limit for a 5 axle truck", "bridge-formula"],
+  ]) assert.equal((await answerQuery({ query: q })).id, id, q);
+});

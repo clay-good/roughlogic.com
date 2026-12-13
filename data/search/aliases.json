@@ -12249,6 +12249,46 @@
    "kind": "question"
   },
   {
+   "term": "what size conduit for",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in a 1/2 inch emt",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in a 3/4 inch emt",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in a 3/4 emt",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in a 1 inch emt",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "inch steel plate weigh",
+   "target": "metal-weight",
+   "kind": "question"
+  },
+  {
+   "term": "what size air compressor for",
+   "target": "air-compressor-cfm-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "gross weight limit for a",
+   "target": "bridge-formula",
+   "kind": "question"
+  },
+  {
    "term": "what size conduit for wires",
    "target": "conduit-fill",
    "kind": "question"

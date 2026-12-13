@@ -650,6 +650,16 @@ export function queryFill(query, rows, opts) {
   // (2026-12-12: blown insulation left "R38" unread and asked for it).
   const rValueRows = numberRows.filter((r) => /\bR-value\b/i.test(r.l || ""));
   if (rValueRows.length === 1) query = String(query).replace(/\bR-?\s?(\d{1,3}(?:\.\d+)?)\b/g, (m, n) => `${rValueRows[0].l} ${n}`);
+  // A conduit's trade size names the conduit, it is not a length: "1/2 inch
+  // emt" filled a 0.5 in stub height and offset (2026-12-12). Where a bender
+  // take-up dropdown is keyed by size it picks that; where no box asks for a
+  // trade size the number is dropped.
+  if (!rows.some((r) => /trade|conduit_size|raceway_size/.test(r.d) || (r.o || []).includes("3/4"))) {
+    const takeup = selectRows.find((r) => r.d === "deduct_in");
+    const TAKEUP = { "1/2": "5", "3/4": "6", "1": "8", "1-1/4": "11" };
+    query = String(query).replace(/(?<![\d/.-])(1-1\/4|1\/2|3\/4|1)\s*(?:inch|in\b|")?\s*(?=(?:emt|imc|rmc|rigid|conduit)\b)/gi,
+      (m, size) => (takeup && takeup.o.includes(TAKEUP[size]) ? `${takeup.l} ${TAKEUP[size]} ` : ""));
+  }
   // An AISC shape names its weight: "W8x18" is 18 lb/ft (spec-v2059). Read
   // only on a tile that asks for that weight, so the depth is never a number.
   if (numberRows.some((r) => r.d === "nominal_lb_per_ft")) {

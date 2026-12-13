@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A conduit's trade size is no longer read as a length.** "1/2 inch emt 90 degree bend take
+  up" filled a 0.5 in stub height and answered "mark 0.5 in". The size now picks the bender
+  take-up (1/2 EMT = 5 in) and the stub height is asked for; offset and saddle questions drop
+  the size; conduit fill still reads it as its trade size. Conduit size, steel plate weight,
+  air compressor size and axle weight limit questions also reach their calculators.
 - **Four more everyday questions reach their calculator.** "What size header for a 6 ft
   opening", "btu needed to heat a 1500 sq ft house" and "how much gravel for a driveway" now
   route correctly; they were unanswered or went to the mulch/topsoil volume. A pool or hot tub

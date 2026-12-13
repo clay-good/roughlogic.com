@@ -86,6 +86,7 @@
     {"term":"suv towing capacity","target":"tow-payload-check","kind":"question"},
     {"term":"tow vehicle for","target":"tow-payload-check","kind":"question"},
     {"term":"how many hours can a truck driver drive","target":"hos-math","kind":"question"},
+    {"term":"gross weight limit for a","target":"bridge-formula","kind":"question"},
     {"term":"towing capacity calculation","target":"gcwr-check","kind":"question"},
     {"term":"bridge law","target":"bridge-formula","kind":"industry"},
     {"term":"axle weight","target":"bridge-formula","kind":"redirect"},
