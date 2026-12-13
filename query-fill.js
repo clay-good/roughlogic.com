@@ -545,6 +545,7 @@ export function queryFill(query, rows, opts) {
   const empty = { filled: {}, missing: [], unmatched: [] };
   if (!Array.isArray(rows) || !rows.length) return empty;
   const valueNamed = new Set(); // solve-for option words that name a written number
+  const presetSelect = {}; // a select a rewrite settled outright (key -> option)
   // Settle the mode first: a slab has no stem thickness for "4 in thick".
   if (rows.some((r) => Array.isArray(r.w))) {
     const mode = queryFill(query, rows.filter((r) => !Array.isArray(r.w)), opts);
@@ -706,6 +707,23 @@ export function queryFill(query, rows, opts) {
       .replace(/\$?(\d[\d,]*(?:\.\d+)?)\s*(?:dollars?|usd)?\s+(?:job|cost)\b|\bcosts?\s+(?:of\s+)?\$?(\d[\d,]*(?:\.\d+)?)/gi, (m, a, b) => `, ${mcost.l} ${a || b},`)
       .replace(/\b(\d+(?:\.\d+)?)\s*(?:%|percent)\s+(margin|markup)\b|\b(margin|markup)\s+(?:of\s+)?(\d+(?:\.\d+)?)\s*(?:%|percent)/gi,
         (m, a, w1, w2, b) => `, ${w1 || w2}, ${mval.l} ${a || b},`);
+  }
+  // "3 #6 THHN", "4 number 10 wires", "4 4/0": a count of conductors of one
+  // size (spec-v2066). The count goes to the conductor count, the size to AWG.
+  const awgSel = selectRows.find((r) => r.d === "awg" && r.o.includes("12"));
+  const condCount = numberRows.find((r) => r.d === "count" && /conductor/i.test(r.l || ""));
+  if (awgSel && condCount) {
+    // The raceway by its trade name (PVC is the Schedule 40 column).
+    const cSel = selectRows.find((r) => r.d === "conduit" && r.o.includes("PVC_40"));
+    if (cSel && !/\bsch(?:edule)?\.?\s*80\b/i.test(String(query))) {
+      if (/\bpvc\b/i.test(String(query))) presetSelect[cSel.d] = "PVC_40";
+      else if (/\b(?:rigid|rmc|grc)\b/i.test(String(query)) && cSel.o.includes("RMC")) presetSelect[cSel.d] = "RMC";
+    }
+    // The size is set directly and its number taken out of the text: "8"
+    // beside "3/4 emt", or "4/0" read as a fraction, never reached the select.
+    const take = (m, n, a) => { if (!awgSel.o.includes(a) || presetSelect[awgSel.d]) return m; presetSelect[awgSel.d] = a; return `, ${condCount.l} ${n}, `; };
+    query = String(query).replace(/\b(\d{1,3})\s+(?:#\s*|no\.?\s*|number\s+)?(\d{1,2}(?:\/0)?)(?:\s*awg)?\s+(?=(?:thhn|thwn(?:-2)?|xhhw(?:-2)?|wires?|conductors?|cu|copper|al)\b)/i, take)
+      .replace(/\b(\d{1,3})\s+(?:#\s*|no\.?\s*|number\s+)(\d{1,2}(?:\/0)?)\b/i, take);
   }
   // Concrete by its everyday words (2026-12-12): a sonotube, pier or post
   // hole is a column ("8 inch tubes 4 ft deep" read 48 in of slab), and
@@ -1449,7 +1467,7 @@ export function queryFill(query, rows, opts) {
       }
     }
   }
-  const filled = {};
+  const filled = { ...presetSelect };
   const claimed = new Set();       // quantity indexes already spent
   const unmatched = [];
   // Fields filled ONLY by unit agreement after a conversion ("40 ft" into an

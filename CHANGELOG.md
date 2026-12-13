@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Conduit Fill finds the smallest trade size (spec-v2066).** "What size conduit for 3 #6
+  THHN" read nothing: the calculator only checked a size you had already picked, and took its
+  wires as a list no sentence could fill. Leave the trade size blank and it tries each size
+  smallest first and returns the first that passes the NEC Chapter 9 fill (with the Note 7
+  round-up): 3 #6 THHN in EMT is 3/4 in, 9 #12 is 1/2 in, 4 4/0 in PVC is 2 in. "3 #6 THHN",
+  "4 number 10 wires" and "PVC" or "rigid" are read.
 - **Concrete tubes and pads, checkbox words, and a flood-cut wall run.** "Sonotubes for 8 inch
   tubes 4 ft deep" put 48 in into a slab thickness; a tube, pier or post hole now chooses the
   column shape with its diameter and depth. "A 4 ft by 4 ft by 4 inch pad" reads all three sizes.

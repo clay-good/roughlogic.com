@@ -199,7 +199,7 @@ export const BESPOKE_OUTPUT_LABELS = {
   "conductor-short-circuit-withstand": {"withstand_a":"Withstand of this size","adequate":"Verdict","min_cmil":"Minimum size for the fault","note":"Note"},
   "conduit-90-stub": {"n_shots":"Mark / shots","note":"Note"},
   "conduit-expansion-max-run": {"max_run_ft":"Max run before a fitting","note":"Note"},
-  "conduit-fill": {"fill_in2":"Fill"},
+  "conduit-fill": {"smallest_trade_size":"Fill"},
   "conduit-jam-ratio": {"jam_prone":"Jam risk","note":"Note"},
   "conduit-nipple-60-fill": {"fill_area_sqin":"Fill","nipple_max_conductors":"Max conductors","verdict":"Verdict"},
   "conduit-offset": {"mark_spacing_in":"Distance between marks","shrink_in":"Total shrink"},

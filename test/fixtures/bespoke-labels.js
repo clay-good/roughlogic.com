@@ -202,7 +202,7 @@ export const BESPOKE_LABELS = {
   "conductor-short-circuit-withstand": {"area_cmil":"Conductor area (circular mils)","fault_current_a":"Available fault current (A, symmetrical)","clearing_time_s":"Clearing time (s)","material":"Material","t_initial_c":"Initial temperature (°C)","t_final_c":"Insulation short-circuit limit (°C)"},
   "conduit-90-stub": {"mode":"Mode","height_in":"Stub height (in)","deduct_in":"Bender deduct/take-up","back_to_back_in":"Back-to-back dim (in, back-to-back only)","radius_in":"Bend radius (in, segment only)","per_shot_deg":"Per-shot angle (deg, segment only)"},
   "conduit-expansion-max-run": {"temp_change_f":"Temperature swing (°F)","coeff_in_per_in_f":"PVC coefficient (in/in/deg-F)","trigger_in":"Fitting trigger (in)"},
-  "conduit-fill": {"conduit":"Conduit type","trade_size":"Trade size"},
+  "conduit-fill": {"conduit":"Conduit type","trade_size":"Trade size","insulation":"Insulation","awg":"AWG","count":"Conductor count"},
   "conduit-jam-ratio": {"conduit_id_in":"Conduit inside diameter (in, NEC Ch.9 Table 4)","conductor_od_in":"Conductor outside diameter (in, Table 5)","n_conductors":"Number of conductors"},
   "conduit-nipple-60-fill": {"conduit_area_sqin":"Conduit total area (sq in, Table 4)","conductor_area_sqin":"Each conductor area (sq in, Table 5)","conductor_count":"Conductor count"},
   "conduit-offset": {"offset_in":"Offset depth (in)","angle_deg":"Bend angle"},

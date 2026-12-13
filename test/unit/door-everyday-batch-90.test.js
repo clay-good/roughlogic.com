@@ -431,3 +431,16 @@ test("tubes, pads, primer, continuous loads and a flood-cut wall run are read", 
   assert.equal(fc.inputs.wall_run_lf, 40);
   assert.ok(fc.inputs.cut_height_in == null || Number(fc.inputs.cut_height_in) !== 480);
 });
+
+// spec-v2066: conduit size from a wire count.
+test("conduit size from a count of one wire size", async () => {
+  const a = await answerQuery({ query: "what size emt for 3 #6 thhn" });
+  assert.equal(a.status, "OK");
+  assert.deepEqual([a.inputs.awg, a.inputs.count, a.result.smallest_trade_size], ["6", 3, "3/4"]);
+  const b = await answerQuery({ query: "can i fit 6 #8 thhn in 3/4 emt" });
+  assert.equal(b.inputs.awg, "8");
+  assert.equal(b.result.pass, true);
+  const c = await answerQuery({ query: "what size pvc conduit for 4 4/0 thhn" });
+  assert.deepEqual([c.inputs.conduit, c.inputs.awg, c.result.smallest_trade_size], ["PVC_40", "4/0", "2"]);
+  assert.notEqual((await answerQuery({ query: "what size schedule 80 pvc for 3 #6 thhn" })).status, "OK");
+});

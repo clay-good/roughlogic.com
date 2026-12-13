@@ -5746,13 +5746,9 @@
    "inputs": {
     "conduit": "EMT",
     "trade_size": "3/4",
-    "conductors": [
-     {
-      "insulation": "THHN",
-      "awg": "12",
-      "count": 4
-     }
-    ]
+    "insulation": "THHN",
+    "awg": "12",
+    "count": 4
    },
    "outputs": {
     "fill_in2": {

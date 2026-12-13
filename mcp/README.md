@@ -356,7 +356,7 @@ out of "30 percent", and the tile answered `OK` on a 3000% dip. It now returns
 carrying a digit (218 of which answer `OK`, up from 100 as more questions fill
 completely), that is still the only one it refuses; re-swept 2026-12-09.
 
-**How far that reaches.** It fires only where a bound is *declared*, and **39
+**How far that reaches.** It fires only where a bound is *declared*, and **38
 of the 2,288 calculators with numeric inputs declare none at all** --
 `ohms-law` has four unbounded numeric fields. This paragraph read "1,165 of the
 2,053 (56.7%)" until 2026-11-26, which was the state before the bounds campaign

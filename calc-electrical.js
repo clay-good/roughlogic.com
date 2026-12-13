@@ -222,10 +222,30 @@ export function parseConductorShorthand(s) {
   return { awg, insulation, count };
 }
 
-// dims: in { conduit: dimensionless, trade_size: L, conductors: dimensionless } out: { fill_in2: L^2, fill_percent: dimensionless, pass: dimensionless, conduit_area_in2: L^2, margin_pct: dimensionless, threshold_percent: dimensionless, count: dimensionless }
-export function computeConduitFill({ conduit, trade_size, conductors }) {
+// dims: in { conduit: dimensionless, trade_size: L, conductors: dimensionless, insulation: dimensionless, awg: dimensionless, count: dimensionless } out: { fill_in2: L^2, fill_percent: dimensionless, pass: dimensionless, conduit_area_in2: L^2, margin_pct: dimensionless, threshold_percent: dimensionless, count: dimensionless, smallest_trade_size: L }
+export function computeConduitFill({ conduit, trade_size, conductors, insulation = "THHN", awg = null, count: wire_count }) {
   const areaTable = CONDUIT_AREAS_IN2[conduit];
   if (!areaTable) return { error: "Unknown conduit type." };
+  // spec-v2066: one wire size given flat ("3 #6 THHN") is the list of one.
+  if (!Array.isArray(conductors) && awg != null && awg !== "") {
+    // Flat, a blank count is refused: "#6 THHN" sized as one wire would be a
+    // confident answer built on a blank (a list entry keeps blank = one).
+    if (wire_count == null || wire_count === "") return { error: "Enter the conductor count." };
+    conductors = [{ insulation: insulation || "THHN", awg: String(awg), count: wire_count }];
+  }
+  // A blank trade size asks for the smallest that passes (Note 7 included).
+  if (trade_size == null || trade_size === "") {
+    if (!Array.isArray(conductors)) return { error: "Enter the conductors to pull." };
+    let last = null;
+    // Smallest first, by area: an object lists "1" and "2" before "1/2".
+    for (const size of Object.keys(areaTable).sort((a, b) => areaTable[a] - areaTable[b])) {
+      const r = computeConduitFill({ conduit, trade_size: size, conductors });
+      if (r.error) return r;
+      last = r;
+      if (r.pass) return { ...r, smallest_trade_size: size };
+    }
+    return { error: "These conductors pass in no bundled trade size up to 2 in (" + last.fill_percent.toFixed(1) + "% in 2 in); use a larger raceway or split the run." };
+  }
   const conduit_area = areaTable[trade_size];
   if (!conduit_area) return { error: "Unknown trade size for this conduit." };
   // The conductor list was destructured with no default and iterated straight
@@ -278,7 +298,7 @@ export function computeConduitFill({ conduit, trade_size, conductors }) {
 }
 
 export const conduitFillExample = {
-  inputs: { conduit: "EMT", trade_size: "3/4", conductors: [{ insulation: "THHN", awg: "12", count: 4 }] },
+  inputs: { conduit: "EMT", trade_size: "3/4", insulation: "THHN", awg: "12", count: 4 },
   expectedRange: { fill_percent: { min: 8, max: 14 }, pass: true },
 };
 
@@ -772,7 +792,7 @@ export function renderConduitFill(inputRegion, outputRegion, citationEl, params)
     { value: "EMT", label: "EMT" }, { value: "PVC_40", label: "PVC Schedule 40" }, { value: "RMC", label: "RMC" },
   ]);
   const tradeSizes = ["1/2", "3/4", "1", "1-1/4", "1-1/2", "2"].map((v) => ({ value: v, label: v + "\""}));
-  const trade = makeSelect("Trade size", "cf-trade", tradeSizes);
+  const trade = makeSelect("Trade size", "cf-trade", [...tradeSizes, { value: "", label: "Smallest that passes" }]);
   const insulation = makeSelect("Insulation", "cf-ins", [
     { value: "THHN", label: "THHN" }, { value: "THWN", label: "THWN" }, { value: "XHHW", label: "XHHW" },
   ]);
@@ -795,10 +815,12 @@ export function renderConduitFill(inputRegion, outputRegion, citationEl, params)
     const r = computeConduitFill({
       conduit: conduit.select.value,
       trade_size: trade.select.value,
-      conductors: [{ insulation: insulation.select.value, awg: awg.select.value, count: Number(count.input.value) || 0 }],
-    }); stepsFor(outputRegion, inputRegion, ["conduit", "trade_size", "conductors"], r);
+      insulation: insulation.select.value,
+      awg: awg.select.value,
+      count: Number(count.input.value) || 0,
+    }); stepsFor(outputRegion, inputRegion, ["conduit", "trade_size", "insulation", "awg", "count"], r);
     if (r.error) { outFill.textContent = r.error; outPct.textContent = "-"; outPass.textContent = "-"; return; }
-    outFill.textContent = fmt(r.fill_in2, 4) + " in^2 (of " + fmt(r.conduit_area_in2, 3) + " in^2)";
+    outFill.textContent = (r.smallest_trade_size ? r.smallest_trade_size + " in trade size: " : "") + fmt(r.fill_in2, 4) + " in^2 (of " + fmt(r.conduit_area_in2, 3) + " in^2)";
     // v8 §C.1: lead with the PASS/FAIL badge before the percent + margin.
     outPct.textContent = r.pass_flag + " - " + fmt(r.fill_percent, 1) + " % (margin " + fmt(r.margin_pct, 1) + " %)";
     outPass.textContent = r.pass_flag + " (threshold " + r.threshold_percent + " %)";

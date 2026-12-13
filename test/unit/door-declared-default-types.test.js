@@ -132,11 +132,13 @@ test("door: no kind-less parameter answers differently sent as a string", async 
 // shape. 60 of the 296 kind-less parameters are these.
 test("door: a structured parameter stays kind-less, and its example shows the shape", async () => {
   const { describe } = await import("../../mcp/catalog.mjs");
-  const d = await describe({ id: "conduit-fill" });
-  const field = (d.inputs || []).find((f) => f.key === "conductors");
-  assert.ok(field, "conduit-fill takes a list of conductors");
+  // pipe-sizing, not conduit-fill: since spec-v2066 conduit-fill's example is
+  // one wire size given flat, and its list stays for callers with several.
+  const d = await describe({ id: "pipe-sizing" });
+  const field = (d.inputs || []).find((f) => f.key === "fixtures");
+  assert.ok(field, "pipe-sizing takes a list of fixtures");
   assert.equal(field.kind, null, "no kind in the vocabulary describes a list");
   const ex = (d.examples || (d.example ? [d.example] : []))[0];
-  assert.ok(Array.isArray(ex && ex.inputs && ex.inputs.conductors), "so the worked example carries the shape instead");
-  assert.ok(ex.inputs.conductors.length > 0);
+  assert.ok(Array.isArray(ex && ex.inputs && ex.inputs.fixtures), "so the worked example carries the shape instead");
+  assert.ok(ex.inputs.fixtures.length > 0);
 });
