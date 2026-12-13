@@ -600,3 +600,19 @@ test("ten sonotubes, a 120 v motor, plywood sheets and post-hole bags", async ()
   assert.equal((await answerQuery({ query: "how many sheets of plywood for a 10x12 shed floor" })).result.sheets, 5);
   assert.equal((await answerQuery({ query: "concrete for 4 post holes 10 inch 3 ft deep" })).status, "OK");
 });
+
+// 2026-12-13: a salary by the year, trusses at 24 in, a joist's spacing.
+test("a salary a year, trusses at 24 in, and a joist span's on-center spacing", async () => {
+  const s = await answerQuery({ query: "what is 80000 a year hourly" });
+  assert.deepEqual([s.id, s.inputs.annual_salary], ["hourly-to-salary", 80000]);
+  assert.ok(Math.abs(s.result.hourly - 80000 / 2080) < 1e-9);
+  assert.equal((await answerQuery({ query: "$80k a year is how much an hour" })).inputs.annual_salary, 80000);
+  const t = await answerQuery({ query: "how many trusses for a 30 ft long garage" });
+  assert.deepEqual([t.id, t.inputs.spacing_in, t.result.joists], ["joist-count", 24, 16]);
+  assert.equal((await answerQuery({ query: "how many trusses for a 30 ft long garage at 16 inch spacing" })).inputs.spacing_in, 16);
+  assert.equal((await answerQuery({ query: "how many joists for a 16x20 floor" })).inputs.spacing_in, undefined);
+  const g = await answerQuery({ query: "how many trusses for a 24x36 garage" });
+  assert.deepEqual([g.inputs.run_ft, g.inputs.span_ft, g.result.joists], [36, 24, 19]);
+  const j = await answerQuery({ query: "how far can a 2x8 joist span at 16 inches on center" });
+  assert.deepEqual([j.id, j.inputs.tributary_width_in, j.inputs.nominal_size], ["lumber-spans", "16", "2x8"]);
+});

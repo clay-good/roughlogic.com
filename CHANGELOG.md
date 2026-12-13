@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Salaries, trusses and joist spans.** "What is 80000 a year hourly" and "$80k a year is how much
+  an hour" now give $38.46 (Hourly to Salary read none of them). "How many trusses for a 30 ft
+  garage" matched nothing; it now counts them at the 24 in on-center that trusses are laid out at
+  (16), unless a spacing is written; "a 24x36 garage" is its plan (36 ft run, 19 trusses). "How far can a 2x8 joist span at 16 inches on center"
+  reaches Lumber Spans with the size and spacing read, and asks for the species and loads.
 - **Concrete counts the pieces (spec-v2071).** "How much concrete for 10 sonotubes 12 inch 4 ft
   deep" answered for one tube. Concrete now takes a count (blank is one) that multiplies any shape,
   so ten tubes are 1.164 yd3. Also: "a 1 hp motor at 120 volts" reads single phase (16 A) instead

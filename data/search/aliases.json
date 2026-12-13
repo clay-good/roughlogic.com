@@ -13169,6 +13169,86 @@
    "kind": "question"
   },
   {
+   "term": "how far can a 2x",
+   "target": "lumber-spans",
+   "kind": "question"
+  },
+  {
+   "term": "joist span at",
+   "target": "lumber-spans",
+   "kind": "question"
+  },
+  {
+   "term": "how far can a joist span",
+   "target": "lumber-spans",
+   "kind": "question"
+  },
+  {
+   "term": "how far can a 2x8 span",
+   "target": "lumber-spans",
+   "kind": "question"
+  },
+  {
+   "term": "how far can a 2x6 span",
+   "target": "lumber-spans",
+   "kind": "question"
+  },
+  {
+   "term": "how far can a 2x12 span",
+   "target": "lumber-spans",
+   "kind": "question"
+  },
+  {
+   "term": "how many trusses for",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "how many trusses do i need",
+   "target": "joist-count",
+   "kind": "question"
+  },
+  {
+   "term": "a year hourly",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "a year to hourly",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "a year is how much an hour",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "an hour is how much a year",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "a year per month",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "a year monthly",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "a year is how much a month",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
+   "term": "a year biweekly",
+   "target": "hourly-to-salary",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

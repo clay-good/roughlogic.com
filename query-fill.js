@@ -662,7 +662,7 @@ export function queryFill(query, rows, opts) {
   // (2026-12-08: joist-count answered the 16 ft default run instead).
   const ftRow = (re) => numberRows.some((r) => rowUnit(r) === "ft" && re.test(r.l || ""));
   if (ftRow(/^run\b/i) && ftRow(/\bspan\b/i)) {
-    query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:deck|floor|room|porch|addition)\b)/i,
+    query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?(?=\s+(?:deck|floor|room|porch|addition|garage|shed|barn|house|building|roof)\b)/i,
       (m, a, b) => `run ${Math.max(a, b)} ft, span ${Math.min(a, b)} ft`)
       .replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|')\s+wide(?=\s+(?:deck|floor|room|porch|addition)\b)/i, (m, n) => `run ${n} ft`);
   }
@@ -1195,6 +1195,23 @@ export function queryFill(query, rows, opts) {
     const bucket = galRows.filter((r) => /\bbucket\b/i.test(r.l || ""));
     if (vol.length === 1) query = String(query).replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(?:-\s*)?(?:gal|gals|gallons?)\s+(?=(?:above[-\s]ground\s+|in[-\s]ground\s+|swimming\s+|hot\s+)?(?:pool|tank|tub|spa|pond|cistern|aquarium)\b)/i, (m, n) => `${vol[0].l} ${n} gal `);
     if (bucket.length === 1) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:-\s*)?(?:gal|gals|gallons?)\s+(?=bucket\b)/i, (m, n) => `${bucket[0].l} ${n} gal `);
+  }
+  // Trusses are laid out at 24 in on center unless a spacing is written
+  // (2026-12-13: "trusses for a 30 ft garage" counted them at the joists' 16).
+  const ocRow = numberRows.find((r) => r.d === "spacing_in");
+  if (ocRow && numberRows.some((r) => r.d === "run_ft") && /\btruss(?:es)?\b/i.test(String(query))
+    && !/\b\d+(?:\.\d+)?\s*(?:"|in(?:ch(?:es)?)?\.?)\s*(?:spacing|apart|on\s+cent(?:er|re)|o\.?c\.?)|\bspac(?:ing|ed)\b|\bo\.?c\b/i.test(String(query))) {
+    query = String(query) + `, ${ocRow.l} 24 in`;
+  }
+  // A joist's on-center spacing is its tributary width (Lumber Spans).
+  const tribRow = numberRows.find((r) => r.d === "tributary_width_in");
+  if (tribRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:"|in(?:ch(?:es)?)?\.?)?\s*(?:on\s+cent(?:er|re)|o\.?c\.?)(?![a-z])/gi, (m, n) => `, ${tribRow.l} ${n} in,`);
+  // "80000 a year", "$80k a year", "80000 salary" is the annual salary
+  // (2026-12-13: hourly-to-salary read none of them).
+  const salaryRow = numberRows.find((r) => r.d === "annual_salary");
+  if (salaryRow) {
+    query = String(query).replace(/\$?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(k)?\s*(?:dollars?|usd)?\s*(?:(?:a|per|\/)\s*(?:year|yr)|annually|salary|yearly)\b/gi,
+      (m, n, k) => `, ${salaryRow.l} ${+(Number(n.replace(/,/g, "")) * (k ? 1000 : 1)).toFixed(2)},`);
   }
   // A floor-to-floor height is a stair's total rise (2026-12-13). A ceiling
   // height is not: the floor framing above it adds to the rise.
