@@ -6,6 +6,19 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **"A per B" is read as the unit A/B.** Some rates were read as their first word only, so the
+  box that takes them refused them:
+
+  | Typed | Boxes that refused it |
+  |---|---|
+  | "100000 btu per hour" | 44 |
+  | "200 ft per min" | 40 |
+  | "50 lb per hr" | 16 |
+  | "0.3 mg per l" | 14 |
+  | "btu per lb", "lb per gal", "mi per gal" | 25 |
+
+  Any "per" spelling whose slashed form is a known unit now reads as that unit. A rate still
+  never fills a plain box: "20 lb per ft" stays out of a weight box.
 - **Torque written with a space.** "300 lb ft", "250 ft lbs" and "40 foot pounds" were read as
   pounds and left unread. "How much horsepower does 300 lb ft of torque at 5000 rpm make" now
   answers 285.6 hp. This applies only on calculators with a torque box.

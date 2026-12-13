@@ -1201,3 +1201,17 @@ test("300 lb ft of torque at 5000 rpm is 285.6 hp", async () => {
   assert.equal(r.inputs.torque_lbft, 300);
   assert.equal(Math.round(r.result.hp * 10) / 10, 285.6); // 300 x 5000 / 5252
 });
+
+// 2026-12-13: "A per B" is the table's A/B unit.
+test("btu per hour, ft per min and mg per l fill their boxes", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const one = (u) => Object.entries(T).find(([, rows]) => rows.filter((r) => r.k === "number" && r.u === u).length === 1);
+  for (const [u, spoken] of [["btuh", "btu per hour"], ["fpm", "ft per min"], ["mg/l", "mg per l"], ["lbhr", "lb per hr"]]) {
+    const [id, rows] = one(u);
+    const row = rows.find((r) => r.k === "number" && r.u === u);
+    assert.equal(queryFill(`${row.l} 7 ${spoken}`, rows).filled[row.d], "7", `${id} ${spoken}`);
+  }
+});

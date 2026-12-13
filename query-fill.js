@@ -465,6 +465,10 @@ function rawUnitOf(qty, text) {
       for (const head of [raw + spoken[1], raw]) candidates.push(`${head} ${tail}`.toLowerCase());
     }
   }
+  // "A per B" is the table's "A/B" (2026-12-13): "100000 btu per hour", "200 ft
+  // per min", "50 lb per hr" and "0.3 mg per l" were read as their first word
+  // and refused by every btuh / fpm / lb/hr / mg/l box -- 44, 40, 16 and 14.
+  if (spoken && /^per$/i.test(spoken[2]) && spoken[3]) candidates.push(`${raw}/${spoken[3]}`.toLowerCase());
   candidates.sort((a, b) => b.length - a.length);
   for (const c of candidates) if (canonicalUnit(c)) return c;
   return exp ? null : raw;
@@ -2025,7 +2029,7 @@ export function queryFill(query, rows, opts) {
     const per = text.slice(q.end).match(/^\s*(?:per|\/|a)\s*(month|mo|year|yr|day|week|wk|hour|hr|h|minute|min|second|sec)\b/);
     // "900 feet per minute" is a velocity, not a per-minute rate of a length:
     // when the two words are themselves a unit, the unit wins (2026-12-08).
-    if (per && canonicalUnit(rawUnitOf(q, text)) && /\sper\s/.test(String(rawUnitOf(q, text)))) continue;
+    if (per && canonicalUnit(rawUnitOf(q, text)) && /\sper\s|\//.test(String(rawUnitOf(q, text)))) continue;
     if (per) q.rate = { mo: "month", yr: "year", wk: "week", hr: "hour", h: "hour", min: "minute", sec: "second" }[per[1]] || per[1];
     // A rate over a QUANTITY, not a time: "20 lb per ft", "4 lb per 1000 sq
     // ft", "5 psi per 100 ft", "$3 per sq ft", "400 sq ft per gallon" filled
