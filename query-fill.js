@@ -614,6 +614,15 @@ export function spellNumbers(text, keep) {
     }
     return String(total + cur);
   });
+  // A compound duration is one number (2026-12-13: "1 hr 30 min" and "1:30
+  // hours" filled 1 hour -- or 3,600 s -- in 135 time boxes).
+  // No comma between the parts, and the smaller part under 60: "24 hr, 120
+  // min" is two values.
+  const HR = "(?:hours?|hrs?|h)", MIN = "(?:minutes?|mins?|m)", SEC = "(?:seconds?|secs?|s)";
+  t = t.replace(/\ban\s+hour\s+and\s+a\s+half\b/gi, "1.5 hours")
+    .replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*${HR}\\b\\s*(?:and\\s+)?(\\d+(?:\\.\\d+)?)\\s*${MIN}\\b`, "gi"), (m, h, mi) => (+mi < 60 ? `${+(+h + mi / 60).toFixed(6)} hours` : m))
+    .replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*(?:minutes?|mins?)\\b\\s*(?:and\\s+)?(\\d+(?:\\.\\d+)?)\\s*${SEC}\\b`, "gi"), (m, mi, se) => (+se < 60 ? `${+(+mi + se / 60).toFixed(6)} minutes` : m))
+    .replace(new RegExp(`\\b(\\d+):([0-5]\\d)\\s*(${HR}|${MIN})\\b`, "gi"), (m, a, b, u) => `${+(+a + b / 60).toFixed(6)} ${/^h/i.test(u) ? "hours" : "minutes"}`);
   return t
     .replace(/\bhalf\s+a\s+dozen\b/gi, "6").replace(/\b(?:a\s+)?dozen\b/gi, "12")
     .replace(/\b(\d+)\s+and\s+(?:a\s+)?half\b/gi, (m, n) => String(+n + 0.5))

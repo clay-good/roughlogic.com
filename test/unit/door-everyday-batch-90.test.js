@@ -993,3 +993,17 @@ test("the units-dropdown veto spares pH, mg/L, fountain and brick counts; 50:1 i
   const t = await answerQuery({ query: "how much oil for 50:1 mix in 2.5 gallons" });
   assert.deepEqual([t.inputs.ratio, t.inputs.fuel_amount, t.result.oil_oz], [50, 2.5, 6.4]); // ratio was 1
 });
+
+// 2026-12-13 duration lens: a compound duration is one number (135 time
+// boxes filled only its first part).
+test("1 hr 30 min, 1:30 hours and an hour and a half are 1.5 hours", async () => {
+  const { spellNumbers } = await import("../../query-fill.js");
+  for (const s of ["1 hr 30 min", "1 hour and 30 minutes", "1:30 hours", "an hour and a half"]) assert.equal(spellNumbers(s), "1.5 hours", s);
+  assert.equal(spellNumbers("4 minutes 15 seconds"), "4.25 minutes");
+  assert.equal(spellNumbers("24 hr, 120 min"), "24 hr, 120 min"); // two values
+  assert.equal(spellNumbers("2 hours 90 minutes"), "2 hours 90 minutes"); // not a clock part
+  assert.equal(spellNumbers("5 m 30 s"), "5 m 30 s"); // m may be meters
+  assert.equal(spellNumbers("at 3:30 pm"), "at 3:30 pm");
+  const r = await answerQuery({ query: "how long will a 100ah battery last at 1 hr 30 min rated" });
+  assert.ok(!r.inputs || r.inputs.rated_hours === undefined || Number(r.inputs.rated_hours) === 1.5);
+});

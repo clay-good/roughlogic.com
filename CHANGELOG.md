@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Compound durations.**
+  - **Wrong value fixed:** "1 hr 30 min", "1 hour and 30 minutes" and "1:30 hours" filled only
+    their first part. That was 1 hour, or 3,600 s in a seconds box, across 135 time boxes.
+  - These now read as 1.5 hours, as does "an hour and a half". "4 min 15 s" reads as 4.25
+    minutes.
+  - A comma ("24 hr, 120 min"), a minutes or seconds part of 60 or more, or a bare "m" (which may
+    be meters) keeps the parts as separate values.
 - **Units dropdowns.**
   - **Wrong value fixed:** "how much oil for 50:1 mix" filled a mix ratio of 1. "50:1" and
     "50 to 1" now fill 50. "2.5 gallons" now fills the fuel amount and its unit (6.4 oz).
