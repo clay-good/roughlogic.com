@@ -1286,6 +1286,14 @@ export function queryFill(query, rows, opts) {
   const zoneRow = numberRows.find((r) => r.d === "zone_gpm");
   if (zoneRow) query = String(query).replace(/\b(\d+)\s+(?:rotors?|heads?|sprinklers?|sprays?|nozzles?|emitters?)\s+(?:at|@|of|each\s+at|flowing)\s+(\d+(?:\.\d+)?)\s*gpm(?:\s+each)?\b/i,
     (m, n, g) => `, ${zoneRow.l} ${+(n * g).toFixed(4)} gpm,`);
+  // "at 30 footcandles" is the target illuminance (2026-12-13).
+  const fcRow = numberRows.find((r) => r.d === "target_fc");
+  if (fcRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:foot[\s-]?candles?|fc)\b/i, (m, n) => `, ${fcRow.l} ${n},`);
+  // ...and "cu 0.8" / "llf 0.8" are the lumen method's own abbreviations.
+  for (const [d, ab] of [["cu", "cu|c\\.u\\."], ["llf", "llf|l\\.l\\.f\\."]]) {
+    const r = numberRows.find((x) => x.d === d);
+    if (r && fcRow) query = String(query).replace(new RegExp("\\b(?:" + ab + ")\\s*(?:of|=|:)?\\s*(0?\\.\\d+|1(?:\\.0+)?)\\b", "i"), (m, n) => `, ${r.l} ${n},`);
+  }
   // Livestock by the head: "10 cows", "40 head of cattle", "for 150 days"
   // (2026-12-13: hay-needed read neither).
   const headRow = numberRows.find((r) => r.d === "head" && /\banimals?\b/i.test(r.l || ""));
@@ -1802,7 +1810,7 @@ export function queryFill(query, rows, opts) {
   const ITEM_AREA = /\b(panel|sheet|board|tile|block|brick|paver|piece|unit|bag|roll|module|plank|course|mat|batt)s?\b/i;
   {
     const PLAN = /(^|[^\d.])(\d+(?:\.\d+)?)\s*(?:by|x)\s*(\d+(?:\.\d+)?)(?![\d.]|\s*(?:in\b|inch|"|'|cm\b|mm\b|m\b))(?:\s*(?:ft|feet|foot)\b)?(\s+[a-z]+)?/;
-    const SURFACES = /^\s+(floor|room|slab|patio|deck|yard|driveway|kitchen|bathroom|bedroom|garage|basement|lawn|garden|bed|pad|area|space|lot|walkway|sidewalk|shed|porch|hole|pit|sandbox|trench|pond|excavation|attic|rectangle)s?$/;
+    const SURFACES = /^\s+(floor|room|slab|patio|deck|yard|driveway|kitchen|bathroom|bedroom|garage|basement|lawn|garden|bed|pad|area|space|lot|walkway|sidewalk|shed|porch|hole|pit|sandbox|trench|pond|excavation|attic|rectangle|warehouse|building|shop|office|store|gym|barn|hall|classroom)s?$/;
     const m = text.match(PLAN);
     if (m) {
       const a = Number(m[2]), b = Number(m[3]);
@@ -1868,7 +1876,10 @@ export function queryFill(query, rows, opts) {
                     // covers its floor ("carpet for a 12 by 15 room", 2026-11-23).
                     // A bathroom or kitchen floor is the same (2026-12-08: "tiles for a
                     // 10x12 bathroom floor" left the area empty).
-                    (/^\s+(?:room|kitchen|bathroom|bedroom|basement|garage|laundry|hallway)s?$/.test(m4) && /\b(carpet|flooring|floor|laminate|vinyl|hardwood|underlayment|tiles?|tiling)\b/.test(text))) &&
+                    (/^\s+(?:room|kitchen|bathroom|bedroom|basement|garage|laundry|hallway)s?$/.test(m4) && /\b(carpet|flooring|floor|laminate|vinyl|hardwood|underlayment|tiles?|tiling)\b/.test(text)) ||
+                    // ...and a building's, for the lights over its floor
+                    // ("lights for a 50x100 warehouse", 2026-12-13).
+                    (/^\s+(?:room|kitchen|garage|warehouse|building|shop|office|store|gym|barn|hall|classroom)s?$/.test(m4) && /\b(lights?|fixtures?|luminaires?|foot[\s-]?candles?|lighting|troffers?|high[\s-]?bays?)\b/.test(text))) &&
                    // A flat ceiling's tiles cover the room's plan too (2026-12-08).
                    !/\b(walls?|paint|primer)\b/.test(text) && (!/\bceilings?\b/.test(text) || /\bceiling\s+(?:tiles?|panels?|grid)\b/.test(text))) {
           // A room's plan is its floor, but a question about a room may be about
@@ -2137,7 +2148,10 @@ export function queryFill(query, rows, opts) {
       const noun = raw.replace(/(?<=[a-z]{3})s$/, "");
       // The label's own words too: "6 air changes" names "Target air changes
       // per hour", though "air" is under the label-term floor (2026-11-23).
+      // ...never a box that is "per" that noun: "20 joists" is not "Hung ends
+      // per joist" (2026-12-13).
       let keys = numberRows.filter((r) => (!rowUnit(r) || rowUnit(r) === "count") &&
+        !new RegExp("\\bper\\s+" + noun + "s?\\b", "i").test(String(r.l || "")) &&
         (termsByRow.get(r.d).has(noun) || termsByRow.get(r.d).has(raw) ||
          (raw.length === 3 && String(r.l || "").toLowerCase().split(/[^a-z]+/).includes(raw)))).map((r) => r.d);
       // "20 pieces" names no label, but it is the tile's one Count/Quantity.

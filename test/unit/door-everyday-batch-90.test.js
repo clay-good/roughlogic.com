@@ -747,3 +747,13 @@ test("a blank value in a picked mode asks rather than answering zero", async () 
   assert.deepEqual([r.status, r.id, r.inputs.value], ["OK", "elevation-pressure-loss", 3]);
   assert.ok(Math.abs(r.result.exact_psi - 13.02) < 1e-9);
 });
+
+// 2026-12-13 twelfth sweep: commercial lighting and framing counts.
+test("lumen method reads a warehouse plan, foot-candles, CU and LLF", async () => {
+  const a = await answerQuery({ query: "how many lights for a 50x100 warehouse at 30 footcandles" });
+  assert.deepEqual([a.inputs.area_sqft, a.inputs.target_fc, a.inputs.llf], ["5000", "30", undefined]); // 50 was LLF
+  const b = await answerQuery({ query: "how many high bays for a 100x200 warehouse at 30 fc with 20000 lumen fixtures cu 0.8 llf 0.8" });
+  assert.deepEqual([b.status, b.result.count], ["OK", 47]);
+  const h = await answerQuery({ query: "how many joist hangers for 20 joists" });
+  assert.equal(h.inputs?.ends_per_joist, undefined); // 20 joists is not 20 hung ends per joist
+});

@@ -6,6 +6,17 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Twelfth question sweep: commercial trades.**
+  - **Lumen method:** "how many lights for a 50x100 warehouse at 30 footcandles" put the 50 into
+    the light-loss factor, a fraction no larger than 1. A building's plan now fills the floor area
+    in a lighting question, and "30 footcandles"/"30 fc" fills the target. "cu 0.8" and "llf 0.8"
+    fill the coefficient of utilization and light-loss factor. "100x200 warehouse at 30 fc with
+    20000 lumen fixtures cu 0.8 llf 0.8" answers 47 fixtures.
+  - **Joist hangers:** "20 joists" filled "Hung ends per joist". A count never fills a box that is
+    "per" the same noun.
+  - query-fill.js reached 70,257 B gzipped against a 70,000 B cap, so the cap is raised to
+    75,000 (scripts/check-module-sizes.mjs). The question reader is one algorithm, so it is not
+    split. It loads with the search box, not on the home page.
 - **Zero-from-blank lens.** Every calculator was run in each of its modes with the numbers left
   blank, looking for answers of all zeros like Concrete's "0 cubic yards". Two remained:
   - Elevation Pressure Loss gave 0 psi for a blank floor count.
