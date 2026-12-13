@@ -6,6 +6,9 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **"12 volts running a load" reads the volts.** A word ending in -ing right after a number
+  blocks it from a box that doesn't name that activity. That rule is meant for "11 hour driving",
+  but it also dropped volts, amps and watts. Electrical ratings are now exempt.
 - **Watt-hours and amp-hours are units.** "Daily load (Wh/day)" was read without a unit, so
   "daily load 5 kwh" filled 5 Wh instead of 5,000. Wh now converts to and from kWh, and Ah to
   and from mAh ("20000 mah" is 20 Ah). Three more label spellings are also recognized: "cubic ft"

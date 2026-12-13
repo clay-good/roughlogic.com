@@ -1098,3 +1098,13 @@ test("kwh fills a Wh box and mah fills an Ah box, converted", async () => {
   assert.equal(queryFill("daily load 5 kwh", T["off-grid-battery"]).filled.daily_load_wh, "5000");
   assert.equal(queryFill("20000 mah battery", T["battery-runtime"]).filled.amp_hours, "20");
 });
+
+// 2026-12-13: an activity word after volts does not veto the voltage box.
+test("12 volts running a load is still the system voltage", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const f = queryFill("a 100 ah battery at 12 volts running a 300 watt load", T["battery-runtime"]).filled;
+  assert.deepEqual([f.amp_hours, f.system_V, f.load_W], ["100", "12", "300"]);
+});

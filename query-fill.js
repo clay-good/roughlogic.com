@@ -3187,7 +3187,10 @@ export function queryFill(query, rows, opts) {
     {
       const act = text.slice(qty.end).toLowerCase().match(/^\s+([a-z]{3,}ing)\b/);
       const t = termsByRow.get(candidates[0].d);
-      if (act && !t.has(act[1]) && !TERM_STOPWORDS.has(act[1]) && !String(candidates[0].l || "").toLowerCase().includes(act[1].slice(0, -3))) return;
+      // ...not for an electrical rating: "12 volts running a 300 watt load" is
+      // still the system voltage; the verb is what the circuit does (2026-12-13).
+      const electrical = ["voltage", "current", "power", "apparentpower"].includes(unitFamily(qtyUnit));
+      if (act && !electrical && !t.has(act[1]) && !TERM_STOPWORDS.has(act[1]) && !String(candidates[0].l || "").toLowerCase().includes(act[1].slice(0, -3))) return;
     }
     if (!sameUnit(rowUnit(candidates[0]), qtyUnit)) {
       const before = text.slice(0, qty.index).toLowerCase().match(/([a-z]{3,})[^a-z0-9]*$/);
