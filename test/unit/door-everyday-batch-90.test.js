@@ -814,3 +814,14 @@ test("from A to B degrees fills a lone rise box with the difference", async () =
   assert.equal(d.id, "psychrometric");
   assert.ok(Math.abs(d.result.dew_point_F - 55.1) < 0.1);
 });
+
+// 2026-12-13 span lens: every lone rise box takes the difference, in its own unit.
+test("a temperature span fills a rise box beside other temperatures, in the box's unit", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync("data/fields")) { if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync("data/fields/" + f)).tiles); }
+  assert.equal(queryFill("from 50 to 120 degrees", T["defrost-cycle-sizing"]).filled.coil_temp_rise_f, "70"); // read 120
+  assert.equal(queryFill("from 50 to 120 degrees", T["secondary-glycol-loop"]).filled.delta_t_f, "70");
+  assert.equal(queryFill("from 50 to 120 F", T["motor-overload-sizing"]).filled.rise_C, "38.888889"); // read 21.1 C
+});

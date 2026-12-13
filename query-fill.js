@@ -1296,9 +1296,23 @@ export function queryFill(query, rows, opts) {
   {
     const tempRows = numberRows.filter((r) => /^deg[fc]$/.test(rowUnit(r) || ""));
     const rise = tempRows.filter((r) => /\b(rise|difference|delta|differential|increase|drop|change|split|range)\b|\u0394t|\bdt\b/i.test(r.l || ""));
-    if (rise.length === 1 && tempRows.length === 1) {
+    // ...also beside other boxes, unless two of them are the span's own ends
+    // ("Entering" and "Leaving"), which the from-to reading fills instead.
+    // The difference is written in the box's own unit: a 70 F rise is a
+    // 38.9 C rise, not the 21.1 C an absolute temperature converts to.
+    const others = tempRows.filter((r) => !rise.includes(r));
+    const ends = others.some((r) => /\b(start|initial|entering|inlet|supply|incoming|cold|from|low)\b/i.test(r.l || "")) &&
+      others.some((r) => /\b(end|final|leaving|outlet|return|target|set[\s-]?point|hot|high)\b/i.test(r.l || ""));
+    if (rise.length === 1 && !ends) {
       query = String(query).replace(/\bfrom\s+(-?\d+(?:\.\d+)?)\s*(?:°\s*)?(?:degrees?\s*)?(?:f|c|fahrenheit|celsius)?\s+(?:to|up\s+to|down\s+to)\s+(-?\d+(?:\.\d+)?)\s*(°\s*[fc]?|degrees?(?:\s+[fc]\b|\s+fahrenheit|\s+celsius)?|[fc]\b|fahrenheit|celsius)?/i,
-        (m, a, b) => `, ${rise[0].l} ${+Math.abs(b - a).toFixed(6)} degf,`);
+        (m, a, b, u) => {
+          const boxC = rowUnit(rise[0]) === "degc";
+          const saidC = /\bc\b|celsius|°\s*c/i.test(u || "") || /^\s*-?\d+(?:\.\d+)?\s*(?:°\s*)?(?:degrees?\s*)?(?:c|celsius)\b/i.test(m.replace(/^from/i, ""));
+          const saidF = /\bf\b|fahrenheit|°\s*f/i.test(u || "") || /^\s*-?\d+(?:\.\d+)?\s*(?:°\s*)?(?:degrees?\s*)?(?:f|fahrenheit)\b/i.test(m.replace(/^from/i, ""));
+          let d = Math.abs(b - a);
+          if (boxC && saidF) d = d * 5 / 9; else if (!boxC && saidC) d = d * 9 / 5;
+          return `, ${rise[0].l} ${+d.toFixed(6)} ${boxC ? "degc" : "degf"},`;
+        });
     }
   }
   // A trowel by its notch: "1/2 inch trowel" is the half-inch notch, not a

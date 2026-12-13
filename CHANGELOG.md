@@ -9,7 +9,10 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 - **Unit-edge question sweep.**
   - **Temperature spans:** "from 70 to 82" on a calculator whose one temperature box is a rise
     or difference filled the 82, not the 12-degree rise; a pool heat-up computed too much heat.
-    A span now fills the difference.
+    A span now fills the difference. A sweep of every calculator with a rise box found two more
+    that took the 120 in "from 50 to 120" (defrost coil rise, glycol loop delta-T), and a motor's
+    degC rise that converted a 70 F span as a temperature (21.1 C) instead of a difference
+    (38.9 C). All three now take the difference in the box's own unit.
   - **Heating water:** "how many btu to heat 50 gallons of water from 50 to 120 degrees" went to
     house heat loss, with 120 as the outdoor design temperature. It now answers 29,190 Btu
     (50 x 8.34 x 70).
