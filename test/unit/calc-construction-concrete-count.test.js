@@ -13,3 +13,9 @@ test("spec-v2071: ten tubes are ten times one", () => {
     computeConcreteVolume({ shape: "slab", length_ft: 10, width_ft: 10, thickness_in: 4 }));
   for (const bad of [0, -1, 1.5, 100001]) assert.ok("error" in computeConcreteVolume({ shape: "slab", length_ft: 1, width_ft: 1, thickness_in: 4, count: bad }), String(bad));
 });
+
+test("concrete: a blank or zero dimension refuses instead of answering 0", () => {
+  assert.match(computeConcreteVolume({ shape: "column" }).error, /dimension/);
+  assert.match(computeConcreteVolume({ shape: "slab", length_ft: 10, width_ft: 10, thickness_in: 0 }).error, /dimension/);
+  assert.ok(computeConcreteVolume({ shape: "slab", length_ft: 10, width_ft: 10, thickness_in: 4 }).cubic_yards > 1.2);
+});

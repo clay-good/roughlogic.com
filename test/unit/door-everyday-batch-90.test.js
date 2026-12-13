@@ -724,3 +724,13 @@ test("no stray value is kept for the follow-up question", async () => {
   assert.deepEqual([t.status, t.id, t.inputs.from, t.inputs.to], ["OK", "unit-converter", "ft_h2o", "psi"]);
   assert.ok(Math.abs(t.result.value - 12.99) < 0.01);
 });
+
+// 2026-12-13 eleventh sweep: never "0 cubic yards"; no stray area or block size.
+test("a shape with no dimension refuses, and strays stay out", async () => {
+  const c = await answerQuery({ query: "how many sonotubes can i fill with a yard of concrete" });
+  assert.notEqual(c.status, "OK"); // answered 0 cubic yards
+  const g = await answerQuery({ query: "how much grout to fill 8 inch block cores per 100 sq ft" });
+  assert.equal(g.inputs?.core_area_in2, undefined); // 100 sq ft became a 14,400 in^2 core
+  assert.equal(g.inputs?.core_spacing_in, undefined); // the 8 inch block is not a spacing
+  assert.equal((await answerQuery({ query: "how long to run a sprinkler zone with 4 rotors at 3 gpm" })).inputs.zone_gpm, "12");
+});

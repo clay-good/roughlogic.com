@@ -219,6 +219,10 @@ export function computeConcreteVolume({ shape, waste_factor = 0.10, count = 1, l
   } else {
     return { error: "Unknown shape." };
   }
+  // A shape with a blank or zero dimension holds no concrete: refuse rather
+  // than answer "0 cubic yards" (2026-12-13: "how many sonotubes can i fill
+  // with a yard" got 0 at the door).
+  if (!(cubic_ft > 0)) return { error: "Enter every dimension of the " + String(shape).replace(/_/g, " ") + " (each above zero)." };
   cubic_ft *= count;
   const cubic_yards = cubic_ft / 27;
   const with_waste = cubic_yards * (1 + waste_factor);

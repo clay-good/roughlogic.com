@@ -487,6 +487,10 @@ function isLabelWord(raw, labelWords) {
 
 function valueFor(qty, row, text, labelWords) {
   const fieldUnit = rowUnit(row);
+  // Square feet into a square-inch cross-section needs that said: "grout for
+  // block cores per 100 sq ft" filled a 14,400 in^2 core (2026-12-13).
+  if (fieldUnit === "in2" && /^(?:ft2|yd2|m2|acre)$/.test(canonicalUnit(rawUnitOf(qty, text)) || "") &&
+      /\b(?:cross|section|core|bond)\b/i.test(row.l || "") && !/\bcross[\s-]*section/i.test(text)) return null;
   // ...unless the field is itself that rate: "8 hours a day" is "Hours used
   // per day" (2026-11-23).
   if (qty.offset && !/\b(from|distance|offset|away|setback|base|clearance|spacing)\b/i.test(String(row.l || "") + " " + row.d.replace(/_/g, " "))) return null;
@@ -1275,6 +1279,13 @@ export function queryFill(query, rows, opts) {
   // "How many square feet of ..." asks for an area; "square" names no box
   // ("Fasteners per square" took the 30 of a 30x40 building, 2026-12-13).
   query = String(query).replace(/\bhow\s+many\s+(?:square|sq\.?)\s+(?:feet|foot|ft|yards?|yds?)\s+(?:of\s+)?/i, "how much ");
+  // "8 inch block cores" is the block, not the grouted-core spacing
+  // (2026-12-13).
+  if (numberRows.some((r) => r.d === "core_spacing_in")) query = String(query).replace(/\b\d+\s*(?:"|-?\s*in(?:ch)?\.?)?\s+(?=(?:cmu|concrete\s+)?blocks?\b)/gi, "");
+  // "4 rotors at 3 gpm" is a 12 gpm zone (2026-12-13: read as 3).
+  const zoneRow = numberRows.find((r) => r.d === "zone_gpm");
+  if (zoneRow) query = String(query).replace(/\b(\d+)\s+(?:rotors?|heads?|sprinklers?|sprays?|nozzles?|emitters?)\s+(?:at|@|of|each\s+at|flowing)\s+(\d+(?:\.\d+)?)\s*gpm(?:\s+each)?\b/i,
+    (m, n, g) => `, ${zoneRow.l} ${+(n * g).toFixed(4)} gpm,`);
   // Livestock by the head: "10 cows", "40 head of cattle", "for 150 days"
   // (2026-12-13: hay-needed read neither).
   const headRow = numberRows.find((r) => r.d === "head" && /\banimals?\b/i.test(r.l || ""));

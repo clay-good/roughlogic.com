@@ -6,6 +6,16 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Eleventh question sweep: solar, fire, gas, concrete, landscape.**
+  - **Concrete:** "How many sonotubes can i fill with a yard of concrete" answered **0 cubic
+    yards**. A shape with a blank or zero dimension now refuses ("Enter every dimension of the
+    column"), and the door asks for the diameter and height. "Cost to pour a 20x20 slab" had
+    answered the same way with no thickness; it now asks for one.
+  - **CMU grout:** "grout to fill 8 inch block cores per 100 sq ft" filled a 14,400 in^2 core
+    cross-section from the 100 sq ft, and an 8 in core spacing from the block size. Square feet
+    never fill a square-inch cross-section unless "cross section" is said, and a block's size is
+    not a spacing.
+  - **Sprinkler zones:** "4 rotors at 3 gpm" is a 12 gpm zone (it read 3).
 - **Partial reads that held a wrong value.** Across 229 questions that asked for more inputs, three
   had already filled a box wrongly, and that value would have stayed once the follow-up was
   answered:
