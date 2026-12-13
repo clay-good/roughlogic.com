@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A wood member's nominal size is its dressed section.** "How much weight can a 2x4 hold" filled
+  the wood column calculator with 2 x 4 in, a third more area than a real 1.5 x 3.5 in stick.
+  Sawn-lumber member calculators with a width and depth box now take the dressed size. That covers
+  wood columns and tension members; glulam, concrete and other boxes are unchanged. "How much
+  weight can a 2x10 joist hold" now goes to lumber spans instead of the column check.
 - **A household's kWh is not an EV battery.** "What is my monthly electric cost using 900 kwh at
   14 cents" answered $114.55. That came from the EV charging-cost calculator's default 10-90%
   charge and charging losses; the correct figure is 900 x $0.14 = $126. A battery-capacity box

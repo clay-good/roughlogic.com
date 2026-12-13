@@ -2348,6 +2348,15 @@ export function queryFill(query, rows, opts) {
         filled[dw[0].d] = String(DRESSED[w]);
         for (const i of lumber) { suppressed.add(i); claimed.add(i); }
         countBefore();
+      } else if (!thick.length && wide.length === 1 && inRow("depth").length === 1 && inRow("depth")[0].d !== wide[0].d &&
+          rows.some((r) => /\b(?:fc\*?|fb|ft|fv|emin|species(?! exponent)|lumber|wood|sawn|timber)\b/i.test(String(r.l || ""))) &&
+          !/\bnominal\b/i.test(String(wide[0].l || "")) && t >= 1 && t <= 4 && DRESSED[t] && DRESSED[w]) {
+        // A member's width b and depth d are its DRESSED section: "a 2x4"
+        // filled a wood column as 2 x 4 in, a third more area than the
+        // 1.5 x 3.5 stick (2026-12-13).
+        filled[wide[0].d] = String(DRESSED[t]);
+        filled[inRow("depth")[0].d] = String(DRESSED[w]);
+        for (const i of lumber) { suppressed.add(i); claimed.add(i); }
       }
     }
     // On a tile with no box for a stick's size, "2x4 studs" only says what the

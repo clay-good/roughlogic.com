@@ -13549,6 +13549,21 @@
    "kind": "question"
   },
   {
+   "term": "joist hold",
+   "target": "lumber-spans",
+   "kind": "question"
+  },
+  {
+   "term": "joist support",
+   "target": "lumber-spans",
+   "kind": "question"
+  },
+  {
+   "term": "joist carry",
+   "target": "lumber-spans",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

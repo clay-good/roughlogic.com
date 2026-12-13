@@ -1141,3 +1141,19 @@ test("a monthly kwh bill is not charged as an EV battery", async () => {
   assert.equal(e.id, "ev-charge-cost");
   assert.equal(e.inputs.battery_capacity_kwh, 60);
 });
+
+// 2026-12-13 mixed-trade batch: a joist's load goes to lumber spans, and a
+// wood member's nominal size fills its dressed section.
+test("joist hold -> lumber spans; a 2x4 column is 1.5 x 3.5", async () => {
+  const j = await answerQuery({ query: "how much weight can a 2x10 joist hold over 14 feet" });
+  assert.equal(j.id, "lumber-spans");
+  assert.equal(j.inputs.nominal_size, "2x10");
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const c = queryFill("how much weight can a 2x4 hold", T["column-buckling-wood"]).filled;
+  assert.deepEqual([c.b_in, c.d_in], ["1.5", "3.5"]); // was 2 x 4
+  const g = queryFill("a 2x6", T["glulam-volume-factor"]).filled;
+  assert.notEqual(g.width_in, "1.5"); // glulam is not dressed lumber
+});
