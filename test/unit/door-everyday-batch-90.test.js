@@ -702,3 +702,14 @@ test("a joint without its unit is the joint, in inches", async () => {
   assert.ok(Math.abs(b.result.grout_lb / a.result.grout_lb - 1.5) < 1e-9); // was the same at the default joint
   assert.equal((await answerQuery({ query: "how many bricks for a 10x8 wall with 3/8 mortar joint" })).inputs.mortar_joint_in, "0.375");
 });
+
+// 2026-12-13 tenth sweep: a count of something else, livestock, material weight.
+test("10 cows is not 10 bales, and hay is reckoned by the head", async () => {
+  const h = await answerQuery({ query: "how many bales of hay for 10 cows for the winter" });
+  assert.deepEqual([h.status, h.id, h.inputs.head, h.inputs.bales], ["OK", "hay-needed", 10, undefined]);
+  const d = await answerQuery({ query: "how much hay for 40 head of cattle for 120 days 1200 lb cows 1000 lb bales" });
+  assert.deepEqual([d.inputs.head, d.inputs.days, d.inputs.body_weight_lb, d.inputs.bale_weight_lb], [40, 120, 1200, 1000]);
+  // Manure is not gravel: its weight asks for a bulk density.
+  const m = await answerQuery({ query: "how much does a cubic yard of manure weigh" });
+  assert.deepEqual([m.status, m.id], ["MISSING_INPUTS", "mulch-topsoil-volume"]);
+});

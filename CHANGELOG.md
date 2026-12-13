@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Tenth question sweep: farm and shop.** Two confident wrong answers fixed:
+  - "How many bales of hay for 10 cows for the winter" put the 10 cows in a round-bale calculator's
+    Number of bales. A bare number followed by a noun that names no box ("10 cows") now counts that
+    noun and is never claimed by a label earlier in the question. The question reaches Hay Needed,
+    which reads "10 cows" / "40 head of cattle" as the animals and "for 150 days" as the days.
+  - "How much does a cubic yard of manure weigh" answered at a gravel density. Manure, compost,
+    topsoil, dirt and soil weights now reach Mulch & Topsoil, which asks for the bulk density.
 - **A sweep for answers given around an unread number.** All 726 probe questions were re-asked,
   keeping each answer that left a number unread. One was wrong: "grout for 100 sq ft of 12x24
   tile with 3/16 joints" read no joint and answered at the default, the same as 1/8. A joint

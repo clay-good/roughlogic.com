@@ -1272,6 +1272,14 @@ export function queryFill(query, rows, opts) {
   // "a 30 square roof" is 3,000 sq ft of roof (a roofing square is 100 sq ft).
   const roofAreaRow = numberRows.find((r) => r.d === "roof_area_ft2");
   if (roofAreaRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)[\s-]*squares?\s+(?:of\s+)?(?:roof|roofing|shingles?)\b/i, (m, n) => `, ${roofAreaRow.l} ${+(n * 100).toFixed(2)} sq ft,`);
+  // Livestock by the head: "10 cows", "40 head of cattle", "for 150 days"
+  // (2026-12-13: hay-needed read neither).
+  const headRow = numberRows.find((r) => r.d === "head" && /\banimals?\b/i.test(r.l || ""));
+  if (headRow) {
+    query = String(query).replace(/\b(\d+)\s+(?:head(?:\s+of\s+(?:cattle|cows|horses|sheep|goats))?|cows?|cattle|steers?|heifers?|calves|bulls?|horses?|goats?|sheep|ewes?|animals?|pairs?|cow[\s-]calf\s+pairs?)\b/i, (m, n) => `, ${headRow.l} ${n},`);
+    const daysRow = numberRows.find((r) => r.d === "days");
+    if (daysRow) query = String(query).replace(/\b(\d+)\s+days?\b/i, (m, n) => `, ${daysRow.l} ${n},`);
+  }
   // "with 1/8 joints", "3/16 inch grout lines", "3/8 mortar joint": the one
   // joint box, in inches (2026-12-13: tile-count answered 1/8 and 3/16 alike
   // at its default joint).
@@ -2464,6 +2472,16 @@ export function queryFill(query, rows, opts) {
         // never written whole (2026-11-24).
         else if (whole.length > 1) { wholeByQi.set(qi, whole); windowByQi.set(qi, said); }
       }
+    }
+    // A bare count of some OTHER thing is not the value of the name before
+    // it: "how many bales of hay for 10 cows" put 10 in Number of bales
+    // (2026-12-13). The noun after the number names no box.
+    {
+      const rawNoun = canonicalUnit(rawUnitOf(qty, text)) ? null : String(rawUnitOf(qty, text) || "").toLowerCase();
+      if (rawNoun && /^[a-z]{3,}s$/.test(rawNoun) && !NON_UNIT_WORDS.has(rawNoun) && !TERM_STOPWORDS.has(rawNoun) && !ASKING.has(rawNoun) &&
+          !optionWordsInText.has(rawNoun) && !optionWordsInText.has(rawNoun.replace(/s$/, "")) &&
+          !numberRows.some((r) => termsByRow.get(r.d).has(rawNoun) || termsByRow.get(r.d).has(rawNoun.replace(/s$/, "")) || String(r.l || "").toLowerCase().includes(rawNoun.replace(/s$/, ""))) &&
+          !(opts && opts.name && String(opts.name).toLowerCase().includes(rawNoun.replace(/s$/, "")))) hits.length = 0;
     }
     rowsFor.set(qi, hits);
     for (const key of hits) {
