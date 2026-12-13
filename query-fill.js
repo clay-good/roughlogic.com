@@ -1290,6 +1290,17 @@ export function queryFill(query, rows, opts) {
   const zoneRow = numberRows.find((r) => r.d === "zone_gpm");
   if (zoneRow) query = String(query).replace(/\b(\d+)\s+(?:rotors?|heads?|sprinklers?|sprays?|nozzles?|emitters?)\s+(?:at|@|of|each\s+at|flowing)\s+(\d+(?:\.\d+)?)\s*gpm(?:\s+each)?\b/i,
     (m, n, g) => `, ${zoneRow.l} ${+(n * g).toFixed(4)} gpm,`);
+  // "from 50 to 120 degrees" into a tile whose ONE temperature box is a rise
+  // or difference is the 70-degree difference, not the 120 (2026-12-13: a
+  // pool heat-up read a 120 F rise).
+  {
+    const tempRows = numberRows.filter((r) => /^deg[fc]$/.test(rowUnit(r) || ""));
+    const rise = tempRows.filter((r) => /\b(rise|difference|delta|differential|increase|drop|change|split|range)\b|\u0394t|\bdt\b/i.test(r.l || ""));
+    if (rise.length === 1 && tempRows.length === 1) {
+      query = String(query).replace(/\bfrom\s+(-?\d+(?:\.\d+)?)\s*(?:°\s*)?(?:degrees?\s*)?(?:f|c|fahrenheit|celsius)?\s+(?:to|up\s+to|down\s+to)\s+(-?\d+(?:\.\d+)?)\s*(°\s*[fc]?|degrees?(?:\s+[fc]\b|\s+fahrenheit|\s+celsius)?|[fc]\b|fahrenheit|celsius)?/i,
+        (m, a, b) => `, ${rise[0].l} ${+Math.abs(b - a).toFixed(6)} degf,`);
+    }
+  }
   // A trowel by its notch: "1/2 inch trowel" is the half-inch notch, not a
   // number for any box (2026-12-13: it went unread and the answer used the
   // 1/4 x 3/8 default).

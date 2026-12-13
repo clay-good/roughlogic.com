@@ -13464,6 +13464,31 @@
    "kind": "question"
   },
   {
+   "term": "what is the dew point at",
+   "target": "psychrometric",
+   "kind": "question"
+  },
+  {
+   "term": "whats the dew point at",
+   "target": "psychrometric",
+   "kind": "question"
+  },
+  {
+   "term": "btus to heat",
+   "target": "pool-heater-btu",
+   "kind": "question"
+  },
+  {
+   "term": "gallons of water from",
+   "target": "pool-heater-btu",
+   "kind": "question"
+  },
+  {
+   "term": "gallon of water from",
+   "target": "pool-heater-btu",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

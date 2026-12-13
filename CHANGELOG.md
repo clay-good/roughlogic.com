@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Unit-edge question sweep.**
+  - **Temperature spans:** "from 70 to 82" on a calculator whose one temperature box is a rise
+    or difference filled the 82, not the 12-degree rise; a pool heat-up computed too much heat.
+    A span now fills the difference.
+  - **Heating water:** "how many btu to heat 50 gallons of water from 50 to 120 degrees" went to
+    house heat loss, with 120 as the outdoor design temperature. It now answers 29,190 Btu
+    (50 x 8.34 x 70).
+  - **Dew point:** "what is the dew point at 75 degrees and 50 percent humidity" went to a
+    surface-condensation check that ignored the 75. It now answers 55.1 F.
 - **Metric and loosely worded question sweep.**
   - **Metric tonnes:** "tonne"/"tonnes"/"metric ton" were read as the 2,000-lb US ton, 10%
     light. A tonne is now its own unit, 2,204.6 lb, and converts into a ton box.

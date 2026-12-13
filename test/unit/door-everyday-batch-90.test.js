@@ -803,3 +803,14 @@ test("metric plans, tonnes and container volumes read right", async () => {
   assert.equal(d.id, "unit-converter"); // gave the drum's weight
   assert.ok(Math.abs(d.result.value - 208.198) < 1e-3);
 });
+
+// 2026-12-13 unit-edge sweep: a temperature span is a rise; dew point.
+test("from A to B degrees fills a lone rise box with the difference", async () => {
+  const w = await answerQuery({ query: "how many btu to heat 50 gallons of water from 50 to 120 degrees" });
+  assert.deepEqual([w.id, w.inputs.dT_F, w.result.Q_btu], ["pool-heater-btu", 70, 29190]); // read a 120 F rise
+  const p = await answerQuery({ query: "btu to heat a 20000 gallon pool from 70 to 82" });
+  assert.equal(p.inputs.dT_F, 12);
+  const d = await answerQuery({ query: "what is the dew point at 75 degrees and 50 percent humidity" });
+  assert.equal(d.id, "psychrometric");
+  assert.ok(Math.abs(d.result.dew_point_F - 55.1) < 0.1);
+});
