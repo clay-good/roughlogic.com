@@ -781,7 +781,7 @@ export const BESPOKE_LABELS = {
   "sales-tax-compound": {"pre_tax":"Pre-tax amount (USD)","post_tax":"Post-tax amount (USD)","rate1_pct":"Rate 1 (%, state)","rate2_pct":"Rate 2 (%, local)"},
   "sales-tax-nexus": {"state":"State"},
   "sample-size-for-margin": {"proportion":"Planning proportion (0 to 1; use 0.5 for worst case)","target_moe":"Target margin of error (0 to 1)","confidence_pct":"Confidence level"},
-  "sanitary-dfu": {"config":"Configuration","slope_in_per_ft":"Slope (building drain)","branch_intervals":"Stack branch intervals (stack only; 3 or fewer uses the stricter column)"},
+  "sanitary-dfu": {"config":"Configuration","slope_in_per_ft":"Slope (building drain)","branch_intervals":"Stack branch intervals (stack only; 3 or fewer uses the stricter column)","dfu_total":"Total DFU (optional: replaces the fixture counts)"},
   "scba-cylinder-time": {"V_rated_scf":"Cylinder rated volume (scf)","P_rated_psi":"Rated pressure (psi)","P_start_psi":"Starting pressure (psi)","P_alarm_psi":"Low-air alarm pressure (psi; typically ~33% of rated)","consumption_lpm":"Consumption rate (L/min; ~40 light, ~100 heavy)"},
   "sccr-combination": {"component_sccrs_ka":"Component SCCRs (kA, comma or space separated)","feeder_ir_ka":"Feeder OCPD interrupting rating (kA, 0 to omit)","available_fault_ka":"Available fault current (kA)"},
   "scientific-notation": {"value":"Number (decimal or scientific)"},

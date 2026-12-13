@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A fixture-unit total sizes the pipe (spec-v2063).** "What size water line for 20 fixture
+  units" and "what size drain for 40 DFU" read nothing: Pipe Sizing and Sanitary DFU only take a
+  count per fixture. Probable Peak Demand now also gives the supply size (20 WSFU, 19.6 gpm, 1 in),
+  and Sanitary DFU takes an optional DFU total sized against IPC Table 710.1 (40 DFU on a building
+  drain at 1/4 in per ft: 3 in). "Sewer" reads as the building drain and "1/8 inch per foot" as
+  that slope. Before, "40 drainage fixture units" put the 40 into the stack's branch intervals.
 - **Lumber Spans finds the smallest size for a span (spec-v2062).** "What size joist for a 14 ft
   span" read nothing: the calculator only answered how far one chosen size spans. An optional
   required span now tries 2x4 to 2x12 with the same species, load and spacing and returns the

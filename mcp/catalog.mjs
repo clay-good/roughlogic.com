@@ -2236,7 +2236,12 @@ export async function answerQuery({ query } = {}) {
     const next = nums.length === 1 ? (qn.slice(qn.indexOf(nums[0]) + nums[0].length).match(/^\s*([a-z]+)/i) || [])[1] : null;
     // ...and only a bare one: "11 hour driving limit" is a value the fill
     // already refused for the one box (an hours-of-service veto).
-    if (!Object.keys(filled).length && numberRows.length === 1 && nums.length === 1 && !(next && canonicalUnit(next)) &&
+    // ...and not one that counts some other thing: "a 3 bathroom house" is
+    // three bathrooms, not 3 fixture units (2026-12-12). A noun after it
+    // counts only when the box is named for it.
+    const countsOther = next && /^[a-z]{3,}$/i.test(next) && !String(numberRows[0] ? numberRows[0].l : "").toLowerCase().includes(next.toLowerCase().replace(/s$/, ""))
+      && !/^(?:as|in|to|into|is|equals?|for|of|and|or|the|a|an|at|on|from|percent|decimal|fraction)$/i.test(next);
+    if (!Object.keys(filled).length && numberRows.length === 1 && nums.length === 1 && !(next && canonicalUnit(next)) && !countsOther &&
         (queryNamesTile(q, top.name) || queryIsCuratedAliasFor(q, top.id, (await load()).aliases))) {
       filled[numberRows[0].d] = nums[0];
       const at = unmatched.findIndex((u) => String(u).startsWith(nums[0]) || (frac && String(u).includes(frac.split(/[\s-]+/).pop())));

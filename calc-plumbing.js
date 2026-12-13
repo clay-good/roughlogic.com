@@ -2766,16 +2766,23 @@ export const SANITARY_BUILDING_DRAIN_MAX_DFU = {
   "0.5": { 1.25: 1, 1.5: 3, 2: 26, 2.5: 31, 3: 50, 4: 250, 5: 575, 6: 1000, 8: 2300, 10: 4200, 12: 6700, 15: 12000 },
 };
 
-// dims: in { fixtures: dimensionless, config: dimensionless, slope_in_per_ft: dimensionless, proposed_size_in: L, branch_intervals: dimensionless } out: { total_dfu: dimensionless, min_size_in: L, slope_in_per_ft: dimensionless, capacity_at_size: dimensionless }
+// dims: in { fixtures: dimensionless, config: dimensionless, slope_in_per_ft: dimensionless, proposed_size_in: L, branch_intervals: dimensionless, dfu_total: dimensionless } out: { total_dfu: dimensionless, min_size_in: L, slope_in_per_ft: dimensionless, capacity_at_size: dimensionless }
 export function computeSanitaryDfu({
   fixtures = {},
   config = "horizontal_branch",
   slope_in_per_ft = 0.25,
   proposed_size_in = null,
   branch_intervals = 3,
+  dfu_total = null,
 } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   let total_dfu = 0;
+  // spec-v2063: a total already added up ("pipe size for 40 DFU") replaces
+  // the fixture counts.
+  const given = dfu_total == null || String(dfu_total).trim() === "" ? null : Number(dfu_total);
+  if (given != null && !(given > 0)) return { error: "Total DFU must be greater than 0." };
+  if (given != null) fixtures = {};
+  if (given != null) total_dfu = given;
   for (const [type, count] of Object.entries(fixtures)) {
     const dfu = SANITARY_DFU_VALUES[type];
     const n = Number(count) || 0;
@@ -2893,6 +2900,8 @@ function _v16p_renderSanitaryDfu(inputRegion, outputRegion, citationEl) {
   inputRegion.appendChild(slope.wrap);
   const intervals = makeNumber("Stack branch intervals (stack only; 3 or fewer uses the stricter column)", "dfu-intervals", { step: "1", min: "1", value: "3" });
   inputRegion.appendChild(intervals.wrap);
+  const totalIn = makeNumber("Total DFU (optional: replaces the fixture counts)", "dfu-total", { step: "any", min: "0" });
+  inputRegion.appendChild(totalIn.wrap);
   const fixtureInputs = {};
   for (const [key, label] of Object.entries(_v16p_DFU_LABELS)) {
     const f = makeNumber(label + " (" + SANITARY_DFU_VALUES[key] + " DFU)", "dfu-" + key, { step: "1", min: "0", value: "0" });
@@ -2902,6 +2911,7 @@ function _v16p_renderSanitaryDfu(inputRegion, outputRegion, citationEl) {
   attachExampleButton(inputRegion, () => {
     config.select.value = "horizontal_branch"; slope.select.value = "0.25";
     for (const k of Object.keys(fixtureInputs)) fixtureInputs[k].value = "0";
+    totalIn.input.value = "";
     fixtureInputs.water_closet_private.value = "1";
     fixtureInputs.lavatory.value = "1";
     fixtureInputs.bathtub.value = "1";
@@ -2923,7 +2933,8 @@ function _v16p_renderSanitaryDfu(inputRegion, outputRegion, citationEl) {
       config: config.select.value,
       slope_in_per_ft: Number(slope.select.value),
       branch_intervals: intervals.input.value === "" ? 3 : Number(intervals.input.value),
-    }); stepsFor(outputRegion, inputRegion, ["fixtures", "config", "slope_in_per_ft", "branch_intervals"], r);
+      dfu_total: totalIn.input.value === "" ? null : Number(totalIn.input.value),
+    }); stepsFor(outputRegion, inputRegion, ["fixtures", "config", "slope_in_per_ft", "branch_intervals", "dfu_total"], r);
     if (r.error) { oDfu.textContent = r.error; oSize.textContent = "-"; oNote.textContent = ""; return; }
     oDfu.textContent = fmt(r.total_dfu, 1) + " DFU";
     oSize.textContent = r.min_size_in != null
@@ -2935,6 +2946,7 @@ function _v16p_renderSanitaryDfu(inputRegion, outputRegion, citationEl) {
   config.select.addEventListener("change", update);
   slope.select.addEventListener("change", update);
   intervals.input.addEventListener("input", update);
+  totalIn.input.addEventListener("input", update);
 }
 PLUMBING_RENDERERS["sanitary-dfu"] = _v16p_renderSanitaryDfu;
 
@@ -3941,7 +3953,7 @@ PLUMBING_RENDERERS["pipe-velocity"] = _v26renderPipeVelocity;
 // row; 10 prints 14.6), flush valve 100 read 55 (67.5).
 // The rows (WSFU_FLUSH_TANK, WSFU_FLUSH_VALVE) are defined with Hunter's curve near the top.
 
-// dims: in { wsfu: dimensionless, system_type: dimensionless, curve: dimensionless } out: { gpm: L^3 T^-1, bracket_low_wsfu: dimensionless, bracket_high_wsfu: dimensionless, bracket_high_gpm: L^3 T^-1, bracket_low_gpm: L^3 T^-1 }
+// dims: in { wsfu: dimensionless, system_type: dimensionless, curve: dimensionless } out: { gpm: L^3 T^-1, bracket_low_wsfu: dimensionless, bracket_high_wsfu: dimensionless, bracket_high_gpm: L^3 T^-1, bracket_low_gpm: L^3 T^-1, recommended_supply_size: L }
 // (Fixture units are dimensionless; the probable peak demand is a volumetric
 //  flow L^3 T^-1 (GPM). The curve is a piecewise-linear table.)
 export function computeWsfuDemand({ wsfu, system_type = "flush_tank", curve = null } = {}) {
@@ -3971,7 +3983,10 @@ export function computeWsfuDemand({ wsfu, system_type = "flush_tank", curve = nu
     bracket_high_gpm: y2,
     system_type: system_type === "flush_valve" ? "flush valve" : "flush tank",
     extrapolated,
-    note: "WSFU come from the fixture schedule (IPC Table E103.3(2) assigns WSFU per fixture by supply type). Flush-valve systems peak higher at low WSFU - use that curve. The bundled curve carries the printed rows of IPC Appendix E Table E103.3(3) (Hunter's curve, NBS BMS65) and interpolates between them. This is the design demand that feeds pipe-sizing, water-meter-sizing, and supply-pressure-budget, not a metered actual.",
+    // spec-v2063: the same demand-to-size ladder pipe-sizing applies to its
+    // own total, so "what size water line for 20 fixture units" answers.
+    recommended_supply_size: recommendedSupplySize(gpm),
+    note: "WSFU come from the fixture schedule (IPC Table E103.3(2) assigns WSFU per fixture by supply type). Flush-valve systems peak higher at low WSFU - use that curve. The bundled curve carries the printed rows of IPC Appendix E Table E103.3(3) (Hunter's curve, NBS BMS65) and interpolates between them. This is the design demand that feeds pipe-sizing, water-meter-sizing, and supply-pressure-budget, not a metered actual. The supply size is the demand ladder pipe-sizing uses (up to 4 gpm 1/2 in, 12 gpm 3/4 in, 25 gpm 1 in, 50 gpm 1-1/4 in, 80 gpm 1-1/2 in); a long run or a low street pressure needs the Appendix E pressure-loss check (supply-pressure-budget), which can call for the next size up.",
   };
 }
 
@@ -3991,9 +4006,11 @@ function renderWsfuDemand(inputRegion, outputRegion, citationEl) {
   const oGpm = makeOutputLine(outputRegion, "Probable peak demand", "wd-out-gpm");
   const oBracket = makeOutputLine(outputRegion, "Curve bracket", "wd-out-bracket");
   const oCurve = makeOutputLine(outputRegion, "Curve", "wd-out-curve");
+  const oSize = makeOutputLine(outputRegion, "Supply size by demand", "wd-out-size");
   const update = debounce(() => {
     const r = computeWsfuDemand({ wsfu: Number(fu.input.value) || 0, system_type: sys.select.value }); stepsFor(outputRegion, inputRegion, ["wsfu", "system_type"], r);
-    if (r.error) { oGpm.textContent = r.error; oBracket.textContent = "-"; oCurve.textContent = "-"; return; }
+    if (r.error) { oGpm.textContent = r.error; oBracket.textContent = "-"; oCurve.textContent = "-"; oSize.textContent = "-"; return; }
+    oSize.textContent = r.recommended_supply_size + " in";
     oGpm.textContent = fmt(r.gpm, 1) + " GPM" + (r.extrapolated ? " (extrapolated)" : "");
     oBracket.textContent = r.bracket_low_wsfu + " WSFU (" + r.bracket_low_gpm + " GPM) to " + r.bracket_high_wsfu + " WSFU (" + r.bracket_high_gpm + " GPM)";
     oCurve.textContent = r.system_type;

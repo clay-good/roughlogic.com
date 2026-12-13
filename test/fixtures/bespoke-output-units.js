@@ -743,4 +743,5 @@ export const BESPOKE_OUTPUT_UNITS = {
   "wood-emc": {"emc_pct":{"prefix":"","suffix":"%","digits":1}},
   "working-space-110-26": {"depth_ft":{"prefix":"","suffix":" ft","digits":1},"height_ft":{"prefix":"","suffix":" ft","digits":1}},
   "worm-gear-geometry": {"gear_ratio":{"prefix":"","suffix":" : 1","digits":2}},
+  "wsfu-demand": {"recommended_supply_size":{"prefix":"","suffix":" in"}},
 };

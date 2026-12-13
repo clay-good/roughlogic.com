@@ -12579,6 +12579,46 @@
    "kind": "question"
   },
   {
+   "term": "what size water line for",
+   "target": "wsfu-demand",
+   "kind": "question"
+  },
+  {
+   "term": "gpm for fixture units",
+   "target": "wsfu-demand",
+   "kind": "question"
+  },
+  {
+   "term": "supply line for fixture units",
+   "target": "wsfu-demand",
+   "kind": "question"
+  },
+  {
+   "term": "what size drain for",
+   "target": "sanitary-dfu",
+   "kind": "question"
+  },
+  {
+   "term": "drain size for",
+   "target": "sanitary-dfu",
+   "kind": "question"
+  },
+  {
+   "term": "what size drain pipe for",
+   "target": "sanitary-dfu",
+   "kind": "question"
+  },
+  {
+   "term": "drain for fixture units",
+   "target": "sanitary-dfu",
+   "kind": "question"
+  },
+  {
+   "term": "sewer size for",
+   "target": "sanitary-dfu",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"
@@ -14455,7 +14495,7 @@
   },
   {
    "term": "fixture units",
-   "target": "pipe-sizing",
+   "target": "wsfu-demand",
    "kind": "industry"
   },
   {

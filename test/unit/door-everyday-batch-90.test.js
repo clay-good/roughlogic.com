@@ -359,3 +359,25 @@ test("a required span finds the smallest joist", async () => {
   assert.equal(named.inputs.nominal_size, "2x10");
   assert.ok(named.inputs.required_span_ft == null);
 });
+
+// spec-v2063: a fixture-unit total sizes the pipe.
+test("a fixture-unit total sizes the supply and the drain", async () => {
+  const w = await answerQuery({ query: "what size water line for 20 fixture units 100 ft" });
+  assert.equal(w.id, "wsfu-demand");
+  assert.equal(w.result.recommended_supply_size, "1");
+  const d = await answerQuery({ query: "what size drain for 40 fixture units" });
+  assert.equal(d.id, "sanitary-dfu");
+  assert.equal(Number(d.inputs.dfu_total), 40);
+  assert.ok(d.inputs.branch_intervals == null); // never the stack intervals, as once read
+  const s = await answerQuery({ query: "sewer size for 200 dfu at 1/8 inch per foot" });
+  assert.equal(s.inputs.config, "building_drain");
+  assert.equal(Number(s.inputs.slope_in_per_ft), 0.125);
+  assert.equal(s.result.min_size_in, 5);
+});
+
+// A question that ASKS for the fixture units has none in it to read.
+test("how many fixture units is asked, not read from a room count", async () => {
+  const r = await answerQuery({ query: "how many fixture units for a 3 bathroom house" });
+  assert.notEqual(r.status, "OK");
+  assert.ok(!r.inputs || r.inputs.wsfu == null);
+});

@@ -1058,5 +1058,5 @@ export const BESPOKE_OUTPUT_LABELS = {
   "workers-comp-emr-premium": {"emr_swing":"EMR swing","note":"Note"},
   "working-space-110-26": {"depth_ft":"Working depth (ft)","width_in":"Working width (in)","height_ft":"Headroom (ft)","note":"Note"},
   "worm-gear-geometry": {"gear_ratio":"Gear ratio","note":"Note"},
-  "wsfu-demand": {"gpm":"Probable peak demand","bracket_low_wsfu":"Curve bracket","system_type":"Curve"},
+  "wsfu-demand": {"recommended_supply_size":"Supply size by demand","gpm":"Probable peak demand","bracket_low_wsfu":"Curve bracket","system_type":"Curve"},
 };

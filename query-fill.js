@@ -839,6 +839,26 @@ export function queryFill(query, rows, opts) {
   // are offered (2026-12-12: "480 volts" matched nothing).
   const motorV = selectRows.find((r) => r.o.includes("460") && r.o.includes("230") && !r.o.includes("480") && !r.o.includes("240"));
   if (motorV) query = String(query).replace(/\b(120|240|480)(\s*(?:v|volts?|vac)\b)/gi, (_m, v, u) => ({ 120: "115", 240: "230", 480: "460" })[v] + u);
+  // "20 fixture units 100 ft": the label read forward claimed the 100 ft and
+  // dropped both (2026-12-12). The count goes with the words before them.
+  const wsfuRow = numberRows.find((r) => r.d === "wsfu");
+  const dfuRow = numberRows.find((r) => r.d === "dfu_total");
+  if (dfuRow) {
+    // A sewer or house drain is the building-drain column; a written slope
+    // is the slope option ("1/8 inch per foot" -> 0.125).
+    const cfg = selectRows.find((r) => r.o.includes("building_drain"));
+    const sl = selectRows.find((r) => r.d === "slope_in_per_ft");
+    if (cfg) query = String(query).replace(/\b(?:building\s+)?sewer\b|\b(?:house|building)\s+drain\b/gi, "building_drain");
+    if (sl) query = String(query).replace(/\b(1\/16|1\/8|1\/4|1\/2)\s*(?:"|in(?:ch(?:es)?)?\.?)?\s*(?:per|\/|a)\s*(?:ft|foot)\b/gi,
+      (m, f) => { const v = { "1/16": "0.0625", "1/8": "0.125", "1/4": "0.25", "1/2": "0.5" }[f]; return sl.o.includes(v) ? `, ${sl.l} ${v},` : m; });
+  }
+  if (dfuRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s+(?:(?:drainage|drain|sanitary)\s+)?(?:fixture\s+units?|dfus?)\b/gi, (m, n) => `, ${dfuRow.l} ${n},`);
+  // "how many fixture units for a 3 bathroom house" ASKS for the total: no
+  // number in it is one (2026-12-12: the 3 bathrooms read as 3 WSFU).
+  if ((wsfuRow || dfuRow) && /\bhow\s+many\s+(?:\w+\s+){0,2}(?:fixture\s+units?|wsfu|dfus?)\b/i.test(String(query))) {
+    return { filled: {}, converted: [], missing: rows.map((r) => r.d), unmatched: [] };
+  }
+  if (wsfuRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s+(?:(?:water[\s-]+)?supply\s+)?(?:fixture\s+units?|wsfu)\b/gi, (m, n) => `, ${wsfuRow.l} ${n},`);
   // A species by its trade name selects its grade option ("douglas fir" ->
   // DF-L_No2; No. 1 only when written).
   const spRow = selectRows.find((r) => r.o.includes("DF-L_No2") && r.o.includes("SPF_No2"));
