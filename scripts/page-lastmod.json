@@ -290,8 +290,8 @@
       "date": "2026-10-17"
     },
     "/tools/amps-watts-kva/": {
-      "sha": "b9afd496f57246d9",
-      "date": "2026-12-08"
+      "sha": "bbb532ee7d25910a",
+      "date": "2026-12-13"
     },
     "/tools/anchor-embedment/": {
       "sha": "a545dcbfdfce148c",
@@ -826,7 +826,7 @@
       "date": "2026-10-17"
     },
     "/tools/box-fill/": {
-      "sha": "84a4805aafb7dd96",
+      "sha": "21e78e437a0fa01e",
       "date": "2026-12-13"
     },
     "/tools/brake-pad-life/": {

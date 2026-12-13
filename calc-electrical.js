@@ -339,7 +339,11 @@ export function computeBoxFill({ box_volume_in3 = null, standard_box = null, con
   // Until 2026-09-26 a negative entry here returned a negative quantity with no error.
   if (["box_volume_in3", "devices"].some((k) => Number(arguments[0]?.[k]) < 0)) return { error: "Box volume and device count cannot be negative." };
   box_volume_in3 = Number(box_volume_in3);
-  if (!(box_volume_in3 > 0)) return { error: "Box volume must be positive (cubic inches)." };
+  // No box yet: the fill IS the smallest box that may hold these conductors
+  // (2026-12-13: "what size box for 4 12 gauge wires and 1 switch" asked for
+  // a box volume). Only with a conductor count; "the most that fit" needs a box.
+  const sizeTheBox = !(box_volume_in3 > 0) && (conductors_by_size && typeof conductors_by_size === "object" || (wire_count !== null && wire_count !== undefined && wire_count !== ""));
+  if (!(box_volume_in3 > 0) && !sizeTheBox) return { error: "Box volume must be positive (cubic inches)." };
   // spec-v2069: conductors of one size, given flat (the page's Conductor AWG
   // and Conductor count) -- or, with no count, the most that fit: "how many
   // 12 gauge wires in a 4 x 1-1/2 square box" is Table 314.16(A)'s own
@@ -388,6 +392,14 @@ export function computeBoxFill({ box_volume_in3 = null, standard_box = null, con
   // allowance for each one beyond four.
   const grounding_in3 = n_egc === 0 ? 0 : largest * (1 + 0.25 * Math.max(0, n_egc - 4));
   fill += grounding_in3;
+  if (sizeTheBox) {
+    const fits = Object.entries(NEC_314_16A_BOX_IN3).filter(([, v]) => v + 1e-9 >= fill).sort((a, b) => a[1] - b[1]);
+    return {
+      grounding_in3, fill_in3: fill, box_volume_in3: null, pass: null, free_in3: null,
+      note: "The box must hold at least " + fmt(fill, 2) + " in^3 (NEC 314.16(B)). "
+        + (fits.length ? "The smallest listed in Table 314.16(A) that does is the " + fits[0][0].replace(/_/g, " ") + " (" + fits[0][1] + " in^3); a box marked with a larger volume, or a plaster ring or extension, adds to it." : "No box in Table 314.16(A) holds that much; use a marked larger box or a junction box sized by volume."),
+    };
+  }
   return { grounding_in3, fill_in3: fill, box_volume_in3, pass: fill <= box_volume_in3 + 1e-9 * Math.abs(box_volume_in3), free_in3: box_volume_in3 - fill };
 }
 
@@ -868,7 +880,7 @@ export function renderBoxFill(inputRegion, outputRegion, citationEl, params) {
     { value: "device_3x2x2.75", label: "3 x 2 x 2-3/4 device (14.0)" }, { value: "device_3x2x3.5", label: "3 x 2 x 3-1/2 device (18.0)" },
     { value: "handy_4x2.125x1.875", label: "4 x 2-1/8 x 1-7/8 handy (13.0)" }, { value: "handy_4x2.125x2.125", label: "4 x 2-1/8 x 2-1/8 handy (14.0)" },
   ]);
-  const vol = makeNumber("Box volume (in³)", "bf-vol", { step: "any", min: "0" });
+  const vol = makeNumber("Box volume (in³; 0 or blank sizes the box)", "bf-vol", { step: "any", min: "0" });
   // A standard box writes its table volume into the box above, so the reader sees the number used.
   std.select.addEventListener("change", () => { const v = NEC_314_16A_BOX_IN3[std.select.value]; if (v) vol.input.value = String(v); });
   const awg = makeSelect("Conductor AWG", "bf-awg", [
@@ -901,6 +913,7 @@ export function renderBoxFill(inputRegion, outputRegion, citationEl, params) {
     }); stepsFor(outputRegion, inputRegion, ["standard_box", "box_volume_in3", "count", "devices", "internal_clamps", "largest_awg_for_clamp_and_device", "grounding_conductors"], r);
     if (r.error) { outFill.textContent = r.error; outPass.textContent = "-"; return; }
     if (r.max_conductors != null) { outFill.textContent = "Most that fit: " + r.max_conductors + (r.max_conductors === 1 ? " conductor" : " conductors") + (r.allowance_in3 ? " (" + fmt(r.allowance_in3, 2) + " in^3 of allowances)" : ""); outPass.textContent = "-"; return; }
+    if (r.box_volume_in3 == null) { outFill.textContent = fmt(r.fill_in3, 2) + " in^3 of fill: the smallest box volume allowed"; outPass.textContent = r.note; return; }
     outFill.textContent = fmt(r.fill_in3, 2) + " in^3 of " + fmt(r.box_volume_in3, 2) + " in^3 (free " + fmt(r.free_in3, 2) + " in^3)";
     outPass.textContent = r.pass ? "Pass" : "Fail";
   }, DEBOUNCE_MS);

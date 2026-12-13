@@ -1221,7 +1221,7 @@ ELECDESIGN_RENDERERS["amps-watts-kva"] = _simpleRenderer({
     { key: "power_factor", label: "Power factor (1 for resistive loads)", kind: "number", default: 1, attrs: { step: "any", min: "0", max: "1" } },
     { key: "amps", label: "Amps (A; 0 if unknown)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
     { key: "watts", label: "Watts (W; 0 if unknown)", kind: "number", default: 5000, attrs: { step: "any", min: "0" } },
-    { key: "kva", label: "kVA (0 if unknown)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
+    { key: "kva", label: "Apparent power (kVA; 0 if unknown)", kind: "number", default: 0, attrs: { step: "any", min: "0" } },
   ],
   outputs: [
     { key: "amps", id: "awk-out-a", label: "Current", value: (r) => fmt(r.amps, 2) + " A" },

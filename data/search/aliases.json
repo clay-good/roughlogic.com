@@ -13369,6 +13369,36 @@
    "kind": "question"
   },
   {
+   "term": "what size box for",
+   "target": "box-fill",
+   "kind": "question"
+  },
+  {
+   "term": "what size electrical box for",
+   "target": "box-fill",
+   "kind": "question"
+  },
+  {
+   "term": "how big a box for",
+   "target": "box-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in a 1/2 emt",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in 1/2 conduit",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
+   "term": "wires in 3/4 conduit",
+   "target": "conduit-fill",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Ninth question sweep: electrical service.**
+  - **Amps, Watts and kVA:** "Amps for 5000 watts at 208 single phase" answered at the page's 240
+    V default; a standard service voltage written before "single/three phase" is now that voltage.
+    The kVA box is labeled "Apparent power (kVA)", so "10 kva" fills it; it used to be left unread
+    while the door answered from the 5,000 W default.
+  - **Box Fill:** sizes the box. With the box volume 0 or blank and a conductor count given (and
+    at the door, a question asking "what size box"), the fill is the smallest volume allowed (NEC 314.16(B)), with the smallest Table 314.16(A) box that holds
+    it. "What size box for 4 12 gauge wires and 1 switch" is 13.5 in^3, a 3 x 2 x 2-3/4 device box.
+    "N switches / receptacles / devices" counts device yokes.
 - **Eighth question sweep: Hourly to Salary.** "What is my hourly rate if i want to make 100000 a
   year" asked for values: the words "hourly rate" competed with the salary for the number. Now
   "hourly rate" asked about is the answer, not a box. "18 dollars an hour per year", "$25 an hour salary"

@@ -88,7 +88,6 @@ export const BESPOKE_OUTPUT_LABELS = {
   "box-culvert-headwater": {"governing_hw_ft":"Governing headwater HW","control":"Control","inlet_hw_ft":"Inlet control HW","outlet_hw_ft":"Outlet control HW","note":"Note"},
   "box-culvert-inlet-control": {"hw_ft":"Headwater HW (inlet control)","hw_over_d":"HW / D (rise)","regime":"Flow regime","form":"Critical depth dc","note":"Note"},
   "box-culvert-outlet-control": {"hw_ft":"Headwater HW (outlet control)","head_loss_ft":"Total head loss H","v_fps":"Full-barrel velocity","ho_ft":"Outlet head ho","note":"Note"},
-  "box-fill": {"pass":"Result"},
   "braking-distance": {"braking_distance_ft":"Braking distance","reaction_distance_ft":"Reaction distance","total_distance_ft":"Total stopping distance"},
   "branch-circuit-wire-footage": {"total_ft":"Total conductor footage","rolls_bought":"Rolls to buy"},
   "branch-reinforcement": {"a_required_in2":"Area required (replacement)","a_available_in2":"Area available (run + branch)","large_branch":"Verdict"},

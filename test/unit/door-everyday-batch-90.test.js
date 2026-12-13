@@ -679,3 +679,17 @@ test("hourly to salary reads each side once", async () => {
     assert.deepEqual([r.status, r.id, Object.keys(r.inputs), r.inputs[key]], ["OK", "hourly-to-salary", [key], v], q);
   }
 });
+
+// 2026-12-13 ninth sweep: kVA has a unit, a voltage before "phase", box sizing.
+test("kVA at a stated voltage, and the box for some wires and a switch", async () => {
+  const a = await answerQuery({ query: "amps for 5000 watts at 208 single phase" });
+  assert.equal(a.inputs.volts, 208); // answered at the 240 V default before
+  assert.ok(Math.abs(a.result.amps - 24.04) < 0.01);
+  const k = await answerQuery({ query: "amps for 75 kva at 480 3 phase" });
+  assert.deepEqual([k.inputs.kva, k.inputs.volts, k.inputs.phase], [75, 480, "three"]);
+  assert.ok(Math.abs(k.result.amps - 90.21) < 0.01);
+  const b = await answerQuery({ query: "what size box for 4 12 gauge wires and 1 switch" });
+  assert.deepEqual([b.status, b.id, b.inputs.devices, b.result.fill_in3], ["OK", "box-fill", 1, 13.5]);
+  // A box the question names is asked for, never sized around.
+  assert.equal((await answerQuery({ query: "box fill for a 4x4 box with 6 #12 wires" })).status, "MISSING_INPUTS");
+});

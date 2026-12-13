@@ -9,12 +9,12 @@
     {
       "file": "aliases.json",
       "name": "Search aliases master (authoring source; runtime loads the per-group aliases-<letter>.json shards)",
-      "gzip_size_bytes": 350762
+      "gzip_size_bytes": 350803
     },
     {
       "file": "aliases-a.json",
       "name": "Search aliases, group A runtime shard (generated from aliases.json)",
-      "gzip_size_bytes": 43362
+      "gzip_size_bytes": 43395
     },
     {
       "file": "aliases-b.json",
@@ -128,8 +128,8 @@
     }
   ],
   "hashes": {
-    "aliases.json": "6001dbcf3ebd682c89148f91de5a07e14823e34c6df4a09883f169f9d71aaa42",
-    "aliases-a.json": "06841510797970a349228e91661e110a804c378654070081662c7ba8e75e91dd",
+    "aliases.json": "0c9707b527f68120d28417c8913571ecd519bdc688c11f39043d264f9da5be4e",
+    "aliases-a.json": "30958a8c6691c1cc3e3fd3600747a96502e6aea3505327181e69ced1cf8b4f45",
     "aliases-b.json": "c49bd64246afacd070936bb46dfbe25504256560b8a99b9cdeca94433165b95c",
     "aliases-c.json": "55643473854f9ae7dc3ac120a217d1968944a28cb1dfce6c3ccae6b68d171978",
     "aliases-d.json": "f2001b65dfa8a9912146b8137c39c10e69fb1b866572bd177596e7bfb8ef9b51",

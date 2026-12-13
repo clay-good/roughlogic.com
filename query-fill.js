@@ -809,7 +809,14 @@ export function queryFill(query, rows, opts) {
   // "with 6 #12 and a device": one device yoke (2026-12-13: the fill was
   // checked with none).
   const devRow = numberRows.find((r) => r.d === "devices" && /device/i.test(r.l || ""));
-  if (devRow) query = String(query).replace(/\b(?:a|an|one|single)\s+(?:device|receptacle|switch|outlet|gfci|duplex)\b/gi, `, ${devRow.l} 1,`);
+  // "what size box for ...": no box yet, so the fill sizes one (a 0 volume;
+  // 2026-12-13). A box the question names ("a 4x4 box") is still asked for.
+  const boxVolRow = numberRows.find((r) => r.d === "box_volume_in3");
+  if (boxVolRow && /\b(?:what\s+size|how\s+big|how\s+large|minimum|smallest|which)\s+(?:(?:electrical|junction|device|outlet|switch)\s+)?box\b/i.test(String(query)))
+    query = String(query) + `, ${boxVolRow.l} 0,`;
+  if (devRow) query = String(query).replace(/\b(?:a|an|one|single)\s+(?:device|receptacle|switch|outlet|gfci|duplex)\b/gi, `, ${devRow.l} 1,`)
+    // "and 1 switch", "2 receptacles": each device yoke (2026-12-13).
+    .replace(/\b(\d{1,2})\s+(?:devices?|receptacles?|switch(?:es)?|outlets?|gfcis?|duplex(?:es)?|dimmers?)\b/gi, (m, n) => `, ${devRow.l} ${n},`);
   // A standard box by its size, "4 x 1-1/2 square box" (NEC Table 314.16(A)).
   const boxSel = selectRows.find((r) => r.d === "standard_box" && r.o.includes("square_4x1.5"));
   if (boxSel) {
@@ -1265,6 +1272,11 @@ export function queryFill(query, rows, opts) {
   // "a 30 square roof" is 3,000 sq ft of roof (a roofing square is 100 sq ft).
   const roofAreaRow = numberRows.find((r) => r.d === "roof_area_ft2");
   if (roofAreaRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)[\s-]*squares?\s+(?:of\s+)?(?:roof|roofing|shingles?)\b/i, (m, n) => `, ${roofAreaRow.l} ${+(n * 100).toFixed(2)} sq ft,`);
+  // "at 208 single phase": a standard service voltage written before the
+  // phase is that voltage (2026-12-13: amps-watts-kva left it unread and
+  // answered at its 240 V default).
+  if (numberRows.some((r) => rowUnit(r) === "v")) query = String(query).replace(
+    /\b(110|115|120|125|200|208|220|230|240|277|347|380|400|415|440|460|480|575|600)\s+(?=(?:single|three|one|1|3)[\s-]*(?:phase|ph)\b)/gi, "$1 volts ");
   // "with 4 people" is the household's occupants (2026-12-13: septic asked).
   const occRow = numberRows.find((r) => !rowUnit(r) && /\b(?:occupants|residents|persons)\b/i.test(r.l || ""));
   if (occRow) query = String(query).replace(/\b(\d{1,3})\s+(?:people|persons?|occupants|residents|household\s+members)\b/gi, (m, n) => `, ${occRow.l} ${n},`);

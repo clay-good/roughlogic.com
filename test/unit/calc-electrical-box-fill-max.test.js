@@ -26,3 +26,15 @@ test("spec-v2069: a flat count checks the same fill as the list", () => {
   assert.match(computeBoxFill({ box_volume_in3: 22.5 }).error, /conductor AWG/);
   assert.equal(computeBoxFill({ box_volume_in3: 1, largest_awg_for_clamp_and_device: "6" }).max_conductors, 0);
 });
+
+// 2026-12-13: with no box, the fill is the smallest box allowed (NEC 314.16(B)).
+test("box fill: a blank box with a conductor count sizes the box", () => {
+  const r = computeBoxFill({ count: 4, largest_awg_for_clamp_and_device: "12", devices: 1 });
+  assert.equal(r.fill_in3, 4 * 2.25 + 2 * 2.25);
+  assert.equal(r.box_volume_in3, null);
+  assert.equal(r.pass, null);
+  assert.match(r.note, /13\.50 in\^3/);
+  assert.match(r.note, /\(14 in\^3\)/); // 3 x 2 x 2-3/4 device box, Table 314.16(A)
+  // The most-that-fit question still needs a box.
+  assert.match(computeBoxFill({ largest_awg_for_clamp_and_device: "12" }).error, /Box volume/);
+});
