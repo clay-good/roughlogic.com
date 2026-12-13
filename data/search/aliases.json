@@ -12369,6 +12369,26 @@
    "kind": "question"
   },
   {
+   "term": "range of a truck with",
+   "target": "fuel-range",
+   "kind": "question"
+  },
+  {
+   "term": "range of a car with",
+   "target": "fuel-range",
+   "kind": "question"
+  },
+  {
+   "term": "what size hole can a",
+   "target": "punch-capacity",
+   "kind": "question"
+  },
+  {
+   "term": "temperature rise can a",
+   "target": "tankless-gpm",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

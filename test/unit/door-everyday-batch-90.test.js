@@ -171,3 +171,28 @@ test("electrical burial depth, solar size and lumens reach their tiles; a gas li
   assert.equal(Number(pv.inputs.target_annual_kwh), 12000);
   assert.equal((await answerQuery({ query: "how many lumens for a 10x12 kitchen" })).id, "lumen-method");
 });
+
+// Solve-for wording (2026-12-12): a question names its unknown, and an
+// unread one leaves the default mode computing something else.
+test("solve-for questions pick their mode", async () => {
+  // A truck's range was answered by hose-fill-time (filling a 30 gal tank).
+  const range = await answerQuery({ query: "what is the range of a truck with a 30 gallon tank at 18 mpg" });
+  assert.equal(range.id, "fuel-range");
+  assert.equal(range.inputs.solve_for, "range");
+  // "maximum loan" is maxloan, and the 10 percent debt yield its target.
+  const dy = await answerQuery({ query: "what is the maximum loan for a 10 percent debt yield on 100000 noi" });
+  assert.equal(dy.status, "OK");
+  assert.equal(dy.inputs.mode, "maxloan");
+  assert.equal(Number(dy.inputs.noi), 100000);
+  // A valve's Cv is not its pressure drop, and "pressure drop across" solves for dp.
+  const dp = await answerQuery({ query: "what is the pressure drop across a valve with cv 20 at 40 gpm" });
+  assert.equal(dp.inputs.solve_for, "dp");
+  assert.equal(dp.inputs.dp_psi, undefined);
+  // "what size hole" solves for the diameter; "1/4 inch plate" is the thickness.
+  const punch = await answerQuery({ query: "what size hole can a 60 ton punch make in 1/4 inch plate" });
+  assert.equal(punch.inputs.solve_for, "diameter");
+  assert.equal(Number(punch.inputs.thickness_in), 0.25);
+  assert.equal(punch.inputs.diameter_in, undefined);
+  assert.equal((await answerQuery({ query: "what temperature rise can a 199 kbtu tankless give at 5 gpm" })).inputs.solve_for, "dt");
+  assert.equal((await answerQuery({ query: "what is the minimum radius for a 60 mph curve with 6 percent superelevation" })).inputs.mode, "rmin");
+});

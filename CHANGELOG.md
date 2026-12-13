@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Solve-for questions pick what they ask for.** "What is the range of a truck with a 30
+  gallon tank at 18 mpg" was answered as the time to fill a 30 gallon tank with a hose; it now
+  reaches the fuel range calculator and answers 540 miles (a blank load factor is its 1.0, not a refusal). "Maximum loan for a 10 percent debt yield on 100000 NOI"
+  answers $1,000,000. A valve's Cv no longer lands in its pressure-drop box, and "pressure drop
+  across" solves for the drop. "What size hole can a 60 ton punch make in 1/4 inch plate" solves
+  for the hole with the plate as its thickness. "Minimum radius" and "what temperature rise"
+  choose their modes too.
 - **A dropdown choice written in full is the one selected.** "Installed ducts inside
   conditioned space" selected plain "installed", "double braided nylon" plain nylon rope, "plain
   and ground" spring ends plain ends, and "max flow for a velocity" the velocity mode: a shorter

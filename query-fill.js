@@ -702,6 +702,32 @@ export function queryFill(query, rows, opts) {
   if (selectRows.some((r) => r.o.includes("installed-inside"))) {
     query = String(query).replace(/\b(?:entirely\s+)?in(?:side)?\s+(?:the\s+)?conditioned\s+space\b/gi, "inside conditioned space");
   }
+  // A valve question names what it solves for: "what is the pressure drop
+  // across a valve with cv 20" put the Cv in the pressure-drop box and chose
+  // "solve for Cv" (2026-12-12).
+  if (numberRows.some((r) => r.d === "cv") && selectRows.some((r) => r.o.includes("cv") && r.o.includes("dp"))) {
+    query = String(query)
+      .replace(/\b(?:what\s+is\s+the\s+|find\s+the\s+)?pressure\s+(?:drop|loss)\s+(?:across|through|of|for)\b/gi, "solve for dp, across")
+      .replace(/\bwhat\s+(?:is\s+the\s+)?flow\s+(?:through|across|of|for)\b/gi, "solve for flow, through")
+      .replace(/\bwhat\s+(?:size\s+)?cv\b(?!\s*\d)/gi, "solve for cv");
+  }
+  // "maximum loan" / "minimum radius" name the solve-for options maxloan / rmin.
+  if (selectRows.some((r) => r.o.includes("maxloan"))) {
+    // "a 10 percent debt yield" is the target, not the "yield" mode; "noi" is the income.
+    query = String(query).replace(/\b(?:max(?:imum)?)\s+loan\b/gi, "maxloan")
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:%|percent)\s+debt\s+yield\b/gi, "target debt yield $1 percent")
+      .replace(/\bnoi\b/gi, "net operating income");
+  }
+  // "what temperature rise can a tankless give" solves for the rise (dt).
+  if (selectRows.some((r) => r.o.includes("dt") && r.o.includes("kbtu"))) {
+    query = String(query).replace(/\bwhat\s+(?:temperature|temp)\s+rise\b|\b(?:temperature|temp)\s+rise\s+(?=can\b)/gi, "solve for dt, ");
+  }
+  // "what size hole can a punch make" solves for the diameter; "1/4 inch plate" is the thickness.
+  if (selectRows.some((r) => r.o.includes("diameter") && r.o.includes("thickness")) && numberRows.some((r) => r.d === "thickness_in")) {
+    query = String(query).replace(/\b(?:what\s+size|largest|biggest|max(?:imum)?)\s+hole\b/gi, "diameter hole")
+      .replace(/\b(\d+\/\d+|\d*\.\d+|\d+)\s*(?:inch|in\b|")?\s*(?:thick\s+)?(?=(?:steel\s+|mild\s+)?(?:plate|sheet|material)\b)/gi, "Material thickness $1 in ");
+  }
+  if (selectRows.some((r) => r.o.includes("rmin"))) query = String(query).replace(/\b(?:min(?:imum)?)\s+(?:curve\s+)?radius\b/gi, "rmin");
   // A refrigerant is spelled as its dropdown spells it (R_410A, R-410A).
   const refrig = selectRows.find((r) => r.o.some((v) => /^r[-_]?410a$/i.test(v)));
   if (refrig) {

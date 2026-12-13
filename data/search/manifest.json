@@ -9,7 +9,7 @@
     {
       "file": "aliases.json",
       "name": "Search aliases master (authoring source; runtime loads the per-group aliases-<letter>.json shards)",
-      "gzip_size_bytes": 348953
+      "gzip_size_bytes": 349014
     },
     {
       "file": "aliases-a.json",
@@ -19,7 +19,7 @@
     {
       "file": "aliases-b.json",
       "name": "Search aliases, group B runtime shard (generated from aliases.json)",
-      "gzip_size_bytes": 25681
+      "gzip_size_bytes": 25696
     },
     {
       "file": "aliases-c.json",
@@ -44,7 +44,7 @@
     {
       "file": "aliases-g.json",
       "name": "Search aliases, group G runtime shard (generated from aliases.json)",
-      "gzip_size_bytes": 20574
+      "gzip_size_bytes": 20585
     },
     {
       "file": "aliases-h.json",
@@ -59,7 +59,7 @@
     {
       "file": "aliases-k.json",
       "name": "Search aliases, group K runtime shard (generated from aliases.json)",
-      "gzip_size_bytes": 23420
+      "gzip_size_bytes": 23436
     },
     {
       "file": "aliases-l.json",
@@ -128,17 +128,17 @@
     }
   ],
   "hashes": {
-    "aliases.json": "096e7328e6ff6df01010080a92c808d7ec081538259e274281d8e209f3b962b6",
+    "aliases.json": "d1a5d076e6d17f70242035a684662d3634cb0448ae522864418501155cb67265",
     "aliases-a.json": "d225a7f78ffd600f32044a7399755d4965424822fd625e62d8723dc6cf941083",
-    "aliases-b.json": "b03f51dcb86e352b0cabc7649e178afda1dbc744f325486026687f7ac4e73522",
+    "aliases-b.json": "8c841a89c3dc0be4de6bb703727ac6ce98d3d883432ac261919f1ca56d6c55b0",
     "aliases-c.json": "a7f6494e4798d8fbe2ad329f508f222b9cd9394285de223d380c243be3763999",
     "aliases-d.json": "f2001b65dfa8a9912146b8137c39c10e69fb1b866572bd177596e7bfb8ef9b51",
     "aliases-e.json": "4a6aa26117663c29d5ed689cb11e4b6c468ba7add5b5bb48ab9c5daa4729a9f4",
     "aliases-f.json": "05933080d02e2a55b4eec777b15be4ad08811d6d9ed6675600eeb44b4e0da921",
-    "aliases-g.json": "8328988cf0291d70b1ac9e20a6853762c50b95670638cc6eab84ef2abd5141b9",
+    "aliases-g.json": "d02db2f033a9db40ee7667c7f927af9d04b78fa1b28d7dc0bf99312758474e47",
     "aliases-h.json": "524289408a182bcf2c84dc9c2a279946a114495d11410e363cfd891e6844d812",
     "aliases-j.json": "005afbcf34e16d03581245e4d4698449a256ad444dd1a3f9ed8e29c9a0e85273",
-    "aliases-k.json": "8153b05afc9105938a8023247353030cfe861eb3b54308b0c1f7d40486d21386",
+    "aliases-k.json": "d90b082950d1582e513090b796a2bfe0013bb672b5ed8cc04503e83fe2f94924",
     "aliases-l.json": "a7ad447f04795a33878ba2d1b3f6f39eab5c6d5c5179dc0bd6cd4f9aed692b25",
     "aliases-m.json": "b2e3beb18c4ea931d66c1bc523f94b14f4df41b3a7bdde908725c255a4e52c7a",
     "aliases-n.json": "8956a9debd6bb5b01ab27e7b8291c5ff0c292fdbca8308e71898fec257e34bf2",

@@ -289,6 +289,7 @@ export function computeFuelRange({ fuel = "gasoline_E10", tank_gal = 0, mpg = 0,
   if (arguments[0]?.solve_for !== undefined && !["range", "mpg", "tank"].includes(arguments[0].solve_for)) return { error: "Solve for must be range, mpg or tank." };
   const p = FUEL_PROPERTIES[fuel];
   if (!p) return { error: "Unknown fuel." };
+  if (load_factor == null) load_factor = 1.0; // a blank box is the shown 1.0, not a refusal
   if (!(load_factor > 0 && load_factor <= 1.5)) return { error: "Load factor must be 0-1.5." };
   // v23 EN.13: solve-for-MPG / solve-for-tank inverses from a known range.
   // The inverse resolves the missing term, then the default computation
