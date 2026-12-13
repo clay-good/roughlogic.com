@@ -13564,6 +13564,26 @@
    "kind": "question"
   },
   {
+   "term": "gallons of stain",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "gallon of primer cover",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "gallon of paint cover",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
+   "term": "gallon of stain cover",
+   "target": "paint-coverage",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

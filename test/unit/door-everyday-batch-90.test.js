@@ -1168,3 +1168,12 @@ test("a 4x4 post 8 feet tall is 96 in unbraced", async () => {
   assert.deepEqual([c.b_in, c.d_in, c.le_in], ["3.5", "3.5", "96"]);
   assert.equal(queryFill("a beam 8 feet tall", T["steel-beam-ltb"]).filled.lb_ft, undefined);
 });
+
+// 2026-12-13: stain and primer phrasings reach paint coverage.
+test("gallons of stain for a deck reaches paint coverage", async () => {
+  const s = await answerQuery({ query: "how many gallons of stain for 400 sq ft of deck" });
+  assert.equal(s.id, "paint-coverage");
+  assert.equal(s.inputs.area_ft2, 400);
+  const p = await answerQuery({ query: "how many square feet does a gallon of primer cover" });
+  assert.equal(p.id, "paint-coverage");
+});

@@ -6,6 +6,9 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Stain and primer questions reach paint coverage.** "How many gallons of stain for 400 sq ft of
+  deck" and "how many square feet does a gallon of primer cover" matched no calculator. They now
+  go to paint coverage.
 - **A post's height is its unbraced length.** "A 4x4 post 8 feet tall" left the wood column
   calculator's unbraced length empty. It now fills 96 in. This applies only on column calculators
   whose box is labeled "Unbraced length" and that have no moment or bending box. A beam's
