@@ -14,6 +14,10 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
     or capacity factor, derate, light-loss factor or duty-cycle box as N/100. That covers 197
     boxes, each checked against its worked example, which is between 0 and 1 for all of them.
     Excluded: boxes whose own label says %, a mi/kWh efficiency, and map-scale denominators.
+  - The reverse: a bare 0.85 typed for an efficiency, utilization, derate or duty-cycle box in
+    PERCENT is 85%, not 0.85%. Twelve such calculators answered from 0.85% (battery charge
+    time, firewood stove efficiency, cattle utilization, weld duty cycle and others), and 42
+    refused. All 54 now read 85.
   - **Off-grid battery:** "10 kwh a day" filled a 10 Wh daily load; it now fills 10,000 Wh.
     "48 v" picks the system voltage, where it had become the round-trip efficiency. "90% round
     trip efficiency", "80% depth of discharge" and "2 days autonomy" now fill their boxes.

@@ -853,3 +853,14 @@ test("a percent fills a fraction box as a fraction", async () => {
   // ...but never a mi/kWh efficiency or a map-scale denominator.
   assert.equal(queryFill("Vehicle efficiency at the battery 80%", T["ev-range-per-hour"]).filled.vehicle_efficiency_mi_per_kwh, "80");
 });
+
+// 2026-12-13 reverse lens: a bare fraction into an efficiency PERCENT box is x100.
+test("efficiency 0.85 fills an efficiency percent box as 85", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync("data/fields")) { if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync("data/fields/" + f)).tiles); }
+  assert.equal(queryFill("battery charge time 100 ah charger 10 amps efficiency 0.85", T["battery-charge-time"]).filled.efficiency_pct, "85"); // was 0.85%
+  assert.equal(queryFill("battery charge time efficiency 85%", T["battery-charge-time"]).filled.efficiency_pct, "85");
+  assert.equal(queryFill("cattle stocking utilization 0.4", T["cattle-stocking-rate"]).filled.utilization_pct, "40");
+});

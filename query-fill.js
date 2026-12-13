@@ -519,6 +519,11 @@ function valueFor(qty, row, text, labelWords) {
   // fraction boxes answered from 80 without a word, 337 more refused).
   if (!fieldUnit && qtyUnit === "pct" && FRACTION_BOX.test(String(row.l || "")) && !/%|percent|\bpct\b|denominator|\/\s*kwh|\bmi\b/i.test(String(row.l || "")) && !/_per_|denominator|kwh/i.test(row.d))
     return String(Number((qty.value / 100).toPrecision(12)));
+  // ...and the reverse: a bare 0.9 into an efficiency PERCENT is 90%, not
+  // 0.9% (2026-12-13: 12 such boxes answered from 0.9%, 42 refused).
+  if (fieldUnit === "pct" && !raw && qty.value > 0 && qty.value <= 1 &&
+      /\b(efficiency|eff|power factor|utilization|load factor|demand factor|derate|light-loss|duty cycle|capacity factor)\b/i.test(String(row.l || "") + " " + row.d.replace(/_/g, " ")))
+    return String(Number((qty.value * 100).toPrecision(12)));
   // Neither side declares a unit, or only one does: a plain number. Allowed,
   // but it never wins on its own -- see the phases below.
   if (!fieldUnit || !qtyUnit) return String(qty.value);
