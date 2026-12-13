@@ -31,6 +31,7 @@ const UNIT_WORDS = [
   ["volume", "mL", ["ml", "milliliter", "milliliters", "millilitre", "millilitres"]],
   ["volume", "m^3", ["m3", "cubic meter", "cubic meters", "cubic metre", "cubic metres"]],
   ["volume", "ft^3", ["ft3", "cu ft", "cubic foot", "cubic feet"]],
+  ["volume", "yd^3", ["yd3", "cu yd", "cubic yard", "cubic yards"]],
   ["volume", "in^3", ["in3", "cu in", "cubic inch", "cubic inches"]],
   ["volume", "gal_us", ["gal", "gallon", "gallons", "us gallon", "us gallons"]],
   ["volume", "gal_uk", ["imperial gallon", "imperial gallons", "uk gallon", "uk gallons"]],
@@ -136,6 +137,12 @@ export function parseConversion(query) {
     .replace(/\s+(?:please|pls)$/, "")
     // "a 2 ton ac" is 2 tons of cooling (2026-12-13).
     .replace(/\b(?:an?\s+)?(\d+(?:\.\d+)?)[\s-]*tons?\s+(?:ac|a\/c|air\s+conditioners?|units?|systems?|heat\s+pumps?|condensers?|mini[\s-]?splits?)\b/g, "$1 tons")
+    // "a 40 yard dumpster", "a yard of mulch": a yard of material is a cubic yard.
+    .replace(/\b(?:(?:an?\s+)?(\d+(?:\.\d+)?)|an?|one)[\s-]*yards?\s+(?:dumpsters?|roll[\s-]?offs?|containers?|(?:of\s+)?(?:dirt|mulch|gravel|topsoil|soil|concrete|sand|fill))\b/g, (m, n) => `${n || 1} cubic yards`)
+    // "cubic feet in ..." asks how many.
+    .replace(/^(cubic\s+(?:feet|foot|yards?|inches|meters)|square\s+feet|gallons|liters)\s+(?=in\s)/, "how many $1 ")
+    // "the head pressure of 50 feet of water" is that head in psi.
+    .replace(/^(?:what\s+is\s+|whats\s+|what's\s+)?(?:the\s+)?(?:head\s+)?pressure\s+(?:of|at|from)\s+(\d+(?:\.\d+)?)\s*(?:feet|ft)\s+of\s+(?:water|head)$/, "$1 feet of water in psi")
     .replace(/\b(?:an?\s+)?(\d[\d,]*(?:\.\d+)?)\s*btus?\s+(?:ac|a\/c|air\s+conditioners?|units?|systems?|heat\s+pumps?|mini[\s-]?splits?)\b/g, "$1 btu")
     .replace(/\s+/g, " ")
     .trim();
@@ -152,7 +159,9 @@ export function parseConversion(query) {
     // btu" were NO_MATCH (2026-12-12); "tons to pounds" is still a mass.
     if (from.category !== to.category) {
       const asPower = (u, other) => (u.key === "btu" && other.category === "power" ? { category: "power", key: "btu_h" }
-        : u.key === "ton_short" && (other.category === "power" || other.key === "btu") ? { category: "power", key: "ton_refrigeration" } : u);
+        : u.key === "ton_short" && (other.category === "power" || other.key === "btu") ? { category: "power", key: "ton_refrigeration" }
+        // "ounces in 2 liters": an ounce beside a volume is a fluid ounce (2026-12-13).
+        : u.key === "oz" && other.category === "volume" ? { category: "volume", key: "fl_oz_us" } : u);
       for (let pass = 0; pass < 2; pass++) { const f = asPower(from, to); to = asPower(to, from); from = f; }
     }
     if (from.category !== to.category || from.key === to.key) return null;

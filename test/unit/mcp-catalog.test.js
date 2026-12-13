@@ -702,10 +702,12 @@ test("run_calculator: voltage-drop with an input left out is an error that names
   assert.ok(a.warnings.some((w) => w.rule === "missing" && w.key === "length_ft"));
   const noMaterial = { ...full }; delete noMaterial.material;
   const b = await run({ id: "voltage-drop", inputs: noMaterial });
-  // The tile names the problem itself since hardening slice 4 (it used to throw, and the door said "could not run").
-  assert.match(b.result.error, /could not run|Material must be/);
+  // A left-out material is the Copper the page's select opens on (2026-12-13;
+  // it refused before). Any other value still refuses.
   // A complete call is unchanged and carries no missing warning.
   const c = await run({ id: "voltage-drop", inputs: full });
+  assert.equal(b.result.drop_V, c.result.drop_V);
+  await assert.rejects(run({ id: "voltage-drop", inputs: { ...full, material: "gold" } }), /Allowed: "copper", "aluminum"/);
   assert.ok(Number.isFinite(c.result.drop_V));
   assert.ok(!c.warnings.some((w) => w.rule === "missing"));
 });

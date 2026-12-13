@@ -42,6 +42,7 @@ export const UNITS = {
       mL: { factor: 0.001 },
       "m^3": { factor: 1000 },
       "ft^3": { factor: 28.316846592 },
+      "yd^3": { factor: 764.554857984 }, // 27 ft^3, exact (2026-12-13)
       "in^3": { factor: 0.016387064 },
       gal_us: { factor: 3.785411784 },
       gal_uk: { factor: 4.54609 },

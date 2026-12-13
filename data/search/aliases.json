@@ -13249,6 +13249,26 @@
    "kind": "question"
   },
   {
+   "term": "how much gravel",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
+   "term": "how much crushed stone",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
+   "term": "how much gravel do i need",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
+   "term": "how much gravel for my driveway",
+   "target": "aggregate",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

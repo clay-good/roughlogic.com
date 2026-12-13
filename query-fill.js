@@ -1206,6 +1206,22 @@ export function queryFill(query, rows, opts) {
   // A joist's on-center spacing is its tributary width (Lumber Spans).
   const tribRow = numberRows.find((r) => r.d === "tributary_width_in");
   if (tribRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:"|in(?:ch(?:es)?)?\.?)?\s*(?:on\s+cent(?:er|re)|o\.?c\.?)(?![a-z])/gi, (m, n) => `, ${tribRow.l} ${n} in,`);
+  // "with 4 people" is the household's occupants (2026-12-13: septic asked).
+  const occRow = numberRows.find((r) => !rowUnit(r) && /\b(?:occupants|residents|persons)\b/i.test(r.l || ""));
+  if (occRow) query = String(query).replace(/\b(\d{1,3})\s+(?:people|persons?|occupants|residents|household\s+members)\b/gi, (m, n) => `, ${occRow.l} ${n},`);
+  // "50 feet long and 12 feet wide" is an area where the only box is one
+  // (2026-12-13: a driveway's gravel asked for its area).
+  const areaOnly = numberRows.filter((r) => rowUnit(r) === "ft2" && /\barea\b/i.test(r.l || ""));
+  if (areaOnly.length === 1 && !numberRows.some((r) => rowUnit(r) === "ft" && /\b(?:length|width|long|wide)\b/i.test(r.l || ""))) {
+    const U = "(?:ft|feet|foot|')";
+    query = String(query)
+      .replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*${U}\\s+long\\s*(?:,|and|by|x)?\\s*(\\d+(?:\\.\\d+)?)\\s*${U}\\s+wide\\b`, "gi"), (m, a, b) => `, ${areaOnly[0].l} ${+(a * b).toFixed(4)} sq ft,`)
+      .replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*${U}\\s+wide\\s*(?:,|and|by|x)?\\s*(\\d+(?:\\.\\d+)?)\\s*${U}\\s+long\\b`, "gi"), (m, a, b) => `, ${areaOnly[0].l} ${+(a * b).toFixed(4)} sq ft,`);
+  }
+  // "3 beds that are 10x4 each" is their total area (2026-12-13).
+  const areaRow = numberRows.find((r) => r.d === "area_ft2" && rowUnit(r) === "ft2");
+  if (areaRow) query = String(query).replace(/\b(\d{1,3})\s+(?:beds?|areas?|planters?|gardens?|sections?|islands?|rings?|spots?)\s+(?:that\s+are\s+|of\s+|measuring\s+|at\s+)?(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|')?\s+each\b/gi,
+    (m, n, a, b) => `, ${areaRow.l} ${+(n * a * b).toFixed(4)} sq ft,`);
   // "80000 a year", "$80k a year", "80000 salary" is the annual salary
   // (2026-12-13: hourly-to-salary read none of them).
   const salaryRow = numberRows.find((r) => r.d === "annual_salary");

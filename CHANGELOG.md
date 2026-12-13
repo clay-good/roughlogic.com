@@ -6,6 +6,17 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Fifth question sweep.** "Voltage drop on 12 awg 100 ft at 15 amps 120v" asked copper or
+  aluminum; a blank is now the Copper the page's select opens on. Also newly read:
+  - "with 4 people" as a septic tank's occupants.
+  - "3 beds that are 10x4 each" as 120 sq ft.
+  - "50 feet long and 12 feet wide" as the area where a tile has only an area box (a driveway's
+    gravel).
+  - "how much gravel" now routes to Aggregate.
+  
+  The unit converter gains cubic yards ("cubic feet in a 40 yard dumpster" is 1,080). "Ounces"
+  beside a volume is fluid ounces (2 liters is 67.6), and "the head pressure of 50 feet of water"
+  is 21.65 psi.
 - **Salaries, trusses and joist spans.** "What is 80000 a year hourly" and "$80k a year is how much
   an hour" now give $38.46 (Hourly to Salary read none of them). "How many trusses for a 30 ft
   garage" matched nothing; it now counts them at the 24 in on-center that trusses are laid out at

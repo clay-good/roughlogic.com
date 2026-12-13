@@ -616,3 +616,18 @@ test("a salary a year, trusses at 24 in, and a joist span's on-center spacing", 
   const j = await answerQuery({ query: "how far can a 2x8 joist span at 16 inches on center" });
   assert.deepEqual([j.id, j.inputs.tributary_width_in, j.inputs.nominal_size], ["lumber-spans", "16", "2x8"]);
 });
+
+// 2026-12-13 fifth sweep: copper by default, occupants, beds each, cubic yards.
+test("voltage drop on copper, septic occupants, beds each, yards and ounces", async () => {
+  const v = await answerQuery({ query: "whats the voltage drop on 12 awg 100 ft at 15 amps 120v" });
+  assert.deepEqual([v.status, v.id], ["OK", "voltage-drop"]);
+  assert.equal((await answerQuery({ query: "voltage drop 6 awg aluminum 200 ft 50 amps 240v" })).inputs.material, "aluminum");
+  assert.equal((await answerQuery({ query: "we have a 1500 gallon septic how often to pump with 4 people" })).inputs.people, 4);
+  assert.equal((await answerQuery({ query: "how much mulch do i need for 3 beds that are 10x4 each 3 inches deep" })).inputs.area_ft2, 120);
+  assert.equal((await answerQuery({ query: "my driveway is 50 feet long and 12 feet wide how much gravel 4 inches deep" })).inputs.area_ft2, 600);
+  assert.equal((await answerQuery({ query: "cubic feet in a 40 yard dumpster" })).result.value, 1080);
+  assert.equal((await answerQuery({ query: "how many cubic feet in a yard of mulch" })).result.value, 27);
+  assert.equal((await answerQuery({ query: "how many ounces in 2 liters" })).inputs.to, "fl_oz_us");
+  assert.equal((await answerQuery({ query: "how many ounces in a pound" })).result.value, 16);
+  assert.ok(Math.abs((await answerQuery({ query: "what is the head pressure of 50 feet of water" })).result.value - 21.6547) < 1e-3);
+});

@@ -137,8 +137,11 @@ export const wireAmpacityExample = {
 // --- Utility 3: Voltage Drop ---
 
 // dims: in { phase: dimensionless, material: dimensionless, awg: dimensionless, length_ft: L, current_A: I, source_voltage_V: M L^2 T^-3 I^-1 } out: { drop_V: M L^2 T^-3 I^-1, voltage_at_load_V: M L^2 T^-3 I^-1, percent: dimensionless }
-export function computeVoltageDrop({ phase = "single", material, awg, length_ft, current_A, source_voltage_V }) {
+export function computeVoltageDrop({ phase = "single", material = "copper", awg, length_ft, current_A, source_voltage_V }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
+  // The page's Material select opens on Copper; a blank from the door is that
+  // (2026-12-13: "voltage drop on 12 awg 100 ft at 15 amps" asked for it).
+  if (material === null || material === "") material = "copper";
   // A negative length or current makes the drop negative, and the flag ladder
   // below compares a SIGNED percent, so -9.88% reads as "within advisory
   // (<=3%)" -- a pass stated on a run that is nothing of the kind. Measured
