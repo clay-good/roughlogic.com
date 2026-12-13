@@ -742,6 +742,17 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:%|percent)\s+(?:gross\s+)?(margin|markup)\b|\b(margin|markup)\s+(?:of\s+|is\s+)?(\d+(?:\.\d+)?)\s*(?:%|percent)/gi,
       (m, a, w1, w2, b) => `, ${box(w1 || w2)} ${a || b},`);
   }
+  // "1 lb of nitrogen per 1000 sq ft" is the nitrogen rate, not a 1000%
+  // nitrogen fertilizer (2026-12-13).
+  const nRate = numberRows.find((r) => r.d === "n_lb_per_1000");
+  if (nRate) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\s+(?:of\s+)?(?:actual\s+)?(?:nitrogen|n)\s+(?:per|\/|a|every)\s*1,?000(?:\s*(?:sq\.?\s*ft|square\s+feet|sf|ft2))?/gi, (m, n) => `, ${nRate.l} ${n},`);
+  // "double time after 60 hours" is the threshold, never the hours worked
+  // (2026-12-13: it swapped with "50 hours").
+  const dtRow = numberRows.find((r) => r.d === "double_time_threshold_hr");
+  if (dtRow) query = String(query).replace(/\bdouble[\s-]*time\s+(?:after|over|past|beyond|starts?\s+at|at)\s+(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)?/gi, (m, n) => `, ${dtRow.l} ${n} hr,`);
+  // "for 30 years per month": the per month is what is asked (the payment),
+  // not the term's unit (2026-12-13).
+  if (numberRows.some((r) => ["mo", "yr"].includes(rowUnit(r)))) query = String(query).replace(/\b(\d+(?:\.\d+)?\s*(?:years?|yrs?))\s+(?:per|a|each)\s+month\b/gi, "$1,");
   // "3 #6 THHN", "4 number 10 wires", "4 4/0": a count of conductors of one
   // size (spec-v2066). The count goes to the conductor count, the size to AWG.
   const awgSel = selectRows.find((r) => r.d === "awg" && r.o.includes("12"));
@@ -1873,7 +1884,7 @@ export function queryFill(query, rows, opts) {
     {
       // The extractor hands back "per" as the unit of "3.50 per gallon".
       const said = /^per$/i.test(String(qty.unit || "")) ? text.slice(qty.end).match(/^\s+([a-z]+)\b/i)
-        : text.slice(qty.end).match(/^\s*per\s+([a-z]+)\b/i) || text.slice(qty.end).match(/^\s*an?\s+(hour|day|week|month|year)\b/i);
+        : text.slice(qty.end).match(/^\s*per\s+([a-z]+)\b/i) || text.slice(qty.end).match(/^\s*an?\s+(hour|day|week|month|year|gallon)\b/i);
       if (said) {
         const w = said[1].toLowerCase().replace(/s$/, "");
         // ...and "25 dollars an hour" names "Hourly rate" (2026-12-08).

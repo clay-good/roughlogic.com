@@ -517,3 +517,16 @@ test("markup for a margin, and solar panels for a monthly use", async () => {
   assert.deepEqual([pv.inputs.target_annual_kwh, pv.inputs.psh], [14400, 4.5]);
   assert.equal((await answerQuery({ query: "how many solar panels to make 900 kwh a month" })).inputs.target_annual_kwh, 10800);
 });
+
+// 2026-12-13: four everyday numbers that went to the wrong box or nowhere.
+test("hours worked, a nitrogen rate, a fuel price and a loan term land in their own boxes", async () => {
+  const ot = await answerQuery({ query: "how much overtime pay for 50 hours at 25 an hour" });
+  assert.deepEqual([ot.inputs.total_hours, ot.inputs.double_time_threshold_hr], [50, undefined]);
+  const dt = await answerQuery({ query: "overtime pay 70 hours at 30 an hour, double time over 60 hours" });
+  assert.deepEqual([dt.inputs.total_hours, dt.inputs.double_time_threshold_hr], [70, 60]);
+  const n = await answerQuery({ query: "how much fertilizer for 5000 sq ft lawn at 1 lb nitrogen per 1000" });
+  assert.equal(n.inputs.n_lb_per_1000, "1");
+  assert.equal(n.inputs.n_pct, undefined);
+  assert.equal((await answerQuery({ query: "how much does it cost to drive 300 miles at 25 mpg and 3.50 a gallon" })).inputs.fuel_price_per_gallon, 3.5);
+  assert.equal((await answerQuery({ query: "how much is a 250000 loan at 7 percent for 30 years per month" })).inputs.term_months, 360);
+});

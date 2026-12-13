@@ -1078,7 +1078,7 @@ export function renderMileageCost(inputRegion, outputRegion, citationEl) {
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
 export function renderOvertime(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: 40 hr regular; OT 1.5x to double-time threshold; double-time 2.0x beyond.";
-  const h = makeNumber("Total hours", "ot-h", { step: "any", min: "0" });
+  const h = makeNumber("Total hours (hr)", "ot-h", { step: "any", min: "0" });
   const r = makeNumber("Regular rate ($/hr)", "ot-r", { step: "any", min: "0" });
   const om = makeNumber("OT multiplier", "ot-om", { step: "any", min: "0", value: "1.5" });
   om.input.value = "1.5";

@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Four everyday numbers land in their own boxes.** "Overtime for 50 hours at 25 an hour" put
+  the 50 in the double-time threshold (the only box marked in hours); the Total hours box now
+  says "(hr)", and "double time after 60 hours" always names the threshold. "1 lb of nitrogen per
+  1000" filled Nitrogen % with 1000; it is now the nitrogen rate. "3.50 a gallon" reads as the fuel
+  price, and "for 30 years per month" keeps its 30-year term.
 - **Markup from a margin, and solar panels from a monthly use.** "What is the markup to get a 30
   percent margin" read nothing (the boxes are labeled with a % sign, which the question reader
   doesn't treat as a unit); it now answers 42.9%. "How many solar panels to make 900 kWh a month"
