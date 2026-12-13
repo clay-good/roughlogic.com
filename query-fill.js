@@ -574,6 +574,10 @@ const OPTION_PHRASES = [
 export function queryFill(query, rows, opts) {
   const empty = { filled: {}, missing: [], unmatched: [] };
   if (!Array.isArray(rows) || !rows.length) return empty;
+  // A plan in metres is the same plan in feet: "a 4m x 5m room" read only the
+  // 4 (as a length), and "a 6m x 4m slab" nothing (2026-12-13).
+  query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)?\s*(?:x|by|\u00d7)\s*(\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)\b(?!\s*(?:[23\u00b2\u00b3^]|squared|cubed))/gi,
+    (m, a, b) => `${+(a * 3.280839895).toFixed(6)} by ${+(b * 3.280839895).toFixed(6)} ft`);
   const valueNamed = new Set(); // solve-for option words that name a written number
   const presetSelect = {}; // a select a rewrite settled outright (key -> option)
   for (const [key, opt, re] of OPTION_PHRASES) {
@@ -1439,8 +1443,11 @@ export function queryFill(query, rows, opts) {
     if (rowUnit(r) !== "ft" || !lead || /\b(spacing|apart|interval|height|drop|depth)\b/i.test(r.l || "")) continue;
     if (numberRows.filter((o) => rowUnit(o) === "ft" && String(o.l || "").toLowerCase().startsWith(lead[1] + " ")).length !== 1) continue;
     query = String(query).replace(new RegExp(`\\b(\\d[\\d,]*(?:\\.\\d+)?)\\s*(?:ft|feet|foot|')\\s+(?:of\\s+)?${lead[1]}\\b(?!\\s+(?:post|posts|picket|pickets|rail|rails|panel|panels|height|high|tall)\\b)`, "i"),
-      // ...unless the phrase is inside a box's own label ("on a 62 ft chord").
-      (m, n) => (numberRows.some((o) => String(o.l || "").toLowerCase().includes(m.toLowerCase())) ? m : `${r.l} ${n} ft`));
+      // ...unless the phrase is inside a box's own label ("on a 62 ft chord"),
+      // or the length is a plan's second side: "a 13 by 16 ft room" is the
+      // whole room, not a 16 ft width (2026-12-13).
+      (m, n, off, str) => (numberRows.some((o) => String(o.l || "").toLowerCase().includes(m.toLowerCase())) ||
+        /\d\s*(?:by|x|\u00d7)\s*$/i.test(str.slice(0, off)) ? m : `${r.l} ${n} ft`));
     // "fence pickets for 50 feet": the fence named earlier, its one length
     // last (2026-12-08).
     const ftNums = String(query).match(/\b\d[\d,]*(?:\.\d+)?\s*(?:ft|feet|foot|')(?![a-z])/gi) || [];
@@ -1454,6 +1461,8 @@ export function queryFill(query, rows, opts) {
   // A ceiling AREA box does not block it; a ceiling HEIGHT box would.
   if (ftRow(/^wall height\b/i) && !numberRows.some((r) => /\bceiling\b/i.test(r.l || "") && rowUnit(r) === "ft")) {
     query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')\s+(?:high\s+)?ceilings?\b|\bceilings?\s+(?:height\s+)?(?:of\s+|is\s+|are\s+)?(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')/i, (m, a, b) => `wall height ${a || b} ft`);
+    // ...and in metres: "2.5m ceilings" (2026-12-13).
+    query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)\s+(?:high\s+)?ceilings?\b|\bceilings?\s+(?:height\s+)?(?:of\s+|is\s+|are\s+)?(\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)\b/i, (m, a, b) => `wall height ${+((a || b) * 3.280839895).toFixed(6)} ft`);
   }
   // "a pool 5 ft deep" names no shallow end: both ends are that depth
   // (2026-12-08: pool-volume asked for the shallow end).

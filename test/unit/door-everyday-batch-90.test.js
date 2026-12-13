@@ -784,3 +784,22 @@ test("thinset, rail fence and fertilizer grades read right", async () => {
   assert.deepEqual([d.status, d.inputs.p_pct, d.inputs.k_pct], ["OK", 0, 6]);
   assert.ok(Math.abs(d.result.product_lb - 41.6667) < 1e-3);
 });
+
+// 2026-12-13 metric sweep: plans in metres, metric tonnes, container volumes.
+test("metric plans, tonnes and container volumes read right", async () => {
+  const { canonicalUnit } = await import("../../field-units.js");
+  assert.equal(canonicalUnit("tonnes"), "tonne"); // was the 2,000-lb ton
+  assert.equal(canonicalUnit("square metres"), "m2");
+  assert.equal(canonicalUnit("cubic metres"), "m3");
+  const c = await answerQuery({ query: "how many cubic metres of concrete for a 6m x 4m slab 100mm thick" });
+  assert.equal(c.status, "OK");
+  assert.ok(Math.abs(c.result.cubic_feet / 35.3146667 - 2.4) < 1e-4); // 6 x 4 x 0.1 m
+  const p = await answerQuery({ query: "how much paint for a 4m x 5m room with 2.5m ceilings" });
+  assert.equal(p.status, "OK");
+  assert.ok(Math.abs(p.inputs.wall_height_ft - 8.2021) < 1e-3);
+  const r = await answerQuery({ query: "how much paint for a 13 by 16 ft room with 8 ft ceilings" });
+  assert.deepEqual([r.inputs.room_length_ft, r.inputs.room_width_ft], [13, 16]); // read 16 as the width only
+  const d = await answerQuery({ query: "how many litres in a 55 gallon drum" });
+  assert.equal(d.id, "unit-converter"); // gave the drum's weight
+  assert.ok(Math.abs(d.result.value - 208.198) < 1e-3);
+});

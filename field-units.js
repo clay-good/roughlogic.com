@@ -46,7 +46,7 @@ const UNIT_SPELLINGS = {
   in2: ["in²", "in2", "in^2", "sq in", "sqin", "square inches", "square inch"],
   ft2: ["ft²", "ft2", "ft^2", "sq ft", "sqft", "square feet", "square foot"],
   yd2: ["yd²", "yd2", "yd^2", "sq yd", "sqyd", "square yards"],
-  m2: ["m²", "m2", "m^2", "sq m", "square meters"],
+  m2: ["m²", "m2", "m^2", "sq m", "sqm", "sq. m", "square meters", "square meter", "square metres", "square metre", "sq metres", "sq meters"],
   // Since 2026-11-16 (with ft^2, ft^3, lbf, h, km, Hz, TPI, psia, fl oz and the
   // dotted "in. w.c."): 80 labels wrote one of these and so declared no unit.
   acre: ["acre", "acres"],
@@ -57,6 +57,8 @@ const UNIT_SPELLINGS = {
   ft3: ["ft³", "ft3", "ft^3", "cu ft", "cuft", "cubic feet", "cubic foot"],
   yd3: ["yd³", "yd3", "yd^3", "cu yd", "cubic yards"],
   cy: ["cy", "cubic yard", "cubic yards"],
+  // Metric volume (2026-12-13): "how many cubic metres of concrete" read nothing.
+  m3: ["m³", "m3", "m^3", "cu m", "cubic meters", "cubic meter", "cubic metres", "cubic metre"],
   gal: ["gal", "gallon", "gallons", "us gal", "us gallon", "us gallons", "galon", "galones"],
   l: ["l", "liter", "liters", "litre", "litres"],
   ml: ["ml", "milliliter", "milliliters"],
@@ -66,7 +68,10 @@ const UNIT_SPELLINGS = {
   kg: ["kg", "kilogram", "kilograms"],
   g: ["g", "gram", "grams"],
   oz: ["oz", "ounce", "ounces"],
-  ton: ["ton", "tons", "tonne", "tonnes"],
+  ton: ["ton", "tons", "short ton", "short tons"],
+  // A metric tonne is 1,000 kg (2,204.6 lb), not the 2,000-lb ton it was read
+  // as: "5 tonnes" filled a 5-ton box, 10% light (2026-12-13).
+  tonne: ["tonne", "tonnes", "metric ton", "metric tons"],
   kip: ["kip", "kips"],
   "kip-ft": ["kip-ft", "kipft"],
   "lb-ft": ["lb-ft", "ft-lb", "ftlb", "lbft"],
@@ -311,8 +316,8 @@ export function labelLead(label) {
 const UNIT_FAMILIES = {
   length: { in: 1, ft: 12, yd: 36, mi: 63360, mil: 0.001, micron: 0.0000393700787, mm: 0.0393700787, cm: 0.393700787, m: 39.3700787, km: 39370.0787 },
   area: { in2: 1, ft2: 144, yd2: 1296, m2: 1550.0031, acre: 6272640 },
-  volume: { in3: 1, ft3: 1728, yd3: 46656, cy: 46656, gal: 231, l: 61.0237441, ml: 0.0610237441, floz: 1.8046875 },
-  mass: { lb: 1, kg: 2.20462262, g: 0.00220462262, oz: 0.0625, ton: 2000, kip: 1000 },
+  volume: { in3: 1, ft3: 1728, yd3: 46656, cy: 46656, m3: 61023.7441, gal: 231, l: 61.0237441, ml: 0.0610237441, floz: 1.8046875 },
+  mass: { lb: 1, kg: 2.20462262, g: 0.00220462262, oz: 0.0625, ton: 2000, tonne: 2204.62262, kip: 1000 },
   pressure: { psi: 1, psig: 1, psf: 0.00694444444, ksi: 1000, kpa: 0.145037738, pa: 0.000145037738, ksf: 6.94444444, bar: 14.5037738, inwc: 0.0361272893, inhg: 0.491154077 },
   moment: { "lb-ft": 1, "kip-ft": 1000 },
   angle: { deg: 1 },

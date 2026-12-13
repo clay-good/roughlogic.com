@@ -144,6 +144,9 @@ export function parseConversion(query) {
     // "pressure at the bottom of a 30 ft tank", "head pressure from a 30 ft
     // tall tank": a full tank's water column, in psi (2026-12-13).
     .replace(/^(?:how\s+much\s+|what\s+is\s+|whats\s+|what's\s+)?(?:the\s+)?(?:water\s+|head\s+|static\s+)?pressure\s+(?:at\s+the\s+bottom\s+of|from|under)\s+(?:a|an|the)\s+(\d+(?:\.\d+)?)\s*(?:feet|foot|ft|')\s+(?:tall\s+|high\s+|deep\s+)?(?:water\s+)?(?:tank|tower|column|standpipe)$/, "$1 feet of water in psi")
+    // "how many litres in a 55 gallon drum": the container is its volume
+    // (2026-12-13: it went to the drum's weight).
+    .replace(/^(how\s+many\s+(?:liters?|litres?|quarts?|pints?|cups?|ounces|fl\s+oz|gallons?|cubic\s+(?:feet|foot|inches|meters?|metres?))\s+(?:are\s+)?in\s+)(?:an?\s+|one\s+)?(\d+(?:\.\d+)?)[\s-]*(gallons?|gal|liters?|litres?|quarts?)\s+(?:drums?|buckets?|tanks?|barrels?|jugs?|cans?|totes?|pails?|containers?|jerry\s+cans?)$/, "$1$2 $3")
     // "the head pressure of 50 feet of water" is that head in psi.
     .replace(/^(?:what\s+is\s+|whats\s+|what's\s+)?(?:the\s+)?(?:head\s+)?pressure\s+(?:of|at|from)\s+(\d+(?:\.\d+)?)\s*(?:feet|ft)\s+of\s+(?:water|head)$/, "$1 feet of water in psi")
     .replace(/\b(?:an?\s+)?(\d[\d,]*(?:\.\d+)?)\s*btus?\s+(?:ac|a\/c|air\s+conditioners?|units?|systems?|heat\s+pumps?|mini[\s-]?splits?)\b/g, "$1 btu")

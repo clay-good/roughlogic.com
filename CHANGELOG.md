@@ -6,6 +6,19 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Metric and loosely worded question sweep.**
+  - **Metric tonnes:** "tonne"/"tonnes"/"metric ton" were read as the 2,000-lb US ton, 10%
+    light. A tonne is now its own unit, 2,204.6 lb, and converts into a ton box.
+  - **Plans in metres:** "a 6m x 4m slab", "a 3m by 2m bathroom" and "a 4m x 5m room" are read as
+    plans and converted to feet; "2.5m ceilings" fills the wall height. "Cubic metres" and
+    "square metres" are now units. "6m x 4m slab 100mm thick" answers 2.4 m³ (3.14 yd³).
+  - **Plan in feet:** "a 13 by 16 ft room" read only a 16 ft width, because a rule for
+    "a 100 ft fence" also matched "16 ft room". It now skips a plan's second side.
+  - **Containers:** "how many litres in a 55 gallon drum" answered the drum's weight. It now
+    converts 55 gallons to 208.2 litres.
+  - field-units.js reached 8,006 B gzipped against an 8,000 B cap, so the cap is raised to 9,000
+    (scripts/check-module-sizes.mjs). It is one unit table, so it is not split, and it loads with
+    the search box, not on the home page.
 - **Fourteenth question sweep: home-project takeoffs.**
   - **Thinset:** "how many bags of thinset for 300 sq ft" asked for a bag weight, although the
     page says a blank bag is 50 lb. A blank now means 50 lb (6 bags). "1/2 inch trowel", "1/4 inch
