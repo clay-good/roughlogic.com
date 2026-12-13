@@ -126,7 +126,9 @@ const UNIT_SPELLINGS = {
   cfh: ["cfh", "scfh", "cubic feet per hour", "cubic foot per hour"],
   // flow
   gpm: ["gpm"],
-  gph: ["gph"],
+  // "gal per hour" in a label hid the unit, so "2 showers" filled a heater's
+  // recovery (2026-12-13).
+  gph: ["gph", "gal/hr", "gal/h", "gal per hour", "gallons per hour"],
   gpd: ["gpd"],
   cfm: ["cfm"],
   cfs: ["cfs"],

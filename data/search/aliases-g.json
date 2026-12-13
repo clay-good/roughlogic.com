@@ -256,6 +256,7 @@
     {"term":"an hour yearly","target":"hourly-to-salary","kind":"question"},
     {"term":"an hour per year","target":"hourly-to-salary","kind":"question"},
     {"term":"an hour a year","target":"hourly-to-salary","kind":"question"},
+    {"term":"what is my monthly payment on","target":"loan-payment","kind":"question"},
     {"term":"how long to pay off credit card","target":"debt-payoff-time","kind":"question"},
     {"term":"credit card payoff","target":"debt-payoff-time","kind":"question"},
     {"term":"how long to pay off debt","target":"debt-payoff-time","kind":"question"},

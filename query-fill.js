@@ -1286,6 +1286,22 @@ export function queryFill(query, rows, opts) {
   const zoneRow = numberRows.find((r) => r.d === "zone_gpm");
   if (zoneRow) query = String(query).replace(/\b(\d+)\s+(?:rotors?|heads?|sprinklers?|sprays?|nozzles?|emitters?)\s+(?:at|@|of|each\s+at|flowing)\s+(\d+(?:\.\d+)?)\s*gpm(?:\s+each)?\b/i,
     (m, n, g) => `, ${zoneRow.l} ${+(n * g).toFixed(4)} gpm,`);
+  // Gas by the gallon: "3.50 gas", "$3.50 gas", "gas at 3.50" (2026-12-13:
+  // the price went unread and the trip cost came back empty).
+  const gasRow = numberRows.find((r) => /^fuel_price/.test(r.d));
+  if (gasRow) query = String(query).replace(/\$?\s*(\d+(?:\.\d+)?)\s+(?:a\s+gallon\s+)?(?:gas|fuel|diesel|gasoline)\b|\b(?:gas|fuel|diesel|gasoline)\s+(?:at|is|costs?)\s+\$?\s*(\d+(?:\.\d+)?)/i,
+    (m, a, b) => `, ${gasRow.l} $${a || b},`);
+  // "sales tax on 1500" is the amount taxed (2026-12-13: read nothing).
+  const subRow = numberRows.find((r) => r.d === "subtotal");
+  if (subRow) query = String(query).replace(/\btax\s+(?:on|for)\s+(?:a\s+)?\$?\s*(\d[\d,]*(?:\.\d+)?)\b/i, (m, n) => `tax, ${subRow.l} $${n},`);
+  // MIG wire by its size: "0.035 mig", ".030 flux core", "035 wire"; and "on
+  // 1/4 inch steel" is the plate, not the wire (2026-12-13: read as wire
+  // feed speed 0.035 and wire diameter 0.25).
+  const wireRow = numberRows.find((r) => r.d === "wire_dia_in");
+  if (wireRow) {
+    query = String(query).replace(/(?:\bon|\bfor)?\s*\d+(?:\/\d+|\.\d+)?\s*(?:"|-?\s*in(?:ch)?\.?)?\s+(?:thick\s+)?(?:steel|plate|aluminum|stainless|metal|sheet)\b/gi, " ");
+    query = query.replace(/(?:^|\s)(0?\.0\d{2}|0\d{2})\s*(?:"|-?\s*in(?:ch)?\.?)?\s*(?:mig|wire|flux[\s-]?core|er70s-?6?|solid)\b/i, (m, n) => ` ${wireRow.l} ${n.startsWith(".") || n.startsWith("0.") ? n : "0." + n.slice(1)} in,`);
+  }
   // "at 30 footcandles" is the target illuminance (2026-12-13).
   const fcRow = numberRows.find((r) => r.d === "target_fc");
   if (fcRow) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:foot[\s-]?candles?|fc)\b/i, (m, n) => `, ${fcRow.l} ${n},`);

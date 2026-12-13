@@ -757,3 +757,17 @@ test("lumen method reads a warehouse plan, foot-candles, CU and LLF", async () =
   const h = await answerQuery({ query: "how many joist hangers for 20 joists" });
   assert.equal(h.inputs?.ends_per_joist, undefined); // 20 joists is not 20 hung ends per joist
 });
+
+// 2026-12-13 thirteenth sweep: shop, auto and money questions.
+test("showers, plate, gas price, taxed amount and a monthly payment read right", async () => {
+  const s = await answerQuery({ query: "what size tankless water heater for 2 showers" });
+  assert.equal(s.inputs?.recovery_gph, undefined); // 2 showers became a 2 gph recovery
+  const w = await answerQuery({ query: "what wire speed for 0.035 mig on 1/4 inch steel" });
+  assert.deepEqual([w.inputs?.wire_dia_in, w.inputs?.wfs_in_min], ["0.035", undefined]);
+  const g = await answerQuery({ query: "how much does it cost to drive 500 miles at 25 mpg and 3.50 gas" });
+  assert.deepEqual([g.status, g.result.fuel_cost], ["OK", 70]);
+  const t = await answerQuery({ query: "how much is 3 percent sales tax on 1500" });
+  assert.deepEqual([t.status, t.result.tax], ["OK", 45]);
+  const p = await answerQuery({ query: "what is my monthly payment on 300000 at 7 percent for 30 years" });
+  assert.deepEqual([p.id, Math.round(p.result.monthly_payment)], ["loan-payment", 1996]);
+});

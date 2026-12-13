@@ -6,6 +6,17 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Thirteenth question sweep: shop, auto, plumbing and money.**
+  - **Showers:** "what size tankless water heater for 2 showers" filled a 2 gal/hr heater
+    recovery. A label's "gal per hour" (and "gal/hr", "gallons per hour") now reads as gph, so a
+    count of showers no longer fits it.
+  - **MIG wire:** "0.035 mig on 1/4 inch steel" read a 0.035 wire feed speed and a 0.25 in wire.
+    The wire size now fills the wire diameter, and the plate thickness is dropped.
+  - **Trip cost:** "500 miles at 25 mpg and 3.50 gas" left the price unread, so no cost came back.
+    It now answers $70.
+  - **Sales tax:** "3 percent sales tax on 1500" left the amount unread. It now answers $45.
+  - **Monthly payment:** "what is my monthly payment on 300000 at 7 percent for 30 years" went to
+    the mortgage-points tile. It now answers $1,996 on the loan payment calculator.
 - **Twelfth question sweep: commercial trades.**
   - **Lumen method:** "how many lights for a 50x100 warehouse at 30 footcandles" put the 50 into
     the light-loss factor, a fraction no larger than 1. A building's plan now fills the floor area
