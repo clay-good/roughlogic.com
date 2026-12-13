@@ -221,6 +221,9 @@ export const materialCostExample = {
 export function computeMarkup({ cost, mode = "markup_percent", value }) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   // Mode defaults to the option the page's own select opens on (2026-12-08).
+  // A blank value is not 0: Number(null) is 0, and the agent door answered
+  // "margin on a 10000 job that cost 7000" with a 0% margin (2026-12-12).
+  if (value === null || value === undefined || String(value).trim() === "") return { error: "Enter the markup or margin percent, or the selling price." };
   value = Number(value);
   if (cost <= 0) return { error: "Cost must be positive." };
   if (mode === "markup_percent") {

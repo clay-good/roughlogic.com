@@ -2416,7 +2416,15 @@ export async function answerQuery({ query } = {}) {
   // comes back zero, empty or non-finite. "Breaker size for a 5000 watt heater
   // 240 volts" has no load current, and the calculator derives it from the
   // watts and volts it was given (2026-11-23).
-  const answers = (r) => r && !r.error && Object.values(r).every((v) => v !== null && v !== undefined && (typeof v !== "number" || (Number.isFinite(v) && v !== 0)));
+  // An output the tile's own worked example leaves null is optional, not a
+  // failure: markup-vs-margin's total_profit is null with no unit count, and
+  // "markup if i charge 150 and it costs 100" was refused for it (2026-12-12).
+  let exampleNull = new Set();
+  try {
+    const ex = await run({ id: top.id, inputs: {} });
+    if (ex && ex.usedExample && ex.result && !ex.result.error) exampleNull = new Set(Object.keys(ex.result).filter((k) => ex.result[k] === null));
+  } catch { /* no example: every output must answer */ }
+  const answers = (r) => r && !r.error && Object.entries(r).every(([k, v]) => (v === null && exampleNull.has(k)) || (v !== null && v !== undefined && (typeof v !== "number" || (Number.isFinite(v) && v !== 0))));
   const numericKey = (k) => rows.some((r) => r.d === k && (r.k === "number" || r.k === undefined));
   // What the trial said when it did not answer. A calculator that refuses in
   // its own words has told the agent more than the field index can: "Enter the

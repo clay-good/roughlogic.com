@@ -12279,6 +12279,31 @@
    "kind": "question"
   },
   {
+   "term": "how much drip edge for",
+   "target": "drip-edge-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "drip edge for a",
+   "target": "drip-edge-takeoff",
+   "kind": "question"
+  },
+  {
+   "term": "concrete for a fence post",
+   "target": "post-hole-concrete",
+   "kind": "question"
+  },
+  {
+   "term": "profit margin on a",
+   "target": "markup-vs-margin",
+   "kind": "question"
+  },
+  {
+   "term": "the margin on a",
+   "target": "markup-vs-margin",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

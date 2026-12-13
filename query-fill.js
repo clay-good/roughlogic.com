@@ -670,6 +670,25 @@ export function queryFill(query, rows, opts) {
       .replace(/\b(\d+\/\d+|\d*\.\d+|\d+)\s*(?:inch|in\b|")?\s*(?:thick\s+)?(?=(?:(?:steel|aluminum|aluminium|stainless|brass|copper|mild)\s+)?plate\b)/gi,
         (m, t) => `Thickness ${t} in `);
   }
+  // Money words (2026-12-12): "30 an hour" is the one wage/rate box, "i
+  // charge 150" the selling price, a "10000 job" its price; "sod pallets for
+  // 2000 sq ft" is the lawn, not the pallet size.
+  const one = (re) => { const m = numberRows.filter((r) => re.test(r.l || "")); return m.length === 1 ? m[0] : null; };
+  const wage = one(/\b(?:wage|regular rate|hourly rate|labor rate|billing rate)\b/i);
+  if (wage) query = String(query).replace(/\$?(\d+(?:\.\d+)?)\s*(?:(?:an|a|per)\s+hour|\/\s*(?:hr|hour)|hourly)\b/gi, (m, n) => `${wage.l} ${n}`);
+  const price = numberRows.find((r) => r.d === "price");
+  if (price) {
+    query = String(query).replace(/\b(?:charge|charging|sell(?:ing)?(?:\s+(?:it|them))?\s+for|bill(?:ing)?)\s+\$?(\d[\d,]*(?:\.\d+)?)/gi, (m, n) => `${price.l} ${n}`)
+      // A following noun claims its number ("10000 job" read as ten thousand
+      // jobs), so the box's name goes first and the noun goes.
+      .replace(/\$?(\d[\d,]*(?:\.\d+)?)\s+job\b/gi, (m, n) => `${price.l} ${n}`);
+    const cost = numberRows.find((r) => r.d === "cost");
+    if (cost) query = query.replace(/\$?(\d[\d,]*(?:\.\d+)?)\s+(?:in\s+)?costs?\b/gi, (m, n) => `${cost.l} ${n}`);
+  }
+  const lawn = numberRows.find((r) => r.d === "lawn_ft2");
+  if (lawn && numberRows.some((r) => r.d === "pallet_ft2")) {
+    query = String(query).replace(/\bpallets?\s+(?:of\s+sod\s+)?(?:for|to\s+cover)\s+(\d[\d,]*(?:\.\d+)?)/gi, (m, n) => `pallets for ${lawn.l} ${n}`);
+  }
   // An AISC shape names its weight: "W8x18" is 18 lb/ft (spec-v2059). Read
   // only on a tile that asks for that weight, so the depth is never a number.
   if (numberRows.some((r) => r.d === "nominal_lb_per_ft")) {

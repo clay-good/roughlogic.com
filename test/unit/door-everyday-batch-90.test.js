@@ -90,3 +90,37 @@ test("a 4x8 sheet of 1/4 plate is 48 by 96 inches, 1/4 inch thick", async () => 
   assert.equal(Number(r.inputs.length_in), 96);
   assert.equal(Number(r.inputs.thickness_in), 0.25);
 });
+
+// Contractor money questions (2026-12-12). "30 an hour" is the one wage/rate
+// box; "i charge 150" the selling price; a "10000 job" its price -- a
+// following noun had claimed the number as ten thousand jobs.
+test("money words fill the wage, the price and the cost", async () => {
+  const a = await answerQuery({ query: "what is my markup if i charge 150 and it costs 100" });
+  assert.equal(a.id, "markup-vs-margin");
+  assert.equal(a.status, "OK");
+  assert.equal(Math.round(a.result.markup_pct), 50);
+  const b = await answerQuery({ query: "what is the profit margin on a 10000 job with 7000 cost" });
+  assert.equal(b.status, "OK");
+  assert.equal(Math.round(b.result.margin_pct), 30);
+  const c = await answerQuery({ query: "what is the labor burden on 25 an hour" });
+  assert.equal(c.id, "labor-burden-rate");
+  assert.equal(Number(c.inputs.wage), 25);
+  const d = await answerQuery({ query: "how many sod pallets for 2000 sq ft" });
+  assert.equal(Number(d.inputs.lawn_ft2), 2000);
+  assert.equal(d.inputs.pallet_ft2, undefined);
+});
+
+// markup's value was Number(null) = 0: "the margin on a 10000 job that cost
+// 7000" came back OK with a 0% margin. A blank value is refused.
+test("a blank markup value is refused, not a 0% margin", async () => {
+  const { run } = await import("../../mcp/catalog.mjs");
+  const r = await run({ id: "markup", inputs: { cost: 100, mode: "margin_percent", value: null } });
+  assert.ok(r.result.error);
+  const q = await answerQuery({ query: "what is the margin on a 10000 job that cost 7000" });
+  assert.notEqual(q.status, "OK");
+});
+
+test("drip edge and fence post concrete reach their tiles", async () => {
+  assert.equal((await answerQuery({ query: "how much drip edge for a 30x40 house" })).id, "drip-edge-takeoff");
+  assert.equal((await answerQuery({ query: "how many bags of concrete for a fence post" })).id, "post-hole-concrete");
+});

@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Contractor money questions read their numbers.** "30 an hour" fills the one wage or rate
+  box, "if I charge 150" the selling price, and a "10000 job" its price, so "profit margin on a
+  10000 job with 7000 cost" answers 30%. The markup calculator no longer answers a 0% margin
+  when its percent is blank. "Sod pallets for 2000 sq ft" fills the lawn area, not the pallet
+  size. An output the worked example itself leaves empty (total profit with no unit count) no
+  longer blocks an answer. Drip edge and fence-post concrete questions reach their calculators.
 - **A "4x8 sheet of 1/4 plate" reads as 48 by 96 inches, 1/4 inch thick.** The metal weight
   calculator had taken it as 4 inches thick and 8 inches wide.
 - **A conduit's trade size is no longer read as a length.** "1/2 inch emt 90 degree bend take
