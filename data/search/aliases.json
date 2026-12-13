@@ -12619,6 +12619,26 @@
    "kind": "question"
   },
   {
+   "term": "how far apart should deck posts be",
+   "target": "deck-beam-post",
+   "kind": "question"
+  },
+  {
+   "term": "how far apart can deck posts be",
+   "target": "deck-beam-post",
+   "kind": "question"
+  },
+  {
+   "term": "deck post spacing",
+   "target": "deck-beam-post",
+   "kind": "question"
+  },
+  {
+   "term": "how far can a deck beam span",
+   "target": "deck-beam-post",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

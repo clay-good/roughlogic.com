@@ -381,3 +381,13 @@ test("how many fixture units is asked, not read from a room count", async () => 
   assert.notEqual(r.status, "OK");
   assert.ok(!r.inputs || r.inputs.wsfu == null);
 });
+
+// spec-v2064: "how far apart should deck posts be" lists the spacing per beam.
+test("deck post spacing is answered per beam", async () => {
+  const r = await answerQuery({ query: "how far apart should deck posts be with 12 ft joists" });
+  assert.equal(r.status, "OK");
+  assert.equal(r.id, "deck-beam-post");
+  assert.equal(r.result.post_spacing_options.length, 6);
+  const s = await answerQuery({ query: "what size beam for a 12 ft deep deck with posts 8 ft apart" });
+  assert.equal(s.result.beam_label, "(2) 2x10 SYP No2");
+});

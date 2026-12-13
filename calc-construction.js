@@ -3758,10 +3758,10 @@ function _v15cPostColumnCapacity({ d_in, height_ft, F_c, E_min }) {
   return { A_in2, le_d, C_P, allowable_load_lb: F_c_prime * A_in2, slenderness_exceeded };
 }
 
-// dims: in { joist_span_ft: L, beam_span_ft: L, post_height_ft: L, live_load_psf: M L^-1 T^-2, dead_load_psf: M L^-1 T^-2, species_grade: dimensionless } out: { beam_label: dimensionless, post_size: dimensionless, footing_side_in: L, beam_allowable_span_ft: L, ledger_spacing_in: L, tributary_width_ft: L, w_plf: M T^-2, beam_plies: dimensionless, footing_soil_psf: M L^-1 T^-2, post_slenderness_le_d: dimensionless, total_load_psf: M L^-1 T^-2, post_load_lb: M L T^-2, post_allowable_load_lb: M L T^-2 }
+// dims: in { joist_span_ft: L, beam_span_ft: L, post_height_ft: L, live_load_psf: M L^-1 T^-2, dead_load_psf: M L^-1 T^-2, species_grade: dimensionless } out: { beam_label: dimensionless, post_size: dimensionless, footing_side_in: L, beam_allowable_span_ft: L, ledger_spacing_in: L, tributary_width_ft: L, w_plf: M T^-2, beam_plies: dimensionless, footing_soil_psf: M L^-1 T^-2, post_slenderness_le_d: dimensionless, total_load_psf: M L^-1 T^-2, post_load_lb: M L T^-2, post_allowable_load_lb: M L T^-2, post_spacing_options: dimensionless }
 export function computeDeckBeamPost({
   joist_span_ft = 0,
-  beam_span_ft = 0,
+  beam_span_ft = null,
   post_height_ft = 8,
   live_load_psf = 40,
   dead_load_psf = 10,
@@ -3786,6 +3786,30 @@ export function computeDeckBeamPost({
   const props = LUMBER_SPECIES_GRADES[species_grade];
   if (!props) return { error: "Unknown species/grade." };
   if (!(joist > 0)) return { error: "Joist span (deck depth) must be positive (ft)." };
+  // spec-v2064: "how far apart should deck posts be" -- with the post spacing
+  // left blank, the largest spacing each built-up beam carries at this deck
+  // depth and load (the beam's allowable span), by the same member check.
+  if (beam_span_ft === null || beam_span_ft === undefined || beam_span_ft === "") {
+    const w = (live + dead) * (joist / 2);
+    const post_spacing_options = [];
+    for (const plies of [2, 3]) {
+      for (const size of _V15C_DECK_SIZES) {
+        const dim = LUMBER_NOMINAL_TO_ACTUAL[size];
+        const Fb_adj = _lumberBaseFb(species_grade, size, props) * _v15cSizeFactor(size, species_grade);
+        const allowable = Math.min(
+          allowableSpanByBending({ w_lb_ft: w, Fb_psi: Fb_adj, b_in: 1.5 * plies, d_in: dim.d_in }),
+          allowableSpanByDeflection({ w_lb_ft: w, E_psi: props.E_psi, b_in: 1.5 * plies, d_in: dim.d_in, deflectionLimit: limit }));
+        post_spacing_options.push({ beam_label: "(" + plies + ") " + size + " " + species_grade.replace("_", " "), max_post_spacing_ft: allowable });
+      }
+    }
+    return {
+      tributary_width_ft: joist / 2,
+      total_load_psf: live + dead,
+      w_plf: w,
+      post_spacing_options,
+      note: "The largest post spacing (beam span) each built-up beam carries at this deck depth and load. Enter a spacing at or under one of these to size the beam, the posts and the footings; the IRC R507.5 beam table is the prescriptive check and may run shorter.",
+    };
+  }
   if (!(beamSpan > 0)) return { error: "Beam span (post spacing) must be positive (ft)." };
   if (!(postH > 0)) return { error: "Post height must be positive (ft)." };
   if (live < 0 || dead < 0) return { error: "Loads cannot be negative (psf)." };
@@ -3876,7 +3900,7 @@ export const deckBeamPostExample = {
 function _v15c_renderDeckBeamPost(inputRegion, outputRegion, citationEl) {
   citationEl.textContent = "Citation: per IRC 2024 §R507 (decks; Table R507.9.1.3(1) identical to IRC 2021). Beam and post sized from first-principles mechanics (M = wL^2/8; L/360 deflection; NDS column C_P stability factor) with AWC NDS-2018 reference values bundled. Footing from the soil-bearing tile (IRC Table R401.4.1). Ledger fastener spacing per the public IRC Table R507.9.1.3(1). AHJ governs. Free at codes.iccsafe.org and awc.org.";
   const joist = _v15c_makeNumber("Joist span / deck depth (ft)", "dk-joist", { step: "any", min: "0"});
-  const beamSpan = _v15c_makeNumber("Beam span / post spacing (ft)", "dk-beam", { step: "any", min: "0"});
+  const beamSpan = _v15c_makeNumber("Beam span / post spacing (ft; optional: blank lists the largest spacing per beam)", "dk-beam", { step: "any", min: "0"});
   const postH = _v15c_makeNumber("Post height (ft)", "dk-posth", { step: "any", min: "0"});
   const live = _v15c_makeNumber("Live load (psf)", "dk-live", { step: "any", min: "0", value: "40" });
   live.input.value = "40";
@@ -3917,6 +3941,11 @@ function _v15c_renderDeckBeamPost(inputRegion, outputRegion, citationEl) {
       ledger: ledger.select.value,
     }); stepsFor(outputRegion, inputRegion, ["joist_span_ft", "beam_span_ft", "post_height_ft", "live_load_psf", "dead_load_psf", "species_grade", "soil_class", "deck_height_in", "ledger"], r);
     if (r.error) { oBeam.textContent = r.error; oPost.textContent = "-"; oFoot.textContent = "-"; oLedger.textContent = "-"; oW.textContent = ""; return; }
+    if (r.post_spacing_options) {
+      oBeam.textContent = "Largest post spacing: " + r.post_spacing_options.map((o) => o.beam_label + " " + _v15c_fmt(o.max_post_spacing_ft, 1) + " ft").join("; ");
+      oPost.textContent = "-"; oFoot.textContent = "-"; oLedger.textContent = "-"; oW.textContent = r.note;
+      return;
+    }
     oBeam.textContent = r.beam_label + " (allowable span " + _v15c_fmt(r.beam_allowable_span_ft, 2) + " ft, governed by " + r.beam_governing + "; " + _v15c_fmt(r.w_plf, 0) + " plf)";
     oPost.textContent = r.post_size + " (load " + _v15c_fmt(r.post_load_lb, 0) + " lb; capacity " + _v15c_fmt(r.post_allowable_load_lb, 0) + " lb at le/d " + _v15c_fmt(r.post_slenderness_le_d, 1) + ")";
     oFoot.textContent = r.footing_side_in != null ? (r.footing_side_in + " in square on " + _v15c_fmt(r.footing_soil_psf, 0) + " psf soil") : "-";

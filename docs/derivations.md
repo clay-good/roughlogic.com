@@ -1679,7 +1679,7 @@ cross-check.
 | calc-construction.js | `computeCraneLiftCheck` | `{ load_lb = 0, rigging_lb = 0, block_lb = 0, jib_deduct_lb = 0, sling_legs = ...` | _ | _ | _ |
 | calc-construction.js | `computeCurbGutterVolume` | `{ cross_section_ft2 = 2.0, length_ft = 300, waste_pct = 8 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeCurtainWallMullionDeflection` | `{ span_in = 0, tributary_width_ft = 0, wind_pressure_psf = 0, modulus_psi = 1...` | _ | _ | _ |
-| calc-construction.js | `computeDeckBeamPost` | `{ joist_span_ft = 0, beam_span_ft = 0, post_height_ft = 8, live_load_psf = 40...` | _ | _ | _ |
+| calc-construction.js | `computeDeckBeamPost` | `{ joist_span_ft = 0, beam_span_ft = null, post_height_ft = 8, live_load_psf =...` | _ | _ | _ |
 | calc-construction.js | `computeDeckLedgerFasteners` | `{ joist_span_ft = 0, spacing_in, ledger_length_ft = 0, fastener = "lag" } = {}` | _ | _ | _ |
 | calc-construction.js | `computeDemoDebris` | `{ structure_type = "wood_frame", volume_yd3 = 0 }` | _ | _ | _ |
 | calc-construction.js | `computeDoorManeuveringClearance` | `{ clear_perpendicular_in = 0, clear_latch_side_in = 0, door_clear_width_in = ...` | _ | _ | _ |

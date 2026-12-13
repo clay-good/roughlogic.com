@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Deck Beam and Post says how far apart the posts go (spec-v2064).** "How far apart should
+  deck posts be" matched nothing, and the calculator needed the spacing as an input. Leaving the
+  post spacing blank now lists the largest spacing each built-up beam carries at the deck depth and
+  load: for a 12 ft deep deck at 40 + 10 psf in southern pine, (2) 2x8 7.35 ft, (2) 2x10 8.72 ft,
+  (2) 2x12 10.27 ft, up to (3) 2x12 12.58 ft. A spacing entered sizes the beam, posts and footings
+  as before.
 - **A fixture-unit total sizes the pipe (spec-v2063).** "What size water line for 20 fixture
   units" and "what size drain for 40 DFU" read nothing: Pipe Sizing and Sanitary DFU only take a
   count per fixture. Probable Peak Demand now also gives the supply size (20 WSFU, 19.6 gpm, 1 in),

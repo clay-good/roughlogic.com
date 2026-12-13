@@ -243,7 +243,7 @@ export const BESPOKE_OUTPUT_LABELS = {
   "debt-yield": {"band":"Band"},
   "dechlorination-dose": {"reagent_dose_mg_l":"Reagent dose","feed_lb_day":"Feed rate"},
   "decimal-to-fraction": {"fraction_text":"Nearest fraction","feet_inch_text":"Feet-inches","error_in":"Rounding error","notes":"Notes"},
-  "deck-beam-post": {"beam_label":"Recommended beam","post_size":"Post size (axial load)","footing_side_in":"Footing","ledger":"Ledger fastener spacing","warnings":"Notes"},
+  "deck-beam-post": {"post_size":"Post size (axial load)","footing_side_in":"Footing","ledger":"Ledger fastener spacing"},
   "declining-balance-depreciation": {"year_depreciation":"Year depreciation","note":"Note"},
   "degree-day-energy": {"q_mmbtu":"Delivered heating energy","fuel_units":"Fuel use","cost":"Annual cost","note":"Note"},
   "dehumidifier": {"aham_pints_per_day":"AHAM pints/day","field_pints_per_day":"Field pints/day","operational_guidance":"Operational guidance"},

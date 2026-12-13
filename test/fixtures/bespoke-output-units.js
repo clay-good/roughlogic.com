@@ -165,6 +165,7 @@ export const BESPOKE_OUTPUT_UNITS = {
   "debt-yield": {"debt_yield_pct":{"prefix":"","suffix":"% debt yield","digits":2}},
   "dechlorination-dose": {"reagent_dose_mg_l":{"prefix":"","suffix":" mg/L","digits":2},"feed_lb_day":{"prefix":"","suffix":" lb/day","digits":1}},
   "decibel-converter": {"db":{"prefix":"","suffix":" dB","digits":4}},
+  "deck-beam-post": {"post_spacing_options":{"prefix":"Largest post spacing: ","suffix":""}},
   "declining-balance-depreciation": {"year_depreciation":{"prefix":"$","suffix":"","digits":2}},
   "degree-day-energy": {"q_mmbtu":{"prefix":"","suffix":" MMBtu/yr","digits":1}},
   "dehumidifier-derate": {"effective_pints":{"prefix":"","suffix":" pints/day","digits":0},"units_by_nameplate":{"prefix":"","suffix":" unit(s)"},"units_by_field":{"prefix":"","suffix":" unit(s)"}},
