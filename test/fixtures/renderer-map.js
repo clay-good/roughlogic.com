@@ -427,6 +427,7 @@ export const RENDERER_MAP = {
   "economizer-enthalpy-changeover": { module: "../../calc-hvac.js", exportName: "HVAC_RENDERERS" },
   "snowmelt-load": { module: "../../calc-hvac.js", exportName: "HVAC_RENDERERS" },
   "duct-heat-gain": { module: "../../calc-hvacairside.js", exportName: "HVACAIRSIDE_RENDERERS" },
+  "room-supply-cfm": { module: "../../calc-hvacairside.js", exportName: "HVACAIRSIDE_RENDERERS" },
   "grille-face-velocity": { module: "../../calc-hvacairside.js", exportName: "HVACAIRSIDE_RENDERERS" },
   "air-density-correction": { module: "../../calc-hvacairside.js", exportName: "HVACAIRSIDE_RENDERERS" },
   "adpi-diffuser-selection": { module: "../../calc-hvacairside.js", exportName: "HVACAIRSIDE_RENDERERS" },

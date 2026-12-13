@@ -496,3 +496,13 @@ test("mean diameter names the mean coil diameter, not the wire", async () => {
   assert.deepEqual(queryFill("wire 0.08 in, mean diameter 0.6 in", T["helical-spring-rate"]).filled, { wire_diameter_in: "0.08", mean_coil_diameter_in: "0.6" });
   assert.deepEqual(queryFill("diameter 0.6 in", T["helical-spring-rate"]).filled, {});
 });
+
+// spec-v2068: a room's supply airflow from its sensible load.
+test("room cfm comes from the room's load, not a water flow", async () => {
+  const r = await answerQuery({ query: "room cfm 6000 btu heat gain 20 degree delta t" });
+  assert.equal(r.id, "room-supply-cfm");
+  assert.ok(Math.abs(r.result.cfm - 277.78) < 0.01);
+  const a = await answerQuery({ query: "how many cfm does a room need" });
+  assert.equal(a.id, "room-supply-cfm");
+  assert.notEqual(a.status, "OK"); // the load is asked for, never assumed
+});

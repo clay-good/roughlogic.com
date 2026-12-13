@@ -385,7 +385,7 @@ export const TOOL_MODULES = (() => {
   // field-method band moved intact from calc-hvac.js. All 13 tiles keep
   // Group C and their existing public behavior.
   declare("./calc-hvacairside.js", "HVACAIRSIDE_RENDERERS", [
-    "duct-heat-gain", "grille-face-velocity", "air-density-correction",
+    "duct-heat-gain", "room-supply-cfm", "grille-face-velocity", "air-density-correction",
     "adpi-diffuser-selection", "vibration-isolation", "isolator-deflection",
     "moist-air-enthalpy", "drybulb-from-enthalpy", "cooling-coil-total-load",
     "coil-bypass-factor", "fan-affinity-laws", "colebrook-friction-factor",

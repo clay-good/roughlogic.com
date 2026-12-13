@@ -6,6 +6,13 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **New: Room Supply Airflow (CFM) from the Room Load (spec-v2068).** "How many cfm does a room
+  need" matched nothing, and "room cfm 6000 btu 20 degree delta t" was answered as a water flow
+  rate. The new calculator takes a room's sensible load and the supply-to-room temperature
+  difference (20 F unless entered) and gives the airflow: CFM = load / (1.08 x difference), so a
+  6,000 Btu/hr room takes about 278 cfm. It asks for the load rather than using a per-square-foot
+  rule of thumb.
+  The calc-hvacairside.js size cap goes from 16,500 to 17,500 B gzipped for the new tile.
 - **A word only one box has decides between two boxes.** "Mean diameter 0.6 in" filled nothing
   beside "Wire diameter" and "Mean coil diameter": both say "diameter", and nothing else broke the
   tie. Now the one box with a word of its own written takes the number, when no rival has one

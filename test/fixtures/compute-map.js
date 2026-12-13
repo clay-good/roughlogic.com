@@ -1532,6 +1532,7 @@ export const COMPUTE_MAP = {
   "envelope-upgrade-savings": { module: "../../calc-hvacsystems.js", fn: "computeEnvelopeUpgradeSavings" },
   "wall-condensation-gradient": { module: "../../calc-hvac.js", fn: "computeWallCondensationGradient" },
   "duct-heat-gain": { module: "../../calc-hvacairside.js", fn: "computeDuctHeatGain" },
+  "room-supply-cfm": { module: "../../calc-hvacairside.js", fn: "computeRoomSupplyCfm" },
   "grille-face-velocity": { module: "../../calc-hvacairside.js", fn: "computeGrilleFaceVelocity" },
   "adpi-diffuser-selection": { module: "../../calc-hvacairside.js", fn: "computeAdpiSelection" },
   "vibration-isolation": { module: "../../calc-hvacairside.js", fn: "computeVibrationIsolation" },

@@ -63119,3 +63119,14 @@ test("bounds: spec-v2053 computeAcEnergyUse pins 3 tons at 13.4 SEER2 for 8 hour
     assert.ok("error" in _ace2053({ tons: 3, ...bad }), JSON.stringify(bad));
   }
 });
+
+import { computeRoomSupplyCfm as _rsc } from "../../calc-hvacairside.js";
+test("bounds: spec-v2068 computeRoomSupplyCfm pins the airflow and the error seams", () => {
+  assert.ok(Math.abs(_rsc({ room_sensible_btuh: 6000 }).cfm - 6000 / 21.6) < 1e-9);
+  assert.ok(Math.abs(_rsc({ room_sensible_btuh: 1e6, delta_t_f: 5 }).cfm - 1e6 / 5.4) < 1e-6);
+  assert.ok(Math.abs(_rsc({ room_sensible_btuh: 1000, delta_t_f: 80 }).cfm - 1000 / 86.4) < 1e-9);
+  assert.ok("error" in _rsc({}));
+  for (const bad of [{ room_sensible_btuh: 0 }, { room_sensible_btuh: 1000001 }, { delta_t_f: 4.9 }, { delta_t_f: 80.1 }]) {
+    assert.ok("error" in _rsc({ room_sensible_btuh: 6000, ...bad }), JSON.stringify(bad));
+  }
+});

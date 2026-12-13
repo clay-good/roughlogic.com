@@ -107,6 +107,39 @@ HVACAIRSIDE_RENDERERS["duct-heat-gain"] = _rEnv({
   compute: computeDuctHeatGain,
  attrs: { min: "0" } });
 
+// spec-v2068: a room's supply airflow from its sensible load -- "how many cfm
+// does this room need". The ASHRAE sensible-heat equation solved for airflow:
+// CFM = Q_sensible / (1.08 x dT), dT the supply-to-room difference (about 20 F
+// for cooling at a 55 F supply to a 75 F room). Manual D carries each room's
+// Manual J load to its register this way.
+// dims: in { room_sensible_btuh: M L^2 T^-3, delta_t_f: T } out: { cfm: L^3 T^-1 }
+export function computeRoomSupplyCfm({ room_sensible_btuh, delta_t_f = 20 } = {}) {
+  const _g = _finiteGuardEnv(arguments[0]); if (_g) return _g;
+  if (room_sensible_btuh == null || room_sensible_btuh === "") return { error: "Enter the room's sensible load (Btu/hr), from a Manual J room-by-room calculation." };
+  if (!(room_sensible_btuh > 0)) return { error: "Room sensible load must be positive (Btu/hr)." };
+  if (room_sensible_btuh > 1000000) return { error: "Room sensible load above 1,000,000 Btu/hr is beyond a single room; size the zone's air handler instead." };
+  if (!(delta_t_f >= 5 && delta_t_f <= 80)) return { error: "Supply-to-room temperature difference must be between 5 and 80 F (about 20 for cooling, 30 to 70 for heating)." };
+  const cfm = room_sensible_btuh / (1.08 * delta_t_f);
+  return {
+    cfm,
+    note: "Supply airflow = room sensible load / (1.08 x temperature difference), the ASHRAE sensible-heat equation for standard air (1.08 = 0.075 lb/ft3 x 0.24 Btu/lb-F x 60 min/hr). Use the room's SENSIBLE load from a Manual J room-by-room calculation, not the total: the latent part is removed at the coil, not carried by the room's air. A 20 F difference is the usual cooling design (55 F supply to a 75 F room); heating runs 30 to 70 F with a furnace, so the cooling airflow usually governs the register and duct size. At altitude the 1.08 falls with air density. Manual D and the equipment's blower table govern the delivered airflow.",
+  };
+}
+export const roomSupplyCfmExample = { inputs: { room_sensible_btuh: 6000, delta_t_f: 20 } };
+HVACAIRSIDE_RENDERERS["room-supply-cfm"] = _rEnv({
+  citation: "Citation: Sensible heat Q = 1.08 x CFM x dT for standard air (ASHRAE Handbook - Fundamentals, air-side equations), solved for CFM; ACCA Manual D carries each room's Manual J sensible load to its supply airflow. Sea-level standard air. Manual D and the blower table govern.",
+  example: roomSupplyCfmExample.inputs,
+  fields: [
+    { key: "room_sensible_btuh", label: "Room sensible load (Btu/hr)", kind: "number", attrs: { step: "any", min: "0" } },
+    { key: "delta_t_f", label: "Supply-to-room temperature difference (F, about 20 for cooling)", kind: "number", default: 20, attrs: { step: "any", min: "5", max: "80" } },
+  ],
+  outputs: [
+    { key: "c", id: "rsc-out-c", label: "Supply airflow", value: (r) => fmt(r.cfm, 0) + " cfm" },
+    { key: "n", id: "rsc-out-n", label: "Note", value: (r) => r.note },
+  ],
+  compute: computeRoomSupplyCfm,
+});
+
 // dims: in { mode: dimensionless, cfm: L^3 T^-1, ratio: dimensionless, A_gross_ft2: L^2, V_target: L T^-1 } out: { V_face: L T^-1, A_gross_req_ft2: L^2, A_gross_req_in2: L^2 }
 export function computeGrilleFaceVelocity({ mode = "velocity", cfm = 0, ratio = 0.75, A_gross_ft2 = 0, V_target = 0 } = {}) {
   const _g = _finiteGuardEnv(arguments[0]); if (_g) return _g;

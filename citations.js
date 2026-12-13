@@ -18969,6 +18969,17 @@ export const CITATIONS = {
       { name: "Steady-state", value: "ignores internal and solar gains that lower the true balance point", source: "degree-day limitation" },
     ],
   },
+  "room-supply-cfm": {
+    formula: "CFM = Q_sensible / (1.08 x dT), with Q_sensible the room's sensible load (Btu/hr), dT the supply-to-room temperature difference (F), and 1.08 = 0.075 lb/ft^3 x 0.24 Btu/lb-F x 60 min/hr for standard air.",
+    edition: "ASHRAE Handbook - Fundamentals (2021), air-side sensible-heat equation, by name; ACCA Manual D (3rd edition), room airflow from the Manual J room sensible load.",
+    freeAccess: "The 1.08 sensible-air constant and Q = 1.08 x CFM x dT are the standard air-side relation published throughout ASHRAE and ACCA training material. The Manual D design and the blower table govern.",
+    governance: GOVERNANCE.general,
+    editionNote: "Single relation across editions: the 1.08 constant is sea-level standard air and falls with density at altitude. Uses the room's sensible load only; the latent load is removed at the coil and is not carried by the room's supply air.",
+    assumptions: [
+      { name: "Sensible-air constant", value: "1.08 Btu/hr per cfm-F, standard air at sea level", source: "ASHRAE Fundamentals" },
+      { name: "Design difference", value: "20 F for cooling (55 F supply to a 75 F room) unless entered", source: "common residential design practice" },
+    ],
+  },
   "duct-heat-gain": {
     formula: "U = 1/R_duct; Q = U A dT (Btu/h); dT_air = Q / (1.08 x CFM).",
     edition: "The conductive duct heat-gain/loss relation from the ASHRAE Handbook - Fundamentals duct-design method, by name.",

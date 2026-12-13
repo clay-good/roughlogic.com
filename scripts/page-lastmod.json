@@ -2,104 +2,104 @@
   "_comment": "Per-URL <lastmod> for sitemap.xml. `date` is when that page's bytes last changed, not when the site was last built. Regenerate with `npm run stamp:lastmod` after a build and commit; check-shells fails if dist/ has drifted from it.",
   "pages": {
     "/": {
-      "sha": "fe1ac9c46aa2c211",
+      "sha": "07969db2bd2977cd",
       "date": "2026-12-13"
     },
     "/tools/": {
-      "sha": "4e07454095f688a4",
-      "date": "2026-12-12"
+      "sha": "3b70ccdeed81de4f",
+      "date": "2026-12-13"
     },
     "/errata/": {
       "sha": "5407761e3f26aa37",
       "date": "2026-12-12"
     },
     "/collections/disaster-response/": {
-      "sha": "e75c68a9f116b439",
-      "date": "2026-12-12"
+      "sha": "397a7f445eb9810e",
+      "date": "2026-12-13"
     },
     "/groups/accounting/": {
-      "sha": "afd7766e0a3a1146",
-      "date": "2026-12-12"
+      "sha": "f629c51868d6eacb",
+      "date": "2026-12-13"
     },
     "/groups/agriculture/": {
-      "sha": "a025e4981abf70b9",
-      "date": "2026-12-12"
+      "sha": "6cd350a83df710f7",
+      "date": "2026-12-13"
     },
     "/groups/construction/": {
-      "sha": "10fa1e80436d1e09",
-      "date": "2026-12-12"
+      "sha": "2ce0e5dc4cf1a787",
+      "date": "2026-12-13"
     },
     "/groups/cross-trade/": {
-      "sha": "04159a7905ebf55f",
-      "date": "2026-12-12"
+      "sha": "ac34ed11bd6f4b9f",
+      "date": "2026-12-13"
     },
     "/groups/educators/": {
-      "sha": "84cadf33c0894345",
-      "date": "2026-12-12"
+      "sha": "d58462da6659ec1f",
+      "date": "2026-12-13"
     },
     "/groups/electrical/": {
-      "sha": "898ba1018970f346",
-      "date": "2026-12-12"
+      "sha": "91b4219526538699",
+      "date": "2026-12-13"
     },
     "/groups/field/": {
-      "sha": "a7ed9f229acf550b",
-      "date": "2026-12-12"
+      "sha": "c826c8d93327bf6c",
+      "date": "2026-12-13"
     },
     "/groups/fire-ground/": {
-      "sha": "161936a052188f45",
-      "date": "2026-12-12"
+      "sha": "e5370fe028c6c3d5",
+      "date": "2026-12-13"
     },
     "/groups/historical/": {
-      "sha": "4e38f85987a41915",
-      "date": "2026-12-12"
+      "sha": "f1e52a51e2429220",
+      "date": "2026-12-13"
     },
     "/groups/hvac/": {
-      "sha": "3954ea0afd87be7a",
-      "date": "2026-12-12"
+      "sha": "a5aa863fcc5f4b53",
+      "date": "2026-12-13"
     },
     "/groups/kitchen/": {
-      "sha": "f321c9f12d687256",
-      "date": "2026-12-12"
+      "sha": "43655e58b43ba060",
+      "date": "2026-12-13"
     },
     "/groups/lab/": {
-      "sha": "a121dc4ff9f27537",
-      "date": "2026-12-12"
+      "sha": "1cc6198da7016eb5",
+      "date": "2026-12-13"
     },
     "/groups/mechanic/": {
-      "sha": "a8194a2ee58374c0",
-      "date": "2026-12-12"
+      "sha": "71be136cece1cffa",
+      "date": "2026-12-13"
     },
     "/groups/plumbing/": {
-      "sha": "e7bbe42cce37c135",
+      "sha": "f434ff545565c84f",
       "date": "2026-12-13"
     },
     "/groups/real-estate/": {
-      "sha": "91615302447f0224",
-      "date": "2026-12-12"
+      "sha": "0b54dd18dc247322",
+      "date": "2026-12-13"
     },
     "/groups/references/": {
-      "sha": "af6eaa2244ac67b4",
-      "date": "2026-12-12"
+      "sha": "42cf0962da329a73",
+      "date": "2026-12-13"
     },
     "/groups/restoration/": {
-      "sha": "643051756242d7b6",
-      "date": "2026-12-12"
+      "sha": "624dc8f0dd98d1fd",
+      "date": "2026-12-13"
     },
     "/groups/rigging-and-heavy-lift/": {
-      "sha": "8fcf04bd0ee359f3",
-      "date": "2026-12-12"
+      "sha": "a670ac55c6997861",
+      "date": "2026-12-13"
     },
     "/groups/stage/": {
-      "sha": "e18e1f75e9e24c35",
-      "date": "2026-12-12"
+      "sha": "1b240335b6a4dd49",
+      "date": "2026-12-13"
     },
     "/groups/trucking/": {
-      "sha": "1fd9f9b49be1452d",
-      "date": "2026-12-12"
+      "sha": "eb124757bba0385c",
+      "date": "2026-12-13"
     },
     "/groups/water/": {
-      "sha": "1ec660efb917421a",
-      "date": "2026-12-12"
+      "sha": "a6fcd4b4a57ac1eb",
+      "date": "2026-12-13"
     },
     "/tools/aav-install-check/": {
       "sha": "e7fee2df40f2e807",
@@ -242,8 +242,8 @@
       "date": "2026-12-08"
     },
     "/tools/air-purifier-cadr/": {
-      "sha": "7db7315c194f9ba5",
-      "date": "2026-12-08"
+      "sha": "d7357888f5542775",
+      "date": "2026-12-13"
     },
     "/tools/air-receiver/": {
       "sha": "805351b69c2b6468",
@@ -4150,8 +4150,8 @@
       "date": "2026-10-17"
     },
     "/tools/infiltration-load/": {
-      "sha": "ffa0a39879bfe316",
-      "date": "2026-11-16"
+      "sha": "0072247eaa4dcce0",
+      "date": "2026-12-13"
     },
     "/tools/injection-clamp-tonnage/": {
       "sha": "57b42aa7b3053c91",
@@ -6752,6 +6752,10 @@
     "/tools/room-size-check/": {
       "sha": "2e8a44a736a6ba69",
       "date": "2026-12-08"
+    },
+    "/tools/room-supply-cfm/": {
+      "sha": "96a7ef08816e2b09",
+      "date": "2026-12-13"
     },
     "/tools/room-volume/": {
       "sha": "ecfd711625f09bdd",
