@@ -1450,6 +1450,18 @@ export function queryFill(query, rows, opts) {
     query = String(query).replace(/(?:\bon|\bfor)?\s*\d+(?:\/\d+|\.\d+)?\s*(?:"|-?\s*in(?:ch)?\.?)?\s+(?:thick\s+)?(?:steel|plate|aluminum|stainless|metal|sheet)\b/gi, " ");
     query = query.replace(/(?:^|\s)(0?\.0\d{2}|0\d{2})\s*(?:"|-?\s*in(?:ch)?\.?)?\s*(?:mig|wire|flux[\s-]?core|er70s-?6?|solid)\b/i, (m, n) => ` ${wireRow.l} ${n.startsWith(".") || n.startsWith("0.") ? n : "0." + n.slice(1)} in,`);
   }
+  // Money in words (2026-12-13): "2000 in materials" was read as 2,000
+  // inches; "5000 a month overhead" left an Annual overhead box empty; "a
+  // 40000 truck" left the asset cost empty.
+  query = String(query).replace(/\$?\b(\d[\d,]*(?:\.\d+)?)\s+in\s+(?=(?:materials?|parts|supplies|equipment|fees|costs?|labor|overhead|rent|sales|revenue|expenses)\b)/gi, (m, n) => `$${n} of `);
+  for (const r of numberRows) {
+    const w = /^Annual ([a-z]+)$/i.exec(r.l || "");
+    if (!w || rowUnit(r) !== "usd") continue;
+    query = query.replace(new RegExp("\\$?\\b(\\d[\\d,]*(?:\\.\\d+)?)\\s*(?:a|per|/)\\s*(?:month|mo)\\b\\s*(?:(?:in|of)\\s+)?(?=" + w[1] + "\\b)", "i"),
+      (m, n) => `, ${r.l} $${+(12 * Number(n.replace(/,/g, ""))).toFixed(2)}, `);
+  }
+  const assetRow = numberRows.find((r) => /^Asset cost$/i.test(r.l || ""));
+  if (assetRow) query = query.replace(/\$?\b(\d[\d,]*(?:\.\d+)?)\s*(?:dollars?\s+)?(?=(?:truck|van|car|vehicle|trailer|machine|tractor|excavator|skid\s+steer|loader|forklift|equipment|tool|computer|asset|building)s?\b)/i, (m, n) => `, ${assetRow.l} $${n}, `);
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).

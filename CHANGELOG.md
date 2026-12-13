@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Money written in words.**
+  - **Wrong reading fixed:** "2000 in materials" was read as 2,000 inches and left the material
+    cost empty.
+  - "5000 a month overhead" now fills an Annual overhead box as $60,000.
+  - "a 40000 truck" now fills a depreciation calculator's asset cost.
+  - "160 billable hours" in a monthly question stays unread, so the door asks for annual hours.
 - **More everyday trade questions are read.**
   - "blown insulation ... at r38": the lower-case "r38" was unread. It now fills the target
     R-value.

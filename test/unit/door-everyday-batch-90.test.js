@@ -935,3 +935,14 @@ test("r38, lumens for a room, and a house's wall area are read", async () => {
   assert.equal(Number((await fill("lumen-method", "how many lumens for a 12x12 kitchen")).area_sqft), 144);
   assert.ok(queryFill && activeRows);
 });
+
+// 2026-12-13 trade-business batch: money written in words.
+test("2000 in materials, 5000 a month overhead, and a 40000 truck are money", async () => {
+  const t = await answerQuery({ query: "how much to charge for a job with 2000 in materials and 20 hours labor at 75 an hour" });
+  assert.equal(Number(t.inputs.material_cost), 2000); // was read as 2,000 inches
+  const o = await answerQuery({ query: "how much overhead per hour with 5000 a month overhead and 160 billable hours" });
+  assert.equal(Number(o.inputs.annual_overhead), 60000);
+  assert.equal(o.inputs.billable_hours ?? null, null); // 160 a month is not annual hours
+  const d = await answerQuery({ query: "depreciation on a 40000 truck over 5 years" });
+  assert.equal(Number(d.inputs.cost), 40000);
+});
