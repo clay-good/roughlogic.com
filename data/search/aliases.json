@@ -13524,6 +13524,21 @@
    "kind": "question"
   },
   {
+   "term": "how big of a drain field for",
+   "target": "septic-drainfield",
+   "kind": "question"
+  },
+  {
+   "term": "how big of a rain barrel for",
+   "target": "rainwater-yield",
+   "kind": "question"
+  },
+  {
+   "term": "how much rain runs off",
+   "target": "rainwater-yield",
+   "kind": "question"
+  },
+  {
    "term": "what size air compressor for",
    "target": "air-compressor-cfm-sizing",
    "kind": "question"

@@ -1483,6 +1483,11 @@ export function queryFill(query, rows, opts) {
     query = query.replace(/(?<![\d.\/])(0?\.\d+|\d+\/\d+)\s*(?:"|in(?:ch)?\.?)?\s+(?:thick\s+)?(?=(?:aluminum|aluminium|steel|stainless|copper|brass|sheet|plate|mild\s+steel|cold\s+rolled)\b)/i, (m, n) => `, ${sheetThk.l} ${n} in, `)
       .replace(/(?<![\d.\/])(0?\.\d+|\d+\/\d+)\s*(?:"|in(?:ch)?\.?)?\s+(?:inside\s+)?(?:bend\s+)?radius\b/i, (m, n) => `, ${radiusRow.l} ${n} in, `);
   }
+  // "at 20 gallons per acre" / "20 gpa" is the spray volume, not a tank:
+  // the box has no unit, so the gallons took the tank box and the 300 gallon
+  // tank went unread (2026-12-13, a wrong value).
+  const gpaRow = numberRows.find((r) => /_gpa$/.test(r.d));
+  if (gpaRow) query = query.replace(/\b(\d+(?:\.\d+)?)\s*(?:gal(?:lons?)?\s*(?:per|an?|\/)\s*ac(?:re)?s?\b|gpa\b)/i, (m, n) => `, ${gpaRow.l} ${n}, `);
   // A house's plan and wall height are its gross wall area: "a 30x40 house
   // with 10 ft walls" is 2 x (30 + 40) x 10 = 1,400 sq ft (2026-12-13: read
   // nothing on siding).
@@ -3381,7 +3386,10 @@ export function queryFill(query, rows, opts) {
   const unitSelects = selectRows.filter((r) => /\bunits?\b/i.test(r.d) || /\bunits?\b/i.test(r.l));
   if (unitSelects.some((r) => !(r.d in filled))) {
     for (const r of numberRows) {
-      if (!rowUnit(r) && r.d in filled) delete filled[r.d];
+      // ...except a number whose key names its own fixed unit: tank-mix's
+      // "Spray volume" is spray_volume_gpa, gallons per acre whatever the
+      // product-unit select says (2026-12-13: it could never fill).
+      if (!rowUnit(r) && r.d in filled && !/_gpa$/.test(r.d)) delete filled[r.d];
     }
   }
 

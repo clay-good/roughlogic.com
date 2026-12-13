@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Farm and water questions.**
+  - **Wrong value fixed:** "how many acres can i spray with a 300 gallon tank at 20 gallons per
+    acre" filled a 20 gallon tank and left the 300 unread. Gallons per acre ("gpa") now fill the
+    spray volume.
+  - The unit-select veto drops unitless numbers when a units dropdown is blank. It had also
+    dropped tank-mix's Spray volume, whose key (`spray_volume_gpa`) fixes its unit, so it could
+    never fill. It is now exempt.
+  - "how much rain runs off a roof", "how big of a rain barrel for" and "how big of a drain field
+    for" now reach rainwater yield and septic drainfield.
 - **Shop questions.**
   - "a 20 ft 4 inch schedule 40 steel pipe" now reads the 20 ft as the stock length (about
     216 lb). The length had been unread.

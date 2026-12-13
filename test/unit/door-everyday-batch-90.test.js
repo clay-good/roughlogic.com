@@ -969,3 +969,11 @@ test("a pipe's length, a sheet's thickness and bend radius, and drill rpm are re
   assert.deepEqual([r.id, r.status], ["speeds-feeds", "OK"]);
   assert.notEqual((await answerQuery({ query: "what is the compression ratio for a refrigeration compressor" })).id, "displacement-cr");
 });
+
+// 2026-12-13 farm batch: a spray volume in gallons per acre is not the tank.
+test("a 300 gallon tank at 20 gallons per acre reads both, and rain runoff routes", async () => {
+  const t = await answerQuery({ query: "how many acres can i spray with a 300 gallon tank at 20 gallons per acre" });
+  assert.deepEqual([t.id, Number(t.inputs.tank_gal), Number(t.inputs.spray_volume_gpa)], ["tank-mix", 300, 20]); // tank was 20
+  const r = await answerQuery({ query: "how much rain runs off a 2000 sq ft roof in a 1 inch rain" });
+  assert.deepEqual([r.id, r.inputs.catchment_ft2], ["rainwater-yield", 2000]);
+});
