@@ -1132,3 +1132,12 @@ test("a pipe at 60 psi is not a pitot reading; a hydrant question still answers"
   assert.equal(h.id, "hydrant-flow");
   assert.equal(Math.round(h.result.flow_gpm), 1061);
 });
+
+// 2026-12-13 subject lens: a household's kWh is not an EV battery.
+test("a monthly kwh bill is not charged as an EV battery", async () => {
+  const b = await answerQuery({ query: "what is my monthly electric cost using 900 kwh at 14 cents" });
+  assert.notEqual(b.id === "ev-charge-cost" && b.status === "OK", true); // was $114.55, not $126
+  const e = await answerQuery({ query: "how much does it cost to charge an ev with a 60 kwh battery at 13 cents" });
+  assert.equal(e.id, "ev-charge-cost");
+  assert.equal(e.inputs.battery_capacity_kwh, 60);
+});

@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A household's kWh is not an EV battery.** "What is my monthly electric cost using 900 kwh at
+  14 cents" answered $114.55. That came from the EV charging-cost calculator's default 10-90%
+  charge and charging losses; the correct figure is 900 x $0.14 = $126. A battery-capacity box
+  now takes kWh only when the question mentions a battery, EV, car, charging or a bank. No
+  calculator here prices a plain bill, so that question now gets no answer.
 - **A line's static pressure is not a pitot reading.** "What is the flow rate of a 3/4 inch pipe
   at 60 psi" answered 117 gpm from the fire-hydrant pitot formula. A house line delivers far less,
   because pipe friction governs its flow. The pitot box now takes a pressure only when the

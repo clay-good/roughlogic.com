@@ -528,6 +528,12 @@ function valueFor(qty, row, text, labelWords) {
   // answered 117 gpm from the hydrant formula (2026-12-13). Only where the
   // reader names the pitot, the hydrant, a nozzle or a flowing outlet.
   if (/\bpitot\b/i.test(row.l || "") && !/\b(?:pitot|hydrant|nozzle|butt|flowing|flow test|velocity pressure|playpipe)\b/i.test(String(text || ""))) return null;
+  // ...and a household's monthly kWh is not a BATTERY: "my monthly electric
+  // cost using 900 kwh at 14 cents" answered $114.55 from the EV charging
+  // tile's default 10-90% charge and losses, not 900 x $0.14 = $126
+  // (2026-12-13). A battery box takes energy only where a battery is said.
+  if (/\bbattery\b/i.test(row.l || "") && /^(?:kwh|wh)$/.test(rowUnit(row) || "") &&
+      !/\b(?:batter(?:y|ies)|pack|ev|evs|cars?|vehicles?|truck|tesla|charg\w*|cells?|bank|powerwall|ups|storage|range)\b/i.test(String(text || ""))) return null;
   // A pipe or bore DIAMETER is never typed in feet or yards: "what pipe size
   // for 20 gpm over 100 feet" put the run into Inside diameter as 1,200 in
   // (2026-12-13). Feet are the run; the box stays empty.
