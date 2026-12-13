@@ -1669,7 +1669,7 @@ cross-check.
 | calc-construction.js | `computeConcreteSawcutFootage` | `{ length_ft = 60, width_ft = 40, spacing_ft = 12 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeConcreteStrengthGain` | `{ fc28 = 0, age_days = 0, a = 4.0, b = 0.85, target_pct = 0 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeConcreteVibratorSpacing` | `{ radius_of_action_in = 12, lift_length_ft = 20 } = {}` | _ | _ | _ |
-| calc-construction.js | `computeConcreteVolume` | `{ shape, waste_factor = 0.10, length_ft, width_ft, thickness_in, diameter_in,...` | _ | _ | _ |
+| calc-construction.js | `computeConcreteVolume` | `{ shape, waste_factor = 0.10, count = 1, length_ft, width_ft, thickness_in, d...` | _ | _ | _ |
 | calc-construction.js | `computeConcreteWashoutVolume` | `{ trucks = 20, washout_gal_per_truck = 50, freeboard_pct = 15, pit_depth_ft =...` | _ | _ | _ |
 | calc-construction.js | `computeConcreteWeight` | `{ cubic_yards = 10, density_pcf = 150 } = {}` | _ | _ | _ |
 | calc-construction.js | `computeConcreteYield` | `{ total_batch_mass_lb = 0, measured_unit_weight_lb_ft3 = 0, design_volume_yd3...` | _ | _ | _ |

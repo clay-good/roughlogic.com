@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Concrete counts the pieces (spec-v2071).** "How much concrete for 10 sonotubes 12 inch 4 ft
+  deep" answered for one tube. Concrete now takes a count (blank is one) that multiplies any shape,
+  so ten tubes are 1.164 yd3. Also: "a 1 hp motor at 120 volts" reads single phase (16 A) instead
+  of asking. Sheathing ("sheets of plywood for a 10x12 shed floor") and post-hole concrete no
+  longer refuse a blank nails-per-sheet or bag yield; they use the 60 nails and 0.45 cu ft the
+  pages state.
 - **Tons of AC, stairs by height, and stucco by area.** "How many btu is a 2 ton ac" and "how
   many tons is a 36000 btu unit" reach the unit converter (24,000 BTU/h; 3 tons). "How many
   stairs for a deck 30 inches high" put the 30 in the preferred riser height. Now a height, or a

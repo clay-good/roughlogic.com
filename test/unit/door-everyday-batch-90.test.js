@@ -589,3 +589,14 @@ test("a shared label word reads the word after it", () => {
   const rows = [{ d: "total_rise_in", l: "Total rise", u: "in", k: "number" }, { d: "total_run_in", l: "Total run", u: "in", k: "number" }];
   assert.deepEqual(queryFill("108 inch total rise 140 inch total run", rows).filled, { total_rise_in: "108", total_run_in: "140" });
 });
+
+// 2026-12-13: concrete by the count, a 120 V motor, sheets and post holes.
+test("ten sonotubes, a 120 v motor, plywood sheets and post-hole bags", async () => {
+  const c = await answerQuery({ query: "how much concrete for 10 sonotubes 12 inch 4 ft deep" });
+  assert.deepEqual([c.inputs.count, +c.result.cubic_yards.toFixed(3)], [10, 1.164]);
+  const m = await answerQuery({ query: "how many amps does a 1 hp motor draw at 120 volts" });
+  assert.deepEqual([m.inputs.phase, m.result.fla_A], ["single", 16]);
+  assert.equal((await answerQuery({ query: "how many amps does a 5 hp motor draw at 208 volts 3 phase" })).inputs.phase, "three");
+  assert.equal((await answerQuery({ query: "how many sheets of plywood for a 10x12 shed floor" })).result.sheets, 5);
+  assert.equal((await answerQuery({ query: "concrete for 4 post holes 10 inch 3 ft deep" })).status, "OK");
+});

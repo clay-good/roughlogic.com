@@ -187,14 +187,19 @@ export const boardFootageExample = {
 
 // --- Utility 45: Concrete Volume ---
 
-// dims: in { shape: dimensionless, waste_factor: dimensionless, length_ft: L, width_ft: L, thickness_in: L, diameter_in: L, height_ft: L, footing_thickness_in: L, footing_width_ft: L, stem_thickness_in: L, stem_height_ft: L } out: { cubic_feet: L^3, cubic_yards: L^3, cubic_yards_with_waste: L^3, bags_60lb: dimensionless, bags_80lb: dimensionless, waste_factor: dimensionless }
-export function computeConcreteVolume({ shape, waste_factor = 0.10, length_ft, width_ft, thickness_in, diameter_in, height_ft, footing_thickness_in, footing_width_ft, stem_thickness_in, stem_height_ft } = {}) {
+// dims: in { shape: dimensionless, waste_factor: dimensionless, count: dimensionless, length_ft: L, width_ft: L, thickness_in: L, diameter_in: L, height_ft: L, footing_thickness_in: L, footing_width_ft: L, stem_thickness_in: L, stem_height_ft: L } out: { cubic_feet: L^3, cubic_yards: L^3, cubic_yards_with_waste: L^3, bags_60lb: dimensionless, bags_80lb: dimensionless, waste_factor: dimensionless }
+export function computeConcreteVolume({ shape, waste_factor = 0.10, count = 1, length_ft, width_ft, thickness_in, diameter_in, height_ft, footing_thickness_in, footing_width_ft, stem_thickness_in, stem_height_ft } = {}) {
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   // Named inputs (was a ...rest) so the fixture-key check can see them; same values either way.
   const d = { length_ft, width_ft, thickness_in, diameter_in, height_ft, footing_thickness_in, footing_width_ft, stem_thickness_in, stem_height_ft };
   // Until 2026-09-26 a negative entry here returned a negative quantity with no error.
   if (["length_ft", "width_ft", "thickness_in", "diameter_in", "height_ft", "footing_thickness_in", "footing_width_ft", "stem_thickness_in", "stem_height_ft", "waste_factor"].some((k) => Number(arguments[0]?.[k]) < 0)) return { error: "Concrete dimensions and waste cannot be negative." };
   waste_factor = Number(waste_factor);
+  // spec-v2071: how many of the piece -- "10 sonotubes" answered for one
+  // tube. Blank is one.
+  if (count === null || count === undefined || count === "") count = 1;
+  count = Number(count);
+  if (!Number.isInteger(count) || count < 1 || count > 100000) return { error: "How many must be a whole number, 1 or more." };
   let cubic_ft = 0;
   if (shape === "slab") {
     const t_ft = (d.thickness_in || 0) / 12;
@@ -214,6 +219,7 @@ export function computeConcreteVolume({ shape, waste_factor = 0.10, length_ft, w
   } else {
     return { error: "Unknown shape." };
   }
+  cubic_ft *= count;
   const cubic_yards = cubic_ft / 27;
   const with_waste = cubic_yards * (1 + waste_factor);
   // v8 §C.4: bag-count rollup. Quikrete / Sakrete published yields:
@@ -658,6 +664,8 @@ export function renderConcrete(inputRegion, outputRegion, citationEl) {
   const waste = makeNumber("Waste factor (0-1)", "co-w", { step: "any", min: "0", max: "1", value: "0.10" });
   waste.input.value = "0.10";
   inputRegion.appendChild(waste.wrap);
+  const count = makeNumber("Pieces (identical piers, footings or pours; blank is one)", "co-n", { step: "1", min: "1" });
+  inputRegion.appendChild(count.wrap);
   const dimsHost = document.createElement("div"); inputRegion.appendChild(dimsHost);
   const oCF = makeOutputLine(outputRegion, "Cubic feet", "co-out-cf");
   const oCY = makeOutputLine(outputRegion, "Cubic yards", "co-out-cy");
@@ -686,7 +694,7 @@ export function renderConcrete(inputRegion, outputRegion, citationEl) {
   attachExampleButton(inputRegion, () => { shape.select.value = "slab"; refreshDims(); inputs.length_ft.value = "10"; inputs.width_ft.value = "10"; inputs.thickness_in.value = "4"; waste.input.value = "0.10"; update(); });
   function update() {
     const d = {}; for (const [k, el] of Object.entries(inputs)) d[k] = Number(el.value) || 0;
-    const r = computeConcreteVolume({ shape: shape.select.value, waste_factor: Number(waste.input.value) || 0, ...d }); stepsFor(outputRegion, inputRegion, null, r);
+    const r = computeConcreteVolume({ shape: shape.select.value, waste_factor: Number(waste.input.value) || 0, count: count.input.value === "" ? 1 : Number(count.input.value), ...d }); stepsFor(outputRegion, inputRegion, null, r);
     if (r.error) { oCF.textContent = r.error; oCY.textContent = "-"; oCYW.textContent = "-"; oBags60.textContent = "-"; oBags80.textContent = "-"; return; }
     oCF.textContent = fmt(r.cubic_feet, 2);
     oCY.textContent = fmt(r.cubic_yards, 3);
@@ -696,6 +704,7 @@ export function renderConcrete(inputRegion, outputRegion, citationEl) {
   }
   shape.select.addEventListener("input", () => { refreshDims(); update(); });
   waste.input.addEventListener("input", update);
+  count.input.addEventListener("input", update);
   refreshDims();
 }
 
@@ -4998,6 +5007,9 @@ export function computePostHoleConcrete({ num_posts = 0, hole_diameter_in = 0, h
   if (!(num_posts > 0)) return { error: "Number of posts must be positive." };
   if (!(hole_diameter_in > 0)) return { error: "Hole diameter must be positive." };
   if (!(hole_depth_in > 0)) return { error: "Hole depth must be positive." };
+  // A blank yield is the page's stated 0.45 cu ft (a 60 lb bag); the door
+  // sends null, which skipped it (2026-12-13).
+  if (bag_yield_cuft === null || bag_yield_cuft === "") bag_yield_cuft = 0.45;
   if (!(bag_yield_cuft > 0)) return { error: "Bag yield must be positive." };
   const hole_vol_each = Math.PI * Math.pow(hole_diameter_in / 2, 2) * hole_depth_in / 1728;
   const post_displace_each = post_side_in > 0 ? (post_side_in * post_side_in * hole_depth_in) / 1728 : 0;
@@ -9977,6 +9989,9 @@ export function computeSheathingTakeoff({ area_sf = 1600, waste_pct = 8, sheet_s
   const _g = _finiteGuard(arguments[0]); if (_g) return _g;
   if (!(area_sf > 0)) return { error: "Area must be positive (ft^2)." };
   if (!(sheet_sf > 0)) return { error: "Panel area must be positive (ft^2)." };
+  // A blank nails box is the page's stated 60 (6-in edge / 12-in field on a
+  // 4x8); the door sends null, which skipped it (2026-12-13).
+  if (nails_per_sheet === null || nails_per_sheet === "") nails_per_sheet = 60;
   if (!(nails_per_sheet > 0)) return { error: "Nails per sheet must be positive." };
   if (waste_pct < 0) return { error: "Waste cannot be negative (percent)." };
   const sheets = Math.ceil((area_sf * (1 + waste_pct / 100)) / sheet_sf - 1e-9);

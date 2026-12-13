@@ -576,6 +576,11 @@ export function queryFill(query, rows, opts) {
     const m = row && re.exec(String(query));
     if (m && !/\b(?:not|no|without)\s+(?:\w+\s+)?$/i.test(String(query).slice(0, m.index))) presetSelect[key] = opt;
   }
+  // 120 V is single phase (2026-12-13: "a 1 hp motor at 120 volts" asked).
+  if (!("phase" in presetSelect) && /\b1[12][05]\s*(?:v|volts?|vac)\b/i.test(String(query)) && !/\b(?:3|three)[\s-]*(?:phase|ph)\b/i.test(String(query))) {
+    const ph = rows.find((r) => r.d === "phase" && r.k === "select" && Array.isArray(r.o) && r.o.includes("single"));
+    if (ph) presetSelect.phase = "single";
+  }
   // Settle the mode first: a slab has no stem thickness for "4 in thick".
   if (rows.some((r) => Array.isArray(r.w))) {
     const mode = queryFill(query, rows.filter((r) => !Array.isArray(r.w)), opts);
@@ -829,6 +834,9 @@ export function queryFill(query, rows, opts) {
   if (shapeRow) {
     query = String(query);
     if (/\b(?:sono[\s-]?tubes?|piers?|post\s+holes?|(?:form\s+)?tubes?|caissons?)\b/i.test(query)) {
+      // "10 sonotubes 12 inch": ten of them (spec-v2071).
+      const countRow = numberRows.find((r) => r.d === "count");
+      if (countRow) query = query.replace(/\b(\d{1,4})\s+(?=(?:sono[\s-]?tubes?|piers?|post\s+holes?|(?:form\s+)?tubes?|holes?|caissons?)\b)/i, (m, n) => `, ${countRow.l} ${n}, `);
       query = query
         .replace(/\b(\d+(?:\.\d+)?)\s*(?:"|in(?:ch(?:es)?)?\.?)\s*(?:diameter\s+|round\s+|wide\s+)?(?:sono[\s-]?tubes?|piers?|post\s+holes?|(?:form\s+)?tubes?|holes?|caissons?)\b/gi, (m, d) => `, column, diameter ${d} in,`)
         .replace(/\b(\d+(?:\.\d+)?)\s*(?:"|in(?:ch(?:es)?)?\.?)\s*(?:wide|across|in\s+diameter|diameter)\b/gi, (m, d) => `, diameter ${d} in,`)
