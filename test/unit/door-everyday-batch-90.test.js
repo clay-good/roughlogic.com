@@ -477,3 +477,11 @@ test("a dropdown by the word people use for it", async () => {
   assert.equal((await pick("drywall for walls only 12x14 room 8 ft ceiling")).room_ceiling, "exclude");
   assert.equal((await pick("drywall 12x14 room 8 ft walls and ceiling")).room_ceiling, undefined);
 });
+
+// 2026-12-13: a count's noun at the end names its number, so the question
+// reads value-then-name throughout.
+test("a spring's wire and mean diameter stay apart before a coil count", async () => {
+  const r = await answerQuery({ query: "spring rate 0.08 in wire 0.6 in mean diameter 10 active coils music wire" });
+  assert.equal(r.id, "helical-spring-rate");
+  assert.deepEqual([r.inputs.wire_diameter_in, r.inputs.mean_coil_diameter_in, r.inputs.active_coils], [0.08, 0.6, 10]);
+});

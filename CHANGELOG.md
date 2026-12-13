@@ -6,6 +6,10 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A count at the end of a question no longer flips how the rest is read.** "Spring rate 0.08 in
+  wire 0.6 in mean diameter 10 active coils" put 0.6 in the wire diameter and dropped the 0.08:
+  the question reader decides from the last number whether each number is named by the words
+  after it, and a plain count ("10 active coils") did not count as a name. It does now.
 - **Fuel range reads the tank and the mpg apart.** "15 mpg 30 gallon tank" filled MPG 30 and a
   15-gallon tank, and "how far can I go on a 30 gallon tank at 15 mpg" picked the mode that sizes a
   tank for a target range, so it answered the wrong question. MPG is now a unit the question

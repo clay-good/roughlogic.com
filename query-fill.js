@@ -1834,7 +1834,18 @@ export function queryFill(query, rows, opts) {
     const tail = text.slice(last.end).match(/^\s+([a-z]+)\b/i);
     const nameTok = new Set(String((opts && opts.name) || "").toLowerCase().split(/[^a-z]+/));
     const lead = text.slice(0, first.index).toLowerCase().split(/[^a-z]+/).filter((w) => w && !nameTok.has(w));
-    namesAfter = Boolean(tail) && namesRow(tail[1], last).length === 1 && !lead.some((w) => namesRow(w, first).length);
+    // A count's noun names after it too: "0.08 in wire 0.6 in mean diameter 10
+    // active coils" read forward and put 0.6 in the wire (2026-12-13).
+    const countAfter = () => {
+      if (canonicalUnit(rawUnitOf(last, text))) return false;
+      const w = String(rawUnitOf(last, text) || "").toLowerCase();
+      if (!/^[a-z]{3,}$/.test(w) || NON_UNIT_WORDS.has(w)) return false;
+      const noun = w.replace(/(?<=[a-z]{3})s$/, "");
+      const after = text.slice(last.end).toLowerCase().match(/^\s*([a-z]+)/);
+      const words = [noun, w].concat(after ? [after[1], after[1].replace(/(?<=[a-z]{3})s$/, "")] : []);
+      return numberRows.filter((r) => (!rowUnit(r) || rowUnit(r) === "count") && words.some((x) => termsByRow.get(r.d).has(x))).length === 1;
+    };
+    namesAfter = (Boolean(tail) && namesRow(tail[1], last).length === 1 || countAfter()) && !lead.some((w) => namesRow(w, first).length);
   } else if (live.length === 1) {
     const tail = text.slice(quantities[live[0]].end).match(/^\s+([a-z]+)\b/i);
     namesAfter = Boolean(tail) && namesRow(tail[1], quantities[live[0]]).length === 1;
