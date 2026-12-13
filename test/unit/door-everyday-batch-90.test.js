@@ -837,3 +837,19 @@ test("a 20 C rise is a 36 F rise, while a 25 C reading is 77 F", async () => {
   assert.equal(queryFill("dew point at 25 degrees c and 50 percent humidity", T["psychrometric"]).filled.temperature_F, "77");
   assert.equal(queryFill("embrittlement range low 250 degrees c", T["tempering-temperature"]).filled.embrittlement_low_f, "482");
 });
+
+// 2026-12-13 fraction lens: "80%" into a box that holds a fraction is 0.8.
+test("a percent fills a fraction box as a fraction", async () => {
+  const b = await answerQuery({ query: "breaker size for 10 kw at 240 volts single phase power factor 80%" });
+  assert.equal(b.inputs.power_factor, 0.8); // was 80
+  const o = await answerQuery({ query: "off grid battery 10 kwh a day 2 days autonomy 90% round trip efficiency 80% depth of discharge 48 v" });
+  assert.equal(o.status, "OK");
+  assert.deepEqual([o.inputs.daily_load_wh, o.inputs.days_autonomy, o.inputs.dod_limit, o.inputs.round_trip_efficiency, o.inputs.system_voltage_v], [10000, 2, 0.8, 0.9, 48]);
+  assert.ok(Math.abs(o.result.nameplate_wh - 27777.78) < 0.01);
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync("data/fields")) { if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync("data/fields/" + f)).tiles); }
+  // ...but never a mi/kWh efficiency or a map-scale denominator.
+  assert.equal(queryFill("Vehicle efficiency at the battery 80%", T["ev-range-per-hour"]).filled.vehicle_efficiency_mi_per_kwh, "80");
+});

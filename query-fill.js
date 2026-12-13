@@ -485,6 +485,7 @@ function isLabelWord(raw, labelWords) {
   return Boolean(raw) && labelWords instanceof Set && labelWords.has(raw);
 }
 
+const FRACTION_BOX = /\b(efficiency|eff|eta|power factor|pf\d?|fraction|share|utilization|load factor|demand factor|diversity|derate|light-loss factor|llf|bifaciality|fill factor|coverage fraction|capacity factor|duty cycle|availability|occupancy rate|vent fraction|drift fraction)\b|\bas a (?:fraction|decimal)\b/i;
 const TEMP_DIFFERENCE = /\b(rise|difference|delta|differential|increase|drop|change|split|range|approach|superheat|subcool(?:ing)?|offset|dt|delta t)\b|\u0394t/i;
 function valueFor(qty, row, text, labelWords) {
   const fieldUnit = rowUnit(row);
@@ -513,6 +514,11 @@ function valueFor(qty, row, text, labelWords) {
   // Refuse: we do not know whether it agrees, and guessing here is exactly
   // how a temperature ends up in a pressure field.
   if (fieldUnit && raw && !prose && !qtyUnit) return null;
+  // A percent into a box that holds the same quantity as a FRACTION: "80%
+  // efficient" is 0.8 in "Efficiency as a fraction", not 80 (2026-12-13: 134
+  // fraction boxes answered from 80 without a word, 337 more refused).
+  if (!fieldUnit && qtyUnit === "pct" && FRACTION_BOX.test(String(row.l || "")) && !/%|percent|\bpct\b|denominator|\/\s*kwh|\bmi\b/i.test(String(row.l || "")) && !/_per_|denominator|kwh/i.test(row.d))
+    return String(Number((qty.value / 100).toPrecision(12)));
   // Neither side declares a unit, or only one does: a plain number. Allowed,
   // but it never wins on its own -- see the phases below.
   if (!fieldUnit || !qtyUnit) return String(qty.value);
@@ -1322,6 +1328,24 @@ export function queryFill(query, rows, opts) {
           return `, ${rise[0].l} ${+d.toFixed(6)} ${boxC ? "degc" : "degf"},`;
         });
     }
+  }
+  // A daily energy box in Wh: "10 kwh a day" is 10,000 Wh, and a battery
+  // bank's "48 v" picks its voltage (2026-12-13: 10 Wh, and 48 became the
+  // round-trip efficiency).
+  const whDay = numberRows.find((r) => r.d === "daily_load_wh");
+  if (whDay) query = String(query).replace(/\b(\d[\d,]*(?:\.\d+)?)\s*(k?)wh\s*(?:(?:a|per|each|every)\s+day|\/\s*day|daily)\b/i,
+    (m, n, k) => `, ${whDay.l} ${+(Number(n.replace(/,/g, "")) * (k ? 1000 : 1)).toFixed(6)},`);
+  // "90% round trip efficiency", "80% depth of discharge", "2 days autonomy":
+  // the figure before its name.
+  for (const [d, re] of [["round_trip_efficiency", "round[\\s-]*trip(?:\\s+efficiency)?|rte"], ["dod_limit", "depth[\\s-]+of[\\s-]+discharge|dod"], ["days_autonomy", "days?\\s+(?:of\\s+)?autonomy"]]) {
+    const r = numberRows.find((x) => x.d === d);
+    if (r && whDay) query = String(query).replace(new RegExp("\\b(\\d+(?:\\.\\d+)?)\\s*(%|percent)?\\s*(?:" + re + ")\\b", "i"),
+      (m, n, pc) => `, ${r.l} ${pc ? +(n / 100).toFixed(6) : n},`);
+  }
+  const sysV = selectRows.find((r) => r.d === "system_voltage_v");
+  if (sysV && !("system_voltage_v" in presetSelect)) {
+    const vm = String(query).match(/\b(\d+)\s*(?:v|volts?|vdc)\b/i);
+    if (vm && sysV.o.includes(vm[1])) { presetSelect.system_voltage_v = vm[1]; query = String(query).replace(vm[0], " "); }
   }
   // A trowel by its notch: "1/2 inch trowel" is the half-inch notch, not a
   // number for any box (2026-12-13: it went unread and the answer used the

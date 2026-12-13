@@ -6,6 +6,17 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Percents into fraction boxes.**
+  - A percent typed for a box that holds a fraction was read as the whole number: "power factor
+    80%" filled 80, not 0.8. Through the door, 134 such boxes answered from 80 without a warning,
+    and 337 more refused or warned.
+  - A percent now fills an efficiency, power factor, fraction, share, utilization, load, demand
+    or capacity factor, derate, light-loss factor or duty-cycle box as N/100. That covers 197
+    boxes, each checked against its worked example, which is between 0 and 1 for all of them.
+    Excluded: boxes whose own label says %, a mi/kWh efficiency, and map-scale denominators.
+  - **Off-grid battery:** "10 kwh a day" filled a 10 Wh daily load; it now fills 10,000 Wh.
+    "48 v" picks the system voltage, where it had become the round-trip efficiency. "90% round
+    trip efficiency", "80% depth of discharge" and "2 days autonomy" now fill their boxes.
 - **Temperature differences in the other scale.** A rise, delta-T, approach, superheat or swing
   given in Celsius was converted like a reading: "a 20 C rise" filled 68 F, not 36 F. All 54
   such boxes were wrong, and every calculator using one over-sized its answer. A difference
