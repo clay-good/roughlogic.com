@@ -498,6 +498,7 @@ function valueFor(qty, row, text, labelWords) {
   if (qty.offset && !/\b(from|distance|offset|away|setback|base|clearance|spacing)\b/i.test(String(row.l || "") + " " + row.d.replace(/_/g, " "))) return null;
   if (qty.delta && !/\b(rise|difference|delta|split|increase|differential|dt|drop|change)\b/i.test(String(row.l || "") + " " + row.d.replace(/_/g, " "))) return null;
   if (qty.rate && fieldUnit && !new RegExp("\\bper " + qty.rate + "\\b").test(String(row.l || "").toLowerCase())) return null;
+  if (qty.perQty && !/\bper\b|\/|\brate\b|\bcoverage\b|\beach\b|\bunit (?:cost|price|weight)\b/i.test(String(row.l || "")) && !/_per_|^per_|_p(?:sf|lf|cy|gal)$|rate|coverage|unit_/i.test(row.d)) return null;
   // The word RIGHT AFTER a figure names the box it belongs in, and it outranks
   // a label term anywhere else in the sentence. "What is the daily rate for a
   // 95000 salary" put 95000 in HOURLY RATE, because "rate" names that box and
@@ -1971,6 +1972,14 @@ export function queryFill(query, rows, opts) {
     // when the two words are themselves a unit, the unit wins (2026-12-08).
     if (per && canonicalUnit(rawUnitOf(q, text)) && /\sper\s/.test(String(rawUnitOf(q, text)))) continue;
     if (per) q.rate = { mo: "month", yr: "year", wk: "week", hr: "hour", h: "hour", min: "minute", sec: "second" }[per[1]] || per[1];
+    // A rate over a QUANTITY, not a time: "20 lb per ft", "4 lb per 1000 sq
+    // ft", "5 psi per 100 ft", "$3 per sq ft", "400 sq ft per gallon" filled
+    // the plain lb / psi / usd / ft2 box in 110-170 tiles each (2026-12-13).
+    // Only a box that is itself a "per" figure may take one (see valueFor).
+    else if (!/\//.test(String(rawUnitOf(q, text) || ""))) {
+      const over = text.slice(q.end).match(/^\s*(?:(?:ft|feet|foot|yd|yards?|in|inch(?:es)?|gal(?:lons?)?|lbs?|pounds?|psi|dollars?)\.?\s+)?(?:per|\/)\s*(?:\d[\d,]*\s*)?(?:sq(?:uare)?\.?\s*(?:ft|feet|foot|yd|yards?|in|inch(?:es)?)|cu(?:bic)?\.?\s*(?:ft|feet|foot|yd|yards?)|linear\s+(?:ft|feet|foot)|ft|feet|foot|yd|yards?|in|inch|gal(?:lons?)?|lb|lbs|pounds?|tons?|bags?|sheets?|units?|pieces?|each|lf|sf|acres?|squares?|person|people|heads?|bushels?)\b/i);
+      if (over) q.perQty = true;
+    }
   }
   const suppressed = new Set();
   const labelAdjacent = [];   // [row key, quantity index] -- see the label-span pass below

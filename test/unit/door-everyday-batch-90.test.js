@@ -1066,3 +1066,15 @@ test("a spaced unit of another family never fills a box", async () => {
   assert.equal(queryFill(`${amps} 120 v`, T["voltage-drop"]).filled.current_A, undefined);
   assert.equal(queryFill(`${amps} 20 a`, T["voltage-drop"]).filled.current_A, "20");
 });
+
+// 2026-12-13 rate lens: "20 lb per ft" is a rate, not a 20 lb weight.
+test("a rate over a quantity only fills a per box", async () => {
+  const { queryFill } = await import("../../query-fill.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const T = {};
+  for (const f of readdirSync(new URL("../../data/fields/", import.meta.url))) if (f !== "manifest.json") Object.assign(T, JSON.parse(readFileSync(new URL("../../data/fields/" + f, import.meta.url))).tiles);
+  const id = Object.keys(T).find((k) => T[k].filter((r) => r.k === "number" && r.u === "lb").length === 1 && T[k].some((r) => r.d === "tension_lb"));
+  const row = T[id].find((r) => r.u === "lb");
+  assert.equal(queryFill(`${row.l} 20 lb per ft`, T[id]).filled[row.d], undefined);
+  assert.equal(queryFill(`${row.l} 20 lb`, T[id]).filled[row.d], "20");
+});

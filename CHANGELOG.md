@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **A rate over a quantity fills only a "per" box.** "20 lb per ft" and "4 lb per 1000 sq ft"
+  filled a plain 20 lb or 4 lb box in 170 calculators, "5 psi per 100 ft" filled a plain psi
+  box in 110, and "400 sq ft per gallon" filled an area box in 148. These now fill only a box
+  whose label or key says it is a rate ("per", "rate", "coverage", "each"). Rates over time were
+  already handled.
 - **A spaced unit from another family is refused.** "5 h" filled 5 ft in 305 length boxes,
   "500 g" filled 500 hours in 66 hour boxes, and "120 v" filled 120 A in 56 amp boxes. A spaced
   one-letter unit that cannot convert to the box's unit now leaves the box empty. That number
