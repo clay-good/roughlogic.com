@@ -65,7 +65,7 @@ test("renderer fuel-range exposes price_per_gal field + cost output rows", async
   assert.match(t, /Cost per mile/);
 });
 
-// Citation strings consistent with cost-output disclosure rule.
+// Citation strings consistent with the optional-cost disclosure rule.
 test("fuel-range citation calls out the optional-cost / never-persisted rule", async () => {
   const t = await readCalc("calc-mechanic.js");
   assert.match(t, /never persisted, never reported/);

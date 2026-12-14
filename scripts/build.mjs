@@ -195,7 +195,6 @@ const FILES = [
   "steam-tables.js",
   "constant-notes.js",
   // v8 Phase D shared helpers
-  "cost-output.js",
   "context-band.js",
   "standard-sizes.js",
   // v10 Phase B.1 shared helper (limitation banner for simplified-screening tiles)

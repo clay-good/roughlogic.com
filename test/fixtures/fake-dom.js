@@ -174,9 +174,8 @@ export class Node {
   // min / max / step and hidden are REFLECTED IDL attributes: in a browser
   // `el.min = "0"` sets the attribute, and `getAttribute("min")` reads it back.
   // Most boxes here get theirs through makeNumber's `setAttribute` loop, but a
-  // few are hand-built and assign the PROPERTY -- cost-output.js, which many
-  // tiles share, does `input.step = "any"; input.min = "0"` -- and those were
-  // invisible to anything reading the attribute, including this project's own
+  // few are hand-built and assign the PROPERTY (`input.step = "any";
+  // input.min = "0"`) -- and those were invisible to anything reading the attribute, including this project's own
   // declared-minimum sweep. `hidden` matters for a different reason:
   // steps-panel.js skips a control with `closest("[hidden]")`, which can only
   // match an attribute.

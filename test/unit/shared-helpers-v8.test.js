@@ -1,40 +1,9 @@
-// v8 Phase D - shared helpers (cost-output, context-band, standard-sizes).
+// v8 Phase D - shared helpers (context-band, standard-sizes).
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatCost, formatCostOutput } from "../../cost-output.js";
 import { formatContextBand } from "../../context-band.js";
 import { roundToStandard, STANDARD_SIZES } from "../../standard-sizes.js";
-
-// --- D.1 cost-output ---
-
-test("formatCost renders USD with two decimals", () => {
-  assert.equal(formatCost(3.5), "$3.50");
-  assert.equal(formatCost(1234.567), "$1,234.57");
-  assert.equal(formatCost(0), "$0.00");
-});
-
-test("formatCost handles non-finite gracefully", () => {
-  assert.equal(formatCost(NaN), "-");
-  assert.equal(formatCost(undefined), "-");
-});
-
-test("formatCostOutput total = quantity × unitPrice", () => {
-  const r = formatCostOutput(10, 3.50, "sheet");
-  assert.equal(r.total_usd, 35);
-  assert.equal(r.total_text, "$35.00");
-  assert.match(r.per_unit_text, /\$3\.50 per sheet/);
-});
-
-test("formatCostOutput returns null for negative inputs", () => {
-  assert.equal(formatCostOutput(-1, 3.50, "sheet"), null);
-  assert.equal(formatCostOutput(10, -3.50, "sheet"), null);
-});
-
-test("formatCostOutput returns null for non-finite inputs", () => {
-  assert.equal(formatCostOutput("abc", 3.50, "sheet"), null);
-  assert.equal(formatCostOutput(10, NaN, "sheet"), null);
-});
 
 // --- D.2 context-band ---
 

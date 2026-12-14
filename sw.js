@@ -174,7 +174,6 @@ const SHELL_ASSETS = [
   "./citation-bucket.js",
   "./steam-tables.js",
   "./constant-notes.js",
-  "./cost-output.js",
   "./context-band.js",
   "./standard-sizes.js",
   "./limitation-banner.js",

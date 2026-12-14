@@ -6,6 +6,11 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **`cost-output.js` removed.** No page or module imported it: the v8 "Show cost" helper was
+  shipped in every build and precached by the service worker, but only its unit tests loaded it.
+  `buildCostDisclosure` had no caller at all, and two test comments called it a helper "which many
+  tiles share". The file, its build and precache entries, its tests and its mentions in
+  `docs/architecture.md`, `docs/deployment.md` and `docs/performance.md` are gone.
 - **Unused code removed.** Four declarations nothing read: `TRADES` and `pendingProvenance` in
   `app.js` (the first noted as dead in an earlier entry, the second superseded by `pendingQuery`),
   `IMC_2021` in `citations.js`, and `LOOSE_FACTORY` in `scripts/extract-bespoke-schemas.mjs`

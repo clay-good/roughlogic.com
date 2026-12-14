@@ -21,8 +21,8 @@ test("fake DOM: a reflected property is readable as its attribute, as in a brows
   const doc = installDocument();
 
   // min / max / step. Most boxes get these through makeNumber's setAttribute
-  // loop, but cost-output.js -- which many tiles share -- assigns the PROPERTY
-  // (`input.step = "any"; input.min = "0"`), and so do a few hand-built rows.
+  // loop, but a few hand-built rows assign the PROPERTY
+  // (`input.step = "any"; input.min = "0"`).
   // Those were invisible to anything reading the attribute, which included this
   // project's own declared-minimum sweep: it read 7,756 of 8,547 boxes bounded
   // when the true figure was 7,765.

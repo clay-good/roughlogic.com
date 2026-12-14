@@ -58,7 +58,7 @@ active. Cache version is keyed to the build hash.
 |  |   documented gzip cap in check-module-sizes.mjs) plus     | |
 |  |   citations / tile-meta / limitation-banner /             | |
 |  |   search-discovery / hash-state / clipboard /             | |
-|  |   cost-output / v5-platform                               | |
+|  |   v5-platform                                             | |
 |  +-----------------------------------------------------------+ |
 |           |                              |                     |
 |           v                              v                     |
