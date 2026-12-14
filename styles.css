@@ -348,12 +348,11 @@ main {
   box-shadow: 0 0 0 4px rgba(90, 169, 255, 0.18);
 }
 
-.search-results {
+.search-panel {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
   right: 0;
-  list-style: none;
   margin: 0;
   padding: 6px;
   background: var(--bg-secondary);
@@ -366,7 +365,13 @@ main {
   text-align: left;
 }
 
-.search-results[hidden] { display: none; }
+.search-panel[hidden] { display: none; }
+
+.search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 
 .search-result {
   display: flex;
@@ -388,6 +393,7 @@ main {
 }
 
 .search-empty {
+  margin: 0;
   padding: 16px 14px;
   color: var(--fg-muted);
   font-size: 1rem;
