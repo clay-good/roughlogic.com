@@ -1250,6 +1250,8 @@
     {"term":"generator size for whole house backup","target":"generator-sizing","kind":"question"},
     {"term":"running vs starting watts generator","target":"generator-sizing","kind":"question"},
     {"term":"how big a generator to start my ac","target":"generator-sizing","kind":"question"},
+    {"term":"how big a generator","target":"generator-sizing","kind":"question"},
+    {"term":"how big of a generator","target":"generator-sizing","kind":"question"},
     {"term":"generator wattage for fridge freezer and furnace","target":"generator-sizing","kind":"question"},
     {"term":"portable generator size for home essentials","target":"generator-sizing","kind":"question"},
     {"term":"surge watts for a well pump generator","target":"generator-sizing","kind":"question"},

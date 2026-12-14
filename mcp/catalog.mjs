@@ -1714,6 +1714,10 @@ async function fieldRowsFor(id, group) {
 
 // The connective vocabulary a trade catalog shares everywhere. A match on one
 // of these is not evidence that THIS tile is the one the caller meant.
+// A conductor size as written: "12 awg", "#6", "4/0", "350 kcmil".
+// A "#4" only beside a conductor word: "#4 rebar" is a bar.
+const WIRE_SIZE_WRITTEN = /\b[1-4]\/0\b|\b\d{1,2}\s*(?:awg|gauge|ga)\b|#\s*\d{1,2}(?:\/0)?\s+(?:thhn|thwn|xhhw|wires?|conductors?|copper|cu|al|aluminum)\b|\b\d{3,4}\s*(?:kcmil|mcm)\b/i;
+
 const TILE_NAME_NOISE = new Set([
   "calculator", "calculators", "sizing", "size", "load", "loads", "flow",
   "drop", "rate", "factor", "index", "chart", "table", "length", "weight",
@@ -2180,7 +2184,11 @@ export async function answerQuery({ query } = {}) {
       // One number fills one box: "12 awg" is not also a 12 V system.
       const numeric = Object.values(f.filled).filter((v) => /^-?\d/.test(String(v))).length;
       if (numeric > (q.match(/\d+(?:\.\d+)?/g) || []).length) return { n, numeric, unread: 0, complete: false };
-      return { n, numeric, unread: (f.unmatched || []).length, complete: n > 0 && !missing.length && !(f.unmatched || []).length && !(f.converted || []).length };
+      // A wire size the tile has no dropdown for is unread too: "voltage drop
+      // 200 ft #4/0 copper 150 amps" answered the smallest size that passes,
+      // and that size's drop, beside a 4/0 it never read (2026-12-14).
+      const gaugeLost = WIRE_SIZE_WRITTEN.test(q) && !rows.some((x) => x.k === "select" && x.d in f.filled && ["12", "4/0"].some((o) => (x.o || []).includes(o)));
+      return { n, numeric, unread: (f.unmatched || []).length + (gaugeLost ? 1 : 0), complete: !gaugeLost && n > 0 && !missing.length && !(f.unmatched || []).length && !(f.converted || []).length };
     };
     // Only when the first pick left a number unread: "12 awg ... 100 feet 15
     // amps" is the voltage-drop tile asking for its voltage, not a 12 V system.
@@ -2188,6 +2196,27 @@ export async function answerQuery({ query } = {}) {
     // "NEC 220.61"): that question names the calculator.
     const nameNums = new Set(String(results[0].name || (byId.get(results[0].id) || {}).name || "").match(/\d+(?:\.\d+)?/g) || []);
     if ((q.match(/\d+(?:\.\d+)?/g) || []).some((x) => nameNums.has(x))) return chosen;
+    // A question asking what something weighs is not answered by a tile with
+    // no weight among its answers: "how much does a 20 foot log 18 inches
+    // diameter weigh" answered board feet, and "...a 24 inch oak tree weigh"
+    // a root-zone radius (2026-12-14). A ranked weight calculator whose name
+    // the question shares a word with takes it instead.
+    const asksWeight = /\bhow\s+heavy\b|\b(?:how\s+much|what)\s+(?:do|does|did|would|will|can)\b[^?]*\bweighs?\b|^(?:what(?:\s+is|'s)\s+the\s+)?weight\s+of\b/i.test(q);
+    // A tile whose answers carry no captions, or whose name is a weight, is
+    // given the benefit of the doubt.
+    const weighs = async (r) => {
+      if (/\bweight\b/i.test(String(r.name || (byId.get(r.id) || {}).name || ""))) return true;
+      const labels = Object.entries(await outputLabels(r.id));
+      return !labels.length || labels.some(([k, l]) => /weigh|(?:^|_)(?:lbs?|tons?|kg)(?:_|$)|\bpounds\b|\bmass\b/i.test(k + " " + l));
+    };
+    if (asksWeight && !(await weighs(results[0]))) {
+      const words = new Set(q.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3));
+      for (const r of results.slice(1, 5)) {
+        const name = String(r.name || (byId.get(r.id) || {}).name || "").toLowerCase().split(/[^a-z]+/);
+        if (!name.includes("weight") || !name.some((w) => w !== "weight" && w.length >= 3 && !TILE_NAME_NOISE.has(w) && words.has(w))) continue;
+        if (await weighs(r)) return r;
+      }
+    }
     const first = await read(results[0]);
     if (!first || first.complete || !first.unread) return chosen;
     // ...and the runner-up must be about what was asked: a word of its name in
@@ -2197,7 +2226,7 @@ export async function answerQuery({ query } = {}) {
     const named = (r) => String(r.name || (byId.get(r.id) || {}).name || "").toLowerCase().split(/[^a-z]+/)
       .some((w) => w.length >= 4 && !["calculator", "solver", "sizing", "check", "with", "from", "and", "the"].includes(w) && (said.has(w) || said.has(w.replace(/s$/, ""))));
     for (const r of results.slice(1, 3)) {
-      if (!named(r)) continue;
+      if (!named(r) || (asksWeight && !(await weighs(r)))) continue;
       const other = await read(r);
       // Numbers read, not boxes filled: a mode dropdown the question never set
       // counted as a fill, so "gallons in 100 feet of 2 inch pipe" stayed on a

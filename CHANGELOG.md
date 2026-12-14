@@ -6,6 +6,19 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Wire sizes 1/0 to 4/0 and kcmil.** "4/0 awg" was read as #4, and "4/0 aluminum wire" or "350
+  mcm" left the size on its 10 AWG default: 100 ft of 4/0 aluminum weighed 0.96 lb, and a 4/0
+  voltage drop came back 15%. Aught sizes, kcmil and MCM now pick the size. A voltage-drop question
+  that names a size answers for that size, not the smallest size that passes.
+- **Hours-of-service rules.** "My 70 hour clock" and "the 11 hour rule" name a rule; the 70 filled
+  the hours already used, and one phrasing reached a pesticide re-entry interval. "60 hour clock"
+  picks the 60-hour/7-day carrier.
+- **Water heater and EV charger breakers.** A storage water heater (NEC 422.13) and an EV charger
+  (NEC 625.41) are continuous loads: a 4,500 W water heater sized a 20 A breaker where 125% calls
+  for 25 A.
+- **Weight questions.** "How much does a log/tree weigh" was answered in board feet or a root-zone
+  radius. A tile with no weight among its answers no longer answers a weight question.
+
 - **Temperature scales in words.** "72 degrees fahrenheit", "22 celsius" and "72 deg" were unread
   in every temperature box. "22 centigrade" filled 22 as °F in 52 boxes, and a bare "22 C" filled
   22 °F in 18 boxes, including glycol protection, supply dry-bulb and delta-T. All of these now
