@@ -16,7 +16,7 @@
 // No NEC, IPC, IRC, ASHRAE Fundamentals, ACCA Manual J, NFPA, or AWC
 // licensed code text is bundled.
 
-import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { createHash } from "node:crypto";

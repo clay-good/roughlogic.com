@@ -20,7 +20,7 @@
 
 import { readFile, readdir } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
-import { resolve, relative } from "node:path";
+import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 
 const ROOT = resolve(new URL(".", import.meta.url).pathname, "..");

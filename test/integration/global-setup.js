@@ -23,7 +23,6 @@
 //
 // Set PORT to run on your own port when another checkout legitimately holds
 // the default one: `PORT=8181 npm run test:e2e`.
-import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 

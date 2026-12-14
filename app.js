@@ -153,7 +153,6 @@ const TOOL_DATA_SOURCES = {
   "hud-fmr": { folder: "realestate", shard: "hud-fmr.json", label: "HUD Fair Market Rents, FY2026 (federal-published)" },
 };
 
-const TRADES = ["electrical", "plumbing", "hvac", "restoration", "carpentry", "fire", "trucking", "mechanic", "agriculture", "water", "stage", "kitchen", "field", "reference", "accounting", "small-business", "tax", "legal", "lab", "compliance"];
 // spec-v107: groups S (Legal), U (Veterinary), V (EMS), W (Aviation) retired.
 // Gaps in the letter sequence are expected and allowed (spec-v106 §5).
 const GROUPS = ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "T", "X", "Y", "Z"];
@@ -325,8 +324,7 @@ const state = {
 // from the URL would make a shared link claim its recipient typed it. It lives
 // in memory, is consumed by the very next renderToolView, and is cleared
 // there whether it was used or not.
-let pendingProvenance = null;
-
+//
 // The words the reader typed, for the one navigation that is about to happen.
 let pendingQuery = null;
 

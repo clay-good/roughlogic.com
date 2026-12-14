@@ -24,7 +24,7 @@
 // Wired into `npm run lint` and through to `npm run audit`.
 
 import { readFile, readdir } from "node:fs/promises";
-import { resolve, relative } from "node:path";
+import { resolve } from "node:path";
 import { existsSync } from "node:fs";
 
 const ROOT = resolve(new URL(".", import.meta.url).pathname, "..");

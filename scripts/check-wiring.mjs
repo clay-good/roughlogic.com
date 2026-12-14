@@ -33,7 +33,7 @@
 
 import { readFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { resolve, dirname, basename } from "node:path";
+import { resolve, basename } from "node:path";
 
 const ROOT = resolve(new URL(".", import.meta.url).pathname, "..");
 

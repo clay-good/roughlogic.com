@@ -403,12 +403,6 @@ function readableNumber(n) {
   return Number(n.toPrecision(6));
 }
 
-// Case- and separator-insensitive comparison, for deciding whether a field
-// label and its machine key say the same thing ("AWG" / "awg").
-function squash(s) {
-  return String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
-}
-
 // The result-key humanizer moved to the repo root as key-labels.js so the
 // agent door can use the same fallback this page does -- see that file.
 // Imported (not just re-exported) because this module calls it, and re-exported

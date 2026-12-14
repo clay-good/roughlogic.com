@@ -88,7 +88,6 @@ const ASHRAE_62_1 = "ASHRAE 62.1-2022 (Ventilation for Acceptable Indoor Air Qua
 const ASHRAE_FREE = "Free read-only access to ASHRAE standards at ashrae.org (Technical Resources, read-only standards).";
 const ACCA_J = "ACCA Manual J, 8th edition.";
 const ACCA_DISCLOSURE = "Editions available: ACCA Manual J 8th ed. is the current published edition. The simplified estimator on this tile is not a code-compliant load calculation; ACCA Manual J supersedes any rule of thumb the tile applies.";
-const IMC_2021 = "IMC 2021 (International Mechanical Code).";
 
 // Plumbing / gas common phrasing (Group B audit, priority 2 per spec §6).
 const IPC_2027 = "IPC 2027 (International Plumbing Code).";

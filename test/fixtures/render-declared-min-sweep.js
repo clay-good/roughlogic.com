@@ -45,7 +45,6 @@
 //    invalid, `run_calculator` warns and `answer_query` refuses. 95 fields
 //    declare min="0" while their compute still accepts a negative, and that is
 //    the documented design rather than 95 defects. Do not "fix" them.
-import * as nodeModule from "node:module";
 
 const { installDocument, installTimers, flushTimers } = await import("./fake-dom.js");
 const { RENDERER_MAP } = await import("./renderer-map.js");

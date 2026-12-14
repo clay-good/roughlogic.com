@@ -28,7 +28,6 @@
 // c970d044 established). test/unit/steps-panel-guard.test.js pins that.
 //
 // Zero dependencies, no network. `node scripts/check-blank-defaults.mjs`.
-import { readFileSync, readdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 

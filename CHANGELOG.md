@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Unused code removed.** Four declarations nothing read: `TRADES` and `pendingProvenance` in
+  `app.js` (the first noted as dead in an earlier entry, the second superseded by `pendingQuery`),
+  `IMC_2021` in `citations.js`, and `LOOSE_FACTORY` in `scripts/extract-bespoke-schemas.mjs`
+  (superseded by the alias-aware pattern inside `parseFieldsLoose`). Also `squash()` in
+  `scripts/build-shells.mjs`, orphaned when the worked example stopped comparing labels to keys,
+  and eleven unused imports across ten scripts and test fixtures. No output changes.
 - **Temperature scales in words.** "72 degrees fahrenheit", "22 celsius" and "72 deg" were unread
   in every temperature box. "22 centigrade" filled 22 as °F in 52 boxes, and a bare "22 C" filled
   22 °F in 18 boxes, including glycol protection, supply dry-bulb and delta-T. All of these now

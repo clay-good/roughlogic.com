@@ -28,7 +28,7 @@
 // Standalone Node 20 script using only built-ins. No network, no deps.
 // Runs after `build` in `npm run audit`.
 
-import { readFile, readdir, stat } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { resolve, relative, dirname, posix } from "node:path";
 import { existsSync } from "node:fs";
 

@@ -646,10 +646,9 @@ function parseComputeCall(body) {
 // picks up two families the strict parser drops: selects whose options come
 // from a function (`makeSelect("AWG size", "awgg-awg", awgOptions())`), and the
 // text/textarea/row factories it never modelled at all.
-// The `[\w$]*` before `make` matters: several modules namespace their copy of
-// the factory (`_v26makeNumber`, `_v8w_makeNumber`), and anchoring on a bare
-// `make` skipped every one of those renderers.
-const LOOSE_FACTORY = /\b([A-Za-z_$][\w$]*)\s*=\s*[\w$]*make(?:Number|Select|Text|Textarea|RowField)\(\s*("(?:[^"\\]|\\.)*")\s*,/g;
+// The `\w*` before the factory name matters: several modules namespace their
+// copy of the factory (`_v26makeNumber`, `_v8w_makeNumber`), and anchoring on a
+// bare `make` skipped every one of those renderers.
 function parseFieldsLoose(body, aliases = DEFAULT_ALIASES) {
   const fields = new Map();
   const RE = new RegExp("\\b([A-Za-z_$][\\w$]*)\\s*=\\s*(?:\\w*(?:" + aliases.anyInput + "))\\(\\s*(\"(?:[^\"\\\\]|\\\\.)*\")\\s*,", "g");
