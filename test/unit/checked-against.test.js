@@ -12,7 +12,7 @@ import { loadCheckedAgainst, checkedAgainstLine } from "../../scripts/build-shel
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PREFIX = "Checked against published worked examples from: ";
-const NONE = "No published worked example is on file for this calculation.";
+const NONE = /^Checked by hand(?: and by an independent reference test)?\. No published example covers this one yet\.$/;
 
 test("every page's checked-against line is true to that tile's registry rows", async () => {
   const { rows } = JSON.parse(readFileSync(resolve(ROOT, "test/fixtures/worked-examples.json"), "utf8"));
@@ -40,7 +40,7 @@ test("every page's checked-against line is true to that tile's registry rows", a
         if (!pubs.some((p) => p.startsWith(stem))) bad.push(`${id}: "${it}" is not one of its publishers`);
       }
       if (/reference test/.test(line)) bad.push(`${id}: named-source line claims a reference test`);
-    } else if (line.startsWith(NONE)) {
+    } else if (NONE.test(line)) {
       none++;
       if (pubs.length) bad.push(`${id}: says no published example but has ${pubs.length} named row(s)`);
       if (/independent reference test/.test(line) !== derivedOnly) bad.push(`${id}: reference-test clause ${derivedOnly ? "missing on" : "claimed by"} a ${derivedOnly ? "" : "non-"}derived-only tile`);
@@ -53,9 +53,9 @@ test("every page's checked-against line is true to that tile's registry rows", a
 
 test("a method name is not a publisher, and a long publisher is clipped without breaking the sentence", () => {
   const row = (pub, extra = {}) => ({ source_publisher: pub, source_title: "t", source_section_or_page: "s", source_edition_or_year: "e", ...extra });
-  assert.ok(checkedAgainstLine([row("one-way ANOVA (hand-computed, scipy cross-checked)")], false).startsWith(NONE), "lowercase lead = a method");
-  assert.ok(checkedAgainstLine([row("Project (first-principles)")], true).endsWith("and an independent reference test."));
-  assert.ok(checkedAgainstLine([row("NFPA", { source_title: "the spec-v12 worked example, recomputed" })], false).startsWith(NONE), "a recomputed spec row is not an outside source");
+  assert.equal(checkedAgainstLine([row("one-way ANOVA (hand-computed, scipy cross-checked)")], false), "Checked by hand. No published example covers this one yet.", "lowercase lead = a method");
+  assert.equal(checkedAgainstLine([row("Project (first-principles)")], true), "Checked by hand and by an independent reference test. No published example covers this one yet.");
+  assert.ok(checkedAgainstLine([row("NFPA", { source_title: "the spec-v12 worked example, recomputed" })], false).startsWith("Checked by hand."), "a recomputed spec row is not an outside source");
   assert.equal(checkedAgainstLine([row("NFPA"), row("NFPA"), row("Mike Holt Enterprises")], false), PREFIX + "NFPA; Mike Holt Enterprises.");
   assert.equal(checkedAgainstLine(["A", "B", "C", "D", "E"].map((p) => row(p + " Co")), false), PREFIX + "A Co; B Co; C Co; and 2 more.");
   const long = checkedAgainstLine([row("University of Washington Rural Technology Initiative (Briggs, Forest Products Measurements and Conversion Factors, 1994)")], false);
