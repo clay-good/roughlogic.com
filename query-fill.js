@@ -636,8 +636,10 @@ const CHECKBOX_WORDS = {
   primer_needed: /\b(?:primer|priming|prime\s+(?:it|coat|the))\b/i,
   // A storage water heater (NEC 422.13) and an EV charger (NEC 625.41) are
   // continuous by code: "a 4500 watt water heater" sized a 20 A breaker where
-  // 125% calls for 25 A (2026-12-14). Not a tankless one: 422.13 is storage.
-  continuous: /\bcontinuous(?:\s+(?:load|duty))?\b|(?<!\b(?:tankless|on[\s-]demand|instant(?:aneous)?)\s+)\b(?:electric\s+)?water\s+heater\b|\b(?:ev|electric\s+vehicle|car)\s+charg(?:er|ing)\b|\bevse\b/i,
+  // 125% calls for 25 A (2026-12-14). Not a tankless one anywhere in the
+  // question (422.13 is storage), and only when it asks for a breaker or wire:
+  // "how many amps does it draw" keeps the plain load as the answer.
+  continuous: /\bcontinuous(?:\s+(?:load|duty))?\b|(?<!\b(?:tankless|on[\s-]demand|instant(?:aneous)?)\b[\s\S]*)(?![\s\S]*\b(?:tankless|on[\s-]demand|instant(?:aneous)?)\b)(?:(?<=\b(?:breakers?|ocpd|overcurrent|fuses?|wires?|wiring|conductors?|circuit)\b[\s\S]*)|(?=[\s\S]*\b(?:breakers?|ocpd|overcurrent|fuses?|wires?|wiring|conductors?|circuit)\b))\bwater\s+heater\b|\b(?:ev|electric\s+vehicle|car)\s+charg(?:er|ing)\b|\bevse\b/i,
   surcharge: /\b(?:surcharge|spoil\s+pile|equipment\s+(?:near|beside|next\s+to)|traffic\s+(?:near|beside))\b/i,
   has_insulation: /\b(?:insulation|insulated|batts?)\b/i,
   insulated: /\b(?:insulation|insulated|batts?)\b/i,

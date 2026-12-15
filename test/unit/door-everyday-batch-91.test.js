@@ -73,6 +73,12 @@ test("a water heater's breaker is sized at 125%", async () => {
   // A tankless heater is not a storage heater.
   const t = await answerQuery({ query: "breaker for a 18000 watt tankless water heater at 240 volts" });
   assert.notEqual(t.inputs.continuous, true);
+  // ...wherever the tankless word sits, not only right before "water heater".
+  for (const q of ["what size breaker for a 4500 watt tankless electric water heater", "breaker for a tankless hot water heater 9000 watts 240v", "instant hot water heater 9000 watts breaker size", "4500 watt on demand electric water heater breaker"]) {
+    assert.notEqual((await answerQuery({ query: q })).inputs?.continuous, true, q);
+  }
+  // A question about the draw is not a breaker question: the load stays 18.75 A.
+  assert.notEqual((await answerQuery({ query: "how many amps does a 4500 watt water heater draw at 240 volts" })).inputs?.continuous, true);
 });
 
 // A question asking what something weighs is not answered by a tile with no

@@ -316,15 +316,6 @@ const state = {
   route: { view: "home", id: null, params: {} },
 };
 
-// spec-v1341: which fields the reader's own words filled, for the one
-// navigation that is about to happen.
-//
-// This is deliberately NOT read off the hash. A deep link someone was sent and
-// a query someone just typed produce an identical hash, so reading provenance
-// from the URL would make a shared link claim its recipient typed it. It lives
-// in memory, is consumed by the very next renderToolView, and is cleared
-// there whether it was used or not.
-//
 // The words the reader typed, for the one navigation that is about to happen.
 let pendingQuery = null;
 
