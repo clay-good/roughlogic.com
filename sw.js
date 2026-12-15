@@ -417,7 +417,7 @@ self.addEventListener("fetch", (event) => {
 async function cacheFirst(cacheName, request) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
-  if (cached) return cached;
+  if (cached) return unredirected(cached);
   try {
     const response = await fetch(request);
     if (response && response.ok) {
@@ -450,8 +450,23 @@ async function cacheFirst(cacheName, request) {
         return Response.redirect(target.href, 302);
       }
       const fallback = await shell.match("./index.html");
-      if (fallback) return fallback;
+      if (fallback) return unredirected(fallback);
     }
     return new Response("", { status: 504, statusText: "offline" });
   }
+}
+
+// Cloudflare answers /index.html with a 308 to /, so the precached
+// ./index.html entry is a REDIRECTED response (cache.add follows the
+// redirect). A navigation request's redirect mode is "manual", and a browser
+// turns a redirected response handed to it into a network error -- so opening
+// /index.html, or the offline fallback above, would show the browser's error
+// page instead of the shell. Re-wrapping the body drops the redirected flag.
+function unredirected(response) {
+  if (!response.redirected) return response;
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });
 }

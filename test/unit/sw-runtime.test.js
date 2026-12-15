@@ -191,3 +191,27 @@ test("under a sub-path scope the offline redirect stays inside the scope", async
   assert.equal(response.status, 302);
   assert.equal(response.headers.get("location"), ORIGIN + "/app/#ohms-law");
 });
+
+// Cloudflare 308s /index.html to /, so the precached ./index.html is a
+// redirected response. Handed to a navigation (redirect mode "manual") as is,
+// the browser turns it into a network error page.
+test("a precached redirected response is served without its redirected flag", async () => {
+  const redirectedShell = () => {
+    const r = new Response("<!doctype html>shell", { status: 200, headers: { "Content-Type": "text/html" } });
+    Object.defineProperty(r, "redirected", { value: true });
+    return r;
+  };
+  for (const online of [true, false]) {
+    const sw = loadWorker({ net: () => { if (!online) throw new TypeError("offline"); return new Response("net"); } });
+    const shell = new FakeCache(sw.world);
+    shell.entries.set(shell.key("./index.html"), { clone: redirectedShell });
+    sw.stores.set(sw.SHELL_CACHE, shell);
+    // Online: the cache hit for /index.html. Offline: the root fallback.
+    const path = online ? "/index.html" : "/";
+    const { response } = await dispatch(sw, path, { mode: "navigate" });
+    assert.equal(response.redirected, false, path);
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get("content-type"), "text/html", path);
+    assert.equal(await response.text(), "<!doctype html>shell", path);
+  }
+});
