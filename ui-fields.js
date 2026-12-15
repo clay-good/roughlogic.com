@@ -58,6 +58,21 @@ export function fmtDir(n, digits, unit, up, down) {
   return fmt(Math.abs(Number(n)), digits) + unit + " " + (Number(n) < 0 ? down : up);
 }
 
+function tip(wrap, lab, label, el) {
+  const m = /^(.+ \([^():;]+)([:;] ([^()]+))\)$/.exec(label);
+  wrap.append(lab);
+  if (m) {
+    const g = document.createElement("span"), hint = document.createElement("small");
+    g.className = "visually-hidden";
+    g.textContent = m[2];
+    lab.replaceChildren(m[1], g, ")");
+    hint.textContent = m[3];
+    hint.setAttribute("aria-hidden", "true");
+    wrap.append(hint);
+  }
+  wrap.append(el);
+}
+
 export function makeNumber(label, id, attrs = {}) {
   const wrap = document.createElement("div");
   wrap.className = "field";
@@ -70,8 +85,7 @@ export function makeNumber(label, id, attrs = {}) {
   input.inputMode = "decimal";
   input.autocomplete = "off";
   for (const [k, v] of Object.entries(attrs)) input.setAttribute(k, String(v));
-  wrap.appendChild(lab);
-  wrap.appendChild(input);
+  tip(wrap, lab, label, input);
   const unit = lengthUnitOf(label); // spec-v1970: (ft) / (in) boxes take 8'6" and 3-1/2
   if (unit) makeLengthEntry(input, wrap, unit);
   return { wrap, input };
@@ -95,8 +109,7 @@ export function makeRowField(label, id, attrs = {}) {
   input.inputMode = "decimal";
   input.autocomplete = "off";
   for (const [k, v] of Object.entries(attrs)) input.setAttribute(k, String(v));
-  wrap.appendChild(lab);
-  wrap.appendChild(input);
+  tip(wrap, lab, label, input);
   const unit = lengthUnitOf(label); // spec-v1970: (ft) / (in) boxes take 8'6" and 3-1/2
   if (unit) makeLengthEntry(input, wrap, unit);
   return { wrap, input };
@@ -113,8 +126,7 @@ export function makeText(label, id, attrs = {}) {
   input.id = id;
   input.autocomplete = "off";
   for (const [k, v] of Object.entries(attrs)) input.setAttribute(k, String(v));
-  wrap.appendChild(lab);
-  wrap.appendChild(input);
+  tip(wrap, lab, label, input);
   return { wrap, input };
 }
 
@@ -128,8 +140,7 @@ export function makeTextarea(label, id, attrs = {}) {
   input.id = id;
   input.autocomplete = "off";
   for (const [k, v] of Object.entries(attrs)) input.setAttribute(k, String(v));
-  wrap.appendChild(lab);
-  wrap.appendChild(input);
+  tip(wrap, lab, label, input);
   return { wrap, input };
 }
 
@@ -148,8 +159,7 @@ export function makeSelect(label, id, options) {
     if (o.selected) opt.selected = true;
     sel.appendChild(opt);
   }
-  wrap.appendChild(lab);
-  wrap.appendChild(sel);
+  tip(wrap, lab, label, sel);
   return { wrap, select: sel };
 }
 
@@ -178,6 +188,7 @@ const PROSE_LABELS = new Set(["Note", "Notes"]);
 export function makeOutputLine(parent, label, valueId) {
   if (PROSE_LABELS.has(label)) return makeNoteLine(parent, label, valueId);
   const row = document.createElement("p");
+  row.className = "out-row";
   const lab = document.createElement("strong");
   lab.textContent = label + ": ";
   row.appendChild(lab);
@@ -195,7 +206,6 @@ export function makeOutputLine(parent, label, valueId) {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "copy-btn";
-  btn.style.marginLeft = "8px";
   btn.textContent = "Copy";
   btn.addEventListener("click", () => copyText(span.textContent || "", btn));
   row.appendChild(btn);

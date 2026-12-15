@@ -837,6 +837,18 @@ input[aria-invalid="true"] {
   border-color: var(--error-border);
 }
 
+/* ui-fields.js tip(): "Name (unit: guidance)" shows "Name (unit)" over this
+   aria-hidden hint. The label keeps its full text (guidance visually hidden),
+   so its accessible name and textContent, which the door reads, are unchanged. */
+.field > small,
+.row-field > small {
+  display: block;
+  margin: -2px 0 var(--space-2);
+  font-size: 1rem;
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}
+
 .length-hint {
   display: block;
   margin-top: 4px;
@@ -884,6 +896,29 @@ input[aria-invalid="true"] {
   overflow-wrap: anywhere;
 }
 
+/* An answer row (makeOutputLine): label over value, Copy in its own column;
+   the first row, the primary answer, is larger. On a phone Copy sits beside
+   the label and the value runs full width. Keep the <p><strong><span> shape:
+   collectOutputs reads it. */
+.output-region .out-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--space-3);
+  margin: 0;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border);
+  line-height: 1.35;
+}
+.out-row > strong { font-size: 1rem; }
+.out-row > .copy-btn { grid-area: 1 / 2 / 3; }
+.output-region .out-row:not(.out-row ~ *) { border: 0; padding-top: 0; }
+.out-row:not(.out-row ~ *) > .out-value { font-size: 1.6rem; font-weight: 700; }
+@media (max-width: 480px) {
+  .out-row > .out-value { grid-column: 1 / 3; }
+  .out-row > .copy-btn { grid-row: 1; }
+  .out-row:not(.out-row ~ *) > .out-value { font-size: 1.4rem; }
+}
+
 .output-region.output-stale .out-value,
 .output-region.output-stale span {
   text-decoration: line-through;
@@ -929,9 +964,9 @@ input[aria-invalid="true"] {
   min-height: var(--touch-min);
   margin-bottom: var(--space-3);
   padding: 0 var(--space-4);
-  background: var(--bg-tertiary);
+  background: transparent;
   color: var(--fg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius);
   font-size: 1rem;
   font-weight: 600;
@@ -940,9 +975,8 @@ input[aria-invalid="true"] {
   transition: background 0.18s ease, border-color 0.18s ease;
 }
 
-.example-btn:hover {
-  background: var(--bg-secondary);
-  border-color: var(--border-light);
+@media (hover: hover) {
+  .example-btn:hover { background: var(--bg-secondary); border-color: var(--fg); }
 }
 
 /* Per-output Copy, Copy-all, and the proof block's copy-with-sources button.
@@ -970,11 +1004,19 @@ input[aria-invalid="true"] {
   transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 
-.copy-btn:hover,
-.copy-all-btn:hover,
-.view-copy-reference:hover {
-  color: var(--bg-primary);
-  background: var(--fg);
+/* Hover only where it exists: on touch it sticks after a tap. */
+@media (hover: hover) {
+  .copy-btn:hover,
+  .copy-all-btn:hover,
+  .view-copy-reference:hover {
+    color: var(--bg-primary);
+    background: var(--fg);
+    border-color: var(--fg);
+  }
+}
+
+.copy-btn:active, .copy-all-btn:active, .view-copy-reference:active, .example-btn:active {
+  background: var(--bg-tertiary);
   border-color: var(--fg);
 }
 
@@ -1377,6 +1419,7 @@ input[aria-invalid="true"] {
   .theme-toggle { order: 2; margin-left: auto; }
   .home { padding: var(--space-6) var(--space-3) var(--space-5); }
   .view-region { padding: var(--space-4) var(--space-3); }
+  .input-region, .output-region { padding: var(--space-3); }
   .view-title { font-size: 1.7rem; }
   .report-dialog { padding: var(--space-4); }
   /* The hero box buys room back from its own side padding so a one-line
@@ -1445,6 +1488,7 @@ input[aria-invalid="true"] {
   --border-control: #767676;   /* 3.71:1 on --bg-tertiary, 4.54:1 on white */
 
   --accent-hover: #2a2a2a;
+  --focus-ring: #0a66c2;
 
   /* Light-theme accent: deeper blue that clears AA as link text on the
      light surfaces (5.2:1 on bg-secondary, 5.7:1 on white). */
@@ -1528,6 +1572,7 @@ input[aria-invalid="true"] {
   --border-control: #767676;   /* 3.71:1 on --bg-tertiary, 4.54:1 on white */
 
   --accent-hover: #2a2a2a;
+  --focus-ring: #0a66c2;
 
   /* Light-theme accent: deeper blue that clears AA as link text on the
      light surfaces (5.2:1 on bg-secondary, 5.7:1 on white). */
@@ -1569,6 +1614,7 @@ input[aria-invalid="true"] {
   --border-control: #767676;   /* 3.71:1 on --bg-tertiary, 4.54:1 on white */
 
   --accent-hover: #2a2a2a;
+  --focus-ring: #0a66c2;
 
   /* Light-theme accent: deeper blue that clears AA as link text on the
      light surfaces (5.2:1 on bg-secondary, 5.7:1 on white). */
