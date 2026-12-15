@@ -42,6 +42,15 @@ const BAD = [
   [/\[object Object\]/, "[object Object]"],
 ];
 
+// An answer that IS a number of four or more whole digits prints with thousands
+// separators, as the live calculator's fmt() prints it: the concrete-weight
+// page showed "40500" beside the renderer's own "4,050 lb/yd³" (2026-12-15).
+// Only the "You get" side -- "You enter" is what a reader types into a number
+// box, which takes no comma. A year, an edition, an id, or a number written in
+// another base is an identifier and keeps its digits ("2027", "11111111").
+const UNGROUPED = /^[-$]?\d{4,}(?:\.\d+)?(?![\d,.-])/;
+const IDENTIFIER_CAPTION = /\b(year|edition|id|base)\b/i;
+
 function main() {
   if (!existsSync(TOOLS_DIR)) {
     console.error("✗ check-shell-values: dist/tools is missing. Run `npm run build` first.");
@@ -65,6 +74,9 @@ function main() {
           failures.push(`${id}: "${caption}" renders an EMPTY value.`);
           continue;
         }
+        if (block === "You get" && UNGROUPED.test(value) && !IDENTIFIER_CAPTION.test(caption)) {
+          failures.push(`${id}: "${caption}" prints "${value.slice(0, 40)}" without thousands separators.`);
+        }
         for (const [re, name] of BAD) {
           if (re.test(value)) failures.push(`${id}: "${caption}" renders ${name} -- "${value.slice(0, 60)}".`);
         }
@@ -76,7 +88,7 @@ function main() {
     console.error(`check-shell-values FAILED: ${failures.length} bad rendered value(s).`);
     process.exit(1);
   }
-  console.log(`check-shell-values OK: ${rows} rendered rows across ${pages} tile pages; no NaN, Infinity, undefined, [object Object] or empty value.`);
+  console.log(`check-shell-values OK: ${rows} rendered rows across ${pages} tile pages; no NaN, Infinity, undefined, [object Object] or empty value, and every answer of 1,000 or more grouped.`);
 }
 
 main();

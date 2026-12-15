@@ -5,7 +5,7 @@
 // accept pasted back. These pin the prose rendering that replaced it.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { exampleValue, exampleRows } from "../../scripts/build-shells.mjs";
+import { exampleValue, exampleRows, groupThousands } from "../../scripts/build-shells.mjs";
 
 test("an array of flat rows reads as prose, not JSON", () => {
   assert.equal(
@@ -80,4 +80,22 @@ test("a boolean with no renderer wording still reads as a word, not a digit", as
   // Without that signal the same 0 stays a 0: it could be a count.
   assert.match(exampleRows({ n: { value: 0 } }, { n: "Fixture units" }, null, null, null, undefined),
     /<b>0<\/b>/);
+});
+
+test("an answer groups thousands like the live calculator; an input, a year or an id does not", () => {
+  // concrete-weight printed "Weight (lb) 40500" beside the renderer's own
+  // "4,050 lb/yd³" (2026-12-15). fmt() in ui-fields.js groups from 1,000 up.
+  assert.equal(groupThousands("40500"), "40,500");
+  assert.equal(groupThousands("$20000"), "$20,000");
+  assert.equal(groupThousands("-12000.5 ft"), "-12,000.5 ft");
+  for (const same of ["999", "12.34567", "0.12345", "1e+21", "WPU10250115", "2026-04-15"]) {
+    assert.equal(groupThousands(same), same);
+  }
+  const out = (o) => exampleRows(o, {}, null, null, null, undefined, true);
+  assert.match(out({ weight_lb: { value: 40500 } }), /<b>40,500<\/b>/);
+  assert.match(out({ conforming_year: { value: 2027 } }), /<b>2027<\/b>/, "a year is an identifier");
+  assert.match(out({ cover_soil_per_year: { value: 86666.7 } }), /<b>86,666.7<\/b>/, "a per-year quantity is not");
+  assert.match(out({ series_id: { value: 12345 } }), /<b>12345<\/b>/);
+  // "You enter" is what a reader types into a number box, which takes no comma.
+  assert.match(exampleRows({ rope_lb: 128000 }, {}), /<b>128000<\/b>/);
 });
