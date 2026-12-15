@@ -138,6 +138,251 @@ Per spec-v10.md §3.2, a `check:free-access` WARN (4xx / 5xx / network error on 
 
 ## Last-diff log
 
+### 2026-12-15
+
+- run: data-refresh (build-data.mjs + integrity verify)
+- shards inspected: 238
+- shards changed: 30
+
+- `accounting/estimated-tax-due-dates.json` (1e754d870a48 -> 0aa068ea2bd6): 1 key modified
+- `accounting/inventory-benchmarks.json` (85d5de14636b -> 53f7ef28c3c4): 1 key modified
+- `accounting/macrs-tables.json` (9c8794636064 -> f9ad2ac6556f): 1 key modified
+- `accounting/pub-15-t-tables.json` (a7405bae95c5 -> b683ff759c0d): 1 key modified
+- `accounting/se-tax-parameters.json` (6bbca5f80813 -> 2ef6f19bcfb1): 1 key modified
+- `accounting/section-179-limits.json` (74a4ff38ed86 -> 6babe8c6b869): 1 key modified
+- `accounting/standard-mileage-rates.json` (32090f50b01d -> 29d8feca4c62): 1 key modified
+- `citations/00.json` (dd17d386dfb5 -> dd17d386dfb5): no change
+- `citations/01.json` (008a1681723f -> 008a1681723f): no change
+- `citations/02.json` (6a5a3f89e69e -> 6a5a3f89e69e): no change
+- `citations/03.json` (80d9ecab6387 -> 80d9ecab6387): no change
+- `citations/04.json` (4cd411d3b276 -> 4cd411d3b276): no change
+- `citations/05.json` (593e908604d0 -> 593e908604d0): no change
+- `citations/06.json` (d7a1480fd902 -> d7a1480fd902): no change
+- `citations/07.json` (4e55cfd2ccb7 -> 4e55cfd2ccb7): no change
+- `citations/08.json` (a68bffb56f09 -> a68bffb56f09): no change
+- `citations/09.json` (d578ea77ed5f -> d578ea77ed5f): no change
+- `citations/10.json` (ad2cfbed6353 -> ad2cfbed6353): no change
+- `citations/11.json` (3cc28b772c6e -> 3cc28b772c6e): no change
+- `citations/12.json` (9346adc63d01 -> 9346adc63d01): no change
+- `citations/13.json` (da3cb09582d5 -> da3cb09582d5): no change
+- `citations/14.json` (acfe6436fa76 -> acfe6436fa76): no change
+- `citations/15.json` (7c3e0ec57810 -> 7c3e0ec57810): no change
+- `citations/16.json` (d97f1a3b3f6e -> d97f1a3b3f6e): no change
+- `citations/17.json` (22eeb7813a03 -> 22eeb7813a03): no change
+- `citations/18.json` (9de646e42023 -> 9de646e42023): no change
+- `citations/19.json` (65bbbb3d386b -> 65bbbb3d386b): no change
+- `citations/20.json` (a8be292e97c9 -> a8be292e97c9): no change
+- `citations/21.json` (30b3bc0d1bd9 -> 30b3bc0d1bd9): no change
+- `citations/22.json` (79e8b78d31d5 -> 79e8b78d31d5): no change
+- `citations/23.json` (2cf5458c23f0 -> 2cf5458c23f0): no change
+- `citations/24.json` (7c9734cd8d99 -> 7c9734cd8d99): no change
+- `citations/25.json` (dc13d4adae2e -> dc13d4adae2e): no change
+- `citations/26.json` (0d100a9f4cf5 -> 0d100a9f4cf5): no change
+- `citations/27.json` (5af7eda7b593 -> 5af7eda7b593): no change
+- `citations/28.json` (23de9ec5826b -> 23de9ec5826b): no change
+- `citations/29.json` (9dade201422f -> 9dade201422f): no change
+- `citations/30.json` (4528905e859c -> 4528905e859c): no change
+- `citations/31.json` (73dbead5ceda -> 73dbead5ceda): no change
+- `citations/32.json` (680c2c10d7c9 -> 680c2c10d7c9): no change
+- `citations/33.json` (b6bd1255f793 -> b6bd1255f793): no change
+- `citations/34.json` (ec3ccf3b4f17 -> ec3ccf3b4f17): no change
+- `citations/35.json` (0ef87380cdf5 -> 0ef87380cdf5): no change
+- `citations/36.json` (591a873271ff -> 591a873271ff): no change
+- `citations/37.json` (86e99d118272 -> 86e99d118272): no change
+- `citations/38.json` (127a5f7b4153 -> 127a5f7b4153): no change
+- `citations/39.json` (079552432de8 -> 079552432de8): no change
+- `citations/40.json` (baaf15ebccaf -> baaf15ebccaf): no change
+- `citations/41.json` (f59b3d9699bc -> f59b3d9699bc): no change
+- `citations/42.json` (d61efb1c0073 -> d61efb1c0073): no change
+- `citations/43.json` (434914970a4a -> 434914970a4a): no change
+- `citations/44.json` (731c7ba4636e -> 731c7ba4636e): no change
+- `citations/45.json` (e972c97d51c1 -> e972c97d51c1): no change
+- `citations/46.json` (d7cd8781d0b5 -> d7cd8781d0b5): no change
+- `citations/47.json` (9d32abc5077a -> 9d32abc5077a): no change
+- `citations/48.json` (f05c9d9abb30 -> f05c9d9abb30): no change
+- `citations/49.json` (1a62a82c9556 -> 1a62a82c9556): no change
+- `citations/50.json` (f78be4dda1f6 -> f78be4dda1f6): no change
+- `citations/51.json` (733bc16bf17f -> 733bc16bf17f): no change
+- `citations/52.json` (99709186bb99 -> 99709186bb99): no change
+- `citations/53.json` (277b8f1418c9 -> 277b8f1418c9): no change
+- `citations/54.json` (8deda2fe44d8 -> 8deda2fe44d8): no change
+- `citations/55.json` (dc0b5fe31982 -> dc0b5fe31982): no change
+- `citations/56.json` (18b8d30476ff -> 18b8d30476ff): no change
+- `citations/57.json` (77a627ad9807 -> 77a627ad9807): no change
+- `citations/58.json` (e5340305c351 -> e5340305c351): no change
+- `citations/59.json` (76d9ca42eb60 -> 76d9ca42eb60): no change
+- `citations/60.json` (6aa92010b2ca -> 6aa92010b2ca): no change
+- `citations/61.json` (50669599c979 -> 50669599c979): no change
+- `citations/62.json` (f1f414aa988f -> f1f414aa988f): no change
+- `citations/63.json` (63c7052111f4 -> 63c7052111f4): no change
+- `construction/aci-211-curves.json` (bb85e0973fb9 -> bb85e0973fb9): no change
+- `construction/apa-span-ratings.json` (2fc73082e7a4 -> 2fc73082e7a4): no change
+- `construction/aws-deposition.json` (fdd589d4fdb1 -> fdd589d4fdb1): no change
+- `construction/bolt-grades.json` (7cc9bd908979 -> 7cc9bd908979): no change
+- `construction/concrete-mixes.json` (4c302a4012fa -> 4c302a4012fa): no change
+- `construction/helical-pile-kt.json` (dbc1a7421f3c -> dbc1a7421f3c): no change
+- `construction/lumber-properties.json` (947041f4cb75 -> 947041f4cb75): no change
+- `construction/rebar-unit-weights.json` (aa9d90af63d3 -> aa9d90af63d3): no change
+- `construction/sfm-table.json` (c91bd6e512ce -> c91bd6e512ce): no change
+- `construction/soil-bearing.json` (a757623cfa44 -> a757623cfa44): no change
+- `construction/span-derivations.json` (b1b933974139 -> 43a0825c684e): 1 key modified
+- `construction/wind-snow-zones.json` (c595680fe26d -> c595680fe26d): no change
+- `cross/glossary.json` (681dfefea66d -> b18838a02a5e): 1 key modified
+- `crosswalks/fall-protection-benchmarks.json` (859170f7d732 -> 859170f7d732): no change
+- `crosswalks/gsa-perdiem.json` (98001a238f24 -> 98001a238f24): no change
+- `crosswalks/heat-cold-stress.json` (b869cc9f7ecb -> b869cc9f7ecb): no change
+- `crosswalks/irs-mileage.json` (c383b0739291 -> c383b0739291): no change
+- `crosswalks/niosh-coupling.json` (ceb2d1f4928d -> ceb2d1f4928d): no change
+- `crosswalks/osha-trench.json` (48a2a605c8b9 -> 48a2a605c8b9): no change
+- `crosswalks/state-tax-rates.json` (11c3fe88fca2 -> 088d46ccbbb1): 1 key modified
+- `crosswalks/unit-conversions.json` (9a30ff3dd2f4 -> 9a30ff3dd2f4): no change
+- `desc/a.json` (874f5258e065 -> 874f5258e065): no change
+- `desc/b.json` (759c6659ba3b -> 759c6659ba3b): no change
+- `desc/c.json` (934106875819 -> 934106875819): no change
+- `desc/d.json` (0a50ff0db42a -> 0a50ff0db42a): no change
+- `desc/e.json` (3a18d3747a58 -> 3a18d3747a58): no change
+- `desc/f.json` (9964f5d28c3b -> 9964f5d28c3b): no change
+- `desc/g.json` (f0eb8f51cb1a -> f0eb8f51cb1a): no change
+- `desc/h.json` (287fc40d9b70 -> 287fc40d9b70): no change
+- `desc/i.json` (6f1e9f58f0bf -> 6f1e9f58f0bf): no change
+- `desc/j.json` (7fe0c51a0a53 -> 7fe0c51a0a53): no change
+- `desc/k.json` (922a5b28e6ca -> 922a5b28e6ca): no change
+- `desc/l.json` (01cf7ca1fae8 -> 01cf7ca1fae8): no change
+- `desc/m.json` (9d63b87efce4 -> 9d63b87efce4): no change
+- `desc/n.json` (e2ae0436152f -> e2ae0436152f): no change
+- `desc/o.json` (d61f0064b637 -> d61f0064b637): no change
+- `desc/p.json` (43fcb0aa4ec2 -> 43fcb0aa4ec2): no change
+- `desc/q.json` (a83d9062334d -> a83d9062334d): no change
+- `desc/r.json` (1960d7731df3 -> 1960d7731df3): no change
+- `desc/s.json` (f461cfd3e696 -> f461cfd3e696): no change
+- `desc/t.json` (92f9d88f1ba4 -> 92f9d88f1ba4): no change
+- `desc/u.json` (617b1d199022 -> 617b1d199022): no change
+- `desc/v.json` (e627b8815d9a -> e627b8815d9a): no change
+- `desc/w.json` (7b43ad531f24 -> 7b43ad531f24): no change
+- `desc/y.json` (8159cfea22c4 -> 8159cfea22c4): no change
+- `desc/z.json` (0d807396e164 -> 0d807396e164): no change
+- `electrical/ampacity-physics.json` (ee06e7a3364d -> ee06e7a3364d): no change
+- `electrical/cable-bend-radius.json` (3114252d284c -> 3114252d284c): no change
+- `electrical/conductor-c-values.json` (d791e1bdee6d -> d791e1bdee6d): no change
+- `electrical/conductor-properties.json` (6338b2a4c733 -> 6338b2a4c733): no change
+- `electrical/conduit-fill-tables.json` (f9f57a6fbfd9 -> f9f57a6fbfd9): no change
+- `electrical/demand-factors.json` (8f5b31ced991 -> 8f5b31ced991): no change
+- `electrical/dwelling-demand.json` (7e49f0ef7184 -> 7e49f0ef7184): no change
+- `electrical/lighting-density.json` (74ff9a218ac6 -> 74ff9a218ac6): no change
+- `electrical/motor-fla.json` (61c0e91fb6a0 -> 61c0e91fb6a0): no change
+- `electrical/nema-mg1-code-letters.json` (ee7832404dab -> ee7832404dab): no change
+- `electrical/poe-classes.json` (19201709b44e -> 19201709b44e): no change
+- `field/wmm/coefficients.json` (0e2a631c6b09 -> 0e2a631c6b09): no change
+- `fields/a.json` (158879609b92 -> 158879609b92): no change
+- `fields/b.json` (c2c2d51dafce -> c2c2d51dafce): no change
+- `fields/c.json` (5d81877c49b3 -> 5d81877c49b3): no change
+- `fields/d.json` (dd4c60fee5ef -> dd4c60fee5ef): no change
+- `fields/e-1.json` (6ce729a759ba -> 6ce729a759ba): no change
+- `fields/e-2.json` (2a65707a79dd -> 2a65707a79dd): no change
+- `fields/e-3.json` (d460db70ddda -> d460db70ddda): no change
+- `fields/e-4.json` (4fa321f386d8 -> 4fa321f386d8): no change
+- `fields/f.json` (206d874a1926 -> 206d874a1926): no change
+- `fields/g.json` (97a80ce9329c -> 97a80ce9329c): no change
+- `fields/h.json` (492450310773 -> 492450310773): no change
+- `fields/j.json` (feb75461bd94 -> feb75461bd94): no change
+- `fields/k.json` (4654835bf8df -> 4654835bf8df): no change
+- `fields/l.json` (64c67b155e7e -> 64c67b155e7e): no change
+- `fields/m.json` (db40336732a9 -> db40336732a9): no change
+- `fields/n.json` (46a26175a0c4 -> 46a26175a0c4): no change
+- `fields/o.json` (42c67234c3bc -> 42c67234c3bc): no change
+- `fields/p.json` (6c7cf8709e43 -> 6c7cf8709e43): no change
+- `fields/q.json` (fbe3e86c1fe4 -> fbe3e86c1fe4): no change
+- `fields/r.json` (dee9bdf7f008 -> dee9bdf7f008): no change
+- `fields/t.json` (330182a9203c -> 330182a9203c): no change
+- `fields/x.json` (5584255fbc4f -> 5584255fbc4f): no change
+- `fields/y.json` (36979c692e95 -> 36979c692e95): no change
+- `fields/z.json` (d205b2f38195 -> d205b2f38195): no change
+- `fire/fire-flow-formulas.json` (b1aa15700e69 -> b1aa15700e69): no change
+- `fire/hose-friction.json` (61ea899b5920 -> 61ea899b5920): no change
+- `fire/iso-nff.json` (b2ca30cd7a44 -> b2ca30cd7a44): no change
+- `historical/commodities/aluminum.json` (c222f3b15b1d -> 37f6341f1176): 2 keys modified
+- `historical/commodities/asphalt.json` (a876f96aa61a -> e8f7593e1726): 2 keys modified
+- `historical/commodities/copper.json` (e5f962ee8b7b -> 36b970fd33c5): 2 keys modified
+- `historical/commodities/corn.json` (2d7bf5d20d29 -> 89fd66032684): 2 keys modified
+- `historical/commodities/diesel.json` (9aa92e97c77b -> a33ddda19ccf): 2 keys modified
+- `historical/commodities/drywall.json` (9de2c99e9133 -> 3b87f0d8e409): 2 keys modified
+- `historical/commodities/framing-lumber.json` (36b20f0d64d0 -> aa5dfca1cff5): 2 keys modified
+- `historical/commodities/gasoline.json` (f2457ac7f983 -> c25d720c0941): 2 keys modified
+- `historical/commodities/natural-gas.json` (b0467e9401a1 -> 6f06edf1a63b): 2 keys modified
+- `historical/commodities/osb.json` (84ee7b2d9be6 -> c5b4d592347d): 2 keys modified
+- `historical/commodities/rebar.json` (630401e91e23 -> df33e0bc8f41): 2 keys modified
+- `historical/commodities/soybeans.json` (8985988bb892 -> f9140ed9a7a5): 2 keys modified
+- `historical/commodities/structural-steel.json` (842414881be7 -> 1e80db90b180): 2 keys modified
+- `historical/commodities/wheat.json` (d249cd1ab28c -> 519cf00c7da3): 2 keys modified
+- `hvac/affinity-laws.json` (659a61a606e1 -> 659a61a606e1): no change
+- `hvac/baseboard-output.json` (20eae7b39789 -> 20eae7b39789): no change
+- `hvac/charge-per-foot.json` (b10b873f3ce4 -> b10b873f3ce4): no change
+- `hvac/climate-data.json` (f6ba8aad7d05 -> f6ba8aad7d05): no change
+- `hvac/duct-fittings.json` (a55e7eddff68 -> a55e7eddff68): no change
+- `hvac/duct-friction.json` (6125423dd611 -> 6125423dd611): no change
+- `hvac/duct-roughness.json` (2d2a810a3640 -> 2d2a810a3640): no change
+- `hvac/equivalent-lengths.json` (af8029560010 -> af8029560010): no change
+- `hvac/geothermal-soil.json` (11da9b836cc7 -> 11da9b836cc7): no change
+- `hvac/insulation-k-values.json` (c76675be7622 -> c76675be7622): no change
+- `hvac/insulation.json` (efe3fdaaf22b -> efe3fdaaf22b): no change
+- `hvac/refrigerant-pt-tables.json` (dd58cb1347ef -> dd58cb1347ef): no change
+- `hvac/refrigerants.json` (b31aac3059f4 -> b31aac3059f4): no change
+- `lab/buffer-pka.json` (c4f6113e709c -> 42e2a3478822): 1 key modified
+- `lab/centrifuge-rotors.json` (55e36a446f89 -> 5434dace5b69): 1 key modified
+- `lab/iupac-atomic-weights.json` (325fa830c001 -> c4b94955bd3b): 1 key modified
+- `legal/code-adoption.json` (711e09fdc7e4 -> 830779652ed0): 1 key modified
+- `legal/sales-tax-nexus.json` (133a5bbafd7c -> 1bedb8ba8bce): 1 key modified
+- `physical-constants/constants.json` (94153d714b42 -> 94153d714b42): no change
+- `physical-constants/material-properties.json` (4dbfa160213e -> 4dbfa160213e): no change
+- `plumbing/backflow-curves.json` (21edc83a0f1d -> 21edc83a0f1d): no change
+- `plumbing/fixture-units.json` (ce46ba45e86a -> ce46ba45e86a): no change
+- `plumbing/gas-pipe-capacity.json` (d3b332e0d44f -> d3b332e0d44f): no change
+- `plumbing/glycol-curves.json` (c41b74c5334e -> c41b74c5334e): no change
+- `plumbing/manning-roughness.json` (0ebd989b23bd -> 0ebd989b23bd): no change
+- `plumbing/material-expansion.json` (14c995619bec -> 14c995619bec): no change
+- `plumbing/pipe-elastic-properties.json` (70e8ee39a251 -> 70e8ee39a251): no change
+- `plumbing/pipe-properties.json` (2f2108960852 -> 2f2108960852): no change
+- `plumbing/pump-curves.json` (79b96ce4cfeb -> 79b96ce4cfeb): no change
+- `plumbing/runoff-coefficients.json` (0392e72c7fc9 -> 0392e72c7fc9): no change
+- `plumbing/septic-rules.json` (11793e82d2a0 -> 11793e82d2a0): no change
+- `plumbing/thermal-expansion-coefficients.json` (900b61a8add7 -> 900b61a8add7): no change
+- `realestate/hud-fmr.json` (4fc4a6400f5d -> 4fc4a6400f5d): no change
+- `realestate/loan-limits.json` (9c11c213bcbb -> 9c11c213bcbb): no change
+- `restoration/drying-times.json` (7b74eda4574a -> 7b74eda4574a): no change
+- `restoration/hepa-loading.json` (a8e75891c9f2 -> a8e75891c9f2): no change
+- `restoration/mold-conditions.json` (023951c9bc1c -> 023951c9bc1c): no change
+- `restoration/psychrometrics.json` (077cbd125415 -> 077cbd125415): no change
+- `restoration/water-classes.json` (fc092bcf7ae3 -> fc092bcf7ae3): no change
+- `search/aliases-a.json` (8725ab16a091 -> 8725ab16a091): no change
+- `search/aliases-b.json` (991e63c9ee5b -> 991e63c9ee5b): no change
+- `search/aliases-c.json` (04126a2d5016 -> 04126a2d5016): no change
+- `search/aliases-d.json` (545f7ccda4a4 -> 545f7ccda4a4): no change
+- `search/aliases-e.json` (36ec9bf993f1 -> 36ec9bf993f1): no change
+- `search/aliases-f.json` (05933080d02e -> 05933080d02e): no change
+- `search/aliases-g.json` (7cbdfbc9fc5c -> 7cbdfbc9fc5c): no change
+- `search/aliases-h.json` (524289408a18 -> 524289408a18): no change
+- `search/aliases-j.json` (eecba369b8e1 -> eecba369b8e1): no change
+- `search/aliases-k.json` (c492dec186a5 -> c492dec186a5): no change
+- `search/aliases-l.json` (5638e196274f -> 5638e196274f): no change
+- `search/aliases-m.json` (f8a0ac41a16f -> f8a0ac41a16f): no change
+- `search/aliases-n.json` (8956a9debd6b -> 8956a9debd6b): no change
+- `search/aliases-o.json` (e8904293c2a6 -> e8904293c2a6): no change
+- `search/aliases-p.json` (1771685c0f80 -> 1771685c0f80): no change
+- `search/aliases-q.json` (678e2f05311d -> 678e2f05311d): no change
+- `search/aliases-r.json` (ecb046c9bf08 -> ecb046c9bf08): no change
+- `search/aliases-t.json` (256d14d5634b -> 256d14d5634b): no change
+- `search/aliases-x.json` (ceeefb936a47 -> ceeefb936a47): no change
+- `search/aliases-y.json` (b3409b44e4eb -> b3409b44e4eb): no change
+- `search/aliases-z.json` (8c9d4620af22 -> 8c9d4620af22): no change
+- `search/aliases.json` (- -> aac51b5c3438): added (new shard)
+- `search/preview-map.json` (d04e8723966a -> d04e8723966a): no change
+- `search/slots.json` (b5135e22912b -> b5135e22912b): no change
+- `summaries/summaries.json` (409f763534d8 -> 409f763534d8): no change
+- `summaries/v2-references.json` (bfca065b89da -> bfca065b89da): no change
+- `summaries/v3-references.json` (8e42d88b1e5b -> 8e42d88b1e5b): no change
+- `trucking/dim-divisors.json` (ddb728ff5a58 -> ddb728ff5a58): no change
+- `trucking/reefer-burn.json` (0c7a826df5e8 -> 0c7a826df5e8): no change
+
 ### 2026-12-11
 
 - run: data-refresh (build-data.mjs + integrity verify)
