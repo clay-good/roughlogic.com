@@ -17,8 +17,17 @@
 # rules agreed. Every file under data/ is .json (167 of 167 as of 2026-09-09),
 # so this single rule covers the shards and the root JSON (build-info.json,
 # .well-known/mcp.json) alike.
+#
+# Revalidate always, for the same reason as the shell JS below: shard names
+# are STABLE, so a day of max-age plus a week of stale-while-revalidate let a
+# browser hand back the previous deploy's shard after a deploy changed it. The
+# new service worker then stored that stale copy in the new build's data cache
+# for the life of the build, beside a freshly precached manifest whose hash it
+# no longer matched -- old data under new JS, and an integrity banner. The
+# service worker's data cache already gives repeat visits and offline their
+# long-lived copy, so this costs one cheap ETag 304 per first fetch.
 /*.json
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Shell JS/CSS use STABLE filenames (no content hash in the name), so a long
 # edge cache keeps serving an old deploy's bytes for up to max-age while a
