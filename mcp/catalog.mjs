@@ -2178,7 +2178,7 @@ export async function answerQuery({ query } = {}) {
       const rows = await fieldRowsFor(r.id, t ? t.group : "");
       if (!rows || !rows.length) return null;
       const f = queryFill(q, rows, { name: r.name || (t && t.name) });
-      const active = activeRows(rows, f.filled);
+          const active = activeRows(rows, f.filled);
       const missing = active.filter((x) => x.r === 1 && x.n !== 0 && !(x.d in f.filled));
       const n = Object.keys(f.filled).length;
       // One number fills one box: "12 awg" is not also a 12 V system.
@@ -2203,11 +2203,16 @@ export async function answerQuery({ query } = {}) {
     // the question shares a word with takes it instead.
     const asksWeight = /\bhow\s+heavy\b|\b(?:how\s+much|what)\s+(?:do|does|did|would|will|can)\b[^?]*\bweighs?\b|^(?:what(?:\s+is|'s)\s+the\s+)?weight\s+of\b/i.test(q);
     // A tile whose answers carry no captions, or whose name is a weight, is
-    // given the benefit of the doubt.
+    // given the benefit of the doubt. A ton is a weight only when its caption
+    // does not name a force or a cooling rate: "mbs_tons" is a breaking
+    // strength and "tons" on a chiller is cooling, so "what does 1/2 inch
+    // wire rope weigh" answered 11.5 tons of breaking strength (2026-12-15),
+    // while aggregate's "Tons" is the pile's weight.
     const weighs = async (r) => {
       if (/\bweight\b/i.test(String(r.name || (byId.get(r.id) || {}).name || ""))) return true;
       const labels = Object.entries(await outputLabels(r.id));
-      return !labels.length || labels.some(([k, l]) => /weigh|(?:^|_)(?:lbs?|tons?|kg)(?:_|$)|\bpounds\b|\bmass\b/i.test(k + " " + l));
+      return !labels.length || labels.some(([k, l]) => /(?:^|_)(?:lbs?|kg)(?:_|$)/i.test(k) || /weigh|\bpounds\b|\bmass\b/i.test(k + " " + l) ||
+        (/(?:^|_)tons?(?:_|$)/i.test(k) && !/strength|load|limit|capacity|cooling|refrigerat|force|tension/i.test(l)));
     };
     if (asksWeight && !(await weighs(results[0]))) {
       const words = new Set(q.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3));
@@ -2216,6 +2221,9 @@ export async function answerQuery({ query } = {}) {
         if (!name.includes("weight") || !name.some((w) => w !== "weight" && w.length >= 3 && !TILE_NAME_NOISE.has(w) && words.has(w))) continue;
         if (await weighs(r)) return r;
       }
+      // ...and with no weight among the ranked answers, nothing matched, as
+      // for a how-many-hours question below.
+      return null;
     }
     // ...and a question asking how many hours or days is not answered by a
     // tile with no time among its answers: "how many hours to paint a 2000 sq
