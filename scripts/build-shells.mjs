@@ -153,8 +153,10 @@ export function checkedAgainstLine(rows, derivedOnly) {
     // "Inc." or a clipped "..." already ends the sentence; no second stop.
     return "Checked against published worked examples from: " + body + (body.endsWith(".") ? "" : ".");
   }
-  return "No published worked example is on file for this calculation. It is checked against a hand-worked derivation of its method"
-    + (derivedOnly ? " and an independent reference test." : ".");
+  // Plain and short: the old two-sentence version ("...a hand-worked
+  // derivation of its method...") read as a disclaimer, not as the check it is.
+  return (derivedOnly ? "Checked by hand and by an independent reference test." : "Checked by hand.")
+    + " No published example covers this one yet.";
 }
 
 // Every registry row per tile (loadWorkedExamples keeps only the first), plus the
@@ -469,7 +471,27 @@ let outputBooleans = () => ({});
 // the landed subset. Read by tileShell for its "Also in" line.
 let collectionsByTile = new Map();
 
-export function exampleRows(obj, labels, displays, units, bools, flags) {
+// The answer rows group thousands the way the live calculator does: fmt() in
+// ui-fields.js prints "40,500 lb", and the page printed the same weight as
+// "40500" beside the renderer's own "4,050 lb/yd³". Only the number this page
+// formats itself is touched -- a renderer's display string is already the
+// calculator's words -- and only on the "You get" side: "You enter" is what a
+// reader types into a number box, which takes no comma. A key that names a
+// calendar year or edition ("2027", not "2,027"), or a ZIP, code or id, is an
+// identifier, not a quantity, and a value already in exponent form is left
+// alone. A year key holding a non-year ("cover soil per year" 86,666.7, the
+// "safe harbor prior year" $18,000) is a quantity and is grouped.
+const IDENTIFIER_KEY = /(^|_)(zip|code|id)$/i;
+const YEAR_KEY = /(^|_)(year|yr|edition)$/i;
+function isIdentifier(k, raw) {
+  return IDENTIFIER_KEY.test(k) || (YEAR_KEY.test(k) && Number.isInteger(raw) && raw >= 1800 && raw <= 2200);
+}
+export function groupThousands(text) {
+  return String(text).replace(/(^|[^\w.,])(-?)(\d{4,})(\.\d+)?(?![\w.,-])/, (all, lead, sign, whole, frac) =>
+    lead + sign + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (frac || ""));
+}
+
+export function exampleRows(obj, labels, displays, units, bools, flags, group = false) {
   return Object.entries(obj || {})
     .map(([k, v]) => {
       const val = exampleValue(v);
@@ -495,10 +517,10 @@ export function exampleRows(obj, labels, displays, units, bools, flags) {
         : bool ? (raw === true || raw === 1 ? bool.t : bool.f)
         : (flags && flags.has(k)) ? (raw === true || raw === 1 ? "Yes" : "No")
         : null;
+      const grouped = (x) => (group && typeof raw === "number" && !isIdentifier(k, raw) ? groupThousands(x) : x);
       const shown = (displays && displayFor(displays[k], val, raw, caption))
         || asBool
-        || (typeof raw === "number" ? formatWithUnit(unit, raw, val, caption) : null)
-        || val;
+        || grouped((typeof raw === "number" ? formatWithUnit(unit, raw, val, caption) : null) || val);
       // A named row prints the name and the number, nothing else. The raw field
       // name is the API's, not the reader's: it used to trail 5,396 of the
       // 6,791 example rows in the catalog, wrapping a two-token row onto three
@@ -934,7 +956,9 @@ function tileShell(tool, tools, groupNames, relatedByTile, examples, labels, out
   const professionNoun = PROFESSION_NOUN[tool.trades[0]] || "Trades";
   const groupLabel = groupNames[tool.group] || tool.group;
   const groupSlug = GROUP_SLUG[tool.group] || tool.group.toLowerCase();
-  const title = buildTitle(tool, professionNoun, 70);
+  // The category in the title is the breadcrumb's own label, so the tab, the
+  // search result and the page never name the tile's category two ways.
+  const title = buildTitle(tool, groupLabel, 70);
   const description = metaDescription(tool, professionNoun);
   const canonical = `${SITE_URL}/tools/${tool.id}/`;
   const related = relatedByTile.get(tool.id) || [];
@@ -978,7 +1002,7 @@ function tileShell(tool, tools, groupNames, relatedByTile, examples, labels, out
         .filter((k, i, all) => all.indexOf(k) === i)
         .filter((k) => exampleValue((example.inputs || {})[k] ?? (example.outputs || {})[k]) !== "")
     : [];
-  const outputRows = example ? exampleRows(example.outputs, outLabels, outDisplays, outUnits, outBools, booleanKeys.get(tool.id)) : "";
+  const outputRows = example ? exampleRows(example.outputs, outLabels, outDisplays, outUnits, outBools, booleanKeys.get(tool.id), true) : "";
   const assumptionRows = (citation && Array.isArray(citation.assumptions) ? citation.assumptions : [])
     .map((a) => `      <li><span>${escapeHtml(a.name)}</span> <b>${escapeHtml(a.value)}</b><small>${escapeHtml(a.source)}</small></li>`)
     .join("\n");
