@@ -102,7 +102,13 @@
         placeholder="ohms law 120v 10a"
         class="search-input"
       >
-      <ul id="search-results" class="search-results" role="listbox" aria-label="Tools" hidden></ul>
+      <!-- The listbox holds options and nothing else (ARIA: a listbox owns only
+           option and group). The did-you-mean note, the no-match message and
+           the browse / request-a-calculator controls sit beside it in the same
+           dropdown panel; app.js renders them there. -->
+      <div id="search-panel" class="search-panel" hidden>
+        <ul id="search-results" class="search-results" role="listbox" aria-label="Tools" hidden></ul>
+      </div>
     </div>
 
     <!-- spec-v1337: the examples ARE the instructions; there is no other

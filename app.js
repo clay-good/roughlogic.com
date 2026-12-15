@@ -869,7 +869,8 @@ function renderToolView(id, params) {
 function bindSearch() {
   const input = document.getElementById("search-input");
   const list = document.getElementById("search-results");
-  if (!input || !list) return;
+  const panel = document.getElementById("search-panel");
+  if (!input || !list || !panel) return;
 
   // The TOOLS registry is lazy-loaded; these indexes are built on first
   // interaction (focus / keystroke), behind ensureFullDescriptions(), so the
@@ -935,7 +936,7 @@ function bindSearch() {
       // refreshed whenever the input had focus, so a reader who pressed
       // Escape (list closed, focus kept) while shards were still landing had
       // the whole catalog reopen under them.
-      if (!list.hidden) render(input.value, true);
+      if (!panel.hidden) render(input.value, true);
     };
     const scheduleAliasRefresh = () => { if (!refreshTimer) refreshTimer = setTimeout(flushAliases, ALIAS_REFRESH_MS); };
     await Promise.all(groups.map(async (g) => {
@@ -980,7 +981,7 @@ function bindSearch() {
     discoveryLoading = true;
     import("./search-discovery.js").then((mod) => {
       discovery = mod;
-      if (document.activeElement === input || !list.hidden) render(input.value, true);
+      if (document.activeElement === input || !panel.hidden) render(input.value, true);
     }).catch(() => { discoveryLoading = false; });
   }
 
@@ -1010,7 +1011,7 @@ function bindSearch() {
         // re-runs until the next keystroke, and a reader who has finished
         // typing never sends one. ensureDiscovery() has always re-rendered for
         // exactly this reason; slots and the preview map now do the same.
-        if (document.activeElement === input || !list.hidden) render(input.value, true);
+        if (document.activeElement === input || !panel.hidden) render(input.value, true);
       })
       // Release the latch so the next keystroke retries, as ensureDiscovery
       // does; a blip on the first search otherwise disables prefill until reload.
@@ -1045,7 +1046,7 @@ function bindSearch() {
         if (!json || !json.tiles) return;
         previewMap = json.tiles;
         // Same late-arrival re-render as ensureSlots(); see the note there.
-        if (document.activeElement === input || !list.hidden) render(input.value, true);
+        if (document.activeElement === input || !panel.hidden) render(input.value, true);
       })
       // Same latch release: a blip otherwise costs the session its answer
       // previews entirely, with no retry but a reload.
@@ -1148,9 +1149,20 @@ function bindSearch() {
     return out.slice(0, 12);
   }
 
+  // The panel is the visible dropdown; the listbox inside it is shown only
+  // while it has options, so a no-match panel never exposes an empty listbox
+  // and aria-expanded says whether there is a list to arrow through.
   function setExpanded(open) {
-    input.setAttribute("aria-expanded", open ? "true" : "false");
-    list.hidden = !open;
+    const listed = open && list.childElementCount > 0;
+    input.setAttribute("aria-expanded", listed ? "true" : "false");
+    panel.hidden = !open;
+    list.hidden = !listed;
+  }
+
+  // Empties the listbox and the notes and controls rendered beside it.
+  function clearResults() {
+    clearChildren(list);
+    for (const el of Array.from(panel.children)) if (el !== list) el.remove();
   }
 
   function setActive(idx) {
@@ -1170,7 +1182,7 @@ function bindSearch() {
     const typed = input.value;
     input.value = "";
     matches = [];
-    clearChildren(list);
+    clearResults();
     setExpanded(false);
     setActive(-1);
     input.blur();
@@ -1278,9 +1290,8 @@ function bindSearch() {
   // spec-v1971: the "request a calculator" row. The request rides the problem
   // report's bounded path, carrying the search text and the ids shown.
   function requestRow(query, topIds, text) {
-    const ask = document.createElement("li");
+    const ask = document.createElement("div");
     ask.className = "search-empty search-request";
-    ask.setAttribute("role", "presentation");
     const askBtn = document.createElement("button");
     askBtn.type = "button";
     askBtn.className = "request-trigger";
@@ -1294,28 +1305,26 @@ function bindSearch() {
   }
 
   function render(query, fromData) {
-    clearChildren(list);
+    clearResults();
     matches = searchTools(query);
     if (matches.length === 0) {
-      const empty = document.createElement("li");
+      const empty = document.createElement("p");
       empty.className = "search-empty";
-      empty.setAttribute("role", "presentation");
       empty.textContent = "No match yet. Try a trade, a unit, or a tool name (e.g. \"voltage drop\", \"duct\", \"mileage\").";
-      list.appendChild(empty);
+      panel.appendChild(empty);
       // spec-v592 no-match fallback: a dead end becomes a fork in the road.
       // It used to route home and scroll to the browse-by-trade strip under
       // the hero; that strip is gone, so the fork is now the catalog page the
       // footer points at -- a real navigation, not a scroll, and the same
       // destination from every page on the site.
-      const browse = document.createElement("li");
+      const browse = document.createElement("p");
       browse.className = "search-empty search-browse";
-      browse.setAttribute("role", "presentation");
       const link = document.createElement("a");
       link.href = "tools/";
       link.textContent = "Browse all " + GROUPS.length + " trades";
       browse.appendChild(link);
-      list.appendChild(browse);
-      list.appendChild(requestRow(query, [], "Can't find it? Request a calculator"));
+      panel.appendChild(browse);
+      panel.appendChild(requestRow(query, [], "Can't find it? Request a calculator"));
       setExpanded(true);
       setActive(-1);
       return;
@@ -1327,11 +1336,10 @@ function bindSearch() {
     if (lastRanked && lastRanked.rows[0].viaTypo) {
       const fixes = lastRanked.rows[0].typoFixes || {};
       const corrected = lastRanked.tokens.map((t) => fixes[t] || t).join(" ");
-      const note = document.createElement("li");
+      const note = document.createElement("p");
       note.className = "search-empty search-didyoumean";
-      note.setAttribute("role", "presentation");
       note.textContent = "showing matches for \"" + corrected + "\"";
-      list.appendChild(note);
+      panel.insertBefore(note, list);
     }
     matches.forEach((tool, i) => {
       const item = document.createElement("li");
@@ -1375,7 +1383,7 @@ function bindSearch() {
     // spec-v1971 follow-up: a typed search that found the wrong tiles is a request
     // too, and its top three ids tell a ranker miss from a catalog gap. The
     // empty-box browse list is not a search, so it gets no row.
-    if (String(query || "").trim()) list.appendChild(requestRow(query, matches.slice(0, 3).map((t) => t.id), "Not the one you need? Request a calculator"));
+    if (String(query || "").trim()) panel.appendChild(requestRow(query, matches.slice(0, 3).map((t) => t.id), "Not the one you need? Request a calculator"));
     setExpanded(true);
     // A reader who has arrowed to a row has made a deliberate choice, and the
     // alias shards can land a moment later. Resetting here threw that choice
@@ -1467,10 +1475,10 @@ function bindSearch() {
         if (id) { e.preventDefault(); pick(TOOLS.find((t) => t.id === id)); }
       }
     } else if (e.key === "Escape") {
-      if (input.value || !list.hidden) {
+      if (input.value || !panel.hidden) {
         input.value = "";
         matches = [];
-        clearChildren(list);
+        clearResults();
         setExpanded(false);
         setActive(-1);
         e.preventDefault();
@@ -1480,7 +1488,7 @@ function bindSearch() {
 
   // Close the dropdown when a click lands outside the search.
   document.addEventListener("click", (e) => {
-    if (e.target === input || list.contains(e.target)) return;
+    if (e.target === input || panel.contains(e.target)) return;
     // spec-v1337: a chip is part of the search UI, not a click outside it.
     // Without this the chip fills the box and instantly closes the results it
     // has just opened -- the exact bug sophiewell's v751 hit.

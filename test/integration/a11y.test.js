@@ -208,6 +208,29 @@ test("focusing the empty search shows the full catalog dropdown", async ({ page 
   await expect(page.locator("#search-results")).toBeVisible();
 });
 
+// The route sweep above runs axe on each view at rest, so the search dropdown
+// was never open when it looked. Open, the listbox carried the "request a
+// calculator" button, the browse link and the no-match text as
+// role="presentation" rows -- a listbox may own only options, and axe rates
+// that critical (aria-required-children). Those rows now sit beside the
+// listbox in the dropdown panel; this keeps them there.
+for (const [label, query] of [["results", "voltage drop"], ["no match", "zzzqqqxx"]]) {
+  test(`a11y: home search dropdown open (${label})`, async ({ page }) => {
+    await page.goto("/index.html");
+    await page.locator("#search-input").fill(query);
+    await expect(page.locator(".request-trigger")).toBeVisible({ timeout: 20000 });
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag22aa"])
+      .analyze();
+    const seriousOrCritical = results.violations.filter(
+      (v) => v.impact === "serious" || v.impact === "critical"
+    );
+    expect(seriousOrCritical, JSON.stringify(seriousOrCritical, null, 2)).toEqual([]);
+    const strays = await page.locator("#search-results > :not([role=option])").count();
+    expect(strays).toBe(0);
+  });
+}
+
 test("header theme toggle touch target is at least 48x48 pixels", async ({ page }) => {
   await page.goto("/index.html");
   // Wait for the header's rl-fade-down keyframe to settle so boundingBox
