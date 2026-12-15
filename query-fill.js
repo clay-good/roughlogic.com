@@ -224,7 +224,7 @@ const AMBIGUOUS_PAIR = /\b\d+\s*\/\s*\d+(?![\d.])/;
 // rewrite below.
 // Refrigeration service words joined these 2026-11-16: "subcooling 300 psig liquid
 // 95 f" read the 95 as a vertical lift in feet.
-const TEMP_CONTEXT = /\b(temp|temperature|ambient|outdoor|indoor|db|wb|dry\s*bulb|wet\s*bulb|setpoint|supply\s*air|return\s*air|degrees?|superheat|subcool(?:ing)?|suction|liquid\s*line|condensing|evaporator|saturation|heat\s*index|wind\s*chill|dew\s*point|humidity|rh)\b/;
+const TEMP_CONTEXT = /\b(temp|temperature|ambient|outdoor|indoor|db|wb|dry\s*bulb|wet\s*bulb|setpoint|supply\s*air|return\s*air|degrees?|superheat|subcool(?:ing)?|suction|liquid\s*line|condensing|evaporator|saturation|heat\s*index|wind\s*chill|dew\s*point|humidity|rh|entering|leaving|ewt|lwt|operating|installed)\b/;
 
 // `protect` is a set of literal strings a rewrite must not touch -- in
 // practice, the option values of the tile's own selects. `lumber-spans` has a
@@ -300,6 +300,11 @@ const SHORTHAND = new Map([
   ["len", "length"], ["ht", "height"], ["wt", "weight"],
   ["psi", "pressure"], ["gpm", "flow"], ["cfm", "airflow"],
   ["rise", "rise"], ["run", "run"],
+  // "installed at 50 f" is the Install temperature (2026-12-15: unread on
+  // pipe-cold-spring; "install" is in one other label, "Install pattern").
+  ["installed", "install"],
+  // Entering and leaving water temperatures by their trade initials.
+  ["ewt", "entering"], ["lwt", "leaving"],
 ]);
 
 // The matchable terms of a field label.
@@ -833,7 +838,9 @@ export function queryFill(query, rows, opts) {
   // sheets, 552 lb, for one).
   const sheetSide = (w) => numberRows.some((r) => rowUnit(r) === "ft" && /\b(sheet|panel)\b/i.test(r.l || "") && new RegExp("\\b" + w + "\\b", "i").test(r.l || ""));
   if (sheetSide("width") && sheetSide("length")) {
-    query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)(?:\s*(?:ft|feet|foot|'))?(?=\s+(?:sheets?|panels?)\b)/gi,
+    // ...and so is one written before the board itself: "4x12 drywall",
+    // "10 sheets of 4x12 drywall" (2026-12-15: the 4x12 went unread).
+    query = String(query).replace(/\b(?<!\d\s*(?:x|by)\s*)(\d+(?:\.\d+)?)\s*(?:x|by)\s*(\d+(?:\.\d+)?)(?:\s*(?:ft|feet|foot|'))?(?=\s+(?:\d+(?:\.\d+)?(?:\/\d+)?\s*(?:in(?:ch(?:es)?)?\b|")?\s*)?(?:sheets?|panels?|drywall|sheetrock|gypsum|wallboard|plywood|osb|mdf)\b)/gi,
       (m, a, b) => `${a} ft wide, ${b} ft long`);
   }
   // "loan payment 25000 at 7%", "mortgage payment on 300000": on a tile with
@@ -997,7 +1004,16 @@ export function queryFill(query, rows, opts) {
   const gypRow = numberRows.find((r) => r.d === "surface_weight_psf");
   if (gypRow) {
     const PSF = { "1/4": 1.2, "3/8": 1.4, "1/2": 1.6, "5/8": 2.2 };
-    query = String(query).replace(/(?<![\d/.])(1\/4|3\/8|1\/2|5\/8)\s*(?:"|in\.?|inch(?:es)?)?(?:\s+|-)(?:(?:type\s*x|regular|standard|fire[\s-]*rated|moisture[\s-]*resistant)\s+)?(?=(?:drywall|gypsum|sheetrock|wall\s*board|gyp\s*board|board)\b)/gi, (m, t) => `, ${gypRow.l} ${PSF[t]}, `);
+    query = String(query).replace(/(?<![\d/.])(1\/4|3\/8|1\/2|5\/8)\s*(?:"|in\.?|inch(?:es)?)?(?:\s+|-)(?:(?:type\s*x|regular|standard|fire[\s-]*rated|moisture[\s-]*resistant)\s+)?(?:sheets?\s+of\s+)?(?=(?:drywall|gypsum|sheetrock|wall\s*board|gyp\s*board|board)\b)/gi, (m, t) => `, ${gypRow.l} ${PSF[t]}, `);
+  }
+  // "a sheet of osb" is the panel's density, the nominal its box's own label
+  // prints: OSB and MDF weighed as plywood at 36 lb/ft3 (2026-12-15: a 4x8
+  // of OSB answered 69 lb, not 80).
+  const panelRow = numberRows.find((r) => r.d === "density_pcf" && /^panel density$/i.test(r.l || ""));
+  if (panelRow && !/\d\s*(?:pcf|lb\/ft|lbs?\s+per\s+(?:cu|cubic))/i.test(String(query))) {
+    const PCF = { osb: 42, mdf: 48 };
+    const said = [...new Set((String(query).match(/\b(osb|mdf)\b/gi) || []).map((w) => w.toLowerCase()))];
+    if (said.length === 1) query = String(query) + `, ${panelRow.l} ${PCF[said[0]]},`;
   }
   // "double time after 60 hours" is the threshold, never the hours worked
   // (2026-12-13: it swapped with "50 hours").
@@ -2546,6 +2562,44 @@ export function queryFill(query, rows, opts) {
   } else if (live.length === 1) {
     namesAfter = Boolean(nameAfter(quantities[live[0]], text.slice(quantities[live[0]].end)));
   }
+  // Two figures in one unit, each followed by the name of its own box and
+  // neither preceded by one: "54 f entering 44 f leaving", "350 f operating
+  // 50 f installed". Read forward, the first figure's word named the second,
+  // so the entering box took the leaving 44 (2026-12-15). Only the pair, and
+  // only with nothing but a connector between the first name and the second
+  // figure: in "set to 70 f outdoor 20 f" the word after 70 is the next name.
+  const pairBack = new Map();      // quantity index -> { row, cut }
+  {
+    // The unit and where it ends; "54 f" is a spaced single letter the
+    // scanner leaves off the number.
+    const unitOf = (q) => {
+      const u = canonicalUnit(rawUnitOf(q, text));
+      if (u) return { unit: u, end: q.end };
+      const sp = q.unit ? null : text.slice(q.index).match(/^[\d.,/]+ ([a-z])(?![a-z0-9])/);
+      const lu = sp && canonicalUnit(sp[1]);
+      return lu ? { unit: lu, end: q.index + sp[0].length } : null;
+    };
+    const named = (u, after) => {
+      const t = after.match(/^\s+([a-z]+)\b/i);
+      if (!t) return null;
+      const ws = [...windowTerms(t[1])];
+      const hit = numberRows.filter((r) => rowUnit(r) && unitsCompatible(u, rowUnit(r)) && ws.some((w) => termsByRow.get(r.d).has(w)));
+      return hit.length === 1 ? { row: hit[0], len: t[0].length } : null;
+    };
+    for (let j = 0; j + 1 < live.length; j += 1) {
+      const qa = quantities[live[j]], qb = quantities[live[j + 1]];
+      const a = unitOf(qa), b = unitOf(qb);
+      if (!a || !b || !unitsCompatible(a.unit, b.unit)) continue;
+      const ha = named(a.unit, text.slice(a.end, qb.index));
+      const hb = named(b.unit, text.slice(b.end, j + 2 < live.length ? quantities[live[j + 2]].index : text.length));
+      if (!ha || !hb || ha.row === hb.row) continue;
+      if (!/^[\s,;]*(?:and\s+)?$/i.test(text.slice(a.end + ha.len, qb.index))) continue;
+      const before = text.slice(j > 0 ? quantities[live[j - 1]].end : 0, qa.index).toLowerCase().split(/[^a-z]+/);
+      if (before.some((w) => w && named(a.unit, " " + w))) continue;
+      pairBack.set(live[j], { row: ha.row, cut: a.end - qa.end + ha.len });
+      pairBack.set(live[j + 1], { row: hb.row, cut: b.end - qb.end + hb.len });
+    }
+  }
   quantities.forEach((qty, qi) => {
     // A lumber size is not described by the word after it: "4x4 post" is no
     // post spacing (2026-12-08).
@@ -2617,6 +2671,11 @@ export function queryFill(query, rows, opts) {
     // clearance in inches it went unread).
     else if (unitFamily(unit) === "length" && (m = after.match(/^\s+(?:on\s+cent(?:er|re)|o\.?c\.?)(?![a-z])/i))) {
       terms = new Set(["spacing", "center"]);
+    }
+    if (!terms && pairBack.has(qi)) {
+      const hit = pairBack.get(qi);
+      backOf.set(qi, { cut: hit.cut, keys: [hit.row.d], dimension: false });
+      return;
     }
     if (!terms && namesAfter) {
       const hit = nameAfter(qty, after);
@@ -3292,6 +3351,14 @@ export function queryFill(query, rows, opts) {
         if (needed.length === 1) candidates = needed;
       }
     }
+    // A log's or tree's one diameter is its butt: "a 24 inch oak" is measured
+    // at the trunk, not at the top of the piece. Left unread, the question
+    // went to a root ball's weight (2026-12-15). Only a butt-and-top pair and
+    // only a lone figure in that unit.
+    if (candidates.length === 2 && candidates.some((r) => /\bbutt\b/i.test(r.l || "")) && candidates.some((r) => /\btop\b/i.test(r.l || "")) &&
+        !quantities.some((other, oi) => oi !== qi && canonicalUnit(rawUnitOf(other, text)) === qtyUnit)) {
+      candidates = candidates.filter((r) => /\bbutt\b/i.test(r.l || ""));
+    }
     if (candidates.length !== 1) return;
     // A box measured "per" something holds a share, not a whole: "2000 sq ft
     // lawn" is not the area per sprinkler head (2026-12-08). Not when the word
@@ -3328,7 +3395,11 @@ export function queryFill(query, rows, opts) {
       // ...not for an electrical rating: "12 volts running a 300 watt load" is
       // still the system voltage; the verb is what the circuit does (2026-12-13).
       const electrical = ["voltage", "current", "power", "apparentpower"].includes(unitFamily(qtyUnit));
-      if (act && !electrical && !t.has(act[1]) && !TERM_STOPWORDS.has(act[1]) && !String(candidates[0].l || "").toLowerCase().includes(act[1].slice(0, -3))) return;
+      // ...nor the name of the next figure's box in another unit: "240 gpm
+      // entering 54 f" is the flow, and "entering" names the temperature
+      // (2026-12-15: the flow went unread).
+      const nextName = act && numberRows.some((r) => r !== candidates[0] && termsByRow.get(r.d).has(act[1]) && rowUnit(r) && !unitsCompatible(qtyUnit, rowUnit(r)));
+      if (act && !electrical && !nextName && !t.has(act[1]) && !TERM_STOPWORDS.has(act[1]) && !String(candidates[0].l || "").toLowerCase().includes(act[1].slice(0, -3))) return;
     }
     if (!sameUnit(rowUnit(candidates[0]), qtyUnit)) {
       const before = text.slice(0, qty.index).toLowerCase().match(/([a-z]{3,})[^a-z0-9]*$/);

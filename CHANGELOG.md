@@ -6,6 +6,15 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Five more wrong answers at the agent door.** "How much does a 24 inch oak tree weigh" answered
+  a root ball's 198 tons of soil; a log's lone diameter is now its butt, and the log tile asks for
+  the length. "What does 1/2 inch wire rope weigh" answered 11.5 tons of breaking strength; a weight
+  question with no weight among the ranked answers is now NO_MATCH, and a key in tons no longer
+  counts as a weight. "Installed at 50 f" now fills the install temperature. "54 f entering 44 f
+  leaving" put 44 in the entering box (and 54 in the nameplate tons); a pair of figures each named
+  by the word after it now reads that way, and "ewt"/"lwt" name the two boxes. "4x12 drywall" and
+  "10 sheets of 4x12 drywall" now read the sheet size, and OSB and MDF sheets weigh at their own
+  density (80.5 lb a 4x8 of OSB, not plywood's 69).
 - **More confident wrong answers at the agent door.** "Voltage drop ... #4 copper" answered the
   smallest passing size (6 AWG) because the dropdown's 4 was counted as unread; it now answers for
   #4. "A sheet of 1/2 inch drywall" weighed as 5/8 Type X (70.4 lb); the thickness now picks the

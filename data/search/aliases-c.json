@@ -209,6 +209,7 @@
     {"term":"ventilation","target":"outdoor-air-mix","kind":"redirect"},
     {"term":"62.1","target":"outdoor-air-mix","kind":"industry"},
     {"term":"chiller tonnage","target":"chiller-tons","kind":"industry"},
+    {"term":"chiller tons","target":"chiller-tons","kind":"industry"},
     {"term":"chilled water capacity","target":"chiller-tons","kind":"adjacent"},
     {"term":"gpm to tons","target":"chiller-tons","kind":"redirect"},
     {"term":"tons of refrigeration","target":"chiller-tons","kind":"industry"},

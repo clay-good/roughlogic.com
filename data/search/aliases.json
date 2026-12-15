@@ -16294,6 +16294,11 @@
    "kind": "industry"
   },
   {
+   "term": "chiller tons",
+   "target": "chiller-tons",
+   "kind": "industry"
+  },
+  {
    "term": "chilled water capacity",
    "target": "chiller-tons",
    "kind": "adjacent"
@@ -17717,6 +17722,16 @@
    "term": "tree weight",
    "target": "log-limb-weight",
    "kind": "redirect"
+  },
+  {
+   "term": "tree weigh",
+   "target": "log-limb-weight",
+   "kind": "question"
+  },
+  {
+   "term": "log weigh",
+   "target": "log-limb-weight",
+   "kind": "question"
   },
   {
    "term": "wood density",
