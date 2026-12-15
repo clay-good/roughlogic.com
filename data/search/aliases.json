@@ -48304,6 +48304,16 @@
    "kind": "question"
   },
   {
+   "term": "how big a generator",
+   "target": "generator-sizing",
+   "kind": "question"
+  },
+  {
+   "term": "how big of a generator",
+   "target": "generator-sizing",
+   "kind": "question"
+  },
+  {
    "term": "generator wattage for fridge freezer and furnace",
    "target": "generator-sizing",
    "kind": "question"
@@ -91775,6 +91785,26 @@
   },
   {
    "term": "34 hour restart rules",
+   "target": "hos-math",
+   "kind": "question"
+  },
+  {
+   "term": "70 hour clock",
+   "target": "hos-math",
+   "kind": "question"
+  },
+  {
+   "term": "60 hour clock",
+   "target": "hos-math",
+   "kind": "question"
+  },
+  {
+   "term": "11 hour rule",
+   "target": "hos-math",
+   "kind": "question"
+  },
+  {
+   "term": "14 hour rule",
    "target": "hos-math",
    "kind": "question"
   },

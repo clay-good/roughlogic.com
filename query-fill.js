@@ -44,6 +44,9 @@ const REWRITES = [
   // "a 3-ton heat pump", "a 12-foot ladder": a hyphen joins the number to its
   // unit, and the unit was lost, so the 3 filled a cfm box (2026-12-08).
   [/\b(\d+(?:\.\d+)?)-([a-z]+)\b/gi, (m, n, u) => (canonicalUnit(u) ? `${n} ${u}` : m)],
+  // "the 11 hour rule", "my 70 hour clock" name a regulation, not hours: the 70
+  // filled the hours already used and the clock read as spent (2026-12-14).
+  [/\b\d+(?:\s+|-)?(?:hours?|hrs?)\s+(rule|clock|restart)\b/gi, (m, w) => `hour ${w}`],
   // "100 linear feet" is 100 ft (2026-12-08: board feet left the length empty).
   [/\b(\d+(?:\.\d+)?)\s*(?:linear|lineal|running)\s+(?:feet|foot|ft)\b/gi, (m, n) => `${n} ft long`],
   // A post's nominal size is not a measure: "10 6x6 posts" are 10 posts ("a
@@ -139,10 +142,15 @@ const REWRITES = [
   // Wire gauge, in all three spellings people use. The `#12` rule deliberately
   // emits only `12 awg` and lets the rule below add the name, so a query
   // containing `#12` does not come out as `wire size wire size 12 awg`.
-  [/#\s*(\d+)\b/g, (m, n) => `${n} awg`],
+  // An aught size keeps its "/0": "4/0 awg" came out "4/wire size 0 awg", the
+  // gauge read as 4 and a voltage drop answered for #4 wire (2026-12-14).
+  [/#\s*(\d+(?:\/0)?)\b/g, (m, n) => `${n} awg`],
   // spec-v1976: Spanish names the gauge first ("calibre 12").
-  [/\bcalibre\s*(\d+)\b/g, (m, n) => `${n} awg`],
-  [/\b(\d+)\s*(?:awg|ga|gauge)\b/g, (m, n) => `wire size ${n} awg`],
+  [/\bcalibre\s*(\d+(?:\/0)?)\b/g, (m, n) => `${n} awg`],
+  [/\b(\d+(?:\/0)?)\s*(?:awg|ga|gauge)\b/g, (m, n) => `wire size ${n} awg`],
+  // ...and above 4/0 in kcmil, or the older MCM: "300 ft of 350 mcm aluminum"
+  // left the size on its 10 AWG default (2026-12-14).
+  [/\b(\d{3,4})\s*(?:kcmil|mcm)\b/g, (m, n) => `wire size ${n} kcmil`],
   // A dual voltage names the higher leg, which is the one a calculation wants.
   [/\b(\d+)\s*\/\s*(\d+)\s*v(?:ac|olts?)?\b/g,
     (m, a, b) => `voltage ${Math.max(Number(a), Number(b))} v`],
@@ -626,7 +634,10 @@ export function activeRows(rows, filled) {
 
 const CHECKBOX_WORDS = {
   primer_needed: /\b(?:primer|priming|prime\s+(?:it|coat|the))\b/i,
-  continuous: /\bcontinuous(?:\s+(?:load|duty))?\b/i,
+  // A storage water heater (NEC 422.13) and an EV charger (NEC 625.41) are
+  // continuous by code: "a 4500 watt water heater" sized a 20 A breaker where
+  // 125% calls for 25 A (2026-12-14). Not a tankless one: 422.13 is storage.
+  continuous: /\bcontinuous(?:\s+(?:load|duty))?\b|(?<!\b(?:tankless|on[\s-]demand|instant(?:aneous)?)\s+)\b(?:electric\s+)?water\s+heater\b|\b(?:ev|electric\s+vehicle|car)\s+charg(?:er|ing)\b|\bevse\b/i,
   surcharge: /\b(?:surcharge|spoil\s+pile|equipment\s+(?:near|beside|next\s+to)|traffic\s+(?:near|beside))\b/i,
   has_insulation: /\b(?:insulation|insulated|batts?)\b/i,
   insulated: /\b(?:insulation|insulated|batts?)\b/i,
@@ -659,6 +670,9 @@ const OPTION_PHRASES = [
   ["occupancy_class", "parking_garage", /\bparking\s+(?:garage|deck|structure)s?\b/i],
   ["application", "floor", /\bsub-?floor(?:ing|s)?\b/i],
   ["room_ceiling", "exclude", /\bwalls?\s+only\b|\b(?:no|without\s+(?:the|a)?)\s*ceilings?\b/i],
+  // Hours of Service: "my 60 hour clock" is the 60-hour/7-day carrier
+  // (2026-12-14: it counted down a 70-hour week).
+  ["profile", "property_60_7", /\b60[\s-]*(?:hours?|hrs?)\s+(?:clock|rule|limit)\b|\b60\s*\/\s*7\b/i],
 ];
 
 // Numbers written in words or shorthand, as digits (2026-12-13): "15 percent
@@ -3431,6 +3445,16 @@ export function queryFill(query, rows, opts) {
     if (row.d in filled) continue;
     const terms = termsByRow.get(row.d);
     const nameNear = [...terms].some((t) => text.includes(t));
+    // Where each option is written, so a shorter option read inside a longer
+    // one is not a second reading: the "4" of "4/0" left an AWG dropdown with
+    // two matches and the gauge on its default (2026-12-14).
+    const spans = row.o.flatMap((o) => {
+      const tok = String(o).toLowerCase().trim();
+      if (!tok) return [];
+      const esc = tok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return [...optText.matchAll(new RegExp(`(^|[^a-z0-9])${esc}(?=[^a-z0-9]|$)`, "g"))].map((m) => ({ s: m.index + m[1].length, n: tok.length }));
+    });
+    const inLonger = (pos, len) => spans.some((w) => w.n > len && w.s <= pos && pos + len <= w.s + w.n);
     const matches = [];
     for (const opt of row.o) {
       const token = String(opt).toLowerCase().trim();
@@ -3463,6 +3487,7 @@ export function queryFill(query, rows, opts) {
       for (const m of optText.matchAll(re)) {
         const pos = m.index + m[1].length;
         if (ownsUnit && /\d\s*$/.test(optText.slice(0, pos))) continue;
+        if (inLonger(pos, token.length)) continue;
         // The article is not option A: "a 10 ft trench in type c soil" read
         // both A and C and chose neither (2026-12-12).
         if (token === "a" && !/\b(?:type|class|exposure|category|zone|group|grade|soil|risk|seismic|site|occupancy)\s*$/i.test(optText.slice(0, pos))) continue;
