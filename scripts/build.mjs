@@ -211,13 +211,17 @@ const FILES = [
   "sitemap.xml",
   "site.webmanifest",
   "favicon.svg",
+  // PNG app icons rendered from the favicon gear by scripts/build-icons.mjs:
+  // iOS ignores an SVG apple-touch-icon, and install prompts want raster icons.
+  "apple-touch-icon.png",
+  "icon-192.png",
+  "icon-512.png",
   "LICENSE",
 ];
 
 // Optional files: copied if present (legacy ICO/PNG fallbacks).
 const OPTIONAL = [
   "favicon.ico",
-  "apple-touch-icon.png",
 ];
 
 async function copyDir(src, dst) {

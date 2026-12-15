@@ -102,6 +102,13 @@ function scannersFor(rel) {
     }
     return scanners;
   }
+  if (rel === "site.webmanifest") {
+    // The manifest's icon list is the only reference to the PNG app icons, so
+    // count it: a renamed icon is a dangling reference, not a silent miss.
+    return [
+      { match: /"src"\s*:\s*"([^"#?][^"?#]*)"/g, capture: 1, kind: "manifest-icon" },
+    ];
+  }
   if (ext === "css") {
     return [
       { match: /url\(\s*["']?([^"')#?][^"')?#]*)["']?\s*\)/g, capture: 1, kind: "css-url" },
