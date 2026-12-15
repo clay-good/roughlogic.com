@@ -2217,6 +2217,26 @@ export async function answerQuery({ query } = {}) {
         if (await weighs(r)) return r;
       }
     }
+    // ...and a question asking how many hours or days is not answered by a
+    // tile with no time among its answers: "how many hours to paint a 2000 sq
+    // ft house" answered gallons of paint (2026-12-14). A ranked runner-up
+    // that answers a time and shares a word with the question takes it;
+    // with none, nothing matched. "How long" is left alone: it is as often a
+    // length ("how long a ramp").
+    const asksTime = /\bhow\s+many\s+(?:man[\s-]*|labor\s+|work(?:ing)?\s+|crew\s+)?(?:hours|hrs|days|weeks|minutes|mins)\b/i.test(q);
+    const timed = async (r) => {
+      const labels = Object.entries(await outputLabels(r.id));
+      return !labels.length || labels.some(([k, l]) => /(?:^|_)(?:hours?|hrs?|h|days?|weeks?|min|minutes?|sec|s|time|duration|years?|yr|months?|mo)(?:_|$)|\b(?:hours?|days?|weeks?|minutes?|time|duration)\b/i.test(k + " " + l));
+    };
+    if (asksTime && !(await timed(results[0]))) {
+      const words = new Set(q.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3));
+      for (const r of results.slice(1, 5)) {
+        const name = String(r.name || (byId.get(r.id) || {}).name || "").toLowerCase().split(/[^a-z]+/);
+        if (!name.some((w) => w.length >= 3 && !TILE_NAME_NOISE.has(w) && words.has(w))) continue;
+        if (await timed(r)) return r;
+      }
+      return null;
+    }
     const first = await read(results[0]);
     if (!first || first.complete || !first.unread) return chosen;
     // ...and the runner-up must be about what was asked: a word of its name in

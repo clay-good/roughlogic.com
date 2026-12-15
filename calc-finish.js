@@ -241,7 +241,7 @@ FINISH_RENDERERS["paver-patio"] = _simpleRenderer({
     { key: "paver_length_in", label: "Paver length (in)", kind: "number" },
     { key: "paver_width_in", label: "Paver width (in)", kind: "number" },
     { key: "base_depth_in", label: "Base depth (in)", kind: "number", whenBlank: 6 },
-    { key: "sand_depth_in", label: "Bedding sand (in)", kind: "number", whenBlank: 1 },
+    { key: "sand_depth_in", label: "Bedding sand depth (in)", kind: "number", whenBlank: 1 },
     { key: "waste_pct", label: "Cut allowance (%)", kind: "number", default: 5 },
   ],
   outputs: [

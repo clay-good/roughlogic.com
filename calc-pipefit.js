@@ -82,9 +82,10 @@ const _PIPE_ALPHA = {
 // 29.1 Pipe cold spring / cut-short (pipe-cold-spring) - ASME B31.1 §119
 // ---------------------------------------------------------------------
 // dims: in { run_length_ft: L, install_temp_f: T, operating_temp_f: T, cold_spring_percent: dimensionless, alpha_per_f: T^-1 } out: { thermal_growth_in: L, cold_spring_gap_in: L, residual_movement_in: L, growth_per_100ft_in: L, alpha_per_f: T^-1, cold_spring_percent: dimensionless, delta_t_f: T, run_length_ft: L }
-export function computeColdSpring({ material = "steel", run_length_ft = 0, install_temp_f = 0, operating_temp_f = 0, cold_spring_percent = 50, alpha_per_f = null } = {}) {
+export function computeColdSpring({ material = "steel", run_length_ft = 0, install_temp_f = null, operating_temp_f = null, cold_spring_percent = 50, alpha_per_f = null } = {}) {
   const _g = _finiteGuard({ run_length_ft, install_temp_f, operating_temp_f, cold_spring_percent }); if (_g) return _g;
   // A blank temperature read as 0 F sized the cold-spring gap off a 0 F install or operating point.
+  // An absent one too: the door passed none and answered 0 in of growth for a steam main (2026-12-14).
   if ([install_temp_f, operating_temp_f].some((x) => x === null || x === "")) return { error: "Enter the install and operating temperatures (F)." };
   const L = Number(run_length_ft);
   if (!(L > 0)) return { error: "Run length must be positive (ft)." };

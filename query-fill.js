@@ -603,6 +603,19 @@ function valueFor(qty, row, text, labelWords) {
     // filled 5 ft in 305 length boxes, "120 v" 120 A in 56 amp boxes.
     if (u && !unitsCompatible(u, fieldUnit)) return null;
   }
+  // A figure the reader measured is not a box's that measures nothing, unless
+  // its label says the unit: "2000 cubic foot walk in cooler" filled
+  // Nameplate tons, "15 amp" a light-loss factor, "1500 square feet" a fuel's
+  // heat content (2026-12-14). "20 tons" still fills "Nameplate tons". Not a
+  // length (a triangle's "Side a" is any unit) nor a box whose label takes the
+  // reader's own unit ("Production per worker-hour (same units)", keyed
+  // units_per_worker_hour: the index drops the parenthetical).
+  if (!fieldUnit && qtyUnit && !["ratio", "money", "length"].includes(unitFamily(qtyUnit) || "ratio") &&
+      !/\b(?:same|any|your)\s+units?\b|\bunits?\s+as\b/i.test(String(row.l || "")) && !/^units_/.test(row.d)) {
+    const said = (String(row.l || "") + " " + row.d.replace(/_/g, " ")).toLowerCase();
+    const words = said.split(/[^a-z0-9]+/).filter(Boolean);
+    if (!words.some((w) => canonicalUnit(w) && unitFamily(canonicalUnit(w)) === unitFamily(qtyUnit)) && !said.includes(String(raw).toLowerCase())) return null;
+  }
   // Neither side declares a unit, or only one does: a plain number. Allowed,
   // but it never wins on its own -- see the phases below.
   if (!fieldUnit || !qtyUnit) return String(qty.value);
@@ -978,6 +991,14 @@ export function queryFill(query, rows, opts) {
   // nitrogen fertilizer (2026-12-13).
   const nRate = numberRows.find((r) => r.d === "n_lb_per_1000");
   if (nRate) query = String(query).replace(/\b(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\s+(?:of\s+)?(?:actual\s+)?(?:nitrogen|n)\s+(?:per|\/|a|every)\s*1,?000(?:\s*(?:sq\.?\s*ft|square\s+feet|sf|ft2))?/gi, (m, n) => `, ${nRate.l} ${n},`);
+  // "a sheet of 1/2 inch drywall": the board by its thickness is its surface
+  // weight, the nominals the box's own label prints. The thickness had no box,
+  // so the sheet weighed as 5/8 Type X (2026-12-14).
+  const gypRow = numberRows.find((r) => r.d === "surface_weight_psf");
+  if (gypRow) {
+    const PSF = { "1/4": 1.2, "3/8": 1.4, "1/2": 1.6, "5/8": 2.2 };
+    query = String(query).replace(/(?<![\d/.])(1\/4|3\/8|1\/2|5\/8)\s*(?:"|in\.?|inch(?:es)?)?(?:\s+|-)(?:(?:type\s*x|regular|standard|fire[\s-]*rated|moisture[\s-]*resistant)\s+)?(?=(?:drywall|gypsum|sheetrock|wall\s*board|gyp\s*board|board)\b)/gi, (m, t) => `, ${gypRow.l} ${PSF[t]}, `);
+  }
   // "double time after 60 hours" is the threshold, never the hours worked
   // (2026-12-13: it swapped with "50 hours").
   const dtRow = numberRows.find((r) => r.d === "double_time_threshold_hr");
@@ -3532,6 +3553,15 @@ export function queryFill(query, rows, opts) {
     // One token claimed by two fields fills neither.
     if ((optionClaims.get(choice.toLowerCase()) || []).length !== 1) continue;
     filled[key] = choice;
+    // A numeric option it took is a number read: "#4 copper" filled the AWG
+    // dropdown with 4, yet the 4 stayed unread, so the door ranked a tile
+    // that could not take the size alongside the one that took it, and
+    // answered the smallest passing size instead (2026-12-14). Only when
+    // exactly one unread number is that value.
+    if (/^\d+(?:\.\d+)?$/.test(choice)) {
+      const same = quantities.map((q, i) => i).filter((i) => !claimed.has(i) && !suppressed.has(i) && String(quantities[i].value) === choice);
+      if (same.length === 1) claimed.add(same[0]);
+    }
   }
 
   // --- A mode dropdown named by what the question asks for -----------------

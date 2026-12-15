@@ -6,6 +6,14 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **More confident wrong answers at the agent door.** "Voltage drop ... #4 copper" answered the
+  smallest passing size (6 AWG) because the dropdown's 4 was counted as unread; it now answers for
+  #4. "A sheet of 1/2 inch drywall" weighed as 5/8 Type X (70.4 lb); the thickness now picks the
+  surface weight (51.2 lb). "How many hours to paint a house" answered gallons; a how-many-hours
+  question now needs a time among the answers. A cold-spring run with no temperatures answered 0 in
+  of growth; they are asked for. A figure with a unit ("2000 cubic foot", "15 amp", "1500 square
+  feet", "30 minutes per inch") no longer fills a box that measures nothing, unless its label names
+  the unit, and bedding-sand depth is labeled as a depth so "sand 1 inch deep" stops filling the base.
 - **`cost-output.js` removed.** No page or module imported it: the v8 "Show cost" helper was
   shipped in every build and precached by the service worker, but only its unit tests loaded it.
   `buildCostDisclosure` had no caller at all, and two test comments called it a helper "which many
