@@ -573,7 +573,7 @@ export function renderSalesTax(inputRegion, outputRegion, citationEl) {
 }
 
 // dims: in { dom: dimensionless } out: { dom_side_effect: dimensionless }
-export function renderTipOut(inputRegion, outputRegion, citationEl) {
+export function renderTipOut(inputRegion, outputRegion, citationEl, params) {
   citationEl.textContent = "Citation: each member's share = (their hours / total hours) * total amount.";
   const total = makeNumber("Total amount ($)", "to-total", { step: "any", min: "0" });
   inputRegion.appendChild(total.wrap);
@@ -584,11 +584,15 @@ export function renderTipOut(inputRegion, outputRegion, citationEl) {
   inputRegion.appendChild(addBtn);
 
   const rows = [];
-  function addRow(name = "", hours = "") {
+  // Row ids are never reused: numbering by rows.length gave a row added after a
+  // Remove the id of a row still on the page, and the shared link kept one.
+  let nextRow = 0;
+  function addRow(name = "", hours = "", idx = nextRow) {
+    nextRow = Math.max(nextRow, idx + 1);
     const row = document.createElement("div"); row.className = "field";
-    const n = makeText("Name", "to-n-" + rows.length); n.input.value = name;
+    const n = makeText("Name", "to-n-" + idx); n.input.value = name;
     n.input.dataset.reportSensitive = "true";
-    const h = makeNumber("Hours", "to-h-" + rows.length, { step: "any", min: "0" }); h.input.value = hours;
+    const h = makeNumber("Hours", "to-h-" + idx, { step: "any", min: "0" }); h.input.value = hours;
     const rm = document.createElement("button"); rm.type = "button"; rm.textContent = "Remove";
     rm.style.marginLeft = "8px";
     rm.addEventListener("click", () => { row.remove(); const i = rows.indexOf(item); if (i >= 0) rows.splice(i, 1); update(); });
@@ -603,11 +607,17 @@ export function renderTipOut(inputRegion, outputRegion, citationEl) {
   attachExampleButton(inputRegion, () => {
     while (rows.length) { rows.pop(); }
     while (list.firstChild) list.removeChild(list.firstChild);
+    nextRow = 0;
     total.input.value = "600";
     addRow("A", "8"); addRow("B", "4"); addRow("C", "4");
     update();
   });
-  addRow("", ""); addRow("", "");
+  // A shared link carries one to-h-N per crew member the reader filled in. Open
+  // a row for each, or every row past the default two is silently dropped and
+  // the link splits the pool among fewer people.
+  const linked = [...new Set(Object.keys(params || {}).map((k) => /^to-[nh]-(\d+)$/.exec(k)).filter(Boolean).map((m) => Number(m[1])))].sort((a, b) => a - b);
+  if (linked.length) for (const i of linked) addRow("", "", i);
+  else { addRow("", ""); addRow("", ""); }
 
   const summary = document.createElement("div"); outputRegion.appendChild(summary);
   function update() {

@@ -294,7 +294,9 @@ export function attachExampleButton(host, fillFn) {
     host.removeEventListener("input", mark, true);
     host.removeEventListener("change", mark, true);
     initial = Array.from(host.querySelectorAll("input, select, textarea")).map((el) => ({ el, value: el.value, checked: el.checked }));
-    primeExamplePlaceholders(host, fillFn, seeded);
+    // Never on a seeded form: a filler that rebuilds its boxes (concrete's
+    // shape) left a shared link showing the example's numbers until 2026-12-14.
+    if (!seeded) primeExamplePlaceholders(host, fillFn);
   });
   return btn;
 }
@@ -306,7 +308,7 @@ export function attachExampleButton(host, fillFn) {
 // rendered fields, copy what it wrote into placeholders, and put every field
 // back exactly as it was. Fields that already hold a value -- a tile default or
 // a deep-linked one -- keep it and get no placeholder.
-function primeExamplePlaceholders(host, fillFn, seeded) {
+function primeExamplePlaceholders(host, fillFn) {
   // The view can already be gone by the time the microtask runs -- a fast
   // hash change, or a catalog-wide sweep. Priming a detached region is pure
   // cost, so skip it.
@@ -318,7 +320,7 @@ function primeExamplePlaceholders(host, fillFn, seeded) {
   // That includes tiles whose fields carry defaults: computing off a default
   // nobody chose would put a confident verdict on screen before the reader has
   // typed anything.
-  const restoreOutputs = seeded ? () => {} : snapshotOutputs(host);
+  const restoreOutputs = snapshotOutputs(host);
   try {
     fillFn();
   } catch {
@@ -345,17 +347,12 @@ function primeExamplePlaceholders(host, fillFn, seeded) {
   // looking like a job somebody else typed in, with no placeholder and no
   // answer. Anything the fill created is example output by definition: read it
   // into the placeholder and hand back an empty box.
-  // Not when the fill was asked for: the ?example=1 link and a deep link both
-  // mean "show me this filled in", and blanking the boxes there would leave an
-  // answer standing over empty fields.
   const seen = new Set(before.map((snap) => snap.el));
-  if (!seeded) {
-    for (const el of host.querySelectorAll("input, select, textarea")) {
-      if (seen.has(el)) continue;
-      if (isTextish(el) && el.value && !el.getAttribute("placeholder")) {
-        el.setAttribute("placeholder", "e.g. " + el.value);
-        el.value = "";
-      }
+  for (const el of host.querySelectorAll("input, select, textarea")) {
+    if (seen.has(el)) continue;
+    if (isTextish(el) && el.value && !el.getAttribute("placeholder")) {
+      el.setAttribute("placeholder", "e.g. " + el.value);
+      el.value = "";
     }
   }
   // Re-fire the events the tile listens on so any mode-driven field
@@ -375,7 +372,7 @@ function primeExamplePlaceholders(host, fillFn, seeded) {
   const untouched = () => before.every((snap) => snap.el.value === snap.value && snap.el.checked === snap.checked);
   restoreOutputs(untouched);
   const out = outputRegionFor(host);
-  if (!seeded && out && typeof MutationObserver === "function") {
+  if (out && typeof MutationObserver === "function") {
     const obs = new MutationObserver(() => restoreOutputs(untouched));
     obs.observe(out, { childList: true, subtree: true, characterData: true });
     // Stop watching when the READER acts, not when a timer expires.

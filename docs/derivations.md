@@ -1982,7 +1982,7 @@ cross-check.
 | calc-cross.js | `renderSalesTax` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-cross.js | `renderSlopeFromLevel` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-cross.js | `renderTimeAndMaterials` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
-| calc-cross.js | `renderTipOut` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
+| calc-cross.js | `renderTipOut` | `inputRegion, outputRegion, citationEl, params` | _ | _ | _ |
 | calc-cross.js | `renderUnitConverter` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-cross.js | `renderUpgradeROI` | `inputRegion, outputRegion, citationEl` | _ | _ | _ |
 | calc-datacenter.js | `computeChilledWaterRideThrough` | `{ loop_volume_gal = 0, it_load_kw = 0, supply_temp_f = 0, max_temp_f = 0, gen...` | _ | _ | _ |
