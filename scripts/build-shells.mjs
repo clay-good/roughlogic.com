@@ -956,9 +956,7 @@ function tileShell(tool, tools, groupNames, relatedByTile, examples, labels, out
   const professionNoun = PROFESSION_NOUN[tool.trades[0]] || "Trades";
   const groupLabel = groupNames[tool.group] || tool.group;
   const groupSlug = GROUP_SLUG[tool.group] || tool.group.toLowerCase();
-  // The category in the title is the breadcrumb's own label, so the tab, the
-  // search result and the page never name the tile's category two ways.
-  const title = buildTitle(tool, groupLabel, 70);
+  const title = buildTitle(tool, professionNoun, 70);
   const description = metaDescription(tool, professionNoun);
   const canonical = `${SITE_URL}/tools/${tool.id}/`;
   const related = relatedByTile.get(tool.id) || [];
