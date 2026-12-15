@@ -303,7 +303,7 @@ test("no public lead overruns the cap", () => {
   assert.deepEqual(over, [], `leads past ${LEAD_MAX} chars: ${over.map(([n, id]) => `${id}=${n}`).join(", ")}`);
 });
 
-test("the leads that sit at the cap are the five known seam cases", () => {
+test("the leads that sit at the cap are the four known seam cases", () => {
   // Pinned by name so a splitter change that quietly adds a sixth is visible,
   // and so removing one is a deliberate edit rather than a silent drift.
   const atMax = TOOLS.filter((t) => leadSentence(t.desc).length === LEAD_MAX).map((t) => t.id).sort();
@@ -311,7 +311,6 @@ test("the leads that sit at the cap are the five known seam cases", () => {
     "block-redirect-max-angle",
     "off-grid-battery",
     "parabolic-segment",
-    "scaffold-platform-check",
     "steam-boiler-blowdown",
   ]);
 });
