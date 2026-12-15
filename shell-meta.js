@@ -256,27 +256,12 @@ export function truncateName(name, budget, escLen = (s) => s.length) {
   return kept.replace(/[.,;:\s([-]+$/, "");
 }
 
-// The category a tile is filed under, by its `group` letter: the same words as
-// GROUP_NAMES in app.js (shell-meta.test.js holds the two equal), which the
-// breadcrumb, the BreadcrumbList JSON-LD and the group hub all print. The title
-// used the profession noun instead, so on most of the catalog one page said
-// "Carpentry" in its <title> and "Carpentry and Construction" in its
-// breadcrumb (measured 2026-12-15).
-export const GROUP_LABEL = {
-  A: "Electrical", B: "Plumbing and Gas", C: "HVAC", D: "Water Damage and Mold Restoration",
-  E: "Carpentry and Construction", F: "Fire-Ground Engineering", G: "Cross-Trade Utilities",
-  H: "Knowledge References", J: "Trucking and Logistics", K: "Mechanic - Auto, Marine, Aviation",
-  L: "Agriculture and Forestry", M: "Water and Wastewater Operations", N: "Stage and Live Production",
-  O: "Kitchen and Food Service", P: "Field, Backcountry, and SAR", Q: "Historical Reference Data",
-  R: "Accounting, Tax, and Small-Business", T: "Bench Science and Laboratory Math", X: "Real Estate",
-  Y: "Educators and K-12", Z: "Rigging and Heavy Lift",
-};
-
-// Build a shell title with the tile's category (the middle term), falling back to
-// a shorter form if the full "{Name} - {Category} - Rough Logic" exceeds the
-// §6.1 70-character cap. The fallback order preserves the tile name (which the
-// user is searching for) and the brand suffix (which establishes site
-// identity); the middle term is the optional part that gets dropped first.
+// Build a shell title with the spec-v13 §11.2 profession noun, falling back to
+// a shorter form if the full "{Name} - {Profession Noun} - Rough Logic"
+// exceeds the §6.1 70-character cap. The fallback order preserves the tile
+// name (which the user is searching for) and the brand suffix (which
+// establishes site identity); the profession noun is the optional middle that
+// gets dropped first.
 export function buildTitle(tool, professionNoun, capChars = TITLE_CAP) {
   // The cap is enforced (by check-shells) against the *escaped* <title> text,
   // so measure against escapeHtml length here too -- a tile name with an
@@ -330,10 +315,7 @@ export function professionNounFor(tool) {
 }
 
 // The whole head pair for one tile, which is the call both surfaces make.
-// The title names the tile's CATEGORY, as the breadcrumb does; the description
-// tail names its AUDIENCE ("reference for electricians").
 export function headForTool(tool) {
   const noun = professionNounFor(tool);
-  const category = GROUP_LABEL[tool.group];
-  return { title: category ? buildTitle(tool, category) : buildTitle(tool, noun), description: metaDescription(tool, noun) };
+  return { title: buildTitle(tool, noun), description: metaDescription(tool, noun) };
 }

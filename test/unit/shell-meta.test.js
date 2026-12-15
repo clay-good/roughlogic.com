@@ -22,9 +22,7 @@ import {
   TITLE_CAP,
   DESCRIPTION_CAP,
   PROFESSION_NOUN,
-  GROUP_LABEL,
 } from "../../shell-meta.js";
-import { readFileSync } from "node:fs";
 
 test("every tile's title and description fit their caps measured after escaping", () => {
   const overTitle = [];
@@ -135,24 +133,4 @@ test("a description too long for the pair drops the tail rather than clipping th
   const head = headForTool({ name: "T", trades: ["electrical"], desc });
   assert.equal(head.description, desc, "the whole sentence survives; only the tail goes");
   assert.ok(!head.description.includes("Client-side"));
-});
-
-// The title names the same category the breadcrumb does. Measured 2026-12-15:
-// /tools/concrete-weight/ was titled "... - Carpentry - Rough Logic" under a
-// breadcrumb reading "Carpentry and Construction". The breadcrumb's words come
-// from GROUP_NAMES in app.js, so the copy here has to stay equal to it.
-test("GROUP_LABEL matches app.js GROUP_NAMES, and the title uses it", () => {
-  const app = readFileSync(new URL("../../app.js", import.meta.url), "utf8");
-  const body = /const\s+GROUP_NAMES\s*=\s*\{([\s\S]*?)\n\};/.exec(app)[1];
-  const fromApp = Object.fromEntries([...body.matchAll(/^\s*([A-Z]):\s*"([^"]*)"/gm)].map((m) => [m[1], m[2]]));
-  assert.deepEqual(GROUP_LABEL, fromApp);
-  const tool = TOOLS.find((t) => t.id === "concrete-weight");
-  assert.equal(headForTool(tool).title, "Concrete Weight by Volume - Carpentry and Construction - Rough Logic");
-  const other = [];
-  for (const t of TOOLS) {
-    const { title } = headForTool(t);
-    const mid = title.slice(0, -" - Rough Logic".length).split(" - ").slice(1).join(" - ");
-    if (mid && !t.name.includes(" - ") && mid !== GROUP_LABEL[t.group]) other.push([t.id, title]);
-  }
-  assert.deepEqual(other.slice(0, 10), [], "a title whose middle term is not the tile's category");
 });

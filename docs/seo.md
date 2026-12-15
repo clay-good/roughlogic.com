@@ -114,18 +114,8 @@ built shell equals what that module returns, and
 `test/integration/spa-head-parity.test.js` loads both surfaces in a browser and
 compares the rendered head.
 
-Since 2026-12-15 the title's middle term is the tile's **category** -- the
-group label the breadcrumb, the BreadcrumbList JSON-LD and the group hub
-print (`GROUP_LABEL`, held equal to `GROUP_NAMES` in `app.js` by
-`shell-meta.test.js`). It had been the profession noun, so a page titled
-"... - Carpentry - Rough Logic" sat under a breadcrumb reading "Carpentry and
-Construction" on most of the catalog. The longer label fits the 70-character
-cap on fewer titles than the noun did; the rest drop the middle term as
-before, so no title names the category one way and the breadcrumb another.
-
-The §11.2 profession noun still names the AUDIENCE in the description tail
-("reference for electricians"). It comes from the first entry of the tile's
-`trades` array through that module's `PROFESSION_NOUN` map. An unmapped slug falls back
+The §11.2 profession noun comes from the first entry of the tile's `trades`
+array through that module's `PROFESSION_NOUN` map. An unmapped slug falls back
 silently to "Trades", which is a real noun for the `reference` trade and so
 reads as deliberate everywhere else: 48 slugs were missing on 2026-09-01 and
 485 shells were titled "... - Trades - Rough Logic", including 64 tiles whose
@@ -144,7 +134,7 @@ exists.
 
 ## Authoring rules (Phase B)
 
-Title format: `{Tile Name} - {Category} - Rough Logic`. Cap
+Title format: `{Tile Name} - {Profession Noun} - Rough Logic`. Cap
 70 characters; the generator falls back to `{Name} - Rough Logic`
 then to a truncated name as needed, preserving the brand suffix.
 
