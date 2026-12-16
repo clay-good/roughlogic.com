@@ -57,7 +57,27 @@ const KEY_UNITS = new Map(Object.entries({
   // Quotient tops: "(bbl/ft)". Not `mg` (milligrams or million gallons).
   bbl: "bbl", kj: "kJ", lcy: "LCY", bcy: "BCY", ccy: "CCY",
   cuft: "ft\u00b3", yd3: "yd\u00b3", m2: "m\u00b2", m3: "m\u00b3", cm2: "cm\u00b2", cm3: "cm\u00b3", mm2: "mm\u00b2", ug: "\u00b5g", cal: "cal",
+  // Not `ms` (ms or m/s) nor `mw` (MW or mud weight).
+  mwh: "MWh", mmbtu: "MMBtu", kpa: "kPa", mpa: "MPa", pa: "Pa", cf: "ft\u00b3", usd: "$", va: "VA",
+  inwc: "in. w.c.", inwg: "in. w.g.", bhp: "bhp", ppm: "ppm", um: "\u00b5m",
 }));
+// A unit inside the name keeps its trade's case; an abbreviation is spelled out.
+const WORD_FORMS = new Map(Object.entries({
+  kwh: "kWh", mwh: "MWh", kw: "kW", kva: "kVA", kvar: "kVAR", mmbtu: "MMBtu", btu: "Btu", btuh: "Btu/h",
+  gpm: "GPM", gph: "GPH", gpd: "GPD", pct: "%", degf: "\u00b0F", degc: "\u00b0C", inwc: "in. w.c.", inwg: "in. w.g.",
+  dia: "diameter", req: "required", reqd: "required", tot: "total",
+}));
+// A last `f` `c` `db` `m` `w` is a unit only after a word naming its quantity
+// (`side_c`, dry-bulb `db`, `usable_w` width are not).
+const TEMP_WORDS = new Set(["temp", "temperature", "rise", "approach", "point", "preheat", "drop", "delta", "difference",
+  "outlet", "inlet", "condensing", "evaporating", "headroom", "change", "supply", "leaving", "entering", "ambient", "outdoor", "indoor", "end", "isa"]);
+const TAIL_AFTER = [
+  [new Set(["f"]), TEMP_WORDS, "\u00b0F"],
+  [new Set(["c"]), TEMP_WORDS, "\u00b0C"],
+  [new Set(["db"]), new Set(["loss", "criterion", "delta", "twa", "gain", "attenuation", "level", "reduction", "nrr", "target", "margin", "pag", "nag", "ldn", "leq24", "overpressure", "vented", "grazing", "real"]), "dB"],
+  [new Set(["m"]), new Set(["distance", "height", "width", "spacing", "separation", "length", "depth", "radius", "diameter", "swath"]), "m"],
+  [new Set(["w"]), new Set(["power", "input", "rating", "output", "draw", "load", "psu", "continuous", "rate"]), "W"],
+];
 // Before an area or volume, these top a density: "Cement (bags/yd³)".
 const AREA_VOLUME = new Set(["yd3", "m2", "m3", "cm2", "cm3", "mm2", "ft2", "sqft", "in2", "ft3"]);
 // `w` is watts only over an area; alone it is a width (`aspect_w`).
@@ -79,7 +99,8 @@ const KEY_ACRONYMS = new Set([
   "eer", "cop", "stc", "emt", "pvc", "rmc", "imc", "cmu", "srw", "spt", "cbr", "usc", "aashto", "asd", "lrfd",
   "asce", "aisc", "aci", "nds", "du",
   // 2026-10-17, from steps-panel captions ("Rated wll (lb)").
-  "wll", "udl", "pel", "twa", "lel", "ppfd", "hdd", "cfm"]);
+  "wll", "udl", "pel", "twa", "lel", "ppfd", "hdd", "cfm",
+  "aep"]);
 
 // A final `min` after these is a minimum ("Idler hp min"), else minutes.
 // Every rule below is held to the `// dims:` annotations by
@@ -88,7 +109,7 @@ const GREEK = new Set(["alpha", "beta", "gamma", "delta", "epsilon", "eps", "the
 // "cut-in", not inches (not `drop`: `threshold_drop_in` is inches).
 const IN_WORDS = new Set(["cut", "shut"]);
 // A top-only tail ends the read: `cumulative_to_years_bbl` is barrels.
-const TOP_ONLY = new Set(["bbl", "kj", "lcy", "bcy", "ccy"]);
+const TOP_ONLY = new Set(["bbl", "kj", "lcy", "bcy", "ccy", "usd"]);
 const MIN_AFTER_UNITS = new Set(["cfm", "scfm", "acfm", "gpm", "gph", "gpd", "cfh", "mgd", "hp", "kw", "kva", "kvar", "a", "amps", "v", "volts", "w", "psi", "psig", "psia", "psf", "ksi", "f", "c", "ohm", "ohms", "hz", "rpm", "fpm", "fps", "mph", "pct", "percent"]);
 const MIN_AFTER_WORDS = new Set(["max", "avg", "sigma", "q", "angle", "straight", "continuous", "closets", "fixture", "ph", "required", "allowed", "allowable", "ratio", "of", "cs", "prime", "nominal"]);
 
@@ -131,6 +152,18 @@ export function humanizeKey(key) {
   // shorter is a symbol ("df", "ka") and says more as itself.
   if (parts.length === 1) return /^[a-z]{4,}$/.test(parts[0]) ? parts[0].charAt(0).toUpperCase() + parts[0].slice(1) : null;
   if (parts.length < 2) return null;
+  // A final degf is the name's unit, unless it closes a compound (cp_btu_per_lb_degf).
+  const lastTok = parts[parts.length - 1].toLowerCase(), prevTok = parts[parts.length - 2].toLowerCase();
+  if ((lastTok === "degf" || lastTok === "degc") && prevTok !== "per" && !KEY_UNITS.has(prevTok) && !WORD_FORMS.has(prevTok)) {
+    const head = humanizeKey(parts.slice(0, -1).join("_"));
+    if (head && !/\)$/.test(head)) return `${head} (${WORD_FORMS.get(lastTok)})`;
+  }
+  for (const [tails, after, unit] of TAIL_AFTER) {
+    if (parts.length >= 2 && tails.has(parts[parts.length - 1]) && after.has(parts[parts.length - 2].toLowerCase())) {
+      const head = humanizeKey(parts.slice(0, -1).join("_"));
+      if (head && !/\)$/.test(head)) return `${head} (${unit})`;
+    }
+  }
   const units = [];
   while (parts.length > 1) {
     const raw = parts[parts.length - 1];
@@ -173,6 +206,7 @@ export function humanizeKey(key) {
     } else if (!rest.length) {
       if (cu) return `${cu === "ft\u00b3" ? "Cubic" : "Square"} feet per ${units[0]}`;
       const n = num.length === 1 && num[0].toLowerCase() !== parts[0].toLowerCase() ? parts[0] : num.join("-");
+      if (WORD_FORMS.has(n.toLowerCase()) && !/^[a-z]+$/.test(WORD_FORMS.get(n.toLowerCase()))) return `${WORD_FORMS.get(n.toLowerCase())} per ${units[0]}`;
       return `${n === n.toLowerCase() ? n.charAt(0).toUpperCase() + n.slice(1) : n} per ${units[0]}`;
     } else {
       perUnit = `${num.join("-")}/${units[0]}`;
@@ -196,8 +230,14 @@ export function humanizeKey(key) {
   // A vacuum leak rate is torr TIMES cfm.
   if (unit === "torr/CFM") unit = "torr-cfm";
   const words = parts.map((p, i) => {
+    if (/^[^A-Za-z0-9]/.test(p)) return p;
     const l = p.toLowerCase();
     if (KEY_ACRONYMS.has(l)) return l.toUpperCase();
+    if (WORD_FORMS.has(l)) {
+      const w = WORD_FORMS.get(l);
+      if (i === 0 && w === "%") return "Percent";
+      return i === 0 && /^[a-z]+$/.test(w) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+    }
     if (/^[A-Z]/.test(p) && p.length <= 3) return p;
     return i === 0 ? l.charAt(0).toUpperCase() + l.slice(1) : l;
   });

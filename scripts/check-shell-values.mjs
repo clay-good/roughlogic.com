@@ -69,6 +69,10 @@ function sigFigs(value) {
   return { sig, whole: whole.length };
 }
 const bareFigure = (text) => String(text).replace(/[$,]/g, "");
+// A raw unit word left in a caption ("Lost mwh", "New loan usd"): key-labels.js
+// spells each of these. Lower-case only, outside the closing parenthetical.
+const RAW_UNIT_WORD = /\b(usd|mwh|kwh|kva|kvar|mmbtu|btuh|inwc|inwg|degf|degc|kpa|mpa)\b/;
+
 let _calc = null;
 async function calculatorFigures(id) {
   if (!_calc) {
@@ -139,6 +143,9 @@ async function main() {
             failures.push(`${id}: "${caption}" prints "${value}", ${figs.sig} significant figures the calculator never prints; the page rounds its own answers to 4.`);
           }
         }
+        if (RAW_UNIT_WORD.test(caption.replace(/\s*\([^()]*\)$/, ""))) {
+          failures.push(`${id}: caption "${caption}" spells a unit as a raw key word; add it to key-labels.js.`);
+        }
         for (const [re, name] of BAD) {
           if (re.test(value)) failures.push(`${id}: "${caption}" renders ${name} -- "${value.slice(0, 60)}".`);
         }
@@ -150,7 +157,7 @@ async function main() {
     console.error(`check-shell-values FAILED: ${failures.length} bad rendered value(s).`);
     process.exit(1);
   }
-  console.log(`check-shell-values OK: ${rows} rendered rows across ${pages} tile pages; no NaN, Infinity, undefined, [object Object] or empty value, every answer of 1,000 or more grouped, every answer the page rounds itself at 4 significant figures (${longFigures} longer figure(s), each one the calculator prints).`);
+  console.log(`check-shell-values OK: ${rows} rendered rows across ${pages} tile pages; no NaN, Infinity, undefined, [object Object] or empty value, every answer of 1,000 or more grouped, every answer the page rounds itself at 4 significant figures (${longFigures} longer figure(s), each one the calculator prints), and no raw unit word in a caption.`);
 }
 
 await main();

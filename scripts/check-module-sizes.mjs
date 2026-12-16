@@ -60,6 +60,7 @@ const CAPS = {
   // the home-view payload (check-home-payload's HOME_FILES omits it).
   "tools-lead.js": 250000, // 2026-10-10: the browser's catalog, generated from tools-data.js with each description cut to its opening sentence (208,574 B gz at 2,258 tiles against 714,698 for the full file). Grows about 90 B gz per tile. Like tools-data.js it is a registry, not a per-tile module, so the split remedy does not apply.
   "shell-meta.js": 7000, // profession nouns for the 16 secondary trade slugs 2026-11-26 (default 6144 -> 7000): the map grew from 5,801 B gz (94.4%) to 6,054 B (98.5%), inside the ~0.2% CI build margin where a local pass still goes red. The payload is 16 map entries, not prose -- the explanatory comment was cut to two lines and the reasoning kept in shell-meta.test.js, which does not ship. Splitting does not apply: the map is one lookup the title builder reads whole.
+  "key-labels.js": 8000, // unit words read back as units 2026-12-15 (default 6144 -> 8000): MWh, MMBtu, kPa, Pa, VA, ft³ (cf), $ (usd), in. w.c./w.g., and a last f/c/db/m/w read as a unit only after a word naming its quantity took the key reader from 5,836 to ~6,770 B gz. The payload is word lists, not prose; lazy-loaded with the steps panel and the agent door, not in the home-view payload.
   "desc-bucket.js": 6144,
   // Per-trade calc bundles.
   "calc-historical.js": 5000,
