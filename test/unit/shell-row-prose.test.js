@@ -5,7 +5,7 @@
 // accept pasted back. These pin the prose rendering that replaced it.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { exampleValue, exampleRows, groupThousands } from "../../scripts/build-shells.mjs";
+import { exampleValue, exampleRows, groupThousands, answerNumber, rendererNumbers, sourceFormats, sourceNumbers } from "../../scripts/build-shells.mjs";
 
 test("an array of flat rows reads as prose, not JSON", () => {
   assert.equal(
@@ -94,8 +94,71 @@ test("an answer groups thousands like the live calculator; an input, a year or a
   const out = (o) => exampleRows(o, {}, null, null, null, undefined, true);
   assert.match(out({ weight_lb: { value: 40500 } }), /<b>40,500<\/b>/);
   assert.match(out({ conforming_year: { value: 2027 } }), /<b>2027<\/b>/, "a year is an identifier");
-  assert.match(out({ cover_soil_per_year: { value: 86666.7 } }), /<b>86,666.7<\/b>/, "a per-year quantity is not");
+  // Rounded to the whole number as well: an answer of five whole digits
+  // carries no decimals of its own (answerNumber, 2026-12-15).
+  assert.match(out({ cover_soil_per_year: { value: 86666.7 } }), /<b>86,667<\/b>/, "a per-year quantity is not");
   assert.match(out({ series_id: { value: 12345 } }), /<b>12345<\/b>/);
   // "You enter" is what a reader types into a number box, which takes no comma.
   assert.match(exampleRows({ rope_lb: 128000 }, {}), /<b>128000<\/b>/);
+});
+
+// The "You get" rows print an answer the way the calculator does. Where the
+// calculator's own formatter covers the number, the page uses its digits (and
+// its "$"); where it does not, the page rounds the answer itself to four
+// significant figures. It used to print six: "Dcie (%) 65.7895", "Bags before
+// waste 10.6667", while the live tool showed 65.79 and 10.67 (2026-12-15).
+
+test("an answer the page rounds itself keeps four significant figures", () => {
+  assert.equal(answerNumber(65.78947368), 65.79);
+  assert.equal(answerNumber(10.666666667), 10.67);
+  assert.equal(answerNumber(0.0256111), 0.02561);
+  assert.equal(answerNumber(0.000455), 0.000455, "a small figure keeps its leading zeros and its figures");
+  assert.equal(answerNumber(-0.0100753), -0.01008);
+});
+
+test("the whole-number part is never rounded away", () => {
+  assert.equal(answerNumber(23290.4), 23290, "not 23,300");
+  assert.equal(answerNumber(1234.567), 1235);
+  assert.equal(answerNumber(42), 42, "an integer is untouched");
+  assert.equal(answerNumber(-0.00001), -0.00001);
+});
+
+test("only the You get side is rounded; You enter keeps what a reader types", () => {
+  const inputs = exampleRows({ ratio_pct: 0.666667 }, { ratio_pct: "Ratio (%)" });
+  assert.match(inputs, /<b>0\.666667<\/b>/);
+  const outputs = exampleRows({ dcie_pct: { value: 65.78947 } }, { dcie_pct: "DCiE (%)" }, {}, {}, {}, null, true);
+  assert.match(outputs, /<b>65\.79<\/b>/);
+});
+
+test("a figure the renderer prints wins over the page's own rounding, with its dollar sign", () => {
+  const out = exampleRows({ recaptured: { value: 100000.4 } }, {}, {}, {}, {}, null, true, { recaptured: "$100,000" });
+  assert.match(out, /<b>\$100,000<\/b>/);
+  // "New loan ($)" over "$150,000" says the dollar twice.
+  const loan = exampleRows({ new_loan_usd: { value: 150000 } }, { new_loan_usd: "New loan ($)" }, {}, {}, {}, null, true, { new_loan_usd: "$150000" });
+  assert.match(loan, /<span>New loan<\/span> <b>\$150,000<\/b>/);
+});
+
+test("a line that shows several answers still yields each one's printed figure", () => {
+  const schema = { outputs: [{ key: "rec", label: "Recaptured amount", format: (r) => "$" + r.recaptured.toFixed(0) + " at " + r.rate_applied_pct.toFixed(0) + "%" }] };
+  const got = rendererNumbers(schema, { recaptured: 100000, rate_applied_pct: 25 }, ["recaptured", "rate_applied_pct"]);
+  assert.deepEqual(got, { recaptured: "$100000", rate_applied_pct: "25" });
+});
+
+test("a figure rounded to nothing is not taken as the answer", () => {
+  const schema = { outputs: [{ key: "x", label: "X", format: (r) => r.ratio.toFixed(0) + " to 1" }] };
+  assert.deepEqual(rendererNumbers(schema, { ratio: 0.29 }, ["ratio"]), {});
+});
+
+test("a hand-written renderer's source states its digits and its dollar sign", () => {
+  const src = `oC.textContent = "$" + fmt(res.cost_per_year, 2) + " per year"; oK.textContent = fmt(r.kwh, 1) + " kWh"; a = fmt(r.both, 1); b = fmt(r.both, 3);`;
+  const f = sourceFormats(src);
+  assert.deepEqual(f.cost_per_year, { dollar: "$", digits: 2 });
+  assert.deepEqual(f.kwh, { dollar: "", digits: 1 });
+  assert.equal(f.both, undefined, "a key formatted two ways is left alone");
+  assert.deepEqual(sourceNumbers(f, { cost_per_year: 8.157, kwh: 96, both: 1 }, ["cost_per_year", "kwh", "both"]), { cost_per_year: "$8.16", kwh: "96" });
+  assert.deepEqual(sourceNumbers({ k: { dollar: "$", digits: 0 } }, { k: -10000.2 }, ["k"]), { k: "-$10000" });
+  // The tool's digits round an answer down; they never pad a clean one.
+  assert.deepEqual(sourceNumbers({ k: { dollar: "", digits: 2 } }, { k: 18 }, ["k"]), { k: "18" });
+  assert.deepEqual(sourceNumbers({ k: { dollar: "", digits: 4 } }, { k: 1.6 }, ["k"]), { k: "1.6" });
+  assert.deepEqual(sourceNumbers({ k: { dollar: "", digits: 2 } }, { k: 2.9999 }, ["k"]), { k: "3.00" }, "rounding zeros stay");
 });

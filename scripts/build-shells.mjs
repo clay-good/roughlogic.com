@@ -250,6 +250,7 @@ async function addComputedExamples(byTile) {
       const out = await run({ id, inputs: { ...row.inputs } });
       const result = out && out.result;
       if (!result || typeof result !== "object") continue;
+      exampleResults.set(id, result);
       const flags = Object.keys(result).filter((k) => typeof result[k] === "boolean");
       if (flags.length) booleanKeys.set(id, new Set(flags));
     } catch { /* a tile that cannot run keeps its raw values */ }
@@ -405,6 +406,145 @@ function readableNumber(n) {
   return Number(n.toPrecision(6));
 }
 
+// An ANSWER the page formats itself, where the calculator's own formatter says
+// nothing about it. Six significant figures is right for a number a reader
+// TYPES (the inputs above, an inverse tile's target), but on the "You get" side
+// it quoted a precision no calculator here prints: "Dcie (%) 65.7895", "Bags
+// before waste 10.6667", where the live tool rounds through fmt(). Four
+// significant figures, never rounding the whole-number part away ("23,290", not
+// "23,290.4" or "23,300"), and trailing zeros dropped. A value the renderer
+// does print keeps the renderer's own digits -- see rendererNumbers below.
+export const ANSWER_SIG_FIGS = 4;
+export function answerNumber(n) {
+  if (!Number.isFinite(n) || Number.isInteger(n) || Math.abs(n) >= 1e15) return n;
+  const whole = Math.abs(n) >= 1 ? Math.floor(Math.log10(Math.abs(n))) + 1 : 0;
+  const r = whole >= ANSWER_SIG_FIGS ? Math.round(n) : Number(n.toPrecision(ANSWER_SIG_FIGS));
+  return Object.is(r, -0) ? 0 : r;
+}
+
+// The digits (and the "$") the calculator ITSELF prints for one result key, read
+// off the renderer's own output closures. `outputDisplays` already supplies the
+// whole display string for a line that shows exactly one key; this covers the
+// lines that show several ("$100,000 at 25%", "0.25 cy -- 0.10 cy short"), where
+// the page used to fall back to six raw significant figures and no "$" even
+// though the tool prints "$100,000". The number is found by moving the key and
+// seeing which figure on the line moves with it -- so a figure is attributed to
+// a key only when exactly one does, and only when it still reads as that key's
+// value at the precision printed. Returns `{ key: text }`.
+const NUMBER_TOKEN = /\d[\d,]*(?:\.\d+)?|\.\d+/g;
+// The same rule atToolPrecision keeps for an extracted unit: the tool's digits
+// round an answer DOWN, never pad it. "18" stays 18, not "18.00"; a 2.9999
+// printed "3.00" keeps its zeros, because there they are the rounding.
+function unpadded(text, raw) {
+  const m = /^(-?\$?[\d,]*)\.(\d*?)0+$/.exec(text);
+  if (!m || Number(text.replace(/[$,]/g, "")) !== raw) return text;
+  return m[2] ? m[1] + "." + m[2] : m[1];
+}
+export function rendererNumbers(schema, result, keys) {
+  const out = {};
+  if (!schema || !Array.isArray(schema.outputs) || !result || typeof result !== "object") return out;
+  const tokens = (s) => [...String(s).matchAll(NUMBER_TOKEN)].map((m) => ({ text: m[0], index: m.index }));
+  for (const k of keys) {
+    const raw = result[k];
+    if (typeof raw !== "number" || !Number.isFinite(raw)) continue;
+    const ref = new RegExp("\\br\\." + k + "\\b");
+    for (const o of schema.outputs) {
+      if (!o || typeof o.format !== "function" || !ref.test(o.format.toString())) continue;
+      let s0, s1;
+      try {
+        s0 = o.format(result);
+        s1 = o.format({ ...result, [k]: raw === 0 ? 1.37 : raw * 1.37 });
+      } catch { continue; }
+      if (typeof s0 !== "string" || typeof s1 !== "string") continue;
+      const t0 = tokens(s0), t1 = tokens(s1);
+      if (t0.length !== t1.length) continue;
+      const moved = t0.map((t, i) => (t.text !== t1[i].text ? i : -1)).filter((i) => i >= 0);
+      if (moved.length !== 1) continue;
+      const tok = t0[moved[0]];
+      const before = s0.slice(0, tok.index);
+      const sign = /-\$?$/.test(before) ? -1 : 1;
+      const n = sign * Number(tok.text.replace(/,/g, ""));
+      const decimals = (tok.text.split(".")[1] || "").length;
+      if (!Number.isFinite(n)) continue;
+      if (Math.abs(n - raw) > 0.5 * 10 ** -decimals + 1e-9 * Math.abs(raw)) continue;
+      // A figure rounded to nothing ("0" for 0.29) says less than the number.
+      if (n === 0 && raw !== 0) continue;
+      const dollar = /\$$/.test(before) ? "$" : "";
+      out[k] = unpadded((sign < 0 ? "-" : "") + dollar + tok.text, raw);
+      break;
+    }
+  }
+  return out;
+}
+
+// A hand-written renderer has no output closures to run, but its source says
+// the same thing in so many words: `"$" + fmt(r.cost, 2)` is a dollar figure to
+// the cent. Read every `fmt(r.<key>, <digits>)` call (or `res.`, the other name
+// the renderers give the compute's result) (fmt is ui-fields.js's, and
+// the modules' `_fmtC` / `_fmtG` are imports of it under another name), with
+// the "$" when the string just before it ends in one. A key the source formats
+// two different ways is left alone rather than guessed at.
+const FMT_CALL = /(\$["'`]\s*\+\s*)?\b(?:fmt|_fmt[A-Z]\w*)\(\s*(?:r|res)\.(\w+)\s*,\s*(\d+)\s*\)/g;
+export function sourceFormats(src) {
+  const seen = new Map();
+  for (const [, dollar, key, digits] of String(src).matchAll(FMT_CALL)) {
+    const f = `${dollar ? "$" : ""}|${digits}`;
+    seen.set(key, seen.has(key) && seen.get(key) !== f ? null : f);
+  }
+  const out = {};
+  for (const [key, f] of seen) {
+    if (!f) continue;
+    const [dollar, digits] = f.split("|");
+    out[key] = { dollar, digits: Number(digits) };
+  }
+  return out;
+}
+export function sourceNumbers(formats, result, keys) {
+  const out = {};
+  for (const k of keys) {
+    const f = formats[k];
+    const raw = result && result[k];
+    if (!f || typeof raw !== "number" || !Number.isFinite(raw) || Math.abs(raw) >= 1e15) continue;
+    let t = raw.toFixed(f.digits);
+    if (/^-0(?:\.0+)?$/.test(t)) t = t.slice(1);
+    if (Number(t) === 0 && raw !== 0) continue;
+    out[k] = unpadded(t.startsWith("-") ? "-" + f.dollar + t.slice(1) : f.dollar + t, raw);
+  }
+  return out;
+}
+
+// The renderer for a tile, read the way the MCP catalog reads it: through the
+// generated renderer map. `schema` carries the output closures where the tile
+// has them; `source` is the render function's own text.
+let _rendererMap = null;
+const _rendererMods = new Map();
+async function rendererFor(id) {
+  try {
+    if (!_rendererMap) ({ RENDERER_MAP: _rendererMap } = await import(new URL("../test/fixtures/renderer-map.js", import.meta.url).href));
+    const reg = _rendererMap && _rendererMap[id];
+    if (!reg) return null;
+    const url = new URL(reg.module, new URL("../test/fixtures/renderer-map.js", import.meta.url)).href;
+    if (!_rendererMods.has(url)) _rendererMods.set(url, await import(url));
+    const fn = _rendererMods.get(url)[reg.exportName]?.[id];
+    if (typeof fn !== "function") return null;
+    return { schema: fn.schema || null, source: fn.toString() };
+  } catch {
+    return null;
+  }
+}
+
+// The figure the calculator prints for each answer key, by whichever route
+// reaches it: the closures where they exist, else the render function's source.
+export async function printedAnswers(id, result, keys) {
+  const r = await rendererFor(id);
+  if (!r || !result) return {};
+  const fromClosures = rendererNumbers(r.schema, result, keys);
+  const sources = r.schema && Array.isArray(r.schema.outputs)
+    ? r.schema.outputs.map((o) => (typeof o.format === "function" ? o.format.toString() : "")).join("\n")
+    : r.source;
+  return { ...sourceNumbers(sourceFormats(sources), result, keys), ...fromClosures };
+}
+
 // The result-key humanizer moved to the repo root as key-labels.js so the
 // agent door can use the same fallback this page does -- see that file.
 // Imported (not just re-exported) because this module calls it, and re-exported
@@ -464,6 +604,9 @@ function displayFor(display, val, raw, label) {
 // existing lazy-load of the catalog.
 // tile id -> Set of result keys the compute returns as booleans.
 const booleanKeys = new Map();
+// tile id -> the compute's whole result for the page's example inputs, which
+// rendererNumbers hands to the renderer's own output closures.
+const exampleResults = new Map();
 let formatWithUnit = () => null;
 let withoutRepeat = (suffix) => suffix || "";
 let outputBooleans = () => ({});
@@ -491,12 +634,14 @@ export function groupThousands(text) {
     lead + sign + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (frac || ""));
 }
 
-export function exampleRows(obj, labels, displays, units, bools, flags, group = false) {
+export function exampleRows(obj, labels, displays, units, bools, flags, group = false, printed = null) {
   return Object.entries(obj || {})
     .map(([k, v]) => {
-      const val = exampleValue(v);
-      if (val === "") return "";
       const raw = (v && typeof v === "object" && !Array.isArray(v) && "value" in v) ? v.value : v;
+      // `group` marks the "You get" side: an answer, rounded the way an answer
+      // is read (answerNumber). "You enter" keeps every digit a reader types.
+      const val = group && typeof raw === "number" ? String(answerNumber(raw)) : exampleValue(v);
+      if (val === "") return "";
       const label = labels && labels[k];
       // An uncaptioned row still prints a caption -- the key read back as
       // English -- so the stutter guard has to see the same words the reader
@@ -518,9 +663,19 @@ export function exampleRows(obj, labels, displays, units, bools, flags, group = 
         : (flags && flags.has(k)) ? (raw === true || raw === 1 ? "Yes" : "No")
         : null;
       const grouped = (x) => (group && typeof raw === "number" && !isIdentifier(k, raw) ? groupThousands(x) : x);
+      // The figure the renderer prints for this key (rendererNumbers), where
+      // known. An extracted unit still wraps it -- the source scan reads the
+      // digits, the unit extraction reads the words around them -- so the
+      // figure stands alone only where there is no unit to add.
+      const printedText = printed && printed[k];
+      const withUnit = typeof raw === "number"
+        ? formatWithUnit(unit, raw, printedText ? printedText.replace("$", "") : val, caption)
+        : null;
       const shown = (displays && displayFor(displays[k], val, raw, caption))
         || asBool
-        || grouped((typeof raw === "number" ? formatWithUnit(unit, raw, val, caption) : null) || val);
+        || grouped(withUnit || printedText || val);
+      // "New loan ($)" over "$150,000" says the dollar twice.
+      const said = (text) => (/^-?\$/.test(shown) ? text.replace(/ \(\$\)$/, "") : text);
       // A named row prints the name and the number, nothing else. The raw field
       // name is the API's, not the reader's: it used to trail 5,396 of the
       // 6,791 example rows in the catalog, wrapping a two-token row onto three
@@ -532,10 +687,10 @@ export function exampleRows(obj, labels, displays, units, bools, flags, group = 
         // the reader parse snake_case. The key is still published verbatim on
         // the "Field names used by the API" line inside the collapsed proof.
         const readable = humanizeKey(k);
-        if (readable) return `      <li><span>${escapeHtml(readable)}</span> <b>${escapeHtml(shown)}</b></li>`;
+        if (readable) return `      <li><span>${escapeHtml(said(readable))}</span> <b>${escapeHtml(shown)}</b></li>`;
         return `      <li><code>${escapeHtml(k)}</code> <b>${escapeHtml(shown)}</b></li>`;
       }
-      return `      <li><span>${escapeHtml(label)}</span> <b>${escapeHtml(shown)}</b></li>`;
+      return `      <li><span>${escapeHtml(said(label))}</span> <b>${escapeHtml(shown)}</b></li>`;
     })
     .filter(Boolean)
     .join("\n");
@@ -952,7 +1107,7 @@ function shellFooter(depth = 2) {
   ].join("\n");
 }
 
-function tileShell(tool, tools, groupNames, relatedByTile, examples, labels, outLabels, outDisplays, outUnits, outBools, refContent, checked) {
+function tileShell(tool, tools, groupNames, relatedByTile, examples, labels, outLabels, outDisplays, outUnits, outBools, refContent, checked, outPrinted = null) {
   const professionNoun = PROFESSION_NOUN[tool.trades[0]] || "Trades";
   const groupLabel = groupNames[tool.group] || tool.group;
   const groupSlug = GROUP_SLUG[tool.group] || tool.group.toLowerCase();
@@ -1000,7 +1155,7 @@ function tileShell(tool, tools, groupNames, relatedByTile, examples, labels, out
         .filter((k, i, all) => all.indexOf(k) === i)
         .filter((k) => exampleValue((example.inputs || {})[k] ?? (example.outputs || {})[k]) !== "")
     : [];
-  const outputRows = example ? exampleRows(example.outputs, outLabels, outDisplays, outUnits, outBools, booleanKeys.get(tool.id), true) : "";
+  const outputRows = example ? exampleRows(example.outputs, outLabels, outDisplays, outUnits, outBools, booleanKeys.get(tool.id), true, outPrinted) : "";
   const assumptionRows = (citation && Array.isArray(citation.assumptions) ? citation.assumptions : [])
     .map((a) => `      <li><span>${escapeHtml(a.name)}</span> <b>${escapeHtml(a.value)}</b><small>${escapeHtml(a.source)}</small></li>`)
     .join("\n");
@@ -1760,7 +1915,19 @@ async function main() {
         refContent = "";
       }
     }
-    const html = tileShell(tool, tools, groupNames, relatedByTile, examples, labels, outLabels, outDisplays, outUnits, outBools, refContent, checked);
+    // The figures the renderer prints for answers on lines that show several.
+    // The page's own pinned numbers stand in for the compute's where both
+    // exist, so the figure printed is the figure the page has always pinned.
+    let outPrinted = null;
+    if (ex && ex.outputs && exampleResults.has(tool.id)) {
+      const pinned = {};
+      for (const [k, v] of Object.entries(ex.outputs)) {
+        const raw = (v && typeof v === "object" && !Array.isArray(v) && "value" in v) ? v.value : v;
+        if (typeof raw === "number") pinned[k] = raw;
+      }
+      outPrinted = await printedAnswers(tool.id, { ...exampleResults.get(tool.id), ...pinned }, Object.keys(ex.outputs));
+    }
+    const html = tileShell(tool, tools, groupNames, relatedByTile, examples, labels, outLabels, outDisplays, outUnits, outBools, refContent, checked, outPrinted);
     const out = resolve(DIST, "tools", tool.id, "index.html");
     await mkdir(dirname(out), { recursive: true });
     await writeFile(out, html, "utf8");
