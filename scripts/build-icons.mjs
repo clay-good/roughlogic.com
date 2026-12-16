@@ -6,8 +6,10 @@
 // prompts had no raster icon. The gear is plain geometry (a ring of radius 11
 // to 22 plus 18 teeth, each a 5x6 rect at radius 24-30, every 20 degrees), so
 // it is drawn here analytically, 4x4 supersampled, and written as an RGB PNG
-// with node:zlib. Same input, same bytes: rerun after editing the gear and
-// commit the PNGs.
+// with node:zlib. Rerun after editing the gear and commit the PNGs. --check
+// compares the DECODED pixels (IHDR + inflated IDAT), not the file bytes:
+// zlib builds differ across Node versions (CI runs 20), so the same pixels
+// deflate to different bytes and a byte compare failed only on CI.
 //
 // The tile is the site's dark background with a white gear. The gear spans 76%
 // of the tile, inside the maskable safe zone (a circle of 80% diameter), so the
@@ -19,7 +21,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { deflateSync } from "node:zlib";
+import { deflateSync, inflateSync } from "node:zlib";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ICONS = [
@@ -107,13 +109,28 @@ function png(size, raw) {
   ]);
 }
 
+// The header and the decoded scanlines: what a viewer actually draws.
+function pixels(buf) {
+  const idat = [];
+  let ihdr = null;
+  for (let at = 8; at < buf.length; ) {
+    const len = buf.readUInt32BE(at);
+    const type = buf.toString("ascii", at + 4, at + 8);
+    const data = buf.subarray(at + 8, at + 8 + len);
+    if (type === "IHDR") ihdr = data;
+    if (type === "IDAT") idat.push(data);
+    at += 12 + len;
+  }
+  return Buffer.concat([ihdr, inflateSync(Buffer.concat(idat))]);
+}
+
 const check = process.argv.includes("--check");
 const stale = [];
 for (const { file, size } of ICONS) {
   const out = render(size);
   const path = resolve(ROOT, file);
   if (check) {
-    if (!existsSync(path) || !readFileSync(path).equals(out)) stale.push(file);
+    if (!existsSync(path) || !pixels(readFileSync(path)).equals(pixels(out))) stale.push(file);
   } else {
     writeFileSync(path, out);
   }
