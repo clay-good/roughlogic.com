@@ -1455,6 +1455,15 @@ function notFoundShell(tools, groupNames) {
     '  <p class="shell-run">',
     '    <a class="shell-run-link" href="/tools/">Browse all calculators</a>',
     '  </p>',
+    // A reader who knows what they want should not have to scan 2,000 names.
+    // The home page reads no query parameter that could pre-fill its search
+    // (routing.js reads only the hash, and a hash it cannot route is an inert
+    // one check-shells refuses), so this is a plain link to the page whose
+    // first control IS the search box. A link, not a form: a shell runs no
+    // script, and a GET form would carry a parameter nothing reads.
+    '  <p class="shell-run">',
+    '    <a class="shell-run-link" href="/">Search the calculators</a>',
+    '  </p>',
     '  <section class="shell-section" aria-label="Trades">',
     '    <h2>Or start with a trade</h2>',
     '    <ul class="shell-related shell-tile-list">',
