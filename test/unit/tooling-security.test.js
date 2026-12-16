@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const ROOT = resolve(new URL(".", import.meta.url).pathname, "..", "..");
@@ -52,4 +52,14 @@ test("CI actions are SHA-pinned with least-privilege checkout", async () => {
   assert.match(ci, /permissions:\s*\n\s*contents:\s*read/);
   assert.doesNotMatch(ci, /@latest|npm install -g|npm install --no-save/);
   assert.doesNotMatch(ci, /LHCI_GITHUB_APP_TOKEN|@lhci\/cli/);
+});
+
+// With no limit of its own a hung job runs until GitHub's 6-hour default.
+test("every workflow job sets its own time limit", async () => {
+  const dir = ".github/workflows/";
+  for (const file of (await readdir(resolve(ROOT, dir))).filter((f) => f.endsWith(".yml"))) {
+    const jobs = (await read(dir + file)).split(/^jobs:\n/m)[1].split(/^(?=  [\w-]+:\n)/m).filter((j) => /^  [\w-]+:\n/.test(j));
+    assert.ok(jobs.length > 0, `${file}: no jobs found`);
+    for (const job of jobs) assert.match(job, /^    timeout-minutes: \d+$/m, `${file}: job "${job.split(":")[0].trim()}" has no timeout-minutes`);
+  }
 });
