@@ -2022,6 +2022,28 @@ input[aria-invalid="true"] {
   font-size: 0.9375rem;
   color: var(--fg-dim);
 }
+/* A labeled row keeps its value beside the label: under flex-wrap a long
+   label pushed the value onto its own line at the far left, detached from
+   what it answers. Label left, value right; a trailing machine key drops to
+   its own line. Assumption lists keep their stacked layout. Browsers without
+   :has() keep the flex row above. */
+.shell-page .shell-io:not(.shell-assume) li:has(> span) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(50%);
+  align-items: baseline;
+  column-gap: var(--space-3);
+  row-gap: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+.shell-page .shell-io:not(.shell-assume) li:has(> span) > b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.shell-page .shell-io:not(.shell-assume) li:has(> span) > code {
+  grid-column: 1 / -1;
+}
 
 /* An assumption is a name + value with its source underneath, so the
    source does not read as a third sibling on the same line. */
