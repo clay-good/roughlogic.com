@@ -261,6 +261,7 @@
     {"term":"tree weight","target":"log-limb-weight","kind":"redirect"},
     {"term":"tree weigh","target":"log-limb-weight","kind":"question"},
     {"term":"log weigh","target":"log-limb-weight","kind":"question"},
+    {"term":"tree trunk weigh","target":"log-limb-weight","kind":"question"},
     {"term":"wood density","target":"log-limb-weight","kind":"adjacent"},
     {"term":"shock load","target":"tree-rigging-shock","kind":"industry"},
     {"term":"dynamic load","target":"tree-rigging-shock","kind":"industry"},

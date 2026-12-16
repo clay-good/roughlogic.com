@@ -2073,6 +2073,47 @@ export function queryFill(query, rows, opts) {
       if (nextLabel) q.unit = null;
     }
   }
+  // A box's name written BEFORE its figure, the next box's name written
+  // before the next: "ewt 54 lwt 44 gpm 240". The scanner gave 54 the unit
+  // "lwt" and 44 the unit "gpm", so the flow box took the leaving 44 and the
+  // 240 went unread (2026-12-15). Where the word just before a figure names a
+  // box and the word after it is followed by another figure, the word after
+  // labels that next figure. A real unit hands over only when the box named
+  // before the figure cannot take it (a temperature is never gpm) and the
+  // next figure carries no unit of its own, so "flow 10 gpm 50 ft" and
+  // "length 100 ft 20" keep theirs.
+  {
+    const named = (w) => {
+      const word = String(w || "").toLowerCase();
+      const alt = SHORTHAND.get(word);
+      return numberRows.filter((r) => { const t = termsByRow.get(r.d); return t && (t.has(word) || t.has(word.replace(/s$/, "")) || (alt && t.has(alt))); });
+    };
+    let last = null;
+    for (const q of quantities) {
+      const held = last;
+      last = q;
+      const u = q.unit ? String(q.unit).toLowerCase() : "";
+      if (!u) continue;
+      const next = text.slice(q.end).match(/^\s+\d[\d,]*(?:\.\d+)?(?:\s*([a-z%°][a-z%\/]*))?/i);
+      if (!next) continue;
+      // ...and a name, not the last figure's unit: in "240 gpm 54 entering 44
+      // leaving" the "gpm" is the 240's, and the 54 is named after it.
+      const before = text.slice(0, q.index).match(/([a-z]+)\s*[:=]?\s*$/i);
+      const prev = before && !(held && held.unit && held.end > before.index) ? named(before[1]) : [];
+      if (!prev.length) continue;
+      // Not a digit of a label itself: "Source 1 flow 500" names Source 1 flow.
+      const said = `${before[1]} ${String(text.slice(q.index).match(/^[\d.,]+/)[0])}`.toLowerCase();
+      if (rows.some((r) => ` ${String(r.l || "").toLowerCase().replace(/[^a-z0-9.]+/g, " ")} `.includes(` ${said} `))) continue;
+      const cu = canonicalUnit(u);
+      if (cu) {
+        if (next[1] && canonicalUnit(next[1].toLowerCase())) continue;
+        if (!prev.every((r) => rowUnit(r) && !unitsCompatible(cu, rowUnit(r)))) continue;
+        if (!named(u).length) continue;
+      } else if (!named(u).length) continue;
+      q.end = q.index + text.slice(q.index).match(/^[\d.,]+/)[0].length;
+      q.unit = null;
+    }
+  }
   for (const q of quantities) {
     if (/nominal (?:width|depth)\s*$/.test(text.slice(0, q.index))) q.lumber = true;
   }
@@ -2871,6 +2912,19 @@ export function queryFill(query, rows, opts) {
       hits.push(row.d);
     }
     if (!hits.length) return;
+    // The word right in front of the figure names it over one further back:
+    // "chiller tons ewt 54" filled Nameplate tons with the entering 54,
+    // because "tons" sat in the same window and "ewt" is shorthand the
+    // whole-label tests below never see (2026-12-15). Only when that one word
+    // names exactly one of the rivals.
+    if (hits.length > 1) {
+      const last = String(window).toLowerCase().match(/([a-z]+)[^a-z]*$/);
+      if (last) {
+        const ws = new Set([...windowTerms(last[1]), last[1]]);
+        const near = hits.filter((k) => [...ws].some((w) => termsByRow.get(k).has(w)));
+        if (near.length === 1) hits.splice(0, hits.length, near[0]);
+      }
+    }
     // Two fields named by one fragment, where the words written are EXACTLY one
     // field's label: "principal 250000" beside Principal and "Extra principal
     // per month". The longer label's other words were not written, and every

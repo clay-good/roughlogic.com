@@ -2595,6 +2595,7 @@
     {"term":"how many yards for a 10x10 slab","target":"concrete","kind":"question"},
     {"term":"how much concrete for a 24x24 garage slab","target":"concrete","kind":"question"},
     {"term":"cubic yards in a footing","target":"concrete","kind":"question"},
+    {"term":"how many yards for a footing","target":"concrete","kind":"question"},
     {"term":"concrete needed for a 4 inch thick slab","target":"concrete","kind":"question"},
     {"term":"how much concrete for sonotube footings","target":"concrete","kind":"question"},
     {"term":"yards of concrete per square foot at 4 inches","target":"concrete","kind":"question"},
