@@ -1751,6 +1751,14 @@ function queryIsExactCuratedAliasFor(query, id, aliases) {
   return aliases.some((row) => row && row.target === id && typeof row.term === "string" && row.term.toLowerCase().trim() === q);
 }
 
+// A question with its sizes taken out, for meeting a curated phrase: "a 1500
+// watt space heater" meets "space heater". A length may carry its dimension
+// word too: "an 18 inch log 20 ft long weigh" meets "log weigh", "a 24 inch
+// oak tree 40 feet tall weigh" meets "tree weigh" (2026-12-15).
+function withoutSizes(q) {
+  return q.replace(/\b\d+(?:\.\d+)?\s+(?:watts?|kilowatts?|volts?|amps?|amperes?|tons?|lbs?|pounds?|gallons?|quarts?|(?:(?:inch(?:es)?|foot|feet|ft)(?:\s+(?:tall|long|high|wide|deep|thick))?)|sq\.?\s*ft|square\s+(?:feet|foot)|btus?|degrees?|horsepower)\s+(?=[a-z])/g, "");
+}
+
 function queryIsCuratedAliasFor(query, id, aliases) {
   if (!id || !Array.isArray(aliases)) return false;
   const q = String(query || "").toLowerCase().trim();
@@ -1776,7 +1784,7 @@ function queryIsCuratedAliasFor(query, id, aliases) {
   // house", "a 100000 btu furnace" meets "a furnace" (2026-12-12). A plan size ("a 12x14 room") is NOT
   // dropped: "how many feet of baseboard for a room" is a hydronic phrase, and
   // the 12x14 is what keeps that question on trim footage.
-  const bareSized = q.replace(/\b\d+(?:\.\d+)?\s+(?:watts?|kilowatts?|volts?|amps?|amperes?|tons?|lbs?|pounds?|gallons?|quarts?|inch(?:es)?|foot|feet|ft|sq\.?\s*ft|square\s+(?:feet|foot)|btus?|degrees?|horsepower)\s+(?=[a-z])/g, "");
+  const bareSized = withoutSizes(q);
   for (const row of aliases) {
     if (!row || row.target !== id || typeof row.term !== "string") continue;
     const term = row.term.toLowerCase().trim();
@@ -2141,7 +2149,7 @@ export async function answerQuery({ query } = {}) {
   const containedAliasTarget = literalId || exactAlias || exactName || namedWithFields
     ? null
     : (() => {
-      const lower = q.toLowerCase();
+      let lower = q.toLowerCase();
       const whole = ({ term }) => {
         const at = lower.indexOf(term);
         if (at < 0) return false;
@@ -2149,7 +2157,15 @@ export async function answerQuery({ query } = {}) {
         const after = lower[at + term.length];
         return after === undefined || !/[a-z0-9]/.test(after);
       };
-      const hit = aliasPhrases.findIndex(whole);
+      let hit = aliasPhrases.findIndex(whole);
+      // ...or with its sizes out, when nothing is contained as written: "how
+      // much does an 18 inch log 20 ft long weigh" holds "log weigh" once the
+      // log's measurements are set aside, and the ranker did not place the
+      // log tile in its top 3 at all (2026-12-15).
+      if (hit < 0) {
+        lower = withoutSizes(lower);
+        hit = aliasPhrases.findIndex(whole);
+      }
       if (hit < 0) return null;
       const { term, target } = aliasPhrases[hit];
       // A term of the same length pointing elsewhere is the same standoff two
@@ -2180,6 +2196,8 @@ export async function answerQuery({ query } = {}) {
       const f = queryFill(q, rows, { name: r.name || (t && t.name) });
           const active = activeRows(rows, f.filled);
       const missing = active.filter((x) => x.r === 1 && x.n !== 0 && !(x.d in f.filled));
+      // A box the door itself will ask for (see missingRequired below).
+      const asks = active.some((x) => (x.n !== undefined ? x.n === 1 : x.r) && !(x.d in f.filled));
       const n = Object.keys(f.filled).length;
       // One number fills one box: "12 awg" is not also a 12 V system.
       const numeric = Object.values(f.filled).filter((v) => /^-?\d/.test(String(v))).length;
@@ -2188,7 +2206,7 @@ export async function answerQuery({ query } = {}) {
       // 200 ft #4/0 copper 150 amps" answered the smallest size that passes,
       // and that size's drop, beside a 4/0 it never read (2026-12-14).
       const gaugeLost = WIRE_SIZE_WRITTEN.test(q) && !rows.some((x) => x.k === "select" && x.d in f.filled && ["12", "4/0"].some((o) => (x.o || []).includes(o)));
-      return { n, numeric, unread: (f.unmatched || []).length + (gaugeLost ? 1 : 0), complete: !gaugeLost && n > 0 && !missing.length && !(f.unmatched || []).length && !(f.converted || []).length };
+      return { n, numeric, asks, unread: (f.unmatched || []).length + (gaugeLost ? 1 : 0), complete: !gaugeLost && n > 0 && !missing.length && !(f.unmatched || []).length && !(f.converted || []).length };
     };
     // Only when the first pick left a number unread: "12 awg ... 100 feet 15
     // amps" is the voltage-drop tile asking for its voltage, not a 12 V system.
@@ -2246,13 +2264,20 @@ export async function answerQuery({ query } = {}) {
       return null;
     }
     const first = await read(results[0]);
-    if (!first || first.complete || !first.unread) return chosen;
     // ...and the runner-up must be about what was asked: a word of its name in
     // the question ("triangle"). "Generator for a 2000 sq ft house" took Brick
     // Veneer Anchor Spacing on the area alone (2026-12-08).
     const said = new Set(q.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 4).flatMap((w) => [w, w.replace(/s$/, "")]));
     const named = (r) => String(r.name || (byId.get(r.id) || {}).name || "").toLowerCase().split(/[^a-z]+/)
       .some((w) => w.length >= 4 && !["calculator", "solver", "sizing", "check", "with", "from", "and", "the"].includes(w) && (said.has(w) || said.has(w.replace(/s$/, ""))));
+    // A first pick the question never names, still asking for a box, is not
+    // the subject either: "how many tons is a chiller at 240 gpm 54 f
+    // entering 44 f leaving" ranked the cooling tower first, which read all
+    // three numbers and asked for a wet bulb, while Chiller Tonnage sat
+    // second, named and able to answer (2026-12-15). Then a named runner-up
+    // reading at least as many numbers, and needing nothing, takes it.
+    const offSubject = Boolean(first) && (!first.complete || first.asks) && !named(results[0]);
+    if (!first || (first.complete && !offSubject) || (!first.unread && !offSubject)) return chosen;
     for (const r of results.slice(1, 3)) {
       if (!named(r) || (asksWeight && !(await weighs(r)))) continue;
       const other = await read(r);
@@ -2260,7 +2285,7 @@ export async function answerQuery({ query } = {}) {
       // counted as a fill, so "gallons in 100 feet of 2 inch pipe" stayed on a
       // pipe's maximum flow, its 100 ft unread, while Pipe Volume read both
       // numbers (2026-12-12).
-      if (other && other.complete && other.numeric > first.numeric) return r;
+      if (other && other.complete && (other.numeric > first.numeric || (offSubject && !other.asks && other.numeric === first.numeric && other.numeric > 0))) return r;
     }
     return chosen;
   })() : chosen;

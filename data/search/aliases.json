@@ -17734,6 +17734,11 @@
    "kind": "question"
   },
   {
+   "term": "tree trunk weigh",
+   "target": "log-limb-weight",
+   "kind": "question"
+  },
+  {
    "term": "wood density",
    "target": "log-limb-weight",
    "kind": "adjacent"
@@ -41605,6 +41610,11 @@
   },
   {
    "term": "cubic yards in a footing",
+   "target": "concrete",
+   "kind": "question"
+  },
+  {
+   "term": "how many yards for a footing",
    "target": "concrete",
    "kind": "question"
   },
