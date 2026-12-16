@@ -209,4 +209,12 @@ export const CURATED_OUTPUT_LABELS = {
   "tire-load-check": { ok: "Within the tire rating" },
   "tr55-graphical-peak-discharge": { fp: "Pond and swamp factor Fp" },
   "wind-gust-effect-factor": { iz: "Turbulence intensity Iz", q: "Background response factor Q" },
+  // 2026-12-15: `fs` is a factor of safety here and a steel STRESS (f_s) in the
+  // structural tiles, so the key reader cannot spell it; and `ms` is metres per
+  // second here and milliseconds in the controls tiles.
+  "slope-stability-infinite": { fs_slope: "Factor of safety" },
+  "slope-stability-seepage": { fs_seep: "Factor of safety with seepage", fs_dry: "Factor of safety, dry slope" },
+  "rope-safety-factor": { fs_without_rope_weight: "Factor of safety ignoring rope weight" },
+  "hoist-rope-safety-factor": { fs_without_rope: "Factor of safety ignoring rope weight" },
+  "mean-piston-speed": { mps_ms: "Mean piston speed (m/s)" },
 };

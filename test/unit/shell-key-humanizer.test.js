@@ -200,6 +200,8 @@ test("a caption's closing unit agrees with the key's dims annotation", () => {
     psi: "M L^-1 T^-2", psig: "M L^-1 T^-2", psia: "M L^-1 T^-2", ksi: "M L^-1 T^-2", psf: "M L^-1 T^-2", ksf: "M L^-1 T^-2",
     GPM: "L^3 T^-1", CFM: "L^3 T^-1", cfs: "L^3 T^-1", GPH: "L^3 T^-1", GPD: "L^3 T^-1", MGD: "L^3 T^-1", fpm: "L T^-1", fps: "L T^-1", mph: "L T^-1",
     "°F": "Θ", "°C": "Θ", A: "I", hp: "M L^2 T^-3", kW: "M L^2 T^-3", W: "M L^2 T^-3", "Btu/h": "M L^2 T^-3",
+    // Units added to the key table 2026-12-15, held to the same annotations.
+    Pa: "M L^-1 T^-2", kPa: "M L^-1 T^-2", MPa: "M L^-1 T^-2", MWh: "M L^2 T^-2", MMBtu: "M L^2 T^-2", m: "L", "µm": "L",
   };
   const norm = (d) => d.trim().replace(/\*/g, " ").replace(/\s*\/\s*T$/, " T^-1").replace(/\s+/g, " ").trim().split(" ").sort().join(" ");
   // Each is the ANNOTATION's or the key's problem, not the caption rule's.
@@ -242,7 +244,8 @@ test("a caption's closing unit agrees with the key's dims annotation", () => {
     checked++;
     const want = norm(U[m[1]]);
     if (ds.has(want) || EXEMPT.has(k)) continue;
-    if (want === "Θ" && ds.has("T")) continue;
+    // `T^1` is the same declaration as `T`, written with its exponent.
+    if (want === "Θ" && (ds.has("T") || ds.has("T^1"))) continue;
     if (/^(psf|ksf)$/.test(m[1]) && ds.has(norm("M L^-2"))) continue;
     if ([...ds].every((d) => d === "dimensionless")) continue;
     bad.push(`${k} reads "${label}" but is declared ${[...ds].join(" | ")}`);
@@ -250,4 +253,42 @@ test("a caption's closing unit agrees with the key's dims annotation", () => {
   assert.ok(checked > 3000, `only ${checked} captions checked; did the annotation format move?`);
   assert.deepEqual(bad, []);
   for (const k of EXEMPT.keys()) assert.ok(dims.has(k), `${k} is exempt but no longer annotated; drop the entry`);
+});
+
+// 2026-12-15, from tile-page captions that printed a unit as a lowercase word.
+test("a unit left as a word in the key reads as the unit, in its trade's case", () => {
+  assert.equal(humanizeKey("lost_mwh"), "Lost (MWh)");
+  assert.equal(humanizeKey("season_saving_mmbtu"), "Season saving (MMBtu)");
+  assert.equal(humanizeKey("pressure_kpa"), "Pressure (kPa)");
+  assert.equal(humanizeKey("wqv_cf"), "Wqv (ft³)");
+  assert.equal(humanizeKey("rv_demand_va"), "Rv demand (VA)");
+  assert.equal(humanizeKey("static_shortfall_inwg"), "Static shortfall (in. w.g.)");
+  assert.equal(humanizeKey("temp_after_24h_degf"), "Temp after 24h (°F)");
+  assert.equal(humanizeKey("kwh_per_year"), "kWh per year", "a unit keeps its case at the head of a caption");
+  assert.equal(humanizeKey("specific_energy_kwh_st"), "Specific energy kWh st");
+  assert.equal(humanizeKey("uncorrected_pct_of_design"), "Uncorrected % of design");
+  assert.equal(humanizeKey("pct_saved"), "Percent saved", "a caption does not open on a symbol");
+  assert.equal(humanizeKey("pitch_dia_in"), "Pitch diameter (in)");
+  assert.equal(humanizeKey("req_area_in2"), "Required area (in²)");
+});
+
+test("a dollar key reads as dollars and stops the unit read", () => {
+  assert.equal(humanizeKey("new_loan_usd"), "New loan ($)");
+  assert.equal(humanizeKey("breakeven_rate_usd_mi"), "Breakeven rate ($/mi)");
+  assert.equal(humanizeKey("all_in_usd"), "All in ($)", "never \"(in/$)\"");
+});
+
+test("a lower-case f, c, db, m or w is a unit only after a word that names its quantity", () => {
+  assert.equal(humanizeKey("water_temp_f"), "Water temp (°F)");
+  assert.equal(humanizeKey("preheat_c"), "Preheat (°C)");
+  assert.equal(humanizeKey("side_c"), "Side c", "a triangle side");
+  assert.equal(humanizeKey("total_loss_db"), "Total loss (dB)");
+  assert.equal(humanizeKey("leaving_db_F"), "Leaving db (°F)", "dry-bulb is untouched");
+  assert.equal(humanizeKey("wave_height_m"), "Wave height (m)");
+  assert.equal(humanizeKey("pump_input_w"), "Pump input (W)");
+  assert.equal(humanizeKey("usable_w_ft"), "Usable w (ft)", "a width, not watts");
+  // `ms` is milliseconds in one trade and metres per second in another.
+  assert.equal(humanizeKey("ground_speed_ms"), "Ground speed ms");
+  // A compound denominator is spelled, never split into a wrong quotient.
+  assert.equal(humanizeKey("pipe_cp_btu_per_lb_degf"), "Pipe cp Btu per lb °F");
 });

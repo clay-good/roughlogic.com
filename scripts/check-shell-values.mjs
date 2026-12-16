@@ -23,7 +23,9 @@
 // would need an allowlist -- and an allowlist that starts nearly empty exists
 // only to absorb the first regression silently.
 //
-// Reads dist/, so it runs after a build. Standalone Node 20, built-ins only.
+// Reads dist/, so it runs after a build. Standalone Node 20, built-ins only;
+// for the long-figure rule it also asks the repo's own catalog (mcp/catalog.mjs)
+// what the calculator prints.
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
@@ -51,13 +53,69 @@ const BAD = [
 const UNGROUPED = /^[-$]?\d{4,}(?:\.\d+)?(?![\d,.-])/;
 const IDENTIFIER_CAPTION = /\b(year|edition|id|base)\b/i;
 
-function main() {
+// An answer the page formats itself carries four significant figures, never
+// fewer than its whole-number digits (build-shells answerNumber): "65.79", not
+// the "65.7895" six-figure fallback that shipped on 1,836 rows (2026-12-15). A
+// longer figure is allowed only where the calculator itself prints it that way
+// ("$2,022.62", "7.5000"): the gate asks the calculator, through the same
+// catalog and renderer the build reads, which figures it prints for the page's
+// example. Trailing zeros are the tool's stated precision, not extra figures.
+const BARE = /^(-?)\$?([\d,]*)\.(\d+)$/;
+function sigFigs(value) {
+  const m = BARE.exec(value);
+  if (!m) return null;
+  const whole = m[2].replace(/,/g, "").replace(/^0+/, "");
+  const sig = (whole + m[3]).replace(/^0+/, "").replace(/0+$/, "").length;
+  return { sig, whole: whole.length };
+}
+const bareFigure = (text) => String(text).replace(/[$,]/g, "");
+// A raw unit word left in a caption ("Lost mwh", "New loan usd"): key-labels.js
+// spells each of these. Lower-case only, outside the closing parenthetical.
+const RAW_UNIT_WORD = /\b(usd|mwh|kwh|kva|kvar|mmbtu|btuh|inwc|inwg|degf|degc|kpa|mpa)\b/;
+
+let _calc = null;
+async function calculatorFigures(id) {
+  if (!_calc) {
+    const bs = await import(resolve(ROOT, "scripts/build-shells.mjs"));
+    const catalog = await import(resolve(ROOT, "mcp/catalog.mjs"));
+    _calc = { bs, catalog, examples: await bs.loadWorkedExamples(), cache: new Map() };
+  }
+  const { bs, catalog, examples, cache } = _calc;
+  if (cache.has(id)) return cache.get(id);
+  const figures = new Set();
+  const ex = examples.get(id);
+  try {
+    if (ex && ex.inputs) {
+      const ran = await catalog.run({ id, inputs: { ...ex.inputs } });
+      const tokens = (s) => { for (const t of String(s).match(/\d[\d,]*(?:\.\d+)?/g) || []) figures.add(bareFigure(t)); };
+      for (const o of (ran && ran.outputs) || []) if (o && o.display) tokens(o.display);
+      for (const d of Object.values(await catalog.outputDisplays(id, ex.inputs))) tokens(d);
+      const pinned = {};
+      for (const [k, v] of Object.entries(ex.outputs || {})) {
+        const raw = (v && typeof v === "object" && !Array.isArray(v) && "value" in v) ? v.value : v;
+        if (typeof raw === "number") pinned[k] = raw;
+      }
+      // A hand-written renderer's declared digits (catalog.outputUnits).
+      const units = catalog.outputUnits(id);
+      for (const [k, raw] of Object.entries(pinned)) {
+        const u = units[k];
+        if (u && typeof u.digits === "number") figures.add((typeof u.scale === "number" ? raw * u.scale : raw).toFixed(u.digits).replace(/^-/, ""));
+      }
+      const printed = await bs.printedAnswers(id, { ...((ran && ran.result) || {}), ...pinned }, Object.keys(ex.outputs || {}));
+      for (const t of Object.values(printed)) figures.add(bareFigure(t).replace(/^-/, ""));
+    }
+  } catch { /* nothing the calculator prints can be read; every long figure fails */ }
+  cache.set(id, figures);
+  return figures;
+}
+
+async function main() {
   if (!existsSync(TOOLS_DIR)) {
     console.error("✗ check-shell-values: dist/tools is missing. Run `npm run build` first.");
     process.exit(1);
   }
   const failures = [];
-  let pages = 0, rows = 0;
+  let pages = 0, rows = 0, longFigures = 0;
   for (const id of readdirSync(TOOLS_DIR)) {
     const file = resolve(TOOLS_DIR, id, "index.html");
     if (!existsSync(file)) continue;
@@ -77,6 +135,17 @@ function main() {
         if (block === "You get" && UNGROUPED.test(value) && !IDENTIFIER_CAPTION.test(caption)) {
           failures.push(`${id}: "${caption}" prints "${value.slice(0, 40)}" without thousands separators.`);
         }
+        const figs = block === "You get" ? sigFigs(value) : null;
+        if (figs && figs.sig > Math.max(4, figs.whole)) {
+          longFigures++;
+          const own = await calculatorFigures(id);
+          if (!own.has(bareFigure(value).replace(/^-/, ""))) {
+            failures.push(`${id}: "${caption}" prints "${value}", ${figs.sig} significant figures the calculator never prints; the page rounds its own answers to 4.`);
+          }
+        }
+        if (RAW_UNIT_WORD.test(caption.replace(/\s*\([^()]*\)$/, ""))) {
+          failures.push(`${id}: caption "${caption}" spells a unit as a raw key word; add it to key-labels.js.`);
+        }
         for (const [re, name] of BAD) {
           if (re.test(value)) failures.push(`${id}: "${caption}" renders ${name} -- "${value.slice(0, 60)}".`);
         }
@@ -88,7 +157,7 @@ function main() {
     console.error(`check-shell-values FAILED: ${failures.length} bad rendered value(s).`);
     process.exit(1);
   }
-  console.log(`check-shell-values OK: ${rows} rendered rows across ${pages} tile pages; no NaN, Infinity, undefined, [object Object] or empty value, and every answer of 1,000 or more grouped.`);
+  console.log(`check-shell-values OK: ${rows} rendered rows across ${pages} tile pages; no NaN, Infinity, undefined, [object Object] or empty value, every answer of 1,000 or more grouped, every answer the page rounds itself at 4 significant figures (${longFigures} longer figure(s), each one the calculator prints), and no raw unit word in a caption.`);
 }
 
-main();
+await main();

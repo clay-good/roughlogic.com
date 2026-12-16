@@ -6,6 +6,12 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **Tile-page examples read like the calculator.** An answer the page rounds itself now shows
+  four significant figures ("65.79", not "65.7895"); where the calculator prints the figure, the
+  page uses its digits and its "$" ("$100,000", "$8.16"). Captions built from a key spell their
+  units ("Lost (MWh)", "Pressure (kPa)", "New loan ($)", "Water temp (°F)", "Required area"), and
+  the 404 page links the home search beside the catalog. key-labels.js reached ~6,770 B gzipped,
+  so its cap is set at 8,000 (scripts/check-module-sizes.mjs).
 - **Five more wrong answers at the agent door.** "How much does a 24 inch oak tree weigh" answered
   a root ball's 198 tons of soil; a log's lone diameter is now its butt, and the log tile asks for
   the length. "What does 1/2 inch wire rope weigh" answered 11.5 tons of breaking strength; a weight

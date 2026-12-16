@@ -919,6 +919,9 @@ async function main() {
     if (!html.includes('href="/tools/"')) {
       errors.push("404.html: does not link the catalog hub, which is the way back.");
     }
+    if (!html.includes('<a class="shell-run-link" href="/">Search the calculators</a>')) {
+      errors.push("404.html: does not link the home search box, the fastest way to a named tool.");
+    }
   }
 
   // Walk dist/groups/* shells.
