@@ -1,18 +1,18 @@
 {
   "name": "cross",
-  "version": "2026-12-13",
-  "fetched": "2026-12-13",
+  "version": "2026-12-21",
+  "fetched": "2026-12-21",
   "edition": "Original plain-English glossary entries authored by the project (v5 Step 62, utility 271). MIT licensed.",
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-21",
   "refresh_cadence": "annual",
   "shards": [
     {
       "file": "glossary.json",
       "name": "Inline glossary tooltip definitions",
-      "gzip_size_bytes": 1868
+      "gzip_size_bytes": 1847
     }
   ],
   "hashes": {
-    "glossary.json": "681dfefea66d3803ab64c3c69fe562821fa91f36523cf407d12bffbfece0850b"
+    "glossary.json": "16af721eab95f5e711a487acd08a4e9314e5a02415d285203e931360ab1650a9"
   }
 }
