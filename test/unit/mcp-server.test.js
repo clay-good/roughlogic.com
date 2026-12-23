@@ -4,7 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 
@@ -429,4 +429,43 @@ test("every tool's output matches its published outputSchema, catalog-wide", asy
   } finally {
     child.kill();
   }
+});
+
+// spec-v2072: notifications never produce stdout replies.
+function exchange(messages) {
+  const child = spawnSync(process.execPath, [SERVER], {
+    input: messages.map((msg) => JSON.stringify(msg) + "\n").join(""),
+    encoding: "utf8",
+    timeout: 30000,
+  });
+  assert.ifError(child.error);
+  assert.equal(child.status, 0, child.stderr);
+  return child.stdout.trim().split("\n").filter(Boolean).map((line) => JSON.parse(line));
+}
+
+for (const batch of [false, true]) {
+  test(`notifications stay silent in ${batch ? "a batch" : "separate messages"}`, () => {
+    const messages = [
+      { jsonrpc: "2.0", method: "ping" },
+      { jsonrpc: "2.0", method: "tools/list" },
+      { jsonrpc: "2.0", method: "tools/call", params: { name: "search_calculators" } },
+      { jsonrpc: "2.0", method: "tools/call", params: { name: "unknown" } },
+      { jsonrpc: "2.0", method: "unknown" },
+      ...[null, 0, ""].map((id) => ({ jsonrpc: "2.0", id, method: "ping" })),
+      { jsonrpc: "2.0", id: "error", method: "unknown" },
+    ];
+    const replies = exchange(batch ? [messages] : messages);
+    assert.deepEqual(replies.map((msg) => msg.id), [null, 0, "", "error"]);
+    for (const reply of replies.slice(0, 3)) assert.deepEqual(reply.result, {});
+    assert.equal(replies[3].error.code, -32601);
+  });
+}
+
+test("a null-id request receives an overload response", () => {
+  const messages = Array.from({ length: 100 }, (_, id) => ({ jsonrpc: "2.0", id, method: "ping" }));
+  messages.push({ jsonrpc: "2.0", id: null, method: "ping" });
+  messages.push({ jsonrpc: "2.0", method: "ping" });
+  const replies = exchange(messages);
+  assert.equal(replies.length, 101);
+  assert.equal(replies.find((msg) => msg.id === null)?.error?.code, -32000);
 });
