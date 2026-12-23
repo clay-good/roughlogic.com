@@ -62,7 +62,10 @@ export function wireHashState(region, toolId, opts = {}) {
   if (!region || !toolId) return;
   const ignore = opts.ignore || new Set();
   let timer = 0;
+  let scheduledHash;
   const flush = () => {
+    // spec-v2073: navigation invalidates an edit waiting on the debounce.
+    if (!region.isConnected || window.location.hash !== scheduledHash) return;
     const params = collectParams(region, ignore);
     const hasInputs = Object.keys(params).length > 0;
     // v10 §G.1: prepend v=<schema> when there is any state to encode.
@@ -79,6 +82,7 @@ export function wireHashState(region, toolId, opts = {}) {
   };
   const onInput = () => {
     window.clearTimeout(timer);
+    scheduledHash = window.location.hash;
     timer = window.setTimeout(flush, 100);
   };
   region.addEventListener("input", onInput);
