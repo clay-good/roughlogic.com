@@ -267,6 +267,8 @@ async function send(msg) {
 }
 
 async function reply(id, result) {
+  // spec-v2072: only messages carrying an id receive a response.
+  if (id === undefined) return;
   await send({ jsonrpc: "2.0", id, result });
 }
 
@@ -276,7 +278,7 @@ async function replyError(id, code, message) {
 
 async function handle(msg) {
   const { id, method, params } = msg;
-  const isNotification = id === undefined || id === null;
+  const isNotification = id === undefined;
 
   try {
     switch (method) {
@@ -395,7 +397,7 @@ function enqueueRpc(msg) {
     // The queue drains in milliseconds and the server is healthy afterwards
     // (a later request is answered normally), so the advice to retry is true.
     // A notification has no id and nobody is waiting: it stays dropped.
-    if (msg && msg.id !== undefined && msg.id !== null) {
+    if (msg && msg.id !== undefined) {
       replyError(msg.id, -32000, `Server busy: ${MAX_PENDING_RPC} requests already in flight. Retry this request.`)
         .catch(() => {});
     }
