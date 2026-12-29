@@ -42,3 +42,20 @@ test("no body line is exactly the heredoc delimiter EOF", () => {
   const lines = run().split("\n");
   assert.ok(!lines.includes("EOF"), "a standalone 'EOF' line would close the heredoc early");
 });
+
+// `git show` output past execFileSync's 1 MB default throws, and both scripts
+// read that as "not in HEAD". data/search/aliases.json (2.7 MB) was logged as a
+// new shard by every refresh from 2026-07-13 to 2026-12-15.
+test("a shard HEAD already holds is never reported as new, whatever its size", () => {
+  const git = (...args) => spawnSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).stdout;
+  const tracked = new Set(git("ls-tree", "-r", "--name-only", "HEAD", "data/").split("\n").map((f) => f.replace(/^data\//, "")));
+  assert.ok(tracked.has("search/aliases.json"), "the large shard this guards is gone; point the test at another");
+
+  const log = spawnSync(process.execPath, [resolve(ROOT, "scripts", "append-source-diff-log.mjs"), "--dry-run"], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(log.status, 0, "stderr=" + log.stderr);
+  const misread = [...log.stdout.matchAll(/^- `([^`]+)` .*: added \(new shard\)$/gm)].map((m) => m[1]).filter((f) => tracked.has(f));
+  assert.deepEqual(misread, [], "sources.md log calls these tracked shards new");
+
+  // The PR body's version of the same misread: a "changed" shard whose old hash is the hash of "".
+  assert.ok(!run().includes("- Old hash: `e3b0c44298fc`"), "PR body compares a tracked shard against nothing");
+});
