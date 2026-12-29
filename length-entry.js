@@ -44,8 +44,9 @@ export function parseLength(text, unit) {
   const t = String(text ?? "").trim().toLowerCase().replace(/[\u2032\u2018\u2019]/g, "'").replace(/[\u2033\u201c\u201d]/g, '"')
     .replace(/\u2044/g, "/").replace(/(\d?)\s*([\u00bc\u00bd\u00be\u215b\u215c\u215d\u215e])/g, (_, d, f) => (d ? d + " " : "") + VULGAR[f]);
   if (t === "") return { value: null };
-  // Grouped thousands, as this site prints them (5,280): until 2026-11-15 "5,280" read as junk.
-  if (/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) return parseLength(t.replace(/,/g, ""), unit);
+  // Grouped thousands, as this site prints them (5,280 or 5,280 ft): until 2026-11-15 "5,280" read as junk.
+  const grouped = t.match(/^[+-]?\d{1,3}(,\d{3})+(?![\d,])/);
+  if (grouped) return parseLength(grouped[0].replace(/,/g, "") + t.slice(grouped[0].length), unit);
   if (/^[+-]?(\d+(?:\.\d+)?|\.\d+)(e[+-]?\d+)?$/.test(t)) return Number.isFinite(Number(t)) ? { value: Number(t) } : { error: "That number is too large for a length." };
   // A sign belongs to the whole reading: -2' 6" is -2.5 ft, not -2 ft + 6 in.
   const sm = t.match(/^([+-])\s*([^+-].*)$/);
@@ -59,9 +60,13 @@ export function parseLength(text, unit) {
     const v = inchValue(m[1]);
     return Number.isFinite(v) ? { value: v } : { error: "A fraction cannot divide by zero." };
   }
-  // In a feet box, 8-6 is 8 ft 6 in (the inches under 12).
-  m = t.match(/^(\d+)\s*-\s*(\d+(?:\.\d+)?)$/);
-  if (m && unit === "ft") return Number(m[2]) < 12 ? { value: Number(m[1]) + Number(m[2]) / 12 } : { error: "The inches in a feet-and-inches measurement are under 12." };
+  // In a feet box, 8-6 is 8 ft 6 in and 8-6 1/2 is 8 ft 6-1/2 in (the inches under 12).
+  m = t.match(/^(\d+)\s*-\s*(\d+\s*[\s-]\s*\d+\s*\/\s*\d+|\d+(?:\.\d+)?)$/);
+  if (m && unit === "ft") {
+    const inch = inchValue(m[2]);
+    if (!Number.isFinite(inch)) return { error: "A fraction cannot divide by zero." };
+    return inch < 12 ? { value: Number(m[1]) + inch / 12 } : { error: "The inches in a feet-and-inches measurement are under 12." };
+  }
   for (const [re, fn] of RULES) {
     const r = t.match(re);
     if (!r) continue;
