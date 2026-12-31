@@ -14,6 +14,7 @@ class FakeElement {
     this.type = "";
     this.children = [];
     this.listeners = {};
+    this.isConnected = true;
   }
   appendChild(c) { this.children.push(c); return c; }
   querySelector(sel) {
@@ -84,6 +85,41 @@ function makeRegion() {
   region.appendChild(cb);
   return { region, inputV, inputI, select, cb };
 }
+
+// spec-v2073: a pending input save must not replace a navigation destination.
+for (const destination of ["", "#voltage-drop", "#ohms-law?v=1&ol-v=240"]) {
+  test(`pending hash save preserves navigation to ${destination || "home"}`, async () => {
+    const calls = setupGlobals();
+    const { wireHashState } = await import("../../hash-state.js");
+    let flush;
+    window.setTimeout = (fn) => { flush = fn; return 1; };
+    window.location.hash = "#ohms-law";
+    const { region, inputV } = makeRegion();
+    wireHashState(region, "ohms-law");
+    inputV.value = "120";
+    region.dispatchEvent(new FakeEvent("input"));
+    window.location.hash = destination;
+    flush();
+    assert.equal(window.location.hash, destination);
+    assert.deepEqual(calls, []);
+  });
+}
+
+test("a detached input region cannot flush pending state", async () => {
+  const calls = setupGlobals();
+  const { wireHashState } = await import("../../hash-state.js");
+  let flush;
+  window.setTimeout = (fn) => { flush = fn; return 1; };
+  window.location.hash = "#ohms-law";
+  const { region, inputV } = makeRegion();
+  wireHashState(region, "ohms-law");
+  inputV.value = "120";
+  region.dispatchEvent(new FakeEvent("change"));
+  region.isConnected = false;
+  flush();
+  assert.equal(window.location.hash, "#ohms-law");
+  assert.deepEqual(calls, []);
+});
 
 test("applyHashState populates inputs from params", async () => {
   setupGlobals();

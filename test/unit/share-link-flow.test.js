@@ -105,6 +105,7 @@ test("awkward values survive the trip through the written hash and back", () => 
     "lines": "row one\nrow two",
   };
   const region = doc.createElement("div");
+  doc.body.replaceChildren(region);
   const els = {};
   for (const id of Object.keys(values)) region.appendChild(els[id] = control(id === "lines" ? "textarea" : "input", id, { type: id === "lines" ? "" : "text" }));
   region.appendChild(els.flag = control("input", "flag", { type: "checkbox" }));
@@ -134,6 +135,7 @@ test("awkward values survive the trip through the written hash and back", () => 
 
 test("an unticked box is carried as 0 and reopens unticked", () => {
   const region = doc.createElement("div");
+  doc.body.replaceChildren(region);
   const cb = control("input", "opt", { type: "checkbox", checked: true });
   region.appendChild(cb);
   location.hash = "";
@@ -150,6 +152,7 @@ test("an unticked box is carried as 0 and reopens unticked", () => {
 
 test("private controls never reach the written hash, and a crafted link cannot fill them", () => {
   const region = doc.createElement("div");
+  doc.body.replaceChildren(region);
   const pub = control("input", "hours", { type: "number" });
   const priv = [
     control("input", "who", { type: "text", dataset: { reportSensitive: "true" } }),
@@ -178,6 +181,7 @@ test("private controls never reach the written hash, and a crafted link cannot f
 
 test("buttons, ignored ids and an id of 'v' stay out of the hash", () => {
   const region = doc.createElement("div");
+  doc.body.replaceChildren(region);
   const a = control("input", "a", { type: "number" });
   const skip = control("input", "scratch", { type: "number" });
   const v = control("input", "v", { type: "number" });
@@ -193,6 +197,7 @@ test("buttons, ignored ids and an id of 'v' stay out of the hash", () => {
 
 test("a form with nothing typed keeps the bare #toolId (no empty query, no version)", () => {
   const region = doc.createElement("div");
+  doc.body.replaceChildren(region);
   const a = control("input", "a", { type: "number" });
   region.appendChild(a);
   location.hash = "";
