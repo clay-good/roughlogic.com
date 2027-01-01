@@ -6,6 +6,10 @@ All notable changes to roughlogic.com are recorded here. The project follows sem
 
 ### Changed
 
+- **IECC publication tracking:** the source ledger now records IECC 2027, verified
+  in ICC Digital Codes on 2027-01-01. Lighting power density, residential duct
+  leakage, and blower-door citations disclose that their calculations still
+  follow the verified 2024 requirements; the 2027 comparison remains pending.
 - **Tile-page examples read like the calculator.** An answer the page rounds itself now shows
   four significant figures ("65.79", not "65.7895"); where the calculator prints the figure, the
   page uses its digits and its "$" ("$100,000", "$8.16"). Captions built from a key spell their

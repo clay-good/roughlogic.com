@@ -680,7 +680,7 @@ test("each I-code disclosure names the current published edition", async () => {
   };
   const byId = Object.fromEntries(cycle.standards.map((r) => [r.id, r]));
 
-  for (const [id, constName] of [["irc", "IRC"], ["ibc", "IBC"], ["ipc", "IPC"], ["ifgc", "IFGC"], ["nec", "NEC"]]) {
+  for (const [id, constName] of [["irc", "IRC"], ["ibc", "IBC"], ["ipc", "IPC"], ["ifgc", "IFGC"], ["nec", "NEC"], ["iecc", "IECC"]]) {
     const text = disclosure(constName);
     assert.ok(text, constName + "_DISCLOSURE not found");
     const current = String(byId[id].current_edition);
@@ -709,7 +709,7 @@ test("the ledger's bundled edition and status agree with each I-code disclosure"
   const ledger = await readFile(resolve(ROOT, "docs/citation-freshness-ledger.md"), "utf8");
   const byId = Object.fromEntries(cycle.standards.map((r) => [r.id, r]));
   let checked = 0;
-  for (const [id, constName] of [["irc", "IRC"], ["ibc", "IBC"], ["ipc", "IPC"], ["ifgc", "IFGC"], ["nec", "NEC"]]) {
+  for (const [id, constName] of [["irc", "IRC"], ["ibc", "IBC"], ["ipc", "IPC"], ["ifgc", "IFGC"], ["nec", "NEC"], ["iecc", "IECC"]]) {
     const d = citations.match(new RegExp("^const " + constName + "_DISCLOSURE = \"Editions available: bundled values follow " + constName + " (\\d{4})", "m"));
     assert.ok(d, constName + "_DISCLOSURE does not open with the bundled edition");
     const row = ledger.match(new RegExp("^\\| `" + id + "` \\|[^|]*\\| (\\d{4}) \\|[^|]*\\|[^|]*\\| ([a-z-]+) \\|$", "m"));
@@ -719,7 +719,19 @@ test("the ledger's bundled edition and status agree with each I-code disclosure"
     assert.equal(row[2], d[1] === current ? "current" : "disclosed-lag", id + ": status does not match bundled " + d[1] + " vs current " + current);
     checked++;
   }
-  assert.equal(checked, 5);
+  assert.equal(checked, 6);
+});
+
+// spec-v2074: publication metadata must not silently relabel older calculations.
+test("IECC tiles disclose the current edition while keeping their verified edition", async () => {
+  const cycle = await readJson("scripts/sources-cycle.json");
+  const current = cycle.standards.find((r) => r.id === "iecc").current_edition;
+  const { CITATIONS } = await import("../../citations.js");
+  for (const id of ["lighting-density", "duct-leakage-cfm25", "blower-door-ach50"]) {
+    assert.match(CITATIONS[id].edition, /IECC 2024/, id + " must identify its verified edition");
+    assert.ok(CITATIONS[id].editionNote.includes("IECC " + current + " is the current published edition"), id + " must disclose the newer edition");
+    assert.match(CITATIONS[id].editionNote, /have not been compared/, id + " must disclose the pending comparison");
+  }
 });
 
 // docs/data-sources.md described the sales-tax nexus re-verification in two

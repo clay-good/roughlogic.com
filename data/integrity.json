@@ -2,7 +2,7 @@
   "generated": "2026-12-28",
   "manifests": {
     "physical-constants": "7c91788059c04ae0ed9f18874864f9b5ac3fb0c8835a8340380c5ec1194c4889",
-    "electrical": "2feda9be55fcf009670772b9df80e0d46f9109d9e76dea2ac001c5358dbf8d64",
+    "electrical": "56fb98965bce116eb62e9d292bb8ec5f6638a1d349e8de0ed94544d69c4dd82c",
     "plumbing": "042e45832a80b7dee936f5d4886feb41eec537890ef76ce5248480e234bee0d3",
     "hvac": "233cba4ceeef92fc22dc60274ca400e98fcc709168bb9b8beaef9ffef0598e5b",
     "restoration": "add0e154f8c6faf4542fd0a81566698cb305d310d280b3dede263ae5f357258a",
@@ -21,6 +21,6 @@
     "fields": "5bc4cdc63d21d3d22d2384feff12adb581bf2ad8feda59db90c55efcc7f83e27",
     "search": "342fdd1d8d0e49d1945ce145ec711a544f831141747e31f7afbbacd1da0c0cc9",
     "desc": "1d1b357ffede2fb76a34aeaaea360113b568f703d708b06fb82b758c118ad4c6",
-    "citations": "17a3b395b99db7432e98021bec552487a16e298320eb017ea86556bd6323faaf"
+    "citations": "8e021e0362a973bdec12f544ce100213bd0692ddc0aa9b21a8df4170ad3dcf80"
   }
 }

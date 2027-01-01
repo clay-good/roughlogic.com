@@ -76,7 +76,7 @@ anything.
 | `ashrae-90-1` | ASHRAE 90.1 | 2022 | **2025 (published)** | 2026-09-01 | disclosed-lag |
 | `aci-318` | ACI 318 | 2019 | **2025 (published)** | 2026-10-17 | disclosed-lag |
 | `tms-402` | TMS 402/602 | 2016 | **2022 (published)** | 2026-10-17 | disclosed-lag |
-| `iecc` | IECC | 2024 | 2024 (2027 not yet published) | 2026-11-25 | current |
+| `iecc` | IECC | 2024 | **2027 (published)** | 2027-01-01 | disclosed-lag |
 | `nds` | AWC NDS | 2018 | **2024 (published)** | 2026-10-17 | disclosed-lag |
 | `nfpa-70e` | NFPA 70E | 2024 | **2027 (published)** | 2026-10-17 | disclosed-lag |
 | `fda-food-code` | FDA Food Code | 2026 | 2026 | 2026-10-17 | current |
@@ -89,6 +89,13 @@ anything.
 
 ## Dispositions (spec-v22 §2)
 
+- **IECC, 2027-01-01:** ICC's [Digital Codes catalog](https://codes.iccsafe.org/content/IECC2027V1.0)
+  now offers IECC 2027, version December 2026. The cycle record advances to
+  2027. Lighting power density, residential duct leakage, and blower-door
+  calculations still follow the verified 2024 requirements and retain their
+  existing 2021 options or editable target. Their citations and the electrical
+  manifest disclose the newer edition and the pending comparison; no 2027
+  requirement has been substituted without verification.
 - **NEC (CF-02):** advanced the cycle row to NEC 2026 (published on the standard
   NFPA three-year cycle). Bundled ampacity/ambient-correction values still
   follow NEC 2023; `NEC_DISCLOSURE` now names 2026 as the current edition, so
