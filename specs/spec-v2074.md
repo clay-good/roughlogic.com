@@ -19,3 +19,8 @@ For the Green Book publication metadata, use AASHTO's public Committee on
 Design resources page instead of its store. Record precisely that the committee
 still lists the 2018 seventh edition on January 1, 2027; do not claim a human
 store check or a comparison of licensed requirements. Keep `next_expected: 2027-01` so the existing 92-day acknowledgement expires and requires rechecking.
+
+The IRC picker integration test must use explicit dates: before South Carolina's
+January 1, 2027 adoption it shows IRC 2021 and the upcoming 2024 edition; on
+that date it shows IRC 2024 without a future-adoption message. Both cases keep
+the unsigned-row warning. The test must not depend on the CI machine's date.
