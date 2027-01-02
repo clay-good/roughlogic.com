@@ -15,7 +15,7 @@
     "electrical/conductor-c-values.json": "d791e1bdee6de7266b2bc7b553465ca06c07e0dd29d24d82176fbe596d22cd43",
     "electrical/nema-mg1-code-letters.json": "ee7832404dab8a9f8a1621a84dc194a4344f34bfd6ce70613d05693aad8338d9",
     "electrical/dwelling-demand.json": "7e49f0ef7184c83bb365214ac19d8461efa74ef40313343302fe926ec049698c",
-    "electrical/manifest.json": "2feda9be55fcf009670772b9df80e0d46f9109d9e76dea2ac001c5358dbf8d64",
+    "electrical/manifest.json": "56fb98965bce116eb62e9d292bb8ec5f6638a1d349e8de0ed94544d69c4dd82c",
     "plumbing/pipe-properties.json": "2f210896085237d74667de6933632c8cc3a68509fe68b4f7bc4da9d26295aeb8",
     "plumbing/fixture-units.json": "ce46ba45e86a4439864676c4bf09608e6682f6dada0fe224d94f5ebfdf5a4edd",
     "plumbing/gas-pipe-capacity.json": "d3b332e0d44fd9cbdaf50fda30b485993cd8558e443b63f98a1b71cb296844b1",
@@ -122,6 +122,6 @@
     "fields/manifest.json": "5bc4cdc63d21d3d22d2384feff12adb581bf2ad8feda59db90c55efcc7f83e27",
     "search/manifest.json": "342fdd1d8d0e49d1945ce145ec711a544f831141747e31f7afbbacd1da0c0cc9",
     "desc/manifest.json": "1d1b357ffede2fb76a34aeaaea360113b568f703d708b06fb82b758c118ad4c6",
-    "citations/manifest.json": "17a3b395b99db7432e98021bec552487a16e298320eb017ea86556bd6323faaf"
+    "citations/manifest.json": "8e021e0362a973bdec12f544ce100213bd0692ddc0aa9b21a8df4170ad3dcf80"
   }
 }

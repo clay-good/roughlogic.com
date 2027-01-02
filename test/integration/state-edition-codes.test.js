@@ -4,6 +4,7 @@
 import { test, expect } from "@playwright/test";
 
 test("an IRC calculator prints the chosen state's IRC edition, labeled not verified", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-10-20T12:00:00Z"));
   await page.goto("/index.html#hearth-extension-check");
   const select = page.locator("#rl-state-select");
   await expect(select).toBeAttached({ timeout: 20000 });
@@ -15,6 +16,19 @@ test("an IRC calculator prints the chosen state's IRC edition, labeled not verif
   await expect(lines.filter({ hasText: /^Not verified/ }).first()).toBeVisible();
   await select.selectOption("HI");
   await expect(lines.filter({ hasText: "the sources we found disagree about which IRC edition Hawaii enforces" })).toHaveCount(1);
+});
+
+test("an IRC calculator advances the state's edition on its adoption date", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-01T12:00:00Z"));
+  await page.goto("/index.html#hearth-extension-check");
+  const select = page.locator("#rl-state-select");
+  await expect(select).toBeAttached({ timeout: 20000 });
+  await page.getByText("Details, formula, and sources").click();
+  await select.selectOption("SC");
+  const lines = page.locator(".v6-reference-row-state .state-edition-line");
+  await expect(lines.filter({ hasText: "South Carolina enforces IRC 2024 (since Jan 1, 2027), with state amendments." })).toHaveCount(1);
+  await expect(lines.filter({ hasText: "IRC 2024 takes effect" })).toHaveCount(0);
+  await expect(lines.filter({ hasText: /^Not verified/ }).first()).toBeVisible();
 });
 
 test("an IBC calculator prints the chosen state's IBC edition", async ({ page }) => {

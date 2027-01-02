@@ -76,7 +76,7 @@ anything.
 | `ashrae-90-1` | ASHRAE 90.1 | 2022 | **2025 (published)** | 2026-09-01 | disclosed-lag |
 | `aci-318` | ACI 318 | 2019 | **2025 (published)** | 2026-10-17 | disclosed-lag |
 | `tms-402` | TMS 402/602 | 2016 | **2022 (published)** | 2026-10-17 | disclosed-lag |
-| `iecc` | IECC | 2024 | 2024 (2027 not yet published) | 2026-11-25 | current |
+| `iecc` | IECC | 2024 | **2027 (published)** | 2027-01-01 | disclosed-lag |
 | `nds` | AWC NDS | 2018 | **2024 (published)** | 2026-10-17 | disclosed-lag |
 | `nfpa-70e` | NFPA 70E | 2024 | **2027 (published)** | 2026-10-17 | disclosed-lag |
 | `fda-food-code` | FDA Food Code | 2026 | 2026 | 2026-10-17 | current |
@@ -85,10 +85,17 @@ anything.
 | `centrifuge-rotors` | Manufacturer centrifuge-rotor radii | current manufacturer catalogs | current manufacturer catalogs | 2026-09-09 | current |
 | `buffer-pka` | Laboratory buffer pKa values | Good 1966 / PanReac AppliChem IP-022EN / CRC 95th | Good 1966 / PanReac AppliChem IP-022EN / CRC 95th | 2026-09-09 | current |
 | `inventory-benchmarks` | Industry inventory-turnover benchmarks | ARTS 2022 (benchmarked) | ARTS 2022 (benchmarked) | 2026-09-09 | current |
-| `aashto-greenbook` | AASHTO Green Book | 2018 (7th ed.) | 2018 (7th ed.), 8th in development | 2026-10-17 | acknowledged-stale |
+| `aashto-greenbook` | AASHTO Green Book | 2018 (7th ed.) | 2018 (7th ed.), 8th in development | 2027-01-01 | acknowledged-stale |
 
 ## Dispositions (spec-v22 §2)
 
+- **IECC, 2027-01-01:** ICC's [Digital Codes catalog](https://codes.iccsafe.org/content/IECC2027V1.0)
+  now offers IECC 2027, version December 2026. The cycle record advances to
+  2027. Lighting power density, residential duct leakage, and blower-door
+  calculations still follow the verified 2024 requirements and retain their
+  existing 2021 options or editable target. Their citations and the electrical
+  manifest disclose the newer edition and the pending comparison; no 2027
+  requirement has been substituted without verification.
 - **NEC (CF-02):** advanced the cycle row to NEC 2026 (published on the standard
   NFPA three-year cycle). Bundled ampacity/ambient-correction values still
   follow NEC 2023; `NEC_DISCLOSURE` now names 2026 as the current edition, so
@@ -184,6 +191,12 @@ anything.
   scheduled to complete 2026-03-31, and publication follows that rather than
   precedes it. Remains **acknowledged-stale** on the 2018 7th edition, re-stamped
   with `next_expected: 2027-01`.
+- **AASHTO Green Book (CF-02), metadata rechecked 2027-01-01:** the
+  publisher's [Committee on Design resources](https://transportation.org/design/resources/)
+  still lists the 2018 seventh edition. This acknowledgement uses that public
+  committee listing, not a human store confirmation or a comparison of licensed
+  requirements. The store restriction remains applicable to store checks.
+  Keep `next_expected: 2027-01`; the existing 92-day recheck requirement applies.
 - **A re-stamp now expires (CF-03, 2026-09-01).** The four rows above sat quiet
   for three months on a stamp that never aged, while two of the three ASHRAE
   standards had in fact published. `check-citation-freshness` now fails a row
