@@ -85,7 +85,7 @@ anything.
 | `centrifuge-rotors` | Manufacturer centrifuge-rotor radii | current manufacturer catalogs | current manufacturer catalogs | 2026-09-09 | current |
 | `buffer-pka` | Laboratory buffer pKa values | Good 1966 / PanReac AppliChem IP-022EN / CRC 95th | Good 1966 / PanReac AppliChem IP-022EN / CRC 95th | 2026-09-09 | current |
 | `inventory-benchmarks` | Industry inventory-turnover benchmarks | ARTS 2022 (benchmarked) | ARTS 2022 (benchmarked) | 2026-09-09 | current |
-| `aashto-greenbook` | AASHTO Green Book | 2018 (7th ed.) | 2018 (7th ed.), 8th in development | 2026-10-17 | acknowledged-stale |
+| `aashto-greenbook` | AASHTO Green Book | 2018 (7th ed.) | 2018 (7th ed.), 8th in development | 2027-01-01 | acknowledged-stale |
 
 ## Dispositions (spec-v22 §2)
 
@@ -191,6 +191,12 @@ anything.
   scheduled to complete 2026-03-31, and publication follows that rather than
   precedes it. Remains **acknowledged-stale** on the 2018 7th edition, re-stamped
   with `next_expected: 2027-01`.
+- **AASHTO Green Book (CF-02), metadata rechecked 2027-01-01:** the
+  publisher's [Committee on Design resources](https://transportation.org/design/resources/)
+  still lists the 2018 seventh edition. This acknowledgement uses that public
+  committee listing, not a human store confirmation or a comparison of licensed
+  requirements. The store restriction remains applicable to store checks.
+  Keep `next_expected: 2027-01`; the existing 92-day recheck requirement applies.
 - **A re-stamp now expires (CF-03, 2026-09-01).** The four rows above sat quiet
   for three months on a stamp that never aged, while two of the three ASHRAE
   standards had in fact published. `check-citation-freshness` now fails a row

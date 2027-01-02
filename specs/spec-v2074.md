@@ -13,4 +13,9 @@ duct leakage, and blower-door tiles, and in the electrical data manifest.
 
 Verify that the cycle record, ledger, manifest generator, and tile disclosures
 agree. Regenerate citation shards and page dates, then run the existing lint,
-unit, build, and PR checks. The separate Green Book verification remains pending.
+unit, build, and PR checks.
+
+For the Green Book publication metadata, use AASHTO's public Committee on
+Design resources page instead of its store. Record precisely that the committee
+still lists the 2018 seventh edition on January 1, 2027; do not claim a human
+store check or a comparison of licensed requirements. Keep `next_expected: 2027-01` so the existing 92-day acknowledgement expires and requires rechecking.
